@@ -143,7 +143,7 @@ const toDate = (value: unknown): MimiDate | undefined =>
           [isDateDisabled]="isDateDisabled()"
           [locale]="lang()"
           [weekStart]="weekStart()"
-          (datePick)="pick($event)"
+          (selected)="pick($event)"
         />
       </ng-template>
     </mimi-popover>

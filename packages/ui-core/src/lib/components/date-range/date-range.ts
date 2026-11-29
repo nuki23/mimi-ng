@@ -204,7 +204,7 @@ let nextId = 0;
             [isDateDisabled]="isDateDisabled()"
             [locale]="lang()"
             [weekStart]="weekStart()"
-            (datePick)="pickDay($event)"
+            (selected)="pickDay($event)"
           />
         </div>
       </ng-template>

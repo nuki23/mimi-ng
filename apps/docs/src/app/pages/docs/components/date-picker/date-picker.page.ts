@@ -230,7 +230,7 @@ export const DATE_PICKER_PAGE: DocPage = {
         name: 'MimiCalendar',
         selector: 'mimi-calendar',
         description:
-          'El calendario suelto: las mismas entradas de fechas e idioma, con `[(value)]` y la salida `(datePick)`.',
+          'El calendario suelto: las mismas entradas de fechas e idioma, con `[(value)]` y la salida `(selected)`.',
       },
     ],
     dataAttributes: ['data-state', 'data-invalid', 'data-disabled', 'data-placeholder'],

@@ -131,7 +131,7 @@ const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase() + text.s
  * ```
  *
  * `value` es una fecha ISO (`'2026-09-30'`, tipo `MimiDate`). Con `mode="range"` pinta el periodo
- * de `rangeStart` a `rangeEnd` y solo avisa con `(datePick)` (lo usa el Date Range).
+ * de `rangeStart` a `rangeEnd` y solo avisa con `(selected)` (lo usa el Date Range).
  */
 @Component({
   selector: 'mimi-calendar',
@@ -336,8 +336,11 @@ export class MimiCalendar {
    */
   readonly fill = input(false, { transform: booleanAttribute });
 
-  /** Se eligió un día habilitado (con el puntero, Enter o Espacio). */
-  readonly datePick = output<MimiDate>();
+  /**
+   * Se eligió un día habilitado (con el puntero, Enter o Espacio). Participio, como `selected` de
+   * Menu Item y de las demás listas (P3 de `api-1.0.md`; hasta la 0.8.0, `datePick`).
+   */
+  readonly selected = output<MimiDate>();
 
   protected readonly icon = ICON;
   protected readonly navClasses = NAV_CLASSES;
@@ -537,7 +540,7 @@ export class MimiCalendar {
     if (day.disabled) return;
     if (this.mode() === 'single') this.value.set(day.date);
     if (!day.inMonth) this.month.set(mimiStartOfMonth(day.date));
-    this.datePick.emit(day.date);
+    this.selected.emit(day.date);
   }
 
   /** Lleva la vista al mes de hoy y el foco a hoy. */

@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, reflectComponentType, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MimiCalendar } from './calendar';
 import { MIMI_CALENDAR_TEXT_ES, provideMimiCalendarText } from './calendar-texts';
@@ -29,7 +29,7 @@ import {
       [rangeStart]="start()"
       [rangeEnd]="end()"
       [class]="extra()"
-      (datePick)="picks.push($event)"
+      (selected)="picks.push($event)"
     />
   `,
 })
@@ -161,7 +161,13 @@ describe('MimiCalendar', { timeout: 20_000 }, () => {
     expect(cell('2026-09-01').getAttribute('tabindex')).toBe('-1');
   });
 
-  it('clic elige un día habilitado y emite datePick; en uno no disponible, no', async () => {
+  it('P3: la salida se llama selected (participio, como las demás listas), no datePick', () => {
+    const outputs = reflectComponentType(MimiCalendar)!.outputs.map((o) => o.templateName);
+    expect(outputs).toContain('selected');
+    expect(outputs).not.toContain('datePick');
+  });
+
+  it('clic elige un día habilitado y emite selected; en uno no disponible, no', async () => {
     const { h, fixture, cell } = await setup();
     cell('2026-09-26').click();
     await settle(fixture);
