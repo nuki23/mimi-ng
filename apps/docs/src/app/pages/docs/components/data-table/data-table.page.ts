@@ -86,7 +86,7 @@ export const DATA_TABLE_PAGE: DocPage = {
         id: 'sizes',
         title: 'Tamaños y densidad',
         sentence:
-          '`size` cambia el alto de fila con la escala del tema; `density`, entre compacta y cómoda (60px fijos), también desde el botón de la barra.',
+          '`size` fija la base (texto, controles y alto de fila); `density` solo resta o suma relleno vertical, también desde la barra.',
         component: DataTableSizesExample,
         source: sizesSource as string,
       },
@@ -242,7 +242,7 @@ export const DATA_TABLE_PAGE: DocPage = {
         type: "'compact' | 'comfortable'",
         default: "'compact'",
         description:
-          'Compacta (el alto de `size`) o cómoda (60px fijos), con `[(density)]`; la cambia el botón de la barra.',
+          'Relleno sobre la base de `size`: compacta resta 4px, cómoda suma 8px. La cambia el botón de la barra.',
       },
       {
         name: 'selection',

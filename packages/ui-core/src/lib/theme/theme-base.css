@@ -329,6 +329,7 @@
   --mimi-sortable-gap-s: var(--mimi-sortable-gap, 8px);
   --mimi-table-row-h: var(--mimi-table-row-height, 42px);
   --mimi-table-head-h: var(--mimi-table-head-height, 38px);
+  --mimi-table-text: var(--mimi-table-font-size, 0.8125rem);
   --mimi-tooltip-text: var(--mimi-tooltip-font-size, 0.78125rem);
   --mimi-tooltip-px: 10px;
   --mimi-popover-w: 300px;
@@ -409,6 +410,7 @@
   --mimi-sortable-gap-s: 6px;
   --mimi-table-row-h: 34px;
   --mimi-table-head-h: 32px;
+  --mimi-table-text: 0.75rem;
   --mimi-tooltip-text: 0.71875rem;
   --mimi-tooltip-px: 8px;
   --mimi-popover-w: 260px;
@@ -485,6 +487,7 @@
   --mimi-sortable-gap-s: 10px;
   --mimi-table-row-h: 50px;
   --mimi-table-head-h: 44px;
+  --mimi-table-text: 0.875rem;
   --mimi-tooltip-text: 0.84375rem;
   --mimi-tooltip-px: 12px;
   --mimi-popover-w: 360px;

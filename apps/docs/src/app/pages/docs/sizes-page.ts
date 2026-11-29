@@ -121,7 +121,7 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   {
     component: 'Data Table',
     changes:
-      '`size` escala el alto de fila (34 / 42 / 50 px) y de cabecera (32 / 38 / 44 px). `density` es aparte: `comfortable` mantiene su alto fijo (60 / 44 px).',
+      '`size` fija la base: texto (12 / 13 / 14 px), controles y alto de fila (34 / 42 / 50 px) y de cabecera (32 / 38 / 44 px). `density` solo ajusta el relleno sobre esa base: `compact` resta 4px a la fila (2px a la cabecera) y `comfortable` suma 8px (4px).',
   },
   {
     component: 'Table',

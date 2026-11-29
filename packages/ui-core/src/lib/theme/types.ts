@@ -622,18 +622,16 @@ export interface MimiCommandTokens {
  * `-expanded-bg`, `-sticky-shadow`).
  */
 export interface MimiTableTokens {
-  /** Alto de fila en la densidad compacta (42px). */
+  /** Alto de fila de la base, con `size="md"` (42px); la densidad le suma o le resta. */
   rowHeight?: string;
-  /** Alto de fila en la densidad cómoda (60px). */
-  rowHeightComfortable?: string;
-  /** Alto del encabezado, compacta (38px). */
+  /** Alto del encabezado de la base, `md` (38px). */
   headHeight?: string;
-  /** Alto del encabezado, cómoda (44px). */
-  headHeightComfortable?: string;
-  /** Texto de las celdas, compacta (13px). */
+  /** Texto de las celdas, `md` (13px). */
   fontSize?: string;
-  /** Texto de las celdas, cómoda (14px). */
-  fontSizeComfortable?: string;
+  /** Lo que la densidad compacta suma a la fila (-4px; la cabecera, la mitad). */
+  densityCompact?: string;
+  /** Lo que la densidad cómoda suma a la fila (8px; la cabecera, la mitad). */
+  densityComfortable?: string;
   /** Relleno horizontal de la celda (10px). */
   cellPx?: string;
   /** Alto mínimo de la barra (56px). */

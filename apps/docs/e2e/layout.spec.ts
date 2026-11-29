@@ -100,6 +100,36 @@ test('Blocks: a 360 px, cada estado del selector cabe en su botón', async ({ pa
   }
 });
 
+test('Data Table, P1: size fija la base y density solo suma o resta relleno (seis combinaciones)', async ({
+  page,
+}, info) => {
+  test.skip(isPhone(info.project.name), 'en el teléfono las filas son tarjetas');
+  await openDoc(page, '/docs/components/data-table');
+  const tables = example(page, 'sizes').locator('mimi-data-table');
+  await expect(tables).toHaveCount(6);
+  const measured = await tables.evaluateAll((all) =>
+    all.map((table) => {
+      const td = table.querySelector('tbody td')!;
+      const th = table.querySelector('thead th')!;
+      return {
+        combo: `${table.getAttribute('data-size')}/${table.getAttribute('data-density')}`,
+        row: Math.round(td.getBoundingClientRect().height),
+        head: Math.round(th.getBoundingClientRect().height),
+        text: getComputedStyle(td).fontSize,
+      };
+    }),
+  );
+  // Base (compacta −4 / cómoda +8 en la fila; la mitad en la cabecera): sm 34/32, md 42/38, lg 50/44.
+  expect(measured).toEqual([
+    { combo: 'sm/compact', row: 30, head: 30, text: '12px' },
+    { combo: 'sm/comfortable', row: 42, head: 36, text: '12px' },
+    { combo: 'md/compact', row: 38, head: 36, text: '13px' },
+    { combo: 'md/comfortable', row: 50, head: 42, text: '13px' },
+    { combo: 'lg/compact', row: 46, head: 42, text: '14px' },
+    { combo: 'lg/comfortable', row: 58, head: 48, text: '14px' },
+  ]);
+});
+
 test('Data Table en RTL: la barra y el pie con el relleno del inicio a la derecha (M.24)', async ({
   page,
 }, info) => {

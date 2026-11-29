@@ -56,7 +56,7 @@ Primero, porque la CI vigila todo lo demás.
   - Depende de: 1.0-6.
   - `success` de Input OTP frente a `tone`; `min`/`max` (Date Picker) frente a `minDate`/`maxDate` (Date Range); el selector `mimi-date-range` y la clase `MimiDateRangePicker`; `MIMI_DATE_PICKER_TEXT`, que vive en `calendar/`; y lo que encuentre la 1.0-6.
   - Cada una, con su «Cómo actualizar» en el CHANGELOG y una prueba.
-- [ ] **1.0-8** Data Table: `density` y `size`. **PENDIENTE DE DECIDIR (usuario)** (26/11/2026, P1 de `api-1.0.md`): por el prompt de la tanda 2 («si algo es de gusto y no hay una opción claramente mejor, márcalo pendiente»), no se adoptó la recomendación del plan; la nueva recomendación es dejar los dos (`density` es un `model()` que cambia quien mira la tabla; `size`, el desarrollador).
+- [x] **1.0-8** (hecha el 29/11/2026) Data Table: `density` y `size`. **Decidido por el usuario (29/11/2026), P1 (b) de `api-1.0.md`:** los dos, sin pisarse: `size` fija la base (texto, controles y alto de fila) y `density` solo ajusta el relleno vertical sobre ella (compacta resta, cómoda suma); ningún modo con alto fijo. Prueba de las seis combinaciones en `apps/docs/e2e/layout.spec.ts`. **RUPTURA** (los tokens `*-comfortable`).
   - Depende de: 1.0-6.
   - Se solapan (decidido conservar los dos el 10/11/2026, «si molesta, se resuelve en la 0.9.9»). Unir en `size` (y `density` desaparece, **RUPTURA**) o documentar los dos ejes con lo que hace cada uno. Recomendación: unir en `size`, como el resto de los componentes; decide el usuario (o A3).
 - [x] **M.24** (hecha el 26/11/2026) Data Table: `pr-3`, `pl-4` y `-ml-1.5` físicos (RTL), junto a la 1.0-8 (en `mantenimiento.md`).

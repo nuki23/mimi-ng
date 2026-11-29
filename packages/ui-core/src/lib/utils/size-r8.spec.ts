@@ -42,6 +42,7 @@ const R8_VARS = [
   'sortable-gap-s',
   'table-row-h',
   'table-head-h',
+  'table-text',
   'tooltip-text',
   'tooltip-px',
   'popover-w',

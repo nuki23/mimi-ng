@@ -99,7 +99,11 @@ export interface MimiTableColumn<T = any> {
 /** El orden y los filtros son los de la capa base (`table`, R.20): los mismos tipos en las dos. */
 export type { MimiTableFilters, MimiTableSort } from '@/components/ui/table';
 
-/** Densidad: filas de 42px (`compact`) o de 60px (`comfortable`). */
+/**
+ * Densidad (P1 de `api-1.0.md`): solo el relleno vertical sobre la base de `size` (el alto de
+ * fila, el texto y los controles). `compact` le resta 4px a la fila (2px a la cabecera) y
+ * `comfortable` le suma 8px (4px): con `md`, filas de 38px o de 50px. Ningún modo tiene alto fijo.
+ */
 export type MimiTableDensity = 'compact' | 'comfortable';
 
 /** Contexto de las plantillas de celda: `let-row let-value="value" let-density="density"`. */
@@ -252,6 +256,9 @@ const ICON = {
 
 const HOST_CLASSES = cn(
   'group/data-table relative flex min-w-0 flex-col font-sans text-card-foreground',
+  // P1: lo que la densidad suma (o resta) a la base del tamaño; la cabecera, la mitad.
+  '[--mimi-table-density-shift:var(--mimi-table-density-compact,-4px)]',
+  'data-[density=comfortable]:[--mimi-table-density-shift:var(--mimi-table-density-comfortable,8px)]',
   'rounded-[var(--mimi-radius-card)] border border-border bg-[color:var(--mimi-table-bg,var(--mimi-card))]',
   'shadow-[shadow:var(--mimi-shadow-card)]',
 );
@@ -259,15 +266,18 @@ const HOST_CLASSES = cn(
 const TOOLBAR_CLASSES =
   'flex min-h-[var(--mimi-table-toolbar-height,56px)] flex-wrap items-center gap-2.5 border-b border-border py-2.5 ps-4 pe-3';
 
-/** Celda y encabezado: los de la capa base (`mimiTd`, `mimiTh`; R.20), más la densidad. */
+/**
+ * Celda y encabezado: los de la capa base (`mimiTd`, `mimiTh`; R.20), con el alto del tamaño
+ * (`--mimi-table-row-h`, de la escala del tema) más el desplazamiento de la densidad.
+ */
 const CELL_CLASSES = cn(
   MIMI_TABLE_CELL,
-  'group-data-[density=comfortable]/data-table:h-[var(--mimi-table-row-height-comfortable,60px)]',
+  'h-[calc(var(--mimi-table-row-h,var(--mimi-table-row-height,42px))+var(--mimi-table-density-shift,0px))]',
 );
 
 const HEAD_CLASSES = cn(
   MIMI_TABLE_HEAD,
-  'group-data-[density=comfortable]/data-table:h-[var(--mimi-table-head-height-comfortable,44px)]',
+  'h-[calc(var(--mimi-table-head-h,var(--mimi-table-head-height,38px))+var(--mimi-table-density-shift,0px)/2)]',
 );
 
 /**
@@ -1119,7 +1129,7 @@ export class MimiDataTable<T = any> {
 
   protected readonly tableClasses = computed(() =>
     cn(
-      'w-full min-w-max border-separate border-spacing-0 text-[length:var(--mimi-table-font-size,0.8125rem)] tabular-nums group-data-[density=comfortable]/data-table:text-[length:var(--mimi-table-font-size-comfortable,0.875rem)]',
+      'w-full min-w-max border-separate border-spacing-0 text-[length:var(--mimi-table-text,var(--mimi-table-font-size,0.8125rem))] tabular-nums',
       this.stacked() && cn(MIMI_TABLE_STACK.table, 'max-sm:min-w-0 max-sm:p-3'),
     ),
   );

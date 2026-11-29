@@ -318,10 +318,16 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
   it('densidad: el grupo de la barra cambia el modelo, la plantilla y los tokens', async () => {
     const { table, host, fixture } = await setup();
     const td = table.querySelector('tbody td')!;
-    expect(td.className).toContain('h-[var(--mimi-table-row-h,var(--mimi-table-row-height,42px))]');
+    // P1: un solo alto, la base del tamaño más el desplazamiento de la densidad (sin alto fijo).
     expect(td.className).toContain(
-      'group-data-[density=comfortable]/data-table:h-[var(--mimi-table-row-height-comfortable,60px)]',
+      'h-[calc(var(--mimi-table-row-h,var(--mimi-table-row-height,42px))+var(--mimi-table-density-shift,0px))]',
     );
+    expect(td.className).not.toContain('h-[var(--mimi-table-row-h');
+    expect(td.className).not.toContain('comfortable');
+    expect(table.className).toContain(
+      'data-[density=comfortable]:[--mimi-table-density-shift:var(--mimi-table-density-comfortable,8px)]',
+    );
+    expect(table.querySelector('table')!.className).not.toContain('comfortable');
     const comfortable = table.querySelector<HTMLButtonElement>(
       '[data-slot="density"] [aria-label="Comfortable"]',
     )!;
