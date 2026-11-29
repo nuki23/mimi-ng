@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, reflectComponentType, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { disabled, form, FormField, required } from '@angular/forms/signals';
@@ -42,6 +42,9 @@ class Host {
   });
   model = '';
 }
+
+const reflectComponentInputs = (type: typeof MimiInputOtp) =>
+  reflectComponentType(type)!.inputs.map((i) => i.templateName);
 
 const settle = async (fixture: { whenStable(): Promise<unknown> }) => {
   for (let i = 0; i < 2; i++) {
@@ -152,6 +155,35 @@ describe('MimiInputOtp', () => {
     );
     expect(reactive.className).toContain('data-[invalid]:animate-[mimi-shake_.4s]');
     expect(reactive.className).toContain('motion-reduce:data-[invalid]:animate-none');
+  });
+
+  it('P2 (29/11/2026): `success` es un estado booleano, como `invalid` (sin `tone`); el error gana', async () => {
+    @Component({
+      imports: [MimiInputOtp],
+      template: `<mimi-input-otp aria-label="Código" success [invalid]="bad()" [touched]="true" />`,
+    })
+    class Attr {
+      readonly bad = signal(false);
+    }
+    const fixture = TestBed.createComponent(Attr);
+    await settle(fixture);
+    const otp = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(
+      'mimi-input-otp',
+    )!;
+    const boxes = () => Array.from(otp.querySelectorAll<HTMLElement>('[data-slot="box"]'));
+    // El atributo solo (`success`, sin valor), como `invalid` o `disabled`.
+    expect(otp.hasAttribute('data-success')).toBe(true);
+    expect(boxes().every((b) => b.className.includes('border-success'))).toBe(true);
+    // No hay `tone`: el color no se elige, sale del estado del valor.
+    expect(reflectComponentInputs(MimiInputOtp)).not.toContain('tone');
+    expect(reflectComponentInputs(MimiInputOtp)).toEqual(
+      expect.arrayContaining(['success', 'invalid']),
+    );
+    // Con el código inválido (y tocado), manda el error, como en un campo.
+    fixture.componentInstance.bad.set(true);
+    await settle(fixture);
+    expect(otp.hasAttribute('data-invalid')).toBe(true);
+    expect(boxes().some((b) => b.className.includes('border-success'))).toBe(false);
   });
 
   it('longitud, sin separador y alfanumérico', async () => {
