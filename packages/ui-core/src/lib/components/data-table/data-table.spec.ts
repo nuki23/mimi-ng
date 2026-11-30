@@ -338,6 +338,13 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
     expect(table.querySelector('[data-test="status"]')!.textContent).toBe('active·1·comfortable');
   });
 
+  it('P4: el pie le pasa size="sm" a Pagination (que sin él sería md)', async () => {
+    const { table } = await setup();
+    const pagination = table.querySelector<HTMLElement>('[data-slot="footer"] mimi-pagination')!;
+    expect(pagination.getAttribute('data-size')).toBe('sm');
+    expect(pagination.classList).toContain('p-[3px]');
+  });
+
   it('M.24: la barra, el pie y el botón de orden con propiedades lógicas (RTL)', async () => {
     const { table } = await setup();
     const classes = (selector: string) => table.querySelector(selector)!.className.split(/\s+/);

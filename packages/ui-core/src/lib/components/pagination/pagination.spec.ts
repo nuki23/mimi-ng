@@ -1,13 +1,18 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import {
-  type MimiPaginationEvent,
-  MimiPagination,
-  type MimiPaginationSize,
-  type MimiPaginationVariant,
-} from './pagination';
+import { type MimiSize, MimiSizeScope } from '@/components/ui/utils/size';
+import { type MimiPaginationEvent, MimiPagination, type MimiPaginationVariant } from './pagination';
 import { MIMI_PAGINATION_TEXT_ES, provideMimiPaginationText } from './pagination-texts';
+
+@Component({
+  imports: [MimiPagination, MimiSizeScope],
+  template: `
+    <mimi-pagination data-test="alone" [total]="50" />
+    <div mimiSize="lg"><mimi-pagination data-test="scoped" [total]="50" /></div>
+  `,
+})
+class Inherit {}
 
 @Component({
   imports: [MimiPagination],
@@ -32,7 +37,7 @@ class Host {
   readonly pageSize = signal(10);
   readonly total = signal(120);
   readonly options = signal<number[]>([]);
-  readonly size = signal<MimiPaginationSize>('sm');
+  readonly size = signal<MimiSize>('sm');
   readonly variant = signal<MimiPaginationVariant>('inline');
   readonly off = signal(false);
   readonly extra = signal('');
@@ -345,5 +350,20 @@ describe('MimiPagination', { timeout: 20_000 }, () => {
     h.size.set('lg');
     await settle(fixture);
     expect(nav.dataset['size']).toBe('lg');
+  });
+
+  it('P4: sin size es md (MimiSized, como el resto) y hereda el de un [mimiSize] de arriba', async () => {
+    const fixture = TestBed.createComponent(Inherit);
+    await settle(fixture);
+    const nav = (name: string) =>
+      (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(`[data-test="${name}"]`)!;
+    // Sin size propio no escribe data-size: la escala llega por la cascada (md en :root).
+    expect(nav('alone').hasAttribute('data-size')).toBe(false);
+    expect(nav('alone').classList).toContain('p-[4px]');
+    expect(nav('alone').querySelector('input')!.classList).toContain(
+      'w-[var(--mimi-pagination-input-width,52px)]',
+    );
+    // Dentro de mimiSize="lg", el tamaño del contenedor.
+    expect(nav('scoped').classList).toContain('p-[5px]');
   });
 });

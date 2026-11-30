@@ -1,12 +1,19 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import {
-  MimiProgress,
-  type MimiProgressShape,
-  type MimiProgressSize,
-  type MimiProgressTone,
-} from './progress';
+import { type MimiSize, MimiSizeScope } from '@/components/ui/utils/size';
+import { MimiProgress, type MimiProgressShape, type MimiProgressTone } from './progress';
+
+@Component({
+  imports: [MimiProgress, MimiSizeScope],
+  template: `
+    <mimi-progress data-test="alone" aria-label="Uno" shape="circle" [value]="10" />
+    <div mimiSize="sm">
+      <mimi-progress data-test="scoped" aria-label="Dos" shape="circle" [value]="10" />
+    </div>
+  `,
+})
+class Inherit {}
 
 @Component({
   imports: [MimiProgress],
@@ -27,7 +34,7 @@ class Host {
   readonly max = signal(100);
   readonly tone = signal<MimiProgressTone>('primary');
   readonly shape = signal<MimiProgressShape>('bar');
-  readonly size = signal<MimiProgressSize>('md');
+  readonly size = signal<MimiSize>('md');
   readonly extra = signal('');
 }
 
@@ -121,6 +128,16 @@ describe('MimiProgress', () => {
     expect(el().className).toContain('size-11');
     expect(el().textContent!.trim()).toBe('64');
     expect(fill().getAttribute('class')).toContain('[stroke-width:4]');
+  });
+
+  it('P4: sin size es md (MimiSized, como el resto) y hereda el de un [mimiSize] de arriba', async () => {
+    const fixture = TestBed.createComponent(Inherit);
+    await fixture.whenStable();
+    const get = (name: string) =>
+      (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(`[data-test="${name}"]`)!;
+    expect(get('alone').hasAttribute('data-size')).toBe(false);
+    expect(get('alone').className).toContain('size-[var(--mimi-progress-circle-size,76px)]');
+    expect(get('scoped').className).toContain('size-11');
   });
 
   it('círculo indeterminado: arco de 28 que gira, sin texto', async () => {

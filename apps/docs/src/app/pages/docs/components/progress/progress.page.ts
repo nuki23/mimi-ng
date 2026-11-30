@@ -146,7 +146,8 @@ export const PROGRESS_PAGE: DocPage = {
         name: 'size',
         type: "'sm' | 'md' | 'lg'",
         default: "'md'",
-        description: 'Círculo: 44, 76 o 96 px. Barra: 4, 8 o 12 px de alto.',
+        description:
+          'Círculo: 44, 76 o 96 px. Barra: 4, 8 o 12 px. Sin él, el de un `[mimiSize]` de arriba.',
       },
       {
         name: 'class',

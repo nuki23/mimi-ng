@@ -69,7 +69,7 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   {
     component: 'Pagination, Progress',
     changes:
-      'Pagination: botón 32 / 40 / 48 px e ícono 16 / 18 / 20 px (es `sm` por defecto). Progress: barra de 4 / 8 / 12 px y círculo de 44 / 76 / 96 px.',
+      'Pagination: botón 32 / 40 / 48 px e ícono 16 / 18 / 20 px (en el pie de Data Table, `sm`). Progress: barra de 4 / 8 / 12 px y círculo de 44 / 76 / 96 px.',
   },
   {
     component: 'Toast',

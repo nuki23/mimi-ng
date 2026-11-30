@@ -30,7 +30,7 @@ El inventario se escribió **antes de cambiar nada**, con cada inconsistencia ma
 - Límites: `min` y `max` cuando son del tipo del valor (Number Input y Slider: lo exige `FormValueControl`, y Signal Forms los escribe desde `min()`/`max()` del esquema); en las fechas, `minDate` y `maxDate`, también en Date Picker y Calendar (C2).
 - Paneles: `presentation` (`auto`, `popover`, `sheet`, `fullscreen`) y `sheetTitle` (el título de la hoja; por defecto, el `aria-label`) en todos los que se abren en una hoja en el teléfono (C9); `side` y `align` donde el panel se puede colocar.
 - Una directiva que agrega comportamiento a otro elemento lleva su prefijo en todas las entradas (`mimiTooltipSide`, `mimiBlockMessage`); una que es el componente de su elemento, no (`variant`, `size`, `align`) (C7).
-- `size` es siempre `MimiSize` (`sm`, `md`, `lg`) con `MimiSized`, salvo las escalas propias anotadas (Avatar; P4).
+- `size` es siempre `MimiSize` (`sm`, `md`, `lg`) con `MimiSized`, salvo la escala propia de Avatar (Pagination y Progress también desde P4).
 
 **Salidas**
 
@@ -77,7 +77,7 @@ El inventario se escribió **antes de cambiar nada**, con cada inconsistencia ma
 | P1  | Data Table: `density` y `size` (1.0-8)                                                                                                                                                   | (a) unir en `size` y quitar `density`; (b) los dos, documentados como ejes distintos.                                                        | **Decidido por el usuario (29/11/2026): (b), sin pisarse.** `size` fija la base (texto, controles y alto de fila) y `density` solo ajusta el relleno vertical sobre ella (`compact` −4 px, `comfortable` +8 px; la cabecera, la mitad); ningún modo con alto fijo. Aplicado (spec 13, Data Table). **RUPTURA** (los tres tokens `*-comfortable`). |
 | P2  | Input OTP: `success` (booleano) frente a `tone`                                                                                                                                          | (a) `tone="success"`; (b) `success`, como `invalid`.                                                                                         | **Decidido por el usuario (29/11/2026): (b).** Es un estado del valor (el código se comprobó), como `invalid`, no un color que se elige; `tone` es el color de Button, Badge, Progress y Menu. Sin cambio de código; lo fija una prueba (`input-otp.spec.ts`, «P2»).                                                                              |
 | P3  | Nombres de eventos fuera de la regla: `datePick` (Calendar, en vez de `pick`) y los participios (`closed`, `selected`, `rejected`, `reordered`, `moved`)                                 | (a) renombrarlos a la regla estricta del presente; (b) dejarlos, con la regla del participio de arriba.                                      | **Decidido por el usuario (29/11/2026): (b), sin excepciones.** Se quedan los participios, y `datePick` de Calendar pasa a la misma regla que las demás listas: `selected`. **RUPTURA** (CHANGELOG).                                                                                                                                              |
-| P4  | Pagination y Progress con `size` propio (`MimiPaginationSize`, `MimiProgressSize`, los dos `sm \| md \| lg`), sin heredar `mimiSize`                                                     | (a) `MimiSized` como el resto (heredan el tamaño de un `[mimiSize]` de arriba; Pagination pasaría de `sm` a `md` por defecto); (b) dejarlos. | **(a)** para Progress (mismo valor por defecto, `md`); **(b)** para Pagination (su `sm` por defecto es una decisión de diseño).                                                                                                                                                                                                                   |
+| P4  | Pagination y Progress con `size` propio (`MimiPaginationSize`, `MimiProgressSize`, los dos `sm \| md \| lg`), sin heredar `mimiSize`                                                     | (a) `MimiSized` como el resto (heredan el tamaño de un `[mimiSize]` de arriba; Pagination pasaría de `sm` a `md` por defecto); (b) dejarlos. | **Decidido por el usuario (29/11/2026): (a) para los dos.** Heredan el tamaño con `MimiSized` como el resto (`MimiPaginationSize` y `MimiProgressSize` se quitan: `MimiSize`); Pagination pasa a `md` por defecto, y donde deba ser pequeña (el pie de Data Table) ese componente le pasa `size="sm"`. **RUPTURA** (CHANGELOG).                   |
 | P5  | Variables con abreviatura: `--mimi-btn-*`, `--mimi-upload-*` y `--mimi-dropzone*` (File Upload), `--mimi-number-*`, `--mimi-tags-*`, `--mimi-cal-*` y `--mimi-date-*`, `--mimi-toggle-*` | (a) renombrarlas al nombre del componente; (b) dejarlas.                                                                                     | **(b)**: renombrar una variable CSS no da error en el proyecto del usuario (su valor deja de aplicarse sin aviso), y el preset ya las agrupa con el nombre del componente.                                                                                                                                                                        |
 | P6  | `buttonVariants` y los demás `cva` (C5) son el nombre que conoce quien viene de shadcn/ui                                                                                                | (a) `mimiButtonVariants` (aplicado); (b) volver a `buttonVariants` como excepción.                                                           | **(a)**, la regla sin excepciones; se aplicó. Si el usuario prefiere (b), son seis nombres.                                                                                                                                                                                                                                                       |
 
@@ -393,11 +393,11 @@ Por componente (la carpeta de `packages/ui-core/src/lib/components/`, más `util
 
 | Pieza            | Selector          | Entradas                                                                                                             | Salidas    |
 | ---------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- |
-| `MimiPagination` | `mimi-pagination` | `[(page)]`, `[(pageSize)]`, `total`*, `pageSizeOptions`, `size` ⚠P4, `variant`, comunes: disabled, aria-label, class | `paginate` |
+| `MimiPagination` | `mimi-pagination` | `[(page)]`, `[(pageSize)]`, `total`*, `pageSizeOptions`, `size` ✔P4, `variant`, comunes: disabled, aria-label, class | `paginate` |
 
 - **Textos** `MimiPaginationText`: label, previous, next, page, pageSize, pageSizeOption, outOfRange, announce.
 - **Variables propias** (`--mimi-…`): pagination-bg, pagination-blur, pagination-border, pagination-error, pagination-input-width, pagination-item-size, pagination-shadow.
-- **Exports** (`index.ts`): `MIMI_PAGINATION_TEXT`, `MIMI_PAGINATION_TEXT_EN`, `MIMI_PAGINATION_TEXT_ES`, `MimiPagination`, `MimiPaginationEvent`, `MimiPaginationImports`, `MimiPaginationSize` ⚠P4, `MimiPaginationText`, `MimiPaginationVariant`, `provideMimiPaginationText`.
+- **Exports** (`index.ts`): `MIMI_PAGINATION_TEXT`, `MIMI_PAGINATION_TEXT_EN`, `MIMI_PAGINATION_TEXT_ES`, `MimiPagination`, `MimiPaginationEvent`, `MimiPaginationImports`, `MimiPaginationText`, `MimiPaginationVariant`, `provideMimiPaginationText`.
 
 ### password
 
@@ -427,11 +427,11 @@ Por componente (la carpeta de `packages/ui-core/src/lib/components/`, más `util
 
 | Pieza          | Selector        | Entradas                                                                                 | Salidas |
 | -------------- | --------------- | ---------------------------------------------------------------------------------------- | ------- |
-| `MimiProgress` | `mimi-progress` | `value`, `max`, `tone`, `shape`, `size` ⚠P4, comunes: aria-label, aria-labelledby, class | —       |
+| `MimiProgress` | `mimi-progress` | `value`, `max`, `tone`, `shape`, `size` ✔P4, comunes: aria-label, aria-labelledby, class | —       |
 
 - Sin textos propios (el nombre lo pone el usuario; el porcentaje es un número).
 - **Variables propias** (`--mimi-…`): progress-circle-size, progress-circle-width, progress-fill, progress-height, progress-track.
-- **Exports** (`index.ts`): `MimiProgress`, `MimiProgressShape`, `MimiProgressSize` ⚠P4, `MimiProgressTone`.
+- **Exports** (`index.ts`): `MimiProgress`, `MimiProgressShape`, `MimiProgressTone`.
 
 ### select
 

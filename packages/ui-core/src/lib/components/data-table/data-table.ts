@@ -943,8 +943,9 @@ interface ColumnView<T> {
         class="flex flex-wrap items-center justify-between gap-3 border-t border-border py-3 ps-4 pe-3 text-[0.8125rem] text-muted-foreground tabular-nums"
       >
         <span data-slot="range">{{ rangeText() }}</span>
-        <!-- En el teléfono, compacta: sin «filas por página». -->
+        <!-- En el teléfono, compacta: sin «filas por página». Pequeña en el pie (P4). -->
         <mimi-pagination
+          size="sm"
           [total]="count()"
           [pageSizeOptions]="phone() ? noSizes : pageSizeOptions()"
           [(page)]="page"
