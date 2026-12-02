@@ -103,8 +103,11 @@ describe('ng g mimi: aviso de nombres viejos al actualizar (P5)', () => {
       const { run, tree, warnings, logs } = await installedOld();
       tree.create(`/${APP}/hero.css`, USER_CSS.join('\n'));
       tree.create(`/${APP}/pages/day/day.html`, USER_PAGE);
+      // Una copia vieja que no se actualiza (por ejemplo, un componente que modificaste).
+      tree.create(`/${APP}/components/ui/old/old.ts`, "const h = 'var(--mimi-toggle-h)';\n");
       // Lo de node_modules y .mimi no es del usuario.
       tree.create('/node_modules/x/x.css', '--mimi-btn-height: 1px;');
+      tree.create('/.mimi/base/old/old.ts', "const h = 'var(--mimi-toggle-h)';\n");
       const result = await run('mimi', { components: ['badge'] }, tree);
 
       expect(logs.map((l) => l.message)).toContain(
@@ -115,6 +118,7 @@ describe('ng g mimi: aviso de nombres viejos al actualizar (P5)', () => {
         'Tu proyecto usa nombres de Mimi que cambiaron en la 0.9.0 y que no dan error ' +
           '(una variable CSS vieja deja de aplicarse; una salida vieja deja de llamarse). ' +
           'No se cambió nada en tus archivos; cámbialos tú:\n' +
+          `  ${APP}/components/ui/old/old.ts:1  --mimi-toggle-h → --mimi-toggle-group-h\n` +
           `  ${APP}/hero.css:2  --mimi-btn-height → --mimi-button-height\n` +
           `  ${APP}/hero.css:3  --mimi-date-range → --mimi-calendar-range\n` +
           `  ${APP}/pages/day/day.html:1  (datePick) → (selected)`,

@@ -97,8 +97,8 @@ export function renamedIn(text: string): Omit<RenamedUse, 'file'>[] {
 }
 
 /**
- * Los usos de nombres viejos en el proyecto, fuera de `skip` (las copias de los componentes de
- * Mimi, que actualiza la CLI o avisa de que no pudo) y de `node_modules`, `dist`, `.mimi`…
+ * Los usos de nombres viejos en el proyecto, fuera de `skip` y de `node_modules`, `dist`,
+ * `.mimi`… (las copias originales de `.mimi/base/` son de Mimi, no del usuario).
  */
 export function findRenamed(tree: Tree, skip: readonly string[]): RenamedUse[] {
   const skipped = skip.map((dir) => `/${dir.replace(/^\/+|\/+$/g, '')}`);
@@ -116,7 +116,8 @@ export function findRenamed(tree: Tree, skip: readonly string[]): RenamedUse[] {
     }
   };
   visit(tree.getDir('/'));
-  return found;
+  // Por archivo y línea: el mismo orden en cualquier sistema de archivos.
+  return found.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line));
 }
 
 /** Hasta cuántas líneas se listan (el resto se cuenta). */

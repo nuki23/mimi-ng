@@ -30,7 +30,7 @@ Se completa en la puerta de la 0.9.0 (1.0-P9). Antes de la 1.0.0 las rupturas es
 
 ### CLI
 
-- **Aviso de nombres viejos al actualizar (P5):** cuando `ng g mimi` actualiza algo, busca en tu CSS y tus plantillas (fuera de la carpeta de los componentes) las variables CSS que cambiaron de nombre y `(datePick)`, que no dan error, y avisa con el archivo, la línea y el nombre nuevo. No cambia tus archivos.
+- **Aviso de nombres viejos al actualizar (P5):** cuando `ng g mimi` actualiza algo, busca en tu CSS y tus plantillas (también en tus copias de componentes que no se pudieron actualizar) las variables CSS que cambiaron de nombre y `(datePick)`, que no dan error, y avisa con el archivo, la línea y el nombre nuevo. No cambia tus archivos.
 - **Todo o nada también al agregar (M.8):** si un componente o un Block que pides no se puede escribir (por ejemplo, `ng g mimi dashboard-01` con tu Button de una versión anterior modificado), la CLI ya no copia a medias lo que solo él necesitaba (Avatar, Badge, Card, Sheet, Table…), ni sus paquetes de npm ni sus `@import`; avisa de cada uno. Lo que ya tenías se sigue actualizando, y lo que pides aparte se agrega. **Cómo actualizar:** nada; si contabas con que se copiaran, pídelos por su nombre (`ng g mimi dashboard-01 avatar`).
 
 ### Nuevo

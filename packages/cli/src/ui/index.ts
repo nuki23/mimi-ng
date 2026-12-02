@@ -824,8 +824,10 @@ function summary(plan: Plan, report: FileReport): Rule {
     }
     for (const message of staleCopyMessages(report, itemOf, registry.version)) log.warn(message);
     // P5: al actualizar, los nombres viejos en el CSS y las plantillas del usuario (solo avisa).
+    // También en la carpeta de los componentes: lo que se actualizó ya lleva los nombres nuevos, y
+    // una copia que no se pudo actualizar (la modificaste) es justo la que hay que revisar.
     if (report.updated.length > 0 || report.blocked.some((b) => b.installed)) {
-      const renamed = renamedMessage(findRenamed(tree, [plan.componentsDir]));
+      const renamed = renamedMessage(findRenamed(tree, []));
       if (renamed) log.warn(renamed);
     }
     // Una página nueva se enruta con la línea exacta (B.11-e); la CLI no edita app.routes.ts.
