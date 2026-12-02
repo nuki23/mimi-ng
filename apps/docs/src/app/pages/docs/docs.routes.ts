@@ -37,6 +37,32 @@ export const DOCS_ROUTES: Routes = [
     title: 'Tema · Mimi',
     loadComponent: () => import('./theme/theme-page').then((m) => m.ThemePage),
   },
+  // Guías de «Primeros pasos» con la plantilla de guías (guide-page/; tanda 3 de la 0.9.0).
+  {
+    path: 'customization',
+    title: 'Personalización · Mimi',
+    loadComponent: () => import('./guides/customization-page').then((m) => m.CustomizationPage),
+  },
+  {
+    path: 'icons',
+    title: 'Iconos · Mimi',
+    loadComponent: () => import('./guides/icons-page').then((m) => m.IconsPage),
+  },
+  {
+    path: 'accessibility',
+    title: 'Accesibilidad · Mimi',
+    loadComponent: () => import('./guides/accessibility-page').then((m) => m.AccessibilityPage),
+  },
+  {
+    path: 'compatibility',
+    title: 'Compatibilidad · Mimi',
+    loadComponent: () => import('./guides/compatibility-page').then((m) => m.CompatibilityPage),
+  },
+  {
+    path: 'migration',
+    title: 'Migrar desde PrimeNG / NG-ZORRO · Mimi',
+    loadComponent: () => import('./guides/migration-page').then((m) => m.MigrationPage),
+  },
   {
     path: 'components/button',
     title: 'Button · Mimi',

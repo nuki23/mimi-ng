@@ -100,6 +100,18 @@
     }
   </div>
 
+  <h2 id="guides" class="mt-7 border-b pb-2.5 text-2xl font-bold tracking-[-0.02em]">Guías</h2>
+  <ul class="flex list-disc flex-col gap-1.5 pl-5 text-pretty" data-test="guides">
+    @for (guide of guides; track guide.path) {
+      <li>
+        <a class="font-medium underline underline-offset-4" [routerLink]="guide.path">{{
+          guide.title
+        }}</a
+        >: {{ guide.what }}
+      </li>
+    }
+  </ul>
+
   <h2 id="why-mimi" class="mt-7 border-b pb-2.5 text-2xl font-bold tracking-[-0.02em]">
     Por qué "Mimi"
   </h2>

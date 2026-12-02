@@ -10,6 +10,31 @@ import { LucideChevronRight } from '@lucide/angular';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IntroductionPage {
+  /** Las guías de «Primeros pasos» (tanda 3 de la 0.9.0); la prueba comprueba que están todas. */
+  protected readonly guides = [
+    {
+      path: '/docs/customization',
+      title: 'Personalización',
+      what: 'el preset, las variables CSS, los tamaños, el modo oscuro y class.',
+    },
+    { path: '/docs/icons', title: 'Iconos', what: 'tus íconos dentro de los componentes.' },
+    {
+      path: '/docs/accessibility',
+      title: 'Accesibilidad',
+      what: 'qué cumple Mimi, cómo se comprueba y sus límites.',
+    },
+    {
+      path: '/docs/compatibility',
+      title: 'Compatibilidad',
+      what: 'versiones de Angular, Tailwind y Node, navegadores y lectores de pantalla.',
+    },
+    {
+      path: '/docs/migration',
+      title: 'Migrar desde PrimeNG / NG-ZORRO',
+      what: 'equivalencias de componentes y de API.',
+    },
+  ];
+
   protected readonly steps = [
     {
       n: 1,

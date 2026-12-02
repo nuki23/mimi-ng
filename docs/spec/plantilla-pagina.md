@@ -100,3 +100,14 @@ export class ButtonPage {
 ## Excepciones aprobadas
 
 Ninguna.
+
+## Guías (plantilla de guías)
+
+Tanda 3 de la 0.9.0 (02/12/2026, modo autónomo). Las páginas de «Primeros pasos» que no son de un componente (Personalización, Iconos, Accesibilidad, Compatibilidad y Migrar desde PrimeNG / NG-ZORRO) usan la **plantilla de guías**, la misma idea que la de componentes: una configuración, no HTML.
+
+- **Piezas** (`apps/docs/src/app/guide-page/`): `guide-page.types.ts` (`GuidePage`, `GuideSection`, `GuideBlock`, `GUIDE_LIMITS`), `guide-page.rules.ts` (`validateGuidePage`) y `guide-page.ts` (`<app-guide-page [page]>`: el h1, la frase y un h2 por sección, con su `id`).
+- **Bloques:** párrafo, nota, lista (numerada o no), código, tabla (con `th scope="col"` y `scope="row"`, dentro de una región con nombre que se desplaza) y h3 (`subtitle`). Los textos usan la marca de `<app-doc-text>` (código y enlaces internos); no hay negrita.
+- **Sin ejemplos vivos:** las guías no cargan `components.css` (M.23); los ejemplos son código, y enlazan la página del componente que los muestra.
+- **Límites:** la frase de cabecera, de 12 a 30 palabras; un párrafo o una nota, 90 palabras; un bloque de código, 40 líneas; los `id`, en kebab-case y únicos; los títulos, sin comillas invertidas; nada de «rodeo» ni «decidido por defecto».
+- **Una guía nueva:** `pages/docs/guides/<nombre>.guide.ts` (la configuración), `<nombre>-page.ts` (pinta `<app-guide-page>`), su ruta en `docs.routes.ts`, su ítem `ready` en `docs-nav.ts`, su enlace en «Guías» de Introducción y su registro en `GUIDES` de `guide-page/guide-pages.spec.ts`, que comprueba todo eso y que no quede ninguna página de «Primeros pasos» pendiente.
+- Las páginas de «Primeros pasos» anteriores (Introducción, Instalación, Fundamentos, Tema, Tamaños y Estados) siguen con su HTML propio: tienen partes interactivas o tablas generadas que la plantilla no cubre.

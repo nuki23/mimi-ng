@@ -67,11 +67,11 @@ Primero, porque la CI vigila todo lo demás.
 
 ### Tanda 3: documentación y declaración de accesibilidad
 
-- [ ] **1.0-9** Página «Personalización» (hoy «pendiente» en el menú): el preset, los tokens y la cascada (`--mimi-control-height` → `--mimi-btn-height`), `class` con `cn()`, el tamaño heredado (`mimiSize`), con ejemplos.
-- [ ] **1.0-10** Página «Iconos» (hoy «pendiente»): Lucide por `ng-content`, tamaños con `[&_svg]:size-4`, íconos internos en línea, otros paquetes de íconos.
-- [ ] **5.5** Página «Migrar desde PrimeNG / NG-ZORRO» (hoy «pendiente»; en `plataforma.md`).
-- [ ] **5.13** Tabla de compatibilidad (Angular, Node, navegadores probados en la CI; en `plataforma.md`), con la política de qué versiones de Angular se soportan (decide el usuario; recomendación en la tarea).
-- [ ] **1.0-11** Declaración de accesibilidad (en Fundamentos).
+- [x] **1.0-9** (hecha el 02/12/2026, `/docs/customization` con la plantilla de guías nueva; informe `docs/auto/0.9.0-tanda2-2026-11-26.md`, sesión del 29/11) Página «Personalización» (antes «pendiente» en el menú): el preset, los tokens y la cascada (`--mimi-control-height` → `--mimi-btn-height`), `class` con `cn()`, el tamaño heredado (`mimiSize`), con ejemplos.
+- [x] **1.0-10** (hecha el 02/12/2026, `/docs/icons`) Página «Iconos» (antes «pendiente»): Lucide por `ng-content`, tamaños con `[&_svg]:size-4`, íconos internos en línea, otros paquetes de íconos.
+- [x] **5.5** (hecha el 02/12/2026, `/docs/migration`) Página «Migrar desde PrimeNG / NG-ZORRO» (antes «pendiente»; en `plataforma.md`).
+- [x] **5.13** (hecha el 02/12/2026, `/docs/compatibility`; política de Angular decidida por defecto, pendiente de revisión del usuario) Tabla de compatibilidad (Angular, Node, navegadores probados en la CI; en `plataforma.md`), con la política de qué versiones de Angular se soportan (decide el usuario; recomendación en la tarea).
+- [~] **1.0-11** (a falta de comprobación del usuario, 02/12/2026: `/docs/accessibility`, enlazada desde Fundamentos e Introducción; sale con lo comprobado hasta hoy y se completa con la M.20) Declaración de accesibilidad (en Fundamentos).
   - Depende de: M.15.
   - Objetivo WCAG 2.2 AA; qué se prueba solo (axe en la CI, las pruebas de teclado y ARIA de cada componente, Playwright en tres motores) y qué a mano (NVDA, VoiceOver, teléfonos reales: la M.20), componente por componente, con lo que falta dicho sin rodeos.
   - En la 0.9.0 sale con lo comprobado hasta entonces; se completa en la 0.9.9 con la M.20.

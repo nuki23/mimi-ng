@@ -80,7 +80,7 @@ Los comandos del punto 9 (y los 4 escenarios del punto 5) están en `docs/proces
 
 Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
-Ninguna.
+- 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
 
 (La 0.8.0 se publicó el 23/11/2026; registro en `docs/historial/plan-grupo-4.md`.)
 
@@ -202,13 +202,13 @@ Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están 
 - [ ] 5.1 Schematic `theme` · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.3 Comando `mimi` · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.4 `mimi update` · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.5 Página «Migrar desde PrimeNG / NG-ZORRO» · v0.9.0 (tanda 3) · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
+- [x] 5.5 (hecha el 02/12/2026: `/docs/migration`, plantilla de guías) Página «Migrar desde PrimeNG / NG-ZORRO» · v0.9.0 (tanda 3) · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.6 Documentación en español e inglés · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.8 Buscador ⌘K del showcase · después de la 1.0.0 · — · depende: G3.3 · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.9 Selector ES/EN en el header · después de la 1.0.0 · — · depende: 5.6 · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.10 Navegación superior del header · después de la 1.0.0 · — · depende: 5.2, 5.8 · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.12 GitHub Actions: pruebas de la CLI en proyectos limpios por versión de Angular (la CI de cada PR es la 1.0-5) · v0.9.x · — · depende: 1.0-5 · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.13 Tabla de compatibilidad en la documentación · v0.9.0 (tanda 3) · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
+- [x] 5.13 (hecha el 02/12/2026: `/docs/compatibility`; la política de versiones de Angular, decidida por defecto, pendiente de revisión del usuario) Tabla de compatibilidad en la documentación · v0.9.0 (tanda 3) · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.14 Prerender del showcase · v0.9.x · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.15 Badge interactivo · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.18 Migraciones automáticas con `ng update` (idea, sin detallar; anotada el 16/11/2026) · después de la 1.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
@@ -221,9 +221,9 @@ Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/
 - [x] 1.0-6 Revisión completa de la API pública (lo que queda fijo en la 1.0), con las últimas rupturas (hecha el 26/11/2026: `docs/spec/api-1.0.md` y `api-1.0.spec.ts`; P1 a P6 decididas por el usuario el 29/11/2026 y aplicadas) · v0.9.0 (tanda 2) · L · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-7 Nombres inconsistentes (`success` de Input OTP, `min`/`max` frente a `minDate`/`maxDate`, `mimi-date-range` y `MimiDateRangePicker`, `MIMI_DATE_PICKER_TEXT`); **RUPTURA** (hecha el 26/11/2026: C1 a C9 de `api-1.0.md`; `success`, pendiente de decidir, P2) · v0.9.0 (tanda 2) · M · depende: 1.0-6 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-8 (hecha el 29/11/2026: P1 de `api-1.0.md`, decidido por el usuario: `size` fija la base y `density` solo ajusta el relleno) Data Table: `density` y `size` · v0.9.0 (tanda 2) · S · depende: 1.0-6 · [docs/plan/version-1.0.md](plan/version-1.0.md)
-- [ ] 1.0-9 Página «Personalización» · v0.9.0 (tanda 3) · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
-- [ ] 1.0-10 Página «Iconos» · v0.9.0 (tanda 3) · S · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
-- [ ] 1.0-11 Declaración de accesibilidad (WCAG 2.2 AA: qué se probó, con qué y qué falta) · v0.9.0 (tanda 3; se completa en la 0.9.9 con la M.20) · M · depende: M.15 · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [x] 1.0-9 (hecha el 02/12/2026: `/docs/customization`, plantilla de guías) Página «Personalización» · v0.9.0 (tanda 3) · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [x] 1.0-10 (hecha el 02/12/2026: `/docs/icons`) Página «Iconos» · v0.9.0 (tanda 3) · S · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [~] 1.0-11 (a falta de comprobación del usuario: sale en la 0.9.0 con lo comprobado, `/docs/accessibility`; se completa con la M.20) Declaración de accesibilidad (WCAG 2.2 AA: qué se probó, con qué y qué falta) · v0.9.0 (tanda 3; se completa en la 0.9.9 con la M.20) · M · depende: M.15 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-P9 Puerta de la 0.9.0 · v0.9.0 (tanda 4) · M · depende: 1.0-5 a 1.0-11 y lo de la 0.9.0 en «Mantenimiento», «Plataforma» y «Páginas» · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-12 Arreglos de la M.20 (una subtarea por hallazgo del usuario; sin rupturas, salvo un bloqueante) · v0.9.x · ? · depende: M.20, 1.0-P9 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-13 Revisión final del usuario y la 0.9.9 · v0.9.9 · M · depende: 1.0-12, M.20 · [docs/plan/version-1.0.md](plan/version-1.0.md)

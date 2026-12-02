@@ -1,0 +1,123 @@
+import type { GuidePage } from '../../../guide-page/guide-page.types';
+
+const ISSUE = `Componente y versión de Mimi: Date Picker, 0.9.0
+Navegador y sistema: Firefox 140, Windows 11
+Tecnología de apoyo: NVDA 2025.1 (o teclado solo, zoom al 200 %…)
+Pasos: 1. Tab hasta el botón. 2. Enter. 3. Flecha abajo.
+Qué esperabas: que se anuncie el día.
+Qué pasa: no se anuncia nada.`;
+
+/** Declaración de accesibilidad (1.0-11): qué cumple, cómo se comprueba, límites y contacto. */
+export const ACCESSIBILITY_GUIDE: GuidePage = {
+  name: 'Accesibilidad',
+  lead: 'Qué nivel de accesibilidad busca Mimi, qué se comprueba en cada cambio y qué no, los límites que conocemos y cómo avisar de un problema.',
+  sections: [
+    {
+      id: 'goal',
+      title: 'Objetivo',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'WCAG 2.2, nivel AA, en todos los componentes y Blocks, con los patrones de la WAI-ARIA Authoring Practices Guide (APG) para el teclado y los roles. Esta declaración es de la versión 0.9.0 y se completa antes de la 0.9.9, con las pruebas con lectores de pantalla y teléfonos reales.',
+        },
+        {
+          kind: 'note',
+          text: 'Mimi te da componentes accesibles, pero la accesibilidad de tu app depende también de cómo los uses: los nombres (`aria-label` o una etiqueta), el orden de la página, tus colores y tus textos.',
+        },
+      ],
+    },
+    {
+      id: 'what',
+      title: 'Qué cumple',
+      blocks: [
+        {
+          kind: 'list',
+          items: [
+            'Teclado: todo se usa sin ratón, con las teclas de la APG de cada patrón (flechas, Inicio, Fin, Escape, letras en las listas). El foco nunca se pierde al abrir o cerrar un panel.',
+            'Foco visible: un contorno de 2 px con al menos 3:1 sobre el fondo, solo con el teclado.',
+            'Roles, estados y nombres: cada control tiene su rol (`switch`, `checkbox`, `combobox`, `grid`…), sus estados (`aria-checked`, `aria-expanded`, `aria-invalid`) y un nombre que incluye lo que se ve (2.5.3).',
+            'Contraste: la paleta por defecto cumple 4,5:1 para el texto y 3:1 para bordes y controles, en claro y en oscuro. Si cambias los colores, el contraste es tuyo ([Personalización](/docs/customization)).',
+            'Con el dedo, los controles miden 44 × 44 px (2.5.8 pide 24; se usa el de 2.5.5).',
+            'Movimiento reducido: con `prefers-reduced-motion`, las animaciones se quitan o se cambian por un fundido.',
+            'Formularios: el error se anuncia, se asocia al campo (`aria-describedby`) y no depende solo del color.',
+            'Textos anunciados en inglés y en español, y cambiables (los `provideMimi…Text`).',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'how',
+      title: 'Cómo se comprueba',
+      blocks: [
+        {
+          kind: 'table',
+          table: {
+            label: 'Cómo se comprueba la accesibilidad',
+            columns: ['Qué', 'Cómo', 'Cuándo'],
+            rows: [
+              [
+                'Reglas automáticas',
+                'axe-core en todas las páginas del sitio, con los paneles abiertos, en tres navegadores y dos teléfonos emulados',
+                'En cada cambio (CI)',
+              ],
+              [
+                'Teclado, roles y anuncios',
+                'Pruebas de cada componente: las teclas de la APG, los atributos ARIA y los textos que se anuncian',
+                'En cada cambio (CI)',
+              ],
+              [
+                'Contraste',
+                'Una prueba calcula el contraste de cada pareja de colores del tema, en claro y en oscuro',
+                'En cada cambio (CI)',
+              ],
+              [
+                'Áreas táctiles y pantallas chicas',
+                'Playwright a 360 px: nada se sale de la pantalla y cada control mide 44 px',
+                'En cada cambio (CI)',
+              ],
+              [
+                'Revisión contra la APG',
+                'Componente por componente, leyendo el código y probando en el navegador',
+                'En cada versión',
+              ],
+              [
+                'Lectores de pantalla y teléfonos reales',
+                'NVDA, VoiceOver y TalkBack',
+                'Todavía no: antes de la 0.9.9',
+              ],
+            ],
+          },
+        },
+      ],
+    },
+    {
+      id: 'limitations',
+      title: 'Limitaciones conocidas',
+      blocks: [
+        {
+          kind: 'list',
+          items: [
+            'Ningún componente se probó todavía con un lector de pantalla real: los anuncios están comprobados en el código, no en el oído.',
+            '[Date Picker](/docs/components/date-picker) y [Date Range](/docs/components/date-range): la fecha se elige en el calendario (con el teclado de la APG), no se escribe.',
+            'En el teléfono, un panel flotante no se recoloca cuando el teclado virtual tapa parte de la pantalla; las hojas sí.',
+            '[Color Picker](/docs/components/color-picker): el área son dos sliders (saturación y brillo) en el mismo lugar; con el dedo y un lector, se llega a los dos deslizando.',
+            '[Tree](/docs/components/tree): la descripción (`aria-describedby`) va en el árbol, no en cada elemento.',
+            '[Confirm](/docs/components/confirm) con una acción que falla: el diálogo sigue abierto, pero decir qué falló es de tu app (por ejemplo, con un Toast).',
+            '[Data Table](/docs/components/data-table) es una tabla nativa, no una cuadrícula: las celdas con controles se recorren con Tab.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'report',
+      title: 'Cómo informar de un problema',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'Abre un issue en el repositorio de GitHub de Mimi (`nuki23/mimi-ng`) que empiece por «Accesibilidad:». Un problema que impide usar un componente con teclado o con un lector se trata como un error grave, también después de la 1.0. Ayuda mucho incluir:',
+        },
+        { kind: 'code', code: ISSUE, lang: 'bash', label: 'Plantilla del issue' },
+      ],
+    },
+  ],
+};
