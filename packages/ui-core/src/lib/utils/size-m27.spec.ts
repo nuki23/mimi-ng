@@ -35,12 +35,20 @@ describe('M.27: Input OTP y File Upload en la escala del tema', () => {
   });
 
   it('File Upload: alto mínimo, relleno, ícono y textos por tamaño; md con sus tokens', () => {
-    expect(at('upload-min-h')).toEqual(['136px', 'var(--mimi-upload-height, 176px)', '216px']);
-    expect(at('upload-p')).toEqual(['0.75rem', '1rem', '1.5rem']);
-    expect(at('upload-icon-s')).toEqual(['36px', 'var(--mimi-upload-icon-size, 44px)', '52px']);
-    expect(at('upload-svg')).toEqual(['18px', '22px', '26px']);
-    expect(at('upload-title')).toEqual(['0.8125rem', '0.875rem', '0.9375rem']);
-    expect(at('upload-hint')).toEqual(['0.75rem', '0.78125rem', '0.84375rem']);
+    expect(at('file-upload-min-h')).toEqual([
+      '136px',
+      'var(--mimi-file-upload-height, 176px)',
+      '216px',
+    ]);
+    expect(at('file-upload-p')).toEqual(['0.75rem', '1rem', '1.5rem']);
+    expect(at('file-upload-icon-s')).toEqual([
+      '36px',
+      'var(--mimi-file-upload-icon-size, 44px)',
+      '52px',
+    ]);
+    expect(at('file-upload-svg')).toEqual(['18px', '22px', '26px']);
+    expect(at('file-upload-title')).toEqual(['0.8125rem', '0.875rem', '0.9375rem']);
+    expect(at('file-upload-hint')).toEqual(['0.75rem', '0.78125rem', '0.84375rem']);
   });
 });
 
@@ -97,13 +105,13 @@ describe('M.27: size en Input OTP, File Upload y mimi-color-input', () => {
     expect(el('otp').classList).toContain('gap-[var(--mimi-otp-gap-s,var(--mimi-otp-gap,8px))]');
     const zone = el('upload').querySelector<HTMLElement>('button')!;
     for (const cls of [
-      'min-h-[var(--mimi-upload-min-h,var(--mimi-upload-height,176px))]',
-      'p-[var(--mimi-upload-p,1rem)]',
+      'min-h-[var(--mimi-file-upload-min-h,var(--mimi-file-upload-height,176px))]',
+      'p-[var(--mimi-file-upload-p,1rem)]',
     ]) {
       expect(zone.classList).toContain(cls);
     }
     expect(el('upload').querySelector('[data-slot="title"]')!.classList).toContain(
-      'text-[length:var(--mimi-upload-title,0.875rem)]',
+      'text-[length:var(--mimi-file-upload-title,0.875rem)]',
     );
   });
 

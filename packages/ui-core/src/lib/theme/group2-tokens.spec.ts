@@ -43,13 +43,14 @@ const G2_EXPECTED: Record<string, readonly [light: string, dark: string]> = {
   thumb: ['oklch(1 0 0)', 'oklch(0.985 0 0)'],
   chip: ['var(--mimi-secondary)', 'var(--mimi-secondary)'],
   'chip-foreground': ['var(--mimi-secondary-foreground)', 'var(--mimi-secondary-foreground)'],
-  dropzone: [
+  // `--mimi-dropzone*` hasta la 0.8.0 (P5 de api-1.0.md: el nombre completo del componente).
+  'file-upload-dropzone': [
     'color-mix(in oklab, var(--mimi-muted) 55%, var(--mimi-background))',
     'color-mix(in oklab, var(--mimi-muted) 50%, var(--mimi-background))',
   ],
   // La marca, no `info` (decidido por el usuario el 12/11/2026).
-  'dropzone-active': ['var(--mimi-primary-subtle)', 'var(--mimi-primary-subtle)'],
-  'dropzone-active-border': ['var(--mimi-ring)', 'var(--mimi-ring)'],
+  'file-upload-dropzone-active': ['var(--mimi-primary-subtle)', 'var(--mimi-primary-subtle)'],
+  'file-upload-dropzone-active-border': ['var(--mimi-ring)', 'var(--mimi-ring)'],
   'strength-weak': ['var(--mimi-destructive)', 'var(--mimi-destructive)'],
   'strength-medium': ['var(--mimi-warning)', 'var(--mimi-warning)'],
   'strength-strong': ['var(--mimi-success)', 'var(--mimi-success)'],
@@ -71,9 +72,9 @@ const G2_GLOBALS = [
   'thumb',
   'chip',
   'chip-foreground',
-  'dropzone',
-  'dropzone-active',
-  'dropzone-active-border',
+  'file-upload-dropzone',
+  'file-upload-dropzone-active',
+  'file-upload-dropzone-active-border',
   'strength-weak',
   'strength-medium',
   'strength-strong',

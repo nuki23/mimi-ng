@@ -12,7 +12,8 @@ import {
   viewChild,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
-import { MimiChip, injectMimiChipAnnouncer } from '@/components/ui/chip';
+import { MimiChip } from '@/components/ui/chip';
+import { injectMimiChipAnnouncer } from '@/components/ui/chip/chip';
 import { cn } from '@/components/ui/utils/cn';
 import { fieldBoxStyles } from '@/components/ui/utils/field-styles';
 import { MimiSized } from '@/components/ui/utils/size';
@@ -34,14 +35,14 @@ import { MIMI_TAGS_INPUT_TEXT } from './tags-input-texts';
 const BOX_CLASSES = cn(
   'relative flex w-full min-w-0 cursor-text flex-wrap items-center font-sans text-foreground mimi-transition',
   'min-h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))]',
-  'gap-[var(--mimi-tags-gap,6px)] p-[var(--mimi-tags-padding,5px_10px_5px_6px)]',
+  'gap-[var(--mimi-tags-input-gap,6px)] p-[var(--mimi-tags-input-padding,5px_10px_5px_6px)]',
   // Los estados de todos los campos (utils/field-styles); el límite lleno, encima.
   fieldBoxStyles,
-  'data-[full]:border-[color:var(--mimi-tags-full-border,color-mix(in_oklab,var(--mimi-warning)_70%,var(--mimi-input)))]',
+  'data-[full]:border-[color:var(--mimi-tags-input-full-border,color-mix(in_oklab,var(--mimi-warning)_70%,var(--mimi-input)))]',
 );
 
 const INPUT_CLASSES =
-  'h-7 min-w-[var(--mimi-tags-input-min-width,120px)] flex-1 border-0 bg-transparent px-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
+  'h-7 min-w-[var(--mimi-tags-input-input-min-width,120px)] flex-1 border-0 bg-transparent px-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
 
 /** Por defecto, solo quita los espacios de los lados (decidido por defecto en la G2.6). */
 const trim = (tag: string): string => tag.trim();
@@ -122,6 +123,7 @@ const trim = (tag: string): string => tag.trim();
     '[attr.data-state]': 'tags().length ? "filled" : "empty"',
     '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
+    '[attr.aria-describedby]': 'null',
     '[attr.id]': 'null',
     '(focusout)': 'onFocusOut($event)',
   },
@@ -162,6 +164,8 @@ export class MimiTagsInput implements FormValueControl<string[]>, MimiFieldContr
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   /** Clases de la caja, mezcladas con `cn()` (gana la del usuario). */
   readonly userClass = input('', { alias: 'class' });
 
@@ -181,7 +185,7 @@ export class MimiTagsInput implements FormValueControl<string[]>, MimiFieldContr
    * al menos 3:1 con el fondo de solo lectura, en claro y oscuro.
    */
   protected readonly readonlyChipClasses =
-    'border border-[color:var(--mimi-tags-chip-readonly-border,var(--mimi-muted-foreground))] bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]';
+    'border border-[color:var(--mimi-tags-input-chip-readonly-border,var(--mimi-muted-foreground))] bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]';
   protected readonly controlId = computed(() => this.id() || this.baseId);
   protected readonly messageId = `${this.baseId}-message`;
   protected readonly countId = `${this.baseId}-count`;
@@ -214,8 +218,11 @@ export class MimiTagsInput implements FormValueControl<string[]>, MimiFieldContr
         ? 'text-warning-soft-foreground'
         : 'text-muted-foreground',
   );
+  /** Los ids del usuario delante de los propios (M.16). */
   protected readonly describedBy = computed(() =>
-    this.limit() !== undefined ? `${this.messageId} ${this.countId}` : this.messageId,
+    [this.ariaDescribedby(), this.messageId, this.limit() !== undefined ? this.countId : null]
+      .filter(Boolean)
+      .join(' '),
   );
 
   protected readonly boxClasses = computed(() => cn(BOX_CLASSES, this.userClass()));

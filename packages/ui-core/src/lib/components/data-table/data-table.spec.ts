@@ -318,10 +318,16 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
   it('densidad: el grupo de la barra cambia el modelo, la plantilla y los tokens', async () => {
     const { table, host, fixture } = await setup();
     const td = table.querySelector('tbody td')!;
-    expect(td.className).toContain('h-[var(--mimi-table-row-h,var(--mimi-table-row-height,42px))]');
+    // P1: un solo alto, la base del tamaño más el desplazamiento de la densidad (sin alto fijo).
     expect(td.className).toContain(
-      'group-data-[density=comfortable]/data-table:h-[var(--mimi-table-row-height-comfortable,60px)]',
+      'h-[calc(var(--mimi-table-row-h,var(--mimi-table-row-height,42px))+var(--mimi-table-density-shift,0px))]',
     );
+    expect(td.className).not.toContain('h-[var(--mimi-table-row-h');
+    expect(td.className).not.toContain('comfortable');
+    expect(table.className).toContain(
+      'data-[density=comfortable]:[--mimi-table-density-shift:var(--mimi-table-density-comfortable,8px)]',
+    );
+    expect(table.querySelector('table')!.className).not.toContain('comfortable');
     const comfortable = table.querySelector<HTMLButtonElement>(
       '[data-slot="density"] [aria-label="Comfortable"]',
     )!;
@@ -330,6 +336,42 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
     expect(host.density()).toBe('comfortable');
     expect(table.getAttribute('data-density')).toBe('comfortable');
     expect(table.querySelector('[data-test="status"]')!.textContent).toBe('active·1·comfortable');
+  });
+
+  it('P4: el pie le pasa size="sm" a Pagination (que sin él sería md)', async () => {
+    const { table } = await setup();
+    const pagination = table.querySelector<HTMLElement>('[data-slot="footer"] mimi-pagination')!;
+    expect(pagination.getAttribute('data-size')).toBe('sm');
+    expect(pagination.classList).toContain('p-[3px]');
+  });
+
+  it('revisión de P1: la paginación del pie lleva el nombre de la tabla; las celdas fijas suben con el foco', async () => {
+    const { table } = await setup();
+    const label =
+      table.getAttribute('aria-label') ?? table.querySelector('table')!.getAttribute('aria-label');
+    const pagination = table.querySelector<HTMLElement>('[data-slot="footer"] mimi-pagination')!;
+    expect(pagination.getAttribute('aria-label')).toBe(`Pagination: ${label}`);
+    const select = table.querySelector('tbody td')!;
+    expect(select.className).toContain('focus-within:z-[3]');
+  });
+
+  it('M.24: la barra, el pie y el botón de orden con propiedades lógicas (RTL)', async () => {
+    const { table } = await setup();
+    const classes = (selector: string) => table.querySelector(selector)!.className.split(/\s+/);
+    const physical = /^-?(pl|pr|ml|mr)-/;
+    for (const selector of [
+      '[data-slot="toolbar"]',
+      '[data-slot="footer"]',
+      '[data-slot="sort"]',
+    ]) {
+      expect(
+        classes(selector).filter((c) => physical.test(c)),
+        selector,
+      ).toEqual([]);
+    }
+    expect(classes('[data-slot="toolbar"]')).toEqual(expect.arrayContaining(['ps-4', 'pe-3']));
+    expect(classes('[data-slot="footer"]')).toEqual(expect.arrayContaining(['ps-4', 'pe-3']));
+    expect(classes('[data-slot="sort"]')).toContain('-ms-1.5');
   });
 
   it('columnas fijas: la casilla, el expandir y la primera columna con su left', async () => {

@@ -15,7 +15,7 @@ Una línea por pregunta, con la tarea donde está escrita completa (opciones y r
 
 **(a) Compartidas: se deciden antes de empezar el grupo o la primera tarea que las usa.**
 
-Ninguna abierta. (Playwright como devDependency del repo, para la M.18 y la CI: **decidido por el usuario el 23/11/2026**, `@playwright/test` solo como `devDependency` de la raíz; queda en la 1.0-5, `docs/plan/version-1.0.md`, y en la spec 2.)
+Ninguna abierta. **P1 a P6 de la revisión de la API las decidió el usuario el 29/11/2026** (aplicadas, una por commit; `docs/spec/api-1.0.md`, sección 3). (Playwright como devDependency del repo, para la M.18 y la CI: **decidido por el usuario el 23/11/2026**, `@playwright/test` solo como `devDependency` de la raíz; queda en la 1.0-5, `docs/plan/version-1.0.md`, y en la spec 2.)
 
 **PD-9 la decidió el usuario el 14/11/2026** (opción (a)): `DocPage.tokens` acepta una lista de tablas (la primera, la del componente). Tags Input y Combobox muestran también la del chip; File Upload, la de Progress.
 

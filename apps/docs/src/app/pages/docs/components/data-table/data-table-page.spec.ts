@@ -51,10 +51,18 @@ describe('DataTablePage', () => {
       expect(demo.querySelectorAll('tbody tr').length).toBe(5);
       expect(demo.querySelector('[data-slot="range"]')!.textContent).toBe('1–5 de 7');
       expect(demo.querySelector('[aria-label="Seleccionar Hotel Brisa"]')).not.toBeNull();
-      // size y density, cada uno por su lado.
+      // P1: las seis combinaciones de size y density.
       const tables = Array.from(sizes.querySelectorAll('mimi-data-table'));
-      expect(tables.map((t) => t.getAttribute('data-size'))).toEqual(['sm', 'md', 'lg', null]);
-      expect(tables.at(-1)!.getAttribute('data-density')).toBe('comfortable');
+      expect(
+        tables.map((t) => `${t.getAttribute('data-size')}/${t.getAttribute('data-density')}`),
+      ).toEqual([
+        'sm/compact',
+        'sm/comfortable',
+        'md/compact',
+        'md/comfortable',
+        'lg/compact',
+        'lg/comfortable',
+      ]);
       // Mínima, cargando y vacía.
       expect(states.querySelectorAll('mimi-data-table').length).toBe(3);
       expect(states.querySelector('[data-slot="empty"] [data-slot="empty-action"]')).not.toBeNull();

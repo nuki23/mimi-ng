@@ -17,6 +17,7 @@ import { cva } from 'class-variance-authority';
 import { MimiButton } from '@/components/ui/button';
 import { MimiInput } from '@/components/ui/input';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiSized } from '@/components/ui/utils/size';
 import { MimiPaginationPageSize } from './pagination-page-size';
 import { MIMI_PAGINATION_TEXT } from './pagination-texts';
 
@@ -29,8 +30,6 @@ import { MIMI_PAGINATION_TEXT } from './pagination-texts';
  * `aria-disabled` en los extremos (no `disabled`), para que el foco no se pierda al llegar.
  */
 
-/** `sm` (por defecto, como el diseño), `md` o `lg`; `default` es el nombre viejo de `md`. */
-export type MimiPaginationSize = 'sm' | 'md' | 'lg';
 export type MimiPaginationVariant = 'inline' | 'floating';
 
 /** Lo que emite `paginate`: el estado final de cada acción del usuario. */
@@ -58,7 +57,7 @@ const paginationVariants = cva(
         floating: 'shadow-[shadow:var(--mimi-pagination-shadow,var(--mimi-shadow-popover))]',
       },
     },
-    defaultVariants: { size: 'sm', variant: 'inline' },
+    defaultVariants: { size: 'md', variant: 'inline' },
   },
 );
 
@@ -219,11 +218,12 @@ let warnedSize = false;
       </span>
     }
   `,
+  // P4: el tamaño con `MimiSized`, como el resto (hereda el de un `[mimiSize]` de arriba).
+  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   host: {
     role: 'navigation',
     '[attr.aria-label]': 'ariaLabel() || text.label',
     '[class]': 'classes()',
-    '[attr.data-size]': 'shownSize()',
     '[attr.data-variant]': 'variant()',
     '[attr.data-disabled]': 'disabled() ? "" : null',
   },
@@ -243,12 +243,13 @@ export class MimiPagination {
   /** Tamaños para elegir. Vacío (por defecto), sin selector. */
   readonly pageSizeOptions = input<readonly number[]>([]);
   /**
-   * Tamaño, con la escala del tema: `sm` (por defecto), botones de 32px y 40px de alto en total;
-   * `md`, 40 y 50px; `lg`, 48 y 60px (el total suma el relleno y el borde de la píldora).
+   * Tamaño (`size`, de `MimiSized`), con la escala del tema: `sm`, botones de 32px y 40px de alto
+   * en total; `md` (por defecto, o el de un `[mimiSize]` de arriba), 40 y 50px; `lg`, 48 y 60px
+   * (el total suma el relleno y el borde de la píldora). Hasta la 0.8.0, `sm` por defecto (P4).
    */
-  readonly size = input<MimiPaginationSize>('sm');
-  /** El tamaño de verdad (`sm` si llega vacío). */
-  protected readonly shownSize = computed<MimiPaginationSize>(() => this.size() ?? 'sm');
+  private readonly sized = inject(MimiSized);
+  /** El tamaño de verdad: el propio, el del contenedor `mimiSize` o `md`. */
+  protected readonly shownSize = this.sized.resolved;
   /** `floating` solo cambia la sombra; la posición va en `class`. */
   readonly variant = input<MimiPaginationVariant>('inline');
   /** Todo deshabilitado (por ejemplo, mientras carga), sin sacar el foco de donde esté. */

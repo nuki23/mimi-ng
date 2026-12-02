@@ -1,7 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, reflectComponentType, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MimiCalendar } from './calendar';
-import { MIMI_DATE_PICKER_TEXT_ES, provideMimiDatePickerText } from './calendar-texts';
+import { MIMI_CALENDAR_TEXT_ES, provideMimiCalendarText } from './calendar-texts';
 import {
   MIMI_TODAY,
   type MimiDate,
@@ -22,14 +22,14 @@ import {
     <mimi-calendar
       [(value)]="value"
       [locale]="locale()"
-      [min]="min()"
-      [max]="max()"
+      [minDate]="min()"
+      [maxDate]="max()"
       [isDateDisabled]="weekend"
       [mode]="mode()"
       [rangeStart]="start()"
       [rangeEnd]="end()"
       [class]="extra()"
-      (datePick)="picks.push($event)"
+      (selected)="picks.push($event)"
     />
   `,
 })
@@ -96,7 +96,7 @@ describe('MimiCalendar', { timeout: 20_000 }, () => {
   async function setup() {
     TestBed.configureTestingModule({
       providers: [
-        provideMimiDatePickerText(MIMI_DATE_PICKER_TEXT_ES),
+        provideMimiCalendarText(MIMI_CALENDAR_TEXT_ES),
         { provide: MIMI_TODAY, useValue: () => '2026-09-15' },
       ],
     });
@@ -147,7 +147,7 @@ describe('MimiCalendar', { timeout: 20_000 }, () => {
     const today = cell('2026-09-15');
     expect(today.getAttribute('aria-current')).toBe('date');
     expect(today.className).toContain(
-      'shadow-[shadow:inset_0_0_0_1px_var(--mimi-date-today-ring,var(--mimi-border))]',
+      'shadow-[shadow:inset_0_0_0_1px_var(--mimi-calendar-today-ring,var(--mimi-border))]',
     );
     const weekend = cell('2026-09-26');
     expect(weekend.getAttribute('aria-disabled')).toBe('true');
@@ -161,7 +161,13 @@ describe('MimiCalendar', { timeout: 20_000 }, () => {
     expect(cell('2026-09-01').getAttribute('tabindex')).toBe('-1');
   });
 
-  it('clic elige un día habilitado y emite datePick; en uno no disponible, no', async () => {
+  it('P3: la salida se llama selected (participio, como las demás listas), no datePick', () => {
+    const outputs = reflectComponentType(MimiCalendar)!.outputs.map((o) => o.templateName);
+    expect(outputs).toContain('selected');
+    expect(outputs).not.toContain('datePick');
+  });
+
+  it('clic elige un día habilitado y emite selected; en uno no disponible, no', async () => {
     const { h, fixture, cell } = await setup();
     cell('2026-09-26').click();
     await settle(fixture);
@@ -270,10 +276,10 @@ describe('MimiCalendar', { timeout: 20_000 }, () => {
     expect(cell('2026-09-14').getAttribute('aria-selected')).toBe('true');
     expect(cell('2026-09-18').getAttribute('aria-selected')).toBe('true');
     expect(cell('2026-09-16').getAttribute('aria-selected')).toBe('false');
-    expect(cell('2026-09-16').parentElement!.className).toContain('--mimi-date-range');
+    expect(cell('2026-09-16').parentElement!.className).toContain('--mimi-calendar-range');
     expect(cell('2026-09-14').parentElement!.className).toContain('rounded-s-');
     expect(cell('2026-09-18').parentElement!.className).toContain('rounded-e-');
-    expect(cell('2026-09-20').parentElement!.className).not.toContain('--mimi-date-range');
+    expect(cell('2026-09-20').parentElement!.className).not.toContain('--mimi-calendar-range');
     expect(host.querySelector('button[data-slot="title"]')).toBeNull();
     // El mismo pie que en una fecha (Date Picker y Date Range de la misma familia; 23/11/2026).
     expect(host.querySelector('[data-slot="go-today"]')).not.toBeNull();

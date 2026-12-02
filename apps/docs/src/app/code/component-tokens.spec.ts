@@ -88,7 +88,7 @@ const GLOBALS = new Set([
   '--mimi-tabs-count',
   '--mimi-tabs-index',
   // Derivadas de la escala de tamaños (theme-base.css, `[data-size]`): las resuelve el tema por
-  // tamaño a partir de los tokens públicos (`--mimi-btn-height`, `-sm`, `-lg`…).
+  // tamaño a partir de los tokens públicos (`--mimi-button-height`, `-sm`, `-lg`…).
   // R.8: derivadas por tamaño de Chip, Slider, Toolbar, Menú, Command, Tree, Sortable List, Data
   // Table, Tooltip y Popover.
   '--mimi-chip-h',
@@ -111,10 +111,10 @@ const GLOBALS = new Set([
   '--mimi-tooltip-text',
   '--mimi-tooltip-px',
   '--mimi-popover-w',
-  '--mimi-btn-h',
-  '--mimi-btn-text',
-  '--mimi-btn-gap-s',
-  '--mimi-btn-px-s',
+  '--mimi-button-h',
+  '--mimi-button-text',
+  '--mimi-button-gap-s',
+  '--mimi-button-px-s',
   '--mimi-input-h',
   '--mimi-input-text',
   '--mimi-avatar-s',
@@ -133,8 +133,8 @@ const GLOBALS = new Set([
   '--mimi-tabs-h-u',
   '--mimi-tabs-h-p',
   '--mimi-tabs-text-p',
-  '--mimi-toggle-h',
-  '--mimi-toggle-px',
+  '--mimi-toggle-group-h',
+  '--mimi-toggle-group-px',
   '--mimi-badge-h',
   '--mimi-badge-px-s',
   // Card (R.19).
@@ -155,12 +155,19 @@ const GLOBALS = new Set([
   '--mimi-otp-h',
   '--mimi-otp-text',
   '--mimi-otp-gap-s',
-  '--mimi-upload-min-h',
-  '--mimi-upload-p',
-  '--mimi-upload-icon-s',
-  '--mimi-upload-svg',
-  '--mimi-upload-title',
-  '--mimi-upload-hint',
+  '--mimi-file-upload-min-h',
+  '--mimi-file-upload-p',
+  '--mimi-file-upload-icon-s',
+  '--mimi-file-upload-svg',
+  '--mimi-file-upload-title',
+  '--mimi-file-upload-hint',
+  // Calendar (R.8): la escala por tamaño (hasta P5, --mimi-cal-*, que no tenía el prefijo).
+  '--mimi-calendar-cell',
+  '--mimi-calendar-nav',
+  // Globales del Grupo 2 (G2.0b) de la zona de File Upload (hasta P5, --mimi-dropzone*).
+  '--mimi-file-upload-dropzone',
+  '--mimi-file-upload-dropzone-active',
+  '--mimi-file-upload-dropzone-active-border',
   // Lo mismo en Toggle Group (G2.1).
   '--mimi-toggle-group-count',
   '--mimi-toggle-group-index',
@@ -209,7 +216,7 @@ describe('Variables CSS de cada componente (component-tokens.ts)', () => {
       // Todo lo que usa el código está en la tabla.
       expect([...inCode].filter((name) => !listed.includes(name))).toEqual([]);
       // Todo lo de la tabla existe: en el componente, declarado en el tema (--mimi-badge-radius) o
-      // leído por la escala de tamaños del tema (--mimi-btn-height-sm: `var(--mimi-btn-height-sm, …)`).
+      // leído por la escala de tamaños del tema (--mimi-button-height-sm: `var(--mimi-button-height-sm, …)`).
       expect(
         listed.filter(
           (name) =>

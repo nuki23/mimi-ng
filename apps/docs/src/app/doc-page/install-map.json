@@ -169,7 +169,7 @@
     "packages": ["@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
-  "progress": { "items": [], "packages": [], "css": [] },
+  "progress": { "items": ["utils/size"], "packages": [], "css": [] },
   "select": {
     "items": [
       "option-list",

@@ -3,15 +3,21 @@ import {
   Component,
   DestroyRef,
   Directive,
+  ElementRef,
+  ErrorHandler,
   Injector,
   TemplateRef,
   ViewContainerRef,
+  afterNextRender,
   assertInInjectionContext,
   effect,
   inject,
   input,
+  signal,
   untracked,
+  viewChild,
 } from '@angular/core';
+import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { MimiButton } from '@/components/ui/button';
 import {
   MIMI_DIALOG_DATA,
@@ -58,6 +64,13 @@ export interface MimiConfirmOptions {
   size?: MimiSize;
   /** Clases del panel, mezcladas con `cn()` (gana la del usuario). */
   class?: string;
+  /**
+   * La acción que confirma (M.1), si es asíncrona: con ella, Confirmar muestra «cargando» y el
+   * diálogo espera a que termine (sin cerrar con Escape ni con `closeAll()`, y sin doble envío).
+   * Si termina bien, `confirm()` responde `true`; si falla, el error va al `ErrorHandler`, el
+   * diálogo sigue abierto y el foco vuelve a Confirmar (se puede reintentar o cancelar).
+   */
+  onConfirm?: () => unknown;
 }
 
 /** La función que devuelve `injectMimiConfirm()`. */
@@ -114,6 +127,7 @@ class MimiConfirmIcon {
         variant="outline"
         data-slot="cancel"
         class="h-9 px-3.5"
+        [disabled]="busy()"
         (click)="ref.close(false)"
       >
         {{ options.cancelText ?? text.cancel }}
@@ -121,10 +135,12 @@ class MimiConfirmIcon {
       <button
         mimiBtn
         type="button"
+        #confirmButton
         [tone]="tone"
+        [loading]="busy()"
         data-slot="confirm"
         class="h-9 px-3.5"
-        (click)="ref.close(true)"
+        (click)="confirm()"
       >
         {{ options.confirmText ?? text.confirm }}
       </button>
@@ -137,6 +153,52 @@ class MimiConfirmContent {
   protected readonly options = inject<MimiConfirmOptions>(MIMI_DIALOG_DATA);
   protected readonly ref = inject<MimiDialogRef<boolean>>(MimiDialogRef);
   protected readonly text = inject(MIMI_CONFIRM_TEXT);
+  private readonly announcer = inject(LiveAnnouncer);
+  private readonly errors = inject(ErrorHandler);
+  private readonly injector = inject(Injector);
+  private readonly destroyRef = inject(DestroyRef);
+  // `read`: el botón es un componente (`mimiBtn`); sin esto, la referencia sería la instancia.
+  private readonly confirmButton = viewChild.required('confirmButton', {
+    read: ElementRef<HTMLButtonElement>,
+  });
+
+  /** La acción de `onConfirm` está corriendo (M.1). */
+  protected readonly busy = signal(false);
+  /** Marca síncrona: el `disabled` llega en el render siguiente y dos clics seguidos llegarían. */
+  private pending = false;
+
+  protected async confirm(): Promise<void> {
+    const action = this.options.onConfirm;
+    if (!action) {
+      this.ref.close(true);
+      return;
+    }
+    if (this.pending) return;
+    this.pending = true;
+    // El foco se queda en Confirmar: con `loading` sigue enfocable (no es `disabled`) y lleva
+    // aria-busy. Solo se deshabilita Cancelar, que no tiene el foco. Y se anuncia la carga
+    // (el spinner es decorativo): accesibilidad, H3.
+    void this.announcer.announce(this.text.working, 'polite');
+    this.busy.set(true);
+    this.ref.disableClose.set(true);
+    try {
+      await action();
+      this.ref.disableClose.set(false);
+      this.ref.close(true);
+    } catch (error) {
+      this.errors.handleError(error);
+      this.pending = false;
+      this.busy.set(false);
+      this.ref.disableClose.set(false);
+      // Si el diálogo ya se cerró (una navegación, el componente que preguntó se destruyó), no
+      // queda nada que enfocar: afterNextRender con un injector destruido daría NG0911 (revisor).
+      if (this.destroyRef.destroyed) return;
+      // Después del render que quita el «cargando», el foco vuelve a Confirmar.
+      afterNextRender(() => this.confirmButton().nativeElement.focus(), {
+        injector: this.injector,
+      });
+    }
+  }
 
   protected readonly tone = this.options.tone ?? 'primary';
   protected readonly iconClasses = cn(

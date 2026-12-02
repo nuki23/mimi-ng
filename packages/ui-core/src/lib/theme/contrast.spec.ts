@@ -159,8 +159,8 @@ const CONTRAST_PAIRS: [string, string, string][] = [
   ['marca: texto del botón primario', 'primary-foreground', 'primary'],
   // Globales del Grupo 2 (G2.0b): textos que el diseño pone sobre ellos.
   ['chip (Tags Input, Combobox)', 'chip-foreground', 'chip'],
-  ['zona de arrastre (File Upload)', 'foreground', 'dropzone'],
-  ['zona de arrastre activa', 'info-soft-foreground', 'dropzone-active'],
+  ['zona de arrastre (File Upload)', 'foreground', 'file-upload-dropzone'],
+  ['zona de arrastre activa', 'info-soft-foreground', 'file-upload-dropzone-active'],
   ['banda del rango (Date Range)', 'foreground', 'range'],
   ...(['success', 'warning', 'info', 'destructive'] as const).flatMap(
     (t): [string, string, string][] => {

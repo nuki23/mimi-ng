@@ -45,6 +45,7 @@ import { CLIENTS, STATUS_CLASSES } from './clients';
           Mostrando {{ from() }}–{{ to() }} de {{ clients.length }}
         </span>
         <mimi-pagination
+          size="sm"
           aria-label="Paginación de clientes"
           [(page)]="page"
           [(pageSize)]="pageSize"

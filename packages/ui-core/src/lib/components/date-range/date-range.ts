@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { MimiCalendar } from '@/components/ui/calendar/calendar';
-import { MIMI_DATE_PICKER_TEXT } from '@/components/ui/calendar/calendar-texts';
+import { MIMI_CALENDAR_TEXT } from '@/components/ui/calendar/calendar-texts';
 import {
   type MimiDate,
   type MimiDateRange,
@@ -84,14 +84,14 @@ let nextId = 0;
  * Date Range:
  *
  * ```html
- * <mimi-date-range aria-label="Periodo" [(value)]="periodo" [maxDate]="hoy" [presets]="atajos" />
+ * <mimi-date-range-picker aria-label="Periodo" [(value)]="periodo" [maxDate]="hoy" [presets]="atajos" />
  * ```
  *
  * `value` es `{ start, end }` con fechas ISO (`MimiDateRange`), o `null`. Implementa
  * `FormValueControl`. `class` va al disparador y `panelClass` al panel.
  */
 @Component({
-  selector: 'mimi-date-range',
+  selector: 'mimi-date-range-picker',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   imports: [MimiPopover, MimiPopoverTrigger, MimiPopoverContent, MimiCalendar],
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiDateRangePicker }],
@@ -104,7 +104,7 @@ let nextId = 0;
       [blocked]="readonly()"
       [presentation]="presentation()"
       mobilePresentation="sheet"
-      [sheetTitle]="ariaLabel() || ''"
+      [sheetTitle]="sheetLabel(trigger)"
       (openChange)="onOpenChange($event)"
       aria-label="{{ texts.pickRange }}"
     >
@@ -115,9 +115,8 @@ let nextId = 0;
         [id]="controlId()"
         [class]="classes()"
         [disabled]="disabled()"
-        [attr.aria-label]="ariaLabel() || null"
-        [attr.aria-labelledby]="ariaLabelledby() || null"
-        [attr.aria-describedby]="valueId + ' ' + requiredId"
+        [attr.aria-labelledby]="labelledBy()"
+        [attr.aria-describedby]="userDescribedby() + valueDescriptionId + ' ' + requiredId"
         [attr.aria-invalid]="showInvalid() || null"
         [attr.aria-disabled]="readonly() || null"
         [attr.data-readonly]="readonly() ? '' : null"
@@ -149,8 +148,10 @@ let nextId = 0;
             >{{ label() || placeholder() }}</span
           >
           @if (days(); as days) {
-            <!-- La coma separa la fecha de los días para el lector (el espacio lo da el flex). -->
-            <span class="sr-only">, </span>
+            <!-- La coma separa la fecha de los días para el lector (el espacio lo da el flex).
+                 &ngsp; deja un espacio de verdad en el texto (el flex no lo pinta): sin él, axe
+                 lee «20267 días» como texto visible (label-content-name-mismatch). -->
+            <span class="sr-only">,</span>&ngsp;
             <span data-slot="days" class="shrink-0 text-xs text-muted-foreground">{{ days }}</span>
           }
         </span>
@@ -198,16 +199,21 @@ let nextId = 0;
             [size]="sized.effective()"
             [rangeStart]="shownStart()"
             [rangeEnd]="shownEnd()"
-            [min]="minDate() ?? null"
-            [max]="maxDate() ?? null"
+            [minDate]="minDate() ?? null"
+            [maxDate]="maxDate() ?? null"
             [isDateDisabled]="isDateDisabled()"
             [locale]="lang()"
             [weekStart]="weekStart()"
-            (datePick)="pickDay($event)"
+            (selected)="pickDay($event)"
           />
         </div>
       </ng-template>
     </mimi-popover>
+    <!-- WCAG 2.5.3: el nombre lleva la etiqueta y el texto visible (ver Date Picker). -->
+    <span [id]="nameId" hidden>{{ ariaLabel() }}</span>
+    <span [id]="valueDescriptionId" hidden>{{
+      labelledBy() ? '' : (label() || placeholder()) + (days() ? ', ' + days() : '')
+    }}</span>
   `,
   host: {
     class: 'block w-full min-w-0',
@@ -215,6 +221,7 @@ let nextId = 0;
     '[attr.id]': 'null',
     '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
+    '[attr.aria-describedby]': 'null',
     '[attr.data-state]': 'open() ? "open" : "closed"',
     '[attr.data-invalid]': 'showInvalid() ? "" : null',
     '[attr.data-disabled]': 'disabled() ? "" : null',
@@ -225,7 +232,7 @@ export class MimiDateRangePicker
   implements FormValueControl<MimiDateRange | null>, MimiFieldControl
 {
   private readonly defaultLocale = inject(LOCALE_ID);
-  protected readonly texts = inject(MIMI_DATE_PICKER_TEXT);
+  protected readonly texts = inject(MIMI_CALENDAR_TEXT);
   /** El panel va en un overlay, fuera del anfitrión: el calendario recibe el tamaño. */
   protected readonly sized = inject(MimiSized);
 
@@ -259,10 +266,14 @@ export class MimiDateRangePicker
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   readonly userClass = input('', { alias: 'class' });
   readonly panelClass = input('');
   /** Cómo se abre (R.34): `auto` = pantalla completa por debajo de 640 px (un mes debajo del otro). */
   readonly presentation = input<MimiOverlayPresentation>('auto');
+  /** Título de la hoja en el teléfono. Por defecto, el `aria-label` o el `<label for>` (C9). */
+  readonly sheetTitle = input<string>();
 
   /** Se cerró el panel: marca el control como tocado. */
   readonly touch = output<void>();
@@ -274,15 +285,15 @@ export class MimiDateRangePicker
    * una fila a lo ancho, encima (en una columna de 130px quedaban estrechos, con un hueco al lado).
    */
   protected readonly inSheet = computed(() => this.popover().presentationMode() !== 'popover');
-  protected readonly calendarPadding = 'p-[var(--mimi-date-padding,12px)]';
+  protected readonly calendarPadding = 'p-[var(--mimi-date-picker-padding,12px)]';
   protected readonly sheetPadding =
-    'px-[var(--mimi-date-padding,12px)] pt-3 pb-[var(--mimi-date-padding,12px)]';
+    'px-[var(--mimi-date-picker-padding,12px)] pt-3 pb-[var(--mimi-date-picker-padding,12px)]';
   protected readonly presetsClasses = computed(() =>
     this.inSheet()
       ? // En la hoja, una sola fila que se desliza de lado (el alto es del calendario; antes, con
         // flex-wrap, los atajos ocupaban dos o tres filas). Sin borde: la hoja ya separa.
-        'flex w-full shrink-0 flex-row flex-nowrap gap-1.5 overflow-x-auto overscroll-x-contain px-[var(--mimi-date-padding,12px)] pb-1 [scrollbar-width:none]'
-      : 'flex w-[var(--mimi-date-presets-width,130px)] shrink-0 flex-col gap-0.5 border-e border-border p-2',
+        'flex w-full shrink-0 flex-row flex-nowrap gap-1.5 overflow-x-auto overscroll-x-contain px-[var(--mimi-date-picker-padding,12px)] pb-1 [scrollbar-width:none]'
+      : 'flex w-[var(--mimi-date-range-presets-width,130px)] shrink-0 flex-col gap-0.5 border-e border-border p-2',
   );
   readonly fieldState = injectFieldState();
   get controlElement(): HTMLElement {
@@ -292,6 +303,17 @@ export class MimiDateRangePicker
   private readonly baseId = `mimi-date-range-${nextId++}`;
   protected readonly controlId = computed(() => this.id() || this.baseId);
   protected readonly valueId = `${this.baseId}-value`;
+  protected readonly nameId = `${this.baseId}-name`;
+  /** Los ids del usuario, delante de los propios (M.16), con su espacio. */
+  protected readonly userDescribedby = computed(() =>
+    this.ariaDescribedby() ? `${this.ariaDescribedby()} ` : '',
+  );
+  protected readonly valueDescriptionId = `${this.baseId}-value-description`;
+  /** La etiqueta (la del usuario, o `aria-label` en un texto oculto) y el valor visible. */
+  protected readonly labelledBy = computed(() => {
+    const label = this.ariaLabelledby() || (this.ariaLabel() ? this.nameId : '');
+    return label ? `${label} ${this.valueId}` : null;
+  });
   protected readonly requiredId = `${this.baseId}-required`;
   readonly showInvalid = computed(() => this.invalid() && (this.touched() || this.dirty()));
 
@@ -333,6 +355,11 @@ export class MimiDateRangePicker
   protected isPreset(preset: MimiDateRangePreset): boolean {
     const range = this.range();
     return !!range && range.start === preset.range.start && range.end === preset.range.end;
+  }
+
+  /** El título de la hoja: `sheetTitle`, el `aria-label` o el texto del `<label for>`. */
+  protected sheetLabel(trigger: HTMLButtonElement): string {
+    return this.sheetTitle() || this.ariaLabel() || trigger.labels?.[0]?.textContent?.trim() || '';
   }
 
   focus(options?: FocusOptions): void {

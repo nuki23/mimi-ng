@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MimiButton } from './button';
-import type { ButtonSize, ButtonTone, ButtonVariant } from './button.variants';
-import { buttonVariants } from './button.variants';
+import type { MimiButtonSize, MimiButtonTone, MimiButtonVariant } from './button.variants';
+import { mimiButtonVariants } from './button.variants';
 
 // Los atajos de la 0.1.x se quitaron en la 0.8.0 (M.28): ya no son variantes.
 // @ts-expect-error `destructive` es ahora `tone="danger"`.
-const REMOVED_SHORTCUT: ButtonVariant = 'destructive';
+const REMOVED_SHORTCUT: MimiButtonVariant = 'destructive';
 
 @Component({
   imports: [MimiButton],
@@ -35,9 +35,9 @@ const REMOVED_SHORTCUT: ButtonVariant = 'destructive';
   `,
 })
 class Host {
-  readonly variant = signal<ButtonVariant>('solid');
-  readonly tone = signal<ButtonTone | undefined>(undefined);
-  readonly size = signal<ButtonSize>('md');
+  readonly variant = signal<MimiButtonVariant>('solid');
+  readonly tone = signal<MimiButtonTone | undefined>(undefined);
+  readonly size = signal<MimiButtonSize>('md');
   readonly disabled = signal(false);
   readonly loading = signal(false);
   readonly extra = signal('');
@@ -125,18 +125,18 @@ describe('MimiButton', () => {
     expect(button.classList).toContain('bg-primary');
     expect(button.classList).toContain('shadow-primary');
     expect(button.classList).toContain(
-      'h-[var(--mimi-btn-h,var(--mimi-btn-height,var(--mimi-control-height,2.5rem)))]',
+      'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]',
     );
     expect(button.classList).toContain('focus-visible:outline-ring');
     expect(button.classList).toContain(
-      'active:not-aria-busy:scale-[var(--mimi-btn-press-scale,var(--mimi-press-scale))]',
+      'active:not-aria-busy:scale-[var(--mimi-button-press-scale,var(--mimi-press-scale))]',
     );
     expect(button.hasAttribute('disabled')).toBe(false);
     expect(button.hasAttribute('aria-busy')).toBe(false);
   });
 
   // Una clase representativa de cada variante con cada tono (button.variants.ts, TONE_CLASSES).
-  const EXPECTED: Record<ButtonVariant, Record<ButtonTone, string>> = {
+  const EXPECTED: Record<MimiButtonVariant, Record<MimiButtonTone, string>> = {
     solid: {
       primary: 'bg-primary',
       secondary: 'bg-secondary',
@@ -178,8 +178,8 @@ describe('MimiButton', () => {
       danger: 'text-destructive-soft-foreground',
     },
   };
-  const COMBOS = (Object.keys(EXPECTED) as ButtonVariant[]).flatMap((variant) =>
-    (Object.keys(EXPECTED[variant]) as ButtonTone[]).map(
+  const COMBOS = (Object.keys(EXPECTED) as MimiButtonVariant[]).flatMap((variant) =>
+    (Object.keys(EXPECTED[variant]) as MimiButtonTone[]).map(
       (tone) => [variant, tone, EXPECTED[variant][tone]] as const,
     ),
   );
@@ -195,7 +195,7 @@ describe('MimiButton', () => {
     expect(button.classList).toContain(expected);
   });
 
-  it.each<[ButtonVariant, ButtonTone]>([
+  it.each<[MimiButtonVariant, MimiButtonTone]>([
     ['solid', 'primary'],
     ['soft', 'primary'],
     ['outline', 'secondary'],
@@ -255,15 +255,20 @@ describe('MimiButton', () => {
     const { host, button, update } = await setup();
     await update(() => host.variant.set('link'));
     expect(button.classList).toContain('px-1');
-    expect(button.classList).not.toContain('px-[var(--mimi-btn-px-s,var(--mimi-btn-px,1rem))]');
+    expect(button.classList).not.toContain(
+      'px-[var(--mimi-button-px-s,var(--mimi-button-px,1rem))]',
+    );
   });
 
-  it.each<[ButtonSize, string]>([
+  it.each<[MimiButtonSize, string]>([
     // La escala vive en el tema (`[data-size]`): los tres tamaños de texto llevan las mismas clases.
-    ['sm', 'h-[var(--mimi-btn-h,var(--mimi-btn-height,var(--mimi-control-height,2.5rem)))]'],
-    ['md', 'h-[var(--mimi-btn-h,var(--mimi-btn-height,var(--mimi-control-height,2.5rem)))]'],
-    ['lg', 'h-[var(--mimi-btn-h,var(--mimi-btn-height,var(--mimi-control-height,2.5rem)))]'],
-    ['icon', 'size-[var(--mimi-btn-h,var(--mimi-btn-height,var(--mimi-control-height,2.5rem)))]'],
+    ['sm', 'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]'],
+    ['md', 'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]'],
+    ['lg', 'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]'],
+    [
+      'icon',
+      'size-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]',
+    ],
   ])('tamaño %s con la cascada de alturas', async (size, expected) => {
     const { host, button, update } = await setup();
     await update(() => host.size.set(size));
@@ -279,7 +284,7 @@ describe('MimiButton', () => {
     expect(button.classList).toContain('w-full');
     expect(button.classList).not.toContain('bg-primary');
     expect(button.classList).not.toContain(
-      'h-[var(--mimi-btn-height,var(--mimi-control-height,2.5rem))]',
+      'h-[var(--mimi-button-height,var(--mimi-control-height,2.5rem))]',
     );
   });
 
@@ -290,17 +295,17 @@ describe('MimiButton', () => {
       expect(button.classList).toContain(cls);
     }
     for (const cls of [
-      'border-[length:var(--mimi-btn-border-width,1px)]',
-      'font-[weight:var(--mimi-btn-font-weight,500)]',
-      'text-[length:var(--mimi-btn-font-size,0.875rem)]',
-      'focus-visible:outline-[length:var(--mimi-btn-focus-ring-width,2px)]',
+      'border-[length:var(--mimi-button-border-width,1px)]',
+      'font-[weight:var(--mimi-button-font-weight,500)]',
+      'text-[length:var(--mimi-button-font-size,0.875rem)]',
+      'focus-visible:outline-[length:var(--mimi-button-focus-ring-width,2px)]',
     ]) {
       expect(button.classList).not.toContain(cls);
     }
     // Un color de contorno del usuario no borra el grosor (sin el tipo, sí lo borraría).
     await update(() => host.extra.set('focus-visible:outline-ring'));
     expect(button.classList).toContain(
-      'focus-visible:outline-[length:var(--mimi-btn-focus-ring-width,2px)]',
+      'focus-visible:outline-[length:var(--mimi-button-focus-ring-width,2px)]',
     );
   });
 
@@ -382,7 +387,7 @@ describe('MimiButton', () => {
         'info',
         'danger',
       ] as const) {
-        const classes = buttonVariants({ variant, tone, size: 'md' }).split(/\s+/);
+        const classes = mimiButtonVariants({ variant, tone, size: 'md' }).split(/\s+/);
         const pointer = classes.filter((c) => /^(hover|active):/.test(c));
         expect(pointer.filter((c) => !c.includes(':not-aria-busy:'))).toEqual([]);
       }

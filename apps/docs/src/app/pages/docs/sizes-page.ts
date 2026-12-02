@@ -69,7 +69,7 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   {
     component: 'Pagination, Progress',
     changes:
-      'Pagination: botón 32 / 40 / 48 px e ícono 16 / 18 / 20 px (es `sm` por defecto). Progress: barra de 4 / 8 / 12 px y círculo de 44 / 76 / 96 px.',
+      'Pagination: botón 32 / 40 / 48 px e ícono 16 / 18 / 20 px (en el pie de Data Table, `sm`). Progress: barra de 4 / 8 / 12 px y círculo de 44 / 76 / 96 px.',
   },
   {
     component: 'Toast',
@@ -121,7 +121,7 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   {
     component: 'Data Table',
     changes:
-      '`size` escala el alto de fila (34 / 42 / 50 px) y de cabecera (32 / 38 / 44 px). `density` es aparte: `comfortable` mantiene su alto fijo (60 / 44 px).',
+      '`size` fija la base: texto (12 / 13 / 14 px), controles y alto de fila (34 / 42 / 50 px) y de cabecera (32 / 38 / 44 px). `density` solo ajusta el relleno sobre esa base: `compact` resta 4px a la fila (2px a la cabecera) y `comfortable` suma 8px (4px).',
   },
   {
     component: 'Table',
@@ -193,12 +193,12 @@ export class SizesPage {
   protected readonly how = HOW;
   protected readonly zone = [
     '<!-- Llega: el contenedor lleva data-size (o mimiSize) -->',
-    '<section data-size="md" style="--mimi-btn-height: 2.25rem">',
+    '<section data-size="md" style="--mimi-button-height: 2.25rem">',
     '  <button mimiBtn>Guardar</button>',
     '</section>',
     '',
     '<!-- No llega: sin data-size, el botón usa la medida calculada en :root -->',
-    '<section style="--mimi-btn-height: 2.25rem">…</section>',
+    '<section style="--mimi-button-height: 2.25rem">…</section>',
   ].join('\n');
   protected readonly demo = ['sm', 'md', 'lg'] as const;
 }

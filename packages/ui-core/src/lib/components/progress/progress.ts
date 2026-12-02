@@ -10,6 +10,7 @@ import {
   numberAttribute,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { type MimiSize, MimiSized } from '@/components/ui/utils/size';
 
 /*
  * Progress (docs/design/Mimi F5 Estructura.dc.html, «4 · Progress»; prefijo de tokens
@@ -24,11 +25,10 @@ import { cn } from '@/components/ui/utils/cn';
 /** Tonos del diseño (spec 4, «Variante y tono»; el diseño escribe `destructive`). */
 export type MimiProgressTone = 'primary' | 'success' | 'warning' | 'info' | 'danger';
 export type MimiProgressShape = 'bar' | 'circle';
-/**
- * Círculo: 44px (`sm`), 76px (`md`, el del diseño) y 96px (`lg`); barra: 4px, 8px y 12px de alto.
- * `default` es el nombre viejo de `md`.
+/*
+ * Tamaño (`MimiSize`, con `MimiSized`; P4): círculo de 44px (`sm`), 76px (`md`, el del diseño) y
+ * 96px (`lg`); barra de 4px, 8px y 12px de alto.
  */
-export type MimiProgressSize = 'sm' | 'md' | 'lg';
 
 /*
  * Pista: el token del componente, el global `--mimi-track` y, para un tema anterior a la 0.3.0
@@ -55,12 +55,12 @@ const FILL_STROKE: Record<MimiProgressTone, string> = {
 
 const BAR_CLASSES =
   'relative block w-full overflow-hidden rounded-full bg-[color:var(--mimi-progress-track,var(--mimi-track,var(--mimi-input)))]';
-const BAR_HEIGHT: Record<MimiProgressSize, string> = {
+const BAR_HEIGHT: Record<MimiSize, string> = {
   sm: 'h-1',
   md: 'h-[var(--mimi-progress-height,8px)]',
   lg: 'h-3',
 };
-const CIRCLE_CLASSES: Record<MimiProgressSize, string> = {
+const CIRCLE_CLASSES: Record<MimiSize, string> = {
   md: 'relative inline-grid shrink-0 place-items-center size-[var(--mimi-progress-circle-size,76px)] text-[1rem]',
   // 44px, trazo 4 y texto de 11px: el pequeño del diseño, sin token propio (spec 13).
   sm: 'relative inline-grid shrink-0 place-items-center size-11 text-[0.6875rem]',
@@ -83,7 +83,7 @@ const ARC =
 const SPIN = 'animate-[mimi-spin_1s_linear_infinite] motion-reduce:animate-mimi-pulse';
 
 /** Grosor del trazo, en unidades del `viewBox` de 36. */
-const STROKE: Record<MimiProgressSize, string> = {
+const STROKE: Record<MimiSize, string> = {
   md: '[stroke-width:var(--mimi-progress-circle-width,3)]',
   sm: '[stroke-width:4]',
   lg: '[stroke-width:var(--mimi-progress-circle-width,3)]',
@@ -137,9 +137,9 @@ const STROKE: Record<MimiProgressSize, string> = {
     '[attr.data-state]': 'determinate() ? "determinate" : "indeterminate"',
     '[attr.data-tone]': 'tone()',
     '[attr.data-shape]': 'shape()',
-    '[attr.data-size]': 'shown()',
     '[class]': 'classes()',
   },
+  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MimiProgress {
@@ -154,10 +154,8 @@ export class MimiProgress {
   readonly max = input(100, { transform: numberAttribute });
   readonly tone = input<MimiProgressTone>('primary');
   readonly shape = input<MimiProgressShape>('bar');
-  /** `sm | md | lg` (la barra y el círculo). */
-  readonly size = input<MimiProgressSize>('md');
-  /** El tamaño de verdad (`md` si llega vacío). */
-  protected readonly shown = computed<MimiProgressSize>(() => this.size() ?? 'md');
+  /** `size` (`sm | md | lg`, de `MimiSized`): el propio, el de un `[mimiSize]` de arriba o `md`. */
+  protected readonly shown = inject(MimiSized).resolved;
   /** Nombre accesible (obligatorio, o `aria-labelledby`). */
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });

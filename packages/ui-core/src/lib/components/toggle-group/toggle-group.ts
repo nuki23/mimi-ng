@@ -99,7 +99,7 @@ const INDICATOR_STYLE = {
 
 const ITEM_CLASSES = cn(
   'relative mimi-touch inline-flex min-w-[var(--mimi-toggle-group-icon-width,44px)] cursor-pointer items-center justify-center gap-1.5 border-0 bg-transparent whitespace-nowrap',
-  'h-[var(--mimi-toggle-h,var(--mimi-toggle-group-item-height,32px))] px-[var(--mimi-toggle-px,var(--mimi-toggle-group-item-px,12px))]',
+  'h-[var(--mimi-toggle-group-h,var(--mimi-toggle-group-item-height,32px))] px-[var(--mimi-toggle-group-px,var(--mimi-toggle-group-item-px,12px))]',
   'rounded-[var(--mimi-toggle-group-radius,var(--mimi-radius))]',
   'text-[length:var(--mimi-toggle-group-font-size,0.84375rem)] font-medium text-[color:var(--mimi-toggle-group-fg,var(--mimi-muted-foreground))]',
   '[&_svg]:size-4 [&_svg]:shrink-0',
@@ -219,6 +219,8 @@ export class MimiToggleGroupItem implements FocusableOption {
     '[attr.role]': 'multiple() ? "group" : "radiogroup"',
     '[attr.aria-label]': 'ariaLabel() || null',
     '[attr.aria-labelledby]': 'ariaLabelledby() || null',
+    // El grupo es el anfitrión: aquí van los ids del usuario (M.16); Form Field suma los suyos.
+    '[attr.aria-describedby]': 'ariaDescribedby() || null',
     '[attr.aria-disabled]': 'disabled() ? "true" : null',
     // aria-readonly vale en el radiogrupo (simple), no en el grupo de interruptores (múltiple).
     '[attr.aria-readonly]': 'readonly() && !multiple() ? "true" : null',
@@ -258,6 +260,8 @@ export class MimiToggleGroup<T = unknown> implements FormValueControl<T | null |
   /** Nombre accesible (obligatorio, o `aria-labelledby`). */
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
+  /** Ids de textos que describen el grupo (M.16). */
+  readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   /** Clases del grupo, mezcladas con `cn()` (gana la del usuario). */
   readonly userClass = input('', { alias: 'class' });
 

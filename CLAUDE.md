@@ -56,7 +56,7 @@ packages/cli/       # @mimi-ng/cli (Angular Schematics)
    // host: { '[class]': 'classes()' }
    ```
 6. Cada componente expone su estado con atributos `data-*` (`data-variant`, `data-size`, `data-state="checked|unchecked"`, `data-disabled`).
-7. Alturas con cascada: `h-[var(--mimi-btn-height,var(--mimi-control-height,2.5rem))]`. Button, Input y Textarea deben quedar alineados al píxel.
+7. Alturas con cascada: `h-[var(--mimi-button-height,var(--mimi-control-height,2.5rem))]`. Button, Input y Textarea deben quedar alineados al píxel.
 8. En valores arbitrarios con `var()`, indica siempre el tipo cuando la utilidad sea ambigua: `shadow-[shadow:var(…)]`, `text-[length:var(…)]` o `text-[color:var(…)]`, `border-[length:var(…)]` o `border-[color:var(…)]`, `bg-[color:var(…)]`. El tipo hace falta por dos motivos: (1) tailwind-merge: sin tipo, `shadow-[var(…)]` y `outline-[var(…)]` no se resuelven bien contra la clase del usuario (lo cubren las pruebas de `class`: cubre cada caso con una); (2) Tailwind: sin tipo puede generar la propiedad equivocada, por ejemplo `text-[var(…)]` se interpreta como color en vez de tamaño (esto no lo detectan las pruebas de `class`, solo la revisión del CSS generado o el navegador). La práctica no cambia: siempre con tipo.
 9. Íconos internos de los componentes: SVG escrito en línea con los trazos de Lucide (sin dependencia). Los íconos que ponga el usuario se aceptan por `ng-content` y se dimensionan con `[&_svg]:size-4 [&_svg]:shrink-0`.
 10. En el showcase, los íconos se usan con `@lucide/angular` (el paquete nuevo, no `lucide-angular`).

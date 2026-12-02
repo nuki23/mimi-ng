@@ -94,8 +94,8 @@ export function mimiFormatFileSize(bytes: number, locale: string): string {
  * de solo lectura, sin hover ni clic. Su borde punteado de 2px es el del diseño.
  */
 const ZONE_BASE = cn(
-  'flex w-full cursor-pointer flex-col items-center justify-center gap-2 p-[var(--mimi-upload-p,1rem)] text-center font-sans text-foreground',
-  'min-h-[var(--mimi-upload-min-h,var(--mimi-upload-height,176px))] rounded-[var(--mimi-upload-radius,var(--mimi-radius-card,1rem))] border-2',
+  'flex w-full cursor-pointer flex-col items-center justify-center gap-2 p-[var(--mimi-file-upload-p,1rem)] text-center font-sans text-foreground',
+  'min-h-[var(--mimi-file-upload-min-h,var(--mimi-file-upload-height,176px))] rounded-[var(--mimi-file-upload-radius,var(--mimi-radius-card,1rem))] border-2',
   'mimi-transition outline-none',
   'focus-visible:border-[color:var(--mimi-input-border-focus,var(--mimi-ring))] focus-visible:ring-[length:var(--mimi-input-focus-ring-width,3px)] focus-visible:ring-ring-soft',
   'not-disabled:not-aria-disabled:active:scale-(--mimi-press-scale) not-disabled:not-aria-disabled:active:ring-[length:var(--mimi-input-focus-ring-width,3px)] not-disabled:not-aria-disabled:active:ring-ring-soft',
@@ -105,19 +105,19 @@ const ZONE_BASE = cn(
 const ZONE = {
   idle: cn(
     ZONE_BASE,
-    'border-dashed border-[color:var(--mimi-upload-border,var(--mimi-input-border,var(--mimi-input)))] bg-[color:var(--mimi-upload-bg,var(--mimi-dropzone,var(--mimi-muted)))] not-disabled:not-aria-disabled:hover:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]',
+    'border-dashed border-[color:var(--mimi-file-upload-border,var(--mimi-input-border,var(--mimi-input)))] bg-[color:var(--mimi-file-upload-bg,var(--mimi-file-upload-dropzone,var(--mimi-muted)))] not-disabled:not-aria-disabled:hover:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]',
   ),
   over: cn(
     ZONE_BASE,
-    'scale-[1.01] border-solid border-[color:var(--mimi-upload-active-border,var(--mimi-dropzone-active-border,var(--mimi-ring)))] bg-[color:var(--mimi-upload-active-bg,var(--mimi-dropzone-active,var(--mimi-primary-subtle)))] shadow-[0_0_0_4px_var(--mimi-ring-soft)] motion-reduce:scale-100',
+    'scale-[1.01] border-solid border-[color:var(--mimi-file-upload-active-border,var(--mimi-file-upload-dropzone-active-border,var(--mimi-ring)))] bg-[color:var(--mimi-file-upload-active-bg,var(--mimi-file-upload-dropzone-active,var(--mimi-primary-subtle)))] shadow-[0_0_0_4px_var(--mimi-ring-soft)] motion-reduce:scale-100',
   ),
   invalid: cn(
     ZONE_BASE,
-    'border-dashed border-[color:var(--mimi-input-error,var(--mimi-destructive))] bg-[color:var(--mimi-upload-bg,var(--mimi-dropzone,var(--mimi-muted)))] focus-visible:border-[color:var(--mimi-input-error,var(--mimi-destructive))] focus-visible:ring-destructive-ring',
+    'border-dashed border-[color:var(--mimi-input-error,var(--mimi-destructive))] bg-[color:var(--mimi-file-upload-bg,var(--mimi-file-upload-dropzone,var(--mimi-muted)))] focus-visible:border-[color:var(--mimi-input-error,var(--mimi-destructive))] focus-visible:ring-destructive-ring',
   ),
 } as const;
 const ICON_BASE =
-  'inline-flex size-[var(--mimi-upload-icon-s,var(--mimi-upload-icon-size,44px))] items-center justify-center rounded-full [&_svg]:size-[var(--mimi-upload-svg,22px)]';
+  'inline-flex size-[var(--mimi-file-upload-icon-s,var(--mimi-file-upload-icon-size,44px))] items-center justify-center rounded-full [&_svg]:size-[var(--mimi-file-upload-svg,22px)]';
 const ICON = {
   idle: cn(ICON_BASE, 'bg-muted text-foreground'),
   over: cn(
@@ -181,16 +181,18 @@ let nextId = 0;
       <span
         [id]="headingId"
         data-slot="title"
-        class="text-[length:var(--mimi-upload-title,0.875rem)] font-semibold"
+        class="text-[length:var(--mimi-file-upload-title,0.875rem)] font-semibold"
         >{{
           over() ? texts.drop(dragCount()) : heading() || (readonly() ? readonlyTitle : texts.title)
         }}</span
       >
       @if (hint()) {
-        <span
+        <!-- &ngsp;: un espacio de verdad entre el título y la pista (el flex no lo pinta). Sin él,
+             el texto visible que lee axe junta las dos palabras (label-content-name-mismatch). -->
+        &ngsp;<span
           [id]="hintId"
           data-slot="hint"
-          class="text-[length:var(--mimi-upload-hint,0.78125rem)] text-muted-foreground"
+          class="text-[length:var(--mimi-file-upload-hint,0.78125rem)] text-muted-foreground"
           >{{ hint() }}</span
         >
       }
@@ -220,6 +222,7 @@ let nextId = 0;
     '[attr.id]': 'null',
     '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
+    '[attr.aria-describedby]': 'null',
     '[attr.data-disabled]': 'disabled() ? "" : null',
     '[attr.data-readonly]': 'readonly() ? "" : null',
     '[attr.data-invalid]': 'showInvalid() ? "" : null',
@@ -268,6 +271,8 @@ export class MimiFileUpload implements FormValueControl<File[]>, MimiFieldContro
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   /** Ids de etiquetas propias; van delante del título en el nombre accesible. */
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   readonly userClass = input('', { alias: 'class' });
 
   /** Archivos que no se agregaron, con el motivo. */
@@ -287,16 +292,24 @@ export class MimiFileUpload implements FormValueControl<File[]>, MimiFieldContro
   protected readonly hintId = `${this.baseId}-hint`;
   protected readonly headingId = `${this.baseId}-heading`;
   protected readonly labelId = `${this.baseId}-label`;
-  /** El nombre accesible contiene siempre el texto visible del título (WCAG 2.5.3). */
+  /**
+   * El nombre accesible contiene todo el texto visible de la zona, el título y la pista (WCAG
+   * 2.5.3; axe, label-content-name-mismatch): quien la activa por voz dice lo que ve.
+   */
   protected readonly labelledBy = computed(() =>
-    [this.ariaLabelledby(), this.ariaLabel() ? this.labelId : null, this.headingId]
+    [
+      this.ariaLabelledby(),
+      this.ariaLabel() ? this.labelId : null,
+      this.headingId,
+      this.hint() ? this.hintId : null,
+    ]
       .filter(Boolean)
       .join(' '),
   );
   protected readonly requiredId = `${this.baseId}-required`;
+  /** Los ids del usuario (M.16) y «obligatorio» (vacío si no lo es): la pista ya está en el nombre. */
   protected readonly describedBy = computed(() =>
-    // Sin depender de required() (el texto va vacío si no hace falta): ver Date Picker.
-    [this.hint() ? this.hintId : null, this.requiredId].filter(Boolean).join(' '),
+    [this.ariaDescribedby(), this.requiredId].filter(Boolean).join(' '),
   );
   readonly showInvalid = computed(() => this.invalid() && (this.touched() || this.dirty()));
 
@@ -475,7 +488,7 @@ const TYPE_ICON = {
 
 const ITEM_BASE = cn(
   'flex items-center gap-3 border bg-card p-2.5 text-card-foreground shadow-[shadow:var(--mimi-shadow-neutral)]',
-  'rounded-[var(--mimi-upload-item-radius,var(--mimi-radius,0.75rem))]',
+  'rounded-[var(--mimi-file-upload-item-radius,var(--mimi-radius,0.75rem))]',
 );
 const ITEM = {
   default: cn(ITEM_BASE, 'border-border'),
@@ -501,14 +514,14 @@ const ITEM = {
       <img
         alt=""
         data-slot="thumbnail"
-        class="size-[var(--mimi-upload-thumb-size,44px)] shrink-0 rounded-[var(--mimi-radius-sm)] object-cover"
+        class="size-[var(--mimi-file-upload-thumb-size,44px)] shrink-0 rounded-[var(--mimi-radius-sm)] object-cover"
         [src]="url"
       />
     } @else {
       <span
         aria-hidden="true"
         data-slot="icon"
-        class="inline-flex size-[var(--mimi-upload-thumb-size,44px)] shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] [&_svg]:size-5"
+        class="inline-flex size-[var(--mimi-file-upload-thumb-size,44px)] shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] [&_svg]:size-5"
         [class]="typeIcon().tone"
       >
         @if (customIcon()) {

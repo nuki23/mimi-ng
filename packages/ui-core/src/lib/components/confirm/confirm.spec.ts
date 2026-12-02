@@ -1,4 +1,5 @@
-import { Component, TemplateRef, viewChild } from '@angular/core';
+import { Component, ErrorHandler, TemplateRef, viewChild } from '@angular/core';
+import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { TestBed } from '@angular/core/testing';
 import { MimiDialogService, MimiDialogTitle } from '@/components/ui/dialog';
 import { type MimiConfirmOptions, injectMimiConfirm } from './confirm';
@@ -139,7 +140,7 @@ describe('injectMimiConfirm', { timeout: 20_000 }, () => {
       expect(button(slot).classList).toContain('h-9');
       expect(button(slot).classList).toContain('px-3.5');
       expect(button(slot).classList).not.toContain(
-        'h-[var(--mimi-btn-height,var(--mimi-control-height,2.5rem))]',
+        'h-[var(--mimi-button-height,var(--mimi-control-height,2.5rem))]',
       );
     }
   });
@@ -324,6 +325,103 @@ describe('injectMimiConfirm', { timeout: 20_000 }, () => {
     fixture.destroy();
     await settle(fixture);
     expect(answers).toEqual([false]);
+    expect(container()).toBeNull();
+  });
+
+  it('M.1: onConfirm asíncrono: «cargando» en Confirmar, sin cerrar ni doble envío, y cierra al terminar', async () => {
+    const { fixture, ask, button, container, escape } = await setup();
+    const announced: string[] = [];
+    TestBed.inject(LiveAnnouncer).announce = (message: string) => {
+      announced.push(message);
+      return Promise.resolve();
+    };
+    let finish!: () => void;
+    let calls = 0;
+    const answers = await ask({
+      title: '¿Publicar?',
+      onConfirm: () => {
+        calls++;
+        return new Promise<void>((resolve) => (finish = resolve));
+      },
+    });
+    const confirm = button('confirm');
+    confirm.focus();
+    // Dos clics seguidos (el disabled llega en el render siguiente): la acción corre una vez.
+    confirm.click();
+    confirm.click();
+    await settle(fixture);
+    expect(calls).toBe(1);
+    expect(button('confirm').getAttribute('aria-busy')).toBe('true');
+    expect(button('cancel').disabled).toBe(true);
+    // El foco se queda en Confirmar (sigue enfocable: loading no es disabled), que dice que está
+    // ocupado, y se anuncia «cargando» (accesibilidad, H3: mover el foco al diálogo repetía el
+    // título y no decía nada de la carga).
+    expect(document.activeElement).toBe(button('confirm'));
+    expect(container()!.hasAttribute('aria-busy')).toBe(false);
+    expect(announced).toContain('Working…');
+    // Escape no cierra mientras tanto.
+    await escape();
+    expect(container()).not.toBeNull();
+    expect(answers).toEqual([]);
+    finish();
+    await settle(fixture);
+    expect(answers).toEqual([true]);
+    expect(container()).toBeNull();
+  });
+
+  it('M.1: si onConfirm falla, el diálogo sigue abierto, vuelve el foco a Confirmar y Cancelar responde false', async () => {
+    const { fixture, ask, button, container } = await setup();
+    const errors: unknown[] = [];
+    TestBed.inject(ErrorHandler).handleError = (error: unknown) => errors.push(error);
+    const answers = await ask({
+      title: '¿Publicar?',
+      onConfirm: () => Promise.reject(new Error('sin red')),
+    });
+    button('confirm').focus();
+    button('confirm').click();
+    await settle(fixture);
+    expect(container()).not.toBeNull();
+    expect(errors.map((e) => String(e))).toEqual(['Error: sin red']);
+    expect(button('confirm').hasAttribute('aria-busy')).toBe(false);
+    expect(button('cancel').disabled).toBe(false);
+    expect(document.activeElement).toBe(button('confirm'));
+    button('cancel').click();
+    await settle(fixture);
+    expect(answers).toEqual([false]);
+  });
+
+  it('M.1 (revisor, M3): si el diálogo ya no está cuando la acción falla, no hay error', async () => {
+    const { fixture, ask, button } = await setup();
+    const errors: unknown[] = [];
+    TestBed.inject(ErrorHandler).handleError = (error: unknown) => errors.push(error);
+    let fail!: (error: Error) => void;
+    const answers = await ask({
+      title: '¿Publicar?',
+      onConfirm: () => new Promise<void>((_, reject) => (fail = reject)),
+    });
+    button('confirm').click();
+    await settle(fixture);
+    // El componente que preguntó se destruye (como una navegación): el diálogo se cierra.
+    fixture.destroy();
+    await settle(fixture);
+    fail(new Error('sin red'));
+    await settle(fixture);
+    expect(answers).toEqual([false]);
+    expect(errors.map((e) => String(e))).toEqual(['Error: sin red']);
+  });
+
+  it('M.1: MimiDialogRef.disableClose bloquea Escape, el fondo y closeAll() en el momento', async () => {
+    const { fixture, container, escape } = await setup();
+    const service = TestBed.inject(MimiDialogService);
+    const ref = service.open(DialogContent);
+    await settle(fixture);
+    ref.disableClose.set(true);
+    await escape();
+    service.closeAll();
+    await settle(fixture);
+    expect(container()).not.toBeNull();
+    ref.disableClose.set(false);
+    await escape();
     expect(container()).toBeNull();
   });
 

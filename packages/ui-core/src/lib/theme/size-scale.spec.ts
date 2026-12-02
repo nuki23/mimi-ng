@@ -80,20 +80,28 @@ describe('escala de tamaños en el tema ([data-size])', () => {
     expect(at('tabs-h-u')).toEqual(['36px', 'var(--mimi-tabs-height, 44px)', '52px']);
     expect(at('tabs-h-p')).toEqual(['30px', '34px', '40px']);
     expect(at('tabs-text-p')).toEqual(['0.78125rem', '0.84375rem', '0.9375rem']);
-    expect(at('toggle-h')).toEqual(['28px', 'var(--mimi-toggle-group-item-height, 32px)', '40px']);
-    expect(at('toggle-px')).toEqual(['10px', 'var(--mimi-toggle-group-item-px, 12px)', '16px']);
+    expect(at('toggle-group-h')).toEqual([
+      '28px',
+      'var(--mimi-toggle-group-item-height, 32px)',
+      '40px',
+    ]);
+    expect(at('toggle-group-px')).toEqual([
+      '10px',
+      'var(--mimi-toggle-group-item-px, 12px)',
+      '16px',
+    ]);
     expect(at('badge-h')).toEqual(['18px', 'var(--mimi-badge-height, 22px)', '26px']);
     expect(at('badge-px-s')).toEqual(['0.5rem', 'var(--mimi-badge-px, 0.625rem)', '0.75rem']);
   });
 
-  it('los tokens por tamaño de siempre (btn, input y avatar) se resuelven en su bloque, sin filtrarse', () => {
-    expect(scaleVar(sm, 'btn-h')).toBe('var(--mimi-btn-height-sm, var(--mimi-size-height))');
-    expect(scaleVar(md, 'btn-h')).toBe('var(--mimi-btn-height, var(--mimi-size-height))');
-    expect(scaleVar(lg, 'btn-h')).toBe('var(--mimi-btn-height-lg, var(--mimi-size-height))');
+  it('los tokens por tamaño de siempre (button, input y avatar) se resuelven en su bloque, sin filtrarse', () => {
+    expect(scaleVar(sm, 'button-h')).toBe('var(--mimi-button-height-sm, var(--mimi-size-height))');
+    expect(scaleVar(md, 'button-h')).toBe('var(--mimi-button-height, var(--mimi-size-height))');
+    expect(scaleVar(lg, 'button-h')).toBe('var(--mimi-button-height-lg, var(--mimi-size-height))');
     expect(scaleVar(sm, 'input-h')).toContain('--mimi-input-height-sm');
     expect(scaleVar(lg, 'avatar-s')).toContain('--mimi-avatar-size-lg');
     // Un md dentro de un sm no hereda el alto del sm: md vuelve a declarar cada variable.
-    for (const name of ['btn-h', 'input-h', 'avatar-s', 'size-height']) {
+    for (const name of ['button-h', 'input-h', 'avatar-s', 'size-height']) {
       expect(scaleVar(md, name), name).toBeTruthy();
     }
   });

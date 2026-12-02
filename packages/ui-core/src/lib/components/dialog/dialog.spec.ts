@@ -9,6 +9,19 @@ import {
 } from './dialog';
 import { MIMI_DIALOG_TEXT_ES, provideMimiDialogText } from './dialog-texts';
 
+/**
+ * Cuántas veces de más corren las pruebas de la salida animada (la intermitente de la CI del
+ * 26/11/2026). Por defecto, ninguna; la CI las corre 30 veces (`MIMI_DIALOG_REPEATS=29`).
+ */
+const REPEATS = Math.max(
+  0,
+  Number(
+    (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env[
+      'MIMI_DIALOG_REPEATS'
+    ] ?? 0,
+  ) || 0,
+);
+
 @Component({
   selector: 'test-user-form',
   imports: [MimiDialogImports],
@@ -351,25 +364,59 @@ describe('MimiDialog', { timeout: 20_000 }, () => {
     expect(host.style.display).toBe('contents');
   });
 
-  it('salida animada: el panel sigue montado hasta que termina; cerrar dos veces emite una', async () => {
-    const { fixture, openWith, panel, container, backdrop } = await setup();
-    const { ref, closed } = await openWith<string>();
-    let finish!: () => void;
-    const finished = new Promise<void>((resolve) => (finish = resolve));
-    panel()!.getAnimations = () => [{ finished } as unknown as Animation];
-    ref.close('uno');
-    ref.close('dos');
-    await settle(fixture);
-    expect(container()).not.toBeNull();
-    expect(panel()!.dataset['state']).toBe('closed');
-    expect(panel()!.hasAttribute('inert')).toBe(true);
-    expect(backdrop().classList).not.toContain('cdk-overlay-backdrop-showing');
-    expect(closed).toEqual([]);
-    finish();
-    await settle(fixture);
-    expect(container()).toBeNull();
-    expect(closed).toEqual(['uno']);
-  });
+  it(
+    'salida animada: el panel sigue montado hasta que termina; cerrar dos veces emite una',
+    { repeats: REPEATS },
+    async () => {
+      const { fixture, openWith, panel, container, backdrop } = await setup();
+      const { ref, closed } = await openWith<string>();
+      let finish!: () => void;
+      const finished = new Promise<void>((resolve) => (finish = resolve));
+      panel()!.getAnimations = () => [{ finished } as unknown as Animation];
+      ref.close('uno');
+      ref.close('dos');
+      await settle(fixture);
+      expect(container()).not.toBeNull();
+      expect(panel()!.dataset['state']).toBe('closed');
+      expect(panel()!.hasAttribute('inert')).toBe(true);
+      expect(backdrop().classList).not.toContain('cdk-overlay-backdrop-showing');
+      expect(closed).toEqual([]);
+      finish();
+      await settle(fixture);
+      expect(container()).toBeNull();
+      expect(closed).toEqual(['uno']);
+    },
+  );
+
+  it(
+    'cerrar antes del primer fotograma: el fondo no vuelve a mostrarse (la intermitente de la CI)',
+    { repeats: REPEATS },
+    async () => {
+      // El CDK pone `cdk-overlay-backdrop-showing` en un requestAnimationFrame al abrir. Si el
+      // diálogo se cierra antes de ese fotograma (en la CI, `settle` con setTimeout le ganaba al
+      // rAF), el CDK le volvía a poner la clase a un fondo que ya se está yendo. Aquí los
+      // fotogramas los da la prueba, en orden: primero el del CDK, después los demás.
+      const frames: FrameRequestCallback[] = [];
+      const raf = vi
+        .spyOn(window, 'requestAnimationFrame')
+        .mockImplementation((cb) => frames.push(cb));
+      try {
+        const { fixture, openWith, backdrop, panel } = await setup();
+        const { ref } = await openWith<string>();
+        const shown = backdrop();
+        expect(shown.classList).not.toContain('cdk-overlay-backdrop-showing');
+        // La salida animada sigue en curso cuando llega el fotograma (como en «salida animada»).
+        panel()!.getAnimations = () => [{ finished: new Promise(() => {}) } as Animation];
+        ref.close('antes');
+        await settle(fixture);
+        for (const frame of frames.splice(0)) frame(performance.now());
+        expect(shown.isConnected).toBe(true);
+        expect(shown.classList).not.toContain('cdk-overlay-backdrop-showing');
+      } finally {
+        raf.mockRestore();
+      }
+    },
+  );
 
   it('apilados: Escape cierra solo el de arriba; closeAll cierra todos', async () => {
     const { fixture, openWith, escape, containers, service } = await setup();

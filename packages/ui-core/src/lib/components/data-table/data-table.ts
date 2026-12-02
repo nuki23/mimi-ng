@@ -31,7 +31,7 @@ import {
   MimiMenuCheckboxItem,
 } from '@/components/ui/dropdown-menu';
 import { MimiInput } from '@/components/ui/input';
-import { MimiPagination } from '@/components/ui/pagination';
+import { MIMI_PAGINATION_TEXT, MimiPagination } from '@/components/ui/pagination';
 import {
   MimiSheet,
   MimiSheetBody,
@@ -42,17 +42,16 @@ import {
   MimiSheetTitle,
 } from '@/components/ui/sheet';
 import {
-  MIMI_DEFAULT_ROW_ID,
-  MIMI_TABLE_CELL,
-  MIMI_TABLE_HEAD,
   MIMI_TABLE_CONFIG,
-  MIMI_TABLE_STACK,
   type MimiTableFilters,
   type MimiTableMobile,
   type MimiTableSort,
   mimiFilterSortRows,
   mimiNextSort,
 } from '@/components/ui/table';
+// Piezas internas de Table (api-1.0, C8): del archivo, no del índice.
+import { MIMI_TABLE_CELL, MIMI_TABLE_HEAD, MIMI_TABLE_STACK } from '@/components/ui/table/table';
+import { MIMI_DEFAULT_ROW_ID } from '@/components/ui/table/table-state';
 import { MimiToggleGroup, MimiToggleGroupItem } from '@/components/ui/toggle-group';
 import { cn } from '@/components/ui/utils/cn';
 import { MIMI_OVERLAY_CONFIG } from '@/components/ui/utils/overlay-config';
@@ -100,7 +99,11 @@ export interface MimiTableColumn<T = any> {
 /** El orden y los filtros son los de la capa base (`table`, R.20): los mismos tipos en las dos. */
 export type { MimiTableFilters, MimiTableSort } from '@/components/ui/table';
 
-/** Densidad: filas de 42px (`compact`) o de 60px (`comfortable`). */
+/**
+ * Densidad (P1 de `api-1.0.md`): solo el relleno vertical sobre la base de `size` (el alto de
+ * fila, el texto y los controles). `compact` le resta 4px a la fila (2px a la cabecera) y
+ * `comfortable` le suma 8px (4px): con `md`, filas de 38px o de 50px. Ningún modo tiene alto fijo.
+ */
 export type MimiTableDensity = 'compact' | 'comfortable';
 
 /** Contexto de las plantillas de celda: `let-row let-value="value" let-density="density"`. */
@@ -253,22 +256,28 @@ const ICON = {
 
 const HOST_CLASSES = cn(
   'group/data-table relative flex min-w-0 flex-col font-sans text-card-foreground',
+  // P1: lo que la densidad suma (o resta) a la base del tamaño; la cabecera, la mitad.
+  '[--mimi-table-density-shift:var(--mimi-table-density-compact,-4px)]',
+  'data-[density=comfortable]:[--mimi-table-density-shift:var(--mimi-table-density-comfortable,8px)]',
   'rounded-[var(--mimi-radius-card)] border border-border bg-[color:var(--mimi-table-bg,var(--mimi-card))]',
   'shadow-[shadow:var(--mimi-shadow-card)]',
 );
 
 const TOOLBAR_CLASSES =
-  'flex min-h-[var(--mimi-table-toolbar-height,56px)] flex-wrap items-center gap-2.5 border-b border-border py-2.5 pr-3 pl-4';
+  'flex min-h-[var(--mimi-table-toolbar-height,56px)] flex-wrap items-center gap-2.5 border-b border-border py-2.5 ps-4 pe-3';
 
-/** Celda y encabezado: los de la capa base (`mimiTd`, `mimiTh`; R.20), más la densidad. */
+/**
+ * Celda y encabezado: los de la capa base (`mimiTd`, `mimiTh`; R.20), con el alto del tamaño
+ * (`--mimi-table-row-h`, de la escala del tema) más el desplazamiento de la densidad.
+ */
 const CELL_CLASSES = cn(
   MIMI_TABLE_CELL,
-  'group-data-[density=comfortable]/data-table:h-[var(--mimi-table-row-height-comfortable,60px)]',
+  'h-[calc(var(--mimi-table-row-h,var(--mimi-table-row-height,42px))+var(--mimi-table-density-shift,0px))]',
 );
 
 const HEAD_CLASSES = cn(
   MIMI_TABLE_HEAD,
-  'group-data-[density=comfortable]/data-table:h-[var(--mimi-table-head-height-comfortable,44px)]',
+  'h-[calc(var(--mimi-table-head-h,var(--mimi-table-head-height,38px))+var(--mimi-table-density-shift,0px)/2)]',
 );
 
 /**
@@ -300,9 +309,14 @@ const UI = {
   actionsHead: cn(HEAD_CLASSES, 'w-14'),
   selectCell: cn(
     CELL_CLASSES,
-    'sticky start-0 z-[1] box-border w-11 min-w-11 max-w-11 pe-0 ps-3.5',
+    'sticky start-0 z-[1] focus-within:z-[3] box-border w-11 min-w-11 max-w-11 pe-0 ps-3.5',
   ),
-  expandCell: cn(CELL_CLASSES, 'sticky z-[1] box-border w-9 min-w-9 max-w-9 px-0'),
+  // Con el foco dentro, la celda fija sube sobre la de la fila siguiente: con filas de 30 px
+  // (sm + compact), esa tapaba el borde de abajo del anillo de foco (revisión de P1).
+  expandCell: cn(
+    CELL_CLASSES,
+    'sticky z-[1] focus-within:z-[3] box-border w-9 min-w-9 max-w-9 px-0',
+  ),
   actionsCell: cn(CELL_CLASSES, 'px-2 text-center'),
   clearSelection: cn(ICON_BUTTON_CLASSES, 'h-[30px] px-2.5 text-[0.8125rem] font-medium'),
   clearSearch: cn(
@@ -311,7 +325,7 @@ const UI = {
   ),
   sort: cn(
     ICON_BUTTON_CLASSES,
-    'relative mimi-touch -ml-1.5 h-7 gap-[5px] px-1.5 text-[0.78125rem] font-semibold in-data-[sorted]:text-foreground',
+    'relative mimi-touch -ms-1.5 h-7 gap-[5px] px-1.5 text-[0.78125rem] font-semibold in-data-[sorted]:text-foreground',
   ),
   filter: cn(
     ICON_BUTTON_CLASSES,
@@ -931,11 +945,13 @@ interface ColumnView<T> {
     @if (!loading() && count() > 0) {
       <div
         data-slot="footer"
-        class="flex flex-wrap items-center justify-between gap-3 border-t border-border py-3 pr-3 pl-4 text-[0.8125rem] text-muted-foreground tabular-nums"
+        class="flex flex-wrap items-center justify-between gap-3 border-t border-border py-3 ps-4 pe-3 text-[0.8125rem] text-muted-foreground tabular-nums"
       >
         <span data-slot="range">{{ rangeText() }}</span>
-        <!-- En el teléfono, compacta: sin «filas por página». -->
+        <!-- En el teléfono, compacta: sin «filas por página». Pequeña en el pie (P4). -->
         <mimi-pagination
+          size="sm"
+          [aria-label]="paginationLabel()"
           [total]="count()"
           [pageSizeOptions]="phone() ? noSizes : pageSizeOptions()"
           [(page)]="page"
@@ -1071,6 +1087,16 @@ export class MimiDataTable<T = any> {
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly userClass = input('', { alias: 'class' });
 
+  private readonly paginationText = inject(MIMI_PAGINATION_TEXT);
+  /**
+   * El nombre de la paginación del pie lleva el de la tabla («Paginación: Clientes»): con varias
+   * tablas en la página, cada región de navegación tiene un nombre distinto (APG, Landmarks).
+   */
+  protected readonly paginationLabel = computed(() => {
+    const table = this.ariaLabel();
+    return table ? `${this.paginationText.label}: ${table}` : undefined;
+  });
+
   /** Ids elegidos. Admite `[(selection)]`. */
   readonly selection = model<unknown[]>([]);
   /** Ids con el detalle abierto. */
@@ -1120,7 +1146,7 @@ export class MimiDataTable<T = any> {
 
   protected readonly tableClasses = computed(() =>
     cn(
-      'w-full min-w-max border-separate border-spacing-0 text-[length:var(--mimi-table-font-size,0.8125rem)] tabular-nums group-data-[density=comfortable]/data-table:text-[length:var(--mimi-table-font-size-comfortable,0.875rem)]',
+      'w-full min-w-max border-separate border-spacing-0 text-[length:var(--mimi-table-text,var(--mimi-table-font-size,0.8125rem))] tabular-nums',
       this.stacked() && cn(MIMI_TABLE_STACK.table, 'max-sm:min-w-0 max-sm:p-3'),
     ),
   );

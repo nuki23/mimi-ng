@@ -154,9 +154,9 @@ export const PAGINATION_PAGE: DocPage = {
       {
         name: 'size',
         type: "'sm' | 'md' | 'lg'",
-        default: "'sm'",
+        default: "'md'",
         description:
-          'El alto, con la escala de Button e Input. `default` es el nombre viejo de `md`.',
+          'El alto, con la escala de Button e Input; sin él, el de un `[mimiSize]` de arriba.',
       },
       {
         name: 'variant',

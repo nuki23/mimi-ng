@@ -6,9 +6,9 @@ import { MimiPagination } from '@/components/ui/pagination';
   imports: [MimiPagination],
   template: `
     <div class="flex flex-col items-center gap-6">
-      <!-- sm (por defecto): 40px de alto, botones de 32px; no pasa de una fila de tabla. -->
-      <mimi-pagination aria-label="Paginación pequeña" [(page)]="page" [total]="240" />
-      <!-- md: 50px de alto, botones de 40px (el alto de Button e Input). -->
+      <!-- sm: 40px de alto, botones de 32px; no pasa de una fila de tabla (el pie de Data Table). -->
+      <mimi-pagination aria-label="Paginación pequeña" size="sm" [(page)]="page" [total]="240" />
+      <!-- md (por defecto): 50px de alto, botones de 40px (el alto de Button e Input). -->
       <mimi-pagination
         aria-label="Paginación del tamaño normal"
         size="md"
