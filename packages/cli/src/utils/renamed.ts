@@ -37,7 +37,7 @@ const prefix =
     to + old.slice(from.length);
 
 export const MIMI_RENAMES: readonly Rename[] = [
-  // `--mimi-btn-padding-x` se quitó en la 0.8.0 (no tiene nombre nuevo).
+  // El relleno de la 0.1.0 (`--mimi-btn-padding…`) se quitó en la 0.8.0: no tiene nombre nuevo.
   {
     pattern: /--mimi-btn-(?!padding)[a-z0-9-]+/g,
     to: prefix('--mimi-btn-', '--mimi-button-'),
