@@ -345,6 +345,16 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
     expect(pagination.classList).toContain('p-[3px]');
   });
 
+  it('revisión de P1: la paginación del pie lleva el nombre de la tabla; las celdas fijas suben con el foco', async () => {
+    const { table } = await setup();
+    const label =
+      table.getAttribute('aria-label') ?? table.querySelector('table')!.getAttribute('aria-label');
+    const pagination = table.querySelector<HTMLElement>('[data-slot="footer"] mimi-pagination')!;
+    expect(pagination.getAttribute('aria-label')).toBe(`Pagination: ${label}`);
+    const select = table.querySelector('tbody td')!;
+    expect(select.className).toContain('focus-within:z-[3]');
+  });
+
   it('M.24: la barra, el pie y el botón de orden con propiedades lógicas (RTL)', async () => {
     const { table } = await setup();
     const classes = (selector: string) => table.querySelector(selector)!.className.split(/\s+/);

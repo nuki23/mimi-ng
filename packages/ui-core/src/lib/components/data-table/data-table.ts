@@ -31,7 +31,7 @@ import {
   MimiMenuCheckboxItem,
 } from '@/components/ui/dropdown-menu';
 import { MimiInput } from '@/components/ui/input';
-import { MimiPagination } from '@/components/ui/pagination';
+import { MIMI_PAGINATION_TEXT, MimiPagination } from '@/components/ui/pagination';
 import {
   MimiSheet,
   MimiSheetBody,
@@ -309,9 +309,14 @@ const UI = {
   actionsHead: cn(HEAD_CLASSES, 'w-14'),
   selectCell: cn(
     CELL_CLASSES,
-    'sticky start-0 z-[1] box-border w-11 min-w-11 max-w-11 pe-0 ps-3.5',
+    'sticky start-0 z-[1] focus-within:z-[3] box-border w-11 min-w-11 max-w-11 pe-0 ps-3.5',
   ),
-  expandCell: cn(CELL_CLASSES, 'sticky z-[1] box-border w-9 min-w-9 max-w-9 px-0'),
+  // Con el foco dentro, la celda fija sube sobre la de la fila siguiente: con filas de 30 px
+  // (sm + compact), esa tapaba el borde de abajo del anillo de foco (revisión de P1).
+  expandCell: cn(
+    CELL_CLASSES,
+    'sticky z-[1] focus-within:z-[3] box-border w-9 min-w-9 max-w-9 px-0',
+  ),
   actionsCell: cn(CELL_CLASSES, 'px-2 text-center'),
   clearSelection: cn(ICON_BUTTON_CLASSES, 'h-[30px] px-2.5 text-[0.8125rem] font-medium'),
   clearSearch: cn(
@@ -946,6 +951,7 @@ interface ColumnView<T> {
         <!-- En el teléfono, compacta: sin «filas por página». Pequeña en el pie (P4). -->
         <mimi-pagination
           size="sm"
+          [aria-label]="paginationLabel()"
           [total]="count()"
           [pageSizeOptions]="phone() ? noSizes : pageSizeOptions()"
           [(page)]="page"
@@ -1080,6 +1086,16 @@ export class MimiDataTable<T = any> {
   /** Nombre de la tabla. */
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly userClass = input('', { alias: 'class' });
+
+  private readonly paginationText = inject(MIMI_PAGINATION_TEXT);
+  /**
+   * El nombre de la paginación del pie lleva el de la tabla («Paginación: Clientes»): con varias
+   * tablas en la página, cada región de navegación tiene un nombre distinto (APG, Landmarks).
+   */
+  protected readonly paginationLabel = computed(() => {
+    const table = this.ariaLabel();
+    return table ? `${this.paginationText.label}: ${table}` : undefined;
+  });
 
   /** Ids elegidos. Admite `[(selection)]`. */
   readonly selection = model<unknown[]>([]);

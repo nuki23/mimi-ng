@@ -16,6 +16,8 @@ import { MimiInputOtp } from '@/components/ui/input-otp';
         aria-describedby="otp-msg"
         [separatorAfter]="3"
         [success]="status() === 'ok'"
+        [invalid]="status() === 'error'"
+        [touched]="true"
         [(value)]="code"
       />
       <span id="otp-msg" role="status" class="min-h-5 text-[13px]" [class]="messageClass()">

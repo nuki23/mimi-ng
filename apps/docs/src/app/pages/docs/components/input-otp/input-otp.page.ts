@@ -139,7 +139,7 @@ export const INPUT_OTP_PAGE: DocPage = {
         type: 'boolean',
         default: 'false',
         description:
-          'El código se verificó: borde y anillo de éxito. El error lo da el formulario.',
+          'Borde y anillo de éxito; el mensaje es tuyo (`role="status"` y `aria-describedby`). Gana el error.',
       },
       {
         name: 'size',

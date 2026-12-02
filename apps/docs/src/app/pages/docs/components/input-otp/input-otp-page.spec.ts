@@ -3,12 +3,30 @@ import { provideRouter } from '@angular/router';
 import { examples, PAGE_EXAMPLES_TIMEOUT, settle } from '../../../../code/code-preview.testing';
 import { HighlighterService } from '../../../../code/highlighter.service';
 import { validateDocPage } from '../../../../doc-page/doc-page.rules';
+import { InputOtpVerifyExample } from './examples/input-otp-verify.example';
 import { InputOtpPage } from './input-otp-page';
 import { INPUT_OTP_PAGE } from './input-otp.page';
 
 // El orden de las secciones y los límites de la plantilla los prueba doc-page/doc-pages.spec.ts.
 describe('InputOtpPage', () => {
   it('cumple la plantilla', () => expect(validateDocPage(INPUT_OTP_PAGE)).toEqual([]));
+
+  it('verificación: un código incorrecto marca el campo como inválido, no solo con el texto (revisión de P2)', async () => {
+    const fixture = TestBed.createComponent(InputOtpVerifyExample);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const input = el.querySelector<HTMLInputElement>('mimi-input-otp input')!;
+    input.value = '246811';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(el.querySelector('mimi-input-otp')!.hasAttribute('data-invalid')).toBe(true);
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    input.value = '246810';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(el.querySelector('mimi-input-otp')!.hasAttribute('data-success')).toBe(true);
+    expect(input.getAttribute('aria-invalid')).not.toBe('true');
+  });
 
   it(
     'cada ejemplo corre en Preview y su pestaña Código muestra el archivo real',
