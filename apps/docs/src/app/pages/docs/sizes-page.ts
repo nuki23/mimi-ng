@@ -193,12 +193,12 @@ export class SizesPage {
   protected readonly how = HOW;
   protected readonly zone = [
     '<!-- Llega: el contenedor lleva data-size (o mimiSize) -->',
-    '<section data-size="md" style="--mimi-btn-height: 2.25rem">',
+    '<section data-size="md" style="--mimi-button-height: 2.25rem">',
     '  <button mimiBtn>Guardar</button>',
     '</section>',
     '',
     '<!-- No llega: sin data-size, el botón usa la medida calculada en :root -->',
-    '<section style="--mimi-btn-height: 2.25rem">…</section>',
+    '<section style="--mimi-button-height: 2.25rem">…</section>',
   ].join('\n');
   protected readonly demo = ['sm', 'md', 'lg'] as const;
 }

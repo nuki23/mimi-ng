@@ -228,7 +228,7 @@ describe('MimiDatePicker', { timeout: 20_000 }, () => {
     expect(trigger('plain').classList).toContain('rounded-none');
     await open('plain');
     expect(panel()!.classList).toContain('p-6');
-    expect(panel()!.className).not.toContain('p-[var(--mimi-date-padding,12px)]');
+    expect(panel()!.className).not.toContain('p-[var(--mimi-date-picker-padding,12px)]');
   });
 
   it('Reactive Forms: elige, error de requerido y tocado al cerrar', async () => {

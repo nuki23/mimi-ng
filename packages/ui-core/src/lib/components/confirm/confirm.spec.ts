@@ -140,7 +140,7 @@ describe('injectMimiConfirm', { timeout: 20_000 }, () => {
       expect(button(slot).classList).toContain('h-9');
       expect(button(slot).classList).toContain('px-3.5');
       expect(button(slot).classList).not.toContain(
-        'h-[var(--mimi-btn-height,var(--mimi-control-height,2.5rem))]',
+        'h-[var(--mimi-button-height,var(--mimi-control-height,2.5rem))]',
       );
     }
   });

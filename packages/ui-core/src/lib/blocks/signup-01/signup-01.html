@@ -180,7 +180,7 @@
     <button
       mimiBtn
       type="submit"
-      class="h-[calc(var(--mimi-btn-h,var(--mimi-control-height,2.5rem))+4px)] text-[0.9375rem] font-semibold aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]"
+      class="h-[calc(var(--mimi-button-h,var(--mimi-control-height,2.5rem))+4px)] text-[0.9375rem] font-semibold aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]"
       [attr.aria-disabled]="loading() || !complete() ? 'true' : null"
       [attr.aria-busy]="loading() ? 'true' : null"
       [attr.aria-describedby]="id + '-hint'"

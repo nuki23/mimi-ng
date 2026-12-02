@@ -94,8 +94,8 @@ export function mimiFormatFileSize(bytes: number, locale: string): string {
  * de solo lectura, sin hover ni clic. Su borde punteado de 2px es el del diseño.
  */
 const ZONE_BASE = cn(
-  'flex w-full cursor-pointer flex-col items-center justify-center gap-2 p-[var(--mimi-upload-p,1rem)] text-center font-sans text-foreground',
-  'min-h-[var(--mimi-upload-min-h,var(--mimi-upload-height,176px))] rounded-[var(--mimi-upload-radius,var(--mimi-radius-card,1rem))] border-2',
+  'flex w-full cursor-pointer flex-col items-center justify-center gap-2 p-[var(--mimi-file-upload-p,1rem)] text-center font-sans text-foreground',
+  'min-h-[var(--mimi-file-upload-min-h,var(--mimi-file-upload-height,176px))] rounded-[var(--mimi-file-upload-radius,var(--mimi-radius-card,1rem))] border-2',
   'mimi-transition outline-none',
   'focus-visible:border-[color:var(--mimi-input-border-focus,var(--mimi-ring))] focus-visible:ring-[length:var(--mimi-input-focus-ring-width,3px)] focus-visible:ring-ring-soft',
   'not-disabled:not-aria-disabled:active:scale-(--mimi-press-scale) not-disabled:not-aria-disabled:active:ring-[length:var(--mimi-input-focus-ring-width,3px)] not-disabled:not-aria-disabled:active:ring-ring-soft',
@@ -105,19 +105,19 @@ const ZONE_BASE = cn(
 const ZONE = {
   idle: cn(
     ZONE_BASE,
-    'border-dashed border-[color:var(--mimi-upload-border,var(--mimi-input-border,var(--mimi-input)))] bg-[color:var(--mimi-upload-bg,var(--mimi-dropzone,var(--mimi-muted)))] not-disabled:not-aria-disabled:hover:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]',
+    'border-dashed border-[color:var(--mimi-file-upload-border,var(--mimi-input-border,var(--mimi-input)))] bg-[color:var(--mimi-file-upload-bg,var(--mimi-file-upload-dropzone,var(--mimi-muted)))] not-disabled:not-aria-disabled:hover:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]',
   ),
   over: cn(
     ZONE_BASE,
-    'scale-[1.01] border-solid border-[color:var(--mimi-upload-active-border,var(--mimi-dropzone-active-border,var(--mimi-ring)))] bg-[color:var(--mimi-upload-active-bg,var(--mimi-dropzone-active,var(--mimi-primary-subtle)))] shadow-[0_0_0_4px_var(--mimi-ring-soft)] motion-reduce:scale-100',
+    'scale-[1.01] border-solid border-[color:var(--mimi-file-upload-active-border,var(--mimi-file-upload-dropzone-active-border,var(--mimi-ring)))] bg-[color:var(--mimi-file-upload-active-bg,var(--mimi-file-upload-dropzone-active,var(--mimi-primary-subtle)))] shadow-[0_0_0_4px_var(--mimi-ring-soft)] motion-reduce:scale-100',
   ),
   invalid: cn(
     ZONE_BASE,
-    'border-dashed border-[color:var(--mimi-input-error,var(--mimi-destructive))] bg-[color:var(--mimi-upload-bg,var(--mimi-dropzone,var(--mimi-muted)))] focus-visible:border-[color:var(--mimi-input-error,var(--mimi-destructive))] focus-visible:ring-destructive-ring',
+    'border-dashed border-[color:var(--mimi-input-error,var(--mimi-destructive))] bg-[color:var(--mimi-file-upload-bg,var(--mimi-file-upload-dropzone,var(--mimi-muted)))] focus-visible:border-[color:var(--mimi-input-error,var(--mimi-destructive))] focus-visible:ring-destructive-ring',
   ),
 } as const;
 const ICON_BASE =
-  'inline-flex size-[var(--mimi-upload-icon-s,var(--mimi-upload-icon-size,44px))] items-center justify-center rounded-full [&_svg]:size-[var(--mimi-upload-svg,22px)]';
+  'inline-flex size-[var(--mimi-file-upload-icon-s,var(--mimi-file-upload-icon-size,44px))] items-center justify-center rounded-full [&_svg]:size-[var(--mimi-file-upload-svg,22px)]';
 const ICON = {
   idle: cn(ICON_BASE, 'bg-muted text-foreground'),
   over: cn(
@@ -181,7 +181,7 @@ let nextId = 0;
       <span
         [id]="headingId"
         data-slot="title"
-        class="text-[length:var(--mimi-upload-title,0.875rem)] font-semibold"
+        class="text-[length:var(--mimi-file-upload-title,0.875rem)] font-semibold"
         >{{
           over() ? texts.drop(dragCount()) : heading() || (readonly() ? readonlyTitle : texts.title)
         }}</span
@@ -192,7 +192,7 @@ let nextId = 0;
         &ngsp;<span
           [id]="hintId"
           data-slot="hint"
-          class="text-[length:var(--mimi-upload-hint,0.78125rem)] text-muted-foreground"
+          class="text-[length:var(--mimi-file-upload-hint,0.78125rem)] text-muted-foreground"
           >{{ hint() }}</span
         >
       }
@@ -488,7 +488,7 @@ const TYPE_ICON = {
 
 const ITEM_BASE = cn(
   'flex items-center gap-3 border bg-card p-2.5 text-card-foreground shadow-[shadow:var(--mimi-shadow-neutral)]',
-  'rounded-[var(--mimi-upload-item-radius,var(--mimi-radius,0.75rem))]',
+  'rounded-[var(--mimi-file-upload-item-radius,var(--mimi-radius,0.75rem))]',
 );
 const ITEM = {
   default: cn(ITEM_BASE, 'border-border'),
@@ -514,14 +514,14 @@ const ITEM = {
       <img
         alt=""
         data-slot="thumbnail"
-        class="size-[var(--mimi-upload-thumb-size,44px)] shrink-0 rounded-[var(--mimi-radius-sm)] object-cover"
+        class="size-[var(--mimi-file-upload-thumb-size,44px)] shrink-0 rounded-[var(--mimi-radius-sm)] object-cover"
         [src]="url"
       />
     } @else {
       <span
         aria-hidden="true"
         data-slot="icon"
-        class="inline-flex size-[var(--mimi-upload-thumb-size,44px)] shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] [&_svg]:size-5"
+        class="inline-flex size-[var(--mimi-file-upload-thumb-size,44px)] shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] [&_svg]:size-5"
         [class]="typeIcon().tone"
       >
         @if (customIcon()) {

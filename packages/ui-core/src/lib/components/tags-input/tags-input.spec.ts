@@ -226,13 +226,13 @@ describe('MimiTagsInput', () => {
     const root = fixture.nativeElement as HTMLElement;
     const chip = () => root.querySelector<HTMLElement>('[data-test="plain"] mimi-chip')!;
     // Sin solo lectura, el chip de siempre (sin borde).
-    expect(chip().className).not.toContain('--mimi-tags-chip-readonly-border');
+    expect(chip().className).not.toContain('--mimi-tags-input-chip-readonly-border');
     fixture.componentInstance.ro.set(true);
     await settle(fixture);
     // El fondo de solo lectura (70 % de muted) es casi el del chip (secondary): el chip toma el
     // fondo del campo y un borde con contraste de 3:1 (lo mide Playwright).
     expect(chip().className).toContain(
-      'border-[color:var(--mimi-tags-chip-readonly-border,var(--mimi-muted-foreground))]',
+      'border-[color:var(--mimi-tags-input-chip-readonly-border,var(--mimi-muted-foreground))]',
     );
     expect(chip().className).toContain(
       'bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]',

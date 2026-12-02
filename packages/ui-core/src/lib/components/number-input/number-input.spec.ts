@@ -270,8 +270,8 @@ describe('MimiNumberInput', () => {
     host.extra.set('h-12 rounded-none border-primary');
     await settle(fixture);
     expect(box.className).toContain('h-12');
-    expect(box.className).not.toContain('h-[var(--mimi-number-height');
-    expect(box.className).not.toContain('rounded-[var(--mimi-number-radius');
+    expect(box.className).not.toContain('h-[var(--mimi-number-input-height');
+    expect(box.className).not.toContain('rounded-[var(--mimi-number-input-radius');
     expect(box.className).toContain(
       'focus-within:ring-[length:var(--mimi-input-focus-ring-width,3px)]',
     );
@@ -295,7 +295,7 @@ describe('MimiNumberInput', () => {
       expect(button.className).toContain('text-muted-foreground');
       expect(button.className).toContain('not-aria-disabled:hover:text-foreground');
       expect(button.className).toContain(
-        'not-aria-disabled:hover:bg-[color:var(--mimi-number-button-hover,var(--mimi-accent))]',
+        'not-aria-disabled:hover:bg-[color:var(--mimi-number-input-button-hover,var(--mimi-accent))]',
       );
     }
   });

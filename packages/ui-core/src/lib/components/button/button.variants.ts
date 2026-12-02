@@ -78,25 +78,25 @@ const TONE_CLASSES = {
 /**
  * Clases de mimiBtn (docs/design/Mimi Componentes.dc.html, sección 1). Todas literales para
  * que Tailwind las detecte. Las medidas siguen la cascada de la spec 6.2:
- * --mimi-btn-* → --mimi-control-* / --mimi-radius → valor del diseño. La variante da la forma
+ * --mimi-button-* → --mimi-control-* / --mimi-radius → valor del diseño. La variante da la forma
  * y el tono, los colores (TONE_CLASSES).
  */
 /** Alto, hueco, relleno y texto de un botón con texto: salen de la escala de tamaños del tema. */
 const SIZE_SCALE =
-  'h-[var(--mimi-btn-h,var(--mimi-btn-height,var(--mimi-control-height,2.5rem)))] gap-[var(--mimi-btn-gap-s,var(--mimi-btn-gap,0.5rem))] px-[var(--mimi-btn-px-s,var(--mimi-btn-px,1rem))] text-[length:var(--mimi-btn-text,var(--mimi-btn-font-size,0.875rem))]';
+  'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))] gap-[var(--mimi-button-gap-s,var(--mimi-button-gap,0.5rem))] px-[var(--mimi-button-px-s,var(--mimi-button-px,1rem))] text-[length:var(--mimi-button-text,var(--mimi-button-font-size,0.875rem))]';
 
 export const mimiButtonVariants = cva(
   [
     'relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap select-none',
-    'rounded-[var(--mimi-btn-radius,var(--mimi-radius,0.75rem))]',
-    'border-[length:var(--mimi-btn-border-width,1px)] border-transparent',
-    'font-sans leading-none font-[weight:var(--mimi-btn-font-weight,500)] tracking-[var(--mimi-btn-letter-spacing,normal)]',
+    'rounded-[var(--mimi-button-radius,var(--mimi-radius,0.75rem))]',
+    'border-[length:var(--mimi-button-border-width,1px)] border-transparent',
+    'font-sans leading-none font-[weight:var(--mimi-button-font-weight,500)] tracking-[var(--mimi-button-letter-spacing,normal)]',
     '[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
     buttonFocusStyles,
-    'focus-visible:outline-[length:var(--mimi-btn-focus-ring-width,2px)]',
+    'focus-visible:outline-[length:var(--mimi-button-focus-ring-width,2px)]',
     controlDisabledStyles,
-    // Escala al presionar: --mimi-btn-press-scale → --mimi-press-scale (spec 6.6).
-    'mimi-transition active:not-aria-busy:scale-[var(--mimi-btn-press-scale,var(--mimi-press-scale))]',
+    // Escala al presionar: --mimi-button-press-scale → --mimi-press-scale (spec 6.6).
+    'mimi-transition active:not-aria-busy:scale-[var(--mimi-button-press-scale,var(--mimi-press-scale))]',
     // Cargando: opacidad 85% y cursor de progreso (gana a disabled:). Un <button> que carga lleva
     // aria-disabled (R.33), cuyo pointer-events-none quitaría el cursor: en ese caso el puntero
     // vuelve (solo con data-loading, que pone Button cuando bloquea los clics) y el hover y el
@@ -127,7 +127,7 @@ export const mimiButtonVariants = cva(
         md: SIZE_SCALE,
         sm: SIZE_SCALE,
         lg: SIZE_SCALE,
-        icon: 'size-[var(--mimi-btn-h,var(--mimi-btn-height,var(--mimi-control-height,2.5rem)))] p-0',
+        icon: 'size-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))] p-0',
       },
     },
     compoundVariants: [

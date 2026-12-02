@@ -125,11 +125,11 @@ describe('MimiButton', () => {
     expect(button.classList).toContain('bg-primary');
     expect(button.classList).toContain('shadow-primary');
     expect(button.classList).toContain(
-      'h-[var(--mimi-btn-h,var(--mimi-btn-height,var(--mimi-control-height,2.5rem)))]',
+      'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]',
     );
     expect(button.classList).toContain('focus-visible:outline-ring');
     expect(button.classList).toContain(
-      'active:not-aria-busy:scale-[var(--mimi-btn-press-scale,var(--mimi-press-scale))]',
+      'active:not-aria-busy:scale-[var(--mimi-button-press-scale,var(--mimi-press-scale))]',
     );
     expect(button.hasAttribute('disabled')).toBe(false);
     expect(button.hasAttribute('aria-busy')).toBe(false);
@@ -255,15 +255,20 @@ describe('MimiButton', () => {
     const { host, button, update } = await setup();
     await update(() => host.variant.set('link'));
     expect(button.classList).toContain('px-1');
-    expect(button.classList).not.toContain('px-[var(--mimi-btn-px-s,var(--mimi-btn-px,1rem))]');
+    expect(button.classList).not.toContain(
+      'px-[var(--mimi-button-px-s,var(--mimi-button-px,1rem))]',
+    );
   });
 
   it.each<[MimiButtonSize, string]>([
     // La escala vive en el tema (`[data-size]`): los tres tamaños de texto llevan las mismas clases.
-    ['sm', 'h-[var(--mimi-btn-h,var(--mimi-btn-height,var(--mimi-control-height,2.5rem)))]'],
-    ['md', 'h-[var(--mimi-btn-h,var(--mimi-btn-height,var(--mimi-control-height,2.5rem)))]'],
-    ['lg', 'h-[var(--mimi-btn-h,var(--mimi-btn-height,var(--mimi-control-height,2.5rem)))]'],
-    ['icon', 'size-[var(--mimi-btn-h,var(--mimi-btn-height,var(--mimi-control-height,2.5rem)))]'],
+    ['sm', 'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]'],
+    ['md', 'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]'],
+    ['lg', 'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]'],
+    [
+      'icon',
+      'size-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]',
+    ],
   ])('tamaño %s con la cascada de alturas', async (size, expected) => {
     const { host, button, update } = await setup();
     await update(() => host.size.set(size));
@@ -279,7 +284,7 @@ describe('MimiButton', () => {
     expect(button.classList).toContain('w-full');
     expect(button.classList).not.toContain('bg-primary');
     expect(button.classList).not.toContain(
-      'h-[var(--mimi-btn-height,var(--mimi-control-height,2.5rem))]',
+      'h-[var(--mimi-button-height,var(--mimi-control-height,2.5rem))]',
     );
   });
 
@@ -290,17 +295,17 @@ describe('MimiButton', () => {
       expect(button.classList).toContain(cls);
     }
     for (const cls of [
-      'border-[length:var(--mimi-btn-border-width,1px)]',
-      'font-[weight:var(--mimi-btn-font-weight,500)]',
-      'text-[length:var(--mimi-btn-font-size,0.875rem)]',
-      'focus-visible:outline-[length:var(--mimi-btn-focus-ring-width,2px)]',
+      'border-[length:var(--mimi-button-border-width,1px)]',
+      'font-[weight:var(--mimi-button-font-weight,500)]',
+      'text-[length:var(--mimi-button-font-size,0.875rem)]',
+      'focus-visible:outline-[length:var(--mimi-button-focus-ring-width,2px)]',
     ]) {
       expect(button.classList).not.toContain(cls);
     }
     // Un color de contorno del usuario no borra el grosor (sin el tipo, sí lo borraría).
     await update(() => host.extra.set('focus-visible:outline-ring'));
     expect(button.classList).toContain(
-      'focus-visible:outline-[length:var(--mimi-btn-focus-ring-width,2px)]',
+      'focus-visible:outline-[length:var(--mimi-button-focus-ring-width,2px)]',
     );
   });
 

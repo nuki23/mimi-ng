@@ -253,10 +253,10 @@
   --mimi-thumb: oklch(1 0 0);
   --mimi-chip: var(--mimi-secondary);
   --mimi-chip-foreground: var(--mimi-secondary-foreground);
-  --mimi-dropzone: color-mix(in oklab, var(--mimi-muted) 55%, var(--mimi-background));
+  --mimi-file-upload-dropzone: color-mix(in oklab, var(--mimi-muted) 55%, var(--mimi-background));
   /* Con un archivo encima, la marca (decidido por el usuario, 12/11/2026; el diseño usa info). */
-  --mimi-dropzone-active: var(--mimi-primary-subtle);
-  --mimi-dropzone-active-border: var(--mimi-ring);
+  --mimi-file-upload-dropzone-active: var(--mimi-primary-subtle);
+  --mimi-file-upload-dropzone-active-border: var(--mimi-ring);
   --mimi-strength-weak: var(--mimi-destructive);
   --mimi-strength-medium: var(--mimi-warning);
   --mimi-strength-strong: var(--mimi-success);
@@ -271,8 +271,8 @@
  * (o lo hereda de un contenedor `mimiSize`) y lee estas variables, sin clases propias por tamaño:
  * alto, relleno lateral, texto, ícono y hueco. `md` es el de `:root` (por defecto).
  *
- * Las variables `--mimi-btn-h`, `--mimi-input-h` y `--mimi-avatar-s` llevan además los tokens por
- * tamaño de siempre (`--mimi-btn-height`, `-sm` y `-lg`…): se resuelven en cada bloque, así un
+ * Las variables `--mimi-button-h`, `--mimi-input-h` y `--mimi-avatar-s` llevan además los tokens por
+ * tamaño de siempre (`--mimi-button-height`, `-sm` y `-lg`…): se resuelven en cada bloque, así un
  * `md` dentro de un `sm` no hereda el alto del `sm`.
  */
 :root,
@@ -282,10 +282,10 @@
   --mimi-size-text: 0.875rem;
   --mimi-size-icon: var(--mimi-icon-size, 1rem);
   --mimi-size-gap: 0.5rem;
-  --mimi-btn-h: var(--mimi-btn-height, var(--mimi-size-height));
-  --mimi-btn-text: var(--mimi-btn-font-size, var(--mimi-size-text));
-  --mimi-btn-gap-s: var(--mimi-btn-gap, var(--mimi-size-gap));
-  --mimi-btn-px-s: var(--mimi-btn-px, var(--mimi-size-px));
+  --mimi-button-h: var(--mimi-button-height, var(--mimi-size-height));
+  --mimi-button-text: var(--mimi-button-font-size, var(--mimi-size-text));
+  --mimi-button-gap-s: var(--mimi-button-gap, var(--mimi-size-gap));
+  --mimi-button-px-s: var(--mimi-button-px, var(--mimi-size-px));
   --mimi-input-h: var(--mimi-input-height, var(--mimi-size-height));
   --mimi-input-text: var(--mimi-input-font-size, var(--mimi-size-text));
   --mimi-avatar-s: var(--mimi-avatar-size, 2.5rem);
@@ -306,8 +306,8 @@
   --mimi-tabs-h-u: var(--mimi-tabs-height, 44px);
   --mimi-tabs-h-p: 34px;
   --mimi-tabs-text-p: 0.84375rem;
-  --mimi-toggle-h: var(--mimi-toggle-group-item-height, 32px);
-  --mimi-toggle-px: var(--mimi-toggle-group-item-px, 12px);
+  --mimi-toggle-group-h: var(--mimi-toggle-group-item-height, 32px);
+  --mimi-toggle-group-px: var(--mimi-toggle-group-item-px, 12px);
   --mimi-badge-h: var(--mimi-badge-height, 22px);
   --mimi-badge-px-s: var(--mimi-badge-px, 0.625rem);
   --mimi-chip-h: var(--mimi-chip-height, 26px);
@@ -316,8 +316,8 @@
   --mimi-slider-thumb-s: var(--mimi-slider-thumb-size, 20px);
   --mimi-toolbar-item-s: var(--mimi-toolbar-item-size, 40px);
   --mimi-toolbar-icon: 18px;
-  --mimi-cal-cell: var(--mimi-date-cell-size, 36px);
-  --mimi-cal-nav: 30px;
+  --mimi-calendar-cell: var(--mimi-calendar-cell-size, 36px);
+  --mimi-calendar-nav: 30px;
   --mimi-menu-item-h: var(--mimi-menu-item-height, 32px);
   --mimi-menu-text: 0.875rem;
   --mimi-command-input-h: var(--mimi-command-input-height, 52px);
@@ -338,12 +338,12 @@
   --mimi-otp-h: var(--mimi-otp-height, 54px);
   --mimi-otp-text: var(--mimi-otp-font-size, 1.375rem);
   --mimi-otp-gap-s: var(--mimi-otp-gap, 8px);
-  --mimi-upload-min-h: var(--mimi-upload-height, 176px);
-  --mimi-upload-p: 1rem;
-  --mimi-upload-icon-s: var(--mimi-upload-icon-size, 44px);
-  --mimi-upload-svg: 22px;
-  --mimi-upload-title: 0.875rem;
-  --mimi-upload-hint: 0.78125rem;
+  --mimi-file-upload-min-h: var(--mimi-file-upload-height, 176px);
+  --mimi-file-upload-p: 1rem;
+  --mimi-file-upload-icon-s: var(--mimi-file-upload-icon-size, 44px);
+  --mimi-file-upload-svg: 22px;
+  --mimi-file-upload-title: 0.875rem;
+  --mimi-file-upload-hint: 0.78125rem;
   /* Card (R.19): el relleno de las piezas y el hueco entre dos seguidas. */
   --mimi-card-p: var(--mimi-card-padding, 1.5rem);
   --mimi-card-gap-s: var(--mimi-card-gap, 1rem);
@@ -365,10 +365,10 @@
   --mimi-size-text: 0.8125rem;
   --mimi-size-icon: var(--mimi-icon-size-sm, 0.875rem);
   --mimi-size-gap: 0.375rem;
-  --mimi-btn-h: var(--mimi-btn-height-sm, var(--mimi-size-height));
-  --mimi-btn-text: var(--mimi-size-text);
-  --mimi-btn-gap-s: var(--mimi-size-gap);
-  --mimi-btn-px-s: var(--mimi-size-px);
+  --mimi-button-h: var(--mimi-button-height-sm, var(--mimi-size-height));
+  --mimi-button-text: var(--mimi-size-text);
+  --mimi-button-gap-s: var(--mimi-size-gap);
+  --mimi-button-px-s: var(--mimi-size-px);
   --mimi-input-h: var(--mimi-input-height-sm, var(--mimi-size-height));
   --mimi-input-text: var(--mimi-size-text);
   --mimi-avatar-s: var(--mimi-avatar-size-sm, 2rem);
@@ -387,8 +387,8 @@
   --mimi-tabs-h-u: 36px;
   --mimi-tabs-h-p: 30px;
   --mimi-tabs-text-p: 0.78125rem;
-  --mimi-toggle-h: 28px;
-  --mimi-toggle-px: 10px;
+  --mimi-toggle-group-h: 28px;
+  --mimi-toggle-group-px: 10px;
   --mimi-badge-h: 18px;
   --mimi-badge-px-s: 0.5rem;
   --mimi-chip-h: 22px;
@@ -397,8 +397,8 @@
   --mimi-slider-thumb-s: 16px;
   --mimi-toolbar-item-s: 32px;
   --mimi-toolbar-icon: 16px;
-  --mimi-cal-cell: 32px;
-  --mimi-cal-nav: 28px;
+  --mimi-calendar-cell: 32px;
+  --mimi-calendar-nav: 28px;
   --mimi-menu-item-h: 28px;
   --mimi-menu-text: 0.8125rem;
   --mimi-command-input-h: 44px;
@@ -418,12 +418,12 @@
   --mimi-otp-h: 46px;
   --mimi-otp-text: 1.125rem;
   --mimi-otp-gap-s: 6px;
-  --mimi-upload-min-h: 136px;
-  --mimi-upload-p: 0.75rem;
-  --mimi-upload-icon-s: 36px;
-  --mimi-upload-svg: 18px;
-  --mimi-upload-title: 0.8125rem;
-  --mimi-upload-hint: 0.75rem;
+  --mimi-file-upload-min-h: 136px;
+  --mimi-file-upload-p: 0.75rem;
+  --mimi-file-upload-icon-s: 36px;
+  --mimi-file-upload-svg: 18px;
+  --mimi-file-upload-title: 0.8125rem;
+  --mimi-file-upload-hint: 0.75rem;
   --mimi-card-p: 1rem;
   --mimi-card-gap-s: 0.75rem;
   --mimi-accordion-h: 44px;
@@ -442,10 +442,10 @@
   --mimi-size-text: 0.9375rem;
   --mimi-size-icon: 1.125rem;
   --mimi-size-gap: 0.5rem;
-  --mimi-btn-h: var(--mimi-btn-height-lg, var(--mimi-size-height));
-  --mimi-btn-text: var(--mimi-size-text);
-  --mimi-btn-gap-s: var(--mimi-size-gap);
-  --mimi-btn-px-s: var(--mimi-size-px);
+  --mimi-button-h: var(--mimi-button-height-lg, var(--mimi-size-height));
+  --mimi-button-text: var(--mimi-size-text);
+  --mimi-button-gap-s: var(--mimi-size-gap);
+  --mimi-button-px-s: var(--mimi-size-px);
   --mimi-input-h: var(--mimi-input-height-lg, var(--mimi-size-height));
   --mimi-input-text: var(--mimi-size-text);
   --mimi-avatar-s: var(--mimi-avatar-size-lg, 3.5rem);
@@ -464,8 +464,8 @@
   --mimi-tabs-h-u: 52px;
   --mimi-tabs-h-p: 40px;
   --mimi-tabs-text-p: 0.9375rem;
-  --mimi-toggle-h: 40px;
-  --mimi-toggle-px: 16px;
+  --mimi-toggle-group-h: 40px;
+  --mimi-toggle-group-px: 16px;
   --mimi-badge-h: 26px;
   --mimi-badge-px-s: 0.75rem;
   --mimi-chip-h: 30px;
@@ -474,8 +474,8 @@
   --mimi-slider-thumb-s: 24px;
   --mimi-toolbar-item-s: 48px;
   --mimi-toolbar-icon: 20px;
-  --mimi-cal-cell: 40px;
-  --mimi-cal-nav: 34px;
+  --mimi-calendar-cell: 40px;
+  --mimi-calendar-nav: 34px;
   --mimi-menu-item-h: 36px;
   --mimi-menu-text: 0.9375rem;
   --mimi-command-input-h: 60px;
@@ -495,12 +495,12 @@
   --mimi-otp-h: 62px;
   --mimi-otp-text: 1.625rem;
   --mimi-otp-gap-s: 10px;
-  --mimi-upload-min-h: 216px;
-  --mimi-upload-p: 1.5rem;
-  --mimi-upload-icon-s: 52px;
-  --mimi-upload-svg: 26px;
-  --mimi-upload-title: 0.9375rem;
-  --mimi-upload-hint: 0.84375rem;
+  --mimi-file-upload-min-h: 216px;
+  --mimi-file-upload-p: 1.5rem;
+  --mimi-file-upload-icon-s: 52px;
+  --mimi-file-upload-svg: 26px;
+  --mimi-file-upload-title: 0.9375rem;
+  --mimi-file-upload-hint: 0.84375rem;
   --mimi-card-p: 2rem;
   --mimi-card-gap-s: 1.25rem;
   --mimi-accordion-h: 60px;
@@ -693,9 +693,9 @@
   --mimi-thumb: oklch(0.985 0 0);
   --mimi-chip: var(--mimi-secondary);
   --mimi-chip-foreground: var(--mimi-secondary-foreground);
-  --mimi-dropzone: color-mix(in oklab, var(--mimi-muted) 50%, var(--mimi-background));
-  --mimi-dropzone-active: var(--mimi-primary-subtle);
-  --mimi-dropzone-active-border: var(--mimi-ring);
+  --mimi-file-upload-dropzone: color-mix(in oklab, var(--mimi-muted) 50%, var(--mimi-background));
+  --mimi-file-upload-dropzone-active: var(--mimi-primary-subtle);
+  --mimi-file-upload-dropzone-active-border: var(--mimi-ring);
   --mimi-strength-weak: var(--mimi-destructive);
   --mimi-strength-medium: var(--mimi-warning);
   --mimi-strength-strong: var(--mimi-success);
@@ -811,9 +811,9 @@
   --color-thumb: var(--mimi-thumb);
   --color-chip: var(--mimi-chip);
   --color-chip-foreground: var(--mimi-chip-foreground);
-  --color-dropzone: var(--mimi-dropzone);
-  --color-dropzone-active: var(--mimi-dropzone-active);
-  --color-dropzone-active-border: var(--mimi-dropzone-active-border);
+  --color-file-upload-dropzone: var(--mimi-file-upload-dropzone);
+  --color-file-upload-dropzone-active: var(--mimi-file-upload-dropzone-active);
+  --color-file-upload-dropzone-active-border: var(--mimi-file-upload-dropzone-active-border);
   --color-strength-weak: var(--mimi-strength-weak);
   --color-strength-medium: var(--mimi-strength-medium);
   --color-strength-strong: var(--mimi-strength-strong);

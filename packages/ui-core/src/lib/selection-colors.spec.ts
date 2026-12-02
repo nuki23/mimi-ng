@@ -42,8 +42,12 @@ describe('Colores de selección, arrastre y acento', () => {
 
   it('los tokens de soltar en File Upload son de la marca, en claro y oscuro', () => {
     const css = selectionSource('theme/theme-base.css');
-    expect(css.match(/--mimi-dropzone-active: var\(--mimi-primary-subtle\);/g)?.length).toBe(2);
-    expect(css.match(/--mimi-dropzone-active-border: var\(--mimi-ring\);/g)?.length).toBe(2);
+    expect(
+      css.match(/--mimi-file-upload-dropzone-active: var\(--mimi-primary-subtle\);/g)?.length,
+    ).toBe(2);
+    expect(
+      css.match(/--mimi-file-upload-dropzone-active-border: var\(--mimi-ring\);/g)?.length,
+    ).toBe(2);
   });
 
   it('Tree: elegido con primary-subtle y texto primary; el anillo, solo con focus-visible', () => {

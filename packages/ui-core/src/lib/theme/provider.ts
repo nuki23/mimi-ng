@@ -64,9 +64,13 @@ const GROUPS: readonly {
   { key: 'controls', scope: 'any', name: controlName },
 ];
 
-/** Prefijo de las variables de cada componente: button.fontWeight → --mimi-btn-font-weight. */
+/**
+ * Prefijo de las variables de cada componente: button.fontWeight → --mimi-button-font-weight.
+ * Desde la 0.9.0 (P5 de `docs/spec/api-1.0.md`), el nombre completo del componente (antes `btn`,
+ * `number`, `tags`, `upload`, `date`).
+ */
 const COMPONENT_PREFIX: Record<keyof MimiComponentTokens, string> = {
-  button: 'btn',
+  button: 'button',
   input: 'input',
   card: 'card',
   avatar: 'avatar',
@@ -89,16 +93,17 @@ const COMPONENT_PREFIX: Record<keyof MimiComponentTokens, string> = {
   pagination: 'pagination',
   toggleGroup: 'toggle-group',
   progress: 'progress',
-  numberInput: 'number',
+  numberInput: 'number-input',
   password: 'password',
   inputMask: 'mask',
   inputOtp: 'otp',
   chip: 'chip',
-  tagsInput: 'tags',
+  tagsInput: 'tags-input',
   slider: 'slider',
   combobox: 'combobox',
-  date: 'date',
-  fileUpload: 'upload',
+  // La familia de fechas comparte un grupo, pero cada variable es de su componente (DATE_NAMES).
+  date: 'calendar',
+  fileUpload: 'file-upload',
   colorPicker: 'color-picker',
   tree: 'tree',
   sortable: 'sortable',
@@ -108,6 +113,14 @@ const COMPONENT_PREFIX: Record<keyof MimiComponentTokens, string> = {
   stepper: 'stepper',
   dataTable: 'table',
   loading: 'loading',
+};
+
+/** `components.date`: el día es de Calendar; el relleno, de Date Picker; los atajos, de Date Range. */
+const DATE_NAMES: Record<string, string> = {
+  cellSize: 'calendar-cell-size',
+  cellRadius: 'calendar-cell-radius',
+  padding: 'date-picker-padding',
+  presetsWidth: 'date-range-presets-width',
 };
 
 /** Caracteres que romperían el CSS o cerrarían la etiqueta <style>. */
@@ -143,7 +156,9 @@ export function mimiThemeToCss(preset: MimiThemePreset): string {
   for (const component of Object.keys(components) as (keyof MimiComponentTokens)[]) {
     const tokens = components[component] as TokenGroup | undefined;
     for (const [key, value] of Object.entries(tokens ?? {})) {
-      add('any', `${COMPONENT_PREFIX[component]}-${kebab(key)}`, value);
+      const name =
+        (component === 'date' && DATE_NAMES[key]) || `${COMPONENT_PREFIX[component]}-${kebab(key)}`;
+      add('any', name, value);
     }
   }
 
@@ -153,11 +168,11 @@ export function mimiThemeToCss(preset: MimiThemePreset): string {
 
   // El :root del preset le ganaría al prefers-reduced-motion de theme-base.css.
   const hasMotion = declarations.any.some((d) =>
-    /--mimi-(press-scale|press-scale-sm|lift|transition|btn-press-scale):/.test(d),
+    /--mimi-(press-scale|press-scale-sm|lift|transition|button-press-scale):/.test(d),
   );
   if (hasMotion) {
-    const btnScale = declarations.any.some((d) => d.startsWith('  --mimi-btn-press-scale:'))
-      ? '\n    --mimi-btn-press-scale: 1;'
+    const btnScale = declarations.any.some((d) => d.startsWith('  --mimi-button-press-scale:'))
+      ? '\n    --mimi-button-press-scale: 1;'
       : '';
     blocks.push(
       `@media (prefers-reduced-motion: reduce) {\n  :root {\n    --mimi-press-scale: 1;\n    --mimi-press-scale-sm: 1;\n    --mimi-lift: 0;${btnScale}\n  }\n}`,

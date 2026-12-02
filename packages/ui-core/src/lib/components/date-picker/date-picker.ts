@@ -45,7 +45,7 @@ export const MIMI_DATE_TRIGGER_CLASSES = cn(
 
 /** El panel del Popover con los tokens del calendario. */
 export const MIMI_DATE_PANEL_CLASSES =
-  'w-auto gap-2 p-[var(--mimi-date-padding,12px)] bg-[color:var(--mimi-date-menu-bg,var(--mimi-popover))] shadow-[shadow:var(--mimi-date-menu-shadow,var(--mimi-shadow-popover))]';
+  'w-auto gap-2 p-[var(--mimi-date-picker-padding,12px)] bg-[color:var(--mimi-date-picker-menu-bg,var(--mimi-popover))] shadow-[shadow:var(--mimi-date-picker-menu-shadow,var(--mimi-shadow-popover))]';
 
 /** Formato del disparador por defecto: «30 sept 2026». */
 const DEFAULT_FORMAT: Intl.DateTimeFormatOptions = {

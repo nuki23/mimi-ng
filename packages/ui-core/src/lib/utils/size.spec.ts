@@ -85,7 +85,7 @@ describe('escala de tamaños (R.1)', () => {
     // comprueba `theme/size-scale.spec.ts`.
     expect(q('inherit').closest('[data-size]')?.getAttribute('data-size')).toBe('sm');
     expect(q('field').closest('[data-size]')?.getAttribute('data-size')).toBe('sm');
-    expect([...q('inherit').classList].join(' ')).toContain('h-[var(--mimi-btn-h,');
+    expect([...q('inherit').classList].join(' ')).toContain('h-[var(--mimi-button-h,');
     expect([...q('field').classList].join(' ')).toContain('h-[var(--mimi-input-h,');
     // Un contenedor con mimiSize pone data-size: la escala llega por CSS a quien no tiene size.
     expect(q('inherit').closest('[data-size]')).not.toBeNull();

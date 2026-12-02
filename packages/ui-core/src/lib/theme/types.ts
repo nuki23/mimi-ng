@@ -393,7 +393,7 @@ export interface MimiProgressTokens {
 }
 
 /**
- * Number Input. El fondo del botón en hover va en el CSS (`--mimi-number-button-hover`); el
+ * Number Input. El fondo del botón en hover va en el CSS (`--mimi-number-input-button-hover`); el
  * borde, el fondo y los anillos son los de Input (globales).
  */
 export interface MimiNumberInputTokens {
@@ -467,7 +467,7 @@ export interface MimiChipTokens {
   removeSize?: string;
 }
 
-/** Tags Input. El borde con el límite alcanzado va en el CSS (`--mimi-tags-full-border`). */
+/** Tags Input. El borde con el límite alcanzado va en el CSS (`--mimi-tags-input-full-border`). */
 export interface MimiTagsInputTokens {
   /** Separación entre chips (6px). */
   gap?: string;
@@ -506,23 +506,24 @@ export interface MimiComboboxTokens {
 }
 
 /**
- * Calendario, Date Picker y Date Range (una tabla, decidido por defecto en la G2.9). Los colores
- * van en el CSS (`--mimi-date-cell-hover`, `-selected-bg`, `-selected-fg`, `-range`,
- * `-today-ring`, `-menu-bg`, `-menu-shadow`).
+ * Calendario, Date Picker y Date Range (una tabla, decidido por defecto en la G2.9). Cada clave da
+ * la variable de su componente (P5): los colores van en el CSS (`--mimi-calendar-cell-hover`,
+ * `-selected-bg`, `-selected-fg`, `-range`, `-today-ring`; `--mimi-date-picker-menu-bg`,
+ * `-menu-shadow`).
  */
 export interface MimiDateTokens {
-  /** Tamaño de cada día (36px). */
+  /** Tamaño de cada día (36px): `--mimi-calendar-cell-size`. */
   cellSize?: string;
-  /** Radio de cada día (el global `radius-sm`). */
+  /** Radio de cada día (el global `radius-sm`): `--mimi-calendar-cell-radius`. */
   cellRadius?: string;
-  /** Relleno del panel (12px). */
+  /** Relleno del panel (12px): `--mimi-date-picker-padding`. */
   padding?: string;
-  /** Ancho de la columna de atajos del rango (130px). */
+  /** Ancho de la columna de atajos del rango (130px): `--mimi-date-range-presets-width`. */
   presetsWidth?: string;
 }
 
 /**
- * File Upload. Fondos y bordes de la zona van en el CSS (`--mimi-upload-bg`, `-border`,
+ * File Upload. Fondos y bordes de la zona van en el CSS (`--mimi-file-upload-bg`, `-border`,
  * `-active-bg`, `-active-border`).
  */
 export interface MimiFileUploadTokens {

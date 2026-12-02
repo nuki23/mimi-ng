@@ -62,7 +62,7 @@ describe('CssVariables', () => {
     const names = Array.from(el.querySelectorAll('tbody tr td:first-child')).map((td) =>
       td.textContent?.trim(),
     );
-    expect(names).toContain('--mimi-btn-px');
+    expect(names).toContain('--mimi-button-px');
     expect(names.filter((n) => n?.startsWith('--mimi-btn-padding'))).toEqual([]);
   });
 });

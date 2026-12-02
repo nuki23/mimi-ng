@@ -30,6 +30,7 @@ import {
   defaultPagesDir,
   readJson,
 } from '../utils/project';
+import { findRenamed, renamedMessage } from '../utils/renamed';
 import {
   mimiSourceNotLine,
   missingMimiExclusion,
@@ -822,6 +823,11 @@ function summary(plan: Plan, report: FileReport): Rule {
       log.warn(message);
     }
     for (const message of staleCopyMessages(report, itemOf, registry.version)) log.warn(message);
+    // P5: al actualizar, los nombres viejos en el CSS y las plantillas del usuario (solo avisa).
+    if (report.updated.length > 0 || report.blocked.some((b) => b.installed)) {
+      const renamed = renamedMessage(findRenamed(tree, [plan.componentsDir]));
+      if (renamed) log.warn(renamed);
+    }
     // Una página nueva se enruta con la línea exacta (B.11-e); la CLI no edita app.routes.ts.
     // Una sección nueva va dentro de una página.
     const created = new Set(report.created);

@@ -147,7 +147,7 @@ describe('MimiCalendar', { timeout: 20_000 }, () => {
     const today = cell('2026-09-15');
     expect(today.getAttribute('aria-current')).toBe('date');
     expect(today.className).toContain(
-      'shadow-[shadow:inset_0_0_0_1px_var(--mimi-date-today-ring,var(--mimi-border))]',
+      'shadow-[shadow:inset_0_0_0_1px_var(--mimi-calendar-today-ring,var(--mimi-border))]',
     );
     const weekend = cell('2026-09-26');
     expect(weekend.getAttribute('aria-disabled')).toBe('true');
@@ -276,10 +276,10 @@ describe('MimiCalendar', { timeout: 20_000 }, () => {
     expect(cell('2026-09-14').getAttribute('aria-selected')).toBe('true');
     expect(cell('2026-09-18').getAttribute('aria-selected')).toBe('true');
     expect(cell('2026-09-16').getAttribute('aria-selected')).toBe('false');
-    expect(cell('2026-09-16').parentElement!.className).toContain('--mimi-date-range');
+    expect(cell('2026-09-16').parentElement!.className).toContain('--mimi-calendar-range');
     expect(cell('2026-09-14').parentElement!.className).toContain('rounded-s-');
     expect(cell('2026-09-18').parentElement!.className).toContain('rounded-e-');
-    expect(cell('2026-09-20').parentElement!.className).not.toContain('--mimi-date-range');
+    expect(cell('2026-09-20').parentElement!.className).not.toContain('--mimi-calendar-range');
     expect(host.querySelector('button[data-slot="title"]')).toBeNull();
     // El mismo pie que en una fecha (Date Picker y Date Range de la misma familia; 23/11/2026).
     expect(host.querySelector('[data-slot="go-today"]')).not.toBeNull();

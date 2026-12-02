@@ -138,7 +138,7 @@ describe('MimiDateRangePicker', { timeout: 20_000 }, () => {
     expect(cell('2026-09-14').getAttribute('aria-selected')).toBe('true');
     await click('2026-09-18');
     expect(h.range()).toEqual({ start: '2026-09-14', end: '2026-09-18' });
-    expect(cell('2026-09-16').parentElement!.className).toContain('--mimi-date-range');
+    expect(cell('2026-09-16').parentElement!.className).toContain('--mimi-calendar-range');
     expect(trigger('plain').textContent).toContain('14 sept 2026 – 18 sept 2026');
     expect(trigger('plain').querySelector('[data-slot="days"]')!.textContent?.trim()).toBe(
       '5 días',

@@ -61,34 +61,34 @@ const ICON = {
 } as const;
 
 const NAV_CLASSES = cn(
-  'relative mimi-touch inline-flex size-[var(--mimi-cal-nav,30px)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border border-border bg-transparent text-foreground [&_svg]:size-4',
+  'relative mimi-touch inline-flex size-[var(--mimi-calendar-nav,30px)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border border-border bg-transparent text-foreground [&_svg]:size-4',
   'mimi-transition hover:bg-accent active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
 );
 const TITLE_BUTTON_CLASSES = cn(
-  'inline-flex h-[var(--mimi-cal-nav,30px)] cursor-pointer items-center gap-1 rounded-[var(--mimi-radius-sm)] border-0 bg-transparent px-2.5 text-sm font-semibold text-foreground [&_svg]:size-3.5',
+  'inline-flex h-[var(--mimi-calendar-nav,30px)] cursor-pointer items-center gap-1 rounded-[var(--mimi-radius-sm)] border-0 bg-transparent px-2.5 text-sm font-semibold text-foreground [&_svg]:size-3.5',
   'mimi-transition hover:bg-accent active:scale-(--mimi-press-scale)',
   buttonFocusStyles,
 );
 const CELL_BASE = cn(
-  'relative inline-flex size-[var(--mimi-cal-cell,var(--mimi-date-cell-size,36px))] cursor-pointer items-center justify-center text-[0.84375rem] tabular-nums select-none',
-  'rounded-[var(--mimi-date-cell-radius,var(--mimi-radius-sm))] mimi-transition active:scale-(--mimi-press-scale-sm)',
+  'relative inline-flex size-[var(--mimi-calendar-cell,var(--mimi-calendar-cell-size,36px))] cursor-pointer items-center justify-center text-[0.84375rem] tabular-nums select-none',
+  'rounded-[var(--mimi-calendar-cell-radius,var(--mimi-radius-sm))] mimi-transition active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
 );
 /** Clases de cada estado del día, elegidas en TypeScript (spec 10: sin variantes encadenadas). */
 const CELL = {
   selected: cn(
     CELL_BASE,
-    'bg-[color:var(--mimi-date-selected-bg,var(--mimi-primary))] font-semibold text-[color:var(--mimi-date-selected-fg,var(--mimi-primary-foreground))]',
+    'bg-[color:var(--mimi-calendar-selected-bg,var(--mimi-primary))] font-semibold text-[color:var(--mimi-calendar-selected-fg,var(--mimi-primary-foreground))]',
   ),
   day: cn(
     CELL_BASE,
-    'text-foreground hover:bg-[color:var(--mimi-date-cell-hover,var(--mimi-accent))]',
+    'text-foreground hover:bg-[color:var(--mimi-calendar-cell-hover,var(--mimi-accent))]',
   ),
   outside: cn(
     CELL_BASE,
     // Sin opacidad encima: se puede elegir, así que su texto cumple 4,5:1 (M.15).
-    'text-muted-foreground hover:bg-[color:var(--mimi-date-cell-hover,var(--mimi-accent))]',
+    'text-muted-foreground hover:bg-[color:var(--mimi-calendar-cell-hover,var(--mimi-accent))]',
   ),
   disabled: cn(
     CELL_BASE,
@@ -100,14 +100,14 @@ const CELL = {
   ),
 } as const;
 const TODAY_CLASSES =
-  'font-semibold shadow-[shadow:inset_0_0_0_1px_var(--mimi-date-today-ring,var(--mimi-border))]';
+  'font-semibold shadow-[shadow:inset_0_0_0_1px_var(--mimi-calendar-today-ring,var(--mimi-border))]';
 const BAND = {
   none: 'flex justify-center',
   middle:
-    'flex justify-center bg-[color:var(--mimi-date-range,var(--mimi-range,var(--mimi-accent)))]',
+    'flex justify-center bg-[color:var(--mimi-calendar-range,var(--mimi-range,var(--mimi-accent)))]',
   start:
-    'flex justify-center rounded-s-[var(--mimi-date-cell-radius,var(--mimi-radius-sm))] bg-[color:var(--mimi-date-range,var(--mimi-range,var(--mimi-accent)))]',
-  end: 'flex justify-center rounded-e-[var(--mimi-date-cell-radius,var(--mimi-radius-sm))] bg-[color:var(--mimi-date-range,var(--mimi-range,var(--mimi-accent)))]',
+    'flex justify-center rounded-s-[var(--mimi-calendar-cell-radius,var(--mimi-radius-sm))] bg-[color:var(--mimi-calendar-range,var(--mimi-range,var(--mimi-accent)))]',
+  end: 'flex justify-center rounded-e-[var(--mimi-calendar-cell-radius,var(--mimi-radius-sm))] bg-[color:var(--mimi-calendar-range,var(--mimi-range,var(--mimi-accent)))]',
   both: 'flex justify-center',
 } as const;
 const PICK_BASE = cn(
@@ -362,7 +362,7 @@ export class MimiCalendar {
   protected readonly gridClasses = computed(() =>
     this.fill()
       ? 'grid w-full grid-cols-[repeat(7,minmax(0,1fr))] gap-y-0.5'
-      : 'grid grid-cols-[repeat(7,var(--mimi-cal-cell,var(--mimi-date-cell-size,36px)))] gap-y-0.5',
+      : 'grid grid-cols-[repeat(7,var(--mimi-calendar-cell,var(--mimi-calendar-cell-size,36px)))] gap-y-0.5',
   );
   /** Meses y años: el ancho de siete días o, con `fill`, todo. */
   protected readonly pickGridClasses = computed(() =>

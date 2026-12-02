@@ -161,11 +161,13 @@ describe('Popover y los selectores en la hoja (R.34)', () => {
     expect(presets.classList).not.toContain('border-e');
     expect(sheet()!.querySelector('[data-slot="go-today"]')).not.toBeNull();
     // El panel de Date Range no tiene relleno: los atajos y el calendario llevan el suyo.
-    // El mismo relleno que el panel de Date Picker (--mimi-date-padding).
-    expect(presets.classList).toContain('px-[var(--mimi-date-padding,12px)]');
+    // El mismo relleno que el panel de Date Picker (--mimi-date-picker-padding).
+    expect(presets.classList).toContain('px-[var(--mimi-date-picker-padding,12px)]');
     const rangeCalendar = sheet()!.querySelector('mimi-calendar')!;
     expect(rangeCalendar.hasAttribute('data-fill')).toBe(true);
-    expect(rangeCalendar.parentElement!.classList).toContain('px-[var(--mimi-date-padding,12px)]');
+    expect(rangeCalendar.parentElement!.classList).toContain(
+      'px-[var(--mimi-date-picker-padding,12px)]',
+    );
     sheet()!.querySelector<HTMLElement>('[data-slot="close"]')!.click();
     await settle();
     // En escritorio (popover), el calendario sigue con su ancho propio.

@@ -70,8 +70,8 @@ describe('mimiThemeToCss', () => {
       '--mimi-control-height: 36px;',
       '--mimi-control-height-sm: 28px;',
       '--mimi-control-height-lg: 44px;',
-      '--mimi-btn-font-weight: 600;',
-      '--mimi-btn-px: 1rem;',
+      '--mimi-button-font-weight: 600;',
+      '--mimi-button-px: 1rem;',
       '--mimi-input-px: 0.5rem;',
       '--mimi-card-padding: 1.5rem;',
       '--mimi-shadow-primary-hover: none;',
@@ -454,8 +454,8 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
       '--mimi-textarea-min-height: 5rem;',
       '--mimi-textarea-line-height: 1.5rem;',
       '--mimi-textarea-py: 0.5rem;',
-      '--mimi-btn-px: 1.25rem;',
-      '--mimi-btn-gap: 0.75rem;',
+      '--mimi-button-px: 1.25rem;',
+      '--mimi-button-gap: 0.75rem;',
       '--mimi-input-px: 1rem;',
       '--mimi-card-padding: 2rem;',
       '--mimi-popover-radius: 12px;',
@@ -501,11 +501,11 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
       '--mimi-progress-height: 6px;',
       '--mimi-progress-circle-size: 64px;',
       '--mimi-progress-circle-width: 4;',
-      '--mimi-number-height: 44px;',
-      '--mimi-number-radius: 8px;',
-      '--mimi-number-px: 6px;',
-      '--mimi-number-button-size: 34px;',
-      '--mimi-number-button-radius: 4px;',
+      '--mimi-number-input-height: 44px;',
+      '--mimi-number-input-radius: 8px;',
+      '--mimi-number-input-px: 6px;',
+      '--mimi-number-input-button-size: 34px;',
+      '--mimi-number-input-button-radius: 4px;',
       '--mimi-password-toggle-size: 36px;',
       '--mimi-password-toggle-radius: 6px;',
       '--mimi-password-meter-height: 4px;',
@@ -522,9 +522,9 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
       '--mimi-chip-radius: 6px;',
       '--mimi-chip-font-size: 12px;',
       '--mimi-chip-remove-size: 16px;',
-      '--mimi-tags-gap: 4px;',
-      '--mimi-tags-padding: 4px;',
-      '--mimi-tags-input-min-width: 80px;',
+      '--mimi-tags-input-gap: 4px;',
+      '--mimi-tags-input-padding: 4px;',
+      '--mimi-tags-input-input-min-width: 80px;',
       '--mimi-slider-height: 4px;',
       '--mimi-slider-thumb-size: 18px;',
       '--mimi-combobox-height: 44px;',
@@ -532,15 +532,15 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
       '--mimi-combobox-menu-max-height: 300px;',
       '--mimi-combobox-option-height: 36px;',
       '--mimi-combobox-option-radius: 4px;',
-      '--mimi-date-cell-size: 40px;',
-      '--mimi-date-cell-radius: 50%;',
-      '--mimi-date-padding: 16px;',
-      '--mimi-date-presets-width: 150px;',
-      '--mimi-upload-radius: 8px;',
-      '--mimi-upload-height: 140px;',
-      '--mimi-upload-icon-size: 40px;',
-      '--mimi-upload-item-radius: 6px;',
-      '--mimi-upload-thumb-size: 36px;',
+      '--mimi-calendar-cell-size: 40px;',
+      '--mimi-calendar-cell-radius: 50%;',
+      '--mimi-date-picker-padding: 16px;',
+      '--mimi-date-range-presets-width: 150px;',
+      '--mimi-file-upload-radius: 8px;',
+      '--mimi-file-upload-height: 140px;',
+      '--mimi-file-upload-icon-size: 40px;',
+      '--mimi-file-upload-item-radius: 6px;',
+      '--mimi-file-upload-thumb-size: 36px;',
       '--mimi-color-picker-radius: 10px;',
       '--mimi-color-picker-width: 300px;',
       '--mimi-color-picker-padding: 16px;',
@@ -626,10 +626,12 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
 
   it('button.pressScale con movimiento reducido vale 1', () => {
     const css = mimiThemeToCss({ components: { button: { pressScale: 0.95 } } });
-    expect(css).toContain('--mimi-btn-press-scale: 0.95;');
+    expect(css).toContain('--mimi-button-press-scale: 0.95;');
     expect(css).toContain('@media (prefers-reduced-motion: reduce)');
-    expect(css).toContain('    --mimi-btn-press-scale: 1;');
-    expect(mimiThemeToCss({ motion: { pressScale: 0.9 } })).not.toContain('--mimi-btn-press-scale');
+    expect(css).toContain('    --mimi-button-press-scale: 1;');
+    expect(mimiThemeToCss({ motion: { pressScale: 0.9 } })).not.toContain(
+      '--mimi-button-press-scale',
+    );
   });
 });
 

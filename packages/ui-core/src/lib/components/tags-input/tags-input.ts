@@ -35,14 +35,14 @@ import { MIMI_TAGS_INPUT_TEXT } from './tags-input-texts';
 const BOX_CLASSES = cn(
   'relative flex w-full min-w-0 cursor-text flex-wrap items-center font-sans text-foreground mimi-transition',
   'min-h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))]',
-  'gap-[var(--mimi-tags-gap,6px)] p-[var(--mimi-tags-padding,5px_10px_5px_6px)]',
+  'gap-[var(--mimi-tags-input-gap,6px)] p-[var(--mimi-tags-input-padding,5px_10px_5px_6px)]',
   // Los estados de todos los campos (utils/field-styles); el límite lleno, encima.
   fieldBoxStyles,
-  'data-[full]:border-[color:var(--mimi-tags-full-border,color-mix(in_oklab,var(--mimi-warning)_70%,var(--mimi-input)))]',
+  'data-[full]:border-[color:var(--mimi-tags-input-full-border,color-mix(in_oklab,var(--mimi-warning)_70%,var(--mimi-input)))]',
 );
 
 const INPUT_CLASSES =
-  'h-7 min-w-[var(--mimi-tags-input-min-width,120px)] flex-1 border-0 bg-transparent px-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
+  'h-7 min-w-[var(--mimi-tags-input-input-min-width,120px)] flex-1 border-0 bg-transparent px-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
 
 /** Por defecto, solo quita los espacios de los lados (decidido por defecto en la G2.6). */
 const trim = (tag: string): string => tag.trim();
@@ -185,7 +185,7 @@ export class MimiTagsInput implements FormValueControl<string[]>, MimiFieldContr
    * al menos 3:1 con el fondo de solo lectura, en claro y oscuro.
    */
   protected readonly readonlyChipClasses =
-    'border border-[color:var(--mimi-tags-chip-readonly-border,var(--mimi-muted-foreground))] bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]';
+    'border border-[color:var(--mimi-tags-input-chip-readonly-border,var(--mimi-muted-foreground))] bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]';
   protected readonly controlId = computed(() => this.id() || this.baseId);
   protected readonly messageId = `${this.baseId}-message`;
   protected readonly countId = `${this.baseId}-count`;
