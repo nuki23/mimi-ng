@@ -92,6 +92,12 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      # La intermitente de Dialog del 26/11/2026 (el fondo volvía a mostrarse si el diálogo se
+      # cerraba antes del primer fotograma): sus pruebas de la salida, 30 veces seguidas.
+      - name: Dialog, salida animada (30 veces)
+        run: pnpm ng test ui-core --watch=false --include=packages/ui-core/src/lib/components/dialog/dialog.spec.ts --reporters=verbose
+        env:
+          MIMI_DIALOG_REPEATS: '29'
 
   e2e:
     name: Playwright (${{ matrix.project }})${{ github.event_name == 'push' && github.ref != 'refs/heads/main' && ' · rama' || '' }}

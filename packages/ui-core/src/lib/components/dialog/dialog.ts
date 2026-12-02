@@ -145,7 +145,15 @@ export class MimiDialogRef<R = unknown> {
     this.onClosing?.();
     // El fondo se desvanece junto con el panel; el diálogo se cierra al terminar la animación.
     // Si todavía no se abrió, ya no se abre (el servicio lo descarta).
+    const backdrop = this.cdkRef?.overlayRef.backdropElement;
     this.cdkRef?.overlayRef.detachBackdrop();
+    // El CDK pone `cdk-overlay-backdrop-showing` en un requestAnimationFrame al abrir, y
+    // `detachBackdrop()` no lo cancela: cerrado antes de ese fotograma, el fondo que se va volvía
+    // a mostrarse (la intermitente de la CI). Este fotograma se pidió después, así que corre
+    // después del suyo.
+    if (backdrop && typeof requestAnimationFrame !== 'undefined') {
+      requestAnimationFrame(() => backdrop.classList.remove('cdk-overlay-backdrop-showing'));
+    }
   }
 
   /**
