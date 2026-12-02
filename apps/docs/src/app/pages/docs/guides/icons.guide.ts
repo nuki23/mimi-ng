@@ -63,7 +63,7 @@ export const ICONS_GUIDE: GuidePage = {
       blocks: [
         {
           kind: 'text',
-          text: 'Cada componente le da al `svg` el tamaño de su diseño: 16 px en Button y en los menús, 15 px en Tabs, 12 px en Badge. Para otro, `class` con `[&_svg]:size-5` en el componente: tu clase gana a la suya.',
+          text: 'Cada componente le da al `svg` el tamaño de su diseño: 16 px en Button y en los menús, 15 px en Tabs `pill`, 12 px en Badge. Para otro, `class` con `[&_svg]:size-5` en el componente: tu clase gana a la suya.',
         },
         { kind: 'code', code: SIZE, lang: 'angular-html' },
       ],

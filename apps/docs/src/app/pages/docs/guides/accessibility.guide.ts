@@ -34,7 +34,7 @@ export const ACCESSIBILITY_GUIDE: GuidePage = {
           kind: 'list',
           items: [
             'Teclado: todo se usa sin ratón, con las teclas de la APG de cada patrón (flechas, Inicio, Fin, Escape, letras en las listas). El foco nunca se pierde al abrir o cerrar un panel.',
-            'Foco visible: un contorno de 2 px con al menos 3:1 sobre el fondo, solo con el teclado.',
+            'Foco visible: en botones y controles, un contorno de 2 px del color del anillo, solo con el teclado; en los campos (Input, Select y los demás), el borde del color del anillo y un halo de 3 px, también con el ratón.',
             'Roles, estados y nombres: cada control tiene su rol (`switch`, `checkbox`, `combobox`, `grid`…), sus estados (`aria-checked`, `aria-expanded`, `aria-invalid`) y un nombre que incluye lo que se ve (2.5.3).',
             'Contraste: la paleta por defecto cumple 4,5:1 para el texto y 3:1 para bordes y controles, en claro y en oscuro. Si cambias los colores, el contraste es tuyo ([Personalización](/docs/customization)).',
             'Con el dedo, los controles miden 44 × 44 px (2.5.8 pide 24; se usa el de 2.5.5).',
@@ -57,7 +57,7 @@ export const ACCESSIBILITY_GUIDE: GuidePage = {
             rows: [
               [
                 'Reglas automáticas',
-                'axe-core en todas las páginas del sitio, con los paneles abiertos, en tres navegadores y dos teléfonos emulados',
+                'axe-core en todas las páginas del sitio (Chromium de escritorio y Android emulado) y con los paneles abiertos (los tres navegadores y los dos teléfonos emulados)',
                 'En cada cambio (CI)',
               ],
               [

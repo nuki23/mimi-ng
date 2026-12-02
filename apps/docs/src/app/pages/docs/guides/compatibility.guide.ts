@@ -73,7 +73,11 @@ export const COMPATIBILITY_GUIDE: GuidePage = {
             label: 'Navegadores probados',
             columns: ['Navegador', 'Cómo', 'Cuándo'],
             rows: [
-              ['Chrome y Edge (Chromium)', 'Escritorio, 1280 px', 'En cada cambio (CI)'],
+              [
+                'Chromium (el motor de Chrome y Edge)',
+                'Escritorio, 1280 px',
+                'En cada cambio (CI)',
+              ],
               ['Firefox', 'Escritorio, 1280 px', 'En cada cambio (CI)'],
               ['Safari (WebKit)', 'Escritorio, 1280 px', 'En cada cambio (CI)'],
               ['Chrome en Android', 'Emulado (Pixel 7, 360 px, táctil)', 'En cada cambio (CI)'],

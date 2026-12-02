@@ -67,6 +67,12 @@ export const MIMI_RENAMES: readonly Rename[] = [
     pattern: new RegExp(`--mimi-date-(?:${Object.keys(DATE_VARS).join('|')})(?![a-z0-9-])`, 'g'),
     to: (old) => `--mimi-${DATE_VARS[old.slice('--mimi-date-'.length)]}`,
   },
+  // Las clases de Tailwind de esos colores (`--color-dropzone*` → `--color-file-upload-dropzone*`).
+  {
+    pattern:
+      /(?<![\w-])(?:bg|border|ring|outline|text|fill|stroke|from|via|to|shadow|divide|accent|caret|decoration)-dropzone(?:-active(?:-border)?)?(?![\w-])/g,
+    to: (old) => old.replace('-dropzone', '-file-upload-dropzone'),
+  },
   // P3: la salida de Calendar (en una plantilla, Angular la toma por un evento del DOM).
   { pattern: /\(datePick\)/g, to: () => '(selected)' },
 ];

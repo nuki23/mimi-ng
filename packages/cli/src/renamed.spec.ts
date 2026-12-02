@@ -67,6 +67,23 @@ describe('nombres viejos (P5)', () => {
     expect(uses).toEqual([]);
   });
 
+  it('las clases de Tailwind de la zona de File Upload también (bg-dropzone → bg-file-upload-dropzone)', () => {
+    expect(
+      renamedIn('<div class="bg-dropzone hover:bg-dropzone-active border-dropzone-active-border">'),
+    ).toEqual([
+      { line: 1, old: 'bg-dropzone', renamed: 'bg-file-upload-dropzone' },
+      { line: 1, old: 'bg-dropzone-active', renamed: 'bg-file-upload-dropzone-active' },
+      {
+        line: 1,
+        old: 'border-dropzone-active-border',
+        renamed: 'border-file-upload-dropzone-active-border',
+      },
+    ]);
+    expect(
+      renamedIn('<div class="bg-file-upload-dropzone border-file-upload-dropzone-active">'),
+    ).toEqual([]);
+  });
+
   it('los ya quitados de la 0.1.0 (el relleno de Button) no tienen nombre nuevo', () => {
     // Partido en dos: no-deprecated.spec.ts busca el nombre entero en todo el repo.
     expect(renamedIn(`${'--mimi-btn-padding'}-x: 1rem;`)).toEqual([]);

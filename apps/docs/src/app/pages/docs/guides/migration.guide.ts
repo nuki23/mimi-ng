@@ -80,7 +80,7 @@ const API: readonly (readonly string[])[] = [
   [
     'Estilo',
     '`[outlined]`, `[text]`, `[link]`',
-    '`nzType="dashed"`, `"text"`, `"link"`',
+    '`nzType="default"`, `"text"`, `"link"`',
     '`variant="outline"`, `"ghost"`, `"link"`',
   ],
   [
