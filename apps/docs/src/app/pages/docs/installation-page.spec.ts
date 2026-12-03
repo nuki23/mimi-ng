@@ -101,12 +101,13 @@ describe('InstallationPage', () => {
     expect(caveat).toContain('ninguna de las dos funciona');
   });
 
-  it('mimi update está marcado como versión futura', async () => {
+  it('para actualizar, solo lo que existe: ng g mimi con --overwrite, --partial y --dry-run', async () => {
     const { el } = await setup();
-    const section = el.querySelector('h3#update')!;
-    const badge = section.nextElementSibling!;
-    expect(badge.textContent).toContain('Versión futura');
-    expect(el.textContent).toContain('pnpm mimi update button');
+    const text = el.textContent!;
+    for (const flag of ['--overwrite', '--partial', '--dry-run']) expect(text).toContain(flag);
+    expect(el.querySelector('h3#update')).toBeNull();
+    expect(text).not.toContain('mimi update');
+    expect(text).not.toContain('Versión futura');
   });
 
   it('explica qué modifica ng add y por qué .mimi/ va en git', async () => {

@@ -29,10 +29,14 @@
     <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">.mimi/base/</code>. Los
     componentes que modificaste nunca se sobrescriben, y los que no tocaste se actualizan solos al
     volver a ejecutar
-    <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">ng g mimi</code>.
-    Próximamente,
-    <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">mimi update</code>
-    combinará la versión nueva con tus personalizaciones, mostrando solo los conflictos.
+    <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">ng g mimi</code>. La
+    actualización es de todo o nada: si un cambio tuyo no encaja con la versión nueva, no escribe
+    nada y te muestra las salidas (<code
+      class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]"
+      >--overwrite</code
+    >, <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">--partial</code>);
+    <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">--dry-run</code>
+    muestra el plan sin escribir.
   </p>
   <h3 id="one-model" class="mt-2 text-lg font-semibold tracking-[-0.01em]">
     Un solo modelo mental

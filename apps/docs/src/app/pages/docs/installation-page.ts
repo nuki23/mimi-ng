@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CodeBlock } from '../../code/code-block';
 
 /**
- * Instalación, contra lo que la CLI hace de verdad (tareas 3.7 y 3.9; spec, sección 5).
- * `mimi update` sigue marcado como versión futura (tarea 5.4).
+ * Instalación, contra lo que la CLI hace de verdad (tareas 3.7 y 3.9; spec, sección 5). Para
+ * actualizar, lo que existe: `ng g mimi` con la actualización de todo o nada (`--overwrite`,
+ * `--partial`, `--dry-run`).
  */
 @Component({
   selector: 'app-installation-page',
