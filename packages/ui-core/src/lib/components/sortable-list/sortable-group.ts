@@ -3,7 +3,7 @@ import { Directionality } from '@angular/cdk/bidi';
 import { Directive, InjectionToken, inject, output } from '@angular/core';
 
 /*
- * Grupo de listas ordenables (R.21): las `mimi-sortable-list` de dentro quedan conectadas, así un
+ * Grupo de listas ordenables:las `mimi-sortable-list` de dentro quedan conectadas, así un
  * elemento pasa de una a otra con el puntero, el dedo (cdk `CdkDropListGroup`) y el teclado
  * (← → con el elemento agarrado). Cada lista conserva su `[(items)]`: no hay un modelo central.
  */

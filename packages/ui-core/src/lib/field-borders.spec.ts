@@ -40,10 +40,10 @@ describe('Bordes de los campos: los tokens de Input en todos', () => {
   it('el mismo color de borde, hover y error, y el mismo ancho del anillo', async () => {
     const c = await classesOf();
     const shared = [
-      'border-[length:var(--mimi-input-border-width,1px)]',
+      'border-[length:var(--mimi-input-border-width,var(--mimi-border-width,1px))]',
       'hover:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]',
       'border-[color:var(--mimi-input-error,var(--mimi-destructive))]',
-      'ring-[length:var(--mimi-input-focus-ring-width,3px)]',
+      'ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))]',
     ];
     for (const [name, classes] of Object.entries(c)) {
       for (const token of shared) expect(classes, `${name}: ${token}`).toContain(token);

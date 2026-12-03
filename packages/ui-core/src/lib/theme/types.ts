@@ -32,7 +32,7 @@ export interface MimiColorTokens {
   inputReadonly?: string;
   ring?: string;
   /**
-   * Texto de énfasis de la marca (R.0): la única forma de texto violeta. En claro, `brand-600`
+   * Texto de énfasis de la marca:la única forma de texto violeta. En claro, `brand-600`
    * (5,4:1 sobre el fondo); en oscuro, `brand-400` (6,9:1). El violeta de la marca nunca va como
    * texto sobre el fondo oscuro, ni el claro sobre el claro.
    */
@@ -171,9 +171,9 @@ export interface MimiCardTokens {
   radius?: string;
   borderWidth?: string;
   shadow?: string;
-  /** Relleno de las piezas en `md` (1.5rem; R.19: el único relleno, sigue al `size`). */
+  /** Relleno de las piezas en `md` (1.5rem; el único relleno, sigue al `size`). */
   padding?: string;
-  /** Hueco entre dos piezas seguidas en `md` (1rem; R.19). */
+  /** Hueco entre dos piezas seguidas en `md` (1rem). */
   gap?: string;
   /** Sombra de `variant="elevated"` (por defecto, la de los paneles flotantes). */
   shadowElevated?: string;
@@ -506,8 +506,8 @@ export interface MimiComboboxTokens {
 }
 
 /**
- * Calendario, Date Picker y Date Range (una tabla, decidido por defecto en la G2.9). Cada clave da
- * la variable de su componente (P5): los colores van en el CSS (`--mimi-calendar-cell-hover`,
+ * Calendario, Date Picker y Date Range (una tabla). Cada clave da
+ * la variable de su componente: los colores van en el CSS (`--mimi-calendar-cell-hover`,
  * `-selected-bg`, `-selected-fg`, `-range`, `-today-ring`; `--mimi-date-picker-menu-bg`,
  * `-menu-shadow`).
  */
@@ -689,7 +689,7 @@ export interface MimiComponentTokens {
 }
 
 /**
- * Stepper (G4.3). Los colores del círculo salen de los estados (primario, error, borde); la
+ * Stepper. Los colores del círculo salen de los estados (primario, error, borde); la
  * línea entre pasos va en el CSS (`--mimi-stepper-line`, `-line-done`). Valen para `md`.
  */
 export interface MimiStepperTokens {
@@ -700,7 +700,7 @@ export interface MimiStepperTokens {
 }
 
 /**
- * Accordion (G4.1). Fondo, borde y hover de la cabecera van en el CSS (`--mimi-accordion-bg`,
+ * Accordion. Fondo, borde y hover de la cabecera van en el CSS (`--mimi-accordion-bg`,
  * `-border`, `-hover`). Los de tamaño valen para `md`; `sm` y `lg` usan los de la escala.
  */
 export interface MimiAccordionTokens {
@@ -715,7 +715,7 @@ export interface MimiAccordionTokens {
 }
 
 /**
- * La hoja (Sheet, G4.2, y los paneles en el teléfono, R.34). Fondo, borde, sombra, asa y fondo
+ * La hoja (Sheet y los paneles en el teléfono). Fondo, borde, sombra, asa y fondo
  * de detrás van en el CSS (`--mimi-sheet-bg`, `-border`, `-shadow`, `-handle`, `-overlay`).
  */
 export interface MimiSheetTokens {
@@ -732,7 +732,7 @@ export interface MimiSheetTokens {
 }
 
 /**
- * Carga (R.23). El fondo de la capa, el del panel, el texto y el anillo van en el CSS
+ * Carga. El fondo de la capa, el del panel, el texto y el anillo van en el CSS
  * (`--mimi-loading-bg`, `-panel-bg`, `-fg`, `-spinner`).
  */
 export interface MimiLoadingTokens {

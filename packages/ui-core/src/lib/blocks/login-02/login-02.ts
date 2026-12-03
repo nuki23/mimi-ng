@@ -25,7 +25,7 @@ let nextId = 0;
 
 /**
  * login-02 (Block de Mimi): inicio de sesión dividido en dos, con el formulario a un lado y una
- * imagen con un testimonio en vidrio al otro. Diseño: docs/design/Block login-02.dc.html.
+ * imagen con un testimonio en vidrio al otro.
  *
  * Es una página: `ng g mimi login-02` la genera en tu carpeta de páginas (`aliases.pages` de
  * mimi.json; por defecto, `src/app/pages/login/`, u otro nombre con `--name` si ya tienes la de
@@ -64,7 +64,7 @@ export class Login02 {
   private readonly focusBack = restoreFocusAfterBusy(this.loading);
   /** Error de tu servidor, encima del botón. `null`: ninguno. */
   readonly error = input<string | null>(null);
-  /** Tu imagen. Sin ella, un degradado neutro (B.3-a). */
+  /** Tu imagen. Sin ella, un degradado neutro. */
   readonly imageSrc = input<string | null>(null);
   /** Texto alternativo. Vacío por defecto: la imagen es decorativa. */
   readonly imageAlt = input('');

@@ -10,10 +10,10 @@ import {
 } from '@angular/core';
 
 /**
- * Tamaño de los componentes (R.1, spec 4): una sola escala `sm | md | lg` en toda la librería.
+ * Tamaño de los componentes (spec 4): una sola escala `sm | md | lg` en toda la librería.
  * Las alturas de los controles salen de `--mimi-control-height-sm/-/lg`, así Button, Input,
  * Select… quedan alineados en el mismo tamaño. (`default`, el nombre viejo de `md`, se quitó en la
- * 0.7.0: R.32.)
+ * 0.7.0.)
  */
 export type MimiSize = 'sm' | 'md' | 'lg';
 
@@ -39,7 +39,7 @@ export function injectMimiSize(own: Signal<MimiSize | null | undefined>): Signal
 }
 
 /**
- * El `size` de un control, como directiva de anfitrión (R.2, R.8): el componente la declara con
+ * El `size` de un control, como directiva de anfitrión: el componente la declara con
  * `hostDirectives: [{ directive: MimiSized, inputs: ['size'] }]` y recibe `size` (`sm | md | lg`),
  * el `data-size` que activa la escala del tema y la herencia de `mimiSize`. Sin código propio.
  */

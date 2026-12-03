@@ -135,13 +135,13 @@
           I accept the
           <a
             [href]="termsHref()"
-            class="rounded-sm font-medium underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            class="rounded-sm font-medium underline underline-offset-3 focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
             >Terms</a
           >
           and the
           <a
             [href]="privacyHref()"
-            class="rounded-sm font-medium underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            class="rounded-sm font-medium underline underline-offset-3 focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
             >Privacy Notice</a
           >.
         </label>
@@ -215,7 +215,7 @@
       Already have an account?
       <a
         [href]="signinHref()"
-        class="rounded-sm font-semibold text-foreground underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        class="rounded-sm font-semibold text-foreground underline underline-offset-3 focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
         >Sign in</a
       >
     </p>
@@ -225,7 +225,7 @@
 <!-- Beneficios (solo escritorio), a la izquierda con order-first. -->
 <aside
   [attr.aria-labelledby]="id + '-perks'"
-  class="order-first hidden w-[44%] shrink-0 flex-col justify-between border-r bg-muted px-12 py-10 md:flex"
+  class="order-first hidden w-[44%] shrink-0 flex-col justify-between border-r-[length:var(--mimi-border-width,1px)] bg-muted px-12 py-10 md:flex"
 >
   <div class="flex items-center gap-2.5">
     <span
@@ -245,7 +245,7 @@
     <ul class="flex flex-col gap-3.5">
       <li class="flex items-start gap-3">
         <span
-          class="inline-flex size-[30px] shrink-0 items-center justify-center rounded-[9px] border bg-card"
+          class="inline-flex size-[30px] shrink-0 items-center justify-center rounded-[9px] border-[length:var(--mimi-border-width,1px)] bg-card"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -274,7 +274,7 @@
       </li>
       <li class="flex items-start gap-3">
         <span
-          class="inline-flex size-[30px] shrink-0 items-center justify-center rounded-[9px] border bg-card"
+          class="inline-flex size-[30px] shrink-0 items-center justify-center rounded-[9px] border-[length:var(--mimi-border-width,1px)] bg-card"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -304,7 +304,7 @@
       </li>
       <li class="flex items-start gap-3">
         <span
-          class="inline-flex size-[30px] shrink-0 items-center justify-center rounded-[9px] border bg-card"
+          class="inline-flex size-[30px] shrink-0 items-center justify-center rounded-[9px] border-[length:var(--mimi-border-width,1px)] bg-card"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

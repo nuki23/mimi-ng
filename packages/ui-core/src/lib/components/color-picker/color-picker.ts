@@ -41,9 +41,8 @@ import {
 import { MIMI_COLOR_PICKER_TEXT } from './color-picker-texts';
 
 /*
- * Color Picker (docs/design/Mimi Color Picker.dc.html; prefijo de tokens `color-picker`, spec
- * 13). Dos piezas (decidido por defecto en la G2.12, opción (a)): el panel `mimi-color-picker` y
- * el disparador `mimi-color-input`, que lo abre en un Popover. El valor es siempre hex en
+ * Color Picker (prefijo de tokens `color-picker`, spec 13). Dos piezas: el panel
+ * `mimi-color-picker` y el disparador `mimi-color-input`, que lo abre en un Popover. El valor es siempre hex en
  * minúsculas; se elige en HSV (el área y el tono, controles propios: el Slider de Mimi pinta la
  * pista con un color, no con el degradado del espectro) y se ve y escribe en HEX u OKLCH.
  *
@@ -55,29 +54,33 @@ const SPECTRUM =
   'linear-gradient(to right, rgb(255 0 0), rgb(255 255 0), rgb(0 255 0), rgb(0 255 255), rgb(0 0 255), rgb(255 0 255), rgb(255 0 0))';
 
 const THUMB =
-  'pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[color:var(--mimi-color-picker-thumb-border,oklch(1_0_0))] shadow-[shadow:var(--mimi-color-picker-thumb-shadow,0_0_0_1px_oklch(0_0_0/.25),0_2px_4px_oklch(0_0_0/.3))]';
+  'pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-[length:calc(var(--mimi-border-width,1px)*2)] border-[color:var(--mimi-color-picker-thumb-border,oklch(1_0_0))] shadow-[shadow:var(--mimi-color-picker-thumb-shadow,0_0_0_1px_oklch(0_0_0/.25),0_2px_4px_oklch(0_0_0/.3))]';
 /** El foco del área y del tono: el contorno de los botones (separado 2px). */
 const SLIDER_FOCUS = buttonFocusStyles;
 const SWATCH_BASE = cn(
-  'size-full cursor-pointer border-0 shadow-[shadow:inset_0_0_0_1px_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))] mimi-transition hover:scale-[1.12] active:scale-(--mimi-press-scale-sm)',
+  'size-full cursor-pointer border-0 shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))] mimi-transition hover:scale-[1.12] active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
 );
 const SWATCH = {
   palette: cn(SWATCH_BASE, 'aspect-square rounded-full'),
   paletteOn: cn(
     SWATCH_BASE,
-    'aspect-square rounded-full shadow-[shadow:0_0_0_2px_var(--mimi-popover),0_0_0_4px_var(--mimi-foreground)]',
+    'aspect-square rounded-full shadow-[shadow:var(--mimi-color-picker-swatch-selected-shadow,0_0_0_2px_var(--mimi-popover),0_0_0_4px_var(--mimi-foreground))]',
   ),
   recent: cn(SWATCH_BASE, 'aspect-square rounded-[var(--mimi-radius-sm)]'),
   recentOn: cn(
     SWATCH_BASE,
-    'aspect-square rounded-[var(--mimi-radius-sm)] shadow-[shadow:0_0_0_2px_var(--mimi-popover),0_0_0_4px_var(--mimi-foreground)]',
+    'aspect-square rounded-[var(--mimi-radius-sm)] shadow-[shadow:var(--mimi-color-picker-swatch-selected-shadow,0_0_0_2px_var(--mimi-popover),0_0_0_4px_var(--mimi-foreground))]',
   ),
 } as const;
 const FORMAT_ITEM =
   'h-7 flex-1 cursor-pointer rounded-[calc(var(--mimi-radius-sm)-2px)] border-0 text-[0.71875rem] font-semibold mimi-transition';
 const FORMAT = {
-  on: cn(FORMAT_ITEM, 'bg-background text-foreground shadow-sm', buttonFocusStyles),
+  on: cn(
+    FORMAT_ITEM,
+    'bg-background text-foreground shadow-[shadow:var(--mimi-color-picker-format-shadow,0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1))]',
+    buttonFocusStyles,
+  ),
   off: cn(
     FORMAT_ITEM,
     'bg-transparent text-muted-foreground hover:text-foreground',
@@ -111,14 +114,14 @@ let nextId = 0;
   imports: [MimiInput],
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiColorPicker }],
   template: `
-    <!-- M.14: el área es un grupo con dos sliders, uno por eje (la APG no tiene un patrón de dos
+    <!-- El área es un grupo con dos sliders, uno por eje (la APG no tiene un patrón de dos
          dimensiones): cada uno con su valor, su nombre y las cuatro flechas. El puntero mueve los
          dos a la vez. Los sliders cubren el área sin verse; el foco se ve en el área. -->
     <div
       #area
       role="group"
       data-slot="area"
-      class="relative h-[var(--mimi-color-picker-area-height,150px)] cursor-crosshair touch-none rounded-[var(--mimi-color-picker-area-radius,var(--mimi-radius-sm))] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
+      class="relative h-[var(--mimi-color-picker-area-height,150px)] cursor-crosshair touch-none rounded-[var(--mimi-color-picker-area-radius,var(--mimi-radius-sm))] has-[:focus-visible]:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
       [style.background]="areaBackground()"
       [attr.aria-label]="texts.area"
       (pointerdown)="onAreaPointer($event, true)"
@@ -201,7 +204,7 @@ let nextId = 0;
       <span
         aria-hidden="true"
         data-slot="current"
-        class="size-7 shrink-0 rounded-full shadow-[shadow:inset_0_0_0_1px_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))]"
+        class="size-7 shrink-0 rounded-full shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))]"
         [style.background-color]="hex()"
       ></span>
     </div>
@@ -333,7 +336,7 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
   /** Formato del campo al empezar (HEX u OKLCH). El valor sigue siendo hex. */
   readonly format = input<MimiColorFormat>('hex');
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Solo lectura (R.12): el color se ve y se enfoca, pero no cambia (área, tono, paleta ni campo). */
+  /** Solo lectura: el color se ve y se enfoca, pero no cambia (área, tono, paleta ni campo). */
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly invalid = input(false, { transform: booleanAttribute });
   readonly touched = input(false, { transform: booleanAttribute });
@@ -343,7 +346,7 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
   readonly touch = output<void>();
 
   private readonly area = viewChild.required<ElementRef<HTMLElement>>('area');
-  /** El primer control enfocable del área (M.14): recibe el foco del formulario y del puntero. */
+  /** El primer control enfocable del área:recibe el foco del formulario y del puntero. */
   private readonly saturationSlider =
     viewChild.required<ElementRef<HTMLElement>>('saturationSlider');
   private readonly hueBar = viewChild.required<ElementRef<HTMLElement>>('hueBar');
@@ -495,7 +498,7 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
     const element = this.area().nativeElement;
     if (start) {
       this.startDrag(event, element);
-      // El foco va a un control del área, no al grupo (que no es enfocable; M.14).
+      // El foco va a un control del área, no al grupo (que no es enfocable).
       this.saturationSlider().nativeElement.focus();
     } else if (this.dragging !== element) return;
     const { x, y } = this.ratio(event, element);
@@ -511,7 +514,7 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
   }
 
   /**
-   * Un eje del área (M.14, slider de la APG): → y ↑ suben, ← y ↓ bajan, de a 2 % (el paso del
+   * Un eje del área (slider de la APG): → y ↑ suben, ← y ↓ bajan, de a 2 % (el paso del
    * diseño); Re Pág/Av Pág de a 10 %; Inicio/Fin, 0 y 100 %.
    */
   protected onAxisKeydown(event: KeyboardEvent, axis: 's' | 'v'): void {
@@ -562,7 +565,7 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
     queueMicrotask(() => group.querySelector<HTMLElement>(`[data-format="${next}"]`)?.focus());
   }
 
-  /** Paleta y recientes: una parada de Tab y flechas (decidido por defecto en la G2.12). */
+  /** Paleta y recientes: una parada de Tab y flechas. */
   protected onSwatchKeydown(event: KeyboardEvent): void {
     const buttons = Array.from(
       (event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('button'),
@@ -631,7 +634,7 @@ const TRIGGER_CLASSES = cn(
 let nextInputId = 0;
 
 /**
- * Disparador con Popover (el diseño no lo dibuja; propuesta de la G2.12):
+ * Disparador con Popover (el diseño no lo dibuja):
  *
  * ```html
  * <mimi-color-input aria-label="Color de marca" [(value)]="color" [swatches]="paleta" />
@@ -643,7 +646,7 @@ let nextInputId = 0;
   selector: 'mimi-color-input',
   imports: [MimiPopover, MimiPopoverTrigger, MimiPopoverContent, MimiColorPicker],
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiColorInput }],
-  // `size` (M.27): el alto del disparador (32 / 40 / 48 px, como Input) y el selector del panel,
+  // `size`: el alto del disparador (32 / 40 / 48 px, como Input) y el selector del panel,
   // que se pinta en un overlay y por eso recibe el tamaño de verdad (`effective()`).
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   template: `
@@ -675,7 +678,7 @@ let nextInputId = 0;
         <span
           aria-hidden="true"
           data-slot="swatch"
-          class="size-5 shrink-0 rounded-full shadow-[shadow:inset_0_0_0_1px_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))]"
+          class="size-5 shrink-0 rounded-full shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))]"
           [style.background-color]="swatch()"
         ></span>
         <span
@@ -684,7 +687,7 @@ let nextInputId = 0;
           [class.text-muted-foreground]="!value()"
           >{{ value() || placeholder() }}</span
         >
-        <!-- Un <button> no admite aria-required (axe, aria-allowed-attr; M.15): «obligatorio»
+        <!-- Un <button> no admite aria-required (axe, aria-allowed-attr): «obligatorio»
              va en la descripción. Oculto: no forma parte del nombre. -->
         <!-- Siempre presente (vacío si no es obligatorio): ver Date Picker (revisor de la 0.9.0). -->
         <span [id]="requiredId" data-slot="required-text" hidden>{{
@@ -735,7 +738,7 @@ export class MimiColorInput implements FormValueControl<string>, MimiFieldContro
   readonly placeholder = input('');
   readonly disabled = input(false, { transform: booleanAttribute });
   /**
-   * Solo lectura (R.12): se ve el color y el campo se enfoca, pero el panel no se abre. El
+   * Solo lectura: se ve el color y el campo se enfoca, pero el panel no se abre. El
    * disparador lleva `aria-disabled` y `data-readonly` (un `button` no admite `aria-readonly`).
    */
   readonly readonly = input(false, { transform: booleanAttribute });
@@ -746,11 +749,11 @@ export class MimiColorInput implements FormValueControl<string>, MimiFieldContro
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   readonly userClass = input('', { alias: 'class' });
   readonly panelClass = input('');
-  /** Cómo se abre el panel (R.34): `auto` = hoja inferior por debajo de 640 px. */
+  /** Cómo se abre el panel:`auto` = hoja inferior por debajo de 640 px. */
   readonly presentation = input<MimiOverlayPresentation>('auto');
   /** Título de la hoja en el teléfono. Por defecto, el `aria-label` o el `<label for>` (C9). */
   readonly sheetTitle = input<string>();
@@ -767,7 +770,7 @@ export class MimiColorInput implements FormValueControl<string>, MimiFieldContro
   protected readonly controlId = computed(() => this.id() || this.baseId);
   protected readonly valueId = `${this.baseId}-value`;
   protected readonly nameId = `${this.baseId}-name`;
-  /** Los ids del usuario, delante de los propios (M.16), con su espacio. */
+  /** Los ids del usuario, delante de los propios, con su espacio. */
   protected readonly userDescribedby = computed(() =>
     this.ariaDescribedby() ? `${this.ariaDescribedby()} ` : '',
   );

@@ -46,13 +46,13 @@ import { MimiSheetOverlay } from '@/components/ui/utils/sheet';
 
 /**
  * En la hoja, el panel del popover no lleva su caja (borde, sombra, ancho): la pone la hoja. Lo
- * demás de la clase (relleno, columnas) se conserva; dos columnas pasan a una (R.34).
+ * demás de la clase (relleno, columnas) se conserva; dos columnas pasan a una.
  */
 const SHEET_BODY_RESET =
   'w-auto max-w-none flex-col rounded-none border-0 bg-transparent shadow-none';
 
 /*
- * Popover (docs/design/Mimi F2 Overlays.dc.html, «3 · Popover»): panel de 300px, padding 16px,
+ * Popover: panel de 300px, padding 16px,
  * gap 12px, a 12px del trigger, con flecha de 10px. Tokens de la spec 13 (MimiPopoverTokens), con
  * la cascada de la 6.2: --mimi-popover-* → token global → valor del diseño.
  *
@@ -101,7 +101,7 @@ export class MimiPopoverOutlet {
   imports: [CdkConnectedOverlay, MimiOverlayFollow, MimiPopoverOutlet, MimiSheetOverlay],
   template: `
     <ng-content />
-    <!-- En el teléfono (R.34): la hoja común, con el mismo contenido. -->
+    <!-- En el teléfono: la hoja común, con el mismo contenido. -->
     <ng-template
       mimiSheet
       [mimiSheetOpen]="mode() !== 'popover' && open()"
@@ -185,7 +185,7 @@ export class MimiPopover {
   /** Abierto o cerrado. Admite `[(open)]`. */
   readonly open = model(false);
   /**
-   * El trigger no abre el panel (el control de dentro está en solo lectura, R.12): sigue
+   * El trigger no abre el panel (el control de dentro está en solo lectura): sigue
    * enfocable, y un `open` puesto desde fuera sigue funcionando.
    */
   readonly blocked = input(false, { transform: booleanAttribute });
@@ -200,7 +200,7 @@ export class MimiPopover {
   /** Clases del panel, mezcladas con `cn()` (gana la del usuario). */
   readonly userClass = input('', { alias: 'class' });
   /**
-   * Cómo se abre (R.34). `auto` (por defecto): popover, salvo que el componente que lo usa pida
+   * Cómo se abre. `auto` (por defecto): popover, salvo que el componente que lo usa pida
    * otra cosa en el teléfono (`mobilePresentation`). `sheet` o `fullscreen` lo piden siempre.
    */
   readonly presentation = input<MimiOverlayPresentation>('auto');
@@ -250,7 +250,7 @@ export class MimiPopover {
   protected readonly panelClasses = computed(() =>
     cn(
       'relative flex w-[var(--mimi-popover-w,300px)] max-w-[calc(100vw_-_16px)] flex-col gap-3 outline-none',
-      'rounded-[var(--mimi-popover-radius,var(--mimi-radius))] border border-[color:var(--mimi-popover-border,var(--mimi-border))]',
+      'rounded-[var(--mimi-popover-radius,var(--mimi-radius))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-popover-border,var(--mimi-border))]',
       'bg-[color:var(--mimi-popover-bg,var(--mimi-popover))] text-popover-foreground',
       'p-[var(--mimi-popover-padding,16px)] shadow-[shadow:var(--mimi-popover-shadow,var(--mimi-shadow-popover))]',
       this.userClass(),
@@ -267,7 +267,7 @@ export class MimiPopover {
   );
 
   protected readonly arrowClasses = cn(
-    'pointer-events-none absolute size-[var(--mimi-popover-arrow,10px)] rounded-tl-[2px] border-t border-l',
+    'pointer-events-none absolute size-[var(--mimi-popover-arrow,10px)] rounded-tl-[2px] border-t-[length:var(--mimi-border-width,1px)] border-l-[length:var(--mimi-border-width,1px)]',
     'border-[color:var(--mimi-popover-border,var(--mimi-border))] bg-[color:var(--mimi-popover-bg,var(--mimi-popover))]',
     'data-[side=bottom]:top-[calc(var(--mimi-popover-arrow,10px)/-2_-_1px)] data-[side=bottom]:left-[var(--mimi-popover-arrow-offset,50%)] data-[side=bottom]:-translate-x-1/2 data-[side=bottom]:rotate-45',
     'data-[side=top]:bottom-[calc(var(--mimi-popover-arrow,10px)/-2_-_1px)] data-[side=top]:left-[var(--mimi-popover-arrow-offset,50%)] data-[side=top]:-translate-x-1/2 data-[side=top]:rotate-[225deg]',
@@ -377,8 +377,8 @@ export class MimiPopover {
   }
 
   /**
-   * Al abrir, el foco va al elemento con `autofocus` del panel (el día elegido del calendario,
-   * G2.9) o, si no hay, al primer elemento enfocable o al panel.
+   * Al abrir, el foco va al elemento con `autofocus` del panel (el día elegido del calendario)
+   * o, si no hay, al primer elemento enfocable o al panel.
    */
   private focusPanel(): void {
     afterNextRender(

@@ -31,10 +31,9 @@ import {
 } from './dates';
 
 /*
- * Calendario (docs/design/Mimi F3 Combobox Fechas Hora.dc.html, «2 · Date Picker y Date Range»;
- * prefijo de tokens `date`, spec 13). Lo usan el Date Picker y el Date Range, y se puede usar
- * suelto. Cuadrícula propia con el teclado de la APG («Date Picker Dialog»; decidido por defecto
- * en la G2.9: la `ngGrid` de aria no da Re Pág/Av Pág ni el paso de mes en los bordes). Los
+ * Calendario (prefijo de tokens `date`, spec 13). Lo usan el Date Picker y el Date Range, y se
+ * puede usar suelto. Cuadrícula propia con el teclado de la APG («Date Picker Dialog»; decidido
+ * por defecto: la `ngGrid` de aria no da Re Pág/Av Pág ni el paso de mes en los bordes). Los
  * nombres de meses y días salen de `Intl.DateTimeFormat` con el idioma.
  */
 
@@ -61,7 +60,7 @@ const ICON = {
 } as const;
 
 const NAV_CLASSES = cn(
-  'relative mimi-touch inline-flex size-[var(--mimi-calendar-nav,30px)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border border-border bg-transparent text-foreground [&_svg]:size-4',
+  'relative mimi-touch inline-flex size-[var(--mimi-calendar-nav,30px)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)] border-border bg-transparent text-foreground [&_svg]:size-4',
   'mimi-transition hover:bg-accent active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
 );
@@ -87,7 +86,7 @@ const CELL = {
   ),
   outside: cn(
     CELL_BASE,
-    // Sin opacidad encima: se puede elegir, así que su texto cumple 4,5:1 (M.15).
+    // Sin opacidad encima: se puede elegir, así que su texto cumple 4,5:1.
     'text-muted-foreground hover:bg-[color:var(--mimi-calendar-cell-hover,var(--mimi-accent))]',
   ),
   disabled: cn(
@@ -100,7 +99,7 @@ const CELL = {
   ),
 } as const;
 const TODAY_CLASSES =
-  'font-semibold shadow-[shadow:inset_0_0_0_1px_var(--mimi-calendar-today-ring,var(--mimi-border))]';
+  'font-semibold shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-calendar-today-ring,var(--mimi-border))]';
 const BAND = {
   none: 'flex justify-center',
   middle:
@@ -111,7 +110,7 @@ const BAND = {
   both: 'flex justify-center',
 } as const;
 const PICK_BASE = cn(
-  'h-11 cursor-pointer rounded-[var(--mimi-radius-sm)] border-0 text-sm tabular-nums mimi-transition hover:shadow-[shadow:inset_0_0_0_1px_var(--mimi-border)] active:scale-(--mimi-press-scale)',
+  'h-11 cursor-pointer rounded-[var(--mimi-radius-sm)] border-0 text-sm tabular-nums mimi-transition hover:shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-border)] active:scale-(--mimi-press-scale)',
   buttonFocusStyles,
 );
 const PICK = {
@@ -281,14 +280,17 @@ const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase() + text.s
     }
 
     <!-- El pie, en los dos modos (desde el 23/11/2026: Date Picker y Date Range, el mismo pie). -->
-    <div data-slot="footer" class="flex items-center justify-between border-t border-border pt-2">
+    <div
+      data-slot="footer"
+      class="flex items-center justify-between border-t-[length:var(--mimi-border-width,1px)] border-border pt-2"
+    >
       <span class="flex items-center gap-1.5 text-xs text-muted-foreground">
         <span aria-hidden="true" class="size-1 rounded-full bg-current"></span>{{ texts.today }}
       </span>
       <button
         type="button"
         data-slot="go-today"
-        class="h-7 cursor-pointer rounded-[var(--mimi-radius-sm)] border border-border bg-transparent px-2.5 text-[0.78125rem] font-medium text-foreground mimi-transition hover:bg-accent active:scale-(--mimi-press-scale)"
+        class="h-7 cursor-pointer rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)] border-border bg-transparent px-2.5 text-[0.78125rem] font-medium text-foreground mimi-transition hover:bg-accent active:scale-(--mimi-press-scale)"
         [class]="focusClasses"
         (click)="goToday()"
       >
@@ -332,13 +334,13 @@ export class MimiCalendar {
   readonly userClass = input('', { alias: 'class' });
   /**
    * Ocupa todo el ancho que tenga: las columnas de los días se reparten el espacio (en la hoja
-   * del teléfono, R.34). Sin él, mide siete días.
+   * del teléfono). Sin él, mide siete días.
    */
   readonly fill = input(false, { transform: booleanAttribute });
 
   /**
    * Se eligió un día habilitado (con el puntero, Enter o Espacio). Participio, como `selected` de
-   * Menu Item y de las demás listas (P3 de `api-1.0.md`; hasta la 0.8.0, `datePick`).
+   * Menu Item y de las demás listas (hasta la 0.8.0, `datePick`).
    */
   readonly selected = output<MimiDate>();
 

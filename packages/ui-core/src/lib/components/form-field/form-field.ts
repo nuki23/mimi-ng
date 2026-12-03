@@ -18,8 +18,7 @@ import { MIMI_FORM_FIELD_CONTEXT, type MimiFormFieldContext, MimiFormError } fro
 let nextId = 0;
 
 /**
- * Agrupa etiqueta, control y mensaje de error (docs/design/Mimi Componentes.dc.html,
- * sección 3), sin escribir un solo `@if`:
+ * Agrupa etiqueta, control y mensaje de error, sin escribir un solo `@if`:
  *
  * ```html
  * <mimi-form-field label="Correo">
@@ -55,7 +54,7 @@ let nextId = 0;
     }
     @if (required()) {
       <!-- Para los controles que son un <button> (Date Picker, Color Picker…), que no admiten
-           aria-required (axe, aria-allowed-attr; M.15): «obligatorio» va en su descripción. -->
+           aria-required (axe, aria-allowed-attr): «obligatorio» va en su descripción. -->
       <span data-slot="required-text" [id]="requiredId" hidden>{{ requiredText() }}</span>
     }
     @if (!ownError()) {
@@ -113,7 +112,7 @@ export class MimiFormField implements MimiFormFieldContext {
   readonly message = computed(() => {
     const error = this.control()?.fieldState.errors()[0];
     if (!error) return mimiErrorText({ kind: 'default', params: {} }, this.messages);
-    // Orden (PD-3): <mimi-form-error> explícito > `message` del validador > `errors` del campo >
+    // Orden: <mimi-form-error> explícito > `message` del validador > `errors` del campo >
     // provideMimiErrorMessages > predeterminado.
     if (error.message) return error.message;
     const local = this.errors();
@@ -151,7 +150,7 @@ export class MimiFormField implements MimiFormFieldContext {
       const describedBy = (element.getAttribute('aria-describedby') ?? '')
         .split(/\s+/)
         .filter(Boolean);
-      // Un <button> no admite aria-required (axe, aria-allowed-attr; M.15): en su lugar, el texto
+      // Un <button> no admite aria-required (axe, aria-allowed-attr): en su lugar, el texto
       // «obligatorio» va en su descripción.
       const isButton = element.tagName === 'BUTTON' || element.getAttribute('role') === 'button';
       // Si el control ya dice «obligatorio» (su propio `required`), no se repite.

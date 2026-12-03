@@ -83,7 +83,7 @@ describe('MimiCheckbox', () => {
     for (const cls of [
       'size-[var(--mimi-checkbox-s,var(--mimi-checkbox-size,1rem))]',
       'rounded-[var(--mimi-checkbox-radius,var(--mimi-radius-sm))]',
-      'border',
+      'border-[length:var(--mimi-border-width,1px)]',
       'border-[color:var(--mimi-checkbox-border,var(--mimi-input))]',
       'bg-input-background',
     ]) {
@@ -92,7 +92,9 @@ describe('MimiCheckbox', () => {
     expect(btn.classList).toContain(
       'not-disabled:not-aria-readonly:active:scale-(--mimi-press-scale-sm)',
     );
-    expect(btn.classList).toContain('not-disabled:not-aria-readonly:active:ring-3');
+    expect(btn.classList).toContain(
+      'not-disabled:not-aria-readonly:active:ring-[length:var(--mimi-focus-ring-width,3px)]',
+    );
     expect(btn.classList).toContain('focus-visible:outline-ring');
     expect(btn.classList).toContain('data-[state=unchecked]:focus-visible:border-ring');
     expect(btn.classList).toContain(

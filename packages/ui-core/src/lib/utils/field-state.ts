@@ -71,7 +71,7 @@ const EMPTY: Snapshot = {
  *
  * - Signal Forms (`[formField]`): usa `FormField.state()`, que ya son signals.
  * - Reactive Forms (`formControlName`, `[formControl]`) y `[(ngModel)]`: se suscribe a
- *   `control.events` (los flags de AbstractControl no son signals, CLAUDE.md regla 7).
+ *   `control.events` (los flags de AbstractControl no son signals).
  * - Sin formulario: todo en `false`.
  *
  * Con `formControlName` / `[formControl]` el control existe recién después de que esa directiva
@@ -160,7 +160,7 @@ function fromValidationErrors(errors: ValidationErrors | null): MimiFieldError[]
   return Object.entries(errors).map(([key, value]) => {
     const params = value && typeof value === 'object' ? (value as Record<string, unknown>) : {};
     // El validador puede llevar su mensaje: `{ taken: { message: 'Ese usuario ya existe.' } }` o
-    // `withMessage(Validators.required, '…')` (PD-3, opción B).
+    // `withMessage(Validators.required, '…')`.
     const message = typeof params['message'] === 'string' ? params['message'] : undefined;
     return { kind: key.toLowerCase(), message, params };
   });

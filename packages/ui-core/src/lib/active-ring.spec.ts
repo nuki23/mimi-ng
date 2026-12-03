@@ -18,7 +18,8 @@ import { MimiTreeImports } from '@/components/ui/tree';
  * - Foco itinerante (Dropdown Menu, Context Menu y sus submenús, por `menu`; Tree): el ítem recibe
  *   el foco y lleva `focus-visible:`.
  */
-const RING = 'shadow-[shadow:inset_0_0_0_2px_var(--mimi-ring)]';
+const RING =
+  'shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]';
 
 @Component({
   imports: [MimiSelectImports, MimiComboboxImports, MimiCommandImports],
@@ -147,9 +148,7 @@ describe('La opción activa con el teclado lleva un anillo del color del foco', 
     await fixture.whenStable();
     expect(menu.dataset['nav']).toBe('keyboard');
     const row = el.querySelector<HTMLElement>('mimi-tree [role="treeitem"]')!;
-    expect(row.className).toMatch(
-      /focus-visible:shadow-\[(shadow:)?inset_0_0_0_2px_var\(--mimi-ring\)\]/,
-    );
+    expect(row.className).toContain(`focus-visible:${RING}`);
     fixture.destroy();
   });
 });

@@ -16,8 +16,7 @@ import { cn } from '@/components/ui/utils/cn';
 import { MimiSized } from '@/components/ui/utils/size';
 
 /*
- * Accordion (G4.1; forma de referencia: docs/design/Mimi F5 Estructura.dc.html, «2 · Accordion»):
- * secciones que se abren y se cierran, una o varias a la vez. Patrón «Accordion» de la WAI-ARIA
+ * Accordion: secciones que se abren y se cierran, una o varias a la vez. Patrón «Accordion» de la WAI-ARIA
  * APG: cada cabecera es un botón dentro de un encabezado, con `aria-expanded` y `aria-controls`, y
  * su panel es una región con `aria-labelledby`. Base propia, no `@angular/aria/accordion`
  * (decidido por defecto el 22/11/2026): aria usa foco itinerante y deja una sola cabecera en el
@@ -32,16 +31,16 @@ export type MimiAccordionIndicator = 'chevron' | 'plus';
 let nextId = 0;
 
 const ROOT_CLASSES =
-  'flex flex-col overflow-hidden rounded-[var(--mimi-accordion-radius,var(--mimi-radius-card))] border border-[color:var(--mimi-accordion-border,var(--mimi-border))] bg-[color:var(--mimi-accordion-bg,var(--mimi-card))] font-sans text-foreground';
+  'flex flex-col overflow-hidden rounded-[var(--mimi-accordion-radius,var(--mimi-radius-card))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-accordion-border,var(--mimi-border))] bg-[color:var(--mimi-accordion-bg,var(--mimi-card))] font-sans text-foreground';
 
 const ITEM_CLASSES =
-  'block border-t border-[color:var(--mimi-accordion-border,var(--mimi-border))] first:border-t-0';
+  'block border-t-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-accordion-border,var(--mimi-border))] first:border-t-0';
 
 const TRIGGER_CLASSES = cn(
   'flex w-full min-h-[var(--mimi-accordion-h,52px)] cursor-pointer items-center gap-3 bg-transparent px-[var(--mimi-accordion-px,1rem)] text-left text-[length:var(--mimi-accordion-text,0.90625rem)] font-semibold text-foreground',
   'mimi-transition hover:not-aria-disabled:bg-[color:var(--mimi-accordion-hover,var(--mimi-accent))]',
   // El anillo va por dentro: el contenedor recorta lo que sale (`overflow-hidden`).
-  'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:-outline-offset-2 focus-visible:outline-ring',
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
   '[&_svg]:shrink-0',
 );

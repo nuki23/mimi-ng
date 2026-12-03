@@ -25,10 +25,9 @@ import {
 import { MIMI_SLIDER_TEXT } from './slider-texts';
 
 /*
- * Slider (docs/design/Mimi F3 Slider OTP Numero Mascara.dc.html, «4 · Slider»; prefijo de tokens
- * `slider`, spec 13). Pulgares propios con `role="slider"` (patrones «Slider» y «Slider
- * (Multi-Thumb)» de la APG), como el diseño: decidido por defecto en la G2.7 (opción (c)), porque
- * el spike de la opción (d) —inputs nativos invisibles— necesitaba Firefox y Safari para
+ * Slider (prefijo de tokens `slider`, spec 13). Pulgares propios con `role="slider"` (patrones
+ * «Slider» y «Slider (Multi-Thumb)» de la APG), como el diseño: decidido por defecto, porque
+ * la alternativa —inputs nativos invisibles— necesitaba Firefox y Safari para
  * confirmarse. Teclado, arrastre, RTL y el rango sin cruce los programa Mimi.
  *
  * Un solo `value` (spec 8): un número o, con `range`, `[desde, hasta]`.
@@ -47,21 +46,21 @@ export type MimiSliderShowValue = 'auto' | 'always' | 'never';
 export type MimiSliderValue = number | [number, number] | null;
 
 const THUMB_BASE = cn(
-  'absolute top-1/2 box-border -translate-y-1/2 cursor-grab rounded-full border-2 mimi-touch',
+  'absolute top-1/2 box-border -translate-y-1/2 cursor-grab rounded-full border-[length:calc(var(--mimi-border-width,1px)*2)] mimi-touch',
   'size-[var(--mimi-slider-thumb-s,var(--mimi-slider-thumb-size,20px))] bg-[color:var(--mimi-slider-thumb,var(--mimi-thumb,var(--mimi-background)))]',
   'shadow-[shadow:var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral))]',
   '[transition:box-shadow_.2s_ease,scale_.15s_cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none',
   // Hover y arrastre suman el halo a la sombra del pulgar (su token), con tipo (estilos 8).
-  'not-aria-disabled:not-aria-readonly:hover:shadow-[shadow:0_0_0_6px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral))]',
+  'not-aria-disabled:not-aria-readonly:hover:shadow-[shadow:var(--mimi-slider-thumb-hover-shadow,0_0_0_6px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]',
   // Clic: le crece el halo, como a Button (profundidad B); el pulgar no se hunde, crece al
   // arrastrar (DRAGGING).
-  'not-aria-disabled:not-aria-readonly:active:shadow-[shadow:0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral))]',
+  'not-aria-disabled:not-aria-readonly:active:shadow-[shadow:var(--mimi-slider-thumb-active-shadow,0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]',
   // Deshabilitado y solo lectura como los demás campos (utils/field-styles): sin hover.
   'aria-disabled:cursor-not-allowed aria-readonly:cursor-default',
   buttonFocusStyles,
 );
 const DRAGGING =
-  'scale-[1.12] cursor-grabbing shadow-[shadow:0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral))]';
+  'scale-[1.12] cursor-grabbing shadow-[shadow:var(--mimi-slider-thumb-active-shadow,0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]';
 /** Borde del pulgar y color de la parte llena: el relleno o, con error, `destructive`. */
 const FILL = {
   ok: {
@@ -200,7 +199,7 @@ export class MimiSlider implements FormValueControl<MimiSliderValue>, MimiFieldC
   readonly format = input<(value: number) => string>((value) => String(value));
   readonly showValue = input<MimiSliderShowValue>('auto');
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Solo lectura (R.12): el valor se ve y se enfoca, pero no se mueve ni con el puntero ni con el teclado. */
+  /** Solo lectura: el valor se ve y se enfoca, pero no se mueve ni con el puntero ni con el teclado. */
   readonly readonly = input(false, { transform: booleanAttribute });
   /** Los pasa el formulario. Se muestra el error si es inválido y se tocó o modificó. */
   readonly invalid = input(false, { transform: booleanAttribute });
@@ -209,7 +208,7 @@ export class MimiSlider implements FormValueControl<MimiSliderValue>, MimiFieldC
   readonly required = input(false, { transform: booleanAttribute });
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   /** Clases del contenedor, mezcladas con `cn()` (gana la del usuario). */
   readonly userClass = input('', { alias: 'class' });

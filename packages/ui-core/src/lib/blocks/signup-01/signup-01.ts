@@ -39,7 +39,6 @@ let nextId = 0;
 /**
  * signup-01 (Block de Mimi): registro con validación al salir de cada campo, medidor de
  * contraseña con reglas, confirmación y un botón que dice qué falta.
- * Diseño: docs/design/Block signup-01.dc.html.
  *
  * Es una página: `ng g mimi signup-01` la genera en tu carpeta de páginas (`aliases.pages` de
  * mimi.json; por defecto, `src/app/pages/signup/`, u otro nombre con `--name`) junto con su
@@ -153,7 +152,7 @@ export class Signup01 {
   );
 
   /**
-   * Error visible al salir del campo (B.4-a): Mimi lo muestra también al escribir (`dirty`), y
+   * Error visible al salir del campo:Mimi lo muestra también al escribir (`dirty`), y
    * el diseño espera al `touched`. Una vez tocado, cambia mientras se escribe (la confirmación
    * deja de decir «no coinciden» en cuanto coinciden).
    */

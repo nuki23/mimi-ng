@@ -25,7 +25,8 @@ function depthConstant(name: string): string {
 
 // `active:` o, en la caja del Select (el botón está dentro), `has-[[role=combobox]:active]:`.
 const DEPTH_SINK = /active\]?:scale-\(--mimi-press-scale(-sm)?\)/;
-const DEPTH_HALO = /active\]?:ring-(3|\[length:var\(--mimi-input-focus-ring-width,3px\)\])/;
+const DEPTH_HALO =
+  /active\]?:ring-\[length:var\((--mimi-input-focus-ring-width,var\()?--mimi-focus-ring-width,3px\)\)?\]/;
 
 const FIELD_PIECES = [
   'fieldBoxStyles',

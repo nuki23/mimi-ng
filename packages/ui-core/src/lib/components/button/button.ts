@@ -31,7 +31,7 @@ import {
  *   `tabindex="-1"` y el clic se cancela.
  * - `loading` muestra un spinner centrado encima del contenido, que queda transparente en su
  *   lugar: el botón no cambia de ancho y conserva su nombre accesible. Lleva `aria-busy="true"`.
- *   En <button> **sigue enfocable** (R.33): `aria-disabled="true"` en vez del `disabled` nativo, y
+ *   En <button> **sigue enfocable**:`aria-disabled="true"` en vez del `disabled` nativo, y
  *   Button cancela el clic, Enter, Espacio y el envío implícito del formulario (Enter en un campo).
  *   Así el foco no cae a <body> al empezar ni al terminar de cargar. En <a>, como `disabled`.
  */
@@ -70,7 +70,7 @@ import {
     '[attr.data-size]': 'ownSize()',
     '[attr.data-loading]': 'loading() ? "" : null',
     '[attr.data-disabled]': 'isDisabled() ? "" : null',
-    // Solo `disabled`: cargando, el <button> sigue enfocable (aria-disabled, R.33).
+    // Solo `disabled`: cargando, el <button> sigue enfocable (aria-disabled).
     '[attr.disabled]': 'isNativeButton && disabled() ? "" : null',
     // aria-disabled, tabindex y aria-busy no van aquí: un binding de host que vale null borra el
     // atributo que haya puesto el usuario. Los pone `ownAttributes` solo cuando hacen falta.
@@ -158,7 +158,7 @@ export class MimiButton {
    * también los detiene. Enter y Espacio en el botón, y Enter en un campo del formulario (el envío
    * implícito), llegan como un `click` en el botón: `preventDefault` cancela también el envío.
    * `loading` es una entrada: cambia cuando Angular pinta, así que un segundo clic en el mismo
-   * instante que el primero no se bloquea aquí (M.1).
+   * instante que el primero no se bloquea aquí.
    */
   private readonly blockDisabledClicks = (() => {
     const onClick = (event: Event) => {

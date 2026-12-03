@@ -184,7 +184,7 @@ describe('MimiTagsInput', () => {
     expect(part('plain').querySelector('[data-slot="remove"]')).toBeNull();
     expect(box('plain').className).toContain('min-h-12');
     expect(box('plain').className).toContain(
-      'focus-within:ring-[length:var(--mimi-input-focus-ring-width,3px)]',
+      'focus-within:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))]',
     );
     expect(box('plain').hasAttribute('data-readonly')).toBe(true);
   });

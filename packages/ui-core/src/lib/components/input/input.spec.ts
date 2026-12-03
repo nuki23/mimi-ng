@@ -104,10 +104,10 @@ describe('MimiInput', () => {
       expect(el.classList).toContain(cls);
     }
     for (const cls of [
-      'border-[length:var(--mimi-input-border-width,1px)]',
+      'border-[length:var(--mimi-input-border-width,var(--mimi-border-width,1px))]',
       'text-[length:var(--mimi-input-text,var(--mimi-input-font-size,0.875rem))]',
       'placeholder:text-[color:var(--mimi-input-placeholder,var(--mimi-muted-foreground))]',
-      'focus-visible:ring-[length:var(--mimi-input-focus-ring-width,3px)]',
+      'focus-visible:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))]',
     ]) {
       expect(el.classList).not.toContain(cls);
     }
@@ -125,7 +125,7 @@ describe('MimiInput', () => {
     );
     // El grosor del halo y la opacidad deshabilitada salen de los tokens del input.
     expect(el.classList).toContain(
-      'focus-visible:ring-[length:var(--mimi-input-focus-ring-width,3px)]',
+      'focus-visible:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))]',
     );
     expect(el.classList).not.toContain('focus-visible:ring-3');
     expect(el.classList).toContain(

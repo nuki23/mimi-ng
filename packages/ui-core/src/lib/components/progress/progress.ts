@@ -13,26 +13,25 @@ import { cn } from '@/components/ui/utils/cn';
 import { type MimiSize, MimiSized } from '@/components/ui/utils/size';
 
 /*
- * Progress (docs/design/Mimi F5 Estructura.dc.html, «4 · Progress»; prefijo de tokens
- * `progress`, spec 13): barra o círculo, determinado o indeterminado.
+ * Progress (prefijo de tokens `progress`, spec 13): barra o círculo, determinado o indeterminado.
  *
  * Rol `progressbar` de WAI-ARIA en el propio elemento (la APG no tiene un patrón propio y
  * @angular/aria no trae uno). No recibe el foco y no anuncia nada por su cuenta: el valor se lee
  * cuando el lector llega a la barra (`aria-valuenow`); el final de la tarea lo avisa la app
- * (decidido el 03/11/2026, plan G2.10).
+ * (decidido el 03/11/2026).
  */
 
 /** Tonos del diseño (spec 4, «Variante y tono»; el diseño escribe `destructive`). */
 export type MimiProgressTone = 'primary' | 'success' | 'warning' | 'info' | 'danger';
 export type MimiProgressShape = 'bar' | 'circle';
 /*
- * Tamaño (`MimiSize`, con `MimiSized`; P4): círculo de 44px (`sm`), 76px (`md`, el del diseño) y
+ * Tamaño (`MimiSize`, con `MimiSized`):círculo de 44px (`sm`), 76px (`md`, el del diseño) y
  * 96px (`lg`); barra de 4px, 8px y 12px de alto.
  */
 
 /*
  * Pista: el token del componente, el global `--mimi-track` y, para un tema anterior a la 0.3.0
- * que no lo tenga, `--mimi-input` (G2.0b; spec 6.2): casi el mismo gris en claro y en oscuro, y
+ * que no lo tenga, `--mimi-input` (spec 6.2): casi el mismo gris en claro y en oscuro, y
  * sin el `color-mix` de la fórmula, que Lightning CSS duplica en el CSS global. Escrita entera en
  * cada clase (Tailwind solo ve clases literales).
  */

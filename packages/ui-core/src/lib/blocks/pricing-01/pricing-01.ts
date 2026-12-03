@@ -93,11 +93,11 @@ let nextId = 0;
 
 /**
  * pricing-01 (Block de Mimi): tres planes con un interruptor mensual/anual; el destacado con la
- * insignia «Most popular» y un borde de color. Diseño: docs/design/Block pricing-01.dc.html.
+ * insignia «Most popular» y un borde de color.
  *
  * Los planes son datos (`plans`, con los del diseño por defecto) y los precios se escriben con
- * `Intl.NumberFormat` (`currency` y `locale`). El borde del destacado es estático (B.7-a): el
- * Border Beam que gira es de Mimi Effects (E.7).
+ * `Intl.NumberFormat` (`currency` y `locale`). El borde del destacado es estático: el
+ * Border Beam que gira es de Mimi Effects.
  *
  * ```html
  * <mimi-pricing-01 [plans]="plans" currency="EUR" [(period)]="period" (planSelected)="checkout($event)" />

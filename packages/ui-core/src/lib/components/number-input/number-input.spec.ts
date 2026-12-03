@@ -273,7 +273,7 @@ describe('MimiNumberInput', () => {
     expect(box.className).not.toContain('h-[var(--mimi-number-input-height');
     expect(box.className).not.toContain('rounded-[var(--mimi-number-input-radius');
     expect(box.className).toContain(
-      'focus-within:ring-[length:var(--mimi-input-focus-ring-width,3px)]',
+      'focus-within:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))]',
     );
     expect(input.className).toContain('outline-none');
   });

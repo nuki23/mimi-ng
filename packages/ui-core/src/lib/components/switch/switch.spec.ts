@@ -82,9 +82,11 @@ describe('MimiSwitch', () => {
     expect(btn.classList).toContain(
       'not-disabled:not-aria-readonly:active:scale-(--mimi-press-scale-sm)',
     );
-    expect(btn.classList).toContain('not-disabled:not-aria-readonly:active:ring-3');
+    expect(btn.classList).toContain(
+      'not-disabled:not-aria-readonly:active:ring-[length:var(--mimi-focus-ring-width,3px)]',
+    );
     // Error: la pista no tiene borde; un filo rojo de 1px, como Toggle Group.
-    expect(btn.classList).toContain('aria-invalid:ring-1');
+    expect(btn.classList).toContain('aria-invalid:ring-[length:var(--mimi-border-width,1px)]');
     expect(btn.classList).toContain('focus-visible:outline-ring');
     expect(btn.classList).toContain(
       'data-[state=checked]:bg-[color:var(--mimi-switch-track-on,var(--mimi-primary))]',

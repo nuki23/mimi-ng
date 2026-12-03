@@ -11,7 +11,7 @@ export interface MimiConfirmText {
   confirm: string;
   /** Botón que cancela. */
   cancel: string;
-  /** Se anuncia mientras corre la acción de `onConfirm` (M.1). */
+  /** Se anuncia mientras corre la acción de `onConfirm`. */
   working: string;
 }
 

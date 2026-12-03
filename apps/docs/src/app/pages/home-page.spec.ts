@@ -74,8 +74,7 @@ describe('HomePage', () => {
       .filter((c) => c.querySelector('[mimiBadge]'))
       .map((c) => [text(c.querySelector('h2')), text(c.querySelector('[mimiBadge]'))]);
     expect(badges).toEqual([
-      // Ya funciona: omitir los modificados y actualizar los que no tocaste. Falta mimi update.
-      ['Actualiza sin perder tus cambios', 'mimi update: próximamente'],
+      // La actualización ya existe entera (ng g mimi): sin etiqueta.
       ['¿Vienes de PrimeNG o NG-ZORRO? Te sentirás en casa', 'Próximamente'],
     ]);
     const updates = cards.find(
@@ -83,6 +82,7 @@ describe('HomePage', () => {
     )!;
     expect(text(updates.querySelector('p'))).toContain('nunca se sobrescriben');
     expect(text(updates.querySelector('p'))).toContain('ng g mimi');
+    expect(text(updates)).not.toMatch(/mimi update|próximamente/i);
     for (const card of cards) expect(card.querySelector('a')).toBeNull();
   });
 

@@ -6,7 +6,7 @@
 
 <div
   mimiCard
-  class="flex w-full flex-col gap-[18px] border-0 bg-transparent p-0 shadow-none sm:max-w-[400px] sm:border sm:bg-card sm:p-8 sm:shadow-card"
+  class="flex w-full flex-col gap-[18px] border-0 bg-transparent p-0 shadow-none sm:max-w-[400px] sm:border-[length:var(--mimi-border-width,1px)] sm:bg-card sm:p-8 sm:shadow-card"
 >
   <form
     novalidate
@@ -35,7 +35,7 @@
         <!-- La «G» del diseño, una letra en un círculo (no el logotipo de Google). -->
         <span
           aria-hidden="true"
-          class="inline-flex size-[18px] items-center justify-center rounded-full border-[1.5px] border-current text-[0.6875rem] font-extrabold"
+          class="inline-flex size-[18px] items-center justify-center rounded-full border-[length:calc(var(--mimi-border-width,1px)*1.5)] border-current text-[0.6875rem] font-extrabold"
           >G</span
         >
         Google
@@ -83,7 +83,7 @@
       <label [attr.for]="id + '-password'" class="text-sm font-medium">Password</label>
       <a
         [href]="forgotHref()"
-        class="absolute top-0 right-0 rounded-sm text-[0.8125rem] font-medium text-muted-foreground underline underline-offset-3 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        class="absolute top-0 right-0 rounded-sm text-[0.8125rem] font-medium text-muted-foreground underline underline-offset-3 hover:text-foreground focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
         >Forgot it?</a
       >
       <mimi-password>
@@ -167,7 +167,7 @@
       Don't have an account?
       <a
         [href]="signupHref()"
-        class="rounded-sm font-semibold text-foreground underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        class="rounded-sm font-semibold text-foreground underline underline-offset-3 focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
         >Sign up</a
       >
     </p>

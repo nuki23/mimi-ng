@@ -82,7 +82,7 @@ export const TABLE_01_CUSTOMERS: Table01Customer[] = Array.from({ length: 36 }, 
  * table-01 (Block de Mimi): la pantalla «Clientes». En escritorio, un resumen por estado y la
  * Data Table de Mimi (buscar, filtrar por estado o plan, ordenar, paginar y elegir filas con sus
  * acciones); en móvil, una lista de tarjetas con búsqueda, píldoras de estado y una barra de
- * acciones. Diseño: docs/design/Block table-01.dc.html.
+ * acciones.
  *
  * Es una página: `ng g mimi table-01` la genera en tu carpeta de páginas (`aliases.pages` de
  * mimi.json; por defecto, `src/app/pages/table/`, u otro nombre con `--name`) junto con su

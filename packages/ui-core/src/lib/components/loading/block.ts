@@ -20,7 +20,7 @@ import { MimiLoadingOverlay } from './loading-overlay';
 import { MIMI_LOADING_TEXT } from './loading-texts';
 
 /**
- * La carga de un contenedor (R.23): `<section [mimiBlock]="saving()" mimiBlockMessage="Saving…">`.
+ * La carga de un contenedor:`<section [mimiBlock]="saving()" mimiBlockMessage="Saving…">`.
  * La capa cubre solo ese elemento (si su posición es `static`, la directiva le pone `relative`), lo
  * de dentro queda `inert` y el contenedor con `aria-busy`; se anuncia al empezar y al terminar, y
  * el foco vuelve al control de dentro que lo tenía. Las mismas esperas que el servicio.

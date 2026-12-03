@@ -23,7 +23,7 @@ import {
 let nextId = 0;
 
 /**
- * Interruptor encendido/apagado (docs/design/Mimi Componentes.dc.html, sección 7):
+ * Interruptor encendido/apagado:
  * `<mimi-switch [(checked)]="avion">Modo avión</mimi-switch>`.
  *
  * Por dentro es un `<button type="button" role="switch">` y no un `<input type="checkbox">`:
@@ -81,7 +81,7 @@ export class MimiSwitch implements FormCheckboxControl, MimiFieldControl {
   /** Encendido o apagado. Con `[(checked)]` o un formulario. */
   readonly checked = model(false);
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Solo lectura (R.12): el valor se ve y se puede enfocar, pero no cambia ni abre el panel. */
+  /** Solo lectura:el valor se ve y se puede enfocar, pero no cambia ni abre el panel. */
   readonly readonly = input(false, { transform: booleanAttribute });
   /** Los pasa el formulario. Se muestra el error si es inválido y se tocó o modificó. */
   readonly invalid = input(false, { transform: booleanAttribute });
@@ -92,7 +92,7 @@ export class MimiSwitch implements FormCheckboxControl, MimiFieldControl {
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   readonly userClass = input('', { alias: 'class' });
 
@@ -134,7 +134,7 @@ export class MimiSwitch implements FormCheckboxControl, MimiFieldControl {
     'group-hover/switch:not-disabled:not-aria-readonly:data-[state=unchecked]:bg-[color:color-mix(in_oklab,var(--mimi-switch-track-off,var(--mimi-switch-off))_82%,var(--mimi-foreground))]',
     'group-hover/switch:not-disabled:not-aria-readonly:data-[state=checked]:bg-[color:color-mix(in_oklab,var(--mimi-switch-track-on,var(--mimi-primary))_88%,var(--mimi-foreground))]',
     // Error: la pista no tiene borde, así que lleva un filo rojo de 1px (como Toggle Group).
-    'aria-invalid:ring-1 aria-invalid:ring-[color:var(--mimi-input-error,var(--mimi-destructive))]',
+    'aria-invalid:ring-[length:var(--mimi-border-width,1px)] aria-invalid:ring-[color:var(--mimi-input-error,var(--mimi-destructive))]',
     buttonFocusStyles,
     controlDisabledStyles,
   );

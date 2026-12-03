@@ -27,13 +27,12 @@ import { MimiSized } from '@/components/ui/utils/size';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 
 /*
- * Toggle Group (docs/design/Mimi F3 Archivos Tags Toggle Color.dc.html, «11 · Toggle Group ·
- * control segmentado»; prefijo de tokens `toggle-group`, spec 13).
+ * Toggle Group (control segmentado; prefijo de tokens `toggle-group`, spec 13).
  *
  * Simple: patrón «Radio Group» de la APG (`radiogroup` y `radio`, una sola parada de Tab, las
  * flechas mueven el foco y eligen, con vuelta). Múltiple: botones de alternancia (`aria-pressed`),
  * cada uno con su parada de Tab. El foco itinerante usa el FocusKeyManager de @angular/cdk/a11y
- * (como mimi-toolbar, G1.10): @angular/aria no tiene un grupo de radio propio (plan, G2.1).
+ * (como mimi-toolbar): @angular/aria no tiene un grupo de radio propio.
  *
  * Un solo `value` (spec 8, «Valor simple o múltiple»): `T | null` en simple y `T[]` con
  * `multiple`. Los botones son del usuario y nativos: Espacio y el clic funcionan sin rodeos.
@@ -52,7 +51,7 @@ const groupVariants = cva(
     'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
     // Error del formulario: un filo de 1px como el borde de Input (el grupo
     // no tiene borde; Switch hace lo mismo).
-    'data-invalid:ring-1 data-invalid:ring-[color:var(--mimi-input-error,var(--mimi-destructive))]',
+    'data-invalid:ring-[length:var(--mimi-border-width,1px)] data-invalid:ring-[color:var(--mimi-input-error,var(--mimi-destructive))]',
   ],
   {
     variants: {
@@ -69,7 +68,7 @@ const groupVariants = cva(
 
 /*
  * Las clases de cada estado se eligen en TypeScript (no con `data-[…]:` encadenados) y la
- * geometría del indicador va en `style`: el mismo aspecto con menos CSS global (G2.1, spec 10).
+ * geometría del indicador va en `style`: el mismo aspecto con menos CSS global (spec 10).
  */
 
 /** Fondo y sombra del elegido: el indicador (simple) o cada botón (múltiple). */
@@ -108,7 +107,7 @@ const ITEM_CLASSES = cn(
   // La opción no elegida, además, un fondo suave (13/11/2026); la elegida ya tiene el indicador.
   'enabled:not-in-data-readonly:data-[state=off]:hover:bg-[color:color-mix(in_oklab,var(--mimi-foreground)_6%,transparent)]',
   // Clic: se hunde poco y le crece el halo, como Button (utils/field-styles, profundidad B).
-  'enabled:not-in-data-readonly:active:scale-(--mimi-press-scale-sm) enabled:not-in-data-readonly:active:ring-3 enabled:not-in-data-readonly:active:ring-ring-soft',
+  'enabled:not-in-data-readonly:active:scale-(--mimi-press-scale-sm) enabled:not-in-data-readonly:active:ring-[length:var(--mimi-focus-ring-width,3px)] enabled:not-in-data-readonly:active:ring-ring-soft',
   'disabled:cursor-not-allowed in-data-readonly:cursor-default',
   buttonFocusStyles,
 );
@@ -219,7 +218,7 @@ export class MimiToggleGroupItem implements FocusableOption {
     '[attr.role]': 'multiple() ? "group" : "radiogroup"',
     '[attr.aria-label]': 'ariaLabel() || null',
     '[attr.aria-labelledby]': 'ariaLabelledby() || null',
-    // El grupo es el anfitrión: aquí van los ids del usuario (M.16); Form Field suma los suyos.
+    // El grupo es el anfitrión: aquí van los ids del usuario; Form Field suma los suyos.
     '[attr.aria-describedby]': 'ariaDescribedby() || null',
     '[attr.aria-disabled]': 'disabled() ? "true" : null',
     // aria-readonly vale en el radiogrupo (simple), no en el grupo de interruptores (múltiple).
@@ -250,7 +249,7 @@ export class MimiToggleGroup<T = unknown> implements FormValueControl<T | null |
   /** `solid`: el elegido en `primary`. */
   readonly variant = input<MimiToggleGroupVariant>('default');
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Solo lectura (R.12): se ve lo elegido y las flechas mueven el foco, pero no cambia. */
+  /** Solo lectura: se ve lo elegido y las flechas mueven el foco, pero no cambia. */
   readonly readonly = input(false, { transform: booleanAttribute });
   /** Los pasa el formulario. Se muestra el error si es inválido y se tocó o modificó. */
   readonly invalid = input(false, { transform: booleanAttribute });
@@ -260,7 +259,7 @@ export class MimiToggleGroup<T = unknown> implements FormValueControl<T | null |
   /** Nombre accesible (obligatorio, o `aria-labelledby`). */
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el grupo (M.16). */
+  /** Ids de textos que describen el grupo. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   /** Clases del grupo, mezcladas con `cn()` (gana la del usuario). */
   readonly userClass = input('', { alias: 'class' });
@@ -348,7 +347,7 @@ export class MimiToggleGroup<T = unknown> implements FormValueControl<T | null |
       );
       return;
     }
-    // Como una radio: volver a pulsar la elegida no la quita (decidido por defecto, G2.1).
+    // Como una radio: volver a pulsar la elegida no la quita.
     if (!this.isOn(value)) this.value.set(value);
   }
 

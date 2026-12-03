@@ -1,7 +1,7 @@
 import { InjectionToken, type Provider } from '@angular/core';
 
 /*
- * Textos de Tags Input, en archivo propio (como Select, G1.5). Los del chip (quitar y los
+ * Textos de Tags Input, en archivo propio (como Select). Los del chip (quitar y los
  * anuncios) están en `chip-texts.ts`.
  */
 

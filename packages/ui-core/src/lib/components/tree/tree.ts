@@ -30,17 +30,16 @@ import { MimiSized } from '@/components/ui/utils/size';
 import { MIMI_TREE_TEXT } from './tree-texts';
 
 /*
- * Tree (docs/design/Mimi F4 Command Tree Sortable.dc.html, «2 · Tree»; prefijo de tokens `tree`,
- * spec 13, G3.0).
+ * Tree (prefijo de tokens `tree`, spec 13).
  *
  * Patrón «Tree View» de la APG con foco itinerante (una sola parada de Tab): filas planas con
- * `aria-level`, `aria-setsize` y `aria-posinset`. Base propia (plan, G3.1-a): el `ngTree` de
+ * `aria-level`, `aria-setsize` y `aria-posinset`. Base propia: el `ngTree` de
  * @angular/aria no tiene casillas con estado parcial ni carga diferida, que pide el diseño;
  * `Directionality` del cdk invierte ← → en RTL.
  *
  * Simple: un nodo con hijos se abre o cierra y una hoja se elige (`aria-selected`). Múltiple
  * (`multiple`): casillas con estado parcial en el `aria-checked` del nodo; la casilla se dibuja
- * con los estilos de Checkbox, sin un control enfocable dentro del nodo (G3.1-d).
+ * con los estilos de Checkbox, sin un control enfocable dentro del nodo.
  */
 
 /** Un nodo del árbol. `id` es único en todo el árbol y es lo que lleva `value`. */
@@ -92,9 +91,9 @@ export class MimiTreeNodeTemplate<T = any> {
 
 /**
  * Pinta la plantilla del nodo con su contexto. Se usa en vez de `NgTemplateOutlet`: con él, el
- * optimizador de chunks llevaba `NgTemplateOutlet` al JS inicial del sitio (+1,6 kB, G3.1; spec
+ * optimizador de chunks llevaba `NgTemplateOutlet` al JS inicial del sitio (+1,6 kB; spec
  * 10, «Trampas de tamaño»). Recibe cada dato por separado: un objeto de contexto nuevo en cada
- * detección de cambios haría que el efecto se repitiera sin fin (NG0103, encontrado en la G3.2).
+ * detección de cambios haría que el efecto se repitiera sin fin (NG0103).
  *
  * @internal No forma parte de la API de Mimi.
  */
@@ -341,7 +340,7 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   readonly userClass = input('', { alias: 'class' });
 
@@ -352,7 +351,7 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
   private readonly dir = inject(Directionality, { optional: true });
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
-  /** Una carga diferida que termina después de destruirse no escribe señales (G3.P). */
+  /** Una carga diferida que termina después de destruirse no escribe señales. */
   private destroyed = false;
   private readonly markDestroyed = inject(DestroyRef).onDestroy(() => (this.destroyed = true));
   protected readonly nodeTemplate = contentChild(MimiTreeNodeTemplate);
@@ -370,7 +369,7 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
 
   protected readonly classes = computed(() =>
     cn(
-      'flex flex-col rounded-card border border-border bg-[color:var(--mimi-tree-bg,var(--mimi-card))] p-[var(--mimi-tree-padding,6px)] text-[length:var(--mimi-tree-text,var(--mimi-tree-font-size,0.84375rem))] text-card-foreground shadow-neutral',
+      'flex flex-col rounded-card border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-tree-bg,var(--mimi-card))] p-[var(--mimi-tree-padding,6px)] text-[length:var(--mimi-tree-text,var(--mimi-tree-font-size,0.84375rem))] text-card-foreground shadow-neutral',
       // Deshabilitado entero: la misma opacidad que los demás controles (field-styles, 12/11/2026).
       'data-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
       this.userClass(),
@@ -381,7 +380,7 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
     'flex h-[var(--mimi-tree-row-h,var(--mimi-tree-row-height,32px))] cursor-pointer items-center gap-1.5 rounded-[var(--mimi-tree-row-radius,var(--mimi-radius-sm))] pe-2 text-foreground outline-none select-none',
     'transition-[background-color,box-shadow] duration-150',
     'not-in-data-disabled:hover:bg-[color:var(--mimi-tree-hover,var(--mimi-accent))] in-data-disabled:cursor-not-allowed',
-    'focus-visible:shadow-[inset_0_0_0_2px_var(--mimi-ring)]',
+    'focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]',
     // Elegido (decidido por el usuario, 12/11/2026): fondo suave de la marca y texto de la marca;
     // el anillo queda solo para el foco de teclado (`focus-visible`).
     'data-[selected]:bg-[color:var(--mimi-tree-selected,var(--mimi-primary-subtle))] data-[selected]:font-semibold data-[selected]:text-[color:var(--mimi-tree-selected-fg,var(--mimi-primary))]',
@@ -460,7 +459,7 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
     return new Set(Array.isArray(value) ? value : []);
   });
 
-  /** Estado de la casilla de cada nodo conocido: los padres, según sus hijos (G3.1-d). */
+  /** Estado de la casilla de cada nodo conocido: los padres, según sus hijos. */
   protected readonly checkStates = computed(() => {
     const states = new Map<string, CheckState>();
     const checked = this.checkedIds();
@@ -623,7 +622,7 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
     return children.every((child) => this.isChecked(child, ids));
   }
 
-  /** Enter, Espacio o clic en la fila (G3.1-c y G3.1-d). */
+  /** Enter, Espacio o clic en la fila. */
   private activate(row: Row<T>, key: 'enter' | 'space' | 'click'): void {
     if (this.disabled() || row.node.disabled) return;
     if (this.multiple()) {
@@ -658,7 +657,7 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
   }
 
   protected onKeydown(event: KeyboardEvent): void {
-    // Un campo o botón dentro de la plantilla del nodo se queda con sus teclas (G3.P).
+    // Un campo o botón dentro de la plantilla del nodo se queda con sus teclas.
     const origin = event.target as Element | null;
     if (
       origin?.closest?.(

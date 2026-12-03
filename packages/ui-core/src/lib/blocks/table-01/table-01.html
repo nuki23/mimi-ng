@@ -113,7 +113,7 @@
   <div role="group" aria-label="Filter by status" class="-mx-4 flex gap-2 overflow-x-auto px-4">
     <button
       type="button"
-      class="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3 text-[0.8125rem] font-medium mimi-transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+      class="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3 text-[0.8125rem] font-medium mimi-transition focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
       [attr.aria-pressed]="statusFilter() === null"
       (click)="statusFilter.set(null)"
     >
@@ -122,7 +122,7 @@
     @for (item of counts(); track item.id) {
       <button
         type="button"
-        class="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3 text-[0.8125rem] font-medium mimi-transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+        class="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3 text-[0.8125rem] font-medium mimi-transition focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
         [attr.aria-pressed]="statusFilter() === item.id"
         (click)="pickStatus(item.id)"
       >
@@ -145,7 +145,7 @@
   <ul class="flex flex-col gap-2">
     @for (customer of list(); track customer.id) {
       <li
-        class="flex items-center gap-3 rounded-[var(--mimi-radius-card)] border bg-card p-3 data-[selected]:border-info/45 data-[selected]:bg-[color-mix(in_oklab,var(--mimi-info)_8%,var(--mimi-card))]"
+        class="flex items-center gap-3 rounded-[var(--mimi-radius-card)] border-[length:var(--mimi-border-width,1px)] bg-card p-3 data-[selected]:border-info/45 data-[selected]:bg-[color-mix(in_oklab,var(--mimi-info)_8%,var(--mimi-card))]"
         [attr.data-selected]="isSelected(customer.id) ? '' : null"
       >
         <mimi-checkbox
@@ -165,7 +165,7 @@
       </li>
     } @empty {
       <li
-        class="rounded-[var(--mimi-radius-card)] border border-dashed p-6 text-center text-sm text-muted-foreground"
+        class="rounded-[var(--mimi-radius-card)] border-[length:var(--mimi-border-width,1px)] border-dashed p-6 text-center text-sm text-muted-foreground"
       >
         No customers match.
       </li>

@@ -239,7 +239,7 @@ describe('MimiPassword', () => {
     expect(box.className).not.toContain('h-[var(--mimi-input-height');
     expect(box.className).toContain('[&_input::-ms-reveal]:hidden');
     expect(box.className).toContain(
-      'focus-within:ring-[length:var(--mimi-input-focus-ring-width,3px)]',
+      'focus-within:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))]',
     );
   });
 

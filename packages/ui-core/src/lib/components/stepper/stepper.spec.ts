@@ -251,7 +251,9 @@ describe('MimiStepper', () => {
     expect(lines[1].hasAttribute('data-done')).toBe(false);
     const indicator = el.querySelector('[data-slot="indicator"]')!;
     expect(indicator.className).toContain('size-[var(--mimi-stepper-s,32px)]');
-    expect(indicator.className).toContain('shadow-[shadow:0_0_0_4px_var(--mimi-ring-soft)]');
+    expect(indicator.className).toContain(
+      'shadow-[shadow:var(--mimi-stepper-current-shadow,0_0_0_4px_var(--mimi-ring-soft))]',
+    );
     expect(lines[0].className).toContain('bg-[color:var(--mimi-stepper-line,var(--mimi-border))]');
   });
 });

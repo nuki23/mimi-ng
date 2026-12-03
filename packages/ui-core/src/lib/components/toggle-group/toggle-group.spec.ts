@@ -345,7 +345,9 @@ describe('MimiToggleGroup', () => {
 
   it('el foco visible no lleva outline-none (anularía el anillo)', async () => {
     const { item } = await setup();
-    expect(item('d').className).toContain('focus-visible:outline-2');
+    expect(item('d').className).toContain(
+      'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)]',
+    );
     expect(item('d').className).not.toContain('outline-none');
   });
 
