@@ -142,7 +142,7 @@ describe('theme-base.css: globales del Grupo 2 (G2.0b)', () => {
     expect(g2Keyframes(G2_THEME, name)).toBe(G2_KEYFRAMES[name]);
   });
 
-  it('--mimi-corner-shape no entra (es del Theme Studio)', () => {
+  it('--mimi-corner-shape no entra (no es un token de Mimi)', () => {
     expect(G2_THEME).not.toContain('--mimi-corner-shape');
   });
 });

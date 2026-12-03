@@ -9,7 +9,6 @@ Librería de componentes UI para **Angular 22** + **Tailwind CSS 4**. Los compon
 - **Diseño: la fuente de verdad es el código** (decidido por el usuario el 14/11/2026; no habrá rediseño global de los componentes; la página de inicio del sitio sí se rediseña, la 1.0-16, decidido por el usuario el 02/12/2026, primero con un diseño que aprueba el usuario): `packages/ui-core/src/lib/theme/theme-base.css` (colores, radios, sombras, movimiento), `packages/ui-core/src/lib/utils/field-styles.ts` (estados de los campos) y la página `/docs/states`. Colores, radios y sombras salen de ahí, nunca inventados; si falta un token, se pregunta. Lo nuevo de aspecto que haga un componente se documenta en la spec.
 - `docs/design/`: diseños de Claude Design, **referencia histórica** (ver su `LEEME.md`). No mandan sobre el código; sirven de punto de partida de forma para los componentes que todavía no existen. `correcciones-pendientes.md` es historial (la tarea D6 está cerrada).
 - `docs/historial/`: el texto completo de las tareas terminadas del plan. No se edita.
-- `docs/futuro/`: proyectos aparte que no se trabajan en mimi-ng (por ahora, `theme-studio.md`). No se toman como tareas.
 
 ## Estructura
 
