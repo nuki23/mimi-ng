@@ -83,6 +83,11 @@ export function transactionMessage(
     names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} y ${names.at(-1)}`;
   const label = (item: string) => (item === 'theme' ? 'el tema' : item);
   const modified = [...new Set(conflicts.map((c) => (c.files.length ? c.item : c.dependency!)))];
+  // `ng g mimi` solo acepta componentes y Blocks: si lo modificado es el tema o una utilidad, la
+  // salida es el mismo comando con --overwrite, que también los reemplaza (puerta, H1).
+  const overwrite = modified.every((item) => registry.items[item]?.type === 'component')
+    ? `ng g mimi ${modified.join(' ')} --overwrite`
+    : `${command} --overwrite`;
   const lines = conflicts.map((c) => {
     const why = c.files.length ? 'lo modificaste' : `necesita ${c.dependency}, que modificaste`;
     return (
@@ -96,14 +101,14 @@ export function transactionMessage(
     ...lines,
     `Si sigues, se actualizarían: ${updates.length ? list(updates.map(label)) : 'nada más'}.`,
     'Salidas:',
-    `  1. ng g mimi ${modified.join(' ')} --overwrite: reemplaza tu copia por la ${version}; tu ` +
+    `  1. ${overwrite}: reemplaza tu copia por la ${version}; tu ` +
       `versión queda en ${BASE_DIR}/ (<archivo>.modificado) para comparar y volver a aplicar tus ` +
       `cambios. Después, vuelve a ejecutar: ${command}`,
     `  2. Adapta tu copia a mano a la ${version} (compara ${BASE_DIR}/ con la versión nueva y lee ` +
       `el CHANGELOG) y vuelve a ejecutar.`,
     `  3. ${command} --partial: aplica lo posible, como hasta la 0.8.0; lo que modificaste se ` +
       'queda en su versión y el proyecto puede no compilar hasta que lo adaptes.',
-    `Para ver el plan sin cambiar nada: ${command} --dry-run.`,
+    `Para ver qué haría el modo parcial sin cambiar nada: ${command} --partial --dry-run.`,
   ].join('\n');
 }
 
@@ -259,7 +264,12 @@ export function writeTemplates(options: {
    * encajan), no escribe nada y lanza el plan con las salidas. Sin él (init, y `--partial`),
    * aplica lo posible, como hasta la 0.8.0.
    */
-  transactional?: { command: string };
+  transactional?: {
+    /** El comando de esta ejecución, para repetirlo en las salidas. */
+    command: string;
+    /** Los componentes instalados (`mimi.json`), también los que no se piden ahora. */
+    installed?: readonly string[];
+  };
 }): Rule {
   const items = [...new Set(options.items)];
   const implicit = new Set(options.implicit ?? []);
@@ -391,7 +401,7 @@ export function writeTemplates(options: {
     }
 
     // Transaccional: ¿algún ítem bloqueado quedaría viejo junto a algo suyo actualizado?
-    if (options.transactional && blocked.size > 0) {
+    if (options.transactional) {
       const willChange = (item: string) =>
         !blocked.has(item) &&
         states
@@ -403,9 +413,19 @@ export function writeTemplates(options: {
         // Un Block es una pantalla del usuario: modificarlo es lo normal (B.1-b) y sus
         // componentes se actualizan igual, con su aviso. Lo que no se agrega, no queda viejo.
         if (!b.installed || b.neededBy || typeOf(b.item) === 'block') continue;
+        // Bloqueado por una dependencia pero ya al día: no se queda viejo (puerta, H5).
+        if (states.get(b.item)!.every((s) => s.state === 'same' || s.state === 'formatted')) {
+          continue;
+        }
         const uses =
           typeOf(b.item) === 'theme'
-            ? items.filter((i) => typeOf(i) === 'component' && willChange(i))
+            ? // Con el tema viejo, tampoco un componente nuevo (sus tokens no existirían; H2).
+              items.filter(
+                (i) =>
+                  typeOf(i) === 'component' &&
+                  !blocked.has(i) &&
+                  states.get(i)!.some((s) => s.state === 'old' || s.state === 'new'),
+              )
             : resolveItems(b.item).filter(
                 (dep) => dep !== b.item && items.includes(dep) && willChange(dep),
               );
@@ -413,6 +433,33 @@ export function writeTemplates(options: {
           if (!uses.includes('theme')) uses.push('theme');
         }
         if (uses.length > 0) conflicts.push({ ...b, uses });
+      }
+      // Un componente que modificaste y no pediste también se queda viejo si el tema cambia
+      // debajo de él (puerta, H2): se mira con el manifiesto y su base, sin la plantilla.
+      if (items.includes('theme') && willChange('theme')) {
+        for (const name of options.transactional.installed ?? []) {
+          if (items.includes(name) || typeOf(name) !== 'component') continue;
+          const modified = (registry.items[name]?.files ?? []).filter((file) => {
+            const target = targetOf(file);
+            const base = basePathOf(file);
+            const from = manifest.files[projectPathOf(file)] ?? null;
+            return (
+              tree.exists(target) &&
+              tree.exists(base) &&
+              from !== null &&
+              from !== options.version &&
+              tree.readText(target) !== tree.readText(base)
+            );
+          });
+          if (modified.length === 0) continue;
+          const from = modified
+            .map((file) => manifest.files[projectPathOf(file)] ?? null)
+            .reduce<string | null>(
+              (oldest, v) => (oldest === null || compareVersions(v, oldest) < 0 ? v : oldest),
+              null,
+            );
+          conflicts.push({ item: name, files: modified, installed: true, from, uses: ['theme'] });
+        }
       }
       if (conflicts.length > 0) {
         const updates = items.filter((i) => !blocked.has(i) && willChange(i));

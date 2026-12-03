@@ -152,7 +152,13 @@ export function ui(options: UiOptions): Rule {
         report,
         transactional: options.partial
           ? undefined
-          : { command: `ng g mimi ${plan.requested.join(' ')}` },
+          : {
+              // Con sus opciones, para que «vuelve a ejecutar» dé el mismo comando (puerta, H7).
+              command:
+                `ng g mimi ${plan.requested.join(' ')}` +
+                (options.name ? ` --name ${options.name}` : ''),
+              installed: Object.keys(plan.config.components ?? {}),
+            },
       }),
       updateMimiConfig(plan, report),
       // M.8: los @import, los @source y los paquetes, solo de lo que se escribió (antes se

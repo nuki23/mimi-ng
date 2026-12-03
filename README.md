@@ -5,7 +5,7 @@
 
 > Angular + Tailwind CSS components you copy into your project. Docs in Spanish; English coming soon.
 
-Librería de componentes UI para **Angular 22 o superior** y **Tailwind CSS 4** que se distribuye como código fuente: una CLI copia cada componente a tu proyecto y desde ese momento el código es tuyo.
+Librería de componentes UI para **Angular 22** y **Tailwind CSS 4** que se distribuye como código fuente: una CLI copia cada componente a tu proyecto y desde ese momento el código es tuyo.
 
 - Documentación: https://ng.mimiworks.dev
 - Paquete: [`@mimi-ng/cli`](https://www.npmjs.com/package/@mimi-ng/cli) (vista previa 0.x)
@@ -24,7 +24,7 @@ Mimi nació como "lo mío". Su promesa es que sea tuyo.
 
 ## Inicio rápido
 
-En un proyecto de Angular 22 o superior con Tailwind CSS 4 (`ng new mi-app --style=tailwind`):
+En un proyecto de Angular 22 con Tailwind CSS 4 (`ng new mi-app --style=tailwind`):
 
 ```sh
 ng add @mimi-ng/cli

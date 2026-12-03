@@ -17,7 +17,7 @@ Documentación: **https://ng.mimiworks.dev**
 
 ## Requisitos
 
-- Angular 22 o superior.
+- Angular 22 (cada versión de Mimi se prueba con la mayor actual de Angular; ver [Compatibilidad](https://ng.mimiworks.dev/docs/compatibility)).
 - Tailwind CSS 4. Para un proyecto nuevo: `ng new mi-app --style=tailwind`. Si tu proyecto ya existe, sigue la [guía de Tailwind CSS para Angular](https://tailwindcss.com/docs/installation/framework-guides/angular).
 - Node.js `^22.22.3`, `^24.15.0` o `>=26` (los que exige Angular 22).
 
@@ -139,8 +139,9 @@ El Block es tuyo; si lo modificas, `ng g mimi` no lo vuelve a tocar al actualiza
 ## Tus cambios
 
 - Guarda la carpeta `.mimi/` en git: tiene la copia original de cada archivo, y con ella Mimi sabe qué cambiaste tú.
-- Los componentes que modificaste nunca se sobrescriben: `ng g mimi` los omite con un aviso (`--overwrite` los reemplaza).
+- Los componentes que modificaste nunca se sobrescriben sin que lo pidas: `--overwrite` los reemplaza, y tu versión queda en `.mimi/base/<archivo>.modificado` para comparar.
 - Los que no tocaste se actualizan al volver a ejecutar `ng g mimi` con una versión nueva de la CLI.
+- La actualización es de todo o nada: si lo que modificaste se quedaría en su versión junto a piezas nuevas que no encajan (y el proyecto podría no compilar), `ng g mimi` no cambia nada y te muestra el plan con las salidas: `--overwrite`, adaptarlo a mano, o `--partial` para aplicar lo posible. `--dry-run` muestra los cambios sin escribir.
 - Próximamente: `mimi update`, para combinar tus cambios con la versión nueva.
 
 ## Si usas pnpm
