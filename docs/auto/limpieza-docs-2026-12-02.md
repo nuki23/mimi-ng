@@ -61,3 +61,12 @@ Ninguna regla de la comprobación se pasó por una tubería: cada `pnpm format:c
 Las menciones de `docs/design/` que quedan en `CLAUDE.md`, `.claude/commands/`, `docs/plan.md`, `docs/plan/version-1.0.md`, `docs/plan/decisiones.md` y `docs/spec.md` son a propósito: dicen que se quitó el 02/12/2026.
 
 - **Evidencia:** `pnpm ng test docs --watch=false` con `design-source`, `introduction-page`, `theme/theme-page`, `home-page` y `public-files` → exit 0, 33 de 33; `group2-tokens.spec.ts` → exit 0, 36 de 36.
+
+## Paso 4: mantenimiento
+
+- **Cómo:** `git mv docs/plan/mantenimiento.md docs/historial/mantenimiento.md` (el texto viaja intacto); en el historial, una cabecera nueva y se quitan las abiertas (M.5, M.20 y M.22); las quitadas (M.7, M.10 y 0.1.1-3) pasan, con su texto tal cual, a «Quitadas (02/12/2026)», con el motivo de cada una. `docs/plan/mantenimiento.md` se escribe de nuevo con solo la M.20 y la M.22, copiadas tal cual; el texto de la M.5 queda dentro de la M.20 como un punto más («M.5, unida a la M.20 (D6…). Su texto, tal como estaba: …»).
+- **Comprobación (solo lectura):** un script fuera del repo compara cada línea del archivo original con las de los dos nuevos: **falta 1**, la de la M.5, que es a propósito (su texto está entero dentro de la M.20, con otra viñeta delante). Todo lo demás, idéntico.
+- **Índice (`docs/plan.md`):** «Mantenimiento» con solo la M.20 (que nombra la M.5) y la M.22; las hechas, la M.5 unida y las tres quitadas, en «Terminado», bloque «Mantenimiento», con su texto de antes y sin el enlace a `docs/plan/`. La regla de la casilla ya no cita el script de la M.10.
+- `docs/plan/version-1.0.md`: la cita de la M.28 apunta al historial.
+- **Para la tanda B:** 15 pruebas de `packages/ui-core/src/lib/components/` citan `docs/plan/mantenimiento.md` en un comentario sobre los tiempos de espera (la M.12, hoy en el historial): `calendar`, `color-picker`, `combobox`, `confirm`, `context-menu`, `date-picker`, `date-range`, `dialog`, `dropdown-menu`, `pagination`, `popover`, `select`, `tabs`, `toast` y `tooltip` (`*.spec.ts`). Sin tocar.
+- **Evidencia:** `pnpm exec prettier --check docs/plan.md docs/plan docs/historial/mantenimiento.md` → exit 0.
