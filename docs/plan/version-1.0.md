@@ -31,11 +31,13 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 
 **Regla de las 0.9.x** (D2, decidido por el usuario el 02/12/2026; reemplaza la anterior, que permitía una ruptura bloqueante aprobada por el usuario): **ninguna 0.9.x trae rupturas.** Si un arreglo o una mejora necesitara una, el agente para y le pregunta al usuario; la alternativa sería una 0.10.0.
 
-## 0.9.0 (cerrada)
+## 0.9.0 (publicada)
 
-**Puerta 1.0-P9 cerrada el 02/12/2026** (rama `auto/release-0.9.0-2026-12-02`, informe `docs/auto/release-0.9.0-2026-12-02.md`). El texto completo de las tandas 1 a 4 está en [`docs/historial/plan-0.9.0.md`](../historial/plan-0.9.0.md). Hechas: M.17, M.12, M.18, 1.0-5, M.15 (tanda 1); 1.0-6, 1.0-7, 1.0-8, M.24, M.16, M.21, M.8, M.1, M.3, M.6, M.14 (tanda 2); 1.0-9, 1.0-10, 5.5, 5.13 y los README (tanda 3); 1.0-P9, con la actualización transaccional de la CLI (tanda 4). Lo que quedó sin terminar pasó a la 0.9.x (abajo): la 1.0-11 y DP.6 y DP.P. Lo publica el usuario.
+**Puerta 1.0-P9 cerrada el 02/12/2026** (rama `auto/release-0.9.0-2026-12-02`, informe `docs/auto/release-0.9.0-2026-12-02.md`). El texto completo de las tandas 1 a 4 está en [`docs/historial/plan-0.9.0.md`](../historial/plan-0.9.0.md). Hechas: M.17, M.12, M.18, 1.0-5, M.15 (tanda 1); 1.0-6, 1.0-7, 1.0-8, M.24, M.16, M.21, M.8, M.1, M.3, M.6, M.14 (tanda 2); 1.0-9, 1.0-10, 5.5, 5.13 y los README (tanda 3); 1.0-P9, con la actualización transaccional de la CLI (tanda 4). Lo que quedó sin terminar pasó a la 0.9.x (abajo): la 1.0-11 y DP.6 y DP.P. **Publicada por el usuario el 02/12/2026** (`2026-12-03T01:41Z` en npm, `latest`; etiqueta `v0.9.0` sobre `be7890d`); registro en [`docs/historial/plan-0.9.0.md`](../historial/plan-0.9.0.md), «Publicación de la 0.9.0 (registro)».
 
-## 0.9.x: arreglos de la M.20
+## 0.9.x: arreglos de la M.20, mejoras y componentes nuevos
+
+**Lo siguiente** (desde el 02/12/2026, con la 0.9.0 publicada): la M.20 del usuario con [`docs/plan/m20-lista.md`](m20-lista.md) (y sus arreglos, la 1.0-12); la 1.0-15 (D1, el borde de los campos); los menores M2 a M5 de accesibilidad de la puerta (`docs/auto/release-0.9.0-2026-12-02.md`); DP.6 y DP.P; y la 1.0-16 (D3, la página de inicio) cuando haya un diseño aprobado. Sin rupturas (D2).
 
 - [~] **1.0-11** (a falta de comprobación del usuario, 02/12/2026; publicada en la 0.9.0 como «parcial», decidido por el usuario: `/docs/accessibility`, enlazada desde Fundamentos e Introducción) Declaración de accesibilidad.
   - Depende de: M.15 (hecha) y la M.20 (la lista, por prioridad: `docs/plan/m20-lista.md`).

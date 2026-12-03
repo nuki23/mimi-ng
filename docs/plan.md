@@ -82,7 +82,7 @@ Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
 
-(La 0.8.0 se publicó el 23/11/2026; registro en `docs/historial/plan-grupo-4.md`.)
+(La 0.9.0 se publicó el 02/12/2026; registro en `docs/historial/plan-0.9.0.md`. Lo siguiente es la 0.9.x: la M.20 con `docs/plan/m20-lista.md`, la 1.0-15 (D1), los menores M2 a M5 de accesibilidad de la puerta, DP.6, DP.P y la 1.0-16 (D3) cuando haya un diseño aprobado; ver `docs/plan/version-1.0.md`.)
 
 (DP.2 a DP.5, hechas el 14/11/2026; la siguiente del plan de páginas es DP.6, Blocks y portada, y la puerta DP.P.)
 
@@ -226,7 +226,7 @@ Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/
 - [x] 1.0-9 (hecha el 02/12/2026: `/docs/customization`, plantilla de guías) Página «Personalización» · v0.9.0 (tanda 3) · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-10 (hecha el 02/12/2026: `/docs/icons`) Página «Iconos» · v0.9.0 (tanda 3) · S · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [~] 1.0-11 (a falta de comprobación del usuario: sale en la 0.9.0 como declaración «parcial», decidido por el usuario el 02/12/2026, `/docs/accessibility`; se completa con la M.20) Declaración de accesibilidad (WCAG 2.2 AA: qué se probó, con qué y qué falta) · v0.9.0 «parcial»; se completa en la 0.9.x con la M.20 · M · depende: M.15 · [docs/plan/version-1.0.md](plan/version-1.0.md)
-- [x] 1.0-P9 (cerrada el 02/12/2026: revisor y accesibilidad sobre la 0.9.0, con la actualización transaccional de la CLI; texto en `docs/historial/plan-0.9.0.md`; la 1.0-11, DP.6 y DP.P pasan a la 0.9.x) Puerta de la 0.9.0 · v0.9.0 (tanda 4) · M · depende: 1.0-5 a 1.0-11 y lo de la 0.9.0 en «Mantenimiento», «Plataforma» y «Páginas» · [docs/historial/plan-0.9.0.md](historial/plan-0.9.0.md)
+- [x] 1.0-P9 (cerrada el 02/12/2026; la 0.9.0, publicada el 02/12/2026, registro en `docs/historial/plan-0.9.0.md`: revisor y accesibilidad sobre la 0.9.0, con la actualización transaccional de la CLI; texto en `docs/historial/plan-0.9.0.md`; la 1.0-11, DP.6 y DP.P pasan a la 0.9.x) Puerta de la 0.9.0 · v0.9.0 (tanda 4) · M · depende: 1.0-5 a 1.0-11 y lo de la 0.9.0 en «Mantenimiento», «Plataforma» y «Páginas» · [docs/historial/plan-0.9.0.md](historial/plan-0.9.0.md)
 - [ ] 1.0-12 Arreglos de la M.20 (una subtarea por hallazgo del usuario; sin rupturas, D2: si hiciera falta una, se pregunta al usuario) · v0.9.x · ? · depende: M.20, 1.0-P9 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-15 Borde de los campos: oscurecer `--mimi-input` (≥ 3:1 en reposo y en hover, claro y oscuro; D1, decidido por el usuario el 02/12/2026; cambio visual, no ruptura) · v0.9.x · S · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-16 Rediseño de la página de inicio del sitio (D3, decidido por el usuario el 02/12/2026; primero el diseño aprobado por el usuario, con el sistema de diseño «Mimi»; no toca los componentes) · v0.9.x · L · depende: el diseño aprobado · [docs/plan/version-1.0.md](plan/version-1.0.md)
