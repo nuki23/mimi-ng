@@ -93,3 +93,41 @@ Las menciones de `docs/design/` que quedan en `CLAUDE.md`, `.claude/commands/`, 
 - `docs/plan.md`: fuera las líneas de la 5.3 y la 5.4 de «Plataforma» (pasan a «Terminado» como quitadas); sección nueva «Ideas con IA (sin versión)» con el enlace.
 - **Alerta para el usuario (no se tocó, fuera del alcance del paso):** el sitio, la spec y el README de la CLI siguen nombrando el comando `mimi` y `mimi update` como «próximamente»: la portada (`home-page.ts`, la tarjeta «Actualiza sin perder tus cambios» con la insignia «mimi update: próximamente», y su prueba `home-page.spec.ts`), Introducción (`introduction-page.html`), Instalación (`installation-page.html` y su prueba), `install-command.ts`, `commands.spec.ts` (los comandos prohibidos), `docs/spec.md` (secciones 1, 2, 3, 5 y 10) y `packages/cli/README.md` (se publica con el paquete). Con la 5.3 y la 5.4 quitadas, esos textos prometen algo que ya no está en el plan. Cambiarlos es texto visible del sitio y del paquete: lo decide el usuario (qué decir en su lugar: por ejemplo, `ng g mimi` ya actualiza lo que no tocaste, y la ayuda con los cambios propios sería `/mimi:update`).
 - **Evidencia:** `pnpm exec prettier --check docs` → exit 0 (abajo, con el commit).
+
+## Paso 7: enlaces y cifras
+
+- **Comprobación de enlaces** (script de solo lectura fuera del repo, `check-links.mjs`): recorre los `.md` de `docs/`, `CLAUDE.md`, `AGENTS.md`, `README.md` y `.claude/`; comprueba cada enlace Markdown relativo (`](…)`) y cada ruta entre comillas invertidas que empieza por `docs/`, `.claude/`, `apps/` o `packages/`.
+  - **Enlaces Markdown rotos fuera de `docs/auto/` y del historial anterior: 0** (el único aviso, `/ruta` en `docs/spec/plantilla-pagina.md`, es un ejemplo de URL del sitio).
+  - **Dentro de los archivos movidos al historial:** 0 enlaces rotos. Los relativos siguen valiendo: `../../plan.md` desde `docs/historial/<carpeta>/` llega a `docs/plan.md`, los de la misma carpeta viajaron juntos y los de `decisiones-plan.md` (`docs-paginas/…`, `refinamiento/…`) resuelven en `docs/historial/`.
+  - **Rutas que no existen, a propósito:** `docs/design/` y `docs/futuro/theme-studio.md` donde se dice que se quitaron (CLAUDE.md, `.claude/commands/`, `docs/plan.md`, `version-1.0.md`, `decisiones.md` del historial y `docs/spec.md`); ejemplos de nombre que no son enlaces (`docs/plan/grupo-4/G4.1.md` en `CLAUDE.md`, «así estaban» `docs/plan/grupo-2/…` y `docs/plan/grupo-3/G3.1.md` en `docs/plan.md`, `components/$ARGUMENTS/` en `/componente`, un informe de ejemplo en A1 de `CLAUDE.md`) y `docs/auto/capturas/` (en `.gitignore`). Todas estaban antes salvo las de `docs/design/` y `docs/futuro/`.
+  - En `docs/auto/` y en el historial anterior hay rutas viejas (archivos que ya se habían movido o borrado antes de esta tanda, y `docs/design/…`): no se tocan (fuera de esta tanda).
+- `AGENTS.md`: la lista de `docs/plan/` nombraba `blocks/`, que no existe; ahora `version-1.0.md`, `mantenimiento.md`, `decisiones.md` y `m20-lista.md`, y lo terminado en `docs/historial/`.
+- **Tamaño de `docs/` (archivos en git):** antes (`main`, `77ff352`) **179 archivos, 5 088 128 bytes (4,85 MiB)**; después (rama, antes del commit de este paso) **139 archivos, 3 579 453 bytes (3,41 MiB)**: −40 archivos y −1,44 MiB. Por carpeta: `docs/plan/` 17 → 8 archivos (243 847 → 52 002 bytes); `docs/historial/` 49 → 62 (534 540 → 738 749); `docs/design/` 44 → 0 (1 525 655 → 0); `docs/futuro/` 1 → 0 (8 989 → 0). Este informe suma unos kB más al cerrar.
+
+**Movido (con `git mv`, texto sin cambiar):**
+
+| De                                                                                                                          | A                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `docs/plan/mantenimiento.md`                                                                                                | `docs/historial/mantenimiento.md` (sin las abiertas; las quitadas, en su sección) |
+| `docs/plan/decisiones.md`                                                                                                   | `docs/historial/decisiones-plan.md` (sin la 5.17, abierta)                        |
+| `docs/plan/refinamiento/plan.md`, `peticiones-usuario.md`, `decisiones-usuario.md`, `combobox-vs-select.md`, `uso-corto.md` | `docs/historial/refinamiento/`                                                    |
+| `docs/plan/docs-paginas/plan.md`, `auditoria.md`, `ejemplos.md`, `parte-c.md`                                               | `docs/historial/docs-paginas/`                                                    |
+| `docs/plan/controles/inventario.md`                                                                                         | `docs/historial/controles/`                                                       |
+
+**Nuevos:** `docs/plan/mantenimiento.md` y `docs/plan/decisiones.md` (solo lo abierto), `docs/plan/ideas-ia.md`, `docs/historial/plataforma.md` y este informe.
+
+**Borrado (con `git rm`):** `docs/futuro/theme-studio.md` (y la carpeta `docs/futuro/`) y `docs/design/` entera, 44 archivos: los 8 `Block <nombre>.dc.html`; `Mimi Color Picker`, `Componentes`, `Data Table`, `F2 Overlays`, `F2 Select`, `F2 Toast Tabs Toolbar`, `F2 Tokens y Tonos`, `F3 Archivos Tags Toggle Color`, `F3 Combobox Fechas Hora`, `F3 Slider OTP Numero Mascara`, `F4 Command Tree Sortable`, `F4 Data Table y Pagination`, `F4 Panel admin`, `F5 Dashboard y Media`, `F5 Effects`, `F5 Estructura`, `F6 Blocks`, `F7 Pagination`, `Landing v2`, `Pagination`, `Sitio`, `Theme Studio` y `Tokens` (`.dc.html`); `LEEME.md`, `correcciones-pendientes.md`; `image-slot.js`, `lucide.min.js`, `mimi-icon.js`, `mimi-tokens-data.js`, `support.js`; `mimi-effects.css`, `mimi-variables.css`, `mimi-variables-componentes.css`, `mimi-variables-fase2.css`, `mimi-variables-fase3.css` y `tokens-mimi.css`. Siguen en la historia de git (`main`, `77ff352`). Además, la carpeta vacía `docs/plan/refinamiento/` se quitó con `rmdir` (git no registra carpetas vacías: `git rm` no la alcanza).
+
+## Cierre
+
+- **Comprobaciones (sin tuberías; el código de salida, a la vista):** `pnpm format:check` → exit 0; `pnpm build` → exit 0; las pruebas de lo que se cambió, en los pasos 2, 3 y 5 (docs: 324 de 324 en 11 archivos; ui-core: 56 de 56 en 6 archivos). La batería completa (`pnpm test`, Playwright) la corre la CI del PR (los 7 checks, sin cambiar sus nombres).
+- **Bundle** (`apps/docs/scripts/check-initial-js.mjs`, salida del `pnpm build` de la rama): JS inicial **295,45 kB crudo / 94,04 kB gzip**, CSS global **154,46 kB crudo / 22,23 kB gzip**; **igual que `main`** (los mismos números que dejó la 0.9.0 en `docs/auto/release-0.9.0-2026-12-02.md`). Solo cambiaron comentarios del sitio, que no llegan al bundle. Ningún presupuesto cambió.
+- **Privacidad:** sin correos ni datos personales en los archivos nuevos; los commits con la identidad noreply.
+- **Rupturas:** ninguna (solo documentación, comentarios y nombres de pruebas).
+- **Alertas para el usuario:**
+  1. El sitio, la spec y el README de la CLI siguen anunciando el comando `mimi` y `mimi update` (paso 6): decidir qué dicen ahora.
+  2. **Tanda B:** los comentarios que citan `docs/design/` (8 Blocks, 44 archivos de componentes, `utils/control-styles.ts` y `theme/theme-base.css`), `docs/plan/mantenimiento.md` (15 pruebas de componentes, por la M.12) y `docs/plan/controles/inventario.md` (`utils/field-styles.ts`). Cambiarlos cambia lo que copia la CLI (todo o nada, spec 5).
+  3. `docs/plan/decisiones.md` era «donde se registran» las decisiones; ahora solo tiene la abierta (5.17), y las del usuario sobre versiones y tareas (D1 a D8) están en `docs/plan/version-1.0.md`, como D1 a D3.
+  4. `CLAUDE.md`, A3 (modo autónomo), sigue diciendo que una decisión por defecto se quita del índice de `docs/plan/decisiones.md`: vale igual, porque ese índice sigue ahí.
+- **NO COMPROBADO:** nada de lo pedido; la CI, abajo.
+- **Mensaje de commit de cada paso:** los de la rama (`git log main..`).
