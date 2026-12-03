@@ -100,7 +100,13 @@ Presupuestos sin cambio (JS: aviso 345, error 360 kB; CSS: aviso 180, error 195 
 
 ## CI
 
-(Se completa al terminar.)
+La rama no tiene PR abierto: la CI corre en cada push (trabajos « · rama»; cada push cancela la corrida anterior).
+
+- `18d5fc2` (actualización transaccional): **en verde**, 9,9 min.
+- `88795d5` (versión 0.9.0): 6 de 7 trabajos en verde; el de iPhone quedó cancelado por el push siguiente.
+- **`9e4020c` (el último, con todo el código y el informe; corrida 47004799441): en verde, 9,8 min, los 7 trabajos**: formato y build (63 s), pruebas (116 s, con el paso «Dialog, salida animada (30 veces)»), Playwright en Chromium (228 s), Firefox (187 s), WebKit (338 s), Android (312 s) e iPhone (492 s).
+
+Este commit solo anota este resultado en el informe.
 
 ## Pendiente del usuario
 
