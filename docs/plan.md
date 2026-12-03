@@ -167,11 +167,13 @@ Detalle: [docs/plan/grupo-5.md](plan/grupo-5.md). **Decidido por el usuario el 2
 
 ## Plataforma y experiencia
 
-Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están en el Grupo 2.
+Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están en el Grupo 2. La 5.3 y la 5.4 se quitaron el 02/12/2026 (D4; en «Terminado»).
+
+## Ideas con IA (sin versión)
+
+[docs/plan/ideas-ia.md](plan/ideas-ia.md): una idea, sin tareas ni versión (anotada a pedido del usuario el 02/12/2026): el bloque de Mimi en el `AGENTS.md` del proyecto del usuario, `llms.txt` y `llms-full.txt` en el sitio, un plugin de Claude Code «mimi» (con `/mimi:update`, lo que era la 5.4) y, más adelante, un servidor MCP en la CLI.
 
 - [ ] 5.1 Schematic `theme` · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.3 Comando `mimi` · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.4 `mimi update` · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [x] 5.5 (hecha el 02/12/2026: `/docs/migration`, plantilla de guías) Página «Migrar desde PrimeNG / NG-ZORRO» · v0.9.0 (tanda 3) · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.6 Documentación en español e inglés · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.8 Buscador ⌘K del showcase · después de la 1.0.0 · — · depende: G3.3 · [docs/plan/plataforma.md](plan/plataforma.md)
@@ -427,3 +429,5 @@ Una línea por tarea. La fecha es la del «Hecho» del plan cuando la tenía y, 
 
 - [x] 5.7 Publicar `@mimi-ng/cli` en npm (30/09/2026, en la 0.1.0).
 - [x] 5.11 CodePreview e InstallCommand con `<mimi-tabs>` (20/10/2026).
+- [x] 5.3 Comando `mimi`: **quitada el 02/12/2026** (D4), sin hacer; se usan `ng add` y `ng g mimi` (`docs/historial/plataforma.md`).
+- [x] 5.4 `mimi update`: **quitada el 02/12/2026** (D4), sin hacer; pasa a la idea `/mimi:update` (`docs/plan/ideas-ia.md`; texto en `docs/historial/plataforma.md`).

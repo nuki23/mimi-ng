@@ -18,7 +18,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 
 **Decidido por el usuario el 02/12/2026** (limpieza de los documentos, rama `auto/limpieza-docs-2026-12-02`):
 
-- **D4, tareas quitadas:** M.7 (íconos de Lucide en un chunk del sitio), M.10 (script `check-plan`), 0.1.1-3 (`pnpm publish` da 404: se publica con npm), 5.3 (comando `mimi` propio: se usan `ng add` y `ng g mimi`) y 5.4 (`mimi update` con mezcla automática: pasa a la idea del plugin, `/mimi:update`, en [`ideas-ia.md`](ideas-ia.md)). Sus IDs no se reutilizan; el texto, en `docs/historial/mantenimiento.md` y `docs/historial/plan-plataforma.md`.
+- **D4, tareas quitadas:** M.7 (íconos de Lucide en un chunk del sitio), M.10 (script `check-plan`), 0.1.1-3 (`pnpm publish` da 404: se publica con npm), 5.3 (comando `mimi` propio: se usan `ng add` y `ng g mimi`) y 5.4 (`mimi update` con mezcla automática: pasa a la idea del plugin, `/mimi:update`, en [`ideas-ia.md`](ideas-ia.md)). Sus IDs no se reutilizan; el texto, en `docs/historial/mantenimiento.md` (M.7, M.10 y 0.1.1-3) y `docs/historial/plataforma.md` (5.3 y 5.4).
 - **D5, M.22** (hash de `blocks.css`) se queda como tarea de la 0.9.x.
 - **D6, M.5 dentro de la M.20:** la pasada con NVDA por los overlays es parte de la comprobación manual del usuario.
 - **D7, Theme Studio fuera de mimi-ng:** el usuario lo hará como proyecto aparte; se quita `docs/futuro/theme-studio.md`. La página «Tema» sencilla del sitio (5.2) se queda.
