@@ -86,6 +86,14 @@ describe('Plantilla de las guías (guide-page)', () => {
     });
   }
 
+  it('decisiones del usuario (02/12/2026): la declaración es «parcial» y la política de Angular, la acordada', () => {
+    expect(ACCESSIBILITY_GUIDE.lead).toMatch(/^Declaración parcial/);
+    const policy = COMPATIBILITY_GUIDE.sections.find((s) => s.id === 'angular-policy')!;
+    const text = JSON.stringify(policy.blocks);
+    expect(text).toContain('la versión mayor actual de Angular: hoy, la 22');
+    expect(text).toContain('la adopta una versión menor de Mimi');
+  });
+
   it('Introducción enlaza todas las guías', async () => {
     const el = await render(IntroductionPage);
     const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('[data-test="guides"] a')).map(

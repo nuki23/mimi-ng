@@ -10,7 +10,7 @@ Qué pasa: no se anuncia nada.`;
 /** Declaración de accesibilidad (1.0-11): qué cumple, cómo se comprueba, límites y contacto. */
 export const ACCESSIBILITY_GUIDE: GuidePage = {
   name: 'Accesibilidad',
-  lead: 'Qué nivel de accesibilidad busca Mimi, qué se comprueba en cada cambio y qué no, los límites que conocemos y cómo avisar de un problema.',
+  lead: 'Declaración parcial: qué nivel de accesibilidad busca Mimi, qué se comprueba en cada cambio y qué no, los límites que conocemos y cómo avisar de un problema.',
   sections: [
     {
       id: 'goal',
@@ -18,7 +18,11 @@ export const ACCESSIBILITY_GUIDE: GuidePage = {
       blocks: [
         {
           kind: 'text',
-          text: 'WCAG 2.2, nivel AA, en todos los componentes y Blocks, con los patrones de la WAI-ARIA Authoring Practices Guide (APG) para el teclado y los roles. Esta declaración es de la versión 0.9.0 y se completa antes de la 0.9.9, con las pruebas con lectores de pantalla y teléfonos reales.',
+          text: 'WCAG 2.2, nivel AA, en todos los componentes y Blocks, con los patrones de la WAI-ARIA Authoring Practices Guide (APG) para el teclado y los roles.',
+        },
+        {
+          kind: 'note',
+          text: 'Declaración parcial (versión 0.9.0): cubre lo que se comprueba en cada cambio, pero todavía no las pruebas con lectores de pantalla y teléfonos reales. Lee las limitaciones conocidas, abajo. Se completa antes de la 0.9.9.',
         },
         {
           kind: 'note',

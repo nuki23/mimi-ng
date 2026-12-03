@@ -52,8 +52,8 @@ export const COMPATIBILITY_GUIDE: GuidePage = {
         {
           kind: 'list',
           items: [
-            'Cada versión de Mimi se prueba con una versión mayor de Angular, la actual: hoy, 22.',
-            'Una mayor nueva entra en una versión menor de Mimi cuando pasan todas sus pruebas con ella; hasta entonces, puede funcionar, pero no está comprobado.',
+            'Cada versión de Mimi se prueba con la versión mayor actual de Angular: hoy, la 22.',
+            'Cuando sale la siguiente mayor de Angular, la adopta una versión menor de Mimi (por ejemplo, de la 1.2 a la 1.3), con todas sus pruebas pasando con ella. Hasta entonces, puede funcionar, pero no está comprobado.',
             'Las mayores anteriores no se prueban. Como los componentes son tuyos, puedes adaptarlos, pero `ng add` pide la 22.',
           ],
         },
