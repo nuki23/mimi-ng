@@ -4,6 +4,18 @@
 
 Texto de `docs/plan/version-1.0.md`, sección «0.9.0», tal como quedó al cerrar la puerta 1.0-P9 (02/12/2026, rama `auto/release-0.9.0-2026-12-02`, informe `docs/auto/release-0.9.0-2026-12-02.md`). Lo que no se terminó pasó a la 0.9.x en el plan: la 1.0-11 (en curso hasta la M.20) y DP.6 y DP.P.
 
+## Publicación de la 0.9.0 (registro)
+
+La hizo el usuario (`docs/proceso/release.md`). Datos del usuario, anotados el 02/12/2026; los de npm y de git, comprobados también por Claude ese día:
+
+- `@mimi-ng/cli@0.9.0` publicada en npm el `2026-12-03T01:41:13.462Z` (UTC; las 20:41 del 02/12/2026 en Colombia, UTC−5), según `npm view @mimi-ng/cli time --json`.
+- `dist-tags`: `{ latest: '0.9.0' }`.
+- Paquete publicado: 195 archivos, 1 446 458 bytes sin empaquetar, shasum `8079f2b17e3b5cd1c559b78f2e381b3a6cc3c682` (`npm view @mimi-ng/cli@0.9.0 dist`): el mismo shasum y los mismos 195 archivos que el `npm pack` de la preparación (`docs/auto/release-0.9.0-2026-12-02.md`).
+- Etiqueta anotada `v0.9.0` (objeto `c76e996`) sobre `be7890d` (`Merge pull request #29 from nuki23/auto/release-0.9.0-2026-12-02`, la fusión en `main`, hecha con «Create a merge commit»; el último commit de la rama es `88cf925`), según `git log -1 --oneline v0.9.0`; `git ls-remote --tags origin` la confirma.
+- Release de GitHub «0.9.0 — la API que queda fija, CI, accesibilidad y actualización transaccional», creada desde la etiqueta, con la sección del CHANGELOG y marcada como «Latest» (dato del usuario).
+- Despliegue: ng.mimiworks.dev muestra la v0.9.0 (comprobado por el usuario).
+- Prueba limpia desde npm, en `C:\t\prueba-090` (dato del usuario): proyecto nuevo de Angular 22, `ng add @mimi-ng/cli@0.9.0`, `ng g mimi button` y `ng build` en verde. Initial: `main` 219,15 kB (60,11 kB transferidos), `styles` 63,28 kB (7,57 kB), total 282,44 kB (67,68 kB). Los escenarios con el `.tgz` real, antes de publicar, están en `docs/auto/release-0.9.0-2026-12-02.md`.
+
 ## 0.9.0
 
 ### Tanda 1: CI y pruebas fiables
