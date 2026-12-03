@@ -7,6 +7,7 @@
 Las abiertas. Las tomadas están en el historial: las del Grupo 2 («Decididas (03/11/2026)»), en `docs/historial/plan-grupo-2.md` desde el cierre del grupo (06/11/2026); las anteriores, en `docs/historial/decisiones.md`; las vigentes como regla, en la spec.
 
 - [x] Versión de Mimi Effects y del Grupo 5: **decidido por el usuario el 23/11/2026**, después de la 1.0.0 (`docs/plan/version-1.0.md`).
+- [x] Limpieza de los documentos: **decidido por el usuario el 02/12/2026** (D4 a D8 en `docs/plan/version-1.0.md`): se quitan M.7, M.10, 0.1.1-3, 5.3 y 5.4 (la 5.4 pasa a la idea del plugin, `docs/plan/ideas-ia.md`); la M.22 se queda en la 0.9.x; la M.5 se une a la M.20; el Theme Studio sale de mimi-ng (la página «Tema» sencilla se queda); `docs/design/` se quita y cada diseño nuevo aprobado entra en una carpeta nueva cuando toque.
 - [ ] Cambios de API que pueda exigir la revisión móvil (5.17, en `docs/historial/grupo-2/5.17.md`; la comprobación en teléfonos sigue en la M.20).
 
 ### Índice de lo que está «PENDIENTE DE DECIDIR»

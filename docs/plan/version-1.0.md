@@ -16,6 +16,14 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 - **D2, versiones:** **la 1.0 se aplaza; la fecha la decide el usuario.** Después de la 0.9.9 siguen la 0.9.10, la 0.9.11, etc., con mejoras, arreglos y componentes nuevos; la 0.9.9 ya no es la candidata a 1.0. **Ninguna 0.9.x trae rupturas** (la 0.9.0 fue la última con rupturas libres, como dice su CHANGELOG). Si una mejora necesitara una ruptura, el agente para y le pregunta al usuario (la alternativa sería una 0.10.0).
 - **D3, landing:** rediseño de la página de inicio del sitio, proyecto nuevo de la 0.9.x, sin empezar (tarea 1.0-16, abajo). Primero el usuario aprueba un diseño hecho con el sistema de diseño «Mimi»; después se programa. No toca los componentes: sigue vigente que no hay rediseño de los componentes (decidido el 14/11/2026).
 
+**Decidido por el usuario el 02/12/2026** (limpieza de los documentos, rama `auto/limpieza-docs-2026-12-02`):
+
+- **D4, tareas quitadas:** M.7 (íconos de Lucide en un chunk del sitio), M.10 (script `check-plan`), 0.1.1-3 (`pnpm publish` da 404: se publica con npm), 5.3 (comando `mimi` propio: se usan `ng add` y `ng g mimi`) y 5.4 (`mimi update` con mezcla automática: pasa a la idea del plugin, `/mimi:update`, en [`ideas-ia.md`](ideas-ia.md)). Sus IDs no se reutilizan; el texto, en `docs/historial/mantenimiento.md` y `docs/historial/plan-plataforma.md`.
+- **D5, M.22** (hash de `blocks.css`) se queda como tarea de la 0.9.x.
+- **D6, M.5 dentro de la M.20:** la pasada con NVDA por los overlays es parte de la comprobación manual del usuario.
+- **D7, Theme Studio fuera de mimi-ng:** el usuario lo hará como proyecto aparte; se quita `docs/futuro/theme-studio.md`. La página «Tema» sencilla del sitio (5.2) se queda.
+- **D8, `docs/design/` fuera:** los diseños viejos de Claude Design (referencia histórica desde el 14/11/2026) se quitan del repo. Los diseños nuevos se harán con el sistema de diseño «Mimi», y solo entra al repo cada diseño aprobado, en una carpeta nueva, cuando toque (por ejemplo, el de la 1.0-16).
+
 ## Versiones y tandas
 
 | Versión         | Qué cierra                                                                              | Tandas del agente | Del usuario                                      |
@@ -25,7 +33,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 | 0.9.9, 0.9.10…  | Siguen como cualquier 0.9.x (D2): la 0.9.9 ya no es la candidata a 1.0                  | 1 por publicación | qué entra en cada una                            |
 | Antes de la 1.0 | Revisión final del usuario (decisiones por defecto incluidas)                           | 1 (sus arreglos)  | la revisión y la fecha de la 1.0                 |
 | 1.0.0           | Lanzamiento, en la fecha que decida el usuario                                          | 1                 | la fecha y la publicación                        |
-| Tras 1.0.0      | Grupo 5, Mimi Effects, plataforma (5.1, 5.3, 5.4, 5.6, 5.8…, 5.18)                      | —                 | qué pedir primero                                |
+| Tras 1.0.0      | Grupo 5, Mimi Effects, plataforma (5.1, 5.6, 5.8…, 5.18)                                | —                 | qué pedir primero                                |
 
 **Regla de la 0.9.0:** es la última versión con rupturas libres. Todo lo que cambie una API publicada va en la tanda 2 (1.0-6 a 1.0-8), con su «Cómo actualizar» en el CHANGELOG.
 
@@ -61,7 +69,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - Primero, un diseño hecho con el sistema de diseño «Mimi», que aprueba el usuario; después se programa (no antes).
   - Solo la página de inicio del sitio: no toca los componentes (sigue vigente que no hay rediseño de los componentes, 14/11/2026).
   - Depende de: el diseño aprobado por el usuario.
-- También pueden salir en una 0.9.x, sin prisa y sin API nueva: **M.5** (NVDA, la hace el usuario con la M.20), **M.7**, **M.10**, **M.22**, **0.1.1-3** (en `mantenimiento.md`), **5.12** y **5.14** (en `plataforma.md`).
+- También pueden salir en una 0.9.x, sin prisa y sin API nueva: **M.22** (en `mantenimiento.md`), **5.12** y **5.14** (en `plataforma.md`). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron.)
 
 ## Antes de la 1.0: revisión final del usuario
 
@@ -91,5 +99,6 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 ## Después de la 1.0.0
 
 - **Grupo 5** (`docs/plan/grupo-5.md`) y **Mimi Effects** (`docs/plan/mimi-effects.md`): decidido por el usuario el 23/11/2026. Sin orden fijo; primero lo que pidan los usuarios.
-- **Plataforma** (`docs/plan/plataforma.md`): 5.1 schematic `theme`, 5.3 comando `mimi`, 5.4 `mimi update`, 5.6 inglés y 5.9 su selector, 5.8 buscador ⌘K, 5.10 navegación del header, 5.15 Badge interactivo y 5.18 migraciones con `ng update`.
+- **Plataforma** (`docs/plan/plataforma.md`): 5.1 schematic `theme`, 5.6 inglés y 5.9 su selector, 5.8 buscador ⌘K, 5.10 navegación del header, 5.15 Badge interactivo y 5.18 migraciones con `ng update` (5.3 y 5.4 se quitaron el 02/12/2026, D4).
+- **Ideas con IA** ([`ideas-ia.md`](ideas-ia.md), sin versión ni tareas): el bloque de `AGENTS.md` que escribe la CLI, `llms.txt`, el plugin de Claude Code «mimi» y, más adelante, un servidor MCP.
 - Lo que el inventario de la puerta anotó para después y no está en ninguna tarea: rendimiento en ejecución (Data Table y Tree con miles de filas, listas largas en Select y Combobox, Lighthouse) y el menú de desbordamiento de Toolbar. Se crean como tareas cuando se trabajen.
