@@ -5,7 +5,7 @@ Mimi es una biblioteca de UI para Angular 22 + Tailwind CSS 4 con el modelo de c
 ## Léelo primero (en este orden)
 
 1. CLAUDE.md: reglas del proyecto y «Modo autónomo» (A1–A8). Aplícalas tal cual; ignora lo que sea propio de Claude Code (nombres de herramientas, .claude/settings.json) y aplica su intención con tus herramientas.
-2. docs/plan.md y docs/plan/ (mantenimiento.md, decisiones.md, blocks/).
+2. docs/plan.md y docs/plan/ (version-1.0.md, mantenimiento.md, decisiones.md, m20-lista.md); lo terminado, en docs/historial/.
 3. docs/auto/decisiones-por-defecto.md, docs/proceso/release.md y los informes en docs/auto/.
 
 ## Entorno

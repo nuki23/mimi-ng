@@ -8,20 +8,20 @@ Este plan es la lista de trabajo. Lo que es verdad del producto (API, tokens, re
 
 - Una tarea con la plantilla completa tiene su propio archivo, con el ID como nombre, en la carpeta de su grupo: así estaban `docs/plan/grupo-2/G2.1.md` y `docs/plan/grupo-2/5.17.md` (hoy en `docs/historial/grupo-2/`, con el grupo cerrado). Las hijas de una tarea paraguas van dentro del archivo de la madre (G2.4a y G2.4b en `G2.4.md`; 5.17a y 5.17b en `5.17.md`).
 - Las tareas de una línea van juntas en el archivo de su bloque: `mantenimiento.md`, `mimi-effects.md`, `grupo-5.md`, `plataforma.md` y `version-1.0.md`. Cuando una se detalla, se le crea su archivo propio con la misma regla (por ejemplo, `docs/plan/grupo-3/G3.1.md`) y se actualiza su enlace en el índice.
-- Las decisiones abiertas, las «Decididas» y el índice de lo que está «PENDIENTE DE DECIDIR» están en `docs/plan/decisiones.md`.
+- Las decisiones abiertas y el índice de lo que está «PENDIENTE DE DECIDIR» están en `docs/plan/decisiones.md`; lo decidido, en `docs/historial/decisiones-plan.md` (hasta el 02/12/2026) y en cada tarea.
 - Para encontrar una tarea por su ID (por ejemplo, «plan, G1.5b»): el índice de este archivo, o `grep -rn "G2.7" docs/plan/`; si ya está hecha, en `docs/historial/`.
 
-**La casilla de estado** (`[ ]`, `[~]`, `[x]`) vive en el archivo de detalle, que es la fuente de verdad; el índice la copia. Al cambiar el estado de una tarea, se cambia **en los dos sitios** en el mismo cambio. (Lo comprobará el script `check-plan`, tarea M.10; hasta entonces, a mano.)
+**La casilla de estado** (`[ ]`, `[~]`, `[x]`) vive en el archivo de detalle, que es la fuente de verdad; el índice la copia. Al cambiar el estado de una tarea, se cambia **en los dos sitios** en el mismo cambio, a mano (el script `check-plan`, M.10, se quitó el 02/12/2026).
 
 **Reglas**
 
 1. Una tarea por vez. Antes de escribir código, se propone un plan breve y se espera la aprobación (`CLAUDE.md`, «Forma de trabajar»), salvo en modo autónomo (`CLAUDE.md`, «Modo autónomo»).
 2. Antes de empezar, se leen de la tarea: «Leer antes», «Depende de», «Trampas conocidas» y «Criterios de hecho». Si una dependencia no está hecha, no se empieza.
 3. «PENDIENTE DE DECIDIR: …» significa que falta una decisión del usuario: se pregunta, no se supone, salvo en modo autónomo (ver «Decidido por defecto», abajo).
-4. Los IDs no se renumeran ni se reutilizan: el código y la spec los citan (por ejemplo, «plan, G1.5b» o «tarea 5.3»). Tampoco se reutilizan los de Theme Studio (T.2 a T.5, en `docs/futuro/theme-studio.md`). Una tarea nueva toma el siguiente número libre de su grupo; el mantenimiento sin grupo usa `M.<n>`; la puerta de cada grupo es `G<n>.P`.
+4. Los IDs no se renumeran ni se reutilizan: el código y la spec los citan (por ejemplo, «plan, G1.5b» o «tarea 5.3»). Tampoco se reutilizan T.2 a T.5 (eran de un proyecto que salió de mimi-ng) ni los de las tareas quitadas (por ejemplo, M.7, M.10, 0.1.1-3, 5.3 y 5.4, el 02/12/2026). Una tarea nueva toma el siguiente número libre de su grupo; el mantenimiento sin grupo usa `M.<n>`; la puerta de cada grupo es `G<n>.P`.
 5. «Depende de» cita IDs. Para los componentes, la fuente de las dependencias es la tabla de su grupo en la spec 4, «Hoja de ruta»: si el plan y la spec no coinciden, se avisa al usuario en vez de elegir (en modo autónomo se decide por la spec y se registra como «Decidido por defecto»). Excepciones aprobadas por el usuario (dependencias de trabajo, no de componentes, que no van a la tabla de la spec 4): G2.7 y G2.8 dependen de G2.1 solo por el resultado del spike de la convención de valor; G2.1 depende de 5.17a (revisión móvil del Grupo 1); G2.8 depende de M.2 (provisional, por #33974).
-6. «Diseño:» indica el archivo de `docs/design/` sin el prefijo `Mimi ` ni la extensión `.dc.html` (los Blocks se llaman `Block <nombre>`). **Desde el 14/11/2026 es solo una referencia de forma** (decidido por el usuario: no hay rediseño global y la fuente de verdad del diseño es el código: `theme-base.css`, `utils/field-styles.ts` y `/docs/states`; ver `docs/design/LEEME.md`).
-7. Lo nuevo de aspecto que haga un componente (sin precedente en el tema) se documenta en la spec. Una decisión que sigue vigente va a la spec, no solo al plan. (Hasta el 14/11/2026 se anotaba en `docs/design/correcciones-pendientes.md`, tarea D6, hoy cerrada y en historial.)
+6. «Diseño:» indica el diseño **aprobado por el usuario** de la tarea, en su carpeta del repo (desde el 02/12/2026, D8: los diseños se hacen con el sistema de diseño «Mimi» y solo entra al repo cada uno aprobado, cuando toque). Es referencia de forma: la fuente de verdad de los valores es el código (`theme-base.css`, `utils/field-styles.ts` y `/docs/states`; decidido por el usuario el 14/11/2026). Los diseños viejos de Claude Design (`docs/design/`) se quitaron el 02/12/2026; las tareas hechas que los citan quedan como historia.
+7. Lo nuevo de aspecto que haga un componente (sin precedente en el tema) se documenta en la spec. Una decisión que sigue vigente va a la spec, no solo al plan. (Hasta el 14/11/2026 se anotaba en un archivo de correcciones de los diseños viejos, tarea D6, cerrada.)
 
 **Estados**
 
@@ -42,7 +42,7 @@ Este plan es la lista de trabajo. Lo que es verdad del producto (API, tokens, re
   - Versión · Tamaño (S/M/L) · Depende de: IDs · Bloquea: IDs
   - Estado: (solo mientras está en curso: rama, quién, desde)
   - Leer antes: secciones de la spec y tareas hechas de referencia.
-  - Diseño: archivo(s) de docs/design/ y la sección dentro del archivo, como referencia de forma (los valores salen del código: regla 6).
+  - Diseño: el diseño aprobado por el usuario (su carpeta en el repo) y la sección dentro de él, como referencia de forma (los valores salen del código: regla 6); «Ninguno» si no lo hay.
   - Objetivo: 1 o 2 frases.
   - Alcance: incluye / NO incluye (lo que se deja fuera a propósito).
   - Base técnica: @angular/aria, @angular/cdk o ninguna, y por qué (spec 4, «Base técnica»). Patrón WAI-ARIA. Si hace falta un spike, dilo.
@@ -72,7 +72,7 @@ Este plan es la lista de trabajo. Lo que es verdad del producto (API, tokens, re
 
 Los comandos del punto 9 (y los 4 escenarios del punto 5) están en `docs/proceso/release.md`. La puerta la recorre el comando `/cerrar-grupo`; las tareas, `/componente` y `/tarea`, con el protocolo de `CLAUDE.md`, «Forma de trabajar».
 
-**Historial:** `docs/historial/plan-fase-0-3.md`, `plan-0.1.x.md`, `plan-grupo-1.md` (incluye la Fase 4 y la publicación de la 0.2.0), `plan-grupo-2.md` (índice del Grupo 2, con la 5.2, la 5.17 y la publicación de la 0.3.0; el texto de cada tarea, en `docs/historial/grupo-2/`), `plan-blocks.md` (índice de los Blocks de la 0.4.0; el texto de cada tarea, en `docs/historial/blocks/`), `plan-grupo-3.md` (índice del Grupo 3 y de B.9 y B.11 de la 0.5.0; el texto, en `docs/historial/grupo-3/` y `docs/historial/blocks/B.11.md`), `plan-refinamiento-0.6.0.md` (índice del refinamiento de la 0.6.0; el texto, en `docs/historial/refinamiento/R-0.6.0.md`), `plan-refinamiento-0.7.0.md` (índice de la 0.7.0; el texto, en `docs/historial/refinamiento/R-0.7.0.md`), `plan-grupo-4.md` (el Grupo 4 de la 0.8.0; la R.34 y la B.8, en `docs/historial/grupo-4/`), `plan-plataforma.md` y `decisiones.md`.
+**Historial:** `docs/historial/plan-fase-0-3.md`, `plan-0.1.x.md`, `plan-grupo-1.md` (incluye la Fase 4 y la publicación de la 0.2.0), `plan-grupo-2.md` (índice del Grupo 2, con la 5.2, la 5.17 y la publicación de la 0.3.0; el texto de cada tarea, en `docs/historial/grupo-2/`), `plan-blocks.md` (índice de los Blocks de la 0.4.0; el texto de cada tarea, en `docs/historial/blocks/`), `plan-grupo-3.md` (índice del Grupo 3 y de B.9 y B.11 de la 0.5.0; el texto, en `docs/historial/grupo-3/` y `docs/historial/blocks/B.11.md`), `plan-refinamiento-0.6.0.md` (índice del refinamiento de la 0.6.0; el texto, en `docs/historial/refinamiento/R-0.6.0.md`), `plan-refinamiento-0.7.0.md` (índice de la 0.7.0; el texto, en `docs/historial/refinamiento/R-0.7.0.md`), `plan-grupo-4.md` (el Grupo 4 de la 0.8.0; la R.34 y la B.8, en `docs/historial/grupo-4/`), `plan-0.9.0.md`, `plan-plataforma.md` y `decisiones.md`. Desde el 02/12/2026 (limpieza de los documentos): `mantenimiento.md` (las M.n hechas y las quitadas), `decisiones-plan.md` (lo decidido hasta ese día, que estaba en `docs/plan/decisiones.md`), `refinamiento/` (con el plan del refinamiento: `plan.md`, `peticiones-usuario.md`, `decisiones-usuario.md`, `combobox-vs-select.md` y `uso-corto.md`), `docs-paginas/` (el plan de las páginas, DP.0 a DP.5) y `controles/` (el inventario de controles de `/docs/states`).
 
 **Al cerrar un grupo** (desde el Grupo 2): los archivos de sus tareas pasan tal cual de `docs/plan/<grupo>/` a `docs/historial/<grupo>/` (con `git mv`, sin reescribirlos), y `docs/historial/plan-<grupo>.md` lleva el índice, el registro de la publicación y lo que se movió de otros lugares (por ejemplo, «Decididas» de `docs/plan/decisiones.md`). Lo manual que quede pendiente no se deja solo en el historial: va a una tarea abierta (por ejemplo, la M.20).
 
@@ -88,44 +88,14 @@ Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
 ## Mantenimiento
 
-Detalle: [docs/plan/mantenimiento.md](plan/mantenimiento.md). Desde el 23/11/2026, cada una abierta tiene su versión en el plan hasta la 1.0 ([docs/plan/version-1.0.md](plan/version-1.0.md), decidido por el usuario).
+Detalle: [docs/plan/mantenimiento.md](plan/mantenimiento.md), solo las abiertas. Desde el 23/11/2026, cada una abierta tiene su versión en el plan hasta la 1.0 ([docs/plan/version-1.0.md](plan/version-1.0.md), decidido por el usuario). Las hechas y las quitadas (M.7, M.10 y 0.1.1-3, el 02/12/2026; D4) están en «Terminado» y en [docs/historial/mantenimiento.md](historial/mantenimiento.md).
 
-- [x] M.1 Confirm con acción asíncrona (hecha el 26/11/2026) · v0.9.0 (tanda 2) · — · depende: G1.6, G1.7 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.2 Alinear Angular en la 22.2.x · sin versión · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.3 Revisar rodeos con aria 22.2 (hecha el 26/11/2026: ninguno deja de hacer falta) · v0.9.0 (tanda 2) · — · depende: M.2 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.4 Aviso de la CLI con un cdk o aria anteriores a 22.2.4 (solo avisa) · v0.3.0 · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [ ] M.5 Pasada con NVDA por los componentes con overlays (la hace el usuario, con la M.20) · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.6 (hecha el 26/11/2026; pendiente de comprobación manual con NVDA) Select: saltar a una opción con una letra estando cerrado · v0.9.0 (tanda 2) · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [ ] M.7 Íconos de Lucide en los chunks del showcase · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.8 La CLI y los bloqueos de «todo o nada» (hecha el 26/11/2026; un Block que no se puede instalar no deja sus dependencias copiadas a medias; a la tanda 2, decidido por el usuario el 23/11/2026) · v0.9.0 (tanda 2) · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.9 (cerrada el 16/11/2026 en la R.P7: `ng g mimi select` en proyectos reales con el `.tgz`) Migrar Select a las utilidades de lista del Combobox (lo que faltaba de la R.15) · v0.7.0 · — · depende: G2.8 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [ ] M.10 Script `check-plan` (casillas del índice y del detalle, enlaces, IDs) · v0.9.x · — · depende: la reorganización del plan (PASO 4) · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.11 La CLI y `--overwrite` con la misma versión (era un error; corregido) · sin versión · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.12 (hecha el 23/11/2026: 20 de 20 corridas con la máquina cargada; queda anotado el arranque en frío de la CLI) Pruebas deterministas con temporizadores y animaciones (Dialog, Toast, docs bajo carga; la parte de docs, hecha el 05/11/2026; la necesita la CI) · v0.9.0 (tanda 1) · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.13 Bajar `main` del showcase (rutas de docs diferidas y menú móvil al abrir; hecha el 06/11/2026: `main` 142,64 → 135,40 kB) · sin versión · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.14 (hecha el 26/11/2026; pendiente de comprobación manual con NVDA) Color Picker: exponer los dos ejes del área · v0.9.0 (tanda 2) · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.15 (hecha el 23/11/2026: 59 páginas en claro y oscuro y 9 paneles abiertos, sin violaciones; una regla desactivada con su motivo) Pruebas de accesibilidad con axe sobre las páginas del showcase (axe-core aprobado solo como devDependency del repo; en la CI) · v0.9.0 (tanda 1) · — · depende: G2.P · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.16 (hecha el 26/11/2026) Auditoría de `readonly`, `aria-labelledby` y `aria-describedby` en todos los controles · v0.9.0 (tanda 2) · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.17 (hecha el 23/11/2026: `apps/docs/src/test-setup.ts`; verde con Node 24.18.0 y 26.13.1) Pruebas de docs independientes del `localStorage` de Node 26 · v0.9.0 (tanda 1) · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.18 (hecha el 23/11/2026: `apps/docs/e2e/`, con la auditoría a 360 px y los guiones de las puertas) Guardar en el repo el script de medición a 360 px (y los guiones de Playwright que usará la CI) · v0.9.0 (tanda 1) · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.19 Excluir `.mimi/` del escaneo de Tailwind (`init` la escribe; `ng g mimi` avisa) · sin versión (sale en la 0.4.0) · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [ ] M.20 Comprobación manual del Grupo 2 (teléfonos reales y paneles altos, NVDA, Firefox, Safari, VoiceOver, decisiones por defecto antes de la 1.0; la release de GitHub y la prueba desde npm de la 0.3.0, hechas; y lo manual de los Blocks de la 0.4.0 cuando se hagan; la hace el usuario; sus arreglos, la 1.0-12) · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.21 (hecha el 26/11/2026) Switch con una entrada `aria-describedby` (y quitar el rodeo de `settings-01`) · v0.9.0 (tanda 2) · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
+- [ ] M.20 Comprobación manual del Grupo 2 (teléfonos reales y paneles altos, NVDA, Firefox, Safari, VoiceOver, decisiones por defecto antes de la 1.0; la release de GitHub y la prueba desde npm de la 0.3.0, hechas; y lo manual de los Blocks de la 0.4.0 cuando se hagan; con la M.5 unida, NVDA en los overlays, D6; la hace el usuario; sus arreglos, la 1.0-12) · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [ ] M.22 Hash de `blocks.css` en el sitio · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.23 (hecha el 09/11/2026: las páginas de componentes cargan `components.css` con `@scope`; el CSS global bajó de 180 a 111 kB; ver `docs/auto/refinamiento-0.6.0-parte3-2026-11-09.md`) Por qué el CSS global del sitio crece con cada componente (y una hoja aparte por componente o grupo, como `blocks.css`) · sin versión · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.24 Data Table: la barra, el pie y el botón de orden siguen con `pr-3`, `pl-4` y `-ml-1.5` físicos (no RTL) (hecha el 26/11/2026; pendiente de comprobación manual: la página en RTL a ojo) · v0.9.0 (tanda 2) · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.25 (hecha el 15/11/2026: 98,02 kB) Qué hace crecer `main` del sitio (137,83 kB, a 2,17 kB del aviso de 140) y bajarlo antes de añadir componentes (por ejemplo, `tailwind-merge` por `cn()` en la cabecera) · v0.7.0 · M · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.26 (hecha el 14/11/2026) Quitar «provisional, sin diseño» y «plan, D6» del código y de las páginas (sin rediseño, 14/11/2026) · sin versión · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.27 (hecha el 15/11/2026, con `mimi-color-input`) `size` en Input OTP y File Upload (sin justificación para no tenerlo; visto en la R.26) · sin versión · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.28 (hecha el 16/11/2026; los escenarios del `.tgz`, en la G4.P) Quitar todo lo marcado «hasta la 1.0» (atajos de `variant` de la 0.1.x en Button y Badge, radio de Badge, `paddingX` y `placeholderColor` de Input en el tema, alias `destructive-soft`, `"vivid"`; absorbe 1.0-1 a 1.0-4), con una prueba que falla si queda algo marcado así; **RUPTURA** · v0.8.0 · M · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.29 (hecha el 23/11/2026) Date Picker y Date Range de la misma familia en el teléfono (pedido del usuario, tanda 1 de la 0.9.0, punto 5) · v0.9.0 (tanda 1) · S · depende: R.34 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.30 (hecha el 23/11/2026) Table y Data Table en el teléfono: `stack` y `scroll`, la hoja de búsqueda y la paginación compacta (pedido del usuario, punto 6) · v0.9.0 (tanda 1) · M · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [x] M.31 (hecha el 23/11/2026; con el teclado virtual abierto, pendiente de comprobación manual en la M.20) Auditoría a 360 px de todos los componentes y Blocks, y adaptar los que fallen (pedido del usuario, punto 7) · v0.9.0 (tanda 1) · M · depende: M.18 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [ ] 0.1.1-3 `pnpm publish` da 404 con pnpm 12 (mientras, se publica con npm) · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 
 ## Diseño
 
-**Sin rediseño global (decidido por el usuario el 14/11/2026).** El diseño actual (la landing, el tema de la 0.6.0 con el violeta y los grises malva medio, los estados unificados de `/docs/states` y la profundidad B) es el definitivo, y su fuente de verdad es el código (`theme-base.css`, `utils/field-styles.ts`, `/docs/states`). `docs/design/` queda como referencia histórica (`docs/design/LEEME.md`). La D6 se cerró sin llevarla a Claude Design (en «Terminado», «Tandas de diseño»); la 5.16 (Landing v2) se quitó. Lo que quedó abierto de esta limpieza (PD-5 y PD-6) lo decidió el usuario el mismo día (`docs/plan/decisiones.md`).
+**Sin rediseño global (decidido por el usuario el 14/11/2026).** El diseño actual (la landing, el tema de la 0.6.0 con el violeta y los grises malva medio, los estados unificados de `/docs/states` y la profundidad B) es el definitivo, y su fuente de verdad es el código (`theme-base.css`, `utils/field-styles.ts`, `/docs/states`). Desde el 02/12/2026 (D8), los diseños viejos de `docs/design/` ya no están en el repo; los nuevos se hacen con el sistema de diseño «Mimi» y entra cada uno aprobado, en una carpeta nueva, cuando toque (la página de inicio, 1.0-16, decidida en D3). La D6 se cerró sin llevarla a Claude Design (en «Terminado», «Tandas de diseño»); la 5.16 (Landing v2) se quitó. Lo que quedó abierto de esta limpieza (PD-5 y PD-6) lo decidió el usuario el mismo día (`docs/plan/decisiones.md`).
 
 ## Blocks → v0.4.0: pantallas
 
@@ -137,7 +107,7 @@ Cerrado (puerta G3.P, revisada por el usuario; **0.5.0 publicada el 09/11/2026**
 
 ## Refinamiento → v0.6.0 y v0.7.0 (cerradas)
 
-Detalle: [docs/plan/refinamiento/plan.md](plan/refinamiento/plan.md) (principio «uso corto por defecto, composición cuando la necesites», reparto, orden y rupturas). Origen: las peticiones del usuario tras probar la 0.5.0 ([peticiones-usuario.md](plan/refinamiento/peticiones-usuario.md)). **Tres decisiones del usuario (09/11/2026, ya tomadas):** PD-1 Card, opción B; PD-2 API de Table/Data Table, opción C; PD-3 API de los mensajes de error de Form Field, opciones A + B ([decisiones-usuario.md](plan/refinamiento/decisiones-usuario.md)). Combobox y Select: [combobox-vs-select.md](plan/refinamiento/combobox-vs-select.md).
+Detalle (en el historial desde el 02/12/2026): [docs/historial/refinamiento/plan.md](historial/refinamiento/plan.md) (principio «uso corto por defecto, composición cuando la necesites», reparto, orden y rupturas). Origen: las peticiones del usuario tras probar la 0.5.0 ([peticiones-usuario.md](historial/refinamiento/peticiones-usuario.md)). **Tres decisiones del usuario (09/11/2026, ya tomadas):** PD-1 Card, opción B; PD-2 API de Table/Data Table, opción C; PD-3 API de los mensajes de error de Form Field, opciones A + B ([decisiones-usuario.md](historial/refinamiento/decisiones-usuario.md)). Combobox y Select: [combobox-vs-select.md](historial/refinamiento/combobox-vs-select.md).
 
 **0.6.0:** cerrada el 13/11/2026 (puerta R.P6, revisada por el usuario con la fusión del PR #15; versión preparada en `docs/auto/release-0.6.0-2026-11-13.md`; **publicada el 14/11/2026**, `2026-11-14T23:00Z` en npm, registro en `docs/historial/plan-refinamiento-0.6.0.md`). Las tareas están en «Terminado» y su texto en `docs/historial/refinamiento/R-0.6.0.md` (índice: `docs/historial/plan-refinamiento-0.6.0.md`). Lo que faltaba de R.0, R.1, R.7, R.8, R.12, R.14 y R.15 pasó a la 0.7.0 (R.25 a R.32 y M.9); lo manual, a la M.20 (puntos 14 a 18).
 
@@ -145,16 +115,16 @@ Detalle: [docs/plan/refinamiento/plan.md](plan/refinamiento/plan.md) (principio 
 
 ## Páginas de la documentación: una plantilla común (plan del 12/11/2026; decidido el 14/11/2026)
 
-Detalle: [docs/plan/docs-paginas/plan.md](plan/docs-paginas/plan.md). También están la [auditoría](plan/docs-paginas/auditoria.md) de las 38 páginas, los 7 Blocks y la portada, y los [ejemplos](plan/docs-paginas/ejemplos.md) de Button y Select con cada variante. Lo pidió el usuario tras revisar el sitio: «las páginas no tienen una estructura común y presentan demasiada información». **Decidido por el usuario (14/11/2026): PD-4 variante A** (completa) y **PD-4c** con las cuatro recomendaciones de la [Parte C](plan/docs-paginas/parte-c.md): un componente común con configuración; la prueba falla desde DP.0 con la lista de pendientes que solo encoge; los textos de C.3 se aplican tal como están; cada excepción a los límites la aprueba el usuario. La Parte C hace que la plantilla se cumpla sola: el componente `app-doc-page`, la prueba `doc-pages.spec.ts` y los textos para `CLAUDE.md` y los comandos. Solo cambia el sitio; ningún componente ni su API.
+Detalle (en el historial desde el 02/12/2026; lo de DP.6 y DP.P, copiado en [docs/plan/version-1.0.md](plan/version-1.0.md)): [docs/historial/docs-paginas/plan.md](historial/docs-paginas/plan.md). También están la [auditoría](historial/docs-paginas/auditoria.md) de las 38 páginas, los 7 Blocks y la portada, y los [ejemplos](historial/docs-paginas/ejemplos.md) de Button y Select con cada variante. Lo pidió el usuario tras revisar el sitio: «las páginas no tienen una estructura común y presentan demasiada información». **Decidido por el usuario (14/11/2026): PD-4 variante A** (completa) y **PD-4c** con las cuatro recomendaciones de la [Parte C](historial/docs-paginas/parte-c.md): un componente común con configuración; la prueba falla desde DP.0 con la lista de pendientes que solo encoge; los textos de C.3 se aplican tal como están; cada excepción a los límites la aprueba el usuario. La Parte C hace que la plantilla se cumpla sola: el componente `app-doc-page`, la prueba `doc-pages.spec.ts` y los textos para `CLAUDE.md` y los comandos. Solo cambia el sitio; ningún componente ni su API.
 
-- [x] DP.0 (14/11/2026: piezas, prueba, `docs/spec/plantilla-pagina.md` y textos de C.3; Button y Select migrados como piloto y **aprobados por el usuario el 14/11/2026**, sin ajustes; informe `docs/auto/docs-paginas-2026-11-14.md`) Piezas comunes (`app-doc-page` con la configuración `DocPage`, `app-api-table`, `app-more`, «Qué instala» desde el registro), la prueba `doc-pages.spec.ts`, `docs/spec/plantilla-pagina.md`, los textos de `CLAUDE.md` y de los comandos, y Button como piloto · sin versión · L · depende: PD-4 (con PD-4c; decididos el 14/11/2026) · [docs-paginas/parte-c.md](plan/docs-paginas/parte-c.md)
-- [x] DP.1 (14/11/2026: Select en el piloto, aprobada por el usuario; Combobox, Dialog, Form Field y Toolbar migradas; quedan para el usuario PD-7 y PD-8, en `docs/plan/decisiones.md`; informe `docs/auto/docs-paginas-2026-11-14.md`, paso 9) Tanda 1, las más pesadas: Select, Combobox, Dialog, Form Field y Toolbar · sin versión · L · depende: DP.0 · [docs-paginas/plan.md](plan/docs-paginas/plan.md)
-- [x] DP.2 (14/11/2026: Input con la tanda 1; Switch, Checkbox, Textarea, Password, Input OTP, Number Input, Input Mask y Tags Input en la rama `auto/docs-paginas-2-2026-11-14`) Tanda 2, formularios con ejemplos repetidos (8 páginas) · sin versión · L · depende: DP.1 · [docs-paginas/plan.md](plan/docs-paginas/plan.md)
-- [x] DP.3 (14/11/2026) Tanda 3, capas flotantes (7 páginas) · sin versión · M · depende: DP.1 · [docs-paginas/plan.md](plan/docs-paginas/plan.md)
-- [x] DP.4 (14/11/2026) Tanda 4, datos y fechas (9 páginas) · sin versión · L · depende: DP.1 · [docs-paginas/plan.md](plan/docs-paginas/plan.md)
-- [x] DP.5 (14/11/2026; las 39 páginas con la plantilla y la lista de pendientes quitada; queda PD-9 para el usuario) Tanda 5, simples (8 páginas; Button salió en el piloto) · sin versión · M · depende: DP.1 · [docs-paginas/plan.md](plan/docs-paginas/plan.md)
-- [ ] DP.6 Tanda 6, Blocks (`block-doc.ts`) y vitrina de la portada · v0.9.x (de la 0.9.0, al cerrar su puerta) · M · depende: DP.0 · [docs-paginas/plan.md](plan/docs-paginas/plan.md)
-- [ ] DP.P Puerta: prueba de estructura sin excepciones y Playwright de todas las páginas · v0.9.x (de la 0.9.0, al cerrar su puerta) · — · depende: DP.1 a DP.6 · [docs-paginas/plan.md](plan/docs-paginas/plan.md)
+- [x] DP.0 (14/11/2026: piezas, prueba, `docs/spec/plantilla-pagina.md` y textos de C.3; Button y Select migrados como piloto y **aprobados por el usuario el 14/11/2026**, sin ajustes; informe `docs/auto/docs-paginas-2026-11-14.md`) Piezas comunes (`app-doc-page` con la configuración `DocPage`, `app-api-table`, `app-more`, «Qué instala» desde el registro), la prueba `doc-pages.spec.ts`, `docs/spec/plantilla-pagina.md`, los textos de `CLAUDE.md` y de los comandos, y Button como piloto · sin versión · L · depende: PD-4 (con PD-4c; decididos el 14/11/2026) · [historial/docs-paginas/parte-c.md](historial/docs-paginas/parte-c.md)
+- [x] DP.1 (14/11/2026: Select en el piloto, aprobada por el usuario; Combobox, Dialog, Form Field y Toolbar migradas; quedan para el usuario PD-7 y PD-8, en `docs/plan/decisiones.md` (hoy `docs/historial/decisiones-plan.md`); informe `docs/auto/docs-paginas-2026-11-14.md`, paso 9) Tanda 1, las más pesadas: Select, Combobox, Dialog, Form Field y Toolbar · sin versión · L · depende: DP.0 · [historial/docs-paginas/plan.md](historial/docs-paginas/plan.md)
+- [x] DP.2 (14/11/2026: Input con la tanda 1; Switch, Checkbox, Textarea, Password, Input OTP, Number Input, Input Mask y Tags Input en la rama `auto/docs-paginas-2-2026-11-14`) Tanda 2, formularios con ejemplos repetidos (8 páginas) · sin versión · L · depende: DP.1 · [historial/docs-paginas/plan.md](historial/docs-paginas/plan.md)
+- [x] DP.3 (14/11/2026) Tanda 3, capas flotantes (7 páginas) · sin versión · M · depende: DP.1 · [historial/docs-paginas/plan.md](historial/docs-paginas/plan.md)
+- [x] DP.4 (14/11/2026) Tanda 4, datos y fechas (9 páginas) · sin versión · L · depende: DP.1 · [historial/docs-paginas/plan.md](historial/docs-paginas/plan.md)
+- [x] DP.5 (14/11/2026; las 39 páginas con la plantilla y la lista de pendientes quitada; queda PD-9 para el usuario) Tanda 5, simples (8 páginas; Button salió en el piloto) · sin versión · M · depende: DP.1 · [historial/docs-paginas/plan.md](historial/docs-paginas/plan.md)
+- [ ] DP.6 Tanda 6, Blocks (`block-doc.ts`) y vitrina de la portada · v0.9.x (de la 0.9.0, al cerrar su puerta) · M · depende: DP.0 · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] DP.P Puerta: prueba de estructura sin excepciones y Playwright de todas las páginas · v0.9.x (de la 0.9.0, al cerrar su puerta) · — · depende: DP.1 a DP.6 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 
 ## Grupo 4 → v0.8.0: estructura (cerrado)
 
@@ -197,11 +167,13 @@ Detalle: [docs/plan/grupo-5.md](plan/grupo-5.md). **Decidido por el usuario el 2
 
 ## Plataforma y experiencia
 
-Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están en el Grupo 2.
+Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están en el Grupo 2. La 5.3 y la 5.4 se quitaron el 02/12/2026 (D4; en «Terminado»).
+
+## Ideas con IA (sin versión)
+
+[docs/plan/ideas-ia.md](plan/ideas-ia.md): una idea, sin tareas ni versión (anotada a pedido del usuario el 02/12/2026): el bloque de Mimi en el `AGENTS.md` del proyecto del usuario, `llms.txt` y `llms-full.txt` en el sitio, un plugin de Claude Code «mimi» (con `/mimi:update`, lo que era la 5.4) y, más adelante, un servidor MCP en la CLI.
 
 - [ ] 5.1 Schematic `theme` · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.3 Comando `mimi` · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.4 `mimi update` · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [x] 5.5 (hecha el 02/12/2026: `/docs/migration`, plantilla de guías) Página «Migrar desde PrimeNG / NG-ZORRO» · v0.9.0 (tanda 3) · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.6 Documentación en español e inglés · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.8 Buscador ⌘K del showcase · después de la 1.0.0 · — · depende: G3.3 · [docs/plan/plataforma.md](plan/plataforma.md)
@@ -240,7 +212,7 @@ Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/
 
 ## Decisiones pendientes
 
-Las decisiones abiertas, las «Decididas» del Grupo 2 y el índice de lo que está «PENDIENTE DE DECIDIR» están en [docs/plan/decisiones.md](plan/decisiones.md).
+Las decisiones abiertas y el índice de lo que está «PENDIENTE DE DECIDIR» están en [docs/plan/decisiones.md](plan/decisiones.md); lo decidido hasta el 02/12/2026, en [docs/historial/decisiones-plan.md](historial/decisiones-plan.md), y las «Decididas» del Grupo 2, en `docs/historial/plan-grupo-2.md`.
 
 ## Terminado
 
@@ -249,7 +221,7 @@ Una línea por tarea. La fecha es la del «Hecho» del plan cuando la tenía y, 
 **Fases 0 a 3** (`docs/historial/plan-fase-0-3.md`)
 
 - [x] 0.1 Instalar Node.js, pnpm y git (sin fecha registrada).
-- [x] 0.2 Diseños de Claude Design en `docs/design/` (22/09/2026).
+- [x] 0.2 Diseños de Claude Design en `docs/design/` (22/09/2026; la carpeta se quitó el 02/12/2026, D8).
 - [x] 0.3 Estilo del MVP: un solo tema base, Mimi (sin fecha registrada).
 - [x] 0.4 `git init` y primer commit (22/09/2026).
 - [x] 1.1 Monorepo (22/09/2026).
@@ -412,15 +384,50 @@ Una línea por tarea. La fecha es la del «Hecho» del plan cuando la tenía y, 
 - [x] B.8 `dashboard-01` (con Table y Sheet; 22/11/2026).
 - [x] G4.P Puerta de la 0.8.0 (recorrida el 23/11/2026; revisada por el usuario con la fusión del PR #25 y cerrada el 23/11/2026; Mimi Effects y el Grupo 5, después de la 1.0.0; pendiente de comprobación manual en la M.20, puntos 22 a 26).
 
-**Tandas de diseño** (texto completo en la línea)
+**Tandas de diseño** (texto completo en la línea; los archivos que citan estaban en `docs/design/`, quitado el 02/12/2026, D8)
 
-- [x] D2 Diseño: Grupo 2 y Theme Studio. Archivos: `F3 Archivos Tags Toggle Color` (con `Color Picker`), `F3 Combobox Fechas Hora`, `F3 Slider OTP Numero Mascara` y `Theme Studio`; variables en `mimi-variables-fase3.css` (en `tokens-mimi.css`). La hoja de tokens todavía no tiene tablas para estos componentes: se agregan antes de construirlos. (Theme Studio pasó a ser un proyecto aparte: `docs/futuro/theme-studio.md`.)
+- [x] D2 Diseño: Grupo 2. Archivos: `F3 Archivos Tags Toggle Color` (con `Color Picker`), `F3 Combobox Fechas Hora` y `F3 Slider OTP Numero Mascara`; variables en `mimi-variables-fase3.css` (en `tokens-mimi.css`). La hoja de tokens todavía no tiene tablas para estos componentes: se agregan antes de construirlos.
 - [x] D3 Diseño: Grupo 3. Archivos: `F4 Command Tree Sortable`, `F4 Data Table y Pagination` (con `Data Table`) y `F4 Panel admin` (composición de referencia).
 - [x] D4 Diseño: Grupo 4, Grupo 5 y Mimi Effects. Archivos: `F5 Estructura`, `F5 Dashboard y Media` y `F5 Effects`.
 - [x] D5 Diseño: Blocks. Archivos: `F6 Blocks` (índice) y `Block <nombre>` de cada uno.
-- [x] D6 Correcciones de diseño pendientes (Claude Design): **cerrada sin hacer el 14/11/2026** (decidido por el usuario: no hay rediseño; el código manda). `docs/design/correcciones-pendientes.md` queda como historial de en qué se apartó Mimi del diseño original.
+- [x] D6 Correcciones de diseño pendientes (Claude Design): **cerrada sin hacer el 14/11/2026** (decidido por el usuario: no hay rediseño; el código manda). `docs/design/correcciones-pendientes.md` era el historial de en qué se apartó Mimi del diseño original (se quitó con la carpeta el 02/12/2026, D8; sigue en la historia de git).
+
+**Mantenimiento** (`docs/historial/mantenimiento.md`, movido el 02/12/2026)
+
+- [x] M.1 Confirm con acción asíncrona (hecha el 26/11/2026) · v0.9.0 (tanda 2).
+- [x] M.2 Alinear Angular en la 22.2.x · sin versión.
+- [x] M.3 Revisar rodeos con aria 22.2 (hecha el 26/11/2026: ninguno deja de hacer falta) · v0.9.0 (tanda 2).
+- [x] M.4 Aviso de la CLI con un cdk o aria anteriores a 22.2.4 (solo avisa) · v0.3.0.
+- [x] M.5 Pasada con NVDA por los componentes con overlays: **unida a la M.20** el 02/12/2026 (D6); sigue abierta allí.
+- [x] M.6 (hecha el 26/11/2026; pendiente de comprobación manual con NVDA) Select: saltar a una opción con una letra estando cerrado · v0.9.0 (tanda 2).
+- [x] M.7 Íconos de Lucide en los chunks del showcase: **quitada el 02/12/2026** (D4), sin hacer.
+- [x] M.8 La CLI y los bloqueos de «todo o nada» (hecha el 26/11/2026; un Block que no se puede instalar no deja sus dependencias copiadas a medias; a la tanda 2, decidido por el usuario el 23/11/2026) · v0.9.0 (tanda 2).
+- [x] M.9 (cerrada el 16/11/2026 en la R.P7: `ng g mimi select` en proyectos reales con el `.tgz`) Migrar Select a las utilidades de lista del Combobox (lo que faltaba de la R.15) · v0.7.0.
+- [x] M.10 Script `check-plan`: **quitada el 02/12/2026** (D4), sin hacer.
+- [x] M.11 La CLI y `--overwrite` con la misma versión (era un error; corregido) · sin versión.
+- [x] M.12 (hecha el 23/11/2026: 20 de 20 corridas con la máquina cargada; queda anotado el arranque en frío de la CLI) Pruebas deterministas con temporizadores y animaciones (Dialog, Toast, docs bajo carga; la parte de docs, hecha el 05/11/2026; la necesita la CI) · v0.9.0 (tanda 1).
+- [x] M.13 Bajar `main` del showcase (rutas de docs diferidas y menú móvil al abrir; hecha el 06/11/2026: `main` 142,64 → 135,40 kB) · sin versión.
+- [x] M.14 (hecha el 26/11/2026; pendiente de comprobación manual con NVDA) Color Picker: exponer los dos ejes del área · v0.9.0 (tanda 2).
+- [x] M.15 (hecha el 23/11/2026: 59 páginas en claro y oscuro y 9 paneles abiertos, sin violaciones; una regla desactivada con su motivo) Pruebas de accesibilidad con axe sobre las páginas del showcase (axe-core aprobado solo como devDependency del repo; en la CI) · v0.9.0 (tanda 1).
+- [x] M.16 (hecha el 26/11/2026) Auditoría de `readonly`, `aria-labelledby` y `aria-describedby` en todos los controles · v0.9.0 (tanda 2).
+- [x] M.17 (hecha el 23/11/2026: `apps/docs/src/test-setup.ts`; verde con Node 24.18.0 y 26.13.1) Pruebas de docs independientes del `localStorage` de Node 26 · v0.9.0 (tanda 1).
+- [x] M.18 (hecha el 23/11/2026: `apps/docs/e2e/`, con la auditoría a 360 px y los guiones de las puertas) Guardar en el repo el script de medición a 360 px (y los guiones de Playwright que usará la CI) · v0.9.0 (tanda 1).
+- [x] M.19 Excluir `.mimi/` del escaneo de Tailwind (`init` la escribe; `ng g mimi` avisa) · sin versión (sale en la 0.4.0).
+- [x] M.21 (hecha el 26/11/2026) Switch con una entrada `aria-describedby` (y quitar el rodeo de `settings-01`) · v0.9.0 (tanda 2).
+- [x] M.23 (hecha el 09/11/2026: las páginas de componentes cargan `components.css` con `@scope`; el CSS global bajó de 180 a 111 kB; ver `docs/auto/refinamiento-0.6.0-parte3-2026-11-09.md`) Por qué el CSS global del sitio crece con cada componente (y una hoja aparte por componente o grupo, como `blocks.css`) · sin versión.
+- [x] M.24 Data Table: la barra, el pie y el botón de orden siguen con `pr-3`, `pl-4` y `-ml-1.5` físicos (no RTL) (hecha el 26/11/2026; pendiente de comprobación manual: la página en RTL a ojo) · v0.9.0 (tanda 2).
+- [x] M.25 (hecha el 15/11/2026: 98,02 kB) Qué hace crecer `main` del sitio (137,83 kB, a 2,17 kB del aviso de 140) y bajarlo antes de añadir componentes (por ejemplo, `tailwind-merge` por `cn()` en la cabecera) · v0.7.0.
+- [x] M.26 (hecha el 14/11/2026) Quitar «provisional, sin diseño» y «plan, D6» del código y de las páginas (sin rediseño, 14/11/2026) · sin versión.
+- [x] M.27 (hecha el 15/11/2026, con `mimi-color-input`) `size` en Input OTP y File Upload (sin justificación para no tenerlo; visto en la R.26) · sin versión.
+- [x] M.28 (hecha el 16/11/2026; los escenarios del `.tgz`, en la G4.P) Quitar todo lo marcado «hasta la 1.0» (atajos de `variant` de la 0.1.x en Button y Badge, radio de Badge, `paddingX` y `placeholderColor` de Input en el tema, alias `destructive-soft`, `"vivid"`; absorbe 1.0-1 a 1.0-4), con una prueba que falla si queda algo marcado así; **RUPTURA** · v0.8.0.
+- [x] M.29 (hecha el 23/11/2026) Date Picker y Date Range de la misma familia en el teléfono (pedido del usuario, tanda 1 de la 0.9.0, punto 5) · v0.9.0 (tanda 1).
+- [x] M.30 (hecha el 23/11/2026) Table y Data Table en el teléfono: `stack` y `scroll`, la hoja de búsqueda y la paginación compacta (pedido del usuario, punto 6) · v0.9.0 (tanda 1).
+- [x] M.31 (hecha el 23/11/2026; con el teclado virtual abierto, pendiente de comprobación manual en la M.20) Auditoría a 360 px de todos los componentes y Blocks, y adaptar los que fallen (pedido del usuario, punto 7) · v0.9.0 (tanda 1).
+- [x] 0.1.1-3 `pnpm publish` da 404 con pnpm 12: **quitada el 02/12/2026** (D4), sin hacer; se publica con npm.
 
 **Plataforma** (`docs/historial/plan-plataforma.md`)
 
 - [x] 5.7 Publicar `@mimi-ng/cli` en npm (30/09/2026, en la 0.1.0).
 - [x] 5.11 CodePreview e InstallCommand con `<mimi-tabs>` (20/10/2026).
+- [x] 5.3 Comando `mimi`: **quitada el 02/12/2026** (D4), sin hacer; se usan `ng add` y `ng g mimi` (`docs/historial/plataforma.md`).
+- [x] 5.4 `mimi update`: **quitada el 02/12/2026** (D4), sin hacer; pasa a la idea `/mimi:update` (`docs/plan/ideas-ia.md`; texto en `docs/historial/plataforma.md`).

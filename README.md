@@ -50,7 +50,7 @@ Más detalles en [`packages/cli/README.md`](packages/cli/README.md) y en la [pá
 apps/docs/          # Showcase: documentación y entorno de pruebas
 packages/ui-core/   # Código fuente de los componentes, el tema y las utilidades
 packages/cli/       # @mimi-ng/cli: schematics (init, ng-add, ui) y plantillas de ui-core
-docs/               # Especificación (spec.md), plan de tareas (plan.md y plan/) y diseños (design/)
+docs/               # Especificación (spec.md), plan de tareas (plan.md y plan/) e historial
 angular.json        # Workspace de Angular con los proyectos "docs" y "ui-core"
 ```
 

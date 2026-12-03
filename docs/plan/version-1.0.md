@@ -16,6 +16,14 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 - **D2, versiones:** **la 1.0 se aplaza; la fecha la decide el usuario.** Después de la 0.9.9 siguen la 0.9.10, la 0.9.11, etc., con mejoras, arreglos y componentes nuevos; la 0.9.9 ya no es la candidata a 1.0. **Ninguna 0.9.x trae rupturas** (la 0.9.0 fue la última con rupturas libres, como dice su CHANGELOG). Si una mejora necesitara una ruptura, el agente para y le pregunta al usuario (la alternativa sería una 0.10.0).
 - **D3, landing:** rediseño de la página de inicio del sitio, proyecto nuevo de la 0.9.x, sin empezar (tarea 1.0-16, abajo). Primero el usuario aprueba un diseño hecho con el sistema de diseño «Mimi»; después se programa. No toca los componentes: sigue vigente que no hay rediseño de los componentes (decidido el 14/11/2026).
 
+**Decidido por el usuario el 02/12/2026** (limpieza de los documentos, rama `auto/limpieza-docs-2026-12-02`):
+
+- **D4, tareas quitadas:** M.7 (íconos de Lucide en un chunk del sitio), M.10 (script `check-plan`), 0.1.1-3 (`pnpm publish` da 404: se publica con npm), 5.3 (comando `mimi` propio: se usan `ng add` y `ng g mimi`) y 5.4 (`mimi update` con mezcla automática: pasa a la idea del plugin, `/mimi:update`, en [`ideas-ia.md`](ideas-ia.md)). Sus IDs no se reutilizan; el texto, en `docs/historial/mantenimiento.md` (M.7, M.10 y 0.1.1-3) y `docs/historial/plataforma.md` (5.3 y 5.4).
+- **D5, M.22** (hash de `blocks.css`) se queda como tarea de la 0.9.x.
+- **D6, M.5 dentro de la M.20:** la pasada con NVDA por los overlays es parte de la comprobación manual del usuario.
+- **D7, Theme Studio fuera de mimi-ng:** el usuario lo hará como proyecto aparte; se quita `docs/futuro/theme-studio.md`. La página «Tema» sencilla del sitio (5.2) se queda.
+- **D8, `docs/design/` fuera:** los diseños viejos de Claude Design (referencia histórica desde el 14/11/2026) se quitan del repo. Los diseños nuevos se harán con el sistema de diseño «Mimi», y solo entra al repo cada diseño aprobado, en una carpeta nueva, cuando toque (por ejemplo, el de la 1.0-16).
+
 ## Versiones y tandas
 
 | Versión         | Qué cierra                                                                              | Tandas del agente | Del usuario                                      |
@@ -25,7 +33,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 | 0.9.9, 0.9.10…  | Siguen como cualquier 0.9.x (D2): la 0.9.9 ya no es la candidata a 1.0                  | 1 por publicación | qué entra en cada una                            |
 | Antes de la 1.0 | Revisión final del usuario (decisiones por defecto incluidas)                           | 1 (sus arreglos)  | la revisión y la fecha de la 1.0                 |
 | 1.0.0           | Lanzamiento, en la fecha que decida el usuario                                          | 1                 | la fecha y la publicación                        |
-| Tras 1.0.0      | Grupo 5, Mimi Effects, plataforma (5.1, 5.3, 5.4, 5.6, 5.8…, 5.18)                      | —                 | qué pedir primero                                |
+| Tras 1.0.0      | Grupo 5, Mimi Effects, plataforma (5.1, 5.6, 5.8…, 5.18)                                | —                 | qué pedir primero                                |
 
 **Regla de la 0.9.0:** es la última versión con rupturas libres. Todo lo que cambie una API publicada va en la tanda 2 (1.0-6 a 1.0-8), con su «Cómo actualizar» en el CHANGELOG.
 
@@ -43,7 +51,19 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - Depende de: M.15 (hecha) y la M.20 (la lista, por prioridad: `docs/plan/m20-lista.md`).
   - Objetivo WCAG 2.2 AA; qué se prueba solo (axe en la CI, las pruebas de teclado y ARIA de cada componente, Playwright en tres motores) y qué a mano (NVDA, VoiceOver, teléfonos reales: la M.20), componente por componente, con lo que falta dicho sin rodeos.
   - Se completa con los resultados de la M.20: deja de decir «parcial» y suma lo comprobado a «Cómo se comprueba».
-- [ ] **DP.6** y **DP.P** (plantilla de páginas: Blocks, portada y la puerta; en `docs-paginas/plan.md`): pasaron de la 0.9.0 a la 0.9.x al cerrar su puerta (son del sitio, no del paquete).
+- [ ] **DP.6** y **DP.P** (plantilla de páginas: Blocks, portada y la puerta): pasaron de la 0.9.0 a la 0.9.x al cerrar su puerta (son del sitio, no del paquete). El plan de páginas (DP.0 a DP.5, hechas) pasó entero al historial el 02/12/2026 (`docs/historial/docs-paginas/`: `plan.md`, `auditoria.md`, `ejemplos.md` y `parte-c.md`); su detalle para estas dos, copiado aquí sin cambiar:
+  - **DP.6** Tanda 6, Blocks (`block-doc.ts`) y vitrina de la portada · M · Depende de: DP.0. De la tabla de tandas: «`block-doc.ts` (7 Blocks), portada · Blocks: Instalación con el texto fijo de la CLI en el desplegable y el código en `app-more`. Portada: la vitrina (ver la auditoría).» De la Parte C: «**Los Blocks no se migran a `app-doc-page`:** ya tienen la suya (`block-doc.ts`), que se ajusta en DP.6 a los mismos nombres de sección y desplegables. La prueba de C.2 cubre solo las páginas de componentes.»
+    - De la auditoría, «Blocks (7 páginas)»: todas usan `blocks/block-doc.ts`, el único sitio con estructura común: (1) etiqueta «Block», h1 y descripción; (2) Vista previa (iframe con estados); (3) Instalación; (4) Uso, con Accesibilidad como h3; (5) Componentes que usa; (6) Código, archivo por archivo; (7) API (Entrada / Salida). Problemas:
+      - **Instalación** repite en las 7 unas 250 palabras de texto fijo de la CLI: `aliases.pages`, `--name`, «la CLI no toca tus rutas» y la nota «¿La instalaste con la 0.4.0?». Además lleva un párrafo de landmarks que solo afecta a settings-01. Va al desplegable «Qué instala».
+      - **Código** vuelca los archivos enteros sin plegar (settings-01: 398 + 424 líneas). Va en `app-more`, con el `.ts` y el `.html` cerrados.
+      - **Orden distinto del de los componentes:** la Vista previa va antes de Instalación, que coincide con la demo principal de la plantilla, y la Accesibilidad va dentro de Uso. La plantilla la saca a su h2.
+    - De la auditoría, «Vitrina de la portada» (`apps/docs/src/app/pages/home-page.html` y `home/`):
+      - **Qué muestra:** una tarjeta de preferencias: Reactive Forms con Card, FormField, Input, Button, Switch y Checkbox; «Equipo»: Avatar, Badge y Button; «Avisos», desde hoy: Toast en sm, md y lg.
+      - **Qué falta:** Muestra 9 de los 38 componentes: no hay capas flotantes, ni Select, ni fechas, ni tablas. El botón «Componentes» lleva a Button porque no hay un índice de componentes.
+      - **Inconsistencias:** Usa Reactive Forms, mientras que los Blocks usan Signal Forms. La tarjeta «Formularios listos» habla de `FormControl`. El enlace a Blocks enumera «inicio de sesión, registro, verificación, ajustes y precios» y omite table-01.
+      - **Propuesta (DP.6):** una vitrina con un Select, un Date Picker y un Dialog abierto desde un botón; Signal Forms; el enlace a Blocks completo; una página índice de componentes, como destino de «Componentes».
+    - Nota (02/12/2026): la portada se rediseña en la 1.0-16 (D3); la parte «vitrina de la portada» de DP.6 se revisa con ese diseño cuando esté aprobado.
+  - **DP.P** Puerta · Depende de: DP.1 a DP.6. De la tabla de tandas: «todas · La prueba de estructura sin excepciones, Playwright de las 38 páginas y los 7 Blocks, y los presupuestos de bundle sin subir.» Al final de cada tanda (y en la puerta): «Playwright en claro y oscuro (que cada ejemplo corra, que el orden de las secciones sea el de la plantilla y que no haya errores de consola) y la prueba de estructura (DP.0).»
 - [ ] **1.0-12** Arreglos de la M.20.
   - Depende de: M.20 (o el bloque que el usuario haya hecho), 1.0-P9.
   - Cada hallazgo del usuario es una subtarea (1.0-12a, 1.0-12b…) con una prueba que falla antes, si se puede automatizar. Sin rupturas (D2, 02/12/2026): si un arreglo necesitara una, el agente para y le pregunta al usuario.
@@ -61,7 +81,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - Primero, un diseño hecho con el sistema de diseño «Mimi», que aprueba el usuario; después se programa (no antes).
   - Solo la página de inicio del sitio: no toca los componentes (sigue vigente que no hay rediseño de los componentes, 14/11/2026).
   - Depende de: el diseño aprobado por el usuario.
-- También pueden salir en una 0.9.x, sin prisa y sin API nueva: **M.5** (NVDA, la hace el usuario con la M.20), **M.7**, **M.10**, **M.22**, **0.1.1-3** (en `mantenimiento.md`), **5.12** y **5.14** (en `plataforma.md`).
+- También pueden salir en una 0.9.x, sin prisa y sin API nueva: **M.22** (en `mantenimiento.md`), **5.12** y **5.14** (en `plataforma.md`). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron.)
 
 ## Antes de la 1.0: revisión final del usuario
 
@@ -81,7 +101,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 
 ## Hechas (antes del plan hasta la 1.0)
 
-**Pasan a la M.28 (v0.8.0)** (16/11/2026): con la política de rupturas y obsoletos del usuario (spec 12, «Rupturas y obsoletos»), antes de la 1.0.0 no se mantienen obsoletos, así que las cuatro se hicieron en la M.28 (`docs/plan/mantenimiento.md`) y no esperaron a la 1.0. Los IDs no se reutilizan.
+**Pasan a la M.28 (v0.8.0)** (16/11/2026): con la política de rupturas y obsoletos del usuario (spec 12, «Rupturas y obsoletos»), antes de la 1.0.0 no se mantienen obsoletos, así que las cuatro se hicieron en la M.28 (`docs/historial/mantenimiento.md` desde el 02/12/2026) y no esperaron a la 1.0. Los IDs no se reutilizan.
 
 - [x] 1.0-1 (→ M.28, hecha el 16/11/2026) Quitar alias destructive-soft → destructive-ring y renombrar destructive-soft-bg → destructive-soft. Antes, la nota de versión pide buscar `destructive-soft` en el proyecto y cambiarlo a `destructive-ring` (el código copiado con `ring-destructive-soft` seguiría compilando con otro color, sin error); `mimi update` (5.4) avisa si encuentra esa clase.
 - [x] 1.0-2 (→ M.28, hecha el 16/11/2026) Quitar los atajos de variante de Button y Badge (`variant="default|secondary|destructive"`): en la nota de versión, `variant="destructive"` → `tone="danger"`, `variant="secondary"` → `tone="secondary"` y `variant="default"` se borra; y los selectores CSS propios sobre `[data-variant="destructive"]` → `[data-tone="danger"]` (spec 12).
@@ -91,5 +111,6 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 ## Después de la 1.0.0
 
 - **Grupo 5** (`docs/plan/grupo-5.md`) y **Mimi Effects** (`docs/plan/mimi-effects.md`): decidido por el usuario el 23/11/2026. Sin orden fijo; primero lo que pidan los usuarios.
-- **Plataforma** (`docs/plan/plataforma.md`): 5.1 schematic `theme`, 5.3 comando `mimi`, 5.4 `mimi update`, 5.6 inglés y 5.9 su selector, 5.8 buscador ⌘K, 5.10 navegación del header, 5.15 Badge interactivo y 5.18 migraciones con `ng update`.
+- **Plataforma** (`docs/plan/plataforma.md`): 5.1 schematic `theme`, 5.6 inglés y 5.9 su selector, 5.8 buscador ⌘K, 5.10 navegación del header, 5.15 Badge interactivo y 5.18 migraciones con `ng update` (5.3 y 5.4 se quitaron el 02/12/2026, D4).
+- **Ideas con IA** ([`ideas-ia.md`](ideas-ia.md), sin versión ni tareas): el bloque de `AGENTS.md` que escribe la CLI, `llms.txt`, el plugin de Claude Code «mimi» y, más adelante, un servidor MCP.
 - Lo que el inventario de la puerta anotó para después y no está en ninguna tarea: rendimiento en ejecución (Data Table y Tree con miles de filas, listas largas en Select y Combobox, Lighthouse) y el menú de desbordamiento de Toolbar. Se crean como tareas cuando se trabajen.

@@ -8,7 +8,7 @@ import { MimiTagsInput } from '@/components/ui/tags-input';
 
 /**
  * Un solo juego de estados para los campos (utils/field-styles.ts, Parte 2 de la unificación,
- * 12/11/2026): cada control del inventario (docs/plan/controles/inventario.md) usa sus piezas, no
+ * 12/11/2026): cada control del inventario (docs/historial/controles/inventario.md) usa sus piezas, no
  * clases propias; ninguno deja la opacidad de deshabilitado fija; la solo lectura se marca en la
  * caja para que se vea. Lee los archivos con fs, como imports.spec.ts.
  */

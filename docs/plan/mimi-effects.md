@@ -6,7 +6,7 @@
 
 Prioridad baja, después del Grupo 3 (spec 4, «Mimi Effects»). **Decidido por el usuario el 23/11/2026** (la G4.P lo dejaba a su decisión): después de la 1.0.0, en versiones menores de la 1.x (ver `docs/plan/version-1.0.md`).
 
-Inspirados en Magic UI. Todos respetan `prefers-reduced-motion`. Sin Globe, Icon Cloud ni partículas 3D (dependencias pesadas). Si se porta código de Magic UI (MIT), su aviso va en `THIRD_PARTY_NOTICES.md`. Diseño de todos: `F5 Effects` (keyframes en `mimi-effects.css`, también en `tokens-mimi.css`).
+Inspirados en Magic UI. Todos respetan `prefers-reduced-motion`. Sin Globe, Icon Cloud ni partículas 3D (dependencias pesadas). Si se porta código de Magic UI (MIT), su aviso va en `THIRD_PARTY_NOTICES.md`. Diseño: con el sistema de diseño «Mimi», aprobado por el usuario antes de programar (D8, 02/12/2026; hasta entonces citaba `F5 Effects` y sus keyframes en `mimi-effects.css`, de los diseños viejos, quitados del repo; los nombres de los keyframes siguen en la spec 13).
 
 - [ ] E.1 Animated Theme Toggler.
 - [ ] E.2 Terminal.

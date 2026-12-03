@@ -3,9 +3,9 @@
  *
  * - Valores en claro y oscuro iguales a los escritos aquí (`G2_EXPECTED`), y keyframes con el
  *   cuerpo escrito aquí. **El código es la fuente de verdad del diseño** (decidido por el usuario
- *   el 14/11/2026, PD-5): la prueba ya no lee docs/design/ (referencia histórica). Los valores
- *   salieron de tokens-mimi.css y de `F5 Estructura`; si uno cambia a propósito, se cambia aquí
- *   también, y la prueba avisa si cambia por accidente.
+ *   el 14/11/2026, PD-5): la prueba no lee ningún diseño (los de Claude Design se quitaron del
+ *   repo el 02/12/2026). Si un valor cambia a propósito, se cambia aquí también, y la prueba
+ *   avisa si cambia por accidente.
  * - Expuestos a Tailwind con @theme inline.
  * - Compatibilidad con un tema anterior a la 0.3.0: ningún componente lee estos globales sin
  *   valor de respaldo (`var(--mimi-track, …)`), ni con una utilidad de Tailwind que no lo tiene
@@ -142,7 +142,7 @@ describe('theme-base.css: globales del Grupo 2 (G2.0b)', () => {
     expect(g2Keyframes(G2_THEME, name)).toBe(G2_KEYFRAMES[name]);
   });
 
-  it('--mimi-corner-shape no entra (es del Theme Studio)', () => {
+  it('--mimi-corner-shape no entra (no es un token de Mimi)', () => {
     expect(G2_THEME).not.toContain('--mimi-corner-shape');
   });
 });

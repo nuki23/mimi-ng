@@ -46,7 +46,7 @@ export class ThemePage {
     applyMimiTheme(this.document, this.appPreset),
   );
 
-  // Valores del personalizador de docs/design/Mimi Sitio.dc.html.
+  // Valores del personalizador del diseño original del sitio (Claude Design, ya fuera del repo).
   protected readonly presets: DemoPreset[] = [
     {
       id: 'base',
