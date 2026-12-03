@@ -28,3 +28,36 @@ Ninguna regla de la comprobación se pasó por una tubería: cada `pnpm format:c
 - La página «Tema» del sitio (`/docs/theme`) no se tocó. En `apps/docs` no había textos visibles del Studio (`git grep -i studio` solo da «Estudio Norte», un dato de ejemplo).
 - Quedan, a propósito, las dos menciones del registro de la decisión (D7 en `version-1.0.md` y su línea en `decisiones.md`).
 - **Evidencia:** `pnpm ng test ui-core --watch=false --include=packages/ui-core/src/lib/theme/group2-tokens.spec.ts` → exit 0, 36 de 36. `git grep -n -i "studio\|docs/futuro"` fuera de `docs/auto`, `docs/historial` y el CHANGELOG: solo las dos del registro.
+
+## Paso 3: `docs/design/` fuera
+
+**Búsqueda antes de borrar** (`git grep` de `docs/design`, `dc.html`, `tokens-mimi`, `mimi-variables`, `LEEME` y `correcciones-pendientes`, fuera de componentes, Blocks y `utils`): **ningún código ni prueba lee archivos de `docs/design/`**; solo lo citan comentarios y documentos.
+
+**Pruebas:**
+
+- `packages/ui-core/src/lib/theme/group2-tokens.spec.ts`: **se queda.** Ya no leía `docs/design/` desde la PD-5 (14/11/2026): compara `theme-base.css` con los valores escritos en la prueba, y eso sigue valiendo (el código es la fuente de verdad). Solo cambia el comentario de cabecera, que nombraba `docs/design/`, `tokens-mimi.css` y `F5 Estructura` (y, en el paso 2, el nombre de una prueba).
+- `apps/docs/src/app/design-source.spec.ts`: **se queda sin cambios.** No lee `docs/design/`: comprueba que ni el sitio ni ui-core presentan algo como «provisional» o pendiente de la D6 (M.26), lo que sigue valiendo con el código como fuente de verdad.
+- `apps/docs/src/app/public-files.spec.ts`: el `LEEME` que nombra es de `apps/docs/public`, no de `docs/design/`; sin cambios.
+- Ninguna prueba se quitó.
+
+**Cambiado:**
+
+- `CLAUDE.md`: la línea de `docs/design/` pasa a «Diseños nuevos» (D8: sistema de diseño «Mimi», solo lo aprobado, en una carpeta nueva).
+- `.claude/commands/componente.md`, `cerrar-grupo.md` y `tarea.md`: sin `docs/design/` ni `correcciones-pendientes.md`; «Diseño:» es el diseño aprobado de la tarea.
+- `docs/plan.md`: reglas 6 y 7, la plantilla («Diseño:»), «Diseño», y en «Terminado» la 0.2, la D6 y el encabezado de «Tandas de diseño» (con la fecha en que se quitó la carpeta).
+- `docs/plan/grupo-5.md` (sin los «Diseño: `F5 …`» de cada línea; una nota común), `mimi-effects.md` y `plataforma.md` (la 5.16 quitada).
+- `docs/spec.md`: árbol del monorepo (sección 3), Blocks (sección 4), «Textos del sitio y de los diseños» (sección 5), «Fuente de verdad del diseño» y el origen de `theme-base.css` (sección 6), el diseño del sitio y la landing (sección 10), la sección 11 y la subsección «Correcciones pendientes del diseño» de la 13, **quitada** (eran textos de los diseños borrados que contradecían la spec).
+- `README.md` (árbol del repo) y `.prettierignore` (sin la línea `docs/design`).
+- Comentarios del sitio: `apps/docs/src/app/dev/theme-page.ts`, `pages/docs/introduction-page.ts`, `pages/home-page.ts` y `pages/docs/theme/theme-page.ts`.
+- Borrado: `git rm -r docs/design` (44 archivos).
+
+**Para la tanda B (sin tocar):** citan `docs/design/` en comentarios, y los copia la CLI:
+
+- `packages/ui-core/src/lib/blocks/`: `dashboard-01`, `login-01`, `login-02`, `otp-01`, `pricing-01`, `settings-01`, `signup-01` y `table-01` (el `.ts` de cada uno; 8).
+- `packages/ui-core/src/lib/components/` (44): accordion/accordion.ts, avatar/avatar.variants.ts, badge/badge.variants.ts, button/button.variants.ts, calendar/calendar.ts, checkbox/checkbox.ts, color-picker/color-picker.ts, combobox/combobox.ts, command/command.ts, confirm/confirm.ts, context-menu/context-menu.ts, data-table/data-table.ts, date-picker/date-picker.ts, date-range/date-range.ts, dialog/dialog.ts, dropdown-menu/dropdown-menu.ts, file-upload/file-upload.ts, form-field/form-error.ts, form-field/form-field.ts, input-mask/input-mask.ts, input-otp/input-otp.ts, input/input.variants.ts, menu/menu.ts, number-input/number-input.ts, pagination/pagination.ts, password/password.ts, popover/popover.ts, progress/progress.ts, select/select.ts, separator/separator.variants.ts, sheet/sheet.ts, skeleton/skeleton.ts, slider/slider.ts, sortable-list/sortable-list.ts, stepper/stepper.ts, switch/switch.ts, tabs/tabs.ts, tags-input/tags-input.ts, textarea/textarea.variants.ts, toast/toast.ts, toggle-group/toggle-group.ts, toolbar/toolbar.ts, tooltip/tooltip.ts y tree/tree.ts.
+- `packages/ui-core/src/lib/utils/control-styles.ts`.
+- **Alerta:** también `packages/ui-core/src/lib/theme/theme-base.css` (línea 2, «Valores tomados de docs/design/tokens-mimi.css»). No está en `components`, `blocks` ni `utils`, pero la CLI lo copia igual: cambiar el comentario cambia lo que reciben los usuarios (todo o nada, spec 5). Se dejó para la tanda B, con los demás.
+
+Las menciones de `docs/design/` que quedan en `CLAUDE.md`, `.claude/commands/`, `docs/plan.md`, `docs/plan/version-1.0.md`, `docs/plan/decisiones.md` y `docs/spec.md` son a propósito: dicen que se quitó el 02/12/2026.
+
+- **Evidencia:** `pnpm ng test docs --watch=false` con `design-source`, `introduction-page`, `theme/theme-page`, `home-page` y `public-files` → exit 0, 33 de 33; `group2-tokens.spec.ts` → exit 0, 36 de 36.

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideChevronRight } from '@lucide/angular';
 
-/** Introducción (placeholder de la tarea 1.6, textos de docs/design y docs/spec.md). */
+/** Introducción (placeholder de la tarea 1.6; textos de docs/spec.md). */
 @Component({
   selector: 'app-introduction-page',
   imports: [RouterLink, LucideChevronRight],

@@ -22,7 +22,7 @@ import { CopyButton } from '../../../code/copy-button';
 import { ThemeService } from '../../../core/theme.service';
 import { bestText } from './theme-color';
 
-/** Muestras del diseño (`Mimi Sitio.dc.html`, vista «Temas», `SWATCHES`). `base` es el neutro. */
+/** Muestras de color de la página «Tema» (spec 11). `base` es el neutro. */
 export const THEME_SWATCHES: readonly { value: string; label: string }[] = [
   { value: 'base', label: 'Neutro' },
   { value: 'oklch(0.54 0.24 292)', label: 'Violeta' },

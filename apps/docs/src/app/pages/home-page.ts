@@ -28,7 +28,7 @@ interface Feature {
   badge?: string;
 }
 
-/** Landing del showcase (docs/design/Mimi Sitio.dc.html). Ruta lazy: nada de aquí va al bundle inicial. */
+/** Landing del showcase (spec 10, «Landing»). Ruta lazy: nada de aquí va al bundle inicial. */
 @Component({
   selector: 'app-home-page',
   imports: [

@@ -20,8 +20,8 @@ Este plan es la lista de trabajo. Lo que es verdad del producto (API, tokens, re
 3. «PENDIENTE DE DECIDIR: …» significa que falta una decisión del usuario: se pregunta, no se supone, salvo en modo autónomo (ver «Decidido por defecto», abajo).
 4. Los IDs no se renumeran ni se reutilizan: el código y la spec los citan (por ejemplo, «plan, G1.5b» o «tarea 5.3»). Tampoco se reutilizan T.2 a T.5 (eran de un proyecto que salió de mimi-ng) ni los de las tareas quitadas (por ejemplo, M.7, M.10, 0.1.1-3, 5.3 y 5.4, el 02/12/2026). Una tarea nueva toma el siguiente número libre de su grupo; el mantenimiento sin grupo usa `M.<n>`; la puerta de cada grupo es `G<n>.P`.
 5. «Depende de» cita IDs. Para los componentes, la fuente de las dependencias es la tabla de su grupo en la spec 4, «Hoja de ruta»: si el plan y la spec no coinciden, se avisa al usuario en vez de elegir (en modo autónomo se decide por la spec y se registra como «Decidido por defecto»). Excepciones aprobadas por el usuario (dependencias de trabajo, no de componentes, que no van a la tabla de la spec 4): G2.7 y G2.8 dependen de G2.1 solo por el resultado del spike de la convención de valor; G2.1 depende de 5.17a (revisión móvil del Grupo 1); G2.8 depende de M.2 (provisional, por #33974).
-6. «Diseño:» indica el archivo de `docs/design/` sin el prefijo `Mimi ` ni la extensión `.dc.html` (los Blocks se llaman `Block <nombre>`). **Desde el 14/11/2026 es solo una referencia de forma** (decidido por el usuario: no hay rediseño global y la fuente de verdad del diseño es el código: `theme-base.css`, `utils/field-styles.ts` y `/docs/states`; ver `docs/design/LEEME.md`).
-7. Lo nuevo de aspecto que haga un componente (sin precedente en el tema) se documenta en la spec. Una decisión que sigue vigente va a la spec, no solo al plan. (Hasta el 14/11/2026 se anotaba en `docs/design/correcciones-pendientes.md`, tarea D6, hoy cerrada y en historial.)
+6. «Diseño:» indica el diseño **aprobado por el usuario** de la tarea, en su carpeta del repo (desde el 02/12/2026, D8: los diseños se hacen con el sistema de diseño «Mimi» y solo entra al repo cada uno aprobado, cuando toque). Es referencia de forma: la fuente de verdad de los valores es el código (`theme-base.css`, `utils/field-styles.ts` y `/docs/states`; decidido por el usuario el 14/11/2026). Los diseños viejos de Claude Design (`docs/design/`) se quitaron el 02/12/2026; las tareas hechas que los citan quedan como historia.
+7. Lo nuevo de aspecto que haga un componente (sin precedente en el tema) se documenta en la spec. Una decisión que sigue vigente va a la spec, no solo al plan. (Hasta el 14/11/2026 se anotaba en un archivo de correcciones de los diseños viejos, tarea D6, cerrada.)
 
 **Estados**
 
@@ -42,7 +42,7 @@ Este plan es la lista de trabajo. Lo que es verdad del producto (API, tokens, re
   - Versión · Tamaño (S/M/L) · Depende de: IDs · Bloquea: IDs
   - Estado: (solo mientras está en curso: rama, quién, desde)
   - Leer antes: secciones de la spec y tareas hechas de referencia.
-  - Diseño: archivo(s) de docs/design/ y la sección dentro del archivo, como referencia de forma (los valores salen del código: regla 6).
+  - Diseño: el diseño aprobado por el usuario (su carpeta en el repo) y la sección dentro de él, como referencia de forma (los valores salen del código: regla 6); «Ninguno» si no lo hay.
   - Objetivo: 1 o 2 frases.
   - Alcance: incluye / NO incluye (lo que se deja fuera a propósito).
   - Base técnica: @angular/aria, @angular/cdk o ninguna, y por qué (spec 4, «Base técnica»). Patrón WAI-ARIA. Si hace falta un spike, dilo.
@@ -125,7 +125,7 @@ Detalle: [docs/plan/mantenimiento.md](plan/mantenimiento.md). Desde el 23/11/202
 
 ## Diseño
 
-**Sin rediseño global (decidido por el usuario el 14/11/2026).** El diseño actual (la landing, el tema de la 0.6.0 con el violeta y los grises malva medio, los estados unificados de `/docs/states` y la profundidad B) es el definitivo, y su fuente de verdad es el código (`theme-base.css`, `utils/field-styles.ts`, `/docs/states`). `docs/design/` queda como referencia histórica (`docs/design/LEEME.md`). La D6 se cerró sin llevarla a Claude Design (en «Terminado», «Tandas de diseño»); la 5.16 (Landing v2) se quitó. Lo que quedó abierto de esta limpieza (PD-5 y PD-6) lo decidió el usuario el mismo día (`docs/plan/decisiones.md`).
+**Sin rediseño global (decidido por el usuario el 14/11/2026).** El diseño actual (la landing, el tema de la 0.6.0 con el violeta y los grises malva medio, los estados unificados de `/docs/states` y la profundidad B) es el definitivo, y su fuente de verdad es el código (`theme-base.css`, `utils/field-styles.ts`, `/docs/states`). Desde el 02/12/2026 (D8), los diseños viejos de `docs/design/` ya no están en el repo; los nuevos se hacen con el sistema de diseño «Mimi» y entra cada uno aprobado, en una carpeta nueva, cuando toque (la página de inicio, 1.0-16, decidida en D3). La D6 se cerró sin llevarla a Claude Design (en «Terminado», «Tandas de diseño»); la 5.16 (Landing v2) se quitó. Lo que quedó abierto de esta limpieza (PD-5 y PD-6) lo decidió el usuario el mismo día (`docs/plan/decisiones.md`).
 
 ## Blocks → v0.4.0: pantallas
 
@@ -249,7 +249,7 @@ Una línea por tarea. La fecha es la del «Hecho» del plan cuando la tenía y, 
 **Fases 0 a 3** (`docs/historial/plan-fase-0-3.md`)
 
 - [x] 0.1 Instalar Node.js, pnpm y git (sin fecha registrada).
-- [x] 0.2 Diseños de Claude Design en `docs/design/` (22/09/2026).
+- [x] 0.2 Diseños de Claude Design en `docs/design/` (22/09/2026; la carpeta se quitó el 02/12/2026, D8).
 - [x] 0.3 Estilo del MVP: un solo tema base, Mimi (sin fecha registrada).
 - [x] 0.4 `git init` y primer commit (22/09/2026).
 - [x] 1.1 Monorepo (22/09/2026).
@@ -412,13 +412,13 @@ Una línea por tarea. La fecha es la del «Hecho» del plan cuando la tenía y, 
 - [x] B.8 `dashboard-01` (con Table y Sheet; 22/11/2026).
 - [x] G4.P Puerta de la 0.8.0 (recorrida el 23/11/2026; revisada por el usuario con la fusión del PR #25 y cerrada el 23/11/2026; Mimi Effects y el Grupo 5, después de la 1.0.0; pendiente de comprobación manual en la M.20, puntos 22 a 26).
 
-**Tandas de diseño** (texto completo en la línea)
+**Tandas de diseño** (texto completo en la línea; los archivos que citan estaban en `docs/design/`, quitado el 02/12/2026, D8)
 
 - [x] D2 Diseño: Grupo 2. Archivos: `F3 Archivos Tags Toggle Color` (con `Color Picker`), `F3 Combobox Fechas Hora` y `F3 Slider OTP Numero Mascara`; variables en `mimi-variables-fase3.css` (en `tokens-mimi.css`). La hoja de tokens todavía no tiene tablas para estos componentes: se agregan antes de construirlos.
 - [x] D3 Diseño: Grupo 3. Archivos: `F4 Command Tree Sortable`, `F4 Data Table y Pagination` (con `Data Table`) y `F4 Panel admin` (composición de referencia).
 - [x] D4 Diseño: Grupo 4, Grupo 5 y Mimi Effects. Archivos: `F5 Estructura`, `F5 Dashboard y Media` y `F5 Effects`.
 - [x] D5 Diseño: Blocks. Archivos: `F6 Blocks` (índice) y `Block <nombre>` de cada uno.
-- [x] D6 Correcciones de diseño pendientes (Claude Design): **cerrada sin hacer el 14/11/2026** (decidido por el usuario: no hay rediseño; el código manda). `docs/design/correcciones-pendientes.md` queda como historial de en qué se apartó Mimi del diseño original.
+- [x] D6 Correcciones de diseño pendientes (Claude Design): **cerrada sin hacer el 14/11/2026** (decidido por el usuario: no hay rediseño; el código manda). `docs/design/correcciones-pendientes.md` era el historial de en qué se apartó Mimi del diseño original (se quitó con la carpeta el 02/12/2026, D8; sigue en la historia de git).
 
 **Plataforma** (`docs/historial/plan-plataforma.md`)
 
