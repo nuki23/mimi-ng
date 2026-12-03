@@ -98,7 +98,7 @@ export const COMPATIBILITY_GUIDE: GuidePage = {
       blocks: [
         {
           kind: 'note',
-          text: 'Todavía no se probó ningún lector de pantalla de forma sistemática. Lo que sí se prueba en cada cambio son los roles, los estados ARIA, el teclado y los textos que se anuncian, y axe en todas las páginas: es necesario, pero no reemplaza a un lector real.',
+          text: 'Todavía no se probó ningún lector de pantalla de forma sistemática (solo una prueba general con NVDA en la página de Select). Lo que sí se prueba en cada cambio son los roles, los estados ARIA, el teclado y los textos que se anuncian, y axe en todas las páginas: es necesario, pero no reemplaza a un lector real.',
         },
         {
           kind: 'table',
