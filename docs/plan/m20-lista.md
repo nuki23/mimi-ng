@@ -60,7 +60,7 @@ Las pruebas automáticas pasan en los tres motores, pero no ven todo.
 | M20-27 | Contraste de las barras claras del dashboard en oscuro                                                                            | Chrome, modo oscuro                   | Las barras se distinguen de la tarjeta                        | (26)             |
 | M20-28 | `prefers-reduced-motion` en Loading                                                                                               | Chrome con «reducir movimiento»       | Late en vez de moverse                                        | (21)             |
 | M20-29 | Escape en Sortable List con un agarre dentro de un Dialog                                                                         | Chrome                                | Cancela el agarre y no cierra el diálogo                      | (13)             |
-| M20-30 | Las decisiones por defecto                                                                                                        | `docs/auto/decisiones-por-defecto.md` | Cada fila marcada «Aceptada» o «Cambiada» (antes de la 0.9.9) | (7), (18)        |
+| M20-30 | Las decisiones por defecto                                                                                                        | `docs/auto/decisiones-por-defecto.md` | Cada fila marcada «Aceptada» o «Cambiada» (antes de la 1.0)   | (7), (18)        |
 
 ## Resultados
 
