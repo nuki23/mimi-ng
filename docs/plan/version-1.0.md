@@ -69,7 +69,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 
 - [ ] **1.0-13** Revisión final del usuario, antes de la 1.0.
   - Depende de: 1.0-12, M.20, y la fecha de la 1.0 que decida el usuario.
-  - El usuario revisa todas las decisiones por defecto que siguen «pendientes de revisión» (`docs/auto/decisiones-por-defecto.md`; la M.20 dice «antes de la 0.9.9»: desde D2, antes de la 1.0), la API congelada (`docs/spec/api-1.0.md`), el sitio y la declaración de accesibilidad.
+  - El usuario revisa todas las decisiones por defecto que siguen «pendientes de revisión» (`docs/auto/decisiones-por-defecto.md`; lo pide la M.20, «antes de la 1.0»; hasta D2 decía «antes de la 0.9.9»), la API congelada (`docs/spec/api-1.0.md`), el sitio y la declaración de accesibilidad.
   - El agente hace los arreglos que pida (sin rupturas, D2) y esa 0.9.x sale como candidata a 1.0: si después no aparece nada, la 1.0.0 es esa versión con otro número.
 
 ## 1.0.0: lanzamiento
