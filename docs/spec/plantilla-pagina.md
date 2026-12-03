@@ -2,7 +2,7 @@
 
 [← Spec, sección 10 (Showcase)](../spec.md#10-showcase-appsdocs)
 
-**Variante A, completa.** Decidido por el usuario el 14/11/2026 (PD-4 y PD-4c; el texto con el que se decidió está en `docs/plan/docs-paginas/plan.md` y `parte-c.md`). Es la regla para todas las páginas de `/docs/components/…`, las de hoy y las futuras. Los Blocks tienen su propia plantilla (`pages/docs/blocks/block-doc.ts`), que se ajusta en DP.6.
+**Variante A, completa.** Decidido por el usuario el 14/11/2026 (PD-4 y PD-4c; el texto con el que se decidió está en `docs/historial/docs-paginas/plan.md` y `parte-c.md`). Es la regla para todas las páginas de `/docs/components/…`, las de hoy y las futuras. Los Blocks tienen su propia plantilla (`pages/docs/blocks/block-doc.ts`), que se ajusta en DP.6.
 
 ## Cómo se impone
 

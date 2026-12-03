@@ -15,7 +15,7 @@ Librería de componentes UI para **Angular 22** y **Tailwind CSS 4** que se dist
 
 ### Principio de uso: corto por defecto, composición cuando la necesites
 
-(Agregado el 09/11/2026, a partir de las peticiones del usuario tras probar la 0.5.0; `docs/plan/refinamiento/plan.md`.) Lo habitual se escribe corto (`<mimi-select>` con sus `<mimi-option>`, `<mimi-form-field label="…">`; en Select y Combobox, `<mimi-option>` es la forma normal de los ejemplos y `[options]` la alternativa para listas generadas por código, decidido el 12/11/2026); cuando hace falta más control, el usuario compone las piezas (`mimi-dialog-header`, las directivas de tabla…) sin que Mimi lo amarre a un diseño. La forma compuesta no es otra API: son las mismas piezas por separado. **Regla de revisión de toda API nueva o cambiada:** la forma corta cubre el caso común (un formulario de contacto completo cabe en unas 12 líneas de plantilla) y la compuesta existe para el resto; si un ejemplo del caso común necesita más líneas, se rediseña o se agrega un atajo. El tamaño de un control se da una vez en su contenedor (`mimiSize`) y no en cada campo. Los atajos son aditivos: nunca quitan la forma explícita.
+(Agregado el 09/11/2026, a partir de las peticiones del usuario tras probar la 0.5.0; `docs/historial/refinamiento/plan.md`.) Lo habitual se escribe corto (`<mimi-select>` con sus `<mimi-option>`, `<mimi-form-field label="…">`; en Select y Combobox, `<mimi-option>` es la forma normal de los ejemplos y `[options]` la alternativa para listas generadas por código, decidido el 12/11/2026); cuando hace falta más control, el usuario compone las piezas (`mimi-dialog-header`, las directivas de tabla…) sin que Mimi lo amarre a un diseño. La forma compuesta no es otra API: son las mismas piezas por separado. **Regla de revisión de toda API nueva o cambiada:** la forma corta cubre el caso común (un formulario de contacto completo cabe en unas 12 líneas de plantilla) y la compuesta existe para el resto; si un ejemplo del caso común necesita más líneas, se rediseña o se agrega un atajo. El tamaño de un control se da una vez en su contenedor (`mimiSize`) y no en cada campo. Los atajos son aditivos: nunca quitan la forma explícita.
 
 **Lema (fijo):** _"Los componentes son tuyos. Las actualizaciones también."_ Es el titular de la landing y no se cambia en rediseños.
 
@@ -578,7 +578,7 @@ Cada grupo es una versión menor. Hasta el Grupo 3 iba precedido por su tarea de
 | 3     | Command (⌘K; también el buscador de la documentación, tarea 5.8)    | shadcn (Command)                      | Dialog, lógica de lista de Combobox                |
 | 4     | Data Table (ordenar, filtrar, paginar, seleccionar, columnas fijas) | shadcn (Data Table) y PrimeNG (Table) | Checkbox, Dropdown Menu, Pagination, Input         |
 
-**Grupo 4 → v0.8.0: estructura** (era la 0.5.0, y después la 0.6.0; la 0.6.0 y la 0.7.0 son el plan de refinamiento, `docs/plan/refinamiento/plan.md`, 09/11/2026)
+**Grupo 4 → v0.8.0: estructura** (era la 0.5.0, y después la 0.6.0; la 0.6.0 y la 0.7.0 son el plan de refinamiento, `docs/historial/refinamiento/plan.md`, 09/11/2026)
 
 | Orden | Componente   | Inspiración                | Depende de                              |
 | ----- | ------------ | -------------------------- | --------------------------------------- |

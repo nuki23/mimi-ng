@@ -70,3 +70,17 @@ Las menciones de `docs/design/` que quedan en `CLAUDE.md`, `.claude/commands/`, 
 - `docs/plan/version-1.0.md`: la cita de la M.28 apunta al historial.
 - **Para la tanda B:** 15 pruebas de `packages/ui-core/src/lib/components/` citan `docs/plan/mantenimiento.md` en un comentario sobre los tiempos de espera (la M.12, hoy en el historial): `calendar`, `color-picker`, `combobox`, `confirm`, `context-menu`, `date-picker`, `date-range`, `dialog`, `dropdown-menu`, `pagination`, `popover`, `select`, `tabs`, `toast` y `tooltip` (`*.spec.ts`). Sin tocar.
 - **Evidencia:** `pnpm exec prettier --check docs/plan.md docs/plan docs/historial/mantenimiento.md` → exit 0.
+
+## Paso 5: planes terminados al historial
+
+- **Antes de mover:** el detalle de DP.6 y DP.P (la fila de cada una en la tabla de tandas de `docs-paginas/plan.md`, la nota de la Parte C sobre `block-doc.ts`, y las secciones «Blocks (7 páginas)» y «Vitrina de la portada» de la auditoría) se copió, sin cambiar el texto, a `docs/plan/version-1.0.md`, dentro de su entrada de la 0.9.x; con una nota: la vitrina se revisa con el diseño de la 1.0-16.
+- **Movido con `git mv`, sin cambiar el texto:**
+  - `docs/plan/refinamiento/` (5 archivos) → `docs/historial/refinamiento/`, archivo por archivo, porque esa carpeta ya existía (con `R-0.6.0.md` y `R-0.7.0.md`); ningún nombre choca. La carpeta vacía que quedó se quitó con `rmdir` (git no la registra).
+  - `docs/plan/docs-paginas/` (4) → `docs/historial/docs-paginas/`.
+  - `docs/plan/controles/` (1) → `docs/historial/controles/`.
+  - `docs/plan/decisiones.md` → `docs/historial/decisiones-plan.md` (nombre nuevo: `docs/historial/decisiones.md` ya existía y en el historial solo se agregan archivos). Se agregó una cabecera y se quitaron las dos líneas de la 5.17, que siguen abiertas.
+- `docs/plan/decisiones.md` se escribe de nuevo con solo la 5.17 (la casilla y su línea del índice, en (c), copiadas tal cual) y dónde está lo decidido.
+- **Comprobación (solo lectura):** cada línea de la `decisiones.md` original está en `docs/historial/decisiones-plan.md` o en la nueva: faltan 0.
+- **Enlaces arreglados en este paso:** `docs/plan.md` (refinamiento, páginas, DP.0 a DP.5 al historial; DP.6 y DP.P a `version-1.0.md`; decisiones; la lista «Historial»), `docs/spec.md` (dos citas del plan del refinamiento), `docs/spec/plantilla-pagina.md` y el comentario de `packages/ui-core/src/lib/field-states.spec.ts` (el inventario de controles).
+- **Para la tanda B:** `packages/ui-core/src/lib/utils/field-styles.ts` (línea 3) cita `docs/plan/controles/inventario.md`, hoy en `docs/historial/controles/`. Sin tocar.
+- **Evidencia:** `pnpm ng test docs --watch=false` con `agents`, `commands`, `doc-page/doc-pages`, `sizes-page` (lee `docs/spec.md`), `states-page`, `public-files`, `test-workers`, `design-source`, `introduction-page`, `theme-page` y `home-page` → exit 0, 324 de 324. `pnpm ng test ui-core --watch=false` con `field-states`, `group2-tokens`, `api-1.0`, `focus-styles`, `imports` y `no-deprecated` → exit 0, 56 de 56.
