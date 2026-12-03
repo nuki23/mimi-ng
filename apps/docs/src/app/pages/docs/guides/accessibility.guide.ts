@@ -10,7 +10,7 @@ Qué pasa: no se anuncia nada.`;
 /** Declaración de accesibilidad (1.0-11): qué cumple, cómo se comprueba, límites y contacto. */
 export const ACCESSIBILITY_GUIDE: GuidePage = {
   name: 'Accesibilidad',
-  lead: 'Qué nivel de accesibilidad busca Mimi, qué se comprueba en cada cambio y qué no, los límites que conocemos y cómo avisar de un problema.',
+  lead: 'Declaración parcial: qué nivel de accesibilidad busca Mimi, qué se comprueba en cada cambio y qué no, los límites que conocemos y cómo avisar de un problema.',
   sections: [
     {
       id: 'goal',
@@ -18,7 +18,11 @@ export const ACCESSIBILITY_GUIDE: GuidePage = {
       blocks: [
         {
           kind: 'text',
-          text: 'WCAG 2.2, nivel AA, en todos los componentes y Blocks, con los patrones de la WAI-ARIA Authoring Practices Guide (APG) para el teclado y los roles. Esta declaración es de la versión 0.9.0 y se completa antes de la 0.9.9, con las pruebas con lectores de pantalla y teléfonos reales.',
+          text: 'WCAG 2.2, nivel AA, en todos los componentes y Blocks, con los patrones de la WAI-ARIA Authoring Practices Guide (APG) para el teclado y los roles.',
+        },
+        {
+          kind: 'note',
+          text: 'Declaración parcial (versión 0.9.0, 02/12/2026): cubre lo que se comprueba en cada cambio, pero todavía no las pruebas con lectores de pantalla y teléfonos reales. Lee las limitaciones conocidas, abajo. Se completa antes de la 0.9.9.',
         },
         {
           kind: 'note',
@@ -33,12 +37,12 @@ export const ACCESSIBILITY_GUIDE: GuidePage = {
         {
           kind: 'list',
           items: [
-            'Teclado: todo se usa sin ratón, con las teclas de la APG de cada patrón (flechas, Inicio, Fin, Escape, letras en las listas). El foco nunca se pierde al abrir o cerrar un panel.',
+            'Teclado: todo se usa sin ratón, con las teclas de la APG de cada patrón (flechas, Inicio, Fin, Escape, letras en las listas). Al cerrar un panel, el foco vuelve a su disparador (comprobado en las pruebas).',
             'Foco visible: en botones y controles, un contorno de 2 px del color del anillo, solo con el teclado; en los campos (Input, Select y los demás), el borde del color del anillo y un halo de 3 px, también con el ratón.',
             'Roles, estados y nombres: cada control tiene su rol (`switch`, `checkbox`, `combobox`, `grid`…), sus estados (`aria-checked`, `aria-expanded`, `aria-invalid`) y un nombre que incluye lo que se ve (2.5.3).',
-            'Contraste: la paleta por defecto cumple 4,5:1 para el texto y 3:1 para bordes y controles, en claro y en oscuro. Si cambias los colores, el contraste es tuyo ([Personalización](/docs/customization)).',
-            'Con el dedo, los controles miden 44 × 44 px (2.5.8 pide 24; se usa el de 2.5.5).',
-            'Movimiento reducido: con `prefers-reduced-motion`, las animaciones se quitan o se cambian por un fundido.',
+            'Contraste: la paleta por defecto cumple 4,5:1 para el texto y 3:1 para el anillo de foco, en claro y en oscuro (lo calcula una prueba). El borde de los campos sin marcar no llega a 3:1: está en las limitaciones. Si cambias los colores, el contraste es tuyo ([Personalización](/docs/customization)).',
+            'Con el dedo, los controles de tamaño `md` miden 44 px de alto, y los botones de ícono, las casillas y las X tienen un área de 44 × 44; los de tamaño `sm` cumplen el mínimo de 24 px (2.5.8).',
+            'Movimiento reducido: con `prefers-reduced-motion`, las animaciones se quitan, se cambian por un fundido o, en los indicadores de carga, laten.',
             'Formularios: el error se anuncia, se asocia al campo (`aria-describedby`) y no depende solo del color.',
             'Textos anunciados en inglés y en español, y cambiables (los `provideMimi…Text`).',
           ],
@@ -67,12 +71,12 @@ export const ACCESSIBILITY_GUIDE: GuidePage = {
               ],
               [
                 'Contraste',
-                'Una prueba calcula el contraste de cada pareja de colores del tema, en claro y en oscuro',
+                'Una prueba calcula el contraste de cada pareja de texto y fondo del tema y del anillo de foco, en claro y en oscuro',
                 'En cada cambio (CI)',
               ],
               [
                 'Áreas táctiles y pantallas chicas',
-                'Playwright a 360 px: nada se sale de la pantalla y cada control mide 44 px',
+                'Playwright a 360 px: nada se sale de la pantalla y se mide el área táctil de los controles pequeños',
                 'En cada cambio (CI)',
               ],
               [
@@ -97,7 +101,8 @@ export const ACCESSIBILITY_GUIDE: GuidePage = {
         {
           kind: 'list',
           items: [
-            'Ningún componente se probó todavía con un lector de pantalla real: los anuncios están comprobados en el código, no en el oído.',
+            'Con un lector de pantalla real solo hubo una prueba general con NVDA en la página de Select, ninguna sistemática: los anuncios están comprobados en el código, no en el oído.',
+            'El borde de los campos y de las casillas sin marcar (`--mimi-input`) contrasta menos de 3:1 con el fondo: se ve el campo por su relleno y su etiqueta, pero quien vea poco puede no distinguir el borde (WCAG 1.4.11). Si lo necesitas, oscurece `--mimi-input` en tu tema.',
             '[Date Picker](/docs/components/date-picker) y [Date Range](/docs/components/date-range): la fecha se elige en el calendario (con el teclado de la APG), no se escribe.',
             'En el teléfono, un panel flotante no se recoloca cuando el teclado virtual tapa parte de la pantalla; las hojas sí.',
             '[Color Picker](/docs/components/color-picker): el área son dos sliders (saturación y brillo) en el mismo lugar; con el dedo y un lector, se llega a los dos deslizando.',

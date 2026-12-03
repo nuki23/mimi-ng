@@ -100,6 +100,20 @@ test('Blocks: a 360 px, cada estado del selector cabe en su botón', async ({ pa
   }
 });
 
+test('Reflujo a 320 px (WCAG 1.4.10): la cabecera del sitio no desborda en las guías', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'chromium', 'una vez basta: es la cabecera común');
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ['/docs/introduction', '/docs/accessibility', '/docs/migration']) {
+    await openDoc(page, path);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, path).toBeLessThanOrEqual(0);
+  }
+});
+
 test('Data Table, P1: size fija la base y density solo suma o resta relleno (seis combinaciones)', async ({
   page,
 }, info) => {

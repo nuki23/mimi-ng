@@ -74,9 +74,11 @@ describe('Plantilla de las guías (guide-page)', () => {
         expect(Array.from(el.querySelectorAll('h2')).map((h) => h.id)).toEqual(
           page.sections.map((s) => s.id),
         );
-        // Las tablas: encabezados de columna y de fila, y una región con nombre que se desplaza.
+        // Las tablas: encabezados de columna y de fila, y una región con nombre que se desplaza,
+        // con el anillo de foco del tema (revisión de accesibilidad de la puerta, M1).
         for (const region of Array.from(el.querySelectorAll<HTMLElement>('[role="region"]'))) {
           expect(region.getAttribute('aria-label')).toBeTruthy();
+          expect(region.className).toContain('focus-visible:outline-ring');
           expect(region.querySelectorAll('thead th[scope="col"]').length).toBeGreaterThan(0);
           expect(region.querySelectorAll('tbody tr').length).toBe(
             region.querySelectorAll('tbody th[scope="row"]').length,
@@ -85,6 +87,26 @@ describe('Plantilla de las guías (guide-page)', () => {
       });
     });
   }
+
+  it('decisiones del usuario (02/12/2026): la declaración es «parcial» y la política de Angular, la acordada', () => {
+    expect(ACCESSIBILITY_GUIDE.lead).toMatch(/^Declaración parcial/);
+    const policy = COMPATIBILITY_GUIDE.sections.find((s) => s.id === 'angular-policy')!;
+    const text = JSON.stringify(policy.blocks);
+    expect(text).toContain('la versión mayor actual de Angular: hoy, la 22');
+    expect(text).toContain('la adopta una versión menor de Mimi');
+  });
+
+  it('la declaración no promete lo que no se prueba (revisión de accesibilidad de la puerta)', () => {
+    const text = JSON.stringify(ACCESSIBILITY_GUIDE.sections);
+    // I1: Fundamentos y la spec cuentan una prueba general con NVDA en Select.
+    expect(text).not.toContain('Ningún componente se probó');
+    expect(text).toContain('prueba general con NVDA en la página de Select');
+    // I2: 44 × 44 no es de todos los controles.
+    expect(text).not.toContain('los controles miden 44 × 44');
+    // I3: el 3:1 de bordes no lo calcula ninguna prueba (y el de --mimi-input no llega).
+    expect(text).not.toContain('3:1 para bordes y controles');
+    expect(text).toContain('--mimi-input');
+  });
 
   it('Introducción enlaza todas las guías', async () => {
     const el = await render(IntroductionPage);

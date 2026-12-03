@@ -198,6 +198,13 @@ describe('registry.json', () => {
       .map(([name]) => name)
       .sort();
 
+  it('el README del paquete explica la actualización transaccional (puerta de la 0.9.0, H3)', () => {
+    const readme = readFileSync(join(here, '..', 'README.md'), 'utf8');
+    expect(readme).toContain('--partial');
+    expect(readme).toContain('.modificado');
+    expect(readme).not.toContain('`ng g mimi` los omite con un aviso');
+  });
+
   it('el README del paquete lista todos los componentes y Blocks del registro, con su ng g mimi', () => {
     const readme = readFileSync(join(here, '..', 'README.md'), 'utf8');
     const installable = [...namesOf('component'), ...namesOf('block')];

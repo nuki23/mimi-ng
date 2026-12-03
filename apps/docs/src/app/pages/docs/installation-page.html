@@ -205,7 +205,7 @@
     <li>
       Los que no tocaste se actualizan solos cuando ejecutas
       <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">ng g mimi</code> con
-      una versión nueva de la CLI, y te dice cuáles («button actualizado de 0.7.0 a 0.8.0»). Si tu
+      una versión nueva de la CLI, y te dice cuáles («button actualizado de 0.8.0 a 0.9.0»). Si tu
       Prettier les dio otro formato, no cuentan como modificados.
     </li>
     <li>
@@ -226,9 +226,30 @@
       <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">--overwrite</code> y
       vuelve a aplicarlos, o combínalos a mano con la copia original de
       <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">.mimi/base/</code>.
+      Con
+      <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">--overwrite</code>,
+      tu versión queda junto a la original, en
+      <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]"
+        >.mimi/base/&lt;archivo&gt;.modificado</code
+      >.
+    </li>
+    <li data-test="transactional">
+      <strong>Sin piezas que no encajan:</strong> si lo que modificaste se quedaría en su versión
+      mientras algo que usa se actualiza (tu Button de antes con el tema nuevo, o tu Data Table con
+      la tabla nueva), la CLI <strong>no cambia nada</strong> y te muestra el plan con tres salidas:
+      <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">--overwrite</code>
+      en lo que modificaste, adaptarlo a mano y repetir, o
+      <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">--partial</code> para
+      aplicar lo posible (puede no compilar hasta que lo adaptes). Un Block que modificaste no lo
+      detiene: es tu pantalla.
+    </li>
+    <li>
+      <strong>Ver el plan sin cambiar nada:</strong>
+      <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">--dry-run</code>.
     </li>
   </ul>
   <app-code-block code="ng g mimi button --overwrite" lang="bash" prompt="$" />
+  <app-code-block code="ng g mimi data-table --dry-run" lang="bash" prompt="$" />
 
   <h3 id="update" class="mt-2 text-lg font-semibold tracking-[-0.01em]">
     Combinar tus cambios con la versión nueva

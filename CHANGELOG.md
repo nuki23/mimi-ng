@@ -2,9 +2,11 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
-## Por publicar (0.9.0)
+## 0.9.0 (02/12/2026): la API que queda fija, CI, accesibilidad y actualización transaccional
 
-Se completa en la puerta de la 0.9.0 (1.0-P9). Antes de la 1.0.0 las rupturas están permitidas, sin obsoletos (spec 12).
+**La última versión con rupturas libres.** Esta versión fija la API de la 1.0 (`docs/spec/api-1.0.md`): nombres coherentes, prefijos `Mimi`/`mimi`, variables CSS con el nombre completo del componente, y la CLI que no deja tu proyecto a medias al actualizar. Desde la 0.9.1, una ruptura solo si un problema de accesibilidad bloqueante lo exige; desde la 1.0.0, lo que se quite se marcará obsoleto y vivirá al menos una versión menor (spec 12). Llegan también la CI (build, pruebas y Playwright en Chromium, Firefox, WebKit y dos teléfonos emulados, con axe), y las guías Personalización, Iconos, Accesibilidad (declaración parcial), Compatibilidad y Migrar desde PrimeNG / NG-ZORRO.
+
+**Para actualizar:** ejecuta `ng g mimi` con tus componentes. Si modificaste alguno, lee «CLI» (la actualización ya no aplica nada si quedaría a medias) y sigue el «Cómo actualizar» de cada ruptura de abajo; el compilador marca casi todas, y la CLI avisa de los nombres que no dan error (variables CSS y `(datePick)`).
 
 ### Rupturas (qué cambia en algo que ya tenías y qué hacer)
 
@@ -30,6 +32,8 @@ Se completa en la puerta de la 0.9.0 (1.0-P9). Antes de la 1.0.0 las rupturas es
 
 ### CLI
 
+- **RUPTURA de comportamiento: la actualización es transaccional** (decidido por el usuario el 02/12/2026). Hasta la 0.8.0, si modificaste un componente, ese y los que dependen de él se quedaban en su versión, pero lo compartido (el tema, las utilidades, otros componentes) se actualizaba igual, y el proyecto podía no compilar (por ejemplo: tu Button modificado deja Data Table en la 0.8.0 junto a la tabla de la 0.9.0, y `ng build` falla). Ahora, si eso pasaría, **`ng g mimi` no cambia nada** y muestra el plan: qué se quedaría viejo junto a qué, qué se actualizaría y tres salidas. También se detiene si el tema cambiaría con un componente tuyo modificado que no pediste en ese comando, o si tu tema modificado se quedaría viejo junto a un componente que se agrega. Un Block modificado no detiene nada (es tu pantalla). **Cómo actualizar:** si ves «No se cambió nada…», elige una salida: `ng g mimi <lo que modificaste> --overwrite` (tu versión queda en `.mimi/base/<archivo>.modificado` para comparar) y repite; o adapta tu copia a mano y repite; o añade `--partial` para el comportamiento de antes, con un aviso. En un script o en la CI que contaba con que siempre escribiera algo, añade `--partial`. Para ver los cambios sin escribir, `--dry-run` (con `--partial`, lo que haría el modo parcial).
+- **`--overwrite` guarda tu versión:** cada archivo tuyo que reemplaza queda en `.mimi/base/<archivo>.modificado` (sin extensión de código: ni TypeScript ni Tailwind lo leen), y el resumen lo lista.
 - **Aviso de nombres viejos al actualizar (P5):** cuando `ng g mimi` actualiza algo, busca en tu CSS y tus plantillas (también en tus copias de componentes que no se pudieron actualizar) las variables CSS que cambiaron de nombre, las clases `*-dropzone*` y `(datePick)`, que no dan error, y avisa con el archivo, la línea y el nombre nuevo. No cambia tus archivos.
 - **Todo o nada también al agregar (M.8):** si un componente o un Block que pides no se puede escribir (por ejemplo, `ng g mimi dashboard-01` con tu Button de una versión anterior modificado), la CLI ya no copia a medias lo que solo él necesitaba (Avatar, Badge, Card, Sheet, Table…), ni sus paquetes de npm ni sus `@import`; avisa de cada uno. Lo que ya tenías se sigue actualizando, y lo que pides aparte se agrega. **Cómo actualizar:** nada; si contabas con que se copiaran, pídelos por su nombre (`ng g mimi dashboard-01 avatar`).
 

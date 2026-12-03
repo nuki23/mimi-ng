@@ -61,7 +61,7 @@ import type { GuidePage } from './guide-page.types';
             }
             @case ('table') {
               <div
-                class="overflow-x-auto rounded-card border"
+                class="overflow-x-auto rounded-card border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 tabindex="0"
                 role="region"
                 [attr.aria-label]="block.table.label"

@@ -834,10 +834,11 @@ describe('ng g mimi: el tema y lo que copia init', () => {
     expect(Object.keys(json(result, '/mimi.json').components)).toEqual(['card']);
   });
 
-  it('tema de una versión anterior modificado: no se toca, se avisa y el componente sí se agrega', async () => {
+  it('tema de una versión anterior modificado, con --partial: no se toca, se avisa y el componente sí se agrega', async () => {
+    // Sin --partial, la actualización se detiene («transaccional», puerta H2).
     const { run, tree, warnings } = await initialized();
     makeOld(tree, THEME, ['theme/theme-base.css']);
-    const result = await run('mimi', { components: ['card'] }, tree);
+    const result = await run('mimi', { components: ['card'], partial: true }, tree);
     // Ningún archivo del tema cambia: tampoco los que el usuario no tocó.
     for (const file of THEME) {
       expect(result.readContent(`/.mimi/base/${file}`), file).toBe(oldContent(file));
@@ -920,7 +921,8 @@ describe('ng g mimi: todo o nada por componente', () => {
     // un index.ts que no cambió entre versiones); la versión del aviso es la de button.ts, no
     // «versión anterior» (escenario 4 del .tgz, 16/11/2026).
     makeOld(installed, ['button/button.ts', 'utils/size.ts'], ['button/button.ts']);
-    const result = await run('mimi', { components: ['button'] }, installed);
+    // Con --partial, lo de hasta la 0.8.0 (sin él, no cambia nada: «transaccional», abajo).
+    const result = await run('mimi', { components: ['button'], partial: true }, installed);
 
     expect(result.readContent(`/${UI}/utils/size.ts`)).toBe(templateOf('utils/size.ts'));
     expect(result.readContent(`/${UI}/button/button.ts`)).toBe(
@@ -946,7 +948,7 @@ describe('ng g mimi: todo o nada por componente', () => {
       'components/pagination/index.ts',
     ].map((f) => f.replace(/^components\//, ''));
     makeOld(installed, [...BUTTON_FILES, ...pagination, 'utils/size.ts'], ['button/button.ts']);
-    const result = await run('mimi', { components: ['pagination'] }, installed);
+    const result = await run('mimi', { components: ['pagination'], partial: true }, installed);
 
     expect(result.readContent(`/${UI}/utils/size.ts`)).toBe(templateOf('utils/size.ts'));
     expect(warnings()).toContain(
@@ -963,7 +965,7 @@ describe('ng g mimi: todo o nada por componente', () => {
     const installed = await run('mimi', { components: ['confirm'] }, tree);
     makeOld(installed, [...BUTTON_FILES, ...CONFIRM, ...DIALOG], ['button/button.ts']);
     logs.length = 0;
-    const result = await run('mimi', { components: ['confirm'] }, installed);
+    const result = await run('mimi', { components: ['confirm'], partial: true }, installed);
 
     for (const file of CONFIRM) {
       expect(result.readContent(`/${UI}/${file}`), file).toBe(oldContent(file));
@@ -984,6 +986,129 @@ describe('ng g mimi: todo o nada por componente', () => {
         'que no se actualizó (ver el aviso de button).',
     );
     expect(warnings()).toHaveLength(2);
+  });
+
+  describe('actualización transaccional (decidido por el usuario el 02/12/2026)', () => {
+    const PAGINATION = [
+      'pagination/pagination.ts',
+      'pagination/pagination-page-size.ts',
+      'pagination/pagination-texts.ts',
+      'pagination/index.ts',
+    ];
+    /** El escenario del .tgz: tu Button modificado, Pagination y utils/size de antes. */
+    async function stuck() {
+      const h = await initialized();
+      const installed = await h.run('mimi', { components: ['pagination'] }, h.tree);
+      makeOld(installed, [...BUTTON_FILES, ...PAGINATION, 'utils/size.ts'], ['button/button.ts']);
+      h.logs.length = 0;
+      return { ...h, installed };
+    }
+
+    it('por defecto no escribe nada y explica el plan, con las salidas', async () => {
+      const { run, installed } = await stuck();
+      const before = snapshot(installed);
+      await expect(run('mimi', { components: ['pagination'] }, installed)).rejects.toThrow(
+        [
+          'No se cambió nada: actualizar ahora dejaría tu proyecto con piezas de versiones que no encajan, y podría no compilar.',
+          `  - button se quedaría en la ${OLD} (lo modificaste), pero utils/size pasaría a la ${registry.version}.`,
+          `  - pagination se quedaría en la ${OLD} (necesita button, que modificaste), pero utils/size pasaría a la ${registry.version}.`,
+          'Si sigues, se actualizarían: utils/size.',
+          'Salidas:',
+          `  1. ng g mimi button --overwrite: reemplaza tu copia por la ${registry.version}; tu versión queda en .mimi/base/ (<archivo>.modificado) para comparar y volver a aplicar tus cambios. Después, vuelve a ejecutar: ng g mimi pagination`,
+          `  2. Adapta tu copia a mano a la ${registry.version} (compara .mimi/base/ con la versión nueva y lee el CHANGELOG) y vuelve a ejecutar.`,
+          '  3. ng g mimi pagination --partial: aplica lo posible, como hasta la 0.8.0; lo que modificaste se queda en su versión y el proyecto puede no compilar hasta que lo adaptes.',
+          'Para ver qué haría el modo parcial sin cambiar nada: ng g mimi pagination --partial --dry-run.',
+        ].join('\n'),
+      );
+      expect(snapshot(installed)).toEqual(before);
+    });
+
+    it('--overwrite del componente modificado: lo reemplaza, guarda tu versión y después todo se actualiza', async () => {
+      const { run, installed, warnings } = await stuck();
+      const mine = installed.readContent(`/${UI}/button/button.ts`);
+      const fixed = await run('mimi', { components: ['button'], overwrite: true }, installed);
+      expect(fixed.readContent(`/${UI}/button/button.ts`)).toBe(templateOf('button/button.ts'));
+      expect(fixed.readContent('/.mimi/base/button/button.ts.modificado')).toBe(mine);
+      const result = await run('mimi', { components: ['pagination'] }, fixed);
+      for (const file of [...PAGINATION, 'utils/size.ts']) {
+        expect(result.readContent(`/${UI}/${file}`), file).toBe(templateOf(file));
+      }
+      expect(warnings().filter((w) => w.startsWith('Tu '))).toEqual([]);
+    });
+
+    const THEME = [
+      'theme/theme-base.css',
+      'theme/types.ts',
+      'theme/provider.ts',
+      'theme/neutral.ts',
+      'theme/index.ts',
+    ];
+
+    it('puerta H1: con el tema modificado, la salida 1 es un comando que la CLI acepta y que lo arregla', async () => {
+      const { run, tree } = await initialized();
+      const installed = await run('mimi', { components: ['button'] }, tree);
+      makeOld(installed, [...BUTTON_FILES, ...THEME], ['theme/theme-base.css']);
+      const error = await run('mimi', { components: ['button'] }, installed).catch((e) => e);
+      expect(String(error)).toContain('  1. ng g mimi button --overwrite: reemplaza tu copia');
+      expect(String(error)).not.toContain('ng g mimi theme');
+      // La salida 1, tal cual: no lanza y deja el tema como la plantilla.
+      const fixed = await run('mimi', { components: ['button'], overwrite: true }, installed);
+      expect(fixed.readContent(`/${UI}/theme/theme-base.css`)).toBe(
+        templateOf('theme/theme-base.css'),
+      );
+      await expect(run('mimi', { components: ['button'] }, fixed)).resolves.toBeDefined();
+    });
+
+    it('puerta H2: un componente modificado que no pediste también detiene el cambio del tema', async () => {
+      const { run, tree } = await initialized();
+      const installed = await run('mimi', { components: ['button'] }, tree);
+      makeOld(installed, [...BUTTON_FILES, ...THEME], ['button/button.ts']);
+      const before = snapshot(installed);
+      await expect(run('mimi', { components: ['card'] }, installed)).rejects.toThrow(
+        `  - button se quedaría en la ${OLD} (lo modificaste), pero el tema pasaría a la ${registry.version}.`,
+      );
+      expect(snapshot(installed)).toEqual(before);
+    });
+
+    it('puerta H2: con el tema modificado, un componente nuevo no se agrega junto a él', async () => {
+      const { run, tree } = await initialized();
+      makeOld(tree, THEME, ['theme/theme-base.css']);
+      await expect(run('mimi', { components: ['card'] }, tree)).rejects.toThrow(
+        'el tema se quedaría en la',
+      );
+    });
+
+    it('puerta H5: lo que ya está al día no sale en el plan como «se quedaría»', async () => {
+      const { run, tree } = await initialized();
+      const installed = await run('mimi', { components: ['pagination'] }, tree);
+      makeOld(
+        installed,
+        [...BUTTON_FILES, ...PAGINATION, ...THEME, 'utils/size.ts'],
+        ['utils/size.ts'],
+      );
+      const error = String(
+        await run('mimi', { components: ['pagination'] }, installed).catch((e) => e),
+      );
+      expect(error).toContain('  - button se quedaría');
+      // Input y Select están bloqueados por utils/size, pero ya al día: no se «quedan».
+      expect(error).not.toMatch(/ {2}- (input|select) se quedaría/);
+      // H1: la salida 1 con una utilidad es el mismo comando con --overwrite.
+      expect(error).toContain('  1. ng g mimi pagination --overwrite');
+    });
+
+    it('--partial: aplica lo posible, como hasta la 0.8.0, con un aviso explícito', async () => {
+      const { run, installed, warnings } = await stuck();
+      const result = await run('mimi', { components: ['pagination'], partial: true }, installed);
+      expect(result.readContent(`/${UI}/utils/size.ts`)).toBe(templateOf('utils/size.ts'));
+      expect(result.readContent(`/${UI}/pagination/pagination.ts`)).toBe(
+        oldContent('pagination/pagination.ts'),
+      );
+      expect(warnings()).toContain(
+        'Modo parcial (--partial): se aplicó lo posible y quedan piezas de versiones distintas. ' +
+          'El proyecto puede no compilar hasta que adaptes lo que se quedó en su versión (los ' +
+          'avisos de arriba). Sin --partial, la CLI no habría cambiado nada.',
+      );
+    });
   });
 
   it('confirm sin instalar y button modificado: confirm no se agrega y se explica', async () => {
