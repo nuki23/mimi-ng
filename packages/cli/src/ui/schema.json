@@ -241,7 +241,12 @@
     "overwrite": {
       "type": "boolean",
       "default": false,
-      "description": "Reemplaza los archivos que ya existan con otro contenido."
+      "description": "Reemplaza los archivos que ya existan con otro contenido. Tu versión queda en .mimi/base/ (<archivo>.modificado), para comparar."
+    },
+    "partial": {
+      "type": "boolean",
+      "default": false,
+      "description": "Aplica lo posible aunque lo que modificaste deje piezas de versiones distintas (puede no compilar). Sin él, si la actualización no encaja entera, no cambia nada."
     },
     "name": {
       "type": "string",

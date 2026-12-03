@@ -57,6 +57,11 @@ export interface UiOptions {
   overwrite?: boolean;
   /** Nombre de la página (B.11-c), solo con un Block de tipo `page`: `--name admin-login`. */
   name?: string;
+  /**
+   * Aplica lo posible aunque un bloqueo deje piezas de versiones que no encajan (lo de hasta la
+   * 0.8.0), con aviso. Sin él, la actualización es transaccional: todo o nada.
+   */
+  partial?: boolean;
 }
 
 const namesOf = (type: 'component' | 'block') =>
@@ -145,6 +150,9 @@ export function ui(options: UiOptions): Rule {
         overwrite: options.overwrite ?? false,
         version: registry.version,
         report,
+        transactional: options.partial
+          ? undefined
+          : { command: `ng g mimi ${plan.requested.join(' ')}` },
       }),
       updateMimiConfig(plan, report),
       // M.8: los @import, los @source y los paquetes, solo de lo que se escribió (antes se
@@ -152,7 +160,7 @@ export function ui(options: UiOptions): Rule {
       updateGlobalCss(plan, report),
       addFolderSources(plan, report),
       addPackages(plan, report),
-      summary(plan, report),
+      summary(plan, report, options),
     ]);
   };
 }
@@ -771,7 +779,7 @@ function blocksUsingUpdated(
 const blockClassName = (item: string) =>
   item.replace(/(^|-)([a-z0-9])/g, (_, _dash, c: string) => c.toUpperCase());
 
-function summary(plan: Plan, report: FileReport): Rule {
+function summary(plan: Plan, report: FileReport, options: UiOptions): Rule {
   return (tree, context) => {
     const log = context.logger;
     const path = (file: string) =>
@@ -822,7 +830,19 @@ function summary(plan: Plan, report: FileReport): Rule {
     )) {
       log.warn(message);
     }
-    for (const message of staleCopyMessages(report, itemOf, registry.version)) log.warn(message);
+    const stale = staleCopyMessages(report, itemOf, registry.version);
+    for (const message of stale) log.warn(message);
+    if (options.partial && stale.length > 0) {
+      log.warn(
+        'Modo parcial (--partial): se aplicó lo posible y quedan piezas de versiones distintas. ' +
+          'El proyecto puede no compilar hasta que adaptes lo que se quedó en su versión (los ' +
+          'avisos de arriba). Sin --partial, la CLI no habría cambiado nada.',
+      );
+    }
+    if (report.saved.length > 0) {
+      log.info('Tu versión de lo que reemplazó --overwrite, para comparar:');
+      for (const file of report.saved) log.info(`  ${file}`);
+    }
     // P5: al actualizar, los nombres viejos en el CSS y las plantillas del usuario (solo avisa).
     // También en la carpeta de los componentes: lo que se actualizó ya lleva los nombres nuevos, y
     // una copia que no se pudo actualizar (la modificaste) es justo la que hay que revisar.

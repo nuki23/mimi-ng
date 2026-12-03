@@ -1,5 +1,6 @@
 import {
   type Rule,
+  SchematicsException,
   type Tree,
   apply,
   chain,
@@ -58,6 +59,52 @@ export interface FileReport {
   skipped: string[];
   /** Ítems que no se escribieron (ninguno de sus archivos), con el motivo. */
   blocked: BlockedItem[];
+  /** Con `--overwrite`, dónde quedó la versión del usuario de cada archivo reemplazado. */
+  saved: string[];
+}
+
+/** Un ítem que quedaría viejo junto a algo suyo actualizado (actualización transaccional). */
+export interface TransactionConflict extends BlockedItem {
+  /** Lo que usa y sí se actualizaría. */
+  uses: string[];
+}
+
+/**
+ * El plan que no se aplicó, con las salidas (actualización transaccional, 02/12/2026): qué se
+ * quedaría en la versión vieja, junto a qué, qué se actualizaría y cómo seguir.
+ */
+export function transactionMessage(
+  conflicts: readonly TransactionConflict[],
+  updates: readonly string[],
+  version: string,
+  command: string,
+): string {
+  const list = (names: readonly string[]) =>
+    names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} y ${names.at(-1)}`;
+  const label = (item: string) => (item === 'theme' ? 'el tema' : item);
+  const modified = [...new Set(conflicts.map((c) => (c.files.length ? c.item : c.dependency!)))];
+  const lines = conflicts.map((c) => {
+    const why = c.files.length ? 'lo modificaste' : `necesita ${c.dependency}, que modificaste`;
+    return (
+      `  - ${label(c.item)} se quedaría en la ${c.from ?? 'versión anterior'} (${why}), pero ` +
+      `${list(c.uses.map(label))} ${c.uses.length === 1 ? 'pasaría' : 'pasarían'} a la ${version}.`
+    );
+  });
+  return [
+    `No se cambió nada: actualizar ahora dejaría tu proyecto con piezas de versiones que no ` +
+      `encajan, y podría no compilar.`,
+    ...lines,
+    `Si sigues, se actualizarían: ${updates.length ? list(updates.map(label)) : 'nada más'}.`,
+    'Salidas:',
+    `  1. ng g mimi ${modified.join(' ')} --overwrite: reemplaza tu copia por la ${version}; tu ` +
+      `versión queda en ${BASE_DIR}/ (<archivo>.modificado) para comparar y volver a aplicar tus ` +
+      `cambios. Después, vuelve a ejecutar: ${command}`,
+    `  2. Adapta tu copia a mano a la ${version} (compara ${BASE_DIR}/ con la versión nueva y lee ` +
+      `el CHANGELOG) y vuelve a ejecutar.`,
+    `  3. ${command} --partial: aplica lo posible, como hasta la 0.8.0; lo que modificaste se ` +
+      'queda en su versión y el proyecto puede no compilar hasta que lo adaptes.',
+    `Para ver el plan sin cambiar nada: ${command} --dry-run.`,
+  ].join('\n');
 }
 
 /**
@@ -88,6 +135,7 @@ export const emptyReport = (): FileReport => ({
   unchanged: [],
   skipped: [],
   blocked: [],
+  saved: [],
 });
 
 /** ¿El reporte tiene cambios en archivos del proyecto? */
@@ -205,6 +253,13 @@ export function writeTemplates(options: {
    * ítem se decide solo (init, y las pruebas que lo llaman directo).
    */
   roots?: readonly string[];
+  /**
+   * Actualización transaccional (decidido por el usuario el 02/12/2026): si un ítem bloqueado se
+   * quedaría en su versión mientras algo que usa se actualiza (piezas de versiones que no
+   * encajan), no escribe nada y lanza el plan con las salidas. Sin él (init, y `--partial`),
+   * aplica lo posible, como hasta la 0.8.0.
+   */
+  transactional?: { command: string };
 }): Rule {
   const items = [...new Set(options.items)];
   const implicit = new Set(options.implicit ?? []);
@@ -285,6 +340,7 @@ export function writeTemplates(options: {
 
     // Bloqueados por un cambio propio y, después, por una dependencia bloqueada.
     const blocked = new Map<string, BlockedItem>();
+    const installedItem = (item: string) => states.get(item)!.some((s) => s.state !== 'new');
     if (!options.overwrite) {
       for (const item of items) {
         const modified = states.get(item)!.filter((s) => s.state === 'modifiedOld');
@@ -320,7 +376,6 @@ export function writeTemplates(options: {
       // Lo que sí se escribe: las raíces no bloqueadas y lo que ya estaba y no está bloqueado (se
       // actualiza). Todo lo que necesite alguno de ellos se agrega, aunque también lo pida algo
       // bloqueado (revisor, H1: Data Table actualizado necesita Sheet, nuevo en la 0.9.0).
-      const installedItem = (item: string) => states.get(item)!.some((s) => s.state !== 'new');
       const kept = [
         ...roots.filter((root) => !blocked.has(root)),
         ...items.filter((item) => !blocked.has(item) && installedItem(item)),
@@ -332,6 +387,38 @@ export function writeTemplates(options: {
         const neededBy = roots.find((root) => resolveItems(root).includes(item));
         if (neededBy)
           blocked.set(item, { item, files: [], neededBy, installed: false, from: null });
+      }
+    }
+
+    // Transaccional: ¿algún ítem bloqueado quedaría viejo junto a algo suyo actualizado?
+    if (options.transactional && blocked.size > 0) {
+      const willChange = (item: string) =>
+        !blocked.has(item) &&
+        states
+          .get(item)!
+          .some((s) => s.state === 'old' || (s.state === 'new' && installedItem(item)));
+      const typeOf = (item: string) => registry.items[item]?.type;
+      const conflicts: TransactionConflict[] = [];
+      for (const b of blocked.values()) {
+        // Un Block es una pantalla del usuario: modificarlo es lo normal (B.1-b) y sus
+        // componentes se actualizan igual, con su aviso. Lo que no se agrega, no queda viejo.
+        if (!b.installed || b.neededBy || typeOf(b.item) === 'block') continue;
+        const uses =
+          typeOf(b.item) === 'theme'
+            ? items.filter((i) => typeOf(i) === 'component' && willChange(i))
+            : resolveItems(b.item).filter(
+                (dep) => dep !== b.item && items.includes(dep) && willChange(dep),
+              );
+        if (typeOf(b.item) === 'component' && items.includes('theme') && willChange('theme')) {
+          if (!uses.includes('theme')) uses.push('theme');
+        }
+        if (uses.length > 0) conflicts.push({ ...b, uses });
+      }
+      if (conflicts.length > 0) {
+        const updates = items.filter((i) => !blocked.has(i) && willChange(i));
+        throw new SchematicsException(
+          transactionMessage(conflicts, updates, options.version, options.transactional.command),
+        );
       }
     }
 
@@ -387,6 +474,13 @@ export function writeTemplates(options: {
           case 'modified':
             // Un cambio sobre la versión actual de un ítem implícito se respeta siempre.
             if (options.overwrite && !(implicit.has(item) && state === 'modified')) {
+              // Tu versión queda junto a la base, para comparar (`<archivo>.modificado`; sin la
+              // extensión de código, ni TypeScript ni Tailwind la leen).
+              const mine = `${basePathOf(file)}.modificado`;
+              const yours = tree.readText(target);
+              if (tree.exists(mine)) tree.overwrite(mine, yours);
+              else tree.create(mine, yours);
+              options.report.saved.push(mine);
               tree.overwrite(target, content);
               options.report.overwritten.push(file);
               writeBase(file, content);

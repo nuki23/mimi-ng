@@ -21,6 +21,16 @@ describe('InstallationPage', () => {
     return { el, commands };
   }
 
+  it('actualización transaccional (02/12/2026): explica las salidas y --dry-run', async () => {
+    const { el } = await setup();
+    const item = el.querySelector('[data-test="transactional"]')!.textContent!.replace(/\s+/g, ' ');
+    expect(item).toContain('no cambia nada');
+    expect(item).toContain('--overwrite');
+    expect(item).toContain('--partial');
+    expect(el.textContent).toContain('--dry-run');
+    expect(el.textContent).toContain('.modificado');
+  });
+
   it('sigue el recorrido real de la CLI', async () => {
     const { el } = await setup();
     expect(Array.from(el.querySelectorAll('h2[id]')).map((h) => h.id)).toEqual([
