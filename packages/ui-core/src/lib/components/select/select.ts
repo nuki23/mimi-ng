@@ -244,13 +244,13 @@ const CHEVRON_WITH_CLEAR_CLASSES = cn(
 );
 
 const PANEL_CLASSES =
-  'w-full max-w-[calc(100vw_-_16px)] overflow-hidden rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))] border border-border bg-[color:var(--mimi-select-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-shadow-popover))] outline-none';
+  'w-full max-w-[calc(100vw_-_16px)] overflow-hidden rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-select-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-shadow-popover))] outline-none';
 
 /** La barra del buscador; en la hoja, sin el borde de abajo y como un campo (R.34). */
 const SEARCH_BAR_CLASSES =
-  'flex h-10 shrink-0 items-center gap-2 border-b border-border px-3 text-muted-foreground';
+  'flex h-10 shrink-0 items-center gap-2 border-b-[length:var(--mimi-border-width,1px)] border-border px-3 text-muted-foreground';
 const SHEET_SEARCH_BAR_CLASSES =
-  'mx-3 mb-2 flex h-11 shrink-0 items-center gap-2 rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))] border border-[color:var(--mimi-select-border,var(--mimi-input-border,var(--mimi-input)))] px-3 text-muted-foreground focus-within:border-ring';
+  'mx-3 mb-2 flex h-11 shrink-0 items-center gap-2 rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-select-border,var(--mimi-input-border,var(--mimi-input)))] px-3 text-muted-foreground focus-within:border-ring';
 /** En la hoja, la lista ocupa lo que quede y cada opción mide 44 px (objetivo táctil). */
 const SHEET_LIST_CLASSES = 'max-h-none min-h-0 flex-1 px-2 pb-2';
 const SHEET_OPTION_CLASSES = cn(OPTION_CLASSES, 'h-11');

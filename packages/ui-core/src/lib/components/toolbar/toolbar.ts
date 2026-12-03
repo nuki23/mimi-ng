@@ -47,7 +47,7 @@ export type MimiToolbarItemKind = 'tool' | 'toggle' | 'action';
 
 const toolbarVariants = cva(
   [
-    'inline-flex items-center gap-[6px] rounded-full border p-[6px] font-sans',
+    'inline-flex items-center gap-[6px] rounded-full border-[length:var(--mimi-border-width,1px)] p-[6px] font-sans',
     'border-[color:var(--mimi-toolbar-border,var(--mimi-glass-border))] bg-[color:var(--mimi-toolbar-bg,var(--mimi-glass))]',
     'backdrop-blur-[var(--mimi-toolbar-blur,var(--mimi-glass-blur))] backdrop-saturate-[1.4]',
     'shadow-[shadow:var(--mimi-toolbar-shadow,var(--mimi-shadow-popover))]',
@@ -68,9 +68,9 @@ const ITEM_CLASSES = cn(
   'motion-reduce:[transition:background-color_.2s_ease,color_.2s_ease]',
   // Hover: anillo de 2px (`ring` al 60 %). Herramienta activa: disco y anillo doble. El diseño
   // usa `info`; Mimi, el anillo de la marca (decidido por el usuario, 12/11/2026).
-  'not-aria-disabled:not-data-[state=active]:hover:shadow-[0_0_0_2px_color-mix(in_oklch,var(--mimi-toolbar-ring,var(--mimi-ring))_60%,transparent)]',
+  'not-aria-disabled:not-data-[state=active]:hover:shadow-[shadow:var(--mimi-toolbar-hover-shadow,0_0_0_2px_color-mix(in_oklch,var(--mimi-toolbar-ring,var(--mimi-ring))_60%,transparent))]',
   'data-[state=active]:bg-[color:var(--mimi-toolbar-active-bg,var(--mimi-primary))] data-[state=active]:text-[color:var(--mimi-toolbar-active-fg,var(--mimi-primary-foreground))]',
-  'data-[state=active]:shadow-[0_0_0_2px_var(--mimi-background),0_0_0_4px_var(--mimi-toolbar-ring,var(--mimi-ring))]',
+  'data-[state=active]:shadow-[shadow:var(--mimi-toolbar-active-shadow,0_0_0_2px_var(--mimi-background),0_0_0_4px_var(--mimi-toolbar-ring,var(--mimi-ring)))]',
   'data-[state=pressed]:bg-[color:var(--mimi-toolbar-pressed-bg,var(--mimi-accent))]',
   // 0,9 (con movimiento reducido, 1): la escala pequeña del tema.
   'not-aria-disabled:active:scale-(--mimi-press-scale-sm)',
@@ -83,7 +83,7 @@ const ITEM_CLASSES = cn(
 );
 
 const COUNT_CLASSES =
-  'pointer-events-none absolute -top-[3px] -end-[3px] inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-[5px] text-[0.65625rem] font-bold text-primary-foreground shadow-[0_0_0_2px_var(--mimi-background)]';
+  'pointer-events-none absolute -top-[3px] -end-[3px] inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-[5px] text-[0.65625rem] font-bold text-primary-foreground shadow-[shadow:var(--mimi-toolbar-count-shadow,0_0_0_2px_var(--mimi-background))]';
 
 /**
  * Un botón de la toolbar: `<button mimiToolbarItem="negrita" kind="toggle" aria-label="Negrita">`.

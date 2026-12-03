@@ -1,4 +1,6 @@
-<header class="flex flex-col gap-1 border-b px-4 pt-5 pb-3.5 md:px-10 md:pt-7 md:pb-5">
+<header
+  class="flex flex-col gap-1 border-b-[length:var(--mimi-border-width,1px)] px-4 pt-5 pb-3.5 md:px-10 md:pt-7 md:pb-5"
+>
   <h1 class="text-2xl font-extrabold tracking-[-0.025em] md:text-[1.75rem]">Settings</h1>
   <p class="text-sm text-muted-foreground">Manage your profile, notifications and security.</p>
 </header>
@@ -122,11 +124,11 @@
               <label [attr.for]="id + '-username'" class="text-sm font-medium">Username</label>
               <!-- Prefijo fijo con los colores de Input (no hay un grupo de input con prefijo). -->
               <div
-                class="flex h-[var(--mimi-control-height,2.5rem)] items-center overflow-hidden rounded-[var(--mimi-radius)] border border-input bg-input-background mimi-transition focus-within:border-ring focus-within:ring-3 focus-within:ring-ring-soft has-[[aria-invalid=true]]:border-destructive"
+                class="flex h-[var(--mimi-control-height,2.5rem)] items-center overflow-hidden rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-input bg-input-background mimi-transition focus-within:border-ring focus-within:ring-[length:var(--mimi-focus-ring-width,3px)] focus-within:ring-ring-soft has-[[aria-invalid=true]]:border-destructive"
               >
                 <span
                   aria-hidden="true"
-                  class="flex h-full items-center border-e border-input bg-muted px-2.5 text-[0.8125rem] text-muted-foreground"
+                  class="flex h-full items-center border-e-[length:var(--mimi-border-width,1px)] border-input bg-muted px-2.5 text-[0.8125rem] text-muted-foreground"
                   >example.com/</span
                 >
                 <input
@@ -163,7 +165,9 @@
         <h2 class="px-5 pt-5 pb-2 text-base font-bold">Preferences</h2>
         @for (row of profileSwitches; track row.key) {
           <!-- Una fila con interruptor: el título lo nombra y la descripción lo describe. -->
-          <div class="flex items-center justify-between gap-4 border-t px-5 py-3.5">
+          <div
+            class="flex items-center justify-between gap-4 border-t-[length:var(--mimi-border-width,1px)] px-5 py-3.5"
+          >
             <span class="flex flex-col leading-[1.4]">
               <label [attr.for]="id + '-' + row.key" class="cursor-pointer text-sm font-medium">{{
                 row.label
@@ -215,7 +219,9 @@
             <h2 class="text-base font-bold">{{ group.title }}</h2>
           </div>
           @for (row of group.rows; track row.key) {
-            <div class="flex items-center justify-between gap-4 border-t px-5 py-3.5">
+            <div
+              class="flex items-center justify-between gap-4 border-t-[length:var(--mimi-border-width,1px)] px-5 py-3.5"
+            >
               <span class="flex flex-col leading-[1.4]">
                 <label [attr.for]="id + '-' + row.key" class="cursor-pointer text-sm font-medium">{{
                   row.label
@@ -316,7 +322,7 @@
 
       <section
         [attr.aria-labelledby]="id + '-danger'"
-        class="flex flex-wrap items-center justify-between gap-4 rounded-card border border-[color:color-mix(in_oklab,var(--mimi-destructive)_40%,var(--mimi-border))] bg-destructive-soft p-5"
+        class="flex flex-wrap items-center justify-between gap-4 rounded-card border-[length:var(--mimi-border-width,1px)] border-[color:color-mix(in_oklab,var(--mimi-destructive)_40%,var(--mimi-border))] bg-destructive-soft p-5"
       >
         <div class="flex flex-col gap-0.5 text-destructive-soft-foreground">
           <h2 [id]="id + '-danger'" class="text-base font-bold">Delete account</h2>
@@ -396,7 +402,7 @@
 <div role="status" class="contents">
   @if (changed()) {
     <div
-      class="sticky bottom-0 flex items-center justify-between gap-3 border-t border-glass-border bg-glass px-5 py-3 backdrop-blur-glass [@media(prefers-reduced-transparency:reduce)]:bg-background"
+      class="sticky bottom-0 flex items-center justify-between gap-3 border-t-[length:var(--mimi-border-width,1px)] border-glass-border bg-glass px-5 py-3 backdrop-blur-glass [@media(prefers-reduced-transparency:reduce)]:bg-background"
     >
       <span class="text-[0.84375rem] font-medium">You have unsaved changes</span>
       <div class="flex gap-2">

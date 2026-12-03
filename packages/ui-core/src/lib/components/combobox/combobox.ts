@@ -139,7 +139,7 @@ const INPUT_MODE_CLASSES = {
 } as const;
 
 const PANEL_CLASSES =
-  'w-full overflow-hidden rounded-[var(--mimi-combobox-radius,var(--mimi-radius,0.75rem))] border border-border bg-[color:var(--mimi-combobox-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-shadow-popover))] outline-none';
+  'w-full overflow-hidden rounded-[var(--mimi-combobox-radius,var(--mimi-radius,0.75rem))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-combobox-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-shadow-popover))] outline-none';
 
 const LIST_CLASSES = 'max-h-[var(--mimi-combobox-menu-max-height,228px)]';
 

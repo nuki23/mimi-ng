@@ -205,8 +205,16 @@ const containerVariants = cva('relative font-sans', {
     orientation: { horizontal: '', vertical: 'self-start' },
   },
   compoundVariants: [
-    { variant: 'underline', orientation: 'horizontal', class: 'border-b' },
-    { variant: 'underline', orientation: 'vertical', class: 'border-s' },
+    {
+      variant: 'underline',
+      orientation: 'horizontal',
+      class: 'border-b-[length:var(--mimi-border-width,1px)]',
+    },
+    {
+      variant: 'underline',
+      orientation: 'vertical',
+      class: 'border-s-[length:var(--mimi-border-width,1px)]',
+    },
     { variant: 'pill', orientation: 'horizontal', class: 'max-w-[520px]' },
   ],
   defaultVariants: { variant: 'underline', orientation: 'horizontal' },

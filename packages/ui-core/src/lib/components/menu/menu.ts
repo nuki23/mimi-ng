@@ -90,7 +90,7 @@ export class MimiMenuOutlet {
  * @internal No está en el índice; no forma parte de la API de Mimi.
  */
 export const MIMI_MENU_PANEL_CLASSES =
-  'flex flex-col p-1 outline-none rounded-[var(--mimi-menu-radius,var(--mimi-radius))] border border-[color:var(--mimi-menu-border,var(--mimi-border))] bg-[color:var(--mimi-menu-bg,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-menu-shadow,var(--mimi-shadow-popover))]';
+  'flex flex-col p-1 outline-none rounded-[var(--mimi-menu-radius,var(--mimi-radius))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-menu-border,var(--mimi-border))] bg-[color:var(--mimi-menu-bg,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-menu-shadow,var(--mimi-shadow-popover))]';
 
 /**
  * Uso interno de Dropdown Menu y Context Menu (no está en los Imports): el `ngMenu` raíz con el
@@ -286,7 +286,7 @@ const MENU_ITEM_BASE = [
   // del fondo suave (1,1:1 a 1,2:1 frente al panel; WCAG 1.4.11 y 2.4.7 piden 3:1). Los ítems
   // reciben el foco (foco itinerante): `focus-visible`, y `data-nav="keyboard"` del panel para que
   // no salga al pasar el ratón después de usar el teclado.
-  'in-data-[nav=keyboard]:focus-visible:shadow-[shadow:inset_0_0_0_2px_var(--mimi-ring)]',
+  'in-data-[nav=keyboard]:focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]',
 ];
 
 /**

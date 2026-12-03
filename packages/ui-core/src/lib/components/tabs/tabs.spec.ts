@@ -315,7 +315,8 @@ describe('MimiTabs', { timeout: 20_000 }, () => {
 
   it('variantes: clases del diseño y tokens; class y panelClass ganan; cambio en caliente', async () => {
     const { fixture, h, host, list, tab, indicator, visible } = await setup();
-    for (const cls of ['border-b', 'border-border']) expect(list().classList).toContain(cls);
+    for (const cls of ['border-b-[length:var(--mimi-border-width,1px)]', 'border-border'])
+      expect(list().classList).toContain(cls);
     for (const cls of [
       'h-[var(--mimi-tabs-h-u,var(--mimi-tabs-height,44px))]',
       'text-[length:var(--mimi-size-text,0.875rem)]',
@@ -368,7 +369,9 @@ describe('MimiTabs', { timeout: 20_000 }, () => {
   it('el panel y la fila muestran el anillo de foco (sin outline-none, que lo anula)', async () => {
     const { visible, tablist } = await setup();
     for (const node of [visible()[0], tablist()]) {
-      expect(node.classList).toContain('focus-visible:outline-2');
+      expect(node.classList).toContain(
+        'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)]',
+      );
       expect(node.classList).not.toContain('outline-none');
     }
   });
@@ -414,7 +417,9 @@ describe('MimiTabs', { timeout: 20_000 }, () => {
     ]);
     await settle(fixture);
     expect(tablist().getAttribute('tabindex')).toBe('0');
-    expect(tablist().classList).toContain('focus-visible:outline-2');
+    expect(tablist().classList).toContain(
+      'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)]',
+    );
   });
 
   it('pestañas reordenadas: el indicador sigue a la elegida', async () => {

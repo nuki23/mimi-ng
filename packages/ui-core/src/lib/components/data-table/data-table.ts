@@ -259,12 +259,12 @@ const HOST_CLASSES = cn(
   // P1: lo que la densidad suma (o resta) a la base del tamaño; la cabecera, la mitad.
   '[--mimi-table-density-shift:var(--mimi-table-density-compact,-4px)]',
   'data-[density=comfortable]:[--mimi-table-density-shift:var(--mimi-table-density-comfortable,8px)]',
-  'rounded-[var(--mimi-radius-card)] border border-border bg-[color:var(--mimi-table-bg,var(--mimi-card))]',
+  'rounded-[var(--mimi-radius-card)] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-table-bg,var(--mimi-card))]',
   'shadow-[shadow:var(--mimi-shadow-card)]',
 );
 
 const TOOLBAR_CLASSES =
-  'flex min-h-[var(--mimi-table-toolbar-height,56px)] flex-wrap items-center gap-2.5 border-b border-border py-2.5 ps-4 pe-3';
+  'flex min-h-[var(--mimi-table-toolbar-height,56px)] flex-wrap items-center gap-2.5 border-b-[length:var(--mimi-border-width,1px)] border-border py-2.5 ps-4 pe-3';
 
 /**
  * Celda y encabezado: los de la capa base (`mimiTd`, `mimiTh`; R.20), con el alto del tamaño
@@ -293,7 +293,7 @@ const EDGE_CLASSES = cn(
 const ICON_BUTTON_CLASSES = cn(
   'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border-0 bg-transparent text-muted-foreground',
   'mimi-transition hover:bg-accent hover:text-foreground',
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
 );
 
 const SKELETON_CLASSES =
@@ -336,24 +336,24 @@ const UI = {
     'relative mimi-touch size-[26px] [&_svg]:size-[15px] [&_svg]:transition-transform [&_svg]:duration-250 aria-expanded:[&_svg]:rotate-90 rtl:[&_svg]:-scale-x-100',
   ),
   clearAll: cn(
-    'h-9 cursor-pointer rounded-[var(--mimi-radius)] border border-border bg-card px-3.5 text-[0.84375rem] font-medium shadow-[shadow:var(--mimi-shadow-neutral)] mimi-transition hover:bg-accent',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'h-9 cursor-pointer rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.84375rem] font-medium shadow-[shadow:var(--mimi-shadow-neutral)] mimi-transition hover:bg-accent',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
   ),
   /** Teléfono: el botón de la barra que abre la hoja, su contador y las opciones de orden. */
   refine: cn(
-    'inline-flex h-11 min-w-0 shrink cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--mimi-radius)] border border-border bg-card px-3.5 text-[0.875rem] font-medium shadow-[shadow:var(--mimi-shadow-neutral)] mimi-transition hover:bg-accent [&_svg]:size-4 [&_svg]:shrink-0',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'inline-flex h-11 min-w-0 shrink cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.875rem] font-medium shadow-[shadow:var(--mimi-shadow-neutral)] mimi-transition hover:bg-accent [&_svg]:size-4 [&_svg]:shrink-0',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
   ),
   refineCount:
     'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground',
   option: cn(
-    'inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[var(--mimi-radius)] border border-border bg-card px-3.5 text-[0.875rem] font-medium mimi-transition hover:bg-accent [&_svg]:size-[14px]',
+    'inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.875rem] font-medium mimi-transition hover:bg-accent [&_svg]:size-[14px]',
     'aria-pressed:border-primary aria-pressed:bg-primary-subtle aria-pressed:text-primary',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
   ),
   showResults: cn(
     'h-11 flex-1 cursor-pointer rounded-[var(--mimi-radius)] border-0 bg-primary px-4 text-[0.875rem] font-semibold text-primary-foreground mimi-transition hover:opacity-90',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
   ),
   /** El detalle de una fila en «stack»: pegado debajo de su tarjeta. */
   detailRowStacked: cn(
@@ -554,7 +554,7 @@ interface ColumnView<T> {
               <button
                 type="button"
                 data-slot="clear-filters"
-                class="h-[26px] cursor-pointer rounded-full px-2 text-[0.78125rem] font-medium text-muted-foreground underline underline-offset-[3px] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                class="h-[26px] cursor-pointer rounded-full px-2 text-[0.78125rem] font-medium text-muted-foreground underline underline-offset-[3px] hover:text-foreground focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
                 (click)="clearFilters()"
               >
                 {{ texts.clearFilters }}
@@ -612,7 +612,7 @@ interface ColumnView<T> {
 
     <div
       data-slot="scroll"
-      class="overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      class="overflow-x-auto overscroll-x-contain focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:-outline-offset-2 focus-visible:outline-ring"
       role="region"
       tabindex="0"
       [attr.aria-label]="ariaLabel() || null"
@@ -866,7 +866,7 @@ interface ColumnView<T> {
                     [attr.role]="stacked() ? 'row' : null"
                   >
                     <td
-                      class="border-b border-border bg-[color:var(--mimi-table-expanded-bg,var(--mimi-muted))] p-0 max-sm:in-data-[mobile=stack]:block max-sm:in-data-[mobile=stack]:border-0"
+                      class="border-b-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-table-expanded-bg,var(--mimi-muted))] p-0 max-sm:in-data-[mobile=stack]:block max-sm:in-data-[mobile=stack]:border-0"
                       [attr.colspan]="colCount()"
                       [attr.role]="stacked() ? 'cell' : null"
                     >
@@ -887,7 +887,7 @@ interface ColumnView<T> {
             } @empty {
               <tr [attr.role]="stacked() ? 'row' : null">
                 <td
-                  class="border-b border-border p-0"
+                  class="border-b-[length:var(--mimi-border-width,1px)] border-border p-0"
                   [attr.colspan]="colCount()"
                   [attr.role]="stacked() ? 'cell' : null"
                 >
@@ -945,7 +945,7 @@ interface ColumnView<T> {
     @if (!loading() && count() > 0) {
       <div
         data-slot="footer"
-        class="flex flex-wrap items-center justify-between gap-3 border-t border-border py-3 ps-4 pe-3 text-[0.8125rem] text-muted-foreground tabular-nums"
+        class="flex flex-wrap items-center justify-between gap-3 border-t-[length:var(--mimi-border-width,1px)] border-border py-3 ps-4 pe-3 text-[0.8125rem] text-muted-foreground tabular-nums"
       >
         <span data-slot="range">{{ rangeText() }}</span>
         <!-- En el teléfono, compacta: sin «filas por página». Pequeña en el pie (P4). -->

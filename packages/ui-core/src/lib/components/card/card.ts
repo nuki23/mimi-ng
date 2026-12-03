@@ -29,19 +29,19 @@ const PART_PADDING = cn(
 
 const SURFACE = {
   outline:
-    'border-[length:var(--mimi-card-border-width,1px)] border-[color:var(--mimi-card-border,var(--mimi-border))] shadow-[shadow:var(--mimi-card-shadow,var(--mimi-shadow-card))]',
+    'border-[length:var(--mimi-card-border-width,var(--mimi-border-width,1px))] border-[color:var(--mimi-card-border,var(--mimi-border))] shadow-[shadow:var(--mimi-card-shadow,var(--mimi-shadow-card))]',
   elevated:
-    'border-[length:var(--mimi-card-border-width,1px)] border-transparent shadow-[shadow:var(--mimi-card-shadow-elevated,var(--mimi-shadow-popover))]',
-  flat: 'border-[length:var(--mimi-card-border-width,1px)] border-transparent bg-[color:var(--mimi-card-flat-bg,var(--mimi-muted))] shadow-none',
+    'border-[length:var(--mimi-card-border-width,var(--mimi-border-width,1px))] border-transparent shadow-[shadow:var(--mimi-card-shadow-elevated,var(--mimi-shadow-popover))]',
+  flat: 'border-[length:var(--mimi-card-border-width,var(--mimi-border-width,1px))] border-transparent bg-[color:var(--mimi-card-flat-bg,var(--mimi-muted))] shadow-none',
   ghost:
-    'border-[length:var(--mimi-card-border-width,1px)] border-transparent bg-transparent shadow-none',
+    'border-[length:var(--mimi-card-border-width,var(--mimi-border-width,1px))] border-transparent bg-transparent shadow-none',
 } as const;
 
 /** Tarjeta interactiva (un `<a>` o un `<button>` entero): hover, foco visible y clic. */
 const INTERACTIVE = cn(
   'cursor-pointer text-start no-underline mimi-transition',
   'hover:border-[color:var(--mimi-card-border-hover,var(--mimi-input-hover))] hover:shadow-[shadow:var(--mimi-card-shadow-hover,var(--mimi-shadow-neutral-hover))]',
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
   'active:scale-(--mimi-press-scale-sm)',
   'disabled:cursor-not-allowed disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:pointer-events-none aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
 );

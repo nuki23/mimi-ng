@@ -55,29 +55,33 @@ const SPECTRUM =
   'linear-gradient(to right, rgb(255 0 0), rgb(255 255 0), rgb(0 255 0), rgb(0 255 255), rgb(0 0 255), rgb(255 0 255), rgb(255 0 0))';
 
 const THUMB =
-  'pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[color:var(--mimi-color-picker-thumb-border,oklch(1_0_0))] shadow-[shadow:var(--mimi-color-picker-thumb-shadow,0_0_0_1px_oklch(0_0_0/.25),0_2px_4px_oklch(0_0_0/.3))]';
+  'pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-[length:calc(var(--mimi-border-width,1px)*2)] border-[color:var(--mimi-color-picker-thumb-border,oklch(1_0_0))] shadow-[shadow:var(--mimi-color-picker-thumb-shadow,0_0_0_1px_oklch(0_0_0/.25),0_2px_4px_oklch(0_0_0/.3))]';
 /** El foco del área y del tono: el contorno de los botones (separado 2px). */
 const SLIDER_FOCUS = buttonFocusStyles;
 const SWATCH_BASE = cn(
-  'size-full cursor-pointer border-0 shadow-[shadow:inset_0_0_0_1px_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))] mimi-transition hover:scale-[1.12] active:scale-(--mimi-press-scale-sm)',
+  'size-full cursor-pointer border-0 shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))] mimi-transition hover:scale-[1.12] active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
 );
 const SWATCH = {
   palette: cn(SWATCH_BASE, 'aspect-square rounded-full'),
   paletteOn: cn(
     SWATCH_BASE,
-    'aspect-square rounded-full shadow-[shadow:0_0_0_2px_var(--mimi-popover),0_0_0_4px_var(--mimi-foreground)]',
+    'aspect-square rounded-full shadow-[shadow:var(--mimi-color-picker-swatch-selected-shadow,0_0_0_2px_var(--mimi-popover),0_0_0_4px_var(--mimi-foreground))]',
   ),
   recent: cn(SWATCH_BASE, 'aspect-square rounded-[var(--mimi-radius-sm)]'),
   recentOn: cn(
     SWATCH_BASE,
-    'aspect-square rounded-[var(--mimi-radius-sm)] shadow-[shadow:0_0_0_2px_var(--mimi-popover),0_0_0_4px_var(--mimi-foreground)]',
+    'aspect-square rounded-[var(--mimi-radius-sm)] shadow-[shadow:var(--mimi-color-picker-swatch-selected-shadow,0_0_0_2px_var(--mimi-popover),0_0_0_4px_var(--mimi-foreground))]',
   ),
 } as const;
 const FORMAT_ITEM =
   'h-7 flex-1 cursor-pointer rounded-[calc(var(--mimi-radius-sm)-2px)] border-0 text-[0.71875rem] font-semibold mimi-transition';
 const FORMAT = {
-  on: cn(FORMAT_ITEM, 'bg-background text-foreground shadow-sm', buttonFocusStyles),
+  on: cn(
+    FORMAT_ITEM,
+    'bg-background text-foreground shadow-[shadow:var(--mimi-color-picker-format-shadow,0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1))]',
+    buttonFocusStyles,
+  ),
   off: cn(
     FORMAT_ITEM,
     'bg-transparent text-muted-foreground hover:text-foreground',
@@ -118,7 +122,7 @@ let nextId = 0;
       #area
       role="group"
       data-slot="area"
-      class="relative h-[var(--mimi-color-picker-area-height,150px)] cursor-crosshair touch-none rounded-[var(--mimi-color-picker-area-radius,var(--mimi-radius-sm))] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
+      class="relative h-[var(--mimi-color-picker-area-height,150px)] cursor-crosshair touch-none rounded-[var(--mimi-color-picker-area-radius,var(--mimi-radius-sm))] has-[:focus-visible]:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
       [style.background]="areaBackground()"
       [attr.aria-label]="texts.area"
       (pointerdown)="onAreaPointer($event, true)"
@@ -201,7 +205,7 @@ let nextId = 0;
       <span
         aria-hidden="true"
         data-slot="current"
-        class="size-7 shrink-0 rounded-full shadow-[shadow:inset_0_0_0_1px_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))]"
+        class="size-7 shrink-0 rounded-full shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))]"
         [style.background-color]="hex()"
       ></span>
     </div>
@@ -675,7 +679,7 @@ let nextInputId = 0;
         <span
           aria-hidden="true"
           data-slot="swatch"
-          class="size-5 shrink-0 rounded-full shadow-[shadow:inset_0_0_0_1px_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))]"
+          class="size-5 shrink-0 rounded-full shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))]"
           [style.background-color]="swatch()"
         ></span>
         <span

@@ -40,7 +40,7 @@ export interface MimiPaginationEvent {
 
 const paginationVariants = cva(
   [
-    'inline-flex max-w-full items-center rounded-full border font-sans text-foreground',
+    'inline-flex max-w-full items-center rounded-full border-[length:var(--mimi-border-width,1px)] font-sans text-foreground',
     'border-[color:var(--mimi-pagination-border,var(--mimi-glass-border))] bg-[color:var(--mimi-pagination-bg,var(--mimi-glass))]',
     'backdrop-blur-[var(--mimi-pagination-blur,var(--mimi-glass-blur))] backdrop-saturate-[1.4]',
   ],
@@ -71,7 +71,7 @@ const INPUT_CLASSES = cn(
   'rounded-full px-1 text-center font-semibold tabular-nums read-only:cursor-default',
   'hover:not-aria-invalid:border-input-hover',
   'aria-invalid:border-[color:var(--mimi-pagination-error,var(--mimi-destructive))] aria-invalid:focus-visible:border-[color:var(--mimi-pagination-error,var(--mimi-destructive))]',
-  'aria-invalid:ring-3 aria-invalid:ring-destructive-ring',
+  'aria-invalid:ring-[length:var(--mimi-focus-ring-width,3px)] aria-invalid:ring-destructive-ring',
 );
 
 const ERROR_CLASSES =

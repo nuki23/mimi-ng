@@ -171,7 +171,7 @@ function initials(name: string): string {
               <button
                 type="button"
                 data-slot="nav-item"
-                class="flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--mimi-radius-sm)] px-2.5 text-start text-sm font-medium mimi-transition hover:not-aria-[current=page]:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground md:min-h-9"
+                class="flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--mimi-radius-sm)] px-2.5 text-start text-sm font-medium mimi-transition hover:not-aria-[current=page]:bg-accent focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground md:min-h-9"
                 [attr.aria-current]="item.id === active() ? 'page' : null"
                 (click)="picked.emit(item.id)"
               >
@@ -187,7 +187,9 @@ function initials(name: string): string {
         </ul>
       </div>
     }
-    <div class="mt-auto flex items-center gap-2.5 border-t border-border px-2 pt-3">
+    <div
+      class="mt-auto flex items-center gap-2.5 border-t-[length:var(--mimi-border-width,1px)] border-border px-2 pt-3"
+    >
       <mimi-avatar size="sm">
         <mimi-avatar-fallback [label]="user().name">{{
           initials(user().name)

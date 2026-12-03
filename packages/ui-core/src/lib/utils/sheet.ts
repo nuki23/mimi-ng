@@ -626,7 +626,7 @@ export class MimiSheetFrame {
       'relative flex flex-col overflow-hidden font-sans text-popover-foreground outline-none',
       'bg-[color:var(--mimi-sheet-bg,var(--mimi-popover))]',
       side !== 'full' && [
-        'rounded-[var(--mimi-sheet-radius,var(--mimi-radius-card))] border border-[color:var(--mimi-sheet-border,var(--mimi-border))]',
+        'rounded-[var(--mimi-sheet-radius,var(--mimi-radius-card))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-sheet-border,var(--mimi-border))]',
         'shadow-[shadow:var(--mimi-sheet-shadow,var(--mimi-shadow-popover))]',
       ],
       side === 'bottom' && [

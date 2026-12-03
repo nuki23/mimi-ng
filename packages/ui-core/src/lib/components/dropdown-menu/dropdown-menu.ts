@@ -289,7 +289,8 @@ export class MimiDropdownMenu {
   host: {
     // Con el menú abierto, el contorno del foco de Button, aunque se haya abierto con el ratón
     // (como los campos con panel, 13/11/2026). Se suma a las clases del botón, no las reemplaza.
-    class: 'aria-expanded:outline-2 aria-expanded:outline-offset-2 aria-expanded:outline-ring',
+    class:
+      'aria-expanded:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] aria-expanded:outline-offset-2 aria-expanded:outline-ring',
     'aria-haspopup': 'menu',
     '[id]': 'id',
     '[attr.aria-expanded]': 'menu.open()',

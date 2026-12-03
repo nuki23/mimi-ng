@@ -349,7 +349,7 @@ const ICON = {
 const GROUP_LABEL_CLASSES =
   'px-2 pt-1.5 pb-1 text-[0.6875rem] font-semibold tracking-[.05em] text-muted-foreground uppercase';
 const CREATE_CLASSES =
-  'mt-[3px] border-t border-border text-primary data-[active=true]:bg-primary-subtle';
+  'mt-[3px] border-t-[length:var(--mimi-border-width,1px)] border-border text-primary data-[active=true]:bg-primary-subtle';
 /**
  * La opción activa con el teclado (22/11/2026): un anillo interior con el color del foco, además
  * del fondo suave (que solo da 1,1:1 a 1,2:1 frente al panel; WCAG 1.4.11 y 2.4.7 piden 3:1). Solo
@@ -357,9 +357,9 @@ const CREATE_CLASSES =
  * sigue siendo solo el fondo.
  */
 export const MIMI_ACTIVE_RING_CLASSES =
-  'in-data-[nav=keyboard]:data-[active=true]:shadow-[shadow:inset_0_0_0_2px_var(--mimi-ring)]';
+  'in-data-[nav=keyboard]:data-[active=true]:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]';
 const BOX_CLASSES =
-  'inline-flex size-4 shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] border border-input text-primary-foreground [&_svg]:size-3';
+  'inline-flex size-4 shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)] border-input text-primary-foreground [&_svg]:size-3';
 const BOX_CHECKED_CLASSES = cn(BOX_CLASSES, 'border-primary bg-primary');
 const SKELETON_CLASSES =
   'h-[26px] rounded-[var(--mimi-radius-sm)] bg-muted animate-mimi-pulse motion-reduce:animate-none';

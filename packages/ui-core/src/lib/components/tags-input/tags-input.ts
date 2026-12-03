@@ -185,7 +185,7 @@ export class MimiTagsInput implements FormValueControl<string[]>, MimiFieldContr
    * al menos 3:1 con el fondo de solo lectura, en claro y oscuro.
    */
   protected readonly readonlyChipClasses =
-    'border border-[color:var(--mimi-tags-input-chip-readonly-border,var(--mimi-muted-foreground))] bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]';
+    'border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-tags-input-chip-readonly-border,var(--mimi-muted-foreground))] bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]';
   protected readonly controlId = computed(() => this.id() || this.baseId);
   protected readonly messageId = `${this.baseId}-message`;
   protected readonly countId = `${this.baseId}-count`;

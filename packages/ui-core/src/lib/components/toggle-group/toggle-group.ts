@@ -52,7 +52,7 @@ const groupVariants = cva(
     'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
     // Error del formulario: un filo de 1px como el borde de Input (el grupo
     // no tiene borde; Switch hace lo mismo).
-    'data-invalid:ring-1 data-invalid:ring-[color:var(--mimi-input-error,var(--mimi-destructive))]',
+    'data-invalid:ring-[length:var(--mimi-border-width,1px)] data-invalid:ring-[color:var(--mimi-input-error,var(--mimi-destructive))]',
   ],
   {
     variants: {
@@ -108,7 +108,7 @@ const ITEM_CLASSES = cn(
   // La opción no elegida, además, un fondo suave (13/11/2026); la elegida ya tiene el indicador.
   'enabled:not-in-data-readonly:data-[state=off]:hover:bg-[color:color-mix(in_oklab,var(--mimi-foreground)_6%,transparent)]',
   // Clic: se hunde poco y le crece el halo, como Button (utils/field-styles, profundidad B).
-  'enabled:not-in-data-readonly:active:scale-(--mimi-press-scale-sm) enabled:not-in-data-readonly:active:ring-3 enabled:not-in-data-readonly:active:ring-ring-soft',
+  'enabled:not-in-data-readonly:active:scale-(--mimi-press-scale-sm) enabled:not-in-data-readonly:active:ring-[length:var(--mimi-focus-ring-width,3px)] enabled:not-in-data-readonly:active:ring-ring-soft',
   'disabled:cursor-not-allowed in-data-readonly:cursor-default',
   buttonFocusStyles,
 );

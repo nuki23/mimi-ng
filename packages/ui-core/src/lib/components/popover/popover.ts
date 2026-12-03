@@ -250,7 +250,7 @@ export class MimiPopover {
   protected readonly panelClasses = computed(() =>
     cn(
       'relative flex w-[var(--mimi-popover-w,300px)] max-w-[calc(100vw_-_16px)] flex-col gap-3 outline-none',
-      'rounded-[var(--mimi-popover-radius,var(--mimi-radius))] border border-[color:var(--mimi-popover-border,var(--mimi-border))]',
+      'rounded-[var(--mimi-popover-radius,var(--mimi-radius))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-popover-border,var(--mimi-border))]',
       'bg-[color:var(--mimi-popover-bg,var(--mimi-popover))] text-popover-foreground',
       'p-[var(--mimi-popover-padding,16px)] shadow-[shadow:var(--mimi-popover-shadow,var(--mimi-shadow-popover))]',
       this.userClass(),
@@ -267,7 +267,7 @@ export class MimiPopover {
   );
 
   protected readonly arrowClasses = cn(
-    'pointer-events-none absolute size-[var(--mimi-popover-arrow,10px)] rounded-tl-[2px] border-t border-l',
+    'pointer-events-none absolute size-[var(--mimi-popover-arrow,10px)] rounded-tl-[2px] border-t-[length:var(--mimi-border-width,1px)] border-l-[length:var(--mimi-border-width,1px)]',
     'border-[color:var(--mimi-popover-border,var(--mimi-border))] bg-[color:var(--mimi-popover-bg,var(--mimi-popover))]',
     'data-[side=bottom]:top-[calc(var(--mimi-popover-arrow,10px)/-2_-_1px)] data-[side=bottom]:left-[var(--mimi-popover-arrow-offset,50%)] data-[side=bottom]:-translate-x-1/2 data-[side=bottom]:rotate-45',
     'data-[side=top]:bottom-[calc(var(--mimi-popover-arrow,10px)/-2_-_1px)] data-[side=top]:left-[var(--mimi-popover-arrow-offset,50%)] data-[side=top]:-translate-x-1/2 data-[side=top]:rotate-[225deg]',

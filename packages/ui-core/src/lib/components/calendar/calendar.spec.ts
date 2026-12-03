@@ -147,7 +147,7 @@ describe('MimiCalendar', { timeout: 20_000 }, () => {
     const today = cell('2026-09-15');
     expect(today.getAttribute('aria-current')).toBe('date');
     expect(today.className).toContain(
-      'shadow-[shadow:inset_0_0_0_1px_var(--mimi-calendar-today-ring,var(--mimi-border))]',
+      'shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-calendar-today-ring,var(--mimi-border))]',
     );
     const weekend = cell('2026-09-26');
     expect(weekend.getAttribute('aria-disabled')).toBe('true');

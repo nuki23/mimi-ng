@@ -61,7 +61,7 @@ const ICON = {
 } as const;
 
 const NAV_CLASSES = cn(
-  'relative mimi-touch inline-flex size-[var(--mimi-calendar-nav,30px)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border border-border bg-transparent text-foreground [&_svg]:size-4',
+  'relative mimi-touch inline-flex size-[var(--mimi-calendar-nav,30px)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)] border-border bg-transparent text-foreground [&_svg]:size-4',
   'mimi-transition hover:bg-accent active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
 );
@@ -100,7 +100,7 @@ const CELL = {
   ),
 } as const;
 const TODAY_CLASSES =
-  'font-semibold shadow-[shadow:inset_0_0_0_1px_var(--mimi-calendar-today-ring,var(--mimi-border))]';
+  'font-semibold shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-calendar-today-ring,var(--mimi-border))]';
 const BAND = {
   none: 'flex justify-center',
   middle:
@@ -111,7 +111,7 @@ const BAND = {
   both: 'flex justify-center',
 } as const;
 const PICK_BASE = cn(
-  'h-11 cursor-pointer rounded-[var(--mimi-radius-sm)] border-0 text-sm tabular-nums mimi-transition hover:shadow-[shadow:inset_0_0_0_1px_var(--mimi-border)] active:scale-(--mimi-press-scale)',
+  'h-11 cursor-pointer rounded-[var(--mimi-radius-sm)] border-0 text-sm tabular-nums mimi-transition hover:shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-border)] active:scale-(--mimi-press-scale)',
   buttonFocusStyles,
 );
 const PICK = {
@@ -281,14 +281,17 @@ const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase() + text.s
     }
 
     <!-- El pie, en los dos modos (desde el 23/11/2026: Date Picker y Date Range, el mismo pie). -->
-    <div data-slot="footer" class="flex items-center justify-between border-t border-border pt-2">
+    <div
+      data-slot="footer"
+      class="flex items-center justify-between border-t-[length:var(--mimi-border-width,1px)] border-border pt-2"
+    >
       <span class="flex items-center gap-1.5 text-xs text-muted-foreground">
         <span aria-hidden="true" class="size-1 rounded-full bg-current"></span>{{ texts.today }}
       </span>
       <button
         type="button"
         data-slot="go-today"
-        class="h-7 cursor-pointer rounded-[var(--mimi-radius-sm)] border border-border bg-transparent px-2.5 text-[0.78125rem] font-medium text-foreground mimi-transition hover:bg-accent active:scale-(--mimi-press-scale)"
+        class="h-7 cursor-pointer rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)] border-border bg-transparent px-2.5 text-[0.78125rem] font-medium text-foreground mimi-transition hover:bg-accent active:scale-(--mimi-press-scale)"
         [class]="focusClasses"
         (click)="goToday()"
       >

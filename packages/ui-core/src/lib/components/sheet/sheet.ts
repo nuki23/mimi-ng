@@ -212,7 +212,7 @@ export class MimiSheetFooter {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'mt-auto flex shrink-0 flex-wrap justify-end gap-2 border-t border-border px-[18px] py-3.5',
+      'mt-auto flex shrink-0 flex-wrap justify-end gap-2 border-t-[length:var(--mimi-border-width,1px)] border-border px-[18px] py-3.5',
       this.userClass(),
     ),
   );

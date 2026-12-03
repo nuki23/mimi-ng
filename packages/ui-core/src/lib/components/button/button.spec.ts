@@ -295,17 +295,17 @@ describe('MimiButton', () => {
       expect(button.classList).toContain(cls);
     }
     for (const cls of [
-      'border-[length:var(--mimi-button-border-width,1px)]',
+      'border-[length:var(--mimi-button-border-width,var(--mimi-border-width,1px))]',
       'font-[weight:var(--mimi-button-font-weight,500)]',
       'text-[length:var(--mimi-button-font-size,0.875rem)]',
-      'focus-visible:outline-[length:var(--mimi-button-focus-ring-width,2px)]',
+      'focus-visible:outline-[length:var(--mimi-button-focus-ring-width,calc(var(--mimi-focus-ring-width,3px)_-_1px))]',
     ]) {
       expect(button.classList).not.toContain(cls);
     }
     // Un color de contorno del usuario no borra el grosor (sin el tipo, sí lo borraría).
     await update(() => host.extra.set('focus-visible:outline-ring'));
     expect(button.classList).toContain(
-      'focus-visible:outline-[length:var(--mimi-button-focus-ring-width,2px)]',
+      'focus-visible:outline-[length:var(--mimi-button-focus-ring-width,calc(var(--mimi-focus-ring-width,3px)_-_1px))]',
     );
   });
 

@@ -90,7 +90,7 @@
         [class]="
           card.plan.featured
             ? 'flex flex-1 flex-col gap-[18px] rounded-[calc(var(--mimi-radius-card)-1.5px)] bg-card px-6 py-[26px]'
-            : 'flex flex-1 flex-col gap-[18px] rounded-card border bg-card px-6 py-[26px]'
+            : 'flex flex-1 flex-col gap-[18px] rounded-card border-[length:var(--mimi-border-width,1px)] bg-card px-6 py-[26px]'
         "
       >
         <div class="flex flex-col gap-1.5">
@@ -167,7 +167,7 @@
   Prices in {{ currency() }}, taxes not included ·
   <a
     [href]="faqHref()"
-    class="rounded-sm font-semibold text-foreground underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    class="rounded-sm font-semibold text-foreground underline underline-offset-3 focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
     >FAQ</a
   >
 </p>

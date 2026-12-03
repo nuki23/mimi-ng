@@ -229,7 +229,7 @@ let nextId = 0;
 
 const PANEL_CLASSES = cn(
   'group/dialog relative flex max-h-[calc(100dvh_-_32px)] w-[var(--mimi-dialog-width,420px)] max-w-[calc(100vw_-_32px)] flex-col overflow-y-auto font-sans outline-none',
-  'rounded-[var(--mimi-dialog-radius,var(--mimi-radius-card))] border border-border',
+  'rounded-[var(--mimi-dialog-radius,var(--mimi-radius-card))] border-[length:var(--mimi-border-width,1px)] border-border',
   'bg-[color:var(--mimi-dialog-bg,var(--mimi-popover))] text-popover-foreground',
   'shadow-[shadow:var(--mimi-dialog-shadow,var(--mimi-shadow-popover))]',
 );

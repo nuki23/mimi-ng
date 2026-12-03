@@ -134,7 +134,7 @@ export class MimiSwitch implements FormCheckboxControl, MimiFieldControl {
     'group-hover/switch:not-disabled:not-aria-readonly:data-[state=unchecked]:bg-[color:color-mix(in_oklab,var(--mimi-switch-track-off,var(--mimi-switch-off))_82%,var(--mimi-foreground))]',
     'group-hover/switch:not-disabled:not-aria-readonly:data-[state=checked]:bg-[color:color-mix(in_oklab,var(--mimi-switch-track-on,var(--mimi-primary))_88%,var(--mimi-foreground))]',
     // Error: la pista no tiene borde, así que lleva un filo rojo de 1px (como Toggle Group).
-    'aria-invalid:ring-1 aria-invalid:ring-[color:var(--mimi-input-error,var(--mimi-destructive))]',
+    'aria-invalid:ring-[length:var(--mimi-border-width,1px)] aria-invalid:ring-[color:var(--mimi-input-error,var(--mimi-destructive))]',
     buttonFocusStyles,
     controlDisabledStyles,
   );

@@ -95,10 +95,10 @@ export function mimiFormatFileSize(bytes: number, locale: string): string {
  */
 const ZONE_BASE = cn(
   'flex w-full cursor-pointer flex-col items-center justify-center gap-2 p-[var(--mimi-file-upload-p,1rem)] text-center font-sans text-foreground',
-  'min-h-[var(--mimi-file-upload-min-h,var(--mimi-file-upload-height,176px))] rounded-[var(--mimi-file-upload-radius,var(--mimi-radius-card,1rem))] border-2',
+  'min-h-[var(--mimi-file-upload-min-h,var(--mimi-file-upload-height,176px))] rounded-[var(--mimi-file-upload-radius,var(--mimi-radius-card,1rem))] border-[length:calc(var(--mimi-border-width,1px)*2)]',
   'mimi-transition outline-none',
-  'focus-visible:border-[color:var(--mimi-input-border-focus,var(--mimi-ring))] focus-visible:ring-[length:var(--mimi-input-focus-ring-width,3px)] focus-visible:ring-ring-soft',
-  'not-disabled:not-aria-disabled:active:scale-(--mimi-press-scale) not-disabled:not-aria-disabled:active:ring-[length:var(--mimi-input-focus-ring-width,3px)] not-disabled:not-aria-disabled:active:ring-ring-soft',
+  'focus-visible:border-[color:var(--mimi-input-border-focus,var(--mimi-ring))] focus-visible:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] focus-visible:ring-ring-soft',
+  'not-disabled:not-aria-disabled:active:scale-(--mimi-press-scale) not-disabled:not-aria-disabled:active:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] not-disabled:not-aria-disabled:active:ring-ring-soft',
   'disabled:cursor-not-allowed disabled:opacity-[var(--mimi-input-disabled-opacity,var(--mimi-disabled-opacity,0.5))]',
   'aria-disabled:cursor-default aria-disabled:bg-[color:var(--mimi-input-readonly)]',
 );
@@ -109,7 +109,7 @@ const ZONE = {
   ),
   over: cn(
     ZONE_BASE,
-    'scale-[1.01] border-solid border-[color:var(--mimi-file-upload-active-border,var(--mimi-file-upload-dropzone-active-border,var(--mimi-ring)))] bg-[color:var(--mimi-file-upload-active-bg,var(--mimi-file-upload-dropzone-active,var(--mimi-primary-subtle)))] shadow-[0_0_0_4px_var(--mimi-ring-soft)] motion-reduce:scale-100',
+    'scale-[1.01] border-solid border-[color:var(--mimi-file-upload-active-border,var(--mimi-file-upload-dropzone-active-border,var(--mimi-ring)))] bg-[color:var(--mimi-file-upload-active-bg,var(--mimi-file-upload-dropzone-active,var(--mimi-primary-subtle)))] shadow-[shadow:var(--mimi-file-upload-active-shadow,0_0_0_4px_var(--mimi-ring-soft))] motion-reduce:scale-100',
   ),
   invalid: cn(
     ZONE_BASE,
@@ -487,7 +487,7 @@ const TYPE_ICON = {
 } as const;
 
 const ITEM_BASE = cn(
-  'flex items-center gap-3 border bg-card p-2.5 text-card-foreground shadow-[shadow:var(--mimi-shadow-neutral)]',
+  'flex items-center gap-3 border-[length:var(--mimi-border-width,1px)] bg-card p-2.5 text-card-foreground shadow-[shadow:var(--mimi-shadow-neutral)]',
   'rounded-[var(--mimi-file-upload-item-radius,var(--mimi-radius,0.75rem))]',
 );
 const ITEM = {

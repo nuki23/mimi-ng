@@ -59,6 +59,8 @@ describe('Colores de selección, arrastre y acento', () => {
       'data-[selected]:text-[color:var(--mimi-tree-selected-fg,var(--mimi-primary))]',
     );
     expect(tree).not.toMatch(/data-\[selected\]:(?:ring|shadow|outline)/);
-    expect(tree).toContain('focus-visible:shadow-[inset_0_0_0_2px_var(--mimi-ring)]');
+    expect(tree).toContain(
+      'focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]',
+    );
   });
 });

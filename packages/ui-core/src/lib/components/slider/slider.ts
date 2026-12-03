@@ -47,21 +47,21 @@ export type MimiSliderShowValue = 'auto' | 'always' | 'never';
 export type MimiSliderValue = number | [number, number] | null;
 
 const THUMB_BASE = cn(
-  'absolute top-1/2 box-border -translate-y-1/2 cursor-grab rounded-full border-2 mimi-touch',
+  'absolute top-1/2 box-border -translate-y-1/2 cursor-grab rounded-full border-[length:calc(var(--mimi-border-width,1px)*2)] mimi-touch',
   'size-[var(--mimi-slider-thumb-s,var(--mimi-slider-thumb-size,20px))] bg-[color:var(--mimi-slider-thumb,var(--mimi-thumb,var(--mimi-background)))]',
   'shadow-[shadow:var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral))]',
   '[transition:box-shadow_.2s_ease,scale_.15s_cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none',
   // Hover y arrastre suman el halo a la sombra del pulgar (su token), con tipo (estilos 8).
-  'not-aria-disabled:not-aria-readonly:hover:shadow-[shadow:0_0_0_6px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral))]',
+  'not-aria-disabled:not-aria-readonly:hover:shadow-[shadow:var(--mimi-slider-thumb-hover-shadow,0_0_0_6px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]',
   // Clic: le crece el halo, como a Button (profundidad B); el pulgar no se hunde, crece al
   // arrastrar (DRAGGING).
-  'not-aria-disabled:not-aria-readonly:active:shadow-[shadow:0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral))]',
+  'not-aria-disabled:not-aria-readonly:active:shadow-[shadow:var(--mimi-slider-thumb-active-shadow,0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]',
   // Deshabilitado y solo lectura como los demás campos (utils/field-styles): sin hover.
   'aria-disabled:cursor-not-allowed aria-readonly:cursor-default',
   buttonFocusStyles,
 );
 const DRAGGING =
-  'scale-[1.12] cursor-grabbing shadow-[shadow:0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral))]';
+  'scale-[1.12] cursor-grabbing shadow-[shadow:var(--mimi-slider-thumb-active-shadow,0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]';
 /** Borde del pulgar y color de la parte llena: el relleno o, con error, `destructive`. */
 const FILL = {
   ok: {
