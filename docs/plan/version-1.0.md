@@ -7,20 +7,29 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 - **El Grupo 5 y Mimi Effects pasan a después de la 1.0.0** (versiones menores de la 1.x: agregar un componente después de la 1.0 es compatible). La 1.0 son los 45 componentes y los 9 Blocks de la 0.8.0, estables, documentados y probados.
 - **0.9.0:** CI en GitHub Actions (build, test, format:check y Playwright en Chromium, Firefox y WebKit en cada PR), pruebas automáticas de accesibilidad con axe (M.15), revisión completa de la API y de los nombres inconsistentes (**las últimas rupturas**), `density`/`size` de Data Table, las páginas Personalización, Iconos y Migrar desde PrimeNG / NG-ZORRO, y la declaración de accesibilidad.
 - **0.9.x:** los arreglos de la M.20 manual del usuario.
-- **0.9.9:** la revisión final del usuario.
-- **1.0.0:** el lanzamiento; entra en vigor la política de compatibilidad (spec 12: desde la 1.0.0, lo que se quite se marca obsoleto y vive al menos una versión menor).
+- **0.9.9:** la revisión final del usuario. (Cambiado el 02/12/2026, D2, abajo: la 0.9.9 es una 0.9.x más y la revisión final va antes de la 1.0.)
+- **1.0.0:** el lanzamiento (desde el 02/12/2026, D2: en la fecha que decida el usuario); entra en vigor la política de compatibilidad (spec 12: desde la 1.0.0, lo que se quite se marca obsoleto y vive al menos una versión menor).
+
+**Decidido por el usuario el 02/12/2026** (después de publicar la 0.9.0):
+
+- **D1, borde de los campos:** `--mimi-input` se oscurece (opción 1 de la limitación I3 de la puerta de la 0.9.0). Es la tarea 1.0-15 de la 0.9.x (abajo).
+- **D2, versiones:** **la 1.0 se aplaza; la fecha la decide el usuario.** Después de la 0.9.9 siguen la 0.9.10, la 0.9.11, etc., con mejoras, arreglos y componentes nuevos; la 0.9.9 ya no es la candidata a 1.0. **Ninguna 0.9.x trae rupturas** (la 0.9.0 fue la última con rupturas libres, como dice su CHANGELOG). Si una mejora necesitara una ruptura, el agente para y le pregunta al usuario (la alternativa sería una 0.10.0).
+- **D3, landing:** rediseño de la página de inicio del sitio, proyecto nuevo de la 0.9.x, sin empezar (tarea 1.0-16, abajo). Primero el usuario aprueba un diseño hecho con el sistema de diseño «Mimi»; después se programa. No toca los componentes: sigue vigente que no hay rediseño de los componentes (decidido el 14/11/2026).
 
 ## Versiones y tandas
 
-| Versión    | Qué cierra                                                         | Tandas del agente | Del usuario                                      |
-| ---------- | ------------------------------------------------------------------ | ----------------- | ------------------------------------------------ |
-| 0.9.0      | CI, axe, la API congelada (últimas rupturas), páginas, declaración | 4 (**cerrada**)   | la M.20 por bloques, en paralelo; la publicación |
-| 0.9.x      | Arreglos de la M.20 y lo menor que quede                           | 1 por publicación | la M.20                                          |
-| 0.9.9      | Revisión final del usuario (decisiones por defecto incluidas)      | 1 (sus arreglos)  | la revisión                                      |
-| 1.0.0      | Lanzamiento                                                        | 1                 | la publicación                                   |
-| Tras 1.0.0 | Grupo 5, Mimi Effects, plataforma (5.1, 5.3, 5.4, 5.6, 5.8…, 5.18) | —                 | qué pedir primero                                |
+| Versión         | Qué cierra                                                                              | Tandas del agente | Del usuario                                      |
+| --------------- | --------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------ |
+| 0.9.0           | CI, axe, la API congelada (últimas rupturas), páginas, declaración                      | 4 (**publicada**) | la M.20 por bloques, en paralelo; la publicación |
+| 0.9.x           | Arreglos de la M.20, mejoras, componentes nuevos y lo menor que quede, **sin rupturas** | 1 por publicación | la M.20; qué entra en cada una                   |
+| 0.9.9, 0.9.10…  | Siguen como cualquier 0.9.x (D2): la 0.9.9 ya no es la candidata a 1.0                  | 1 por publicación | qué entra en cada una                            |
+| Antes de la 1.0 | Revisión final del usuario (decisiones por defecto incluidas)                           | 1 (sus arreglos)  | la revisión y la fecha de la 1.0                 |
+| 1.0.0           | Lanzamiento, en la fecha que decida el usuario                                          | 1                 | la fecha y la publicación                        |
+| Tras 1.0.0      | Grupo 5, Mimi Effects, plataforma (5.1, 5.3, 5.4, 5.6, 5.8…, 5.18)                      | —                 | qué pedir primero                                |
 
-**Regla de la 0.9.0:** es la última versión con rupturas libres. Todo lo que cambie una API publicada va en la tanda 2 (1.0-6 a 1.0-8), con su «Cómo actualizar» en el CHANGELOG. Desde la 0.9.1, una ruptura solo si un hallazgo de la M.20 la exige (bloqueante de accesibilidad o un error sin otra salida), y la aprueba el usuario.
+**Regla de la 0.9.0:** es la última versión con rupturas libres. Todo lo que cambie una API publicada va en la tanda 2 (1.0-6 a 1.0-8), con su «Cómo actualizar» en el CHANGELOG.
+
+**Regla de las 0.9.x** (D2, decidido por el usuario el 02/12/2026; reemplaza la anterior, que permitía una ruptura bloqueante aprobada por el usuario): **ninguna 0.9.x trae rupturas.** Si un arreglo o una mejora necesitara una, el agente para y le pregunta al usuario; la alternativa sería una 0.10.0.
 
 ## 0.9.0 (cerrada)
 
@@ -35,20 +44,35 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 - [ ] **DP.6** y **DP.P** (plantilla de páginas: Blocks, portada y la puerta; en `docs-paginas/plan.md`): pasaron de la 0.9.0 a la 0.9.x al cerrar su puerta (son del sitio, no del paquete).
 - [ ] **1.0-12** Arreglos de la M.20.
   - Depende de: M.20 (o el bloque que el usuario haya hecho), 1.0-P9.
-  - Cada hallazgo del usuario es una subtarea (1.0-12a, 1.0-12b…) con una prueba que falla antes, si se puede automatizar. Sin rupturas salvo un bloqueante, aprobado por el usuario.
+  - Cada hallazgo del usuario es una subtarea (1.0-12a, 1.0-12b…) con una prueba que falla antes, si se puede automatizar. Sin rupturas (D2, 02/12/2026): si un arreglo necesitara una, el agente para y le pregunta al usuario.
   - Una 0.9.x por tanda de hallazgos (0.9.1, 0.9.2…), con su CHANGELOG.
+- [ ] **1.0-15** Borde de los campos: oscurecer `--mimi-input` (D1, decidido por el usuario el 02/12/2026: opción 1 de la limitación I3 de la puerta de la 0.9.0, `docs/auto/release-0.9.0-2026-12-02.md`). Sin hacer.
+  - Objetivo: que el borde de los campos cumpla WCAG 1.4.11 (hoy, unos 1,4:1).
+  - Criterios de hecho:
+    - El borde en reposo (`--mimi-input`), ≥ 3:1 frente a `--mimi-background`, en claro y en oscuro.
+    - El hover (`--mimi-input-hover`), también ≥ 3:1 y distinguible del reposo.
+    - El mismo tono 292 de los grises malva.
+    - Una prueba que calcule los contrastes (que falle antes del cambio).
+    - Capturas en claro y oscuro, fuera del repo (A10), para que el usuario apruebe el aspecto antes de cerrar la tarea.
+    - Al terminar, se quita la limitación de la declaración de accesibilidad (`/docs/accessibility`), y la entrada va al CHANGELOG como cambio visual (no es una ruptura de API).
+- [ ] **1.0-16** Rediseño de la página de inicio del sitio (D3, decidido por el usuario el 02/12/2026). Proyecto nuevo de la 0.9.x, sin empezar.
+  - Primero, un diseño hecho con el sistema de diseño «Mimi», que aprueba el usuario; después se programa (no antes).
+  - Solo la página de inicio del sitio: no toca los componentes (sigue vigente que no hay rediseño de los componentes, 14/11/2026).
+  - Depende de: el diseño aprobado por el usuario.
 - También pueden salir en una 0.9.x, sin prisa y sin API nueva: **M.5** (NVDA, la hace el usuario con la M.20), **M.7**, **M.10**, **M.22**, **0.1.1-3** (en `mantenimiento.md`), **5.12** y **5.14** (en `plataforma.md`).
 
-## 0.9.9: revisión final del usuario
+## Antes de la 1.0: revisión final del usuario
 
-- [ ] **1.0-13** Revisión final del usuario y la 0.9.9.
-  - Depende de: 1.0-12, M.20.
-  - El usuario revisa todas las decisiones por defecto que siguen «pendientes de revisión» (`docs/auto/decisiones-por-defecto.md`; lo pide la M.20, «antes de la 0.9.9»), la API congelada (`docs/spec/api-1.0.md`), el sitio y la declaración de accesibilidad.
-  - El agente hace los arreglos que pida (sin rupturas salvo un bloqueante) y la 0.9.9 sale como candidata a 1.0: si después no aparece nada, la 1.0.0 es la 0.9.9 con otra versión.
+(Hasta el 02/12/2026, «0.9.9: revisión final del usuario». Con D2, la 0.9.9 es una 0.9.x más, y esta revisión va en la última 0.9.x antes de la 1.0, cuando el usuario fije la fecha.)
+
+- [ ] **1.0-13** Revisión final del usuario, antes de la 1.0.
+  - Depende de: 1.0-12, M.20, y la fecha de la 1.0 que decida el usuario.
+  - El usuario revisa todas las decisiones por defecto que siguen «pendientes de revisión» (`docs/auto/decisiones-por-defecto.md`; la M.20 dice «antes de la 0.9.9»: desde D2, antes de la 1.0), la API congelada (`docs/spec/api-1.0.md`), el sitio y la declaración de accesibilidad.
+  - El agente hace los arreglos que pida (sin rupturas, D2) y esa 0.9.x sale como candidata a 1.0: si después no aparece nada, la 1.0.0 es esa versión con otro número.
 
 ## 1.0.0: lanzamiento
 
-- [ ] **1.0-14** Lanzamiento de la 1.0.0.
+- [ ] **1.0-14** Lanzamiento de la 1.0.0, en la fecha que decida el usuario (D2, 02/12/2026).
   - Depende de: 1.0-13.
   - Versión 1.0.0; el CHANGELOG con «Compatibilidad desde la 1.0.0» (spec 12); la política visible en el sitio (instalación o una página «Versiones»); `/cerrar-grupo` comprueba desde aquí que no hay rupturas sin obsoleto.
   - El usuario publica (npm, etiqueta, release, despliegue) y decide el anuncio (y si la 5.6, el inglés, va antes).
