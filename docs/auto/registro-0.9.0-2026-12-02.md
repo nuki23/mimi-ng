@@ -62,16 +62,17 @@ Sin tocar el CHANGELOG ni `docs/historial/`. En `.claude/commands/` y `.claude/a
 
 - **92d1a16** (el informe de la primera sesión): la espera se cortó al cerrarse la sesión, así que el resultado no quedó registrado entonces. Consultado después: la corrida push 47016027575 está **en verde** (7,0 min). Tiempos por trabajo:
 
-  | Trabajo                         | Tiempo |
-  | ------------------------------- | ------ |
-  | ¿Corre la CI?                   | 2 s    |
-  | Formato y build · rama          | 57 s   |
-  | Pruebas (docs, ui-core y CLI)   | 96 s   |
-  | Playwright (chromium)           | 227 s  |
-  | Playwright (firefox)            | 214 s  |
-  | Playwright (webkit)             | 225 s  |
-  | Playwright (android)            | 337 s  |
-  | Playwright (iphone)             | 324 s  |
+  | Trabajo                       | Tiempo |
+  | ----------------------------- | ------ |
+  | ¿Corre la CI?                 | 2 s    |
+  | Formato y build · rama        | 57 s   |
+  | Pruebas (docs, ui-core y CLI) | 96 s   |
+  | Playwright (chromium)         | 227 s  |
+  | Playwright (firefox)          | 214 s  |
+  | Playwright (webkit)           | 225 s  |
+  | Playwright (android)          | 337 s  |
+  | Playwright (iphone)           | 324 s  |
 
   Las corridas de e981bca, bf0cede y af79598 se cancelaron porque llegó un push más nuevo.
+
 - **El commit de este informe:** su CI no se anota aquí, porque el informe va dentro del mismo commit. El resultado va en la respuesta al usuario.
