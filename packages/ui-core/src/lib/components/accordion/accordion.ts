@@ -16,8 +16,7 @@ import { cn } from '@/components/ui/utils/cn';
 import { MimiSized } from '@/components/ui/utils/size';
 
 /*
- * Accordion (G4.1; forma de referencia: docs/design/Mimi F5 Estructura.dc.html, «2 · Accordion»):
- * secciones que se abren y se cierran, una o varias a la vez. Patrón «Accordion» de la WAI-ARIA
+ * Accordion: secciones que se abren y se cierran, una o varias a la vez. Patrón «Accordion» de la WAI-ARIA
  * APG: cada cabecera es un botón dentro de un encabezado, con `aria-expanded` y `aria-controls`, y
  * su panel es una región con `aria-labelledby`. Base propia, no `@angular/aria/accordion`
  * (decidido por defecto el 22/11/2026): aria usa foco itinerante y deja una sola cabecera en el

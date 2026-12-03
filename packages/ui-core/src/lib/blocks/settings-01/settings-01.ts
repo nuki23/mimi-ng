@@ -144,7 +144,6 @@ let nextId = 0;
  * settings-01 (Block de Mimi): ajustes de cuenta con navegación por secciones (pestañas
  * verticales en escritorio, horizontales en móvil), formularios, interruptores, sesiones, zona
  * de peligro, facturación y una barra de «cambios sin guardar».
- * Diseño: docs/design/Block settings-01.dc.html.
  *
  * Es una página: `ng g mimi settings-01` la genera en tu carpeta de páginas (`aliases.pages` de
  * mimi.json; por defecto, `src/app/pages/settings/`, u otro nombre con `--name`) junto con su
@@ -240,7 +239,7 @@ export class Settings01 {
     return (Object.keys(start) as (keyof Settings01Value)[]).some((k) => now[k] !== start[k]);
   });
 
-  /** Vertical en escritorio, horizontal en móvil (cambia en vivo, B.10). */
+  /** Vertical en escritorio, horizontal en móvil (cambia en vivo). */
   protected readonly wide = signal(true);
 
   protected readonly tabs: { value: Settings01Tab; label: string }[] = [
@@ -307,7 +306,7 @@ export class Settings01 {
     });
     // El foco pendiente (M3) después de cada render: el panel de una sección se crea al mostrarse
     // (contenido diferido de Tabs), sin una señal que avise. La descripción de cada interruptor
-    // va con la entrada aria-describedby de Switch (M.21; antes, se ponía aquí a mano).
+    // va con la entrada aria-describedby de Switch (antes, se ponía aquí a mano).
     afterEveryRender({ write: () => this.focusPending() });
     const window = inject(DOCUMENT).defaultView;
     const media = window?.matchMedia?.(SIDE_NAV_QUERY) ?? null;

@@ -31,10 +31,9 @@ import {
 } from './dates';
 
 /*
- * Calendario (docs/design/Mimi F3 Combobox Fechas Hora.dc.html, «2 · Date Picker y Date Range»;
- * prefijo de tokens `date`, spec 13). Lo usan el Date Picker y el Date Range, y se puede usar
- * suelto. Cuadrícula propia con el teclado de la APG («Date Picker Dialog»; decidido por defecto
- * en la G2.9: la `ngGrid` de aria no da Re Pág/Av Pág ni el paso de mes en los bordes). Los
+ * Calendario (prefijo de tokens `date`, spec 13). Lo usan el Date Picker y el Date Range, y se
+ * puede usar suelto. Cuadrícula propia con el teclado de la APG («Date Picker Dialog»; decidido
+ * por defecto: la `ngGrid` de aria no da Re Pág/Av Pág ni el paso de mes en los bordes). Los
  * nombres de meses y días salen de `Intl.DateTimeFormat` con el idioma.
  */
 
@@ -87,7 +86,7 @@ const CELL = {
   ),
   outside: cn(
     CELL_BASE,
-    // Sin opacidad encima: se puede elegir, así que su texto cumple 4,5:1 (M.15).
+    // Sin opacidad encima: se puede elegir, así que su texto cumple 4,5:1.
     'text-muted-foreground hover:bg-[color:var(--mimi-calendar-cell-hover,var(--mimi-accent))]',
   ),
   disabled: cn(
@@ -335,13 +334,13 @@ export class MimiCalendar {
   readonly userClass = input('', { alias: 'class' });
   /**
    * Ocupa todo el ancho que tenga: las columnas de los días se reparten el espacio (en la hoja
-   * del teléfono, R.34). Sin él, mide siete días.
+   * del teléfono). Sin él, mide siete días.
    */
   readonly fill = input(false, { transform: booleanAttribute });
 
   /**
    * Se eligió un día habilitado (con el puntero, Enter o Espacio). Participio, como `selected` de
-   * Menu Item y de las demás listas (P3 de `api-1.0.md`; hasta la 0.8.0, `datePick`).
+   * Menu Item y de las demás listas (hasta la 0.8.0, `datePick`).
    */
   readonly selected = output<MimiDate>();
 

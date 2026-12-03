@@ -29,13 +29,12 @@ import { MimiSized } from '@/components/ui/utils/size';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 
 /*
- * Tabs (docs/design/Mimi F2 Toast Tabs Toolbar.dc.html, «3 · Tabs»; prefijo de tokens `tabs`,
- * spec 13): pestañas en columnas iguales, subrayadas o en píldora, con un indicador que se
+ * Tabs (prefijo de tokens `tabs`, spec 13): pestañas en columnas iguales, subrayadas o en píldora, con un indicador que se
  * desliza a la elegida.
  *
  * Por dentro usa @angular/aria/tabs (roles, foco itinerante, flechas, Inicio/Fin, contenido
  * diferido), siempre dentro de la plantilla de Mimi: la API es propia. Dos choques con aria
- * contenidos (spec 4, «Base técnica»; plan, G1.5b):
+ * contenidos (spec 4, «Base técnica»):
  * - El valor vive en Mimi. aria solo pinta la pestaña elegida y nunca se toma un valor suyo que no
  *   coincide con una pestaña (aria vacía su modelo si el valor no tiene pestaña).
  * - Después de la primera interacción, aria ya no mueve el `tabindex="0"` a la elegida. Mimi
@@ -48,7 +47,7 @@ export type MimiTabsVariant = 'underline' | 'pill';
 
 /**
  * Lo que `mimi-tabs` necesita de una pestaña: la da `ng-template[mimiTab]` (el contenido se crea
- * al elegirla) o el elemento `mimi-tab` (el contenido se crea con la página; R.17).
+ * al elegirla) o el elemento `mimi-tab` (el contenido se crea con la página).
  * @internal
  */
 export interface MimiTabLike {
@@ -96,7 +95,7 @@ export class MimiTab implements MimiTabLike {
 }
 
 /**
- * La pestaña como elemento, más corta (R.17): `<mimi-tab label="Cuenta">contenido</mimi-tab>`.
+ * La pestaña como elemento, más corta: `<mimi-tab label="Cuenta">contenido</mimi-tab>`.
  * Convive con `ng-template[mimiTab]` (se pueden mezclar; el orden es el del DOM).
  *
  * **El contenido se crea con la página**, esté o no elegida la pestaña (un elemento proyecta su
@@ -189,7 +188,7 @@ export class MimiTabsOutlet {
 }
 
 /**
- * Orientación de la fila de pestañas (B.10): horizontal (por defecto) o vertical, para una
+ * Orientación de la fila de pestañas: horizontal (por defecto) o vertical, para una
  * navegación lateral. En vertical, las flechas son ↑/↓ (las pone aria) y el panel va al lado.
  */
 export type MimiTabsOrientation = 'horizontal' | 'vertical';
@@ -391,7 +390,7 @@ const COUNT_CLASSES =
     </div>
   `,
   host: {
-    // flex-direction va en su binding (B.10), no aquí.
+    // flex-direction va en su binding, no aquí.
     style: 'display: flex; gap: 14px',
     // El class es del contenedor de las pestañas; aria-label y aria-labelledby, del tablist.
     '[attr.class]': 'null',
@@ -474,7 +473,7 @@ export class MimiTabs implements MimiTabGroup {
   // ganaba la que va después en el CSS).
   protected readonly tabClasses = computed(() => cn(tabVariants(this.variants())));
   // Sin outline-none: en Tailwind 4 pone --tw-outline-style en none y anula el anillo de foco.
-  // Las clases de cada orientación, completas (no variantes encadenadas: selectores largos, G2.1).
+  // Las clases de cada orientación, completas (no variantes encadenadas: selectores largos).
   protected readonly tablistClasses = computed(() =>
     cn(
       this.orientation() === 'vertical'

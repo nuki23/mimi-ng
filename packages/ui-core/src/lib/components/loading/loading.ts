@@ -15,7 +15,7 @@ import { MimiLoadingOverlay } from './loading-overlay';
 import { MIMI_LOADING_TEXT, type MimiLoadingText } from './loading-texts';
 
 /*
- * Carga de toda la vista (R.23): `MimiLoadingService.show()` pone una capa sobre la página, deja el
+ * Carga de toda la vista: `MimiLoadingService.show()` pone una capa sobre la página, deja el
  * resto `inert` y con `aria-busy` y anuncia el mensaje. Con un contador: varias llamadas mantienen
  * la capa hasta el último `hide()`. `delay` (no parpadea si dura poco) y `minDuration` (no
  * desaparece de golpe). Decisión de la tarea: `inert` en vez de una trampa de foco (más simple y no

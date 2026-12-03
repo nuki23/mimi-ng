@@ -21,9 +21,8 @@ import { fieldBoxStyles, fieldButtonHoverStyles } from '@/components/ui/utils/fi
 import { MIMI_PASSWORD_TEXT } from './password-texts';
 
 /*
- * Password (docs/design/Mimi F3 Slider OTP Numero Mascara.dc.html, «8 · Password»; prefijo de
- * tokens `password`, spec 13). Un contenedor que proyecta el `<input mimiInput>` del usuario
- * (CLAUDE.md, regla 6: el valor y el formulario son del input nativo) y le agrega el botón de
+ * Password (prefijo de tokens `password`, spec 13). Un contenedor que proyecta el
+ * `<input mimiInput>` del usuario (el valor y el formulario son del input nativo) y le agrega el botón de
  * mostrar u ocultar y, si se pide, el medidor.
  *
  * El botón cambia el `type` del mismo input (no lo reemplaza: el gestor de contraseñas y el
@@ -79,7 +78,7 @@ const TOGGLE_CLASSES = cn(
   buttonFocusStyles,
 );
 
-/** Barra vacía y barras con el color del nivel (globales del Grupo 2 con respaldo, G2.0b). */
+/** Barra vacía y barras con el color del nivel (variables globales con respaldo). */
 const BAR_EMPTY = 'bg-[color:var(--mimi-password-meter-track,var(--mimi-track,var(--mimi-input)))]';
 const BAR_FILL: Record<1 | 2 | 3, string> = {
   1: 'bg-[color:var(--mimi-strength-weak,var(--mimi-destructive))]',
@@ -255,7 +254,7 @@ export class MimiPassword {
   /** Nivel propio (0 a 3). Por defecto, la heurística de las reglas (orientativa). */
   readonly strength = input<((value: string) => MimiPasswordLevel) | undefined>(undefined);
   /**
-   * Solo lectura (R.12): el `<input>` de dentro queda `readonly` (se ve y se enfoca, no se edita).
+   * Solo lectura: el `<input>` de dentro queda `readonly` (se ve y se enfoca, no se edita).
    * El ojo sigue funcionando: mostrar el valor no lo cambia. Un `readonly` escrito en el propio
    * `<input>` o puesto por Signal Forms también vale.
    */

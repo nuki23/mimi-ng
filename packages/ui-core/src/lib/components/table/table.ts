@@ -20,7 +20,7 @@ import { MIMI_TABLE_CONFIG, type MimiTableMobile } from './table-config';
 import type { MimiTableRow, MimiTableSortHandle } from './table-state';
 
 /*
- * Table (R.20, PD-2 opción C): directivas de estilo sobre la `<table>` nativa, sin lógica, para
+ * Table: directivas de estilo sobre la `<table>` nativa, sin lógica, para
  * escribir tu HTML con `@for` y `@if` con el aspecto de Mimi (el de la Data Table, que usa estas
  * mismas clases). La lógica (orden, filtros, paginación, selección, expandir) está aparte, en
  * `mimiTableState`. Patrón «tabla» de la APG: la semántica es la nativa (`<th scope>`, `aria-sort`).
@@ -292,7 +292,7 @@ export class MimiTd {
 
 /**
  * Uso interno: pinta una plantilla sin contexto (el texto del encabezado, dentro o fuera del botón).
- * Sin `NgTemplateOutlet`: lleva `@angular/common` al JS inicial del sitio (como en G3.1).
+ * Sin `NgTemplateOutlet`: lleva `@angular/common` al JS inicial del sitio.
  * @internal No forma parte de la API de Mimi.
  */
 @Directive({ selector: '[mimiThOutlet]' })

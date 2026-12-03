@@ -23,7 +23,7 @@ import { MimiSized } from '@/components/ui/utils/size';
 import { MIMI_STEPPER_TEXT } from './stepper-texts';
 
 /*
- * Stepper (G4.3; forma de referencia: docs/design/Mimi F5 Estructura.dc.html, «3 · Stepper»): un
+ * Stepper: un
  * proceso en pasos. La lista es un `<ol>` y el paso actual lleva `aria-current="step"`; cada
  * cabecera es un botón para ir a ese paso. Un `role="status"` anuncia el cambio de paso. En el
  * teléfono (menos de 640 px) la lista horizontal pasa a vertical.

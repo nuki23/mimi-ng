@@ -1,5 +1,5 @@
 /**
- * Estilos compartidos de Button, Input y Textarea (docs/design, hoja de componentes).
+ * Estilos compartidos de Button, Input y Textarea.
  * Clases completas y literales para que Tailwind las detecte. Las alturas, el padding y el
  * tamaño de letra los pone cada componente con su propia cascada de tokens (spec 6.2).
  */

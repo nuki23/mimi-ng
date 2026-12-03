@@ -28,9 +28,8 @@ import {
 } from '@/components/ui/utils/field-state';
 
 /*
- * Input OTP (docs/design/Mimi F3 Slider OTP Numero Mascara.dc.html, «5 · Input OTP»; prefijo de
- * tokens `otp`, spec 13). **Un solo `<input>` real**, transparente y encima de las casillas
- * (decidido por defecto en la G2.5, como el diseño): el lector lee un campo con el código entero,
+ * Input OTP (prefijo de tokens `otp`, spec 13). **Un solo `<input>` real**, transparente y
+ * encima de las casillas (como el diseño): el lector lee un campo con el código entero,
  * y pegar, borrar y el autocompletado del SMS (`autocomplete="one-time-code"`) son los nativos.
  * Las casillas son `aria-hidden`.
  */
@@ -111,7 +110,7 @@ const SEPARATOR_CLASSES =
 @Component({
   selector: 'mimi-input-otp',
   imports: [MimiOtpOutlet],
-  // `size` (M.27): casillas 40×46 / 46×54 / 52×62 px, texto 18 / 22 / 26 px y hueco 6 / 8 / 10 px.
+  // `size`: casillas 40×46 / 46×54 / 52×62 px, texto 18 / 22 / 26 px y hueco 6 / 8 / 10 px.
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   template: `
     @for (box of boxes(); track $index) {

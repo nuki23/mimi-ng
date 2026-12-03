@@ -21,15 +21,15 @@ export interface MimiSortableText {
   dropped: (label: string, position: number, total: number) => string;
   /** Al cancelar con Escape. */
   canceled: (label: string, position: number, total: number) => string;
-  /** Instrucciones dentro de un grupo de listas (R.21): también ← →. */
+  /** Instrucciones dentro de un grupo de listas: también ← →. */
   instructionsGroup: string;
-  /** Al pasar a otra lista con el teclado (R.21). `list` es el nombre de la lista. */
+  /** Al pasar a otra lista con el teclado. `list` es el nombre de la lista. */
   movedToList: (label: string, list: string, position: number, total: number) => string;
-  /** Al soltar en otra lista (R.21). */
+  /** Al soltar en otra lista. */
   droppedInList: (label: string, list: string, position: number, total: number) => string;
-  /** El texto de una lista vacía dentro de un grupo, donde se suelta (R.21). */
+  /** El texto de una lista vacía dentro de un grupo, donde se suelta. */
   empty: string;
-  /** La otra lista no admite el elemento (`accepts`; R.21). */
+  /** La otra lista no admite el elemento (`accepts`). */
   rejected: (label: string, list: string) => string;
 }
 

@@ -1,6 +1,6 @@
 /**
  * Los estados de los campos, en un solo juego (Parte 2 de la unificación de los controles,
- * 12/11/2026; inventario en docs/plan/controles/inventario.md). Van aparte de
+ * 12/11/2026). Van aparte de
  * `control-styles.ts` porque Button importa aquel archivo y no los necesita: así no entran en el
  * JS de quien solo usa Button. Clases completas y literales, cada una en un solo literal (sin
  * `[…].join()`), para que Tailwind las detecte y el empaquetador quite las que no se usan.

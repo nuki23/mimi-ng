@@ -66,7 +66,7 @@ const GROUPS: readonly {
 
 /**
  * Prefijo de las variables de cada componente: button.fontWeight → --mimi-button-font-weight.
- * Desde la 0.9.0 (P5 de `docs/spec/api-1.0.md`), el nombre completo del componente (antes `btn`,
+ * Desde la 0.9.0, el nombre completo del componente (antes `btn`,
  * `number`, `tags`, `upload`, `date`).
  */
 const COMPONENT_PREFIX: Record<keyof MimiComponentTokens, string> = {

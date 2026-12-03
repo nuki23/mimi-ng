@@ -24,7 +24,7 @@ export const MIMI_FORM_FIELD_CONTEXT = new InjectionToken<MimiFormFieldContext>(
 );
 
 /**
- * Mensaje de error de `mimi-form-field` (docs/design/Mimi Componentes.dc.html, sección 3):
+ * Mensaje de error de `mimi-form-field`:
  * 13px, color destructive y el ícono circle-alert de 14px.
  *
  * `mimi-form-field` ya muestra uno solo. Escríbelo solo para cambiar el texto

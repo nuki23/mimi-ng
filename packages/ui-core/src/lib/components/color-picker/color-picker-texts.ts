@@ -7,7 +7,7 @@ import { InjectionToken, type Provider } from '@angular/core';
 
 export interface MimiColorPickerText {
   area: string;
-  /** Los dos sliders del área (M.14): uno por eje. */
+  /** Los dos sliders del área: uno por eje. */
   saturation: string;
   brightness: string;
   hue: string;

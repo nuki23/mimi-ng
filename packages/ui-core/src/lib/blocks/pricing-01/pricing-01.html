@@ -51,7 +51,7 @@
 
 <div class="grid w-full max-w-[1080px] grid-cols-1 items-stretch gap-[18px] md:grid-cols-3">
   @for (card of cards(); track card.plan.id) {
-    <!-- El destacado: un borde de 1,5px con un degradado de color, quieto (B.7-a). -->
+    <!-- El destacado: un borde de 1,5px con un degradado de color, quieto. -->
     <section
       [attr.aria-labelledby]="id + '-' + card.plan.id"
       [attr.data-featured]="card.plan.featured ? '' : null"

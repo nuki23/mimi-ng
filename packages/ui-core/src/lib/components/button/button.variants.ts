@@ -9,9 +9,8 @@ export type MimiButtonTone = 'primary' | 'secondary' | 'success' | 'warning' | '
 
 /**
  * Colores de cada tono en cada variante: una fila por tono, una entrada por variante. Todas las
- * clases van completas y literales para que Tailwind las detecte. Diseño: docs/design/
- * «Mimi F2 Tokens y Tonos» (solid, soft y outline con tono). Las celdas de secondary, ghost y
- * link con tono no estaban en el diseño: son las de Mimi (spec 13).
+ * clases van completas y literales para que Tailwind las detecte. El diseño traía solid, soft y
+ * outline con tono; las celdas de secondary, ghost y link con tono son las de Mimi (spec 13).
  */
 const TONE_CLASSES = {
   primary: {
@@ -76,7 +75,7 @@ const TONE_CLASSES = {
 } as const satisfies Record<MimiButtonTone, Record<MimiButtonVariant, string>>;
 
 /**
- * Clases de mimiBtn (docs/design/Mimi Componentes.dc.html, sección 1). Todas literales para
+ * Clases de mimiBtn. Todas literales para
  * que Tailwind las detecte. Las medidas siguen la cascada de la spec 6.2:
  * --mimi-button-* → --mimi-control-* / --mimi-radius → valor del diseño. La variante da la forma
  * y el tono, los colores (TONE_CLASSES).
@@ -98,7 +97,7 @@ export const mimiButtonVariants = cva(
     // Escala al presionar: --mimi-button-press-scale → --mimi-press-scale (spec 6.6).
     'mimi-transition active:not-aria-busy:scale-[var(--mimi-button-press-scale,var(--mimi-press-scale))]',
     // Cargando: opacidad 85% y cursor de progreso (gana a disabled:). Un <button> que carga lleva
-    // aria-disabled (R.33), cuyo pointer-events-none quitaría el cursor: en ese caso el puntero
+    // aria-disabled, cuyo pointer-events-none quitaría el cursor: en ese caso el puntero
     // vuelve (solo con data-loading, que pone Button cuando bloquea los clics) y el hover y el
     // clic no cambian el aspecto (`not-aria-busy:` en los hover y active de los tonos).
     'aria-busy:disabled:cursor-progress aria-busy:disabled:opacity-85 aria-busy:aria-disabled:opacity-85',

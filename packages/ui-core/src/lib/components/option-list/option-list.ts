@@ -26,10 +26,10 @@ import {
 import { cn } from '@/components/ui/utils/cn';
 
 /*
- * Utilidades de lista (ítem `option-list` de la CLI, G2.8; decidido por defecto el 05/11/2026):
+ * Utilidades de lista (ítem `option-list` de la CLI; decidido por defecto el 05/11/2026):
  * el filtro sin tildes ni mayúsculas, el resaltado de la coincidencia y la lista de opciones con
  * @angular/aria (Listbox dentro de un Combobox), con «cargando», «sin resultados» y una fila
- * «Crear». Salieron de lo que Select tenía por dentro; desde la M.9 (0.7.0), Select y Combobox
+ * «Crear». Salieron de lo que Select tenía por dentro; desde la 0.7.0, Select y Combobox
  * usan las mismas.
  *
  * Nada de aria sale en la API pública: la lista es de uso interno de los componentes de Mimi.
@@ -322,7 +322,7 @@ const NO_POPUP = {
 } as unknown as ComboboxPopup;
 
 /**
- * Uso interno (R.34): una `mimi-option-list` dentro de este elemento funciona sola, sin combobox
+ * Uso interno: una `mimi-option-list` dentro de este elemento funciona sola, sin combobox
  * (en la hoja del teléfono, la lista de Select sin buscador). Con `standalone` en la lista, ella
  * recibe el foco y su teclado (flechas, Inicio, Fin, letras, Enter y Espacio eligen).
  * @internal No forma parte de la API de Mimi.
@@ -365,7 +365,7 @@ const SKELETON_CLASSES =
   'h-[26px] rounded-[var(--mimi-radius-sm)] bg-muted animate-mimi-pulse motion-reduce:animate-none';
 
 /**
- * Uso interno de los componentes con lista (Combobox y Select, M.9): el `ngListbox` con
+ * Uso interno de los componentes con lista (Combobox y Select): el `ngListbox` con
  * las opciones, la fila «Crear», «cargando» y «sin resultados». Va dentro de un
  * `ngComboboxPopup`: el listbox se registra en él por DI (`ngComboboxWidget`).
  *
@@ -580,7 +580,7 @@ export class MimiOptionList {
   readonly optionClass = input('');
   /**
    * La lista recibe el foco y elige con Enter y Espacio (sin combobox: dentro de un
-   * `mimiOptionListStandalone`, R.34).
+   * `mimiOptionListStandalone`).
    */
   readonly standalone = input(false, { transform: booleanAttribute });
   /** Se eligió una opción habilitada (o «Crear»): con el puntero o, en `standalone`, el teclado. */

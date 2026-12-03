@@ -25,8 +25,7 @@ import {
 import { MIMI_NUMBER_INPUT_TEXT } from './number-input-texts';
 
 /*
- * Number Input (docs/design/Mimi F3 Slider OTP Numero Mascara.dc.html, «6 · Number Input»;
- * prefijo de tokens `number`, spec 13). Patrón «Spinbutton» de la APG con un `<input>` de texto
+ * Number Input (prefijo de tokens `number`, spec 13). Patrón «Spinbutton» de la APG con un `<input>` de texto
  * (`role="spinbutton"`, `inputmode="decimal"`): admite el texto formateado con
  * `Intl.NumberFormat`, que un `type="number"` no permite.
  *
@@ -212,7 +211,7 @@ export class MimiNumberInput implements FormValueControl<number | null>, MimiFie
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   /** Clases de la caja, mezcladas con `cn()` (gana la del usuario). */
   readonly userClass = input('', { alias: 'class' });

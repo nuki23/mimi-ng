@@ -85,7 +85,7 @@ export const KANBAN_01_COLUMNS: Kanban01Column[] = [
 /**
  * kanban-01 (Block de Mimi): un tablero con columnas («To do», «In progress», «Done»), tarjetas con
  * título, etiqueta y responsable, y el movimiento entre columnas con el puntero, el dedo y el
- * teclado (Sortable List con listas conectadas, R.21). En móvil, las columnas se desplazan en
+ * teclado (Sortable List con listas conectadas). En móvil, las columnas se desplazan en
  * horizontal y se detienen en cada una.
  *
  * Es una página: `ng g mimi kanban-01` la genera en tu carpeta de páginas (`aliases.pages` de
@@ -110,7 +110,7 @@ export const KANBAN_01_COLUMNS: Kanban01Column[] = [
   templateUrl: './kanban-01.html',
   host: {
     '[class]': 'classes()',
-    // Cargando: nada se puede mover, pulsar ni enfocar (R.11).
+    // Cargando: nada se puede mover, pulsar ni enfocar.
     '[attr.data-state]': 'loading() ? "loading" : null',
     '[attr.inert]': 'loading() ? "" : null',
     '[attr.aria-busy]': 'loading() ? "true" : null',

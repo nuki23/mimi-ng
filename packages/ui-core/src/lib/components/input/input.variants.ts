@@ -7,7 +7,7 @@ import {
 import { fieldNativeStyles } from '@/components/ui/utils/field-styles';
 
 /**
- * Clases de mimiInput (docs/design/Mimi Componentes.dc.html, sección 2). Literales para que
+ * Clases de mimiInput. Literales para que
  * Tailwind las detecte. Cascada de la spec 6.2: --mimi-input-* → --mimi-control-* /
  * --mimi-radius → valor del diseño.
  */

@@ -13,8 +13,7 @@ export type MimiBadgeTone = 'primary' | 'secondary' | 'success' | 'warning' | 'i
 const DOT = "gap-1.5 before:size-1.5 before:shrink-0 before:rounded-full before:content-['']";
 
 /**
- * Colores de cada tono en cada variante. Clases completas y literales para Tailwind. Diseño:
- * docs/design/«Mimi F2 Tokens y Tonos» (Tonos en Badge). Outline lleva un punto del color del
+ * Colores de cada tono en cada variante. Clases completas y literales para Tailwind. Outline lleva un punto del color del
  * tono; sin tono (secondary) es neutro, sin punto. El tono secondary no estaba en
  * el diseño: es el de Mimi (spec 13).
  */
@@ -52,9 +51,9 @@ const TONE_CLASSES = {
 } as const satisfies Record<MimiBadgeTone, Record<MimiBadgeVariant, string>>;
 
 /**
- * Clases de mimiBadge (docs/design/Mimi Componentes.dc.html, sección 5). Literales para que
+ * Clases de mimiBadge. Literales para que
  * Tailwind las detecte. 22px de alto, 10px de padding, 12px y peso 600, radio
- * --mimi-badge-radius. Los íconos van a 12px (no están en el diseño; decidido en la tarea 2.4).
+ * --mimi-badge-radius. Los íconos van a 12px (no están en el diseño).
  */
 export const mimiBadgeVariants = cva(
   [

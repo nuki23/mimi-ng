@@ -41,9 +41,8 @@ import {
 import { MIMI_COLOR_PICKER_TEXT } from './color-picker-texts';
 
 /*
- * Color Picker (docs/design/Mimi Color Picker.dc.html; prefijo de tokens `color-picker`, spec
- * 13). Dos piezas (decidido por defecto en la G2.12, opción (a)): el panel `mimi-color-picker` y
- * el disparador `mimi-color-input`, que lo abre en un Popover. El valor es siempre hex en
+ * Color Picker (prefijo de tokens `color-picker`, spec 13). Dos piezas: el panel
+ * `mimi-color-picker` y el disparador `mimi-color-input`, que lo abre en un Popover. El valor es siempre hex en
  * minúsculas; se elige en HSV (el área y el tono, controles propios: el Slider de Mimi pinta la
  * pista con un color, no con el degradado del espectro) y se ve y escribe en HEX u OKLCH.
  *
@@ -115,7 +114,7 @@ let nextId = 0;
   imports: [MimiInput],
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiColorPicker }],
   template: `
-    <!-- M.14: el área es un grupo con dos sliders, uno por eje (la APG no tiene un patrón de dos
+    <!-- El área es un grupo con dos sliders, uno por eje (la APG no tiene un patrón de dos
          dimensiones): cada uno con su valor, su nombre y las cuatro flechas. El puntero mueve los
          dos a la vez. Los sliders cubren el área sin verse; el foco se ve en el área. -->
     <div
@@ -337,7 +336,7 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
   /** Formato del campo al empezar (HEX u OKLCH). El valor sigue siendo hex. */
   readonly format = input<MimiColorFormat>('hex');
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Solo lectura (R.12): el color se ve y se enfoca, pero no cambia (área, tono, paleta ni campo). */
+  /** Solo lectura: el color se ve y se enfoca, pero no cambia (área, tono, paleta ni campo). */
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly invalid = input(false, { transform: booleanAttribute });
   readonly touched = input(false, { transform: booleanAttribute });
@@ -347,7 +346,7 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
   readonly touch = output<void>();
 
   private readonly area = viewChild.required<ElementRef<HTMLElement>>('area');
-  /** El primer control enfocable del área (M.14): recibe el foco del formulario y del puntero. */
+  /** El primer control enfocable del área:recibe el foco del formulario y del puntero. */
   private readonly saturationSlider =
     viewChild.required<ElementRef<HTMLElement>>('saturationSlider');
   private readonly hueBar = viewChild.required<ElementRef<HTMLElement>>('hueBar');
@@ -499,7 +498,7 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
     const element = this.area().nativeElement;
     if (start) {
       this.startDrag(event, element);
-      // El foco va a un control del área, no al grupo (que no es enfocable; M.14).
+      // El foco va a un control del área, no al grupo (que no es enfocable).
       this.saturationSlider().nativeElement.focus();
     } else if (this.dragging !== element) return;
     const { x, y } = this.ratio(event, element);
@@ -515,7 +514,7 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
   }
 
   /**
-   * Un eje del área (M.14, slider de la APG): → y ↑ suben, ← y ↓ bajan, de a 2 % (el paso del
+   * Un eje del área (slider de la APG): → y ↑ suben, ← y ↓ bajan, de a 2 % (el paso del
    * diseño); Re Pág/Av Pág de a 10 %; Inicio/Fin, 0 y 100 %.
    */
   protected onAxisKeydown(event: KeyboardEvent, axis: 's' | 'v'): void {
@@ -566,7 +565,7 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
     queueMicrotask(() => group.querySelector<HTMLElement>(`[data-format="${next}"]`)?.focus());
   }
 
-  /** Paleta y recientes: una parada de Tab y flechas (decidido por defecto en la G2.12). */
+  /** Paleta y recientes: una parada de Tab y flechas. */
   protected onSwatchKeydown(event: KeyboardEvent): void {
     const buttons = Array.from(
       (event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('button'),
@@ -635,7 +634,7 @@ const TRIGGER_CLASSES = cn(
 let nextInputId = 0;
 
 /**
- * Disparador con Popover (el diseño no lo dibuja; propuesta de la G2.12):
+ * Disparador con Popover (el diseño no lo dibuja):
  *
  * ```html
  * <mimi-color-input aria-label="Color de marca" [(value)]="color" [swatches]="paleta" />
@@ -647,7 +646,7 @@ let nextInputId = 0;
   selector: 'mimi-color-input',
   imports: [MimiPopover, MimiPopoverTrigger, MimiPopoverContent, MimiColorPicker],
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiColorInput }],
-  // `size` (M.27): el alto del disparador (32 / 40 / 48 px, como Input) y el selector del panel,
+  // `size`: el alto del disparador (32 / 40 / 48 px, como Input) y el selector del panel,
   // que se pinta en un overlay y por eso recibe el tamaño de verdad (`effective()`).
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   template: `
@@ -688,7 +687,7 @@ let nextInputId = 0;
           [class.text-muted-foreground]="!value()"
           >{{ value() || placeholder() }}</span
         >
-        <!-- Un <button> no admite aria-required (axe, aria-allowed-attr; M.15): «obligatorio»
+        <!-- Un <button> no admite aria-required (axe, aria-allowed-attr): «obligatorio»
              va en la descripción. Oculto: no forma parte del nombre. -->
         <!-- Siempre presente (vacío si no es obligatorio): ver Date Picker (revisor de la 0.9.0). -->
         <span [id]="requiredId" data-slot="required-text" hidden>{{
@@ -739,7 +738,7 @@ export class MimiColorInput implements FormValueControl<string>, MimiFieldContro
   readonly placeholder = input('');
   readonly disabled = input(false, { transform: booleanAttribute });
   /**
-   * Solo lectura (R.12): se ve el color y el campo se enfoca, pero el panel no se abre. El
+   * Solo lectura: se ve el color y el campo se enfoca, pero el panel no se abre. El
    * disparador lleva `aria-disabled` y `data-readonly` (un `button` no admite `aria-readonly`).
    */
   readonly readonly = input(false, { transform: booleanAttribute });
@@ -750,11 +749,11 @@ export class MimiColorInput implements FormValueControl<string>, MimiFieldContro
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   readonly userClass = input('', { alias: 'class' });
   readonly panelClass = input('');
-  /** Cómo se abre el panel (R.34): `auto` = hoja inferior por debajo de 640 px. */
+  /** Cómo se abre el panel:`auto` = hoja inferior por debajo de 640 px. */
   readonly presentation = input<MimiOverlayPresentation>('auto');
   /** Título de la hoja en el teléfono. Por defecto, el `aria-label` o el `<label for>` (C9). */
   readonly sheetTitle = input<string>();
@@ -771,7 +770,7 @@ export class MimiColorInput implements FormValueControl<string>, MimiFieldContro
   protected readonly controlId = computed(() => this.id() || this.baseId);
   protected readonly valueId = `${this.baseId}-value`;
   protected readonly nameId = `${this.baseId}-name`;
-  /** Los ids del usuario, delante de los propios (M.16), con su espacio. */
+  /** Los ids del usuario, delante de los propios, con su espacio. */
   protected readonly userDescribedby = computed(() =>
     this.ariaDescribedby() ? `${this.ariaDescribedby()} ` : '',
   );

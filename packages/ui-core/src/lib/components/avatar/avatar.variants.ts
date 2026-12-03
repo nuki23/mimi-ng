@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
 /**
- * Clases de mimi-avatar (docs/design/Mimi Componentes.dc.html, sección 6). Literales para que
+ * Clases de mimi-avatar. Literales para que
  * Tailwind las detecte. Círculo con fondo --mimi-muted mientras no hay foto; sm 32px / 12px,
  * default 40px / 14px, lg 56px / 18px (el tamaño de letra lo heredan las iniciales).
  */

@@ -1,7 +1,7 @@
 import { InjectionToken, type Provider } from '@angular/core';
 
 /*
- * Ajustes y textos de los paneles flotantes en el teléfono (R.34), sin @angular/cdk: así
+ * Ajustes y textos de los paneles flotantes en el teléfono, sin @angular/cdk: así
  * `provideMimiOverlay` y `provideMimiOverlayText` pueden ir en `app.config.ts` sin llevar el
  * overlay al chunk inicial. La hoja está en `utils/sheet.ts`.
  */
@@ -85,7 +85,7 @@ export interface MimiSheetLevel {
 }
 
 /**
- * Los niveles de la hoja (R.34): un submenú dentro de la hoja abre un nivel aparte, con «Atrás»
+ * Los niveles de la hoja:un submenú dentro de la hoja abre un nivel aparte, con «Atrás»
  * y su título en la cabecera. Lo da la hoja (`utils/sheet`); aquí solo el token, sin CDK, para
  * que el menú no traiga la hoja.
  * @internal No forma parte de la API de Mimi.

@@ -1,5 +1,5 @@
 // Solo la API pública: MimiSelectOutlet es interno (se queda en './select'). La lista es la de
-// option-list (MimiOptionList), desde la M.9.
+// option-list (MimiOptionList).
 export {
   type MimiOption,
   type MimiOptionGroup,

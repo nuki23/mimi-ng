@@ -28,10 +28,8 @@ import {
 } from '@/components/ui/utils/field-state';
 
 /*
- * Date Picker (docs/design/Mimi F3 Combobox Fechas Hora.dc.html, «2 · Date Picker y Date
- * Range»; prefijo de tokens `date`, spec 13): un botón con la fecha que abre el calendario en un
- * Popover (`role="dialog"`). No se escribe la fecha a mano en la 0.3.0 (decidido por defecto en
- * la G2.9, como el diseño).
+ * Date Picker (prefijo de tokens `date`, spec 13): un botón con la fecha que abre el calendario
+ * en un Popover (`role="dialog"`). No se escribe la fecha a mano en la 0.3.0 (como el diseño).
  */
 
 /** El disparador: la caja de Input con un botón (los estados de Input, spec 13, «Campos»). */
@@ -124,7 +122,7 @@ const toDate = (value: unknown): MimiDate | undefined =>
           [id]="valueId"
           >{{ label() || placeholder() }}</span
         >
-        <!-- Un <button> no admite aria-required (axe, aria-allowed-attr; M.15): «obligatorio»
+        <!-- Un <button> no admite aria-required (axe, aria-allowed-attr): «obligatorio»
              va en la descripción. Oculto: no forma parte del nombre. -->
         <!-- Siempre en el DOM y siempre en el aria-describedby (vacío si no es obligatorio): si
              el atributo cambiara con required(), Angular lo reescribiría entero y borraría los
@@ -193,7 +191,7 @@ export class MimiDatePicker implements FormValueControl<MimiDate | null>, MimiFi
   readonly placeholder = input('');
   readonly disabled = input(false, { transform: booleanAttribute });
   /**
-   * Solo lectura (R.12): el valor se ve y se puede enfocar, pero no cambia ni abre el panel. El
+   * Solo lectura: el valor se ve y se puede enfocar, pero no cambia ni abre el panel. El
    * disparador es un `button`, que no admite `aria-readonly`: lleva `aria-disabled` (sigue
    * enfocable y su nombre dice el valor) y `data-readonly` para el aspecto, como File Upload.
    */
@@ -206,13 +204,13 @@ export class MimiDatePicker implements FormValueControl<MimiDate | null>, MimiFi
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   /** Clases del disparador, mezcladas con `cn()`. */
   readonly userClass = input('', { alias: 'class' });
   /** Clases del panel. */
   readonly panelClass = input('');
-  /** Cómo se abre el calendario (R.34): `auto` = hoja inferior por debajo de 640 px. */
+  /** Cómo se abre el calendario:`auto` = hoja inferior por debajo de 640 px. */
   readonly presentation = input<MimiOverlayPresentation>('auto');
   /** Título de la hoja en el teléfono. Por defecto, el `aria-label` o el `<label for>` (C9). */
   readonly sheetTitle = input<string>();
@@ -222,7 +220,7 @@ export class MimiDatePicker implements FormValueControl<MimiDate | null>, MimiFi
 
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
   private readonly popover = viewChild.required(MimiPopover);
-  /** Abierto en la hoja (el teléfono, R.34): el calendario se estira a lo ancho. */
+  /** Abierto en la hoja (el teléfono): el calendario se estira a lo ancho. */
   protected readonly inSheet = computed(() => this.popover().presentationMode() !== 'popover');
   readonly fieldState = injectFieldState();
   get controlElement(): HTMLElement {
@@ -233,7 +231,7 @@ export class MimiDatePicker implements FormValueControl<MimiDate | null>, MimiFi
   protected readonly controlId = computed(() => this.id() || this.baseId);
   protected readonly valueId = `${this.baseId}-value`;
   protected readonly nameId = `${this.baseId}-name`;
-  /** Los ids del usuario, delante de los propios (M.16), con su espacio. */
+  /** Los ids del usuario, delante de los propios, con su espacio. */
   protected readonly userDescribedby = computed(() =>
     this.ariaDescribedby() ? `${this.ariaDescribedby()} ` : '',
   );

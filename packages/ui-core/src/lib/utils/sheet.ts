@@ -31,7 +31,7 @@ import {
 } from '@/components/ui/utils/overlay-config';
 
 /*
- * La hoja común de Mimi (R.34 y G4.2): un panel modal pegado a un borde de la pantalla (abajo, a
+ * La hoja común de Mimi:un panel modal pegado a un borde de la pantalla (abajo, a
  * la izquierda o a la derecha) o a pantalla completa. La usan los paneles de los componentes en
  * el teléfono (Select, Combobox, menús, Popover…) y el componente público Sheet.
  *
@@ -353,8 +353,8 @@ export class MimiSheetOverlay implements MimiSheetLevels {
     const ref = this.ref;
     if (!ref || this.state() === 'closed') return;
     this.state.set('closed');
-    // El fondo se desvanece pero sigue montado: si se reabre durante la salida, vuelve (revisor
-    // D1: `detachBackdrop()` no tiene vuelta atrás con el mismo diálogo). Se va con `ref.close()`.
+    // El fondo se desvanece pero sigue montado: si se reabre durante la salida, vuelve
+    // (`detachBackdrop()` no tiene vuelta atrás con el mismo diálogo). Se va con `ref.close()`.
     ref.overlayRef.backdropElement?.classList.add(...BACKDROP_CLOSING);
     const closing = ++this.closing;
     afterNextRender(

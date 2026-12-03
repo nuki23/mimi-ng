@@ -38,14 +38,12 @@ import {
 } from '@/components/ui/utils/field-state';
 
 /*
- * Date Range (docs/design/Mimi F3 Combobox Fechas Hora.dc.html, «2 · Date Picker y Date
- * Range»; prefijo de tokens `date`, spec 13): un botón con el periodo y la cuenta de días que
- * abre el calendario en modo rango, con atajos opcionales. Componente aparte del Date Picker
- * (decidido por defecto en la G2.9), con el mismo calendario.
+ * Date Range (prefijo de tokens `date`, spec 13): un botón con el periodo y la cuenta de días que
+ * abre el calendario en modo rango, con atajos opcionales. Componente aparte del Date Picker,
+ * con el mismo calendario.
  *
  * Elección: el primer clic marca el inicio; el segundo, el fin (si es anterior, se intercambian);
- * el siguiente empieza otro periodo. El modelo cambia solo con los dos extremos (decidido por
- * defecto en la G2.9): lo que se ve con solo el inicio vive en Mimi.
+ * el siguiente empieza otro periodo. El modelo cambia solo con los dos extremos: lo que se ve con solo el inicio vive en Mimi.
  */
 
 /** Un atajo: texto y periodo (`{ label: 'Últimos 7 días', range: { start, end } }`). */
@@ -155,7 +153,7 @@ let nextId = 0;
             <span data-slot="days" class="shrink-0 text-xs text-muted-foreground">{{ days }}</span>
           }
         </span>
-        <!-- Un <button> no admite aria-required (axe, aria-allowed-attr; M.15): «obligatorio»
+        <!-- Un <button> no admite aria-required (axe, aria-allowed-attr): «obligatorio»
              va en la descripción. Oculto: no forma parte del nombre. -->
         <!-- Siempre presente (vacío si no es obligatorio): ver Date Picker (revisor de la 0.9.0). -->
         <span [id]="requiredId" data-slot="required-text" hidden>{{
@@ -255,7 +253,7 @@ export class MimiDateRangePicker
   readonly placeholder = input('');
   readonly disabled = input(false, { transform: booleanAttribute });
   /**
-   * Solo lectura (R.12): el valor se ve y se puede enfocar, pero no cambia ni abre el panel. El
+   * Solo lectura: el valor se ve y se puede enfocar, pero no cambia ni abre el panel. El
    * disparador lleva `aria-disabled` y `data-readonly` (un `button` no admite `aria-readonly`).
    */
   readonly readonly = input(false, { transform: booleanAttribute });
@@ -266,13 +264,13 @@ export class MimiDateRangePicker
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   readonly userClass = input('', { alias: 'class' });
   readonly panelClass = input('');
-  /** Cómo se abre (R.34): `auto` = pantalla completa por debajo de 640 px (un mes debajo del otro). */
+  /** Cómo se abre: `auto` = pantalla completa por debajo de 640 px (un mes debajo del otro). */
   readonly presentation = input<MimiOverlayPresentation>('auto');
-  /** Título de la hoja en el teléfono. Por defecto, el `aria-label` o el `<label for>` (C9). */
+  /** Título de la hoja en el teléfono. Por defecto, el `aria-label` o el `<label for>`. */
   readonly sheetTitle = input<string>();
 
   /** Se cerró el panel: marca el control como tocado. */
@@ -281,7 +279,7 @@ export class MimiDateRangePicker
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
   private readonly popover = viewChild.required(MimiPopover);
   /**
-   * Abierto a pantalla completa (el teléfono, R.34): el calendario se estira y los atajos van en
+   * Abierto a pantalla completa (el teléfono): el calendario se estira y los atajos van en
    * una fila a lo ancho, encima (en una columna de 130px quedaban estrechos, con un hueco al lado).
    */
   protected readonly inSheet = computed(() => this.popover().presentationMode() !== 'popover');
@@ -304,7 +302,7 @@ export class MimiDateRangePicker
   protected readonly controlId = computed(() => this.id() || this.baseId);
   protected readonly valueId = `${this.baseId}-value`;
   protected readonly nameId = `${this.baseId}-name`;
-  /** Los ids del usuario, delante de los propios (M.16), con su espacio. */
+  /** Los ids del usuario, delante de los propios, con su espacio. */
   protected readonly userDescribedby = computed(() =>
     this.ariaDescribedby() ? `${this.ariaDescribedby()} ` : '',
   );

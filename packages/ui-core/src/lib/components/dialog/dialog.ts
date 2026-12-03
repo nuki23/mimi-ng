@@ -35,8 +35,7 @@ import { MIMI_OVERLAY_ANIMATION, mimiWaitForExit } from '@/components/ui/utils/o
 import { MIMI_DIALOG_TEXT } from './dialog-texts';
 
 /*
- * Dialog (docs/design/Mimi F2 Overlays.dc.html, «1 · Dialog»; prefijo de tokens `dialog`, spec
- * 13): panel centrado de 420px sobre un fondo oscurecido y desenfocado, con la X arriba a la
+ * Dialog (prefijo de tokens `dialog`, spec 13): panel centrado de 420px sobre un fondo oscurecido y desenfocado, con la X arriba a la
  * derecha (32px, a 12px del borde), encabezado, cuerpo y pie con 24px a los lados.
  *
  * Por dentro usa @angular/cdk/dialog (decisión 4.3): el CDK da el rol, el encierro del foco, el
@@ -58,7 +57,7 @@ export interface MimiDialogConfig<D = unknown> {
   /** Otro nombre de `class` (el de cdk Dialog y de `panelClass` de Select y Combobox). */
   panelClass?: string;
   /**
-   * Tamaño del panel (R.6): `sm` 360px, `md` 420px (por defecto, el de siempre) y `lg` 560px, con
+   * Tamaño del panel: `sm` 360px, `md` 420px (por defecto, el de siempre) y `lg` 560px, con
    * 16px de relleno en `sm`. `width` y `maxWidth` mandan sobre él; nunca pasa de la pantalla menos 32px.
    */
   size?: MimiSize;
@@ -126,7 +125,7 @@ export class MimiDialogRef<R = unknown> {
   /** Uso interno: «closed» mientras dura la animación de salida. */
   readonly state = signal<'open' | 'closed'>('open');
   /**
-   * Con el diálogo abierto, `true` bloquea Escape, el clic en el fondo y `closeAll()` (M.1: lo
+   * Con el diálogo abierto, `true` bloquea Escape, el clic en el fondo y `closeAll()` (lo
    * usa Confirm mientras corre su acción). Se lee en el momento del evento, no al abrir. `close()`
    * sigue cerrando: es el contenido el que decide. Una navegación también cierra (la del CDK).
    */
@@ -284,7 +283,7 @@ export class MimiDialogOutlet {
         return;
       }
       const componentRef = this.viewContainer.createComponent(content, { injector: this.injector });
-      // `inputs` (R.7): los valores de las entradas del componente, antes de la primera detección.
+      // `inputs`: los valores de las entradas del componente, antes de la primera detección.
       for (const [name, value] of Object.entries(this.options?.config.inputs ?? {})) {
         componentRef.setInput(name, value);
       }
@@ -502,7 +501,7 @@ export class MimiDialogService {
     return ref;
   }
 
-  /** Cierra todos los diálogos abiertos, menos los bloqueados con `ref.disableClose` (M.1). */
+  /** Cierra todos los diálogos abiertos, menos los bloqueados con `ref.disableClose`. */
   closeAll(): void {
     for (const ref of [...this.refs]) if (!ref.disableClose()) ref.close();
   }
@@ -608,7 +607,7 @@ export class MimiDialog {
   readonly width = input<string>();
   /** Ancho máximo del panel (un valor CSS). */
   readonly maxWidth = input<string>();
-  /** `sm` 360px, `md` 420px (por defecto) o `lg` 560px (R.6). */
+  /** `sm` 360px, `md` 420px (por defecto) o `lg` 560px. */
   readonly size = input<MimiSize>();
   /** Relleno lateral de las piezas (un valor CSS). */
   readonly padding = input<string>();

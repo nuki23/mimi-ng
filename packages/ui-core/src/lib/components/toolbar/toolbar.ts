@@ -27,11 +27,10 @@ import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 import { MimiSized } from '@/components/ui/utils/size';
 
 /*
- * mimi-toolbar (docs/design/Mimi F2 Toast Tabs Toolbar.dc.html, «4 · Toolbar»; prefijo de tokens
- * `toolbar`, spec 13): píldora translúcida con botones redondos, horizontal o vertical.
+ * mimi-toolbar (prefijo de tokens `toolbar`, spec 13): píldora translúcida con botones redondos, horizontal o vertical.
  *
  * Patrón toolbar de WAI-ARIA con el FocusKeyManager de @angular/cdk/a11y (no @angular/aria: spec 4,
- * excepción de la G1.10). Los botones son del usuario y son nativos: Enter, Espacio y el clic
+ * excepción). Los botones son del usuario y son nativos: Enter, Espacio y el clic
  * funcionan sin rodeos. Mimi pone el tabindex itinerante (una sola parada de Tab) y le avisa al
  * gestor dónde está el foco (`focusin`), también si se movió por código.
  */

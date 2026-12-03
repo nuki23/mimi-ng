@@ -32,10 +32,8 @@ import {
 import { MIMI_FILE_UPLOAD_TEXT } from './file-upload-texts';
 
 /*
- * File Upload (docs/design/Mimi F3 Archivos Tags Toggle Color.dc.html, «9 · File Upload»;
- * prefijo de tokens `upload`, spec 13). Dos piezas (decidido por defecto en la G2.11, opción
- * (b)): `mimi-file-upload`, la zona de soltar, que es el control de formulario (`File[]`), y
- * `mimi-file-list` con `mimi-file-item`, de presentación, que la app arma con el estado de su
+ * File Upload (prefijo de tokens `upload`, spec 13). Dos piezas: `mimi-file-upload`, la zona de
+ * soltar, que es el control de formulario (`File[]`), y `mimi-file-list` con `mimi-file-item`, de presentación, que la app arma con el estado de su
  * subida. Mimi no sube nada.
  */
 
@@ -142,7 +140,7 @@ let nextId = 0;
 @Component({
   selector: 'mimi-file-upload',
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiFileUpload }],
-  // `size` (M.27): alto mínimo 136 / 176 / 216 px, relleno, ícono 36 / 44 / 52 px y los textos.
+  // `size`: alto mínimo 136 / 176 / 216 px, relleno, ícono 36 / 44 / 52 px y los textos.
   // La lista de archivos (`mimi-file-item`) no cambia: su `size` es el peso del archivo.
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   template: `
@@ -196,7 +194,7 @@ let nextId = 0;
           >{{ hint() }}</span
         >
       }
-      <!-- Un <button> no admite aria-required (axe, aria-allowed-attr; M.15): «obligatorio»
+      <!-- Un <button> no admite aria-required (axe, aria-allowed-attr): «obligatorio»
            va en la descripción. Oculto: no forma parte del nombre. -->
       <!-- Siempre presente (vacío si no es obligatorio): ver Date Picker (revisor de la 0.9.0). -->
       <span [id]="requiredId" data-slot="required-text" hidden>{{
@@ -258,7 +256,7 @@ export class MimiFileUpload implements FormValueControl<File[]>, MimiFieldContro
   readonly hint = input('');
   readonly disabled = input(false, { transform: booleanAttribute });
   /**
-   * Solo lectura (R.12): no abre el selector ni acepta archivos soltados. El botón es un `button`
+   * Solo lectura: no abre el selector ni acepta archivos soltados. El botón es un `button`
    * (no admite `aria-readonly`): queda con `aria-disabled` y se puede enfocar.
    */
   readonly readonly = input(false, { transform: booleanAttribute });
@@ -271,7 +269,7 @@ export class MimiFileUpload implements FormValueControl<File[]>, MimiFieldContro
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   /** Ids de etiquetas propias; van delante del título en el nombre accesible. */
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   readonly userClass = input('', { alias: 'class' });
 
@@ -307,7 +305,7 @@ export class MimiFileUpload implements FormValueControl<File[]>, MimiFieldContro
       .join(' '),
   );
   protected readonly requiredId = `${this.baseId}-required`;
-  /** Los ids del usuario (M.16) y «obligatorio» (vacío si no lo es): la pista ya está en el nombre. */
+  /** Los ids del usuario y «obligatorio» (vacío si no lo es): la pista ya está en el nombre. */
   protected readonly describedBy = computed(() =>
     [this.ariaDescribedby(), this.requiredId].filter(Boolean).join(' '),
   );

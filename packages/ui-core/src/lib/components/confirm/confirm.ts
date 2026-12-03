@@ -31,10 +31,9 @@ import type { MimiSize } from '@/components/ui/utils/size';
 import { MIMI_CONFIRM_TEXT } from './confirm-texts';
 
 /*
- * Confirm (docs/design/Mimi F2 Overlays.dc.html, «2 · Confirm»; prefijo de tokens `confirm`,
- * spec 13): un alertdialog sin X, con un círculo de 40px para el ícono, el título, la descripción y
- * dos botones de 36px a la derecha. Su ancho es el de Dialog en `sm` (360px) por defecto (R.27;
- * hasta la 0.6.0, 380px fijos); `--mimi-confirm-width` sigue mandando si lo pones.
+ * Confirm (prefijo de tokens `confirm`, spec 13): un alertdialog sin X, con un círculo de 40px para el ícono, el título, la descripción y
+ * dos botones de 36px a la derecha. Su ancho es el de Dialog en `sm` (360px) por defecto
+ * (hasta la 0.6.0, 380px fijos); `--mimi-confirm-width` sigue mandando si lo pones.
  *
  * Por dentro abre un Dialog (MimiDialogService): el foco, el fondo, Escape, el bloqueo del scroll
  * y la animación son suyos. Confirm solo pone el contenido y traduce el cierre a true o false.
@@ -65,7 +64,7 @@ export interface MimiConfirmOptions {
   /** Clases del panel, mezcladas con `cn()` (gana la del usuario). */
   class?: string;
   /**
-   * La acción que confirma (M.1), si es asíncrona: con ella, Confirmar muestra «cargando» y el
+   * La acción que confirma, si es asíncrona: con ella, Confirmar muestra «cargando» y el
    * diálogo espera a que termine (sin cerrar con Escape ni con `closeAll()`, y sin doble envío).
    * Si termina bien, `confirm()` responde `true`; si falla, el error va al `ErrorHandler`, el
    * diálogo sigue abierto y el foco vuelve a Confirmar (se puede reintentar o cancelar).
@@ -162,7 +161,7 @@ class MimiConfirmContent {
     read: ElementRef<HTMLButtonElement>,
   });
 
-  /** La acción de `onConfirm` está corriendo (M.1). */
+  /** La acción de `onConfirm` está corriendo. */
   protected readonly busy = signal(false);
   /** Marca síncrona: el `disabled` llega en el render siguiente y dos clics seguidos llegarían. */
   private pending = false;

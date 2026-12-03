@@ -75,14 +75,14 @@ import { MimiSheetOutlet, MimiSheetOverlay } from '@/components/ui/utils/sheet';
 import { MIMI_SELECT_TEXT } from './select-texts';
 
 /*
- * Select (docs/design/Mimi F2 Select.dc.html; prefijo de tokens `select`, spec 13): disparador del
+ * Select (prefijo de tokens `select`, spec 13): disparador del
  * alto de Input, panel a 8px con el ancho del disparador, opción de 34px, buscador de 40px,
  * limpiar, grupos, opciones deshabilitadas, sin resultados y cargando.
  *
  * Por dentro: @angular/aria (Combobox + Listbox) da los roles, aria-activedescendant y el teclado
  * de la lista; @angular/cdk/overlay posiciona el panel (popover nativo 'inline'). Nada de aria ni
- * del CDK sale en la API pública (decisión 4.3). Lo que aria no hace y pone Mimi está marcado con
- * «Rodeo» (plan, G1.5b).
+ * del CDK sale en la API pública. Lo que aria no hace y pone Mimi está marcado con
+ * «Rodeo».
  */
 
 /** Una opción de Select. `hint` es el texto atenuado de la derecha («Sin cobertura»). */
@@ -140,7 +140,7 @@ const ICON = {
   host: { '[class]': 'classes()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-// M.9: la lógica (entradas, comparar sin tildes, partir el texto) es la de `MimiHighlight` de
+// La lógica (entradas, comparar sin tildes, partir el texto) es la de `MimiHighlight` de
 // option-list; aquí solo queda el selector propio y la plantilla.
 export class MimiSelectHighlight extends MimiHighlight {}
 
@@ -246,7 +246,7 @@ const CHEVRON_WITH_CLEAR_CLASSES = cn(
 const PANEL_CLASSES =
   'w-full max-w-[calc(100vw_-_16px)] overflow-hidden rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-select-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-shadow-popover))] outline-none';
 
-/** La barra del buscador; en la hoja, sin el borde de abajo y como un campo (R.34). */
+/** La barra del buscador; en la hoja, sin el borde de abajo y como un campo. */
 const SEARCH_BAR_CLASSES =
   'flex h-10 shrink-0 items-center gap-2 border-b-[length:var(--mimi-border-width,1px)] border-border px-3 text-muted-foreground';
 const SHEET_SEARCH_BAR_CLASSES =
@@ -472,7 +472,7 @@ const SEARCH_INPUT_CLASSES =
       </ng-template>
     </ng-template>
 
-    <!-- El buscador y su lista: en el panel y, en el teléfono, arriba en la hoja (R.34). -->
+    <!-- El buscador y su lista: en el panel y, en el teléfono, arriba en la hoja. -->
     <ng-template #searchContent>
       <div [class]="searchBarClasses()">
         <svg
@@ -530,7 +530,7 @@ const SEARCH_INPUT_CLASSES =
     </ng-template>
 
     <!--
-      En el teléfono (R.34): un diálogo (la hoja) con la lista. El panel de aria no entra: sin
+      En el teléfono: un diálogo (la hoja) con la lista. El panel de aria no entra: sin
       buscador, la lista va sola (recibe el foco y su teclado); con buscador, el buscador de arriba.
     -->
     <ng-template
@@ -655,7 +655,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
   /** Cargando: spinner en el disparador y, en el panel, el estado de carga en vez de la lista. */
   readonly loading = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Solo lectura (R.12): el valor se ve y se puede enfocar, pero no cambia ni abre el panel. */
+  /** Solo lectura: el valor se ve y se puede enfocar, pero no cambia ni abre el panel. */
   readonly readonly = input(false, { transform: booleanAttribute });
   /** Los pasa el formulario. Se muestra el error si es inválido y se tocó o modificó. */
   readonly invalid = input(false, { transform: booleanAttribute });
@@ -666,7 +666,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   /** Clases del disparador, mezcladas con `cn()` (gana la del usuario). */
   readonly userClass = input('', { alias: 'class' });
@@ -679,7 +679,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
   /** El panel mide al menos lo que el disparador (más si una opción lo pide). Con `false`, lo que pida su contenido. */
   readonly matchWidth = input(true, { transform: booleanAttribute });
   /**
-   * Cómo se abre (R.34): `auto` (por defecto) = panel desde 640 px y, por debajo, la hoja
+   * Cómo se abre: `auto` (por defecto) = panel desde 640 px y, por debajo, la hoja
    * inferior; `popover`, `sheet` o `fullscreen` lo fijan.
    */
   readonly presentation = input<MimiOverlayPresentation>('auto');
@@ -731,7 +731,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
   protected readonly sized = inject(MimiSized);
   private readonly overlayConfig = inject(MIMI_OVERLAY_CONFIG);
   private readonly document = inject(DOCUMENT);
-  /** La presentación de esta apertura (se elige al abrir, R.34). */
+  /** La presentación de esta apertura (se elige al abrir). */
   protected readonly mode = signal<MimiResolvedPresentation>('popover');
   /** La hoja está abierta. */
   protected readonly sheetOpen = computed(() => this.open() && this.mode() !== 'popover');
@@ -875,7 +875,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
 
   /**
    * aria abre y cierra con el disparador. Con la hoja abierta, el foco pasa a ella y aria cierra
-   * («foco fuera»): eso no cuenta; la hoja se cierra con lo suyo (R.34).
+   * («foco fuera»): eso no cuenta; la hoja se cierra con lo suyo.
    */
   protected onExpandedChange(open: boolean): void {
     if (!open && this.sheetOpen()) return;
@@ -978,11 +978,11 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
     return !!key;
   }
 
-  /** Lo escrito con el panel cerrado (M.6), que se reinicia tras `TYPEAHEAD_DELAY`. */
+  /** Lo escrito con el panel cerrado, que se reinicia tras `TYPEAHEAD_DELAY`. */
   private typed = '';
 
   /**
-   * M.6, búsqueda por letra con el panel cerrado (como el `<select>` nativo): varias letras
+   * Búsqueda por letra con el panel cerrado (como el `<select>` nativo): varias letras
    * seguidas buscan ese comienzo desde el principio de la lista; la misma letra repetida pasa a la
    * siguiente opción que empieza así, y vuelve a empezar. Sin tildes ni mayúsculas
    * (`mimiNormalizeText`); las deshabilitadas no se eligen.
@@ -1036,7 +1036,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
         this.setOpen(true);
         return;
       }
-      // M.6: una letra con el panel cerrado elige sin abrir, como el <select> nativo (aria no lo
+      // Una letra con el panel cerrado elige sin abrir, como el <select> nativo (aria no lo
       // hace: con el panel cerrado no hay lista). Espacio sigue abriendo (lo atiende aria antes).
       if (key.length === 1 && key !== ' ' && !altKey) {
         event.preventDefault();
@@ -1070,7 +1070,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
       this.close(true);
     } else if (key === 'Tab') {
       // El panel está fuera del orden del documento: el Tab sigue desde el disparador. En la
-      // hoja no: el foco queda atrapado en ella (R.34).
+      // hoja no: el foco queda atrapado en ella.
       if (!this.sheetOpen()) this.close(true);
     } else if (key === 'Enter') {
       event.preventDefault();

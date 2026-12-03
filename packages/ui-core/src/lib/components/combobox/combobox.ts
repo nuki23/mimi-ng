@@ -77,8 +77,7 @@ import { MimiSheetOverlay } from '@/components/ui/utils/sheet';
 import { MIMI_COMBOBOX_TEXT } from './combobox-texts';
 
 /*
- * Combobox / Autocomplete (docs/design/Mimi F3 Combobox Fechas Hora.dc.html, «1 · Combobox /
- * Autocomplete»; prefijo de tokens `combobox`, spec 13). Un campo donde se escribe para filtrar
+ * Combobox / Autocomplete (prefijo de tokens `combobox`, spec 13). Un campo donde se escribe para filtrar
  * una lista y elegir; con `creatable`, crear un valor nuevo; con `loading` y `(searchChange)`,
  * buscar en el servidor.
  *
@@ -154,7 +153,7 @@ const OPTION_CLASSES = cn(
 const OPTION_MULTIPLE_CLASSES = cn(OPTION_CLASSES, 'gap-2.5');
 
 /**
- * En la pantalla completa (R.34): el campo de búsqueda con la caja de los campos, la lista ocupa
+ * En la pantalla completa: el campo de búsqueda con la caja de los campos, la lista ocupa
  * lo que quede y cada opción mide 44 px (objetivo táctil).
  */
 const SHEET_SEARCH_CLASSES = cn(
@@ -405,7 +404,7 @@ export class MimiComboboxOption {
     </ng-template>
 
     <!--
-      En el teléfono (R.34): un diálogo a pantalla completa con su propio campo de búsqueda arriba
+      En el teléfono: un diálogo a pantalla completa con su propio campo de búsqueda arriba
       (con su combobox: el panel de aria del campo no entra), los chips del múltiple y la lista.
     -->
     <ng-template
@@ -536,7 +535,7 @@ export class MimiCombobox<T = unknown>
   readonly clearable = input(false, { transform: booleanAttribute });
   readonly placeholder = input('');
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Solo lectura (R.12): el valor se ve y se puede enfocar, pero no cambia ni abre el panel. */
+  /** Solo lectura: el valor se ve y se puede enfocar, pero no cambia ni abre el panel. */
   readonly readonly = input(false, { transform: booleanAttribute });
   /** Los pasa el formulario. Se muestra el error si es inválido y se tocó o modificó. */
   readonly invalid = input(false, { transform: booleanAttribute });
@@ -547,7 +546,7 @@ export class MimiCombobox<T = unknown>
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   /** Clases de la caja del campo, mezcladas con `cn()` (gana la del usuario). */
   readonly userClass = input('', { alias: 'class' });
@@ -558,7 +557,7 @@ export class MimiCombobox<T = unknown>
   /** Alineación del panel con el campo (como Popover). */
   readonly align = input<MimiOverlayAlign>('start');
   /**
-   * Cómo se abre (R.34): `auto` (por defecto) = panel desde 640 px y, por debajo, pantalla
+   * Cómo se abre: `auto` (por defecto) = panel desde 640 px y, por debajo, pantalla
    * completa con su campo de búsqueda; `popover`, `sheet` o `fullscreen` lo fijan.
    */
   readonly presentation = input<MimiOverlayPresentation>('auto');
@@ -656,7 +655,7 @@ export class MimiCombobox<T = unknown>
   private readonly overlayConfig = inject(MIMI_OVERLAY_CONFIG);
   private readonly document = inject(DOCUMENT);
   private readonly sheetField = viewChild<ElementRef<HTMLInputElement>>('sheetField');
-  /** La presentación de esta apertura (se elige al abrir, R.34). */
+  /** La presentación de esta apertura (se elige al abrir). */
   protected readonly presentationMode = signal<MimiResolvedPresentation>('popover');
   /**
    * La descripción del campo (la ayuda y el mensaje de error que le pone mimi-form-field), leída
@@ -911,7 +910,7 @@ export class MimiCombobox<T = unknown>
 
   /**
    * aria abre y cierra con el campo. Con la pantalla completa abierta, el foco pasa a ella y aria
-   * cierra («foco fuera»): eso no cuenta; se cierra con lo suyo (R.34).
+   * cierra («foco fuera»): eso no cuenta; se cierra con lo suyo.
    */
   protected onExpandedChange(open: boolean): void {
     if (!open && this.sheetOpen()) return;

@@ -22,8 +22,7 @@ import { MimiPaginationPageSize } from './pagination-page-size';
 import { MIMI_PAGINATION_TEXT } from './pagination-texts';
 
 /*
- * Pagination (docs/design/Mimi Pagination.dc.html y Mimi F7 Pagination.dc.html; prefijo de tokens
- * `pagination`, spec 13): píldora compacta `[←] [página] / total [→] | registros por página`.
+ * Pagination (prefijo de tokens `pagination`, spec 13): píldora compacta `[←] [página] / total [→] | registros por página`.
  *
  * Es una región de navegación (`role="navigation"`) con paradas de Tab normales: son tres o cuatro
  * controles distintos, no una fila de ítems iguales, y el campo necesita sus flechas. ← y → usan
@@ -218,7 +217,7 @@ let warnedSize = false;
       </span>
     }
   `,
-  // P4: el tamaño con `MimiSized`, como el resto (hereda el de un `[mimiSize]` de arriba).
+  // El tamaño con `MimiSized`, como el resto (hereda el de un `[mimiSize]` de arriba).
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   host: {
     role: 'navigation',
@@ -245,7 +244,7 @@ export class MimiPagination {
   /**
    * Tamaño (`size`, de `MimiSized`), con la escala del tema: `sm`, botones de 32px y 40px de alto
    * en total; `md` (por defecto, o el de un `[mimiSize]` de arriba), 40 y 50px; `lg`, 48 y 60px
-   * (el total suma el relleno y el borde de la píldora). Hasta la 0.8.0, `sm` por defecto (P4).
+   * (el total suma el relleno y el borde de la píldora). Hasta la 0.8.0, `sm` por defecto.
    */
   private readonly sized = inject(MimiSized);
   /** El tamaño de verdad: el propio, el del contenedor `mimiSize` o `md`. */

@@ -42,8 +42,7 @@ import {
 import { MIMI_COMMAND_TEXT } from './command-texts';
 
 /*
- * Command ⌘K (docs/design/Mimi F4 Command Tree Sortable.dc.html, «1 · Command ⌘K»; prefijo de
- * tokens `command`, spec 13). Una paleta de comandos: se escribe para filtrar y Enter o un clic
+ * Command ⌘K (prefijo de tokens `command`, spec 13). Una paleta de comandos: se escribe para filtrar y Enter o un clic
  * ejecutan el comando activo.
  *
  * - `mimi-command`: la paleta (buscador, lista y pie), que también se puede poner en la página.
@@ -111,8 +110,8 @@ export class MimiCommandEmpty {}
 
 /**
  * Uso interno: pinta la plantilla del ícono. Recibe el comando (siempre el mismo objeto de
- * `items`), no un contexto nuevo en cada detección de cambios (NG0103, G3.2); sin
- * `NgTemplateOutlet`, que lleva `@angular/common` al JS inicial del sitio (G3.1).
+ * `items`), no un contexto nuevo en cada detección de cambios (NG0103); sin
+ * `NgTemplateOutlet`, que lleva `@angular/common` al JS inicial del sitio.
  * @internal No forma parte de la API de Mimi.
  */
 @Directive({ selector: '[mimiCommandOutlet]' })
@@ -469,7 +468,7 @@ const DIALOG_PANEL_CLASSES = cn(
 );
 
 /**
- * A pantalla completa en el teléfono (R.34, decidido por el usuario el 15/11/2026): el buscador
+ * A pantalla completa en el teléfono (decidido por el usuario el 15/11/2026): el buscador
  * arriba y la lista hasta abajo, sin el hueco de arriba ni los bordes.
  */
 const FULLSCREEN_PANEL_CLASSES =
@@ -535,7 +534,7 @@ export class MimiCommandDialog<T = unknown> implements MimiCommandHost {
   /** Clases del panel, mezcladas con `cn()`. */
   readonly userClass = input('', { alias: 'class' });
   /**
-   * Cómo se abre (R.34): `auto` = a pantalla completa por debajo de 640 px y, si no, la ventana
+   * Cómo se abre: `auto` = a pantalla completa por debajo de 640 px y, si no, la ventana
    * centrada de siempre (`popover`). `sheet` se trata como `fullscreen`.
    */
   readonly presentation = input<MimiOverlayPresentation>('auto');

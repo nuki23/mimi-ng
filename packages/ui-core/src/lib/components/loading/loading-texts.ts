@@ -1,7 +1,7 @@
 import { InjectionToken, type Provider } from '@angular/core';
 
 /*
- * Textos de la carga (R.23), en archivo propio y sin @angular/cdk: se pueden proveer en
+ * Textos de la carga, en archivo propio y sin @angular/cdk: se pueden proveer en
  * `app.config.ts` sin llevar la capa al chunk inicial.
  */
 

@@ -25,7 +25,7 @@ let nextId = 0;
 /**
  * La caja de la casilla (16px; marcada o mixta, `primary` con su sombra), según su
  * `data-state="checked | indeterminate | unchecked"`. La usa también el Tree para dibujar sus
- * casillas sin un control enfocable dentro del nodo (plan, G3.1-d).
+ * casillas sin un control enfocable dentro del nodo.
  */
 export const MIMI_CHECKBOX_BOX_STYLES = cn(
   'relative mimi-touch inline-flex size-[var(--mimi-checkbox-s,var(--mimi-checkbox-size,1rem))] shrink-0 items-center justify-center rounded-[var(--mimi-checkbox-radius,var(--mimi-radius-sm))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-checkbox-border,var(--mimi-input))] bg-input-background text-[color:var(--mimi-checkbox-check,var(--mimi-primary-foreground))]',
@@ -37,7 +37,7 @@ export const MIMI_CHECKBOX_BOX_STYLES = cn(
 );
 
 /**
- * Casilla de verificación (docs/design/Mimi Componentes.dc.html, sección 7):
+ * Casilla de verificación:
  * `<mimi-checkbox [(checked)]="recordarme">Recordarme</mimi-checkbox>`.
  *
  * Por dentro es un `<button type="button" role="checkbox">` y no un `<input type="checkbox">`:
@@ -132,7 +132,7 @@ export class MimiCheckbox implements FormCheckboxControl, MimiFieldControl {
   /** Estado mixto ("algunos"): gana a `checked`. Al hacer clic se marca y deja de ser mixto. */
   readonly indeterminate = model(false);
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Solo lectura (R.12): el valor se ve y se puede enfocar, pero no cambia ni abre el panel. */
+  /** Solo lectura: el valor se ve y se puede enfocar, pero no cambia ni abre el panel. */
   readonly readonly = input(false, { transform: booleanAttribute });
   /** Los pasa el formulario. Se muestra el error si es inválido y se tocó o modificó. */
   readonly invalid = input(false, { transform: booleanAttribute });
@@ -143,7 +143,7 @@ export class MimiCheckbox implements FormCheckboxControl, MimiFieldControl {
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   readonly userClass = input('', { alias: 'class' });
 

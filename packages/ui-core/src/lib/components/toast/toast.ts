@@ -35,8 +35,7 @@ import { MIMI_TOAST_CONFIG, type MimiToastPosition } from './toast-config';
 import { MIMI_TOAST_TEXT } from './toast-texts';
 
 /*
- * Toast (docs/design/Mimi F2 Toast Tabs Toolbar.dc.html, «1 · Toast · tonos» y «2 · Toast ·
- * apilados»; prefijo de tokens `toast`, spec 13): avisos breves en una pila abajo a la derecha,
+ * Toast (prefijo de tokens `toast`, spec 13): avisos breves en una pila abajo a la derecha,
  * colapsada (cada uno 12px más arriba y un 5 % más chico, tres visibles) y expandida al pasar el
  * puntero o con el foco dentro.
  *
@@ -72,7 +71,7 @@ export interface MimiToastOptions {
   /** Por defecto, `outline`. */
   variant?: MimiToastVariant;
   /**
-   * Tamaño de este aviso (R.4): relleno, texto y ícono (`sm`, `md`, `lg`). Por defecto, el de
+   * Tamaño de este aviso:relleno, texto y ícono (`sm`, `md`, `lg`). Por defecto, el de
    * `provideMimiToast({ size })` y, sin él, `md`. El ancho de la pila es el de la configuración.
    */
   size?: MimiSize;
@@ -197,7 +196,7 @@ const ICON_TONE_CLASSES = {
 const toastVariants = cva(
   [
     // 12px arriba y abajo: con una línea de descripción mide los 68px de la pila del diseño.
-    // Alto mínimo, relleno y texto salen de la escala del tema por `data-size` (R.4).
+    // Alto mínimo, relleno y texto salen de la escala del tema por `data-size`.
     'relative flex min-h-[var(--mimi-toast-min-h,68px)] items-center gap-3 py-[var(--mimi-toast-py,0.75rem)] pr-10 pl-[var(--mimi-toast-pl,0.875rem)] text-left font-sans [overflow-wrap:anywhere]',
     'rounded-[var(--mimi-toast-radius,var(--mimi-radius))]',
   ],

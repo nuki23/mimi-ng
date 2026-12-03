@@ -7,7 +7,7 @@ import {
 import { fieldNativeStyles } from '@/components/ui/utils/field-styles';
 
 /**
- * Clases de mimiTextarea (docs/design/Mimi Componentes.dc.html, sección 2). Tokens propios
+ * Clases de mimiTextarea. Tokens propios
  * (--mimi-textarea-*) con respaldo en los de Input (--mimi-input-*): quien ya personalizó Input
  * no ve cambios. Con una fila mide lo mismo que Input y Button: alto mínimo = alto del control,
  * interlineado de 20px y padding vertical (alto − interlineado − 2 bordes) / 2.

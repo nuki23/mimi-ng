@@ -3,10 +3,10 @@ import { cn } from '@/components/ui/utils/cn';
 import { MimiSized } from '@/components/ui/utils/size';
 
 /*
- * Card como superficie (R.19, PD-1 opción B, decidida por el usuario el 09/11/2026): una directiva
+ * Card como superficie (decidida por el usuario el 09/11/2026): una directiva
  * `mimiCard` que da fondo, texto, radio, borde y sombra a **cualquier elemento** (`<section>`,
  * `<a>`, `<button>`, `<li>`…) y piezas opcionales, también directivas, sobre **tus** elementos
- * (`<h3 mimiCardTitle>`). Un solo relleno, `--mimi-card-p`, que sigue al `size` (R.1): cada pieza
+ * (`<h3 mimiCardTitle>`). Un solo relleno, `--mimi-card-p`, que sigue al `size`: cada pieza
  * lleva el relleno a los lados, la primera arriba y la última abajo; entre dos piezas seguidas, el
  * hueco `--mimi-card-gap` (sin reglas de «primer hijo» que dependan de qué pieza va antes).
  *

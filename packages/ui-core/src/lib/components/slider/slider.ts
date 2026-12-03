@@ -25,10 +25,9 @@ import {
 import { MIMI_SLIDER_TEXT } from './slider-texts';
 
 /*
- * Slider (docs/design/Mimi F3 Slider OTP Numero Mascara.dc.html, «4 · Slider»; prefijo de tokens
- * `slider`, spec 13). Pulgares propios con `role="slider"` (patrones «Slider» y «Slider
- * (Multi-Thumb)» de la APG), como el diseño: decidido por defecto en la G2.7 (opción (c)), porque
- * el spike de la opción (d) —inputs nativos invisibles— necesitaba Firefox y Safari para
+ * Slider (prefijo de tokens `slider`, spec 13). Pulgares propios con `role="slider"` (patrones
+ * «Slider» y «Slider (Multi-Thumb)» de la APG), como el diseño: decidido por defecto, porque
+ * la alternativa —inputs nativos invisibles— necesitaba Firefox y Safari para
  * confirmarse. Teclado, arrastre, RTL y el rango sin cruce los programa Mimi.
  *
  * Un solo `value` (spec 8): un número o, con `range`, `[desde, hasta]`.
@@ -200,7 +199,7 @@ export class MimiSlider implements FormValueControl<MimiSliderValue>, MimiFieldC
   readonly format = input<(value: number) => string>((value) => String(value));
   readonly showValue = input<MimiSliderShowValue>('auto');
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Solo lectura (R.12): el valor se ve y se enfoca, pero no se mueve ni con el puntero ni con el teclado. */
+  /** Solo lectura: el valor se ve y se enfoca, pero no se mueve ni con el puntero ni con el teclado. */
   readonly readonly = input(false, { transform: booleanAttribute });
   /** Los pasa el formulario. Se muestra el error si es inválido y se tocó o modificó. */
   readonly invalid = input(false, { transform: booleanAttribute });
@@ -209,7 +208,7 @@ export class MimiSlider implements FormValueControl<MimiSliderValue>, MimiFieldC
   readonly required = input(false, { transform: booleanAttribute });
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   /** Clases del contenedor, mezcladas con `cn()` (gana la del usuario). */
   readonly userClass = input('', { alias: 'class' });
