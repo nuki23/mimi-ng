@@ -2,6 +2,22 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
+## Sin publicar
+
+Sin rupturas: ningún nombre público cambia y, con el tema por defecto, nada cambia de aspecto.
+
+### Tema
+
+- **Grosores y sombra de los campos por variables.** Tres variables nuevas en `theme-base.css` cambian todo el aspecto desde un archivo de tema: `--mimi-border-width` (1px, el grosor de todos los bordes; los de 2 px usan el doble), `--mimi-focus-ring-width` (3px, el anillo de foco y de clic; los contornos de foco, un píxel menos) y `--mimi-shadow-field` (sin sombra por defecto; la llevan Input, Textarea, Input OTP, las cajas de Number Input, Password, Combobox, Tags Input e Input Mask y los disparadores de Select, Date Picker, Date Range y Color Picker). Ningún componente ni Block fija ya un grosor de borde, una sombra o un anillo sin pasar por una variable `--mimi-*`. `--mimi-input-border-width`, `--mimi-button-border-width` y `--mimi-card-border-width` heredan de `--mimi-border-width`; `--mimi-input-focus-ring-width` y `--mimi-button-focus-ring-width`, de `--mimi-focus-ring-width`. Las sombras que estaban fijas tienen ahora su variable por componente, con el mismo valor por defecto (`--mimi-slider-thumb-hover-shadow`, `--mimi-stepper-current-shadow`, `--mimi-toolbar-active-shadow`…; la lista, en la página de cada componente, «Variables CSS»). **Para actualizar:** nada; si quieres usarlas, defínelas en tu `styles.css` (ver la guía Personalización). Para quitar la sombra de los campos escribe `0 0 transparent`, no `none`.
+
+### Componentes
+
+- **Comentarios sin referencias internas.** Los archivos que copia la CLI ya no citan rutas de este repositorio (`docs/design/…`, `docs/plan/…`) ni números de tarea internos; la explicación útil se queda. El comportamiento no cambia. Si no modificaste un componente, recibes el archivo nuevo al actualizar con `ng g mimi`; si lo modificaste, sigue como está (la diferencia es solo de comentarios y de las clases de grosor de arriba).
+
+### CLI
+
+- **README al día:** quita el anuncio de `mimi update` (no está planeado) y describe lo que existe para actualizar: `ng g mimi` con la actualización de todo o nada (`--overwrite`, `--partial`, `--dry-run`). El sitio (inicio, Introducción e Instalación) dice lo mismo.
+
 ## 0.9.0 (02/12/2026): la API que queda fija, CI, accesibilidad y actualización transaccional
 
 **La última versión con rupturas libres.** Esta versión fija la API de la 1.0 (`docs/spec/api-1.0.md`): nombres coherentes, prefijos `Mimi`/`mimi`, variables CSS con el nombre completo del componente, y la CLI que no deja tu proyecto a medias al actualizar. Desde la 0.9.1, una ruptura solo si un problema de accesibilidad bloqueante lo exige; desde la 1.0.0, lo que se quite se marcará obsoleto y vivirá al menos una versión menor (spec 12). Llegan también la CI (build, pruebas y Playwright en Chromium, Firefox, WebKit y dos teléfonos emulados, con axe), y las guías Personalización, Iconos, Accesibilidad (declaración parcial), Compatibilidad y Migrar desde PrimeNG / NG-ZORRO.
