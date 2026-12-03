@@ -2,9 +2,11 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
-## Por publicar (0.9.0)
+## 0.9.0 (02/12/2026): la API que queda fija, CI, accesibilidad y actualización transaccional
 
-Se completa en la puerta de la 0.9.0 (1.0-P9). Antes de la 1.0.0 las rupturas están permitidas, sin obsoletos (spec 12).
+**La última versión con rupturas libres.** Esta versión fija la API de la 1.0 (`docs/spec/api-1.0.md`): nombres coherentes, prefijos `Mimi`/`mimi`, variables CSS con el nombre completo del componente, y la CLI que no deja tu proyecto a medias al actualizar. Desde la 0.9.1, una ruptura solo si un problema de accesibilidad bloqueante lo exige; desde la 1.0.0, lo que se quite se marcará obsoleto y vivirá al menos una versión menor (spec 12). Llegan también la CI (build, pruebas y Playwright en Chromium, Firefox, WebKit y dos teléfonos emulados, con axe), y las guías Personalización, Iconos, Accesibilidad (declaración parcial), Compatibilidad y Migrar desde PrimeNG / NG-ZORRO.
+
+**Para actualizar:** ejecuta `ng g mimi` con tus componentes. Si modificaste alguno, lee «CLI» (la actualización ya no aplica nada si quedaría a medias) y sigue el «Cómo actualizar» de cada ruptura de abajo; el compilador marca casi todas, y la CLI avisa de los nombres que no dan error (variables CSS y `(datePick)`).
 
 ### Rupturas (qué cambia en algo que ya tenías y qué hacer)
 
