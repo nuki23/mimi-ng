@@ -13,7 +13,7 @@ import { COMPONENT_TOKENS, type TokenComponent } from './component-tokens';
   template: `
     <p class="text-pretty">
       Se definen en tu styles.css o con el preset (<code
-        class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]"
+        class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem]"
         >components.{{ component() }}</code
       >), salvo las de «Solo en CSS». Si no las defines, se usa la de «Hereda de» y, al final, el
       valor por defecto.
@@ -36,9 +36,11 @@ import { COMPONENT_TOKENS, type TokenComponent } from './component-tokens';
         <tbody>
           @for (token of tokens(); track token.name) {
             <tr class="border-t align-top">
-              <td class="px-4 py-2.5 font-mono text-[13px] whitespace-nowrap">{{ token.name }}</td>
-              <td class="px-4 py-2.5 font-mono text-[13px]">{{ token.default }}</td>
-              <td class="px-4 py-2.5 font-mono text-[13px] text-muted-foreground">
+              <td class="px-4 py-2.5 font-mono text-[0.8125rem] whitespace-nowrap">
+                {{ token.name }}
+              </td>
+              <td class="px-4 py-2.5 font-mono text-[0.8125rem]">{{ token.default }}</td>
+              <td class="px-4 py-2.5 font-mono text-[0.8125rem] text-muted-foreground">
                 {{ token.inherits ?? '—' }}
               </td>
               <td class="px-4 py-2.5 text-pretty">

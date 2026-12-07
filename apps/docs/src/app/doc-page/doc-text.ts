@@ -52,7 +52,7 @@ export function textParts(text: string): TextPart[] {
   // En una sola línea y sin espacios entre bloques: el espacio de la plantilla se pintaría
   // delante de la puntuación («`sm` , `md`»). El texto lleva sus propios espacios.
   // prettier-ignore
-  template: `@for (part of parts(); track $index) {@if (part.code) {<code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]">{{ part.text }}</code>} @else if (part.href) {<a class="font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" [routerLink]="part.href">{{ part.text }}</a>} @else {<ng-container>{{ part.text }}</ng-container>}}`,
+  template: `@for (part of parts(); track $index) {@if (part.code) {<code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem]">{{ part.text }}</code>} @else if (part.href) {<a class="font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" [routerLink]="part.href">{{ part.text }}</a>} @else {<ng-container>{{ part.text }}</ng-container>}}`,
   host: { class: 'contents' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

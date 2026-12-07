@@ -9,7 +9,7 @@ import { MimiButton } from '@/components/ui/button';
   template: `
     <section class="mx-auto flex max-w-xl flex-col items-center gap-4 px-6 py-24 text-center">
       <p class="font-mono text-sm text-muted-foreground">404</p>
-      <h1 class="text-[38px] leading-[1.15] font-extrabold tracking-[-0.03em]">
+      <h1 class="text-[2.375rem] leading-[1.15] font-extrabold tracking-[-0.03em]">
         Esta página no existe
       </h1>
       <p class="text-pretty text-muted-foreground">

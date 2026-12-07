@@ -16,7 +16,7 @@ import type { GuidePage } from './guide-page.types';
   template: `
     @let p = page();
     <article class="flex flex-col gap-5" data-slot="guide-page">
-      <h1 class="text-[38px] leading-[1.15] font-extrabold tracking-[-0.03em]">{{ p.name }}</h1>
+      <h1 class="text-[2.375rem] leading-[1.15] font-extrabold tracking-[-0.03em]">{{ p.name }}</h1>
       <p data-slot="lead" class="text-lg text-pretty text-muted-foreground">
         <app-doc-text [text]="p.lead" />
       </p>
@@ -68,7 +68,7 @@ import type { GuidePage } from './guide-page.types';
                 [attr.aria-label]="block.table.label"
               >
                 <table class="w-full text-start text-sm">
-                  <thead class="bg-muted text-[12.5px] text-muted-foreground">
+                  <thead class="bg-muted text-[0.78125rem] text-muted-foreground">
                     <tr>
                       @for (column of block.table.columns; track $index) {
                         <th scope="col" class="px-3 py-2 text-start font-semibold">{{ column }}</th>

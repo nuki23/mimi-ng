@@ -40,7 +40,7 @@ export interface BlockApiRow {
   template: `
     <article class="flex flex-col gap-5">
       <p class="text-sm font-medium text-muted-foreground">Block</p>
-      <h1 class="-mt-4 text-[38px] leading-[1.15] font-extrabold tracking-[-0.03em]">
+      <h1 class="-mt-4 text-[2.375rem] leading-[1.15] font-extrabold tracking-[-0.03em]">
         {{ name() }}
       </h1>
       <p class="text-lg text-pretty text-muted-foreground">{{ description() }}</p>
