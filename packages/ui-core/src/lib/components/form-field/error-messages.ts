@@ -67,7 +67,7 @@ export function provideMimiErrorMessages(messages: MimiErrorMessages): Provider 
 type MimiValidatorLike = (control: never) => Record<string, unknown> | null;
 
 /**
- * El mensaje viaja con el validador (PD-3, opción B): `mimi-form-field` lo muestra sin escribir
+ * El mensaje viaja con el validador: `mimi-form-field` lo muestra sin escribir
  * `mimi-form-error`. En Signal Forms ya funciona con `required(path.user, { message: '…' })`.
  *
  * ```ts

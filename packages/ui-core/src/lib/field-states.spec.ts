@@ -42,12 +42,15 @@ const STATES_CONTROLS: Record<string, [file: string, marks: string[]]> = {
   ],
   Slider: ['components/slider/slider.ts', ['not-aria-readonly:hover', 'not-aria-readonly:active']],
   Checkbox: ['components/checkbox/checkbox.ts', ['choicePressStyles', 'aria-invalid:border']],
-  Switch: ['components/switch/switch.ts', ['choicePressStyles', 'aria-invalid:ring-1']],
+  Switch: [
+    'components/switch/switch.ts',
+    ['choicePressStyles', 'aria-invalid:ring-[length:var(--mimi-border-width,1px)]'],
+  ],
   'Toggle Group': [
     'components/toggle-group/toggle-group.ts',
     [
       'in-data-readonly:cursor-default',
-      'active:ring-3',
+      'active:ring-[length:var(--mimi-focus-ring-width,3px)]',
       'opacity-[var(--mimi-disabled-opacity,0.5)]',
     ],
   ],

@@ -155,7 +155,7 @@ describe('MimiSlider', () => {
     // Arrastre: el halo de 8px sobre la sombra del pulgar (su token), con tipo; reemplaza a la base.
     const dragged = thumbs('range')[1].className.split(' ');
     expect(dragged).toContain(
-      'shadow-[shadow:0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral))]',
+      'shadow-[shadow:var(--mimi-slider-thumb-active-shadow,0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]',
     );
     expect(dragged).not.toContain(
       'shadow-[shadow:var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral))]',
@@ -237,13 +237,15 @@ describe('MimiSlider', () => {
   it('foco visible sin outline-none; globales con respaldo; class gana', async () => {
     const { host, thumbs, part, fixture } = await setup();
     const t = thumbs('single')[0];
-    expect(t.className).toContain('focus-visible:outline-2');
+    expect(t.className).toContain(
+      'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)]',
+    );
     expect(t.className).not.toContain('outline-none');
     expect(t.className).toContain('var(--mimi-thumb,var(--mimi-background))');
     // Sombras con tipo (estilos 8) y el token del pulgar también en hover.
     const classes = t.className.split(' ');
     expect(classes).toContain(
-      'not-aria-disabled:not-aria-readonly:hover:shadow-[shadow:0_0_0_6px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral))]',
+      'not-aria-disabled:not-aria-readonly:hover:shadow-[shadow:var(--mimi-slider-thumb-hover-shadow,0_0_0_6px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]',
     );
     expect(classes.filter((c) => /shadow-\[(?!shadow:)/.test(c))).toEqual([]);
     const track = part('single').querySelector('[data-slot="track"]')!;

@@ -46,7 +46,7 @@ describe('MimiBadge', () => {
       'rounded-badge',
       'text-[length:var(--mimi-badge-font-size,0.75rem)]',
       'font-[weight:var(--mimi-badge-font-weight,600)]',
-      'border',
+      'border-[length:var(--mimi-border-width,1px)]',
     ]) {
       expect(badge.classList).toContain(cls);
     }

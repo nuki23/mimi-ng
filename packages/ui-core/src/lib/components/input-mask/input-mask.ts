@@ -22,10 +22,9 @@ import {
 } from '@/components/ui/utils/field-state';
 
 /*
- * Input Mask (docs/design/Mimi F3 Slider OTP Numero Mascara.dc.html, «7 · Input Mask»; prefijo
- * de tokens `mask`, spec 13). Control propio con `FormValueControl<string>`: el modelo guarda
- * **solo los dígitos** («5512345678») y el campo muestra la máscara («(55) 1234 5678»), como el
- * diseño (decidido por defecto en la G2.4, opción (b)). Usa `transformedValue()` de Signal Forms.
+ * Input Mask (prefijo de tokens `mask`, spec 13). Control propio con `FormValueControl<string>`:
+ * el modelo guarda **solo los dígitos** («5512345678») y el campo muestra la máscara («(55) 1234 5678»), como el
+ * diseño. Usa `transformedValue()` de Signal Forms.
  *
  * Sintaxis: `0` es un dígito; cualquier otro carácter es un literal.
  */
@@ -67,7 +66,7 @@ function caretAfterDigits(masked: string, count: number): number {
 
 /**
  * La caja (como Input: alto, radio, borde, hover, foco y error) con el input sin su propia caja
- * adentro, para poder poner el prefijo y los íconos al lado (G2.4b).
+ * adentro, para poder poner el prefijo y los íconos al lado.
  */
 const BOX_CLASSES = cn(
   'relative flex w-full min-w-0 cursor-text items-center gap-[var(--mimi-mask-gap,8px)] px-3 font-sans text-foreground mimi-transition',

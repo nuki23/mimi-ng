@@ -23,7 +23,7 @@ import { MimiSized } from '@/components/ui/utils/size';
 import { MIMI_STEPPER_TEXT } from './stepper-texts';
 
 /*
- * Stepper (G4.3; forma de referencia: docs/design/Mimi F5 Estructura.dc.html, «3 · Stepper»): un
+ * Stepper: un
  * proceso en pasos. La lista es un `<ol>` y el paso actual lleva `aria-current="step"`; cada
  * cabecera es un botón para ir a ese paso. Un `role="status"` anuncia el cambio de paso. En el
  * teléfono (menos de 640 px) la lista horizontal pasa a vertical.
@@ -85,11 +85,11 @@ const BUTTON_CLASSES = cn(
 );
 
 const INDICATOR_CLASSES = cn(
-  'relative inline-flex size-[var(--mimi-stepper-s,32px)] shrink-0 items-center justify-center rounded-full border-2 text-[length:var(--mimi-stepper-number,0.8125rem)] font-bold mimi-transition [&_svg]:size-[45%]',
+  'relative inline-flex size-[var(--mimi-stepper-s,32px)] shrink-0 items-center justify-center rounded-full border-[length:calc(var(--mimi-border-width,1px)*2)] text-[length:var(--mimi-stepper-number,0.8125rem)] font-bold mimi-transition [&_svg]:size-[45%]',
   'data-[state=completed]:border-primary data-[state=completed]:bg-primary data-[state=completed]:text-primary-foreground',
-  'data-[state=current]:border-primary data-[state=current]:bg-background data-[state=current]:text-foreground data-[state=current]:shadow-[shadow:0_0_0_4px_var(--mimi-ring-soft)]',
+  'data-[state=current]:border-primary data-[state=current]:bg-background data-[state=current]:text-foreground data-[state=current]:shadow-[shadow:var(--mimi-stepper-current-shadow,0_0_0_4px_var(--mimi-ring-soft))]',
   'data-[state=pending]:border-border data-[state=pending]:bg-background data-[state=pending]:text-muted-foreground',
-  'data-[state=error]:border-destructive data-[state=error]:bg-destructive data-[state=error]:text-destructive-foreground data-[state=error]:shadow-[shadow:0_0_0_4px_var(--mimi-destructive-soft)]',
+  'data-[state=error]:border-destructive data-[state=error]:bg-destructive data-[state=error]:text-destructive-foreground data-[state=error]:shadow-[shadow:var(--mimi-stepper-error-shadow,0_0_0_4px_var(--mimi-destructive-soft))]',
 );
 
 const TITLE_CLASSES = cn(

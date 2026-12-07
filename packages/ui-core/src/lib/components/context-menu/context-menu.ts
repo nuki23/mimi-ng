@@ -40,7 +40,7 @@ import {
 import { MimiSheetOverlay } from '@/components/ui/utils/sheet';
 import { cn } from '@/components/ui/utils/cn';
 
-/** En la hoja (R.34), el menú no lleva su caja: la pone la hoja. */
+/** En la hoja, el menú no lleva su caja: la pone la hoja. */
 const SHEET_PANEL_CLASSES =
   'w-auto max-w-none rounded-none border-0 bg-transparent px-2 pt-0 pb-2 shadow-none [&_[role^=menuitem]]:min-h-11';
 import {
@@ -52,7 +52,7 @@ import {
 } from '@/components/ui/utils/overlay';
 
 /*
- * Context Menu (docs/design/Mimi F2 Overlays.dc.html, «6 · Context Menu»): el menú aparece en el
+ * Context Menu: el menú aparece en el
  * punto del clic derecho, a 8px como mínimo de los bordes. Mismos ítems, panel y tokens que el
  * Dropdown Menu (`@/components/ui/menu`, prefijo `menu`, spec 13).
  *
@@ -82,7 +82,7 @@ const handled = new WeakSet<Event>();
   imports: [CdkConnectedOverlay, MimiOverlayFollow, MimiMenuPanel, MimiSheetOverlay],
   template: `
     <ng-content />
-    <!-- En el teléfono (R.34): el menú en la hoja inferior, no en el punto. -->
+    <!-- En el teléfono: el menú en la hoja inferior, no en el punto. -->
     <ng-template
       mimiSheet
       [mimiSheetOpen]="mode() !== 'popover' && open()"
@@ -162,7 +162,7 @@ export class MimiContextMenu {
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Clases del panel, mezcladas con `cn()` (gana la del usuario). */
   readonly userClass = input('', { alias: 'class' });
-  /** Cómo se abre (R.34): `auto` = hoja inferior por debajo de 640 px (no en el punto). */
+  /** Cómo se abre: `auto` = hoja inferior por debajo de 640 px (no en el punto). */
   readonly presentation = input<MimiOverlayPresentation>('auto');
   /** Título de la hoja. Sin él, el `aria-label`. */
   readonly sheetTitle = input<string>();

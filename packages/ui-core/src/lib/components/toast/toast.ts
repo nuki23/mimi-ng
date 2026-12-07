@@ -35,8 +35,7 @@ import { MIMI_TOAST_CONFIG, type MimiToastPosition } from './toast-config';
 import { MIMI_TOAST_TEXT } from './toast-texts';
 
 /*
- * Toast (docs/design/Mimi F2 Toast Tabs Toolbar.dc.html, «1 · Toast · tonos» y «2 · Toast ·
- * apilados»; prefijo de tokens `toast`, spec 13): avisos breves en una pila abajo a la derecha,
+ * Toast (prefijo de tokens `toast`, spec 13): avisos breves en una pila abajo a la derecha,
  * colapsada (cada uno 12px más arriba y un 5 % más chico, tres visibles) y expandida al pasar el
  * puntero o con el foco dentro.
  *
@@ -72,7 +71,7 @@ export interface MimiToastOptions {
   /** Por defecto, `outline`. */
   variant?: MimiToastVariant;
   /**
-   * Tamaño de este aviso (R.4): relleno, texto y ícono (`sm`, `md`, `lg`). Por defecto, el de
+   * Tamaño de este aviso:relleno, texto y ícono (`sm`, `md`, `lg`). Por defecto, el de
    * `provideMimiToast({ size })` y, sin él, `md`. El ancho de la pila es el de la configuración.
    */
   size?: MimiSize;
@@ -158,29 +157,29 @@ const MAX_DELAY = 2 ** 31 - 1;
 
 /** El tono sin `solid` y el `solid` sin tono se ven como la tarjeta (el diseño no los muestra). */
 const OUTLINE =
-  'border border-[color:var(--mimi-toast-border,var(--mimi-border))] bg-[color:var(--mimi-toast-bg,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-toast-shadow,var(--mimi-shadow-popover))]';
+  'border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-toast-border,var(--mimi-border))] bg-[color:var(--mimi-toast-bg,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-toast-shadow,var(--mimi-shadow-popover))]';
 
 /** Colores de cada tono en cada variante (spec 4, «Variante y tono»). */
 const TONAL_SHADOW = 'shadow-[shadow:var(--mimi-toast-shadow,var(--mimi-shadow-popover))]';
 const TONE_CLASSES = {
   success: {
     neutral: OUTLINE,
-    outline: `border border-success-border bg-success-soft text-popover-foreground ${TONAL_SHADOW}`,
+    outline: `border-[length:var(--mimi-border-width,1px)] border-success-border bg-success-soft text-popover-foreground ${TONAL_SHADOW}`,
     solid: 'bg-success text-success-foreground shadow-success-hover',
   },
   warning: {
     neutral: OUTLINE,
-    outline: `border border-warning-border bg-warning-soft text-popover-foreground ${TONAL_SHADOW}`,
+    outline: `border-[length:var(--mimi-border-width,1px)] border-warning-border bg-warning-soft text-popover-foreground ${TONAL_SHADOW}`,
     solid: 'bg-warning text-warning-foreground shadow-warning-hover',
   },
   info: {
     neutral: OUTLINE,
-    outline: `border border-info-border bg-info-soft text-popover-foreground ${TONAL_SHADOW}`,
+    outline: `border-[length:var(--mimi-border-width,1px)] border-info-border bg-info-soft text-popover-foreground ${TONAL_SHADOW}`,
     solid: 'bg-info text-info-foreground shadow-info-hover',
   },
   danger: {
     neutral: OUTLINE,
-    outline: `border border-destructive-border bg-destructive-soft text-popover-foreground ${TONAL_SHADOW}`,
+    outline: `border-[length:var(--mimi-border-width,1px)] border-destructive-border bg-destructive-soft text-popover-foreground ${TONAL_SHADOW}`,
     solid: 'bg-destructive text-destructive-foreground shadow-destructive-hover',
   },
 } as const satisfies Record<ToastTone, Record<MimiToastVariant, string>>;
@@ -197,7 +196,7 @@ const ICON_TONE_CLASSES = {
 const toastVariants = cva(
   [
     // 12px arriba y abajo: con una línea de descripción mide los 68px de la pila del diseño.
-    // Alto mínimo, relleno y texto salen de la escala del tema por `data-size` (R.4).
+    // Alto mínimo, relleno y texto salen de la escala del tema por `data-size`.
     'relative flex min-h-[var(--mimi-toast-min-h,68px)] items-center gap-3 py-[var(--mimi-toast-py,0.75rem)] pr-10 pl-[var(--mimi-toast-pl,0.875rem)] text-left font-sans [overflow-wrap:anywhere]',
     'rounded-[var(--mimi-toast-radius,var(--mimi-radius))]',
   ],
@@ -443,7 +442,7 @@ class MimiToastItem {
       'absolute inset-x-0 block rounded-[var(--mimi-toast-radius,var(--mimi-radius))]',
       this.top() ? 'top-0 origin-top' : 'bottom-0 origin-bottom',
       // Sin outline-none: en Tailwind 4 anula este anillo (focus-styles.spec.ts).
-      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+      'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
     ),
   );
   protected readonly rowClasses = computed(() =>

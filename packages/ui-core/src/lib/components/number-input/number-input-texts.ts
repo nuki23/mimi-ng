@@ -2,7 +2,7 @@ import { InjectionToken, type Provider } from '@angular/core';
 
 /*
  * Textos de Number Input, en archivo propio: así se pueden proveer en `app.config.ts` sin llevar
- * el componente al chunk inicial (como Select, G1.5).
+ * el componente al chunk inicial (como Select).
  */
 
 /** Nombres accesibles de los botones. `label` es el nombre del campo (puede venir vacío). */

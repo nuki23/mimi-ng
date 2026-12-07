@@ -65,8 +65,8 @@ describe('MimiTabs: orientation (B.10)', { timeout: 20_000 }, () => {
     expect(tablist().classList).toContain(
       'grid-rows-[repeat(var(--mimi-tabs-count),minmax(0,1fr))]',
     );
-    expect(container().classList).toContain('border-s');
-    expect(container().classList).not.toContain('border-b');
+    expect(container().classList).toContain('border-s-[length:var(--mimi-border-width,1px)]');
+    expect(container().classList).not.toContain('border-b-[length:var(--mimi-border-width,1px)]');
     // El texto al inicio: justify-start reemplaza a justify-center (cn).
     const firstTab = tablist().querySelector('[role="tab"]')!;
     expect(firstTab.classList).toContain('justify-start');

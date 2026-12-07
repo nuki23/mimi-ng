@@ -28,7 +28,7 @@ let nextId = 0;
 
 /**
  * otp-01 (Block de Mimi): verificación con un código de 6 dígitos, con reenvío y cuenta
- * regresiva. Diseño: docs/design/Block otp-01.dc.html.
+ * regresiva.
  *
  * Es una página, que va después del registro o del inicio de sesión: `ng g mimi otp-01` la
  * genera en tu carpeta de páginas (`aliases.pages` de mimi.json; por defecto, `src/app/pages/otp/`,
@@ -195,7 +195,7 @@ export class Otp01 {
   }
 
   /**
-   * Una vez por código (B.5-a): al completar y con el botón no se repite. Después de un error, el
+   * Una vez por código:al completar y con el botón no se repite. Después de un error, el
    * mismo código se puede reintentar (M4).
    */
   private send(code: string): void {

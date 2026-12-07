@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { cn } from '@/components/ui/utils/cn';
 
 /**
- * Bloque de carga (docs/design/Mimi Componentes.dc.html, sección 9): fondo --mimi-muted que
+ * Bloque de carga: fondo --mimi-muted que
  * late con `animate-mimi-pulse`. El tamaño y la forma se ponen con `class`:
  * `<mimi-skeleton class="h-3 w-2/3" />`, `<mimi-skeleton class="size-12 rounded-full" />`.
  *

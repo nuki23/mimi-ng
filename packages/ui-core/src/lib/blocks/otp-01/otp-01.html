@@ -1,10 +1,10 @@
 <div
   mimiCard
-  class="flex w-full flex-col items-center gap-[22px] border-0 bg-transparent p-0 text-center shadow-none sm:max-w-[440px] sm:border sm:bg-card sm:px-8 sm:py-9 sm:shadow-card"
+  class="flex w-full flex-col items-center gap-[22px] border-0 bg-transparent p-0 text-center shadow-none sm:max-w-[440px] sm:border-[length:var(--mimi-border-width,1px)] sm:bg-card sm:px-8 sm:py-9 sm:shadow-card"
 >
   <span
     aria-hidden="true"
-    class="inline-flex size-14 items-center justify-center rounded-full bg-info-soft text-info-soft-foreground shadow-[0_0_0_8px_color-mix(in_oklab,var(--mimi-info)_8%,transparent)]"
+    class="inline-flex size-14 items-center justify-center rounded-full bg-info-soft text-info-soft-foreground shadow-[shadow:var(--mimi-otp-01-icon-shadow,0_0_0_8px_color-mix(in_oklab,var(--mimi-info)_8%,transparent))]"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -127,7 +127,7 @@
       Didn't get it?
       <button
         type="button"
-        class="rounded-sm font-semibold text-foreground underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:text-muted-foreground"
+        class="rounded-sm font-semibold text-foreground underline underline-offset-3 focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:text-muted-foreground"
         [disabled]="left() > 0"
         (click)="onResend()"
       >
@@ -142,7 +142,7 @@
     <span class="sr-only" aria-live="polite">{{ resendAnnouncement() }}</span>
     <button
       type="button"
-      class="inline-flex items-center justify-center gap-1.5 rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      class="inline-flex items-center justify-center gap-1.5 rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
       (click)="changeDestination.emit()"
     >
       <svg

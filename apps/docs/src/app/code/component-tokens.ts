@@ -218,12 +218,14 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     {
       name: '--mimi-button-border-width',
       default: '1px',
+      inherits: '--mimi-border-width',
       preset: true,
       description: 'Grosor del borde. Los colores salen del tono.',
     },
     {
       name: '--mimi-button-focus-ring-width',
       default: '2px',
+      inherits: '--mimi-focus-ring-width (un píxel menos)',
       preset: true,
       description: 'Grosor del contorno de foco.',
     },
@@ -246,6 +248,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     {
       name: '--mimi-card-border-width',
       default: '1px',
+      inherits: '--mimi-border-width',
       preset: true,
       description: 'Grosor del borde.',
     },
@@ -425,12 +428,14 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     {
       name: '--mimi-input-border-width',
       default: '1px',
+      inherits: '--mimi-border-width',
       preset: true,
       description: 'Grosor del borde.',
     },
     {
       name: '--mimi-input-focus-ring-width',
       default: '3px',
+      inherits: '--mimi-focus-ring-width',
       preset: true,
       description: 'Grosor del halo de foco.',
     },
@@ -1004,6 +1009,24 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   ],
   toolbar: [
     {
+      name: '--mimi-toolbar-hover-shadow',
+      default: '0 0 0 2px (ring al 60 %)',
+      preset: false,
+      description: 'Anillo de una herramienta con el puntero encima.',
+    },
+    {
+      name: '--mimi-toolbar-active-shadow',
+      default: '0 0 0 2px background, 0 0 0 4px ring',
+      preset: false,
+      description: 'Anillo doble de la herramienta activa.',
+    },
+    {
+      name: '--mimi-toolbar-count-shadow',
+      default: '0 0 0 2px background',
+      preset: false,
+      description: 'Contorno del contador sobre una herramienta.',
+    },
+    {
       name: '--mimi-toolbar-item-size',
       default: '40px',
       preset: true,
@@ -1486,6 +1509,18 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   ],
   slider: [
     {
+      name: '--mimi-slider-thumb-hover-shadow',
+      default: '0 0 0 6px ring-soft + sombra del pulgar',
+      preset: false,
+      description: 'Halo del pulgar con el puntero encima.',
+    },
+    {
+      name: '--mimi-slider-thumb-active-shadow',
+      default: '0 0 0 8px ring-soft + sombra del pulgar',
+      preset: false,
+      description: 'Halo del pulgar al hacer clic y al arrastrar.',
+    },
+    {
       name: '--mimi-slider-height',
       default: '6px',
       preset: true,
@@ -1660,6 +1695,12 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   ],
   fileUpload: [
     {
+      name: '--mimi-file-upload-active-shadow',
+      default: '0 0 0 4px ring-soft',
+      preset: false,
+      description: 'Halo de la zona mientras se arrastra un archivo encima.',
+    },
+    {
       name: '--mimi-file-upload-bg',
       default: 'file-upload-dropzone',
       inherits: '--mimi-file-upload-dropzone',
@@ -1721,6 +1762,18 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
   ],
   colorPicker: [
+    {
+      name: '--mimi-color-picker-swatch-selected-shadow',
+      default: '0 0 0 2px popover, 0 0 0 4px foreground',
+      preset: false,
+      description: 'Anillo de la muestra elegida.',
+    },
+    {
+      name: '--mimi-color-picker-format-shadow',
+      default: '0 1px 3px rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1)',
+      preset: false,
+      description: 'Sombra del formato elegido (HEX, RGB, HSL).',
+    },
     {
       name: '--mimi-color-picker-bg',
       default: 'popover',
@@ -1861,6 +1914,12 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   ],
   sortable: [
     {
+      name: '--mimi-sortable-list-grabbed-shadow',
+      default: 'shadow-popover, 0 0 0 2px drop',
+      preset: false,
+      description: 'Sombra y anillo del elemento agarrado y de la copia que sigue al puntero.',
+    },
+    {
       name: '--mimi-sortable-item-height',
       default: '56px',
       preset: true,
@@ -1990,6 +2049,18 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
   ],
   stepper: [
+    {
+      name: '--mimi-stepper-current-shadow',
+      default: '0 0 0 4px ring-soft',
+      preset: false,
+      description: 'Halo del paso actual.',
+    },
+    {
+      name: '--mimi-stepper-error-shadow',
+      default: '0 0 0 4px destructive-soft',
+      preset: false,
+      description: 'Halo del paso con error.',
+    },
     {
       name: '--mimi-stepper-indicator-size',
       default: '32px',

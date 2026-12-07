@@ -59,12 +59,12 @@ import { MimiSized } from '@/components/ui/utils/size';
 import { MIMI_DATA_TABLE_TEXT } from './data-table-texts';
 
 /*
- * Data Table (docs/design/Mimi Data Table.dc.html; prefijo de tokens `table`, spec 13). Una
+ * Data Table (prefijo de tokens `table`, spec 13). Una
  * tabla de datos con búsqueda, filtros por columna, orden, paginación (Pagination), selección
  * (Checkbox), detalle expandible, acciones por fila, columnas fijas y dos densidades.
  *
  * Por dentro: una `<table>` nativa (patrón «tabla» de la APG, no el `grid` de aria: las celdas
- * tienen controles que se recorren con Tab; G3.4-a). Sin `total`, la tabla busca, filtra, ordena y
+ * tienen controles que se recorren con Tab). Sin `total`, la tabla busca, filtra, ordena y
  * pagina `data`; con `total`, `data` ya es la página y la tabla solo emite los cambios.
  */
 
@@ -96,11 +96,11 @@ export interface MimiTableColumn<T = any> {
   sticky?: boolean;
 }
 
-/** El orden y los filtros son los de la capa base (`table`, R.20): los mismos tipos en las dos. */
+/** El orden y los filtros son los de la capa base (`table`): los mismos tipos en las dos. */
 export type { MimiTableFilters, MimiTableSort } from '@/components/ui/table';
 
 /**
- * Densidad (P1 de `api-1.0.md`): solo el relleno vertical sobre la base de `size` (el alto de
+ * Densidad: solo el relleno vertical sobre la base de `size` (el alto de
  * fila, el texto y los controles). `compact` le resta 4px a la fila (2px a la cabecera) y
  * `comfortable` le suma 8px (4px): con `md`, filas de 38px o de 50px. Ningún modo tiene alto fijo.
  */
@@ -117,9 +117,9 @@ export interface MimiTableCellContext<T = any> {
 export interface MimiTableRowContext<T = any> {
   $implicit: T;
   density: MimiTableDensity;
-  /** La fila está abierta (R.20): `let-expanded="expanded"`. */
+  /** La fila está abierta:`let-expanded="expanded"`. */
   expanded: boolean;
-  /** Abre o cierra la fila (R.20): `let-toggle="toggle"` y `(click)="toggle()"`. */
+  /** Abre o cierra la fila:`let-toggle="toggle"` y `(click)="toggle()"`. */
   toggle: () => void;
   /** El `id` del detalle de la fila, para `[attr.aria-controls]` en un botón propio. */
   detailId: string;
@@ -185,7 +185,7 @@ export class MimiTableEmpty {}
 /**
  * Uso interno: pinta una plantilla con su contexto. Recibe cada dato por separado (la fila es el
  * mismo objeto de `data`): un contexto nuevo en cada detección de cambios repetiría el efecto sin
- * fin (NG0103, G3.2); sin `NgTemplateOutlet`, que lleva `@angular/common` al JS inicial (G3.1).
+ * fin (NG0103); sin `NgTemplateOutlet`, que lleva `@angular/common` al JS inicial.
  * @internal No forma parte de la API de Mimi.
  */
 @Directive({ selector: '[mimiTableOutlet]' })
@@ -256,18 +256,18 @@ const ICON = {
 
 const HOST_CLASSES = cn(
   'group/data-table relative flex min-w-0 flex-col font-sans text-card-foreground',
-  // P1: lo que la densidad suma (o resta) a la base del tamaño; la cabecera, la mitad.
+  // Lo que la densidad suma (o resta) a la base del tamaño; la cabecera, la mitad.
   '[--mimi-table-density-shift:var(--mimi-table-density-compact,-4px)]',
   'data-[density=comfortable]:[--mimi-table-density-shift:var(--mimi-table-density-comfortable,8px)]',
-  'rounded-[var(--mimi-radius-card)] border border-border bg-[color:var(--mimi-table-bg,var(--mimi-card))]',
+  'rounded-[var(--mimi-radius-card)] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-table-bg,var(--mimi-card))]',
   'shadow-[shadow:var(--mimi-shadow-card)]',
 );
 
 const TOOLBAR_CLASSES =
-  'flex min-h-[var(--mimi-table-toolbar-height,56px)] flex-wrap items-center gap-2.5 border-b border-border py-2.5 ps-4 pe-3';
+  'flex min-h-[var(--mimi-table-toolbar-height,56px)] flex-wrap items-center gap-2.5 border-b-[length:var(--mimi-border-width,1px)] border-border py-2.5 ps-4 pe-3';
 
 /**
- * Celda y encabezado: los de la capa base (`mimiTd`, `mimiTh`; R.20), con el alto del tamaño
+ * Celda y encabezado: los de la capa base (`mimiTd`, `mimiTh`), con el alto del tamaño
  * (`--mimi-table-row-h`, de la escala del tema) más el desplazamiento de la densidad.
  */
 const CELL_CLASSES = cn(
@@ -293,7 +293,7 @@ const EDGE_CLASSES = cn(
 const ICON_BUTTON_CLASSES = cn(
   'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border-0 bg-transparent text-muted-foreground',
   'mimi-transition hover:bg-accent hover:text-foreground',
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
 );
 
 const SKELETON_CLASSES =
@@ -312,7 +312,7 @@ const UI = {
     'sticky start-0 z-[1] focus-within:z-[3] box-border w-11 min-w-11 max-w-11 pe-0 ps-3.5',
   ),
   // Con el foco dentro, la celda fija sube sobre la de la fila siguiente: con filas de 30 px
-  // (sm + compact), esa tapaba el borde de abajo del anillo de foco (revisión de P1).
+  // (sm + compact), esa tapaba el borde de abajo del anillo de foco.
   expandCell: cn(
     CELL_CLASSES,
     'sticky z-[1] focus-within:z-[3] box-border w-9 min-w-9 max-w-9 px-0',
@@ -336,24 +336,24 @@ const UI = {
     'relative mimi-touch size-[26px] [&_svg]:size-[15px] [&_svg]:transition-transform [&_svg]:duration-250 aria-expanded:[&_svg]:rotate-90 rtl:[&_svg]:-scale-x-100',
   ),
   clearAll: cn(
-    'h-9 cursor-pointer rounded-[var(--mimi-radius)] border border-border bg-card px-3.5 text-[0.84375rem] font-medium shadow-[shadow:var(--mimi-shadow-neutral)] mimi-transition hover:bg-accent',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'h-9 cursor-pointer rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.84375rem] font-medium shadow-[shadow:var(--mimi-shadow-neutral)] mimi-transition hover:bg-accent',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
   ),
   /** Teléfono: el botón de la barra que abre la hoja, su contador y las opciones de orden. */
   refine: cn(
-    'inline-flex h-11 min-w-0 shrink cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--mimi-radius)] border border-border bg-card px-3.5 text-[0.875rem] font-medium shadow-[shadow:var(--mimi-shadow-neutral)] mimi-transition hover:bg-accent [&_svg]:size-4 [&_svg]:shrink-0',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'inline-flex h-11 min-w-0 shrink cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.875rem] font-medium shadow-[shadow:var(--mimi-shadow-neutral)] mimi-transition hover:bg-accent [&_svg]:size-4 [&_svg]:shrink-0',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
   ),
   refineCount:
     'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground',
   option: cn(
-    'inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[var(--mimi-radius)] border border-border bg-card px-3.5 text-[0.875rem] font-medium mimi-transition hover:bg-accent [&_svg]:size-[14px]',
+    'inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.875rem] font-medium mimi-transition hover:bg-accent [&_svg]:size-[14px]',
     'aria-pressed:border-primary aria-pressed:bg-primary-subtle aria-pressed:text-primary',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
   ),
   showResults: cn(
     'h-11 flex-1 cursor-pointer rounded-[var(--mimi-radius)] border-0 bg-primary px-4 text-[0.875rem] font-semibold text-primary-foreground mimi-transition hover:opacity-90',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
   ),
   /** El detalle de una fila en «stack»: pegado debajo de su tarjeta. */
   detailRowStacked: cn(
@@ -554,7 +554,7 @@ interface ColumnView<T> {
               <button
                 type="button"
                 data-slot="clear-filters"
-                class="h-[26px] cursor-pointer rounded-full px-2 text-[0.78125rem] font-medium text-muted-foreground underline underline-offset-[3px] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                class="h-[26px] cursor-pointer rounded-full px-2 text-[0.78125rem] font-medium text-muted-foreground underline underline-offset-[3px] hover:text-foreground focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
                 (click)="clearFilters()"
               >
                 {{ texts.clearFilters }}
@@ -612,7 +612,7 @@ interface ColumnView<T> {
 
     <div
       data-slot="scroll"
-      class="overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      class="overflow-x-auto overscroll-x-contain focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:-outline-offset-2 focus-visible:outline-ring"
       role="region"
       tabindex="0"
       [attr.aria-label]="ariaLabel() || null"
@@ -866,7 +866,7 @@ interface ColumnView<T> {
                     [attr.role]="stacked() ? 'row' : null"
                   >
                     <td
-                      class="border-b border-border bg-[color:var(--mimi-table-expanded-bg,var(--mimi-muted))] p-0 max-sm:in-data-[mobile=stack]:block max-sm:in-data-[mobile=stack]:border-0"
+                      class="border-b-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-table-expanded-bg,var(--mimi-muted))] p-0 max-sm:in-data-[mobile=stack]:block max-sm:in-data-[mobile=stack]:border-0"
                       [attr.colspan]="colCount()"
                       [attr.role]="stacked() ? 'cell' : null"
                     >
@@ -887,7 +887,7 @@ interface ColumnView<T> {
             } @empty {
               <tr [attr.role]="stacked() ? 'row' : null">
                 <td
-                  class="border-b border-border p-0"
+                  class="border-b-[length:var(--mimi-border-width,1px)] border-border p-0"
                   [attr.colspan]="colCount()"
                   [attr.role]="stacked() ? 'cell' : null"
                 >
@@ -945,10 +945,10 @@ interface ColumnView<T> {
     @if (!loading() && count() > 0) {
       <div
         data-slot="footer"
-        class="flex flex-wrap items-center justify-between gap-3 border-t border-border py-3 ps-4 pe-3 text-[0.8125rem] text-muted-foreground tabular-nums"
+        class="flex flex-wrap items-center justify-between gap-3 border-t-[length:var(--mimi-border-width,1px)] border-border py-3 ps-4 pe-3 text-[0.8125rem] text-muted-foreground tabular-nums"
       >
         <span data-slot="range">{{ rangeText() }}</span>
-        <!-- En el teléfono, compacta: sin «filas por página». Pequeña en el pie (P4). -->
+        <!-- En el teléfono, compacta: sin «filas por página». Pequeña en el pie. -->
         <mimi-pagination
           size="sm"
           [aria-label]="paginationLabel()"
@@ -1070,7 +1070,7 @@ export class MimiDataTable<T = any> {
   readonly columns = input<readonly MimiTableColumn<T>[]>([]);
   /**
    * Identificador estable de cada fila. Por defecto, `row.id`; si la fila no tiene `id`, la propia
-   * fila (el objeto), y en modo desarrollo avisa de que falta `rowId` (G3.P).
+   * fila (el objeto), y en modo desarrollo avisa de que falta `rowId`.
    */
   readonly rowId = input<(row: T) => unknown>(DEFAULT_ROW_ID);
   /** Agrega la columna de casillas y la barra de selección. */
@@ -1101,7 +1101,7 @@ export class MimiDataTable<T = any> {
   readonly selection = model<unknown[]>([]);
   /** Ids con el detalle abierto. */
   readonly expanded = model<unknown[]>([]);
-  /** Varias filas abiertas a la vez (`multiple`, por defecto) o una sola (`single`; R.20). */
+  /** Varias filas abiertas a la vez (`multiple`, por defecto) o una sola (`single`). */
   readonly expandMode = input<'single' | 'multiple'>('multiple');
   readonly sort = model<MimiTableSort | null>(null);
   /** La búsqueda global. */
@@ -1277,7 +1277,7 @@ export class MimiDataTable<T = any> {
   private readonly filteredRows = computed(() => {
     const data = this.data();
     if (this.server()) return data;
-    // La misma búsqueda, filtro y orden que `mimiTableState` (capa base, R.20).
+    // La misma búsqueda, filtro y orden que `mimiTableState` (capa base).
     return mimiFilterSortRows(data, this.columns(), this.query(), this.filters(), this.sort());
   });
 
@@ -1339,7 +1339,7 @@ export class MimiDataTable<T = any> {
 
   /**
    * Si la búsqueda, los filtros o (con `total`) un total menor dejan la página fuera de rango,
-   * vuelve a la última (G3.P).
+   * vuelve a la última.
    */
   private readonly clampPage = effect(() => {
     if (this.loading()) return;
@@ -1347,7 +1347,7 @@ export class MimiDataTable<T = any> {
     if (untracked(this.page) > pages) untracked(() => this.page.set(pages));
   });
 
-  /** En desarrollo, avisa una vez si las filas no traen `id` y no hay `rowId` (G3.P). */
+  /** En desarrollo, avisa una vez si las filas no traen `id` y no hay `rowId`. */
   private warnedRowId = false;
   private readonly warnRowId = isDevMode()
     ? effect(() => {
@@ -1365,7 +1365,7 @@ export class MimiDataTable<T = any> {
 
   /**
    * Al buscar o filtrar (sin `total`), la selección pierde las filas que ya no se ven: la barra
-   * nunca cuenta ni entrega filas ocultas. Quitar la búsqueda no devuelve lo podado (G3.P).
+   * nunca cuenta ni entrega filas ocultas. Quitar la búsqueda no devuelve lo podado.
    */
   private readonly pruneSelection = effect(() => {
     this.query();

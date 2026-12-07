@@ -171,7 +171,7 @@ function initials(name: string): string {
               <button
                 type="button"
                 data-slot="nav-item"
-                class="flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--mimi-radius-sm)] px-2.5 text-start text-sm font-medium mimi-transition hover:not-aria-[current=page]:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground md:min-h-9"
+                class="flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--mimi-radius-sm)] px-2.5 text-start text-sm font-medium mimi-transition hover:not-aria-[current=page]:bg-accent focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground md:min-h-9"
                 [attr.aria-current]="item.id === active() ? 'page' : null"
                 (click)="picked.emit(item.id)"
               >
@@ -187,7 +187,9 @@ function initials(name: string): string {
         </ul>
       </div>
     }
-    <div class="mt-auto flex items-center gap-2.5 border-t border-border px-2 pt-3">
+    <div
+      class="mt-auto flex items-center gap-2.5 border-t-[length:var(--mimi-border-width,1px)] border-border px-2 pt-3"
+    >
       <mimi-avatar size="sm">
         <mimi-avatar-fallback [label]="user().name">{{
           initials(user().name)
@@ -216,9 +218,9 @@ export class Dashboard01Menu {
  * dashboard-01 (Block de Mimi): la pantalla de inicio de una aplicación. En escritorio, un menú
  * lateral; en el teléfono, el menú se abre en un Sheet desde la izquierda. Cabecera con saludo y
  * «New customer», cuatro métricas (Card), los ingresos por mes, los clientes recientes (Table) y
- * la actividad reciente. Diseño de referencia: docs/design/Block dashboard-01.dc.html. Los números
- * son fijos y la actividad es una lista escrita aquí (decidido por el usuario el 07/11/2026, B.8-a):
- * cuando existan Number Ticker (E.6) y Timeline (G5.5), puedes cambiarlos.
+ * la actividad reciente. Los números son fijos y la actividad es una lista escrita aquí
+ * (decidido por el usuario el 07/11/2026): cuando existan Number Ticker y Timeline, puedes
+ * cambiarlos.
  *
  * Es una página: `ng g mimi dashboard-01` la genera en tu carpeta de páginas (`aliases.pages` de
  * mimi.json; por defecto, `src/app/pages/dashboard/`, u otro nombre con `--name`) junto con su
@@ -249,7 +251,7 @@ export class Dashboard01Menu {
   templateUrl: './dashboard-01.html',
   host: {
     '[class]': 'classes()',
-    // Cargando: nada se puede pulsar ni enfocar (R.11).
+    // Cargando: nada se puede pulsar ni enfocar.
     '[attr.data-state]': 'loading() ? "loading" : null',
     '[attr.inert]': 'loading() ? "" : null',
     '[attr.aria-busy]': 'loading() ? "true" : null',

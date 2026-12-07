@@ -10,8 +10,7 @@ interface InstallTab {
 
 /**
  * Comandos para agregar un componente (spec, sección 5): `ng g mimi` (tras init, por
- * schematicCollections) y la forma larga, en `<mimi-tabs>` subrayadas. La pestaña de pnpm vuelve
- * cuando exista el comando de Mimi (tarea 5.3).
+ * schematicCollections) y la forma larga, en `<mimi-tabs>` subrayadas.
  */
 @Component({
   selector: 'app-install-command',

@@ -144,7 +144,6 @@ let nextId = 0;
  * settings-01 (Block de Mimi): ajustes de cuenta con navegación por secciones (pestañas
  * verticales en escritorio, horizontales en móvil), formularios, interruptores, sesiones, zona
  * de peligro, facturación y una barra de «cambios sin guardar».
- * Diseño: docs/design/Block settings-01.dc.html.
  *
  * Es una página: `ng g mimi settings-01` la genera en tu carpeta de páginas (`aliases.pages` de
  * mimi.json; por defecto, `src/app/pages/settings/`, u otro nombre con `--name`) junto con su
@@ -240,7 +239,7 @@ export class Settings01 {
     return (Object.keys(start) as (keyof Settings01Value)[]).some((k) => now[k] !== start[k]);
   });
 
-  /** Vertical en escritorio, horizontal en móvil (cambia en vivo, B.10). */
+  /** Vertical en escritorio, horizontal en móvil (cambia en vivo). */
   protected readonly wide = signal(true);
 
   protected readonly tabs: { value: Settings01Tab; label: string }[] = [
@@ -307,7 +306,7 @@ export class Settings01 {
     });
     // El foco pendiente (M3) después de cada render: el panel de una sección se crea al mostrarse
     // (contenido diferido de Tabs), sin una señal que avise. La descripción de cada interruptor
-    // va con la entrada aria-describedby de Switch (M.21; antes, se ponía aquí a mano).
+    // va con la entrada aria-describedby de Switch (antes, se ponía aquí a mano).
     afterEveryRender({ write: () => this.focusPending() });
     const window = inject(DOCUMENT).defaultView;
     const media = window?.matchMedia?.(SIDE_NAV_QUERY) ?? null;
@@ -330,7 +329,7 @@ export class Settings01 {
     'w-[200px] shrink-0 border-s-0 [&_[data-slot=indicator]]:hidden [&_[role=tablist]]:gap-0.5 [&_[role=tab]]:h-[38px] [&_[role=tab]]:gap-2.5 [&_[role=tab]]:rounded-[var(--mimi-radius-sm)] [&_[role=tab]]:font-normal [&_[role=tab]:hover]:bg-accent [&_[role=tab][aria-selected=true]]:bg-accent [&_[role=tab][aria-selected=true]]:font-semibold [&_svg]:size-[17px] [&_svg]:shrink-0';
   /** Móvil: píldoras que se desplazan en horizontal; la elegida en `primary`. */
   protected readonly pillNavClasses =
-    'px-4 py-3 [&_[data-slot=indicator]]:hidden [&_[role=tablist]]:flex [&_[role=tablist]]:gap-1.5 [&_[role=tablist]]:overflow-x-auto [&_[role=tablist]]:[scrollbar-width:none] [&_[role=tab]]:h-[34px] [&_[role=tab]]:shrink-0 [&_[role=tab]]:gap-1.5 [&_[role=tab]]:rounded-full [&_[role=tab]]:border [&_[role=tab]]:border-border [&_[role=tab]]:bg-card [&_[role=tab]]:px-3 [&_[role=tab]]:text-[0.84375rem] [&_[role=tab]]:text-foreground [&_[role=tab][aria-selected=true]]:border-primary [&_[role=tab][aria-selected=true]]:bg-primary [&_[role=tab][aria-selected=true]]:text-primary-foreground [&_svg]:size-[15px] [&_svg]:shrink-0';
+    'px-4 py-3 [&_[data-slot=indicator]]:hidden [&_[role=tablist]]:flex [&_[role=tablist]]:gap-1.5 [&_[role=tablist]]:overflow-x-auto [&_[role=tablist]]:[scrollbar-width:none] [&_[role=tab]]:h-[34px] [&_[role=tab]]:shrink-0 [&_[role=tab]]:gap-1.5 [&_[role=tab]]:rounded-full [&_[role=tab]]:border-[length:var(--mimi-border-width,1px)] [&_[role=tab]]:border-border [&_[role=tab]]:bg-card [&_[role=tab]]:px-3 [&_[role=tab]]:text-[0.84375rem] [&_[role=tab]]:text-foreground [&_[role=tab][aria-selected=true]]:border-primary [&_[role=tab][aria-selected=true]]:bg-primary [&_[role=tab][aria-selected=true]]:text-primary-foreground [&_svg]:size-[15px] [&_svg]:shrink-0';
   protected readonly panelClasses =
     'flex min-w-0 max-w-[680px] flex-1 flex-col gap-5 px-4 pt-4 pb-6 md:p-0';
 

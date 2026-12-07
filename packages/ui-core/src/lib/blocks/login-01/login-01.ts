@@ -32,7 +32,7 @@ let nextId = 0;
 
 /**
  * login-01 (Block de Mimi): inicio de sesión centrado con correo, contraseña, «recordarme» y
- * botones de Google y GitHub. Diseño: docs/design/Block login-01.dc.html.
+ * botones de Google y GitHub.
  *
  * Es una página: `ng g mimi login-01` la genera en tu carpeta de páginas (`aliases.pages` de
  * mimi.json; por defecto, `src/app/pages/login/`, u otro nombre con `--name`) junto con su

@@ -2,7 +2,7 @@ import { InjectionToken, type Provider } from '@angular/core';
 
 /*
  * Textos de Password, en archivo propio: así se pueden proveer en `app.config.ts` sin llevar el
- * componente al chunk inicial (como Select, G1.5).
+ * componente al chunk inicial (como Select).
  */
 
 export interface MimiPasswordText {

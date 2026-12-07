@@ -1,5 +1,5 @@
 /*
- * Conversiones de color del Color Picker (G2.12). El valor es siempre hex de 6 dígitos en
+ * Conversiones de color del Color Picker. El valor es siempre hex de 6 dígitos en
  * minúsculas (decidido por defecto, opción (a)); se elige en HSV (como el diseño) y se puede ver
  * y escribir en OKLCH, recortado a sRGB.
  */

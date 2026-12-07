@@ -1,7 +1,7 @@
 import { InjectionToken } from '@angular/core';
 
 /*
- * Fechas del calendario, del Date Picker y del Date Range (G2.9; decidido por defecto el
+ * Fechas del calendario, del Date Picker y del Date Range (decidido por defecto el
  * 05/11/2026: opción (b), cadena ISO). Una fecha es `'AAAA-MM-DD'`, sin hora ni zona horaria,
  * como el `value` de `<input type="date">`: va directo a JSON y se compara como texto. Por dentro
  * se calcula en UTC, así que ninguna zona horaria corre un día.

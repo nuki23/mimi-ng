@@ -42,8 +42,7 @@ import {
 import { MIMI_COMMAND_TEXT } from './command-texts';
 
 /*
- * Command ⌘K (docs/design/Mimi F4 Command Tree Sortable.dc.html, «1 · Command ⌘K»; prefijo de
- * tokens `command`, spec 13). Una paleta de comandos: se escribe para filtrar y Enter o un clic
+ * Command ⌘K (prefijo de tokens `command`, spec 13). Una paleta de comandos: se escribe para filtrar y Enter o un clic
  * ejecutan el comando activo.
  *
  * - `mimi-command`: la paleta (buscador, lista y pie), que también se puede poner en la página.
@@ -111,8 +110,8 @@ export class MimiCommandEmpty {}
 
 /**
  * Uso interno: pinta la plantilla del ícono. Recibe el comando (siempre el mismo objeto de
- * `items`), no un contexto nuevo en cada detección de cambios (NG0103, G3.2); sin
- * `NgTemplateOutlet`, que lleva `@angular/common` al JS inicial del sitio (G3.1).
+ * `items`), no un contexto nuevo en cada detección de cambios (NG0103); sin
+ * `NgTemplateOutlet`, que lleva `@angular/common` al JS inicial del sitio.
  * @internal No forma parte de la API de Mimi.
  */
 @Directive({ selector: '[mimiCommandOutlet]' })
@@ -166,24 +165,24 @@ const ICON = {
 
 const HOST_CLASSES = cn(
   'flex w-full min-w-0 flex-col overflow-hidden font-sans text-popover-foreground',
-  'rounded-[var(--mimi-radius-card)] border border-border bg-popover',
+  'rounded-[var(--mimi-radius-card)] border-[length:var(--mimi-border-width,1px)] border-border bg-popover',
   'shadow-[shadow:var(--mimi-shadow-popover)]',
 );
 
 const SEARCH_CLASSES =
-  'flex h-[var(--mimi-command-input-h,var(--mimi-command-input-height,52px))] shrink-0 items-center gap-2.5 border-b border-border pr-3.5 pl-4';
+  'flex h-[var(--mimi-command-input-h,var(--mimi-command-input-height,52px))] shrink-0 items-center gap-2.5 border-b-[length:var(--mimi-border-width,1px)] border-border pr-3.5 pl-4';
 
 const INPUT_CLASSES =
   'h-full min-w-0 flex-1 bg-transparent text-[length:var(--mimi-command-text,var(--mimi-command-input-font-size,0.9375rem))] text-foreground outline-none placeholder:text-muted-foreground';
 
 const KBD_CLASSES =
-  'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[5px] border border-border bg-background px-[5px] font-mono text-[0.6875rem] text-muted-foreground';
+  'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[5px] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[5px] font-mono text-[0.6875rem] text-muted-foreground';
 
 const ESC_CLASSES =
-  'inline-flex h-[22px] shrink-0 items-center rounded-[5px] border border-border bg-background px-[7px] font-mono text-[0.6875rem] text-muted-foreground';
+  'inline-flex h-[22px] shrink-0 items-center rounded-[5px] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[7px] font-mono text-[0.6875rem] text-muted-foreground';
 
 const FOOTER_KBD_CLASSES =
-  'inline-flex h-[18px] items-center rounded-[4px] border border-border px-[5px] font-mono text-[0.65625rem]';
+  'inline-flex h-[18px] items-center rounded-[4px] border-[length:var(--mimi-border-width,1px)] border-border px-[5px] font-mono text-[0.65625rem]';
 
 const LIST_CLASSES = 'max-h-[var(--mimi-command-list-height,332px)] p-1.5';
 
@@ -379,7 +378,7 @@ export class MimiCommand<T = unknown> {
   protected readonly kbdClasses = KBD_CLASSES;
   protected readonly footerKbdClasses = FOOTER_KBD_CLASSES;
   protected readonly footerClasses =
-    'flex h-10 shrink-0 items-center gap-4 border-t border-border px-4 text-xs text-muted-foreground';
+    'flex h-10 shrink-0 items-center gap-4 border-t-[length:var(--mimi-border-width,1px)] border-border px-4 text-xs text-muted-foreground';
   protected readonly listClasses = LIST_CLASSES;
   protected readonly optionClasses = OPTION_CLASSES;
   protected readonly classes = computed(() => cn(HOST_CLASSES, this.userClass()));
@@ -469,7 +468,7 @@ const DIALOG_PANEL_CLASSES = cn(
 );
 
 /**
- * A pantalla completa en el teléfono (R.34, decidido por el usuario el 15/11/2026): el buscador
+ * A pantalla completa en el teléfono (decidido por el usuario el 15/11/2026): el buscador
  * arriba y la lista hasta abajo, sin el hueco de arriba ni los bordes.
  */
 const FULLSCREEN_PANEL_CLASSES =
@@ -535,7 +534,7 @@ export class MimiCommandDialog<T = unknown> implements MimiCommandHost {
   /** Clases del panel, mezcladas con `cn()`. */
   readonly userClass = input('', { alias: 'class' });
   /**
-   * Cómo se abre (R.34): `auto` = a pantalla completa por debajo de 640 px y, si no, la ventana
+   * Cómo se abre: `auto` = a pantalla completa por debajo de 640 px y, si no, la ventana
    * centrada de siempre (`popover`). `sheet` se trata como `fullscreen`.
    */
   readonly presentation = input<MimiOverlayPresentation>('auto');

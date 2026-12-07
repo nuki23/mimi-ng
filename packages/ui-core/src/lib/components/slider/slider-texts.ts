@@ -1,6 +1,6 @@
 import { InjectionToken, type Provider } from '@angular/core';
 
-/** Textos de Slider, en archivo propio (como Select, G1.5). */
+/** Textos de Slider, en archivo propio (como Select). */
 export interface MimiSliderText {
   /** Nombre del pulgar de abajo en el rango. */
   minimum: string;

@@ -25,10 +25,9 @@ import {
 import { MIMI_TAGS_INPUT_TEXT } from './tags-input-texts';
 
 /*
- * Tags Input (docs/design/Mimi F3 Archivos Tags Toggle Color.dc.html, «10 · Tags Input»;
- * prefijo de tokens `tags`, spec 13). Las etiquetas son chips del ítem `chip`.
+ * Tags Input (prefijo de tokens `tags`, spec 13). Las etiquetas son chips del ítem `chip`.
  *
- * Teclado (decidido por defecto en la G2.6, como el diseño): Enter o un separador agregan;
+ * Teclado (como el diseño): Enter o un separador agregan;
  * Backspace con el campo vacío quita la última; Tab recorre el campo y los botones de quitar.
  */
 
@@ -44,7 +43,7 @@ const BOX_CLASSES = cn(
 const INPUT_CLASSES =
   'h-7 min-w-[var(--mimi-tags-input-input-min-width,120px)] flex-1 border-0 bg-transparent px-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
 
-/** Por defecto, solo quita los espacios de los lados (decidido por defecto en la G2.6). */
+/** Por defecto, solo quita los espacios de los lados. */
 const trim = (tag: string): string => tag.trim();
 
 /**
@@ -164,7 +163,7 @@ export class MimiTagsInput implements FormValueControl<string[]>, MimiFieldContr
   readonly id = input<string>();
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
-  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field (M.16). */
+  /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
   readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' });
   /** Clases de la caja, mezcladas con `cn()` (gana la del usuario). */
   readonly userClass = input('', { alias: 'class' });
@@ -185,7 +184,7 @@ export class MimiTagsInput implements FormValueControl<string[]>, MimiFieldContr
    * al menos 3:1 con el fondo de solo lectura, en claro y oscuro.
    */
   protected readonly readonlyChipClasses =
-    'border border-[color:var(--mimi-tags-input-chip-readonly-border,var(--mimi-muted-foreground))] bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]';
+    'border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-tags-input-chip-readonly-border,var(--mimi-muted-foreground))] bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]';
   protected readonly controlId = computed(() => this.id() || this.baseId);
   protected readonly messageId = `${this.baseId}-message`;
   protected readonly countId = `${this.baseId}-count`;
@@ -218,7 +217,7 @@ export class MimiTagsInput implements FormValueControl<string[]>, MimiFieldContr
         ? 'text-warning-soft-foreground'
         : 'text-muted-foreground',
   );
-  /** Los ids del usuario delante de los propios (M.16). */
+  /** Los ids del usuario delante de los propios. */
   protected readonly describedBy = computed(() =>
     [this.ariaDescribedby(), this.messageId, this.limit() !== undefined ? this.countId : null]
       .filter(Boolean)

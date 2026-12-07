@@ -51,7 +51,7 @@
 
 <div class="grid w-full max-w-[1080px] grid-cols-1 items-stretch gap-[18px] md:grid-cols-3">
   @for (card of cards(); track card.plan.id) {
-    <!-- El destacado: un borde de 1,5px con un degradado de color, quieto (B.7-a). -->
+    <!-- El destacado: un borde de 1,5px con un degradado de color, quieto. -->
     <section
       [attr.aria-labelledby]="id + '-' + card.plan.id"
       [attr.data-featured]="card.plan.featured ? '' : null"
@@ -90,7 +90,7 @@
         [class]="
           card.plan.featured
             ? 'flex flex-1 flex-col gap-[18px] rounded-[calc(var(--mimi-radius-card)-1.5px)] bg-card px-6 py-[26px]'
-            : 'flex flex-1 flex-col gap-[18px] rounded-card border bg-card px-6 py-[26px]'
+            : 'flex flex-1 flex-col gap-[18px] rounded-card border-[length:var(--mimi-border-width,1px)] bg-card px-6 py-[26px]'
         "
       >
         <div class="flex flex-col gap-1.5">
@@ -167,7 +167,7 @@
   Prices in {{ currency() }}, taxes not included ·
   <a
     [href]="faqHref()"
-    class="rounded-sm font-semibold text-foreground underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    class="rounded-sm font-semibold text-foreground underline underline-offset-3 focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
     >FAQ</a
   >
 </p>

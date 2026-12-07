@@ -3,7 +3,7 @@ import { cn } from '@/components/ui/utils/cn';
 import type { MimiSize } from '@/components/ui/utils/size';
 
 /*
- * La capa de carga (R.23): un fondo translúcido con desenfoque, el anillo de Button y el mensaje.
+ * La capa de carga:un fondo translúcido con desenfoque, el anillo de Button y el mensaje.
  * La usan `MimiLoadingService` (toda la vista) y `mimiBlock` (un contenedor). Tokens
  * `--mimi-loading-*` (spec 13), con respaldo a `--mimi-overlay` y `--mimi-overlay-blur`.
  */

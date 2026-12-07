@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 
 /**
- * Clases de mimi-separator (docs/design/Mimi Componentes.dc.html, sección 8). Literales para que
+ * Clases de mimi-separator. Literales para que
  * Tailwind las detecte. Línea de 1px con el color --mimi-border. La vertical toma el alto de su
  * fila flex (align-self: stretch), como en el diseño.
  */

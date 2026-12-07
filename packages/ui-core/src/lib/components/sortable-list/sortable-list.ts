@@ -43,12 +43,11 @@ import {
 } from './sortable-group';
 
 /*
- * Sortable List (docs/design/Mimi F4 Command Tree Sortable.dc.html, «3 · Sortable List»;
- * prefijo de tokens `sortable`, spec 13, G3.0).
+ * Sortable List (prefijo de tokens `sortable`, spec 13).
  *
  * El puntero y el dedo usan @angular/cdk/drag-drop (spec 4): la lista es un `cdkDropList` con el
  * eje Y fijo y cada elemento un `cdkDrag` que se toma solo desde su asa. El teclado es propio
- * (el cdk no tiene, plan G3.2-d): Espacio o Enter en el asa agarran, ↑ ↓ Inicio Fin mueven,
+ * (el cdk no tiene): Espacio o Enter en el asa agarran, ↑ ↓ Inicio Fin mueven,
  * Espacio o Enter sueltan y Escape cancela; cada paso se anuncia en la región del diseño.
  */
 
@@ -90,7 +89,7 @@ export class MimiSortableItemTemplate<T = any> {
 
 /**
  * Pinta la plantilla de un elemento con su contexto, sin `NgTemplateOutlet` (lo lleva al JS
- * inicial del sitio; G3.1, spec 10). Recibe cada dato por separado: un objeto nuevo en cada
+ * inicial del sitio; spec 10). Recibe cada dato por separado: un objeto nuevo en cada
  * detección de cambios haría que el efecto se repitiera sin fin (NG0103).
  *
  * @internal No forma parte de la API de Mimi.
@@ -284,7 +283,7 @@ let nextId = 0;
         </li>
       } @empty {
         @if (group) {
-          <!-- Una lista vacía de un grupo: se ve dónde soltar (R.21). -->
+          <!-- Una lista vacía de un grupo: se ve dónde soltar. -->
           <!-- Con un elemento agarrado, tocarla lo pone aquí (sin arrastrar, WCAG 2.5.7). -->
           <!-- El toque lo recoge el anfitrión (onZoneClick), como el del resto del hueco. -->
           <li aria-hidden="true" data-slot="empty" [class]="emptyClasses">
@@ -320,19 +319,19 @@ export class MimiSortableList<T = unknown> {
   readonly itemLabel = input<(item: T) => string>((item) => String(item));
   /**
    * Clave estable de cada elemento (`track`). Por defecto, el propio elemento; si hay elementos
-   * repetidos (primitivos iguales), el índice, y en desarrollo avisa de que falta `trackBy` (G3.P).
+   * repetidos (primitivos iguales), el índice, y en desarrollo avisa de que falta `trackBy`.
    */
   readonly trackBy = input<((item: T) => unknown) | undefined>(undefined);
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
   readonly userClass = input('', { alias: 'class' });
-  /** Identificador de la lista en un grupo (R.21): sale en `moved` (`from.list`, `to.list`). */
+  /** Identificador de la lista en un grupo: sale en `moved` (`from.list`, `to.list`). */
   readonly listId = input<string>();
   /** `vertical` (por defecto) u `horizontal` (los elementos en fila; ← → mueven sin grupo). */
   readonly orientation = input<'vertical' | 'horizontal'>('vertical');
   /**
-   * Si la lista acepta un elemento que viene de otra (R.21): por ejemplo, «no más de 3 en curso».
+   * Si la lista acepta un elemento que viene de otra: por ejemplo, «no más de 3 en curso».
    * Vale para el puntero, el dedo y el teclado.
    */
   readonly accepts = input<((item: T, list: MimiSortableList<T>) => boolean) | undefined>(
@@ -341,12 +340,12 @@ export class MimiSortableList<T = unknown> {
 
   /** Un elemento se soltó en otro lugar de la misma lista. */
   readonly reordered = output<MimiSortableReorder<T>>();
-  /** Un elemento llegó a esta lista desde otra del grupo (R.21). */
+  /** Un elemento llegó a esta lista desde otra del grupo. */
   readonly moved = output<MimiSortableMove<T>>();
 
   protected readonly text = inject(MIMI_SORTABLE_TEXT);
   private readonly injector = inject(Injector);
-  /** El grupo, si la lista está dentro de un `mimi-sortable-group` (R.21). */
+  /** El grupo, si la lista está dentro de un `mimi-sortable-group`. */
   protected readonly group = inject(MIMI_SORTABLE_GROUP, { optional: true });
   protected readonly self = this;
   readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -407,7 +406,7 @@ export class MimiSortableList<T = unknown> {
   );
 
   protected readonly emptyClasses =
-    'flex min-h-[var(--mimi-sortable-item-h,var(--mimi-sortable-item-height,56px))] items-center justify-center rounded-[var(--mimi-sortable-radius,var(--mimi-radius))] border-2 border-dashed border-border text-[0.78125rem] text-muted-foreground';
+    'flex min-h-[var(--mimi-sortable-item-h,var(--mimi-sortable-item-height,56px))] items-center justify-center rounded-[var(--mimi-sortable-radius,var(--mimi-radius))] border-[length:calc(var(--mimi-border-width,1px)*2)] border-dashed border-border text-[0.78125rem] text-muted-foreground';
 
   /** @internal Para el grupo: lo que hay ahora, y volver a eso (Escape). */
   snapshot(): T[] {
@@ -425,7 +424,7 @@ export class MimiSortableList<T = unknown> {
   }
 
   private readonly itemShape =
-    'flex min-h-[var(--mimi-sortable-item-h,var(--mimi-sortable-item-height,56px))] items-center gap-2.5 rounded-[var(--mimi-sortable-radius,var(--mimi-radius))] border border-border bg-[color:var(--mimi-sortable-bg,var(--mimi-card))] ps-1.5 pe-3 text-card-foreground select-none';
+    'flex min-h-[var(--mimi-sortable-item-h,var(--mimi-sortable-item-height,56px))] items-center gap-2.5 rounded-[var(--mimi-sortable-radius,var(--mimi-radius))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-sortable-bg,var(--mimi-card))] ps-1.5 pe-3 text-card-foreground select-none';
 
   /** El elemento, y agarrado con el teclado: levantado (sombra y anillo del hueco). */
   protected readonly itemClasses = cn(
@@ -434,23 +433,23 @@ export class MimiSortableList<T = unknown> {
     '[&.cdk-drag-animating]:transition-transform [&.cdk-drag-animating]:duration-[180ms] [&.cdk-drag-animating]:ease-[var(--mimi-sortable-easing,cubic-bezier(.2,.8,.2,1))]',
     // El color de arrastrar y soltar es el de la marca (anillo del tema), no el azul de `info`
     // (informe del usuario, 12/11/2026).
-    'data-[grabbed]:relative data-[grabbed]:z-10 data-[grabbed]:shadow-[shadow:var(--mimi-shadow-popover),0_0_0_2px_var(--mimi-sortable-drop,var(--mimi-ring))]',
+    'data-[grabbed]:relative data-[grabbed]:z-10 data-[grabbed]:shadow-[shadow:var(--mimi-sortable-list-grabbed-shadow,var(--mimi-shadow-popover),0_0_0_2px_var(--mimi-sortable-drop,var(--mimi-ring)))]',
   );
 
   /** La copia que sigue al puntero: girada y algo más grande, como el diseño. */
   protected readonly previewClasses = cn(
     this.itemShape,
-    'size-full [transform:var(--mimi-sortable-lift,rotate(-1.5deg)_scale(1.03))] shadow-[shadow:var(--mimi-shadow-popover),0_0_0_2px_var(--mimi-sortable-drop,var(--mimi-ring))]',
+    'size-full [transform:var(--mimi-sortable-lift,rotate(-1.5deg)_scale(1.03))] shadow-[shadow:var(--mimi-sortable-list-grabbed-shadow,var(--mimi-shadow-popover),0_0_0_2px_var(--mimi-sortable-drop,var(--mimi-ring)))]',
   );
 
   protected readonly placeholderClasses =
-    'box-border min-h-[var(--mimi-sortable-item-h,var(--mimi-sortable-item-height,56px))] list-none rounded-[var(--mimi-sortable-radius,var(--mimi-radius))] border-2 border-dashed border-[color:var(--mimi-sortable-drop,var(--mimi-ring))] bg-[color:var(--mimi-sortable-drop-bg,var(--mimi-primary-subtle))]';
+    'box-border min-h-[var(--mimi-sortable-item-h,var(--mimi-sortable-item-height,56px))] list-none rounded-[var(--mimi-sortable-radius,var(--mimi-radius))] border-[length:calc(var(--mimi-border-width,1px)*2)] border-dashed border-[color:var(--mimi-sortable-drop,var(--mimi-ring))] bg-[color:var(--mimi-sortable-drop-bg,var(--mimi-primary-subtle))]';
 
   protected readonly handleClasses = cn(
     'relative mimi-touch inline-flex h-9 w-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-sm border-0 bg-transparent p-0 text-muted-foreground',
     'mimi-transition hover:bg-[color:var(--mimi-sortable-handle-hover,var(--mimi-accent))] hover:text-foreground',
     'aria-pressed:bg-[color:var(--mimi-sortable-handle-hover,var(--mimi-accent))] aria-pressed:text-foreground data-[dragging]:bg-[color:var(--mimi-sortable-handle-hover,var(--mimi-accent))] data-[dragging]:text-foreground',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
     'disabled:cursor-not-allowed disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
   );
 
@@ -612,7 +611,7 @@ export class MimiSortableList<T = unknown> {
     this.setAnnouncement(this.text.rejected(this.labelOf(item), list));
   }
 
-  // ── Teclado (G3.2-d) ─────────────────────────────────────────────────────────────────
+  // ── Teclado ─────────────────────────────────────────────────────────────────
 
   protected onHandleKeydown(event: KeyboardEvent, index: number): void {
     if (this.disabled()) return;
@@ -662,7 +661,7 @@ export class MimiSortableList<T = unknown> {
         this.drop();
         return;
       case 'Escape':
-        // Cancela el agarre y nada más: no cierra el diálogo que contenga la lista (G3.P).
+        // Cancela el agarre y nada más: no cierra el diálogo que contenga la lista.
         event.preventDefault();
         event.stopPropagation();
         this.cancelKeyboardGrab(true);
@@ -693,7 +692,7 @@ export class MimiSortableList<T = unknown> {
   }
 
   /**
-   * ← → con un elemento agarrado (R.21): pasa a la lista de al lado del grupo, al mismo lugar o al
+   * ← → con un elemento agarrado: pasa a la lista de al lado del grupo, al mismo lugar o al
    * último, si esa lista lo acepta. El agarre sigue (en la otra lista) y se anuncia.
    */
   private toNeighbor(key: 'ArrowLeft' | 'ArrowRight', grabbed: number): void {
@@ -852,7 +851,7 @@ function move<T>(items: T[], from: number, to: number): T[] {
 
 /**
  * Todo lo que hace falta para usar la lista: `imports: [MimiSortableListImports]` (con el grupo de
- * listas conectadas, R.21).
+ * listas conectadas).
  */
 export const MimiSortableListImports = [
   MimiSortableList,

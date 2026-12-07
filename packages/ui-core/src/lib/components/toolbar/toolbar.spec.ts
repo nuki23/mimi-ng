@@ -325,7 +325,7 @@ describe('MimiToolbar', () => {
       'data-[state=active]:text-[color:var(--mimi-toolbar-active-fg,var(--mimi-primary-foreground))]',
       'data-[state=pressed]:bg-[color:var(--mimi-toolbar-pressed-bg,var(--mimi-accent))]',
       'not-aria-disabled:active:scale-(--mimi-press-scale-sm)',
-      'focus-visible:outline-2',
+      'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)]',
       'focus-visible:outline-offset-4',
     ]) {
       expect(item('left').classList).toContain(cls);

@@ -40,7 +40,7 @@ import {
 } from '@/components/ui/utils/overlay';
 
 /*
- * Tooltip (docs/design/Mimi F2 Overlays.dc.html, «4 · Tooltip»): padding 6px 10px, radio 8px,
+ * Tooltip: padding 6px 10px, radio 8px,
  * texto de 12.5px peso 500, sombra neutral, a 10px del trigger, flecha de 8px. Tokens de la spec
  * 13 (MimiTooltipTokens), con la cascada de la 6.2.
  *

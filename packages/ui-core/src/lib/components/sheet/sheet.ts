@@ -19,10 +19,9 @@ import { MimiSized } from '@/components/ui/utils/size';
 import { MimiSheetOutlet, MimiSheetOverlay } from '@/components/ui/utils/sheet';
 
 /*
- * Sheet / Drawer (G4.2; diseño de referencia: docs/design/Mimi F5 Estructura.dc.html, «1 · Sheet /
- * Drawer»): un panel modal pegado a un lado de la pantalla, flotante (separado de los bordes, con
+ * Sheet / Drawer: un panel modal pegado a un lado de la pantalla, flotante (separado de los bordes, con
  * el radio de las tarjetas) y, abajo, con una barra de agarre. Se construye sobre la hoja común
- * (`utils/sheet.ts`, R.34), la misma que usan los paneles de Select, Combobox o los menús en el
+ * (`utils/sheet.ts`), la misma que usan los paneles de Select, Combobox o los menús en el
  * teléfono: foco atrapado y devuelto, Escape, el fondo y arrastrar hacia el borde para cerrar, y
  * el alto que sigue al teclado del móvil.
  */
@@ -212,7 +211,7 @@ export class MimiSheetFooter {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'mt-auto flex shrink-0 flex-wrap justify-end gap-2 border-t border-border px-[18px] py-3.5',
+      'mt-auto flex shrink-0 flex-wrap justify-end gap-2 border-t-[length:var(--mimi-border-width,1px)] border-border px-[18px] py-3.5',
       this.userClass(),
     ),
   );

@@ -142,7 +142,6 @@ El Block es tuyo; si lo modificas, `ng g mimi` no lo vuelve a tocar al actualiza
 - Los componentes que modificaste nunca se sobrescriben sin que lo pidas: `--overwrite` los reemplaza, y tu versión queda en `.mimi/base/<archivo>.modificado` para comparar.
 - Los que no tocaste se actualizan al volver a ejecutar `ng g mimi` con una versión nueva de la CLI.
 - La actualización es de todo o nada: si lo que modificaste se quedaría en su versión junto a piezas nuevas que no encajan (y el proyecto podría no compilar), `ng g mimi` no cambia nada y te muestra el plan con las salidas: `--overwrite`, adaptarlo a mano, o `--partial` para aplicar lo posible. `--dry-run` muestra los cambios sin escribir.
-- Próximamente: `mimi update`, para combinar tus cambios con la versión nueva.
 
 ## Si usas pnpm
 

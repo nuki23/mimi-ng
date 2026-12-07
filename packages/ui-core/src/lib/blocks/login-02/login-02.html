@@ -5,7 +5,7 @@
   @if (imageSrc(); as src) {
     <img [src]="src" [alt]="imageAlt()" class="absolute inset-0 size-full object-cover" />
   } @else {
-    <!-- Sin imagen, un degradado neutro (B.3-a; definitivo desde el 14/11/2026). Pon la tuya con imageSrc. -->
+    <!-- Sin imagen, un degradado neutro. Pon la tuya con imageSrc. -->
     <div
       aria-hidden="true"
       data-slot="placeholder"
@@ -14,7 +14,7 @@
   }
 
   <figure
-    class="pointer-events-none absolute inset-x-7 bottom-7 hidden flex-col gap-3 rounded-card border border-glass-border bg-glass p-5 backdrop-blur-glass md:flex [@media(prefers-reduced-transparency:reduce)]:bg-card [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
+    class="pointer-events-none absolute inset-x-7 bottom-7 hidden flex-col gap-3 rounded-card border-[length:var(--mimi-border-width,1px)] border-glass-border bg-glass p-5 backdrop-blur-glass md:flex [@media(prefers-reduced-transparency:reduce)]:bg-card [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
   >
     <!-- Texto de relleno: pon aquí la cita de un cliente real (con su permiso), o quita el figure. -->
     <blockquote class="text-[1.0625rem] leading-[1.45] font-semibold text-pretty">
@@ -75,7 +75,7 @@
         <label [attr.for]="id + '-password'" class="text-sm font-medium">Password</label>
         <a
           [href]="forgotHref()"
-          class="absolute top-0 right-0 rounded-sm text-[0.8125rem] text-muted-foreground underline underline-offset-3 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          class="absolute top-0 right-0 rounded-sm text-[0.8125rem] text-muted-foreground underline underline-offset-3 hover:text-foreground focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
           >Forgot it?</a
         >
         <input
@@ -173,7 +173,7 @@
         First time here?
         <a
           [href]="signupHref()"
-          class="rounded-sm font-semibold text-foreground underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          class="rounded-sm font-semibold text-foreground underline underline-offset-3 focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
           >Create an account</a
         >
       </p>

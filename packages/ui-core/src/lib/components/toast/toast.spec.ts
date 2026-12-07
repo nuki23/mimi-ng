@@ -34,7 +34,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // M.12: 20 s por prueba en esta suite (no los 5 s de Vitest). Abrir el panel la primera vez en
 // cada archivo paga la primera creación de sus componentes: aislada tarda menos de 1 s, pero con
-// `pnpm test` y todos los workers ocupados llegó a 6,8 s (05/11/2026; docs/plan/mantenimiento.md).
+// `pnpm test` y todos los workers ocupados llegó a 6,8 s (05/11/2026; docs/historial/mantenimiento.md).
 describe('injectMimiToast', { timeout: 20_000 }, () => {
   async function setup(providers: unknown[] = []) {
     TestBed.configureTestingModule({ providers: providers as never[] });
@@ -141,7 +141,7 @@ describe('injectMimiToast', { timeout: 20_000 }, () => {
       'pr-10',
       'pl-[var(--mimi-toast-pl,0.875rem)]',
       'gap-3',
-      'border',
+      'border-[length:var(--mimi-border-width,1px)]',
       'bg-[color:var(--mimi-toast-bg,var(--mimi-popover))]',
       'border-[color:var(--mimi-toast-border,var(--mimi-border))]',
       'shadow-[shadow:var(--mimi-toast-shadow,var(--mimi-shadow-popover))]',
@@ -203,7 +203,7 @@ describe('injectMimiToast', { timeout: 20_000 }, () => {
     expect(slot(own, 'icon')!.querySelector('[data-test="svg"]')).not.toBeNull();
     expect(slot(none, 'icon')).toBeNull();
     li = neutral;
-    expect(row(li).classList).toContain('border');
+    expect(row(li).classList).toContain('border-[length:var(--mimi-border-width,1px)]');
   });
 
   it('la acción del sólido reemplaza el hover de Button (los mismos modificadores, tanda 2)', async () => {
@@ -245,7 +245,7 @@ describe('injectMimiToast', { timeout: 20_000 }, () => {
     const neutral = items()[0];
     expect(neutral.dataset['variant']).toBe('neutral');
     expect(row(neutral).classList).not.toContain('bg-success-soft');
-    expect(row(neutral).classList).toContain('border');
+    expect(row(neutral).classList).toContain('border-[length:var(--mimi-border-width,1px)]');
     expect(slot(neutral, 'icon')!.classList).toContain('text-success-soft-foreground');
   });
 
@@ -495,7 +495,9 @@ describe('injectMimiToast', { timeout: 20_000 }, () => {
     expect(key(document.body, { key: 'F8' }).defaultPrevented).toBe(true);
     expect(document.activeElement).toBe(items()[0]);
     // El toast enfocado muestra el anillo: sin outline-none, que lo anularía.
-    expect(items()[0].classList).toContain('focus-visible:outline-2');
+    expect(items()[0].classList).toContain(
+      'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)]',
+    );
     expect(items()[0].classList).not.toContain('outline-none');
     const escape = key(items()[0], { key: 'Escape' });
     expect(escape.defaultPrevented).toBe(true);

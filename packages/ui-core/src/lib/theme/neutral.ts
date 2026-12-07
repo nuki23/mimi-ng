@@ -1,7 +1,7 @@
 import type { MimiThemePreset } from './types';
 
 /**
- * El tema neutro que tenía Mimi hasta la 0.5.0 (R.0): negro y blanco sin color de marca. Para
+ * El tema neutro que tenía Mimi hasta la 0.5.0:negro y blanco sin color de marca. Para
  * quien no quiere el violeta: `provideMimiTheme(MIMI_THEME_NEUTRAL)`.
  *
  * Cambia lo que el tema de marca cambió: fondo, texto, superficies oscuras, primario y anillo.

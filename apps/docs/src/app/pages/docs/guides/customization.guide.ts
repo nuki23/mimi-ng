@@ -29,6 +29,13 @@ const CSS = `/* styles.css, después del @import del tema */
   --mimi-primary-foreground: oklch(0.2 0.03 264);
 }`;
 
+const WIDTHS = `/* styles.css: bordes, foco y campos de toda la app */
+:root {
+  --mimi-border-width: 1.5px; /* bordes de 1px (los de 2px, el doble) */
+  --mimi-focus-ring-width: 4px; /* anillo de foco y de clic; el contorno, 1px menos */
+  --mimi-shadow-field: 0 1px 2px oklch(0 0 0 / 0.06); /* Input, Select, Date Picker… */
+}`;
+
 const DARK = `// El modo oscuro es la clase dark en <html> (o en el contenedor que quieras).
 document.documentElement.classList.toggle('dark', isDark);`;
 
@@ -63,7 +70,7 @@ export const CUSTOMIZATION_GUIDE: GuidePage = {
           kind: 'list',
           ordered: true,
           items: [
-            'El tema: colores, radios, sombras y alturas de toda la app, con un preset o con variables CSS.',
+            'El tema: colores, radios, sombras, grosores y alturas de toda la app, con un preset o con variables CSS.',
             'Un componente: sus variables propias (`--mimi-button-radius`, `--mimi-table-row-height`…), en el preset o en el CSS.',
             'Un uso: `class` en ese elemento, o `size`.',
             'Tu copia: los componentes son archivos de tu proyecto, y puedes editarlos.',
@@ -98,6 +105,21 @@ export const CUSTOMIZATION_GUIDE: GuidePage = {
         {
           kind: 'text',
           text: 'Cada página de componente lista sus variables en «API → Variables CSS», con su valor por defecto y de cuál hereda.',
+        },
+      ],
+    },
+    {
+      id: 'widths',
+      title: 'Bordes, foco y sombra de los campos',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'Tres variables cambian el grosor de todos los bordes, el ancho del foco y la sombra de los campos. Por defecto valen `1px`, `3px` y ninguna sombra, y nada cambia de aspecto. Las de un componente (`--mimi-input-border-width`, `--mimi-button-focus-ring-width`…) heredan de ellas.',
+        },
+        { kind: 'code', code: WIDTHS, lang: 'css', label: 'styles.css' },
+        {
+          kind: 'note',
+          text: 'Para quitar la sombra de los campos, escribe `0 0 transparent`, no `none`: comparte el `box-shadow` con el anillo de foco, y con `none` el anillo deja de verse.',
         },
       ],
     },

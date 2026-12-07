@@ -1,5 +1,5 @@
-/* Mimi · tema base.
-   Valores tomados de docs/design/tokens-mimi.css. Nombres según docs/spec.md, sección 6.
+/* Mimi · tema base: colores, radios, sombras, movimiento y tamaños, en modo claro y oscuro.
+   Todas las variables llevan el prefijo --mimi-.
    Este archivo no importa Tailwind ni carga fuentes: lo hace la app que lo usa. */
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -7,7 +7,7 @@
 /* ── Claro ─────────────────────────────────────── */
 :root {
   /*
-   * Marca de Mimi (R.0): escala de violeta en OKLCH, tono 292. Las dos anclas son los colores de
+   * Marca de Mimi: escala de violeta en OKLCH, tono 292. Las dos anclas son los colores de
    * la marca: 600 = #793EEA y 400 = #A88FFF; el resto sale de la curva de luminosidad y croma
    * (algunos pasos claros salen del gamut sRGB y el navegador los recorta).
    * Contrastes (WCAG, calculados): #793EEA sobre #FAFAFA 5,45:1 (texto y botón en claro);
@@ -53,7 +53,7 @@
   --mimi-border: oklch(0.922 0.014 292);
   --mimi-input: oklch(0.88 0.014 292);
   --mimi-input-background: oklch(1 0.007 292);
-  /* Borde de un campo con el puntero encima (tokens-mimi.css; lo usa Pagination desde la G1.11). */
+  /* Borde de un campo con el puntero encima (lo usa Pagination). */
   --mimi-input-hover: color-mix(in oklab, var(--mimi-foreground) 30%, var(--mimi-input));
   /* Fondo de un campo de solo lectura (utils/field-styles.ts, 12/11/2026): entre el del campo y
      muted, para que se distinga del editable sin parecer deshabilitado. */
@@ -99,9 +99,20 @@
   --mimi-control-height-sm: 2rem;
   --mimi-control-height-lg: 3rem;
 
+  /* Grosores y sombra de los campos (spec 6, «Grosores y sombra de los campos»). Un tema los
+     cambia para todos los componentes: los bordes de 1 px usan `--mimi-border-width` (los de
+     2 px, el doble); los anillos de foco y de clic, `--mimi-focus-ring-width`; los contornos de
+     foco, un píxel menos; los campos, `--mimi-shadow-field`. `--mimi-input-border-width` y
+     `--mimi-input-focus-ring-width` heredan de las dos primeras en las clases de los campos.
+     La sombra de los campos va en el mismo `box-shadow` que el anillo de foco: para quitarla se
+     escribe `0 0 transparent`, no `none` (con `none`, el anillo de foco no se pinta). */
+  --mimi-border-width: 1px;
+  --mimi-focus-ring-width: 3px;
+  --mimi-shadow-field: 0 0 transparent;
+
   /* Compartidos por los controles */
-  --mimi-focus-ring: 0 0 0 3px var(--mimi-ring-soft);
-  --mimi-focus-outline: 2px solid var(--mimi-ring);
+  --mimi-focus-ring: 0 0 0 var(--mimi-focus-ring-width) var(--mimi-ring-soft);
+  --mimi-focus-outline: calc(var(--mimi-focus-ring-width) - 1px) solid var(--mimi-ring);
   --mimi-focus-offset: 2px;
   --mimi-disabled-opacity: 0.5;
   --mimi-icon-size: 1rem;
@@ -183,10 +194,10 @@
 
   /* Derivados */
   /* En claro el texto del botón es casi blanco: el hover se oscurece hacia foreground (5,9:1 con
-     el violeta de la marca; con `background` quedaba en 4,24:1, R.0). En oscuro, ver `.dark`. */
+     el violeta de la marca; con `background` quedaba en 4,24:1). En oscuro, ver `.dark`. */
   --mimi-primary-hover: color-mix(in oklch, var(--mimi-primary) 88%, var(--mimi-foreground));
   --mimi-secondary-hover: color-mix(in oklch, var(--mimi-secondary) 80%, var(--mimi-foreground) 6%);
-  /* Hover de los sólidos con texto blanco: se aleja del texto, hacia foreground (AA, V.1). En
+  /* Hover de los sólidos con texto blanco: se aleja del texto, hacia foreground (AA). En
      oscuro el texto es oscuro y el hover sigue yendo hacia el fondo. */
   --mimi-destructive-hover: color-mix(
     in oklch,
@@ -245,7 +256,7 @@
   --mimi-destructive-border: color-mix(in oklch, var(--mimi-destructive) 55%, transparent);
   --mimi-destructive-subtle: color-mix(in oklch, var(--mimi-destructive) 10%, transparent);
 
-  /* Entradas avanzadas, Grupo 2 (tokens-mimi.css; G2.0b). Los componentes los leen con valor
+  /* Entradas avanzadas. Los componentes los leen con valor
      de respaldo, var(--mimi-track, …), para funcionar con un tema anterior a la 0.3.0. */
   --mimi-range: color-mix(in oklab, var(--mimi-primary) 9%, var(--mimi-background));
   --mimi-track: color-mix(in oklab, var(--mimi-foreground) 12%, var(--mimi-background));
@@ -267,7 +278,7 @@
 
 /* ── Oscuro ────────────────────────────────────── */
 /*
- * Escala de tamaños (R.1, R.8): UNA sola vez, aquí. Cada componente pone `data-size="sm|md|lg"`
+ * Escala de tamaños: UNA sola vez, aquí. Cada componente pone `data-size="sm|md|lg"`
  * (o lo hereda de un contenedor `mimiSize`) y lee estas variables, sin clases propias por tamaño:
  * alto, relleno lateral, texto, ícono y hueco. `md` es el de `:root` (por defecto).
  *
@@ -293,7 +304,7 @@
   --mimi-switch-w: var(--mimi-switch-width, 2.25rem);
   --mimi-switch-h: var(--mimi-switch-height, 1.25rem);
   --mimi-checkbox-s: var(--mimi-checkbox-size, 1rem);
-  /* Toast (R.4): alto mínimo, relleno, título, descripción, ícono, círculo del ícono y ancho. */
+  /* Toast: alto mínimo, relleno, título, descripción, ícono, círculo del ícono y ancho. */
   --mimi-toast-min-h: 68px;
   --mimi-toast-py: 0.75rem;
   --mimi-toast-pl: 0.875rem;
@@ -333,7 +344,7 @@
   --mimi-tooltip-text: var(--mimi-tooltip-font-size, 0.78125rem);
   --mimi-tooltip-px: 10px;
   --mimi-popover-w: 300px;
-  /* Input OTP y File Upload (M.27): casilla, texto y hueco; alto mínimo, relleno, ícono y textos. */
+  /* Input OTP y File Upload: casilla, texto y hueco; alto mínimo, relleno, ícono y textos. */
   --mimi-otp-w: var(--mimi-otp-width, 46px);
   --mimi-otp-h: var(--mimi-otp-height, 54px);
   --mimi-otp-text: var(--mimi-otp-font-size, 1.375rem);
@@ -344,15 +355,15 @@
   --mimi-file-upload-svg: 22px;
   --mimi-file-upload-title: 0.875rem;
   --mimi-file-upload-hint: 0.78125rem;
-  /* Card (R.19): el relleno de las piezas y el hueco entre dos seguidas. */
+  /* Card: el relleno de las piezas y el hueco entre dos seguidas. */
   --mimi-card-p: var(--mimi-card-padding, 1.5rem);
   --mimi-card-gap-s: var(--mimi-card-gap, 1rem);
-  /* Accordion (G4.1): alto de la cabecera, relleno, texto de la cabecera y del contenido. */
+  /* Accordion: alto de la cabecera, relleno, texto de la cabecera y del contenido. */
   --mimi-accordion-h: var(--mimi-accordion-trigger-height, 52px);
   --mimi-accordion-px: var(--mimi-accordion-trigger-px, 1rem);
   --mimi-accordion-text: var(--mimi-accordion-font-size, 0.90625rem);
   --mimi-accordion-content-text: 0.84375rem;
-  /* Stepper (G4.3): círculo del paso, su número, el título y el texto de debajo. */
+  /* Stepper: círculo del paso, su número, el título y el texto de debajo. */
   --mimi-stepper-s: var(--mimi-stepper-indicator-size, 32px);
   --mimi-stepper-number: 0.8125rem;
   --mimi-stepper-text: var(--mimi-stepper-font-size, 0.8125rem);
@@ -514,7 +525,7 @@
 }
 
 .dark {
-  /* Neutros de la marca en oscuro: fondo #171717, texto #FAFAFA; las superficies suben (R.0).
+  /* Neutros de la marca en oscuro: fondo #171717, texto #FAFAFA; las superficies suben.
      En «malva medio», como en claro: tono 292, croma 0,014 (0,007 en los casi blancos). */
   --mimi-background: oklch(0.205 0.014 292);
   --mimi-foreground: oklch(0.985 0.007 292);
@@ -702,7 +713,7 @@
   --mimi-selection: var(--mimi-info);
 
   /*
-   * Indicador de Tabs (píldora) y de Toggle Group en oscuro (R.10): más claro que su contenedor
+   * Indicador de Tabs (píldora) y de Toggle Group en oscuro: más claro que su contenedor
    * (antes era `card`, más oscuro que `muted`, y parecía hundido) y con una sombra corta que no
    * sale de los 3 a 4 px de margen (la de `shadow-neutral` llegaba hasta el borde del contenedor).
    */
@@ -862,7 +873,7 @@
 }
 
 /*
- * Área táctil de 44 px con el dedo (M.31, tanda 1 de la 0.9.0): con un puntero grueso
+ * Área táctil de 44 px con el dedo (desde la 0.9.0): con un puntero grueso
  * (`pointer: coarse`: teléfonos y tabletas), un `::after` invisible y centrado agranda la zona
  * que se puede tocar hasta 44 × 44 (WCAG 2.5.5 y las guías de Apple y Android) sin cambiar el
  * aspecto. El elemento tiene que estar posicionado (`relative`, `absolute`…). Con ratón, nada.
@@ -899,7 +910,7 @@
 }
 
 /* Con el dedo, los controles de tamaño `md` (Button, Input, Select, los disparadores de fecha y
-   color…) miden 44 px en vez de 40 (M.31). `sm` y `lg` no cambian. */
+   color…) miden 44 px en vez de 40. `sm` y `lg` no cambian. */
 @media (pointer: coarse) {
   :root {
     --mimi-control-height: 2.75rem;
@@ -958,7 +969,7 @@
   }
 }
 
-/* Grupo 2 (tokens-mimi.css y, mimi-indet, F5 Estructura; G2.0b) */
+/* Animaciones de las entradas avanzadas y de la barra indeterminada (mimi-indet) */
 @keyframes mimi-caret {
   50% {
     opacity: 0;

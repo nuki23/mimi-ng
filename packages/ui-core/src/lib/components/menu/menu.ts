@@ -31,15 +31,14 @@ import { MIMI_OVERLAY_ANIMATION, MIMI_VIEWPORT_MARGIN } from '@/components/ui/ut
 import { MIMI_SHEET_LEVELS, type MimiSheetLevel } from '@/components/ui/utils/overlay-config';
 
 /**
- * En la hoja (R.34), con un submenú abierto como nivel aparte: se esconde todo lo demás de ese
+ * En la hoja, con un submenú abierto como nivel aparte: se esconde todo lo demás de ese
  * nivel (el anfitrión del submenú abierto lleva `data-level-open`). `!`: los ítems tienen
  * `display: contents` en línea.
  */
 const SHEET_LEVEL_CLASSES = '[&[data-sheet-level]>:not([data-level-open])]:hidden!';
 
 /*
- * Piezas compartidas de Dropdown Menu y Context Menu (docs/design/Mimi F2 Overlays.dc.html, «5 ·
- * Dropdown Menu» y «6 · Context Menu»; prefijo de tokens `menu`, spec 13). Ítem de 32px, padding
+ * Piezas compartidas de Dropdown Menu y Context Menu (prefijo de tokens `menu`, spec 13). Ítem de 32px, padding
  * 0 8px, gap 8px, columna de ícono de 16px, atajo en monoespaciada; etiqueta de grupo, separador,
  * checkbox, radio y submenú. Panel de 240px con padding de 4px.
  *
@@ -90,11 +89,11 @@ export class MimiMenuOutlet {
  * @internal No está en el índice; no forma parte de la API de Mimi.
  */
 export const MIMI_MENU_PANEL_CLASSES =
-  'flex flex-col p-1 outline-none rounded-[var(--mimi-menu-radius,var(--mimi-radius))] border border-[color:var(--mimi-menu-border,var(--mimi-border))] bg-[color:var(--mimi-menu-bg,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-menu-shadow,var(--mimi-shadow-popover))]';
+  'flex flex-col p-1 outline-none rounded-[var(--mimi-menu-radius,var(--mimi-radius))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-menu-border,var(--mimi-border))] bg-[color:var(--mimi-menu-bg,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-menu-shadow,var(--mimi-shadow-popover))]';
 
 /**
  * Uso interno de Dropdown Menu y Context Menu (no está en los Imports): el `ngMenu` raíz con el
- * contenido del usuario. Reúne lo que aria no hace en un menú sin `ngMenuTrigger` (plan, G1.5b):
+ * contenido del usuario. Reúne lo que aria no hace en un menú sin `ngMenuTrigger`:
  * avisa al ítem elegido y pide cerrar; Escape (aria detiene su propagación, así que se escucha en
  * el mismo elemento); Tab fuera del menú; y el foco inicial con Home/End, porque aria no tiene un
  * método público para enfocar el primer o el último ítem. Lleva la animación de entrada y salida.
@@ -154,7 +153,7 @@ export class MimiMenuPanel implements MimiMenuHost {
   /** El panel va en un overlay: el tamaño del disparador (`sm | md | lg`) llega por aquí. */
   readonly size = input<'sm' | 'md' | 'lg' | null>(null);
   readonly userClass = input('', { alias: 'class' });
-  /** El menú va en la hoja del teléfono (R.34): los submenús se abren como un nivel aparte. */
+  /** El menú va en la hoja del teléfono: los submenús se abren como un nivel aparte. */
   readonly sheet = input(false, { transform: booleanAttribute });
   /** Pide cerrar: `true` devuelve el foco (ítem elegido, Escape), `false` no (Tab). */
   readonly closeRequest = output<boolean>();
@@ -242,7 +241,7 @@ export class MimiMenuPanel implements MimiMenuHost {
   protected onFocusOut(event: FocusEvent): void {
     const next = event.relatedTarget as Node | null;
     if (!next || this.element.contains(next) || next === this.focusExempt()) return;
-    // Dentro de la hoja del teléfono (R.34), Tab va a la X o a las anclas de la trampa de foco del
+    // Dentro de la hoja del teléfono, Tab va a la X o a las anclas de la trampa de foco del
     // CDK (hermanas del contenedor, dentro de su panel): sigue en el diálogo, no cierra. El panel
     // (`.mimi-sheet-pane`) contiene las dos; el marco (`[data-mimi-sheet]`) no contiene las anclas
     // (por eso Tab cerraba la hoja en Chrome: `closest` con los dos selectores daba el marco).
@@ -286,7 +285,7 @@ const MENU_ITEM_BASE = [
   // del fondo suave (1,1:1 a 1,2:1 frente al panel; WCAG 1.4.11 y 2.4.7 piden 3:1). Los ítems
   // reciben el foco (foco itinerante): `focus-visible`, y `data-nav="keyboard"` del panel para que
   // no salga al pasar el ratón después de usar el teclado.
-  'in-data-[nav=keyboard]:focus-visible:shadow-[shadow:inset_0_0_0_2px_var(--mimi-ring)]',
+  'in-data-[nav=keyboard]:focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]',
 ];
 
 /**
@@ -576,7 +575,7 @@ export class MimiMenuSubContent {
 /**
  * Submenú: un `mimi-menu-sub-trigger` y su `<ng-template mimiMenuSubContent>`. Se abre con el
  * puntero, con Enter, Espacio o →, y se cierra con ← o Escape (el foco vuelve a su ítem). Va a
- * 10px del ítem; si no cabe a la derecha, pasa a la izquierda. En la hoja del teléfono (R.34), es
+ * 10px del ítem; si no cabe a la derecha, pasa a la izquierda. En la hoja del teléfono, es
  * un nivel aparte: ocupa la hoja, con «Atrás» y su título en la cabecera.
  */
 @Component({
@@ -660,7 +659,7 @@ export class MimiMenuSub {
   /** Cuánto sube el panel para no salir por abajo de la pantalla. */
   protected readonly shiftY = signal(0);
   /**
-   * Dentro de la hoja del teléfono (R.34): el submenú es un nivel aparte, que ocupa la hoja (al
+   * Dentro de la hoja del teléfono: el submenú es un nivel aparte, que ocupa la hoja (al
    * lado no cabe en 360 px y quedaba fuera de la pantalla).
    */
   protected readonly inSheet = computed(() => !!this.root?.sheet());

@@ -1,7 +1,7 @@
 import { type Signal, type WritableSignal, computed, isSignal, signal } from '@angular/core';
 
 /*
- * Estado «headless» de una tabla (R.20, PD-2 opción C, decidida por el usuario el 09/11/2026):
+ * Estado «headless» de una tabla (decidido por el usuario el 09/11/2026):
  * búsqueda, filtros, orden, paginación, selección y filas expandidas, como señales. El HTML es
  * tuyo (con `mimiTable` o sin él): haces `@for` sobre `tabla.rows()`. La Data Table usa las mismas
  * funciones de búsqueda, filtro y orden (`mimiFilterSortRows`).

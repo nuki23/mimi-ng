@@ -6,7 +6,7 @@ Librería de componentes UI para **Angular 22** y **Tailwind CSS 4** que se dist
 
 ### Diferenciales (frente a Spartan y shadcn)
 
-1. **Actualizaciones que respetan tus cambios.** La CLI guarda la versión original de cada componente en `.mimi/base/` y `mimi update` combina la versión nueva con las personalizaciones del usuario, mostrando solo los conflictos. (Spartan obliga a actualizar a mano o sobrescribe.)
+1. **Actualizaciones que respetan tus cambios.** La CLI guarda la versión original de cada componente en `.mimi/base/`: al volver a ejecutar `ng g mimi`, lo que el usuario no tocó se actualiza y lo que modificó no se sobrescribe sin pedirlo. La actualización es de todo o nada (`--overwrite`, `--partial`, `--dry-run`; ver 5). (Spartan obliga a actualizar a mano o sobrescribe.)
 2. **Un solo modelo mental.** Sin capas Brain/Helm: un prefijo y todo el código en tu proyecto.
 3. **Familiar para quien viene de PrimeNG o NG-ZORRO.** Lo que allí es `showSearch` y `allowClear` aquí es `search` y `clearable`; modales por servicio y presets tipados. Página de migración con equivalencias.
 4. **Formularios listos.** Errores en rojo y mensajes automáticos.
@@ -34,7 +34,7 @@ Librería de componentes UI para **Angular 22** y **Tailwind CSS 4** que se dist
 | Variantes          | `class-variance-authority` (`cva`)                                                                                                                                                                        |
 | Overlays (Grupo 1) | `@angular/aria` (listbox, combobox, menu, tabs) y `@angular/cdk` (`overlay`, `dialog`, `a11y`, `drag-drop`; mimi-toolbar usa `FocusKeyManager` de `a11y`, excepción de la G1.10); decisión 4.3, sección 4 |
 | Íconos             | Lucide: SVG en línea dentro de los componentes; `@lucide/angular` en el showcase y como recomendación                                                                                                     |
-| CLI                | Angular Schematics + comando `mimi`                                                                                                                                                                       |
+| CLI                | Angular Schematics (`ng g mimi`)                                                                                                                                                                          |
 | Monorepo           | pnpm workspaces                                                                                                                                                                                           |
 | Formato            | Prettier en la raíz (`.prettierrc`, `.prettierignore`); `pnpm format` escribe y `pnpm format:check` solo revisa                                                                                           |
 | Showcase           | Angular 22 puro (no AnalogJS), con prerender                                                                                                                                                              |
@@ -92,7 +92,7 @@ mimi-ng/
 │           ├── init/  ng-add/  ui/   # schematics
 │           ├── utils/         # write-files.ts (escritura con revisión y .mimi/base), project.ts
 │           ├── testing/       # ayudantes de las pruebas (no se compilan)
-│           └── theme/  bin/mimi.js      # tareas posteriores (theme, 5.3)
+│           └── theme/                   # tarea posterior (theme, 5.1)
 ├── docs/                      # spec.md, plan.md (índice), plan/ (detalle de las tareas), historial/
 ├── README.md
 └── CLAUDE.md
@@ -635,24 +635,23 @@ ng g mimi button                    # uno (tras init: schematicCollections)
 ng g mimi button input card         # varios
 ng g mimi                           # menú para elegir (terminal interactiva)
 ng g @mimi-ng/cli:ui button         # forma larga: si Mimi no está en schematicCollections
+ng g mimi button --dry-run          # actualizar: muestra el plan sin escribir
+ng g mimi button --overwrite        # reemplaza también lo que modificaste (tu versión, a .mimi/base/)
+ng g mimi data-table --partial      # aplica lo posible si la actualización no cabe entera
 
 # Más adelante
-pnpm mimi add button                # comando mimi (tarea 5.3)
-pnpm mimi list                      # disponibles e instalados (5.3)
-pnpm mimi theme                     # crea mimi.preset.ts (5.1 y 5.3)
-pnpm mimi update button             # combina tus cambios con la versión nueva (5.4)
 ng g @mimi-ng/cli:theme --palette=violet --radius=lg   # (5.1)
 ```
 
 **Textos del sitio y de los diseños:** los ejemplos de comandos usan solo `ng add @mimi-ng/cli` y `ng g mimi <nombre>` (con la forma larga `ng g @mimi-ng/cli:ui <nombre>` donde se explique), siempre con componentes que ya existan en el registro, y las rutas reales: `src/app/components/ui/<nombre>/<nombre>.ts`, importado como `@/components/ui/<nombre>`. Vale también para los textos de un diseño aprobado cuando pasan al código.
 
-El sitio solo muestra comandos que funcionan hoy, salvo los marcados como versión futura: una prueba del showcase (`apps/docs/src/app/commands.spec.ts`) falla si aparece `mimi add`, `mimi list` o `mimi theme`, o `mimi update` sin marcarlo como futuro. La misma prueba falla si aparece `ng g ui` (sin el paquete): funciona, pero no se muestra; la forma larga `ng g @mimi-ng/cli:ui` sí. `InstallCommand` muestra `ng g mimi <nombre>` y la forma larga; la pestaña de pnpm vuelve con la tarea 5.3.
+El sitio y los READMEs solo muestran comandos que funcionan: no hay comando `mimi` ni se anuncia (las tareas 5.3 y 5.4 se quitaron, decisiones D4 a D8). Una prueba del showcase (`apps/docs/src/app/commands.spec.ts`) falla si aparece `mimi add`, `mimi list`, `mimi theme` o `mimi update`, también como «próximamente», y comprueba que donde se habla de actualizar se describe `ng g mimi` con `--overwrite`, `--partial` y `--dry-run`. La misma prueba falla si aparece `ng g ui` (sin el paquete): funciona, pero no se muestra; la forma larga `ng g @mimi-ng/cli:ui` sí. `InstallCommand` muestra `ng g mimi <nombre>` y la forma larga.
 
 **Nombre del schematic: `mimi`, con `ui` como alias** (`collection.json`; el código sigue en `src/ui/`). `ng g ui` no dice de qué librería es y otras (Spartan) también tienen un schematic `ui`. Además, la CLI de Angular (22, `commands/generate`) recorre `schematicCollections` en orden y **descarta los schematics cuyo nombre ya apareció en una colección anterior, con sus alias**, antes de buscar el pedido. Si el schematic se llamara `ui` con alias `mimi` y otra colección con un `ui` fuera antes, `ng g mimi` fallaría. Con el nombre `mimi`, `ng g mimi` funciona siempre que Mimi esté en `schematicCollections`; `ng g ui` va a Mimi solo si ninguna colección anterior tiene un `ui`. Con el paquete explícito (`ng g @mimi-ng/cli:ui`) solo se busca en Mimi y el alias resuelve.
 
 **Cuándo hace falta la forma larga:** si Mimi no está en `schematicCollections` (el usuario editó la lista u otra herramienta la reemplazó). Sin `ng add` no funciona ninguna de las dos: falta `mimi.json` y la CLI pide ejecutar `ng add` primero.
 
-El comando `mimi` es una capa delgada que llama a los schematics. El schematic `mimi` acepta varios nombres (opción `components` de tipo `array` con `"$default": { "$source": "argv", "index": 0 }`: la CLI de Angular la registra como posicional variádica, `mimi [components ..]`) y, sin nombres y con terminal interactiva, muestra un `x-prompt` de selección múltiple (`"type": "list"`, `"multiselect": true`).
+El schematic `mimi` acepta varios nombres (opción `components` de tipo `array` con `"$default": { "$source": "argv", "index": 0 }`: la CLI de Angular la registra como posicional variádica, `mimi [components ..]`) y, sin nombres y con terminal interactiva, muestra un `x-prompt` de selección múltiple (`"type": "list"`, `"multiselect": true`).
 
 ### Qué hace `init` (y `ng add`)
 
@@ -856,7 +855,7 @@ El tema vive en `packages/ui-core/src/lib/theme/theme-base.css` (sus valores par
 | Entradas avanzadas ◐      | Grupo 2 (G2.0b; valores de `tokens-mimi.css`; solo en el CSS, no en el preset): `range` (banda del rango de fechas), `track` (pista de Slider, Progress y el medidor de Password), `track-fill` (parte llena), `thumb` (pulgar del Slider, `oklch(1 0 0)` y `oklch(0.985 0 0)`), `chip` y `chip-foreground`, `dropzone`, `dropzone-active` y `dropzone-active-border` (File Upload), `strength-weak`, `strength-medium` y `strength-strong` (medidor de Password) y `selection` (sin uso en los componentes). Los componentes los leen con valor de respaldo (`var(--mimi-track, …)`, sección 6.2) para funcionar con un tema anterior a la 0.3.0; lo comprueba `group2-tokens.spec.ts`                                                                        |
 | Fuentes                   | `font-sans` (`'Outfit', ui-sans-serif, system-ui, sans-serif`), `font-mono` (`'Geist Mono', ui-monospace, monospace`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Forma                     | `radius` (0.75rem), `radius-sm` (`min(radius / 2, 6px)`), `radius-card` (`min(radius + 4px, 24px)`), `badge-radius` (999px)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Compartidos               | alturas `control-height` (2.5rem), `control-height-sm` (2rem), `control-height-lg` (3rem); `focus-ring` (`0 0 0 3px var(--mimi-ring-soft)`), `focus-outline` (`2px solid var(--mimi-ring)`), `focus-offset` (2px), `disabled-opacity` (0.5), `icon-size` (1rem), `icon-size-sm` (0.875rem)                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Compartidos               | alturas `control-height` (2.5rem), `control-height-sm` (2rem), `control-height-lg` (3rem); `border-width` (1px), `focus-ring-width` (3px), `shadow-field` (`0 0 transparent`): ver «Grosores y sombra de los campos», abajo; `focus-ring` (`0 0 0 var(--mimi-focus-ring-width) var(--mimi-ring-soft)`), `focus-outline` (`calc(var(--mimi-focus-ring-width) - 1px) solid var(--mimi-ring)`), `focus-offset` (2px), `disabled-opacity` (0.5), `icon-size` (1rem), `icon-size-sm` (0.875rem)                                                                                                                                                                                                                                                                     |
 | Movimiento                | `transition`, `press-scale`, `press-scale-sm` (Switch y Checkbox), `lift` (0px, sin uso por ahora). Ver 6.6                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | Efectos                   | `overlay-blur` (6px) y `glass-blur` (16px), iguales en los dos modos. Es el grupo de los efectos que no son movimiento ni controles; los de Mimi Effects se sumarán aquí                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
@@ -875,6 +874,16 @@ El tema vive en `packages/ui-core/src/lib/theme/theme-base.css` (sus valores par
 | `--blur-glass`, `--blur-overlay` | `--mimi-glass-blur`, `--mimi-overlay-blur`                                                    | `backdrop-blur-glass`, `backdrop-blur-overlay`. Registradas en `cn.ts` (grupo `blur`)                                                                                                                                                                                                                                   |
 | `--font-sans`, `--font-mono`     | fuentes                                                                                       | `font-sans` (también la fuente por defecto de la página), `font-mono`                                                                                                                                                                                                                                                   |
 | `--animate-mimi-pulse`           | `mimi-pulse 1.6s ease-in-out infinite` (keyframe `mimi-pulse`)                                | `animate-mimi-pulse` (Skeleton). Registrada en `cn.ts` (grupo `animate`)                                                                                                                                                                                                                                                |
+
+**Grosores y sombra de los campos** (0.9.x, decidido por el usuario el 02/12/2026): para que un archivo de tema cambie todo el aspecto, ningún archivo que copia la CLI (components, blocks, utils y theme) fija un grosor de borde, una sombra o el ancho de un anillo sin pasar por una variable `--mimi-*` (lo comprueba `theme-widths.spec.ts`; las excepciones van escritas en la prueba con su motivo, y hoy no hay ninguna):
+
+- `--mimi-border-width` (1px): `border-[length:var(--mimi-border-width,1px)]` y sus lados (`border-t-[length:…]`…); los bordes de 2 px, `calc(var(--mimi-border-width,1px)*2)`; los anillos que hacen de borde (`ring` de error de Switch y Toggle Group, `inset 0 0 0 1px` de Calendar y Color Picker), el mismo grosor.
+- `--mimi-focus-ring-width` (3px): los anillos de foco y de clic (`ring-[length:var(--mimi-focus-ring-width,3px)]`); los contornos de foco (`buttonFocusStyles` y los `outline` de foco) y el anillo interior de la opción activa (Menu, Option List, Tree), un píxel menos: `calc(var(--mimi-focus-ring-width,3px) - 1px)`.
+- `--mimi-shadow-field` (`0 0 transparent`, sin sombra): la ponen Input, Textarea, las casillas de Input OTP y las piezas de `utils/field-styles.ts` (las cajas de Number Input, Password, Combobox, Tags Input e Input Mask; los disparadores de Select, Date Picker, Date Range y Color Picker). Va en el mismo `box-shadow` que el anillo de foco: para quitarla se escribe `0 0 transparent`, nunca `none` (con `none` el anillo deja de pintarse). File Upload no la lleva: su zona tiene su propio halo al arrastrar.
+- Los tokens de grosor de un componente heredan en las clases, no en `:root` (así un tema por subárbol sigue funcionando y un tema anterior sin los globales no cambia): `--mimi-input-border-width`, `--mimi-button-border-width` y `--mimi-card-border-width` de `--mimi-border-width`; `--mimi-input-focus-ring-width` de `--mimi-focus-ring-width`, y `--mimi-button-focus-ring-width` de un píxel menos.
+- Las sombras fijas pasan a una variable por componente, con el valor de hoy como respaldo en la clase: `--mimi-color-picker-swatch-selected-shadow`, `--mimi-color-picker-format-shadow`, `--mimi-file-upload-active-shadow`, `--mimi-slider-thumb-hover-shadow`, `--mimi-slider-thumb-active-shadow`, `--mimi-stepper-current-shadow`, `--mimi-stepper-error-shadow`, `--mimi-toolbar-hover-shadow`, `--mimi-toolbar-active-shadow`, `--mimi-toolbar-count-shadow`, `--mimi-sortable-list-grabbed-shadow` y, en el block OTP 01, `--mimi-otp-01-icon-shadow`.
+
+Con el tema por defecto, nada cambia de aspecto: los estilos calculados de las páginas de componentes son los de antes (comprobado con Playwright frente a main; `apps/docs/e2e/theme-widths.spec.ts` comprueba los valores por defecto y que otro valor los cambia).
 
 Los compartidos no se exponen: los componentes usan la cascada de 6.2 (`h-(--mimi-control-height)` o `h-[var(--mimi-button-height,var(--mimi-control-height,2.5rem))]`).
 
@@ -1573,7 +1582,7 @@ Están en `apps/docs/src/app/code/`. Las medidas salieron de la página de Input
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `CodePreview`        | Tarjeta con `<mimi-tabs variant="pill">` (Preview con ícono de ojo, Código con ícono de código) y un botón «Copiar». El lienzo tiene 260px de alto mínimo, borde punteado, `bg-background`, contenido centrado y tres puntos decorativos. El ejemplo va por `ng-content`; `code` es el texto de su archivo. `lang` vale `angular-ts` por defecto. |
 | `CodeBlock`          | Bloque de código con botón copiar. Entradas: `code`, `lang`, `prompt` (`$` delante de un comando, que no se copia), `bordered`, `copyable` y `roomy` (la variante holgada del panel Código).                                                                                                                                                      |
-| `InstallCommand`     | `<mimi-tabs>` subrayadas `Angular CLI` (`ng g mimi <nombre>`) y `Forma larga` (`ng g @mimi-ng/cli:ui <nombre>`), cada una con un `CodeBlock`. La de pnpm (`pnpm mimi add`) vuelve con la tarea 5.3.                                                                                                                                               |
+| `InstallCommand`     | `<mimi-tabs>` subrayadas `Angular CLI` (`ng g mimi <nombre>`) y `Forma larga` (`ng g @mimi-ng/cli:ui <nombre>`), cada una con un `CodeBlock`.                                                                                                                                                                                                     |
 | `CopyButton`         | `navigator.clipboard.writeText` con try/catch. Muestra un check durante 2 s y anuncia «Copiado» en una región `aria-live`. Tiene una variante solo ícono (32px) y otra con texto.                                                                                                                                                                 |
 | `HighlighterService` | Shiki (ver abajo).                                                                                                                                                                                                                                                                                                                                |
 
@@ -1713,7 +1722,7 @@ El showcase se publica en **https://ng.mimiworks.dev** con **Cloudflare Workers*
 
 **Landing (`/`, tarea 2.12)** (partió de `Mimi Sitio`, de los diseños viejos; sin Landing v2; se rediseña en la 1.0-16, con un diseño aprobado por el usuario): hero (badge con la versión, «v0.1.0 · Vista previa» mientras sea 0.x, titular, subtítulo, `ng add @mimi-ng/cli` con `CodeBlock` y botones «Empezar» → `/docs/installation` y «Componentes» → `/docs/components/button`), cuatro diferenciales y la vitrina «Hecho con Mimi» (`pages/home/`: un formulario real con Reactive Forms y una lista de equipo). Reglas:
 
-- **Honestidad:** lo que todavía no existe (`mimi update`, la guía de migración) lleva «Próximamente» y no enlaza. Ningún enlace lleva a una página deshabilitada o a un 404: una prueba compara los `href` con las rutas `ready` de `DOCS_NAV`. Los textos públicos no mencionan las fases del plan.
+- **Honestidad:** lo que todavía no existe (la guía de migración) lleva «Próximamente»; lo que no está planeado (el comando `mimi`, `mimi update`) no se anuncia y no enlaza. Ningún enlace lleva a una página deshabilitada o a un 404: una prueba compara los `href` con las rutas `ready` de `DOCS_NAV`. Los textos públicos no mencionan las fases del plan.
 - **Bundle:** la ruta es lazy; los componentes de la vitrina y `@lucide/angular` no entran al bundle inicial (comprobado con el `metafile`).
 - **Título y descripción:** la ruta tiene `title` y `index.html` trae el mismo `<title>` y un `<meta name="description">`: sin SSR, es lo que leen los buscadores y las vistas previas.
 - **Tamaños que el diseño no define:** el titular baja de 60px a 40px bajo `md`, el padding del hero de 96/72 a 64/48px, y la vitrina se apila bajo `lg`.
@@ -1897,17 +1906,20 @@ Se calculan con `color-mix` a partir de los colores, así que siguen al tema sin
 
 Los usan varios componentes para quedar alineados. Los tamaños (SM, MD y LG) los comparten todos los controles (Button, Input, Select…) y solo se cambian desde el modo Tema global.
 
-| Variable                   | Qué controla                     | Hereda de               | Valor por defecto                 |
-| -------------------------- | -------------------------------- | ----------------------- | --------------------------------- |
-| `--mimi-control-height`    | Altura de controles · default    | —                       | `2.5rem` (40px)                   |
-| `--mimi-control-height-sm` | Altura · sm                      | `--mimi-control-height` | `2rem` (control-height − 8px)     |
-| `--mimi-control-height-lg` | Altura · lg                      | `--mimi-control-height` | `3rem` (control-height + 8px)     |
-| `--mimi-focus-ring`        | Halo de foco en campos y botones | `--mimi-ring-soft`      | `0 0 0 3px var(--mimi-ring-soft)` |
-| `--mimi-focus-outline`     | Contorno de foco con teclado     | `--mimi-ring`           | `2px solid var(--mimi-ring)`      |
-| `--mimi-focus-offset`      | Separación del contorno          | —                       | `2px`                             |
-| `--mimi-disabled-opacity`  | Opacidad deshabilitado           | —                       | `0.5`                             |
-| `--mimi-icon-size`         | Ícono dentro de controles        | —                       | `1rem` (16px)                     |
-| `--mimi-icon-size-sm`      | Ícono pequeño                    | —                       | `0.875rem` (14px)                 |
+| Variable                   | Qué controla                                                | Hereda de                                     | Valor por defecto                 |
+| -------------------------- | ----------------------------------------------------------- | --------------------------------------------- | --------------------------------- |
+| `--mimi-control-height`    | Altura de controles · default                               | —                                             | `2.5rem` (40px)                   |
+| `--mimi-control-height-sm` | Altura · sm                                                 | `--mimi-control-height`                       | `2rem` (control-height − 8px)     |
+| `--mimi-control-height-lg` | Altura · lg                                                 | `--mimi-control-height`                       | `3rem` (control-height + 8px)     |
+| `--mimi-border-width`      | Grosor de los bordes (los de 2 px, el doble)                | —                                             | `1px`                             |
+| `--mimi-focus-ring-width`  | Ancho del anillo de foco y de clic (el contorno, 1px menos) | —                                             | `3px`                             |
+| `--mimi-shadow-field`      | Sombra de los campos                                        | —                                             | `0 0 transparent` (ninguna)       |
+| `--mimi-focus-ring`        | Halo de foco en campos y botones                            | `--mimi-ring-soft`, `--mimi-focus-ring-width` | `0 0 0 3px var(--mimi-ring-soft)` |
+| `--mimi-focus-outline`     | Contorno de foco con teclado                                | `--mimi-ring`, `--mimi-focus-ring-width`      | `2px solid var(--mimi-ring)`      |
+| `--mimi-focus-offset`      | Separación del contorno                                     | —                                             | `2px`                             |
+| `--mimi-disabled-opacity`  | Opacidad deshabilitado                                      | —                                             | `0.5`                             |
+| `--mimi-icon-size`         | Ícono dentro de controles                                   | —                                             | `1rem` (16px)                     |
+| `--mimi-icon-size-sm`      | Ícono pequeño                                               | —                                             | `0.875rem` (14px)                 |
 
 ### Nivel 3: por componente
 

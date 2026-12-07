@@ -2,7 +2,7 @@
      El lateral es un div: el landmark es el nav de dentro (un aside con nombre lo repetía). -->
 <div
   data-slot="sidebar"
-  class="sticky top-0 hidden h-dvh flex-col gap-4 overflow-y-auto border-e border-border bg-card px-3 py-3.5 md:flex"
+  class="sticky top-0 hidden h-dvh flex-col gap-4 overflow-y-auto border-e-[length:var(--mimi-border-width,1px)] border-border bg-card px-3 py-3.5 md:flex"
 >
   <nav
     mimi-dashboard-01-menu
@@ -19,7 +19,7 @@
 <div class="flex min-w-0 flex-col">
   <!-- En el teléfono: la barra con el botón del menú (un Sheet desde la izquierda). -->
   <div
-    class="sticky top-0 z-10 flex items-center gap-2 border-b border-border bg-background/95 px-4 py-2.5 backdrop-blur md:hidden"
+    class="sticky top-0 z-10 flex items-center gap-2 border-b-[length:var(--mimi-border-width,1px)] border-border bg-background/95 px-4 py-2.5 backdrop-blur md:hidden"
   >
     <mimi-sheet side="left" size="sm" aria-label="Menu" [(open)]="menuOpen">
       <!-- size="md": el Sheet es sm (su ancho) y, sin él, el botón lo heredaría (32 px). -->

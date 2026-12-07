@@ -6,7 +6,7 @@ const SURFACE = [
   'bg-[color:var(--mimi-card-bg,var(--mimi-card))]',
   'text-[color:var(--mimi-card-fg,var(--mimi-card-foreground))]',
   'rounded-[var(--mimi-card-radius,var(--mimi-radius-card))]',
-  'border-[length:var(--mimi-card-border-width,1px)]',
+  'border-[length:var(--mimi-card-border-width,var(--mimi-border-width,1px))]',
   'border-[color:var(--mimi-card-border,var(--mimi-border))]',
   'shadow-[shadow:var(--mimi-card-shadow,var(--mimi-shadow-card))]',
 ];
@@ -93,7 +93,7 @@ describe('MimiCard (R.19: superficie y piezas opcionales)', () => {
       expect(el.hasAttribute('data-interactive')).toBe(true);
       for (const cls of [
         'cursor-pointer',
-        'focus-visible:outline-2',
+        'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)]',
         'focus-visible:outline-ring',
         'hover:shadow-[shadow:var(--mimi-card-shadow-hover,var(--mimi-shadow-neutral-hover))]',
         'active:scale-(--mimi-press-scale-sm)',
@@ -166,7 +166,9 @@ describe('MimiCard (R.19: superficie y piezas opcionales)', () => {
     );
     expect(card.classList).not.toContain('bg-[color:var(--mimi-card-bg,var(--mimi-card))]');
     expect(card.classList).toContain('border-2');
-    expect(card.classList).not.toContain('border-[length:var(--mimi-card-border-width,1px)]');
+    expect(card.classList).not.toContain(
+      'border-[length:var(--mimi-card-border-width,var(--mimi-border-width,1px))]',
+    );
     expect(card.classList).toContain('border-[color:var(--mimi-card-border,var(--mimi-border))]');
   });
 

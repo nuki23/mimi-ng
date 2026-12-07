@@ -19,7 +19,7 @@ export interface MimiToastConfig {
   /** Tecla (`KeyboardEvent.key`) que lleva el foco a los toasts. Por defecto, `F8`. */
   hotkey: string;
   /**
-   * Tamaño de los toasts (R.4): `sm` (288px de ancho, texto y relleno chicos), `md` (340px, el de
+   * Tamaño de los toasts: `sm` (288px de ancho, texto y relleno chicos), `md` (340px, el de
    * siempre) o `lg` (400px). Cada aviso puede pedir otro con `size`; el ancho de la pila es este.
    */
   size: MimiSize;

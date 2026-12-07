@@ -15,7 +15,7 @@ import { MIMI_CHIP_TEXT } from './chip-texts';
 
 /*
  * Chip compartido (ítem `chip` de la CLI, decidido el 03/11/2026; prefijo de tokens `chip`,
- * spec 13). Lo usan Tags Input (G2.6) y el Combobox múltiple (G2.8): el chip con su botón de
+ * spec 13). Lo usan Tags Input y el Combobox múltiple: el chip con su botón de
  * quitar y un util de anuncios (`injectMimiChipAnnouncer`).
  */
 
@@ -23,7 +23,7 @@ const CHIP_BASE = cn(
   'inline-flex max-w-full min-w-0 shrink-0 items-center gap-1 ps-2.5 font-medium whitespace-nowrap mimi-transition',
   'h-[var(--mimi-chip-h,var(--mimi-chip-height,26px))] rounded-[var(--mimi-chip-radius,var(--mimi-badge-radius,999px))] text-[length:var(--mimi-chip-text,var(--mimi-chip-font-size,0.8125rem))]',
 );
-/** Colores: el global `--mimi-chip` (G2.0b, con respaldo) o, con error, el suave de `danger`. */
+/** Colores: el global `--mimi-chip` (con respaldo) o, con error, el suave de `danger`. */
 const CHIP_TONE = {
   default:
     'bg-[color:var(--mimi-chip-bg,var(--mimi-chip,var(--mimi-secondary)))] text-[color:var(--mimi-chip-fg,var(--mimi-chip-foreground,var(--mimi-secondary-foreground)))]',
@@ -34,7 +34,7 @@ const REMOVE_CLASSES = cn(
   'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-current opacity-70 mimi-transition',
   'size-[var(--mimi-chip-remove-size,18px)] [&_svg]:size-3',
   // Área de toque de 24 px (WCAG 2.5.8) sin cambiar el aspecto: un ::after centrado; con el
-  // dedo, 44 px (M.31).
+  // dedo, 44 px.
   'relative after:absolute after:top-1/2 after:left-1/2 after:size-6 after:-translate-1/2 pointer-coarse:after:size-11',
   'hover:bg-[color:color-mix(in_oklab,var(--mimi-foreground)_12%,transparent)] hover:opacity-100 active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
