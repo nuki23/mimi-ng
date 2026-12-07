@@ -66,4 +66,17 @@ En `ask`: `gh api *` (lo de solo lectura). En `allow`: nada de `gh`; `gh pr view
 
 ## CI
 
-Se anota en el commit siguiente.
+Workflow «CI» sobre `f1d6a0d` (el commit del informe, con los tres pasos; run 47869926453, push sin PR), esperado con `gh run list` cada 45 s y tope de 10 min (A9), sin procesos de fondo: **verde** en 6 min 50 s (16:43–16:50 UTC). Los siete trabajos en `success`, con sus nombres sin cambios (« · rama» por ser un push sin PR):
+
+| Trabajo                              | Resultado | Duración |
+| ------------------------------------ | --------- | -------: |
+| ¿Corre la CI?                        | success   |      3 s |
+| Formato y build · rama               | success   |  1,1 min |
+| Pruebas (docs, ui-core y CLI) · rama | success   |  1,5 min |
+| Playwright (chromium) · rama         | success   |  3,7 min |
+| Playwright (firefox) · rama          | success   |  3,2 min |
+| Playwright (webkit) · rama           | success   |  4,4 min |
+| Playwright (android) · rama          | success   |  5,1 min |
+| Playwright (iphone) · rama           | success   |  5,6 min |
+
+Las pruebas de la CLI, incluida `init.spec.ts`, pasaron en la CI. El iPhone, que en la rama anterior tardaba unos 8 min con el contenedor, aquí tardó 5,6.
