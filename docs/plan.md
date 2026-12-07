@@ -92,6 +92,7 @@ Detalle: [docs/plan/mantenimiento.md](plan/mantenimiento.md), solo las abiertas.
 
 - [ ] M.20 Comprobación manual del Grupo 2 (teléfonos reales y paneles altos, NVDA, Firefox, Safari, VoiceOver, decisiones por defecto antes de la 1.0; la release de GitHub y la prueba desde npm de la 0.3.0, hechas; y lo manual de los Blocks de la 0.4.0 cuando se hagan; con la M.5 unida, NVDA en los overlays, D6; la hace el usuario; sus arreglos, la 1.0-12) · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [ ] M.22 Hash de `blocks.css` en el sitio · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
+- [ ] M.32 `init.spec.ts` de la CLI pasa del límite de 5 s cuando corren todas las pruebas a la vez (anotada el 07/12/2026, sin arreglar) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 
 ## Diseño
 
@@ -171,7 +172,7 @@ Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están 
 
 ## Ideas con IA (sin versión)
 
-[docs/plan/ideas-ia.md](plan/ideas-ia.md): una idea, sin tareas ni versión (anotada a pedido del usuario el 02/12/2026): el bloque de Mimi en el `AGENTS.md` del proyecto del usuario, `llms.txt` y `llms-full.txt` en el sitio, un plugin de Claude Code «mimi» (con `/mimi:update`, lo que era la 5.4) y, más adelante, un servidor MCP en la CLI.
+[docs/plan/ideas-ia.md](plan/ideas-ia.md): una idea, sin tareas ni versión (anotada a pedido del usuario el 02/12/2026): el bloque de Mimi en el `AGENTS.md` del proyecto del usuario, `llms.txt` y `llms-full.txt` en el sitio (desde el 07/12/2026, la tarea 1.0-18), un plugin de Claude Code «mimi» (con `/mimi:update`, lo que era la 5.4) y, más adelante, un servidor MCP en la CLI. Desde el 07/12/2026, también «Después de la versión estable»: el generador de temas, «mimi-studio», los comandos de IA con la guía de buenas prácticas (1.0-17) y una propuesta de instalación.
 
 - [ ] 5.1 Schematic `theme` · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [x] 5.5 (hecha el 02/12/2026: `/docs/migration`, plantilla de guías) Página «Migrar desde PrimeNG / NG-ZORRO» · v0.9.0 (tanda 3) · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
@@ -202,6 +203,9 @@ Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/
 - [ ] 1.0-12 Arreglos de la M.20 (una subtarea por hallazgo del usuario; sin rupturas, D2: si hiciera falta una, se pregunta al usuario) · v0.9.x · ? · depende: M.20, 1.0-P9 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-15 Borde de los campos: oscurecer `--mimi-input` (≥ 3:1 en reposo y en hover, claro y oscuro; D1, decidido por el usuario el 02/12/2026; cambio visual, no ruptura) · v0.9.x · S · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-16 Rediseño de la página de inicio del sitio (D3, decidido por el usuario el 02/12/2026; primero el diseño aprobado por el usuario, con el sistema de diseño «Mimi»; no toca los componentes) · v0.9.x · L · depende: el diseño aprobado · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] 1.0-17 Guía de buenas prácticas, en escritorio y teléfono (anotada el 07/12/2026; solo documentación) · v0.9.x · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] 1.0-18 `llms.txt`, `llms-full.txt`, un `.md` por página y «Copiar como Markdown» en el sitio (anotada el 07/12/2026) · v0.9.x · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] 1.0-19 Avisos en modo desarrollo (por ejemplo, una modal sobre otra; anotada el 07/12/2026) · v0.9.x o después · S · depende: 1.0-17 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-13 Revisión final del usuario, antes de la 1.0 (hasta el 02/12/2026, «y la 0.9.9»; D2) · la última 0.9.x antes de la 1.0 · M · depende: 1.0-12, M.20 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-14 Lanzamiento de la 1.0.0 (entra en vigor la política de compatibilidad), en la fecha que decida el usuario (D2) · v1.0.0 · M · depende: 1.0-13 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 

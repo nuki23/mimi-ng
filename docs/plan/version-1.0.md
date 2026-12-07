@@ -81,6 +81,20 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - Primero, un diseño hecho con el sistema de diseño «Mimi», que aprueba el usuario; después se programa (no antes).
   - Solo la página de inicio del sitio: no toca los componentes (sigue vigente que no hay rediseño de los componentes, 14/11/2026).
   - Depende de: el diseño aprobado por el usuario.
+- [ ] **1.0-17** Guía de buenas prácticas (anotada a pedido del usuario el 07/12/2026). Una guía del sitio (plantilla de guías, `app-guide-page`) con lo que conviene hacer al armar pantallas con Mimi, en escritorio y en el teléfono. Sin API nueva: solo documentación.
+  - **Escritorio:** una sola ventana modal a la vez (nunca una modal sobre otra); un botón principal por vista; una escala de espacios consistente; la alineación del texto; los tamaños de texto; y los estados vacío, carga y error.
+  - **Teléfono:** zonas táctiles de 44 px como mínimo; Sheet desde abajo en vez de Dialog; campos con texto de 16 px para que iOS no haga zoom; nada que dependa solo del hover; la acción principal al alcance del pulgar; y tablas que se convierten en tarjetas.
+  - Cada punto con un ejemplo correcto y su motivo, y con lo que Mimi ya hace solo (por ejemplo, el Sheet de los paneles en el teléfono, las áreas táctiles de `md` o el `stack` de Table).
+  - La usan los comandos de IA cuando lleguen (`ideas-ia.md`, «Después de la versión estable»).
+  - Depende de: —.
+- [ ] **1.0-18** `llms.txt` en el sitio (anotada a pedido del usuario el 07/12/2026; era el punto (b) de [`ideas-ia.md`](ideas-ia.md)).
+  - `/llms.txt` (el índice) y `/llms-full.txt` (el texto de todas las páginas), generados al compilar desde las configuraciones de las páginas (`DocPage`) y las guías.
+  - Un `.md` por página, enlazado desde su HTML con `<link rel="alternate" type="text/markdown">` y `<link rel="describedby">`.
+  - Un botón «Copiar como Markdown» en cada página de componente.
+  - Sin dependencia nueva sin preguntar (spec 2). Los presupuestos del sitio no se suben sin el usuario (spec 10).
+  - Depende de: —.
+- [ ] **1.0-19** Avisos en modo desarrollo (anotada a pedido del usuario el 07/12/2026; tarea posterior a la 1.0-17). Avisos en la consola, solo con `isDevMode()`, cuando el uso va contra la guía; por ejemplo, abrir una modal sobre otra. Sin cambiar el comportamiento ni la API, y sin código en producción (se comprueba con el bundle).
+  - Depende de: 1.0-17.
 - También pueden salir en una 0.9.x, sin prisa y sin API nueva: **M.22** (en `mantenimiento.md`), **5.12** y **5.14** (en `plataforma.md`). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron.)
 
 ## Antes de la 1.0: revisión final del usuario
