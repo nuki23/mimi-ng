@@ -294,4 +294,38 @@ describe('Contraste AA de los tokens (theme-base.css)', () => {
       expect(ratio('var(--mimi-accent)', 'var(--mimi-popover)')).toBeLessThan(3);
     }
   });
+
+  // 1.0-15 (D1, aprobada por el usuario el 07/12/2026): el borde de los campos cumple WCAG 1.4.11.
+  // En reposo y en hover, ≥ 3:1 frente al fondo de la página y frente a la tarjeta (el borde con
+  // transparencia se compone sobre cada superficie); el hover se distingue del reposo; mismo tono
+  // 292 de los grises malva.
+  it('borde de los campos (1.0-15): ≥ 3:1 en reposo y en hover, claro y oscuro', () => {
+    for (const [modeName, mode] of [
+      ['claro', contrastBlock(':root')],
+      ['oscuro', new Map([...contrastBlock(':root'), ...contrastBlock('.dark')])],
+    ] as const) {
+      const r = contrastResolver(mode);
+      for (const surface of ['background', 'card'] as const) {
+        const under = r.color(`var(--mimi-${surface})`);
+        const ratio = (a: string, b: string) => {
+          const [hi, lo] = [luminance(r.color(a), under), luminance(r.color(b), under)].sort(
+            (p, q) => q - p,
+          );
+          return (hi + 0.05) / (lo + 0.05);
+        };
+        const rest = ratio('var(--mimi-input)', `var(--mimi-${surface})`);
+        const hover = ratio('var(--mimi-input-hover)', `var(--mimi-${surface})`);
+        const apart = ratio('var(--mimi-input-hover)', 'var(--mimi-input)');
+        expect(rest, `${modeName}, ${surface}: reposo ${rest.toFixed(2)}:1`).toBeGreaterThanOrEqual(
+          3,
+        );
+        expect(
+          hover,
+          `${modeName}, ${surface}: hover ${hover.toFixed(2)}:1`,
+        ).toBeGreaterThanOrEqual(3);
+        expect(apart, `${modeName}: hover/reposo ${apart.toFixed(2)}:1`).toBeGreaterThan(1.2);
+      }
+      expect(mode.get('input'), `${modeName}: tono 292`).toMatch(/\s292(\s|\))/);
+    }
+  });
 });

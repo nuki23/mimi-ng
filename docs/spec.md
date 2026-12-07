@@ -1827,35 +1827,35 @@ Catálogo de los tokens del tema Mimi en tres niveles (tarea T.0). Va al final p
 
 Cada color de superficie o de acción tiene su pareja de texto (`-foreground`): quien cambie uno cambia también el otro, y la pareja pasa 4,5:1 (AA; lo comprueba `contrast.spec.ts` con los valores de fábrica).
 
-| Variable                        | Qué controla             | Claro                       | Oscuro                      | Texto encima                    |
-| ------------------------------- | ------------------------ | --------------------------- | --------------------------- | ------------------------------- |
-| `--mimi-background`             | Fondo de la página       | `oklch(0.985 0.007 292)`    | `oklch(0.205 0.014 292)`    | `--mimi-foreground`             |
-| `--mimi-foreground`             | Texto principal          | `oklch(0.205 0.014 292)`    | `oklch(0.985 0.007 292)`    | —                               |
-| `--mimi-card`                   | Superficie de tarjetas   | `oklch(1 0.007 292)`        | `oklch(0.235 0.014 292)`    | `--mimi-card-foreground`        |
-| `--mimi-card-foreground`        | Texto sobre tarjetas     | `oklch(0.205 0.014 292)`    | `oklch(0.985 0.007 292)`    | —                               |
-| `--mimi-popover`                | Menús, diálogos y toasts | `oklch(1 0.007 292)`        | `oklch(0.26 0.014 292)`     | `--mimi-popover-foreground`     |
-| `--mimi-popover-foreground`     | Texto sobre popover      | `oklch(0.205 0.014 292)`    | `oklch(0.985 0.007 292)`    | —                               |
-| `--mimi-primary`                | Acción principal         | `brand-600`                 | `brand-400`                 | `--mimi-primary-foreground`     |
-| `--mimi-primary-foreground`     | Texto sobre primary      | `oklch(0.985 0 0)`          | `oklch(0.205 0 0)`          | —                               |
-| `--mimi-secondary`              | Acción secundaria        | `oklch(0.97 0.007 292)`     | `oklch(0.3 0.014 292)`      | `--mimi-secondary-foreground`   |
-| `--mimi-secondary-foreground`   | Texto sobre secondary    | `oklch(0.205 0.014 292)`    | `oklch(0.985 0.007 292)`    | —                               |
-| `--mimi-muted`                  | Fondos apagados          | `oklch(0.97 0.007 292)`     | `oklch(0.27 0.014 292)`     | `--mimi-muted-foreground`       |
-| `--mimi-muted-foreground`       | Texto secundario         | `oklch(0.54 0.014 292)`     | `oklch(0.74 0.014 292)`     | —                               |
-| `--mimi-accent`                 | Hover de ítems           | `oklch(0.97 0.007 292)`     | `oklch(0.3 0.014 292)`      | `--mimi-accent-foreground`      |
-| `--mimi-accent-foreground`      | Texto sobre accent       | `oklch(0.205 0.014 292)`    | `oklch(0.985 0.007 292)`    | —                               |
-| `--mimi-destructive`            | Acciones peligrosas      | `oklch(0.577 0.245 27.325)` | `oklch(0.704 0.191 22.216)` | `--mimi-destructive-foreground` |
-| `--mimi-destructive-foreground` | Texto sobre destructive  | `oklch(0.985 0 0)`          | `oklch(0.2 0.04 25)`        | —                               |
-| `--mimi-success`                | Éxito                    | `oklch(0.527 0.137 150)`    | `oklch(0.72 0.15 150)`      | `--mimi-success-foreground`     |
-| `--mimi-success-foreground`     | Texto sobre success      | `oklch(0.985 0 0)`          | `oklch(0.2 0.05 150)`       | —                               |
-| `--mimi-warning`                | Advertencia              | `oklch(0.795 0.162 75)`     | `oklch(0.81 0.15 78)`       | `--mimi-warning-foreground`     |
-| `--mimi-warning-foreground`     | Texto sobre warning      | `oklch(0.28 0.07 55)`       | `oklch(0.22 0.05 60)`       | —                               |
-| `--mimi-info`                   | Información              | `oklch(0.44 0.17 255)`      | `oklch(0.83 0.11 250)`      | `--mimi-info-foreground`        |
-| `--mimi-info-foreground`        | Texto sobre info         | `oklch(0.985 0 0)`          | `oklch(0.2 0.05 250)`       | —                               |
-| `--mimi-border`                 | Bordes y separadores     | `oklch(0.922 0.014 292)`    | `oklch(1 0.007 292 / 10%)`  | —                               |
-| `--mimi-input`                  | Borde de campos          | `oklch(0.88 0.014 292)`     | `oklch(1 0.007 292 / 15%)`  | —                               |
-| `--mimi-input-background`       | Fondo de campos          | `oklch(1 0.007 292)`        | `oklch(1 0.007 292 / 4.5%)` | —                               |
-| `--mimi-input-readonly`         | Fondo de solo lectura    | 70 % `muted` + fondo campo  | 70 % `muted` + fondo campo  | —                               |
-| `--mimi-ring`                   | Anillo de foco           | `brand-500`                 | `brand-400`                 | —                               |
+| Variable                        | Qué controla                                                               | Claro                       | Oscuro                      | Texto encima                    |
+| ------------------------------- | -------------------------------------------------------------------------- | --------------------------- | --------------------------- | ------------------------------- |
+| `--mimi-background`             | Fondo de la página                                                         | `oklch(0.985 0.007 292)`    | `oklch(0.205 0.014 292)`    | `--mimi-foreground`             |
+| `--mimi-foreground`             | Texto principal                                                            | `oklch(0.205 0.014 292)`    | `oklch(0.985 0.007 292)`    | —                               |
+| `--mimi-card`                   | Superficie de tarjetas                                                     | `oklch(1 0.007 292)`        | `oklch(0.235 0.014 292)`    | `--mimi-card-foreground`        |
+| `--mimi-card-foreground`        | Texto sobre tarjetas                                                       | `oklch(0.205 0.014 292)`    | `oklch(0.985 0.007 292)`    | —                               |
+| `--mimi-popover`                | Menús, diálogos y toasts                                                   | `oklch(1 0.007 292)`        | `oklch(0.26 0.014 292)`     | `--mimi-popover-foreground`     |
+| `--mimi-popover-foreground`     | Texto sobre popover                                                        | `oklch(0.205 0.014 292)`    | `oklch(0.985 0.007 292)`    | —                               |
+| `--mimi-primary`                | Acción principal                                                           | `brand-600`                 | `brand-400`                 | `--mimi-primary-foreground`     |
+| `--mimi-primary-foreground`     | Texto sobre primary                                                        | `oklch(0.985 0 0)`          | `oklch(0.205 0 0)`          | —                               |
+| `--mimi-secondary`              | Acción secundaria                                                          | `oklch(0.97 0.007 292)`     | `oklch(0.3 0.014 292)`      | `--mimi-secondary-foreground`   |
+| `--mimi-secondary-foreground`   | Texto sobre secondary                                                      | `oklch(0.205 0.014 292)`    | `oklch(0.985 0.007 292)`    | —                               |
+| `--mimi-muted`                  | Fondos apagados                                                            | `oklch(0.97 0.007 292)`     | `oklch(0.27 0.014 292)`     | `--mimi-muted-foreground`       |
+| `--mimi-muted-foreground`       | Texto secundario                                                           | `oklch(0.54 0.014 292)`     | `oklch(0.74 0.014 292)`     | —                               |
+| `--mimi-accent`                 | Hover de ítems                                                             | `oklch(0.97 0.007 292)`     | `oklch(0.3 0.014 292)`      | `--mimi-accent-foreground`      |
+| `--mimi-accent-foreground`      | Texto sobre accent                                                         | `oklch(0.205 0.014 292)`    | `oklch(0.985 0.007 292)`    | —                               |
+| `--mimi-destructive`            | Acciones peligrosas                                                        | `oklch(0.577 0.245 27.325)` | `oklch(0.704 0.191 22.216)` | `--mimi-destructive-foreground` |
+| `--mimi-destructive-foreground` | Texto sobre destructive                                                    | `oklch(0.985 0 0)`          | `oklch(0.2 0.04 25)`        | —                               |
+| `--mimi-success`                | Éxito                                                                      | `oklch(0.527 0.137 150)`    | `oklch(0.72 0.15 150)`      | `--mimi-success-foreground`     |
+| `--mimi-success-foreground`     | Texto sobre success                                                        | `oklch(0.985 0 0)`          | `oklch(0.2 0.05 150)`       | —                               |
+| `--mimi-warning`                | Advertencia                                                                | `oklch(0.795 0.162 75)`     | `oklch(0.81 0.15 78)`       | `--mimi-warning-foreground`     |
+| `--mimi-warning-foreground`     | Texto sobre warning                                                        | `oklch(0.28 0.07 55)`       | `oklch(0.22 0.05 60)`       | —                               |
+| `--mimi-info`                   | Información                                                                | `oklch(0.44 0.17 255)`      | `oklch(0.83 0.11 250)`      | `--mimi-info-foreground`        |
+| `--mimi-info-foreground`        | Texto sobre info                                                           | `oklch(0.985 0 0)`          | `oklch(0.2 0.05 250)`       | —                               |
+| `--mimi-border`                 | Bordes y separadores                                                       | `oklch(0.922 0.014 292)`    | `oklch(1 0.007 292 / 10%)`  | —                               |
+| `--mimi-input`                  | Borde de campos (≥ 3:1, WCAG 1.4.11; desde la 0.9.x, antes `0.88` y `15%`) | `oklch(0.65 0.014 292)`     | `oklch(1 0.007 292 / 35%)`  | —                               |
+| `--mimi-input-background`       | Fondo de campos                                                            | `oklch(1 0.007 292)`        | `oklch(1 0.007 292 / 4.5%)` | —                               |
+| `--mimi-input-readonly`         | Fondo de solo lectura                                                      | 70 % `muted` + fondo campo  | 70 % `muted` + fondo campo  | —                               |
+| `--mimi-ring`                   | Anillo de foco                                                             | `brand-500`                 | `brand-400`                 | —                               |
 
 Los grises llevan el tono 292 de la marca con croma 0,014, 0,007 en los casi blancos y casi negros («malva medio», decidido por el usuario el 14/11/2026; antes, «malva suave», 0,006); `brand-600`, `brand-500` y `brand-400` son la escala de la sección 6.1. `MIMI_THEME_NEUTRAL` los vuelve a poner en croma 0.
 

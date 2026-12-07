@@ -68,7 +68,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - Depende de: M.20 (o el bloque que el usuario haya hecho), 1.0-P9.
   - Cada hallazgo del usuario es una subtarea (1.0-12a, 1.0-12b…) con una prueba que falla antes, si se puede automatizar. Sin rupturas (D2, 02/12/2026): si un arreglo necesitara una, el agente para y le pregunta al usuario.
   - Una 0.9.x por tanda de hallazgos (0.9.1, 0.9.2…), con su CHANGELOG.
-- [ ] **1.0-15** Borde de los campos: oscurecer `--mimi-input` (D1, decidido por el usuario el 02/12/2026: opción 1 de la limitación I3 de la puerta de la 0.9.0, `docs/auto/release-0.9.0-2026-12-02.md`). Sin hacer.
+- [x] **1.0-15** Borde de los campos: oscurecer `--mimi-input` (D1, decidido por el usuario el 02/12/2026: opción 1 de la limitación I3 de la puerta de la 0.9.0, `docs/auto/release-0.9.0-2026-12-02.md`). **Hecha el 07/12/2026** (rama `auto/permisos-gh-2026-12-07`; valores aprobados por el usuario ese día): `oklch(0.65 0.014 292)` en claro (3,10:1) y blanco al 35 % en oscuro (3,22:1); prueba en `theme/contrast.spec.ts`; capturas en `C:\t\capturas\2026-12-07\d1-aplicado\`. El preset `MIMI_THEME_NEUTRAL` no cambió (pendiente de decisión del usuario).
   - Objetivo: que el borde de los campos cumpla WCAG 1.4.11 (hoy, unos 1,4:1).
   - Criterios de hecho:
     - El borde en reposo (`--mimi-input`), ≥ 3:1 frente a `--mimi-background`, en claro y en oscuro.
