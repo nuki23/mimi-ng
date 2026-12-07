@@ -255,4 +255,17 @@ Directiva nueva del sitio `apps/docs/src/app/core/scroll-region.ts` (`appScrollR
 
 ## CI (esta parte)
 
-Se anota en el commit siguiente.
+Última corrida con código: workflow «CI» sobre **`4f944d0`** (el informe, con las tres tareas; run 47891681831, push sin PR), esperada con `gh` (A11): **verde** en 9 min 28 s (18:31–18:41 UTC), los siete trabajos en `success` con sus nombres sin cambios:
+
+| Trabajo                              | Resultado | Duración |
+| ------------------------------------ | --------- | -------: |
+| ¿Corre la CI?                        | success   |      5 s |
+| Formato y build · rama               | success   |  1,0 min |
+| Pruebas (docs, ui-core y CLI) · rama | success   |  1,8 min |
+| Playwright (chromium) · rama         | success   |  4,3 min |
+| Playwright (firefox) · rama          | success   |  3,3 min |
+| Playwright (webkit) · rama           | success   |  5,7 min |
+| Playwright (android) · rama          | success   |  5,9 min |
+| Playwright (iphone) · rama           | success   |  8,3 min |
+
+Firefox, WebKit y los teléfonos (NO COMPROBADOS en local) pasan en la CI con M2 y M4, también axe de Data Table. La espera con `gh run list --commit` en un bucle se cortó por su tope de 10 min sin ver la corrida (el filtro no devolvió nada); se consultó por rama y ya estaba terminada. El primer `git push` falló por la red (`Could not resolve host`) y se repitió.
