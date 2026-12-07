@@ -49,7 +49,16 @@ Lo que dejan (resultados, capturas y trazas de un fallo, el informe y la auditor
 0. **¿Corre la CI?**: en un push a `auto/…`, busca un PR abierto de esa rama (`gh pr list`, con permiso de solo lectura); si lo hay, el resto no corre (lo corre el evento del PR). Los trabajos de esos push llevan « · rama» en el nombre, para que un trabajo saltado no tenga el nombre de un check que exige `main`. Al abrir el PR, el evento del PR vuelve a correr el último commit (una vez).
 1. **Formato y build**: `pnpm install --frozen-lockfile`, `pnpm format:check`, `pnpm build` (con los presupuestos de `check-initial-js.mjs`); sube el sitio como artefacto.
 2. **Pruebas**: `pnpm test` (docs, ui-core y la CLI), en paralelo con el build.
-3. **Playwright**: un trabajo por proyecto, con el sitio del paso 1 y su navegador instalado por Playwright. Si falla, el artefacto `playwright-<proyecto>` trae el informe, las capturas y las trazas.
+3. **Playwright**: un trabajo por proyecto, con el sitio del paso 1, dentro del contenedor oficial `mcr.microsoft.com/playwright:v<versión>-noble`, que ya trae los cinco navegadores y sus dependencias (sin `apt` ni `playwright install`; desde el 06/12/2026, porque en el PR #32 la instalación de WebKit se quedó 20 min en un espejo de Ubuntu lento). Corre con `--user 1001` (el usuario del runner: el espacio de trabajo y `HOME` son suyos, y Firefox no arranca si `HOME` es de otro) y `--ipc=host` (lo que recomienda Playwright para Chromium en Docker). Si falla, el artefacto `playwright-<proyecto>` trae el informe, las capturas y las trazas.
+
+### Subir Playwright
+
+La versión de la imagen sale del lockfile: «Formato y build» lee la versión de `@playwright/test` instalada (`node_modules/@playwright/test/package.json`) y los trabajos de Playwright la usan como etiqueta. El único sitio donde se fija es `package.json` (versión exacta, sin `^`) con su `pnpm-lock.yaml`:
+
+1. Cambia la versión en `package.json` y corre `pnpm install` (actualiza el lockfile).
+2. En tu equipo, `pnpm exec playwright install chromium firefox webkit` (los navegadores de la versión nueva).
+3. Comprueba que existe la imagen `v<versión>-noble` (Microsoft la publica con cada versión; la lista está en `https://mcr.microsoft.com/v2/playwright/tags/list`). Si todavía no está, espera o quédate en la anterior: la CI fallaría al descargar el contenedor.
+4. Nada que cambiar en `ci.yml`. Si un día se pasa a otra base de Ubuntu (`-noble`), se cambia en `container.image` del trabajo `e2e`.
 
 Lo que hace el usuario en GitHub (el agente no puede): en **Settings → Branches**, una regla para `main` que exija los checks «Formato y build», «Pruebas (docs, ui-core y CLI)» y los cinco «Playwright (…)» antes de fusionar (hecho por el usuario el 26/11/2026). **No se cambian esos nombres** sin avisar al usuario: la regla dejaría de reconocerlos.
 
