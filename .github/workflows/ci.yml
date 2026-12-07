@@ -92,11 +92,13 @@ jobs:
           echo "Imagen: mcr.microsoft.com/playwright:v$version-noble"
       - run: pnpm format:check
       - run: pnpm build
+      # 14 días: un «Re-run failed jobs» una o dos semanas después sigue encontrando el sitio
+      # (con 3, el del PR #32 falló). Si caducó, «Re-run all jobs» (docs/proceso/e2e.md).
       - uses: actions/upload-artifact@v7
         with:
           name: sitio
           path: dist/docs/browser
-          retention-days: 3
+          retention-days: 14
 
   test:
     name: Pruebas (docs, ui-core y CLI)${{ github.event_name == 'push' && github.ref != 'refs/heads/main' && ' · rama' || '' }}

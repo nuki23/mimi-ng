@@ -51,6 +51,10 @@ Lo que dejan (resultados, capturas y trazas de un fallo, el informe y la auditor
 2. **Pruebas**: `pnpm test` (docs, ui-core y la CLI), en paralelo con el build.
 3. **Playwright**: un trabajo por proyecto, con el sitio del paso 1, dentro del contenedor oficial `mcr.microsoft.com/playwright:v<versión>-noble`, que ya trae los cinco navegadores y sus dependencias (sin `apt` ni `playwright install`; desde el 06/12/2026, porque en el PR #32 la instalación de WebKit se quedó 20 min en un espejo de Ubuntu lento). Corre con `--user 1001` (el usuario del runner: el espacio de trabajo y `HOME` son suyos, y Firefox no arranca si `HOME` es de otro) y `--ipc=host` (lo que recomienda Playwright para Chromium en Docker). Si falla, el artefacto `playwright-<proyecto>` trae el informe, las capturas y las trazas.
 
+Lo que hace el usuario en GitHub (el agente no puede): en **Settings → Branches**, una regla para `main` que exija los checks «Formato y build», «Pruebas (docs, ui-core y CLI)» y los cinco «Playwright (…)» antes de fusionar (hecho por el usuario el 26/11/2026). **No se cambian esos nombres** sin avisar al usuario: la regla dejaría de reconocerlos.
+
+Las acciones van en sus versiones con Node 24 (`actions/checkout@v6`, `actions/setup-node@v6`, `pnpm/action-setup@v6`, `actions/upload-artifact@v7`, `actions/download-artifact@v7`): con las v4, GitHub avisaba en cada trabajo que Node 20 está obsoleto.
+
 ### Subir Playwright
 
 La versión de la imagen sale del lockfile: «Formato y build» lee la versión de `@playwright/test` instalada (`node_modules/@playwright/test/package.json`) y los trabajos de Playwright la usan como etiqueta. El único sitio donde se fija es `package.json` (versión exacta, sin `^`) con su `pnpm-lock.yaml`:
@@ -60,6 +64,11 @@ La versión de la imagen sale del lockfile: «Formato y build» lee la versión 
 3. Comprueba que existe la imagen `v<versión>-noble` (Microsoft la publica con cada versión; la lista está en `https://mcr.microsoft.com/v2/playwright/tags/list`). Si todavía no está, espera o quédate en la anterior: la CI fallaría al descargar el contenedor.
 4. Nada que cambiar en `ci.yml`. Si un día se pasa a otra base de Ubuntu (`-noble`), se cambia en `container.image` del trabajo `e2e`.
 
-Lo que hace el usuario en GitHub (el agente no puede): en **Settings → Branches**, una regla para `main` que exija los checks «Formato y build», «Pruebas (docs, ui-core y CLI)» y los cinco «Playwright (…)» antes de fusionar (hecho por el usuario el 26/11/2026). **No se cambian esos nombres** sin avisar al usuario: la regla dejaría de reconocerlos.
+### Volver a correr la CI
 
-Las acciones van en sus versiones con Node 24 (`actions/checkout@v6`, `actions/setup-node@v6`, `pnpm/action-setup@v6`, `actions/upload-artifact@v7`, `actions/download-artifact@v7`): con las v4, GitHub avisaba en cada trabajo que Node 20 está obsoleto.
+El sitio compilado pasa de «Formato y build» a los trabajos de Playwright como el artefacto `sitio`, que se guarda **14 días** (`retention-days` en `ci.yml`; eran 3 hasta el 06/12/2026, y en el PR #32 un «Re-run failed jobs» unos días después falló porque ya había caducado).
+
+- **Re-run failed jobs** vuelve a correr solo los trabajos que fallaron y reutiliza el artefacto `sitio` de la corrida original: sirve mientras el artefacto exista (14 días desde la corrida).
+- **Re-run all jobs**, si el artefacto caducó (el paso «download-artifact» falla con «Artifact not found») o si pasó tiempo y quieres todo comprobado de nuevo: vuelve a compilar y sube un `sitio` nuevo. Tarda unos minutos más.
+
+Coste: el sitio son unos 4,4 MB sin comprimir (170 archivos; el artefacto va comprimido, más pequeño). Con unas 40 corridas en dos semanas, unos 175 MB como máximo a la vez. El repositorio es público, y GitHub no cobra ni cuenta el almacenamiento de artefactos de los repositorios públicos; si fuera privado, contaría contra la cuota de almacenamiento de Actions de la cuenta (500 MB en el plan gratuito).
