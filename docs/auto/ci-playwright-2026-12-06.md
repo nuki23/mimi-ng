@@ -42,7 +42,7 @@ Modo autónomo, 06/12/2026 (hora local; 07/12 en UTC). Desde `main` en `3e7ecc7`
 - `node_modules` local tenía los enlaces de pnpm apuntando a una ruta antigua del repo (`C:\Users\Nuki\Dev\mimi-ng`); se rehízo con `pnpm install --frozen-lockfile` (sin cambios en archivos del repo).
 - `angular.json` tenía un cambio local que no es de esta tarea (`"analytics": false`): no se tocó ni entró en ningún commit.
 - La API pública de GitHub sin credenciales (60 consultas por hora) se agotó a mitad de la tarea; el usuario inició sesión en `gh` y la CI se consultó con `gh` (ruta completa, `C:\Program Files\GitHub CLI\gh.exe`), solo lectura.
-- «Playwright (iphone)» tardó 8,3 min con el contenedor frente a 5,7 en `main` (las pruebas, 7,6 frente a 5,0 min). La descarga de la imagen es de 20 a 30 s; la diferencia está en las pruebas, no en el contenedor. Puede ser variación del runner; queda margen hasta los 20 min, pero conviene mirarlo en las próximas corridas.
+- «Playwright (iphone)» tardó 8,3 min con el contenedor frente a 5,7 en `main` (las pruebas, 7,6 frente a 5,0 min). La descarga de la imagen es de 20 a 30 s; la diferencia está en las pruebas, no en el contenedor. Se repitió en la corrida final (8,2 min), así que no es variación del runner; queda margen hasta los 20 min (ver «CI»).
 - Este informe también corrige en `docs/proceso/e2e.md` el coste del artefacto con el tamaño medido (paso 2 lo había estimado).
 
 ## Archivos
@@ -68,4 +68,6 @@ Duración de cada trabajo de Playwright, antes (`main`, `3e7ecc7`, run 477445734
 
 Con un espejo de Ubuntu sano, el contenedor cuesta lo mismo que la instalación (20 a 30 s frente a 0,3 a 0,9 min). Lo que gana es que ya no depende de `apt`: en el PR #32, «Playwright (iphone)» se canceló dos veces a los 20 min en `playwright install --with-deps webkit`.
 
-**Corrida final** (el commit de este informe, con los tres pasos): se anota en el commit siguiente.
+**Corrida final** (`a1bcec8`, el commit del informe, con los tres pasos; run 47748222292, esperada con `gh` y tope de 10 min, sin procesos de fondo): **verde** en 9 min 17 s, los siete trabajos en `success`. Playwright: chromium 4,4 min, firefox 3,3, webkit 4,3, android 4,4 e iphone 8,2. El iPhone repite unos 8 min con el contenedor (antes, 5,7): no es variación de una corrida. Sigue lejos del límite de 20 min; si se quiere investigar, es una tarea aparte (por ejemplo, comparar WebKit con y sin `--ipc=host`, o el número de workers).
+
+Firefox, WebKit, Android e iPhone, NO COMPROBADOS en local, quedan comprobados en la CI.
