@@ -10,6 +10,13 @@
 # PR, el push sí corre todo. Los trabajos de esos push llevan « · rama» en el nombre, para que
 # los que se saltan no se confundan con los checks que exige main, que son los del PR (y los de
 # main): «Formato y build», «Pruebas (docs, ui-core y CLI)» y «Playwright (<proyecto>)».
+#
+# Playwright corre en el contenedor oficial (mcr.microsoft.com/playwright), que ya trae los cinco
+# navegadores y sus dependencias del sistema: sin apt ni descargas de navegadores (en el PR #32,
+# `playwright install --with-deps webkit` se quedó 20 min en un espejo de Ubuntu lento). La
+# versión de la imagen no se escribe aquí: «Formato y build» la lee del @playwright/test instalado
+# con el lockfile y la pasa como salida. Al subir Playwright basta con cambiar package.json y el
+# lockfile (docs/proceso/e2e.md, «Subir Playwright»).
 name: CI
 
 on:
@@ -61,6 +68,8 @@ jobs:
     if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      playwright: ${{ steps.playwright.outputs.version }}
     steps:
       - uses: actions/checkout@v6
       - uses: pnpm/action-setup@v6
@@ -69,13 +78,27 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # La versión de @playwright/test que resolvió el lockfile: es la etiqueta de la imagen de
+      # los trabajos de Playwright (un solo sitio: package.json y pnpm-lock.yaml).
+      - id: playwright
+        name: Versión de Playwright
+        run: |
+          version=$(node -p "require('@playwright/test/package.json').version")
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Versión de @playwright/test inesperada: '$version'"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Imagen: mcr.microsoft.com/playwright:v$version-noble"
       - run: pnpm format:check
       - run: pnpm build
+      # 14 días: un «Re-run failed jobs» una o dos semanas después sigue encontrando el sitio
+      # (con 3, el del PR #32 falló). Si caducó, «Re-run all jobs» (docs/proceso/e2e.md).
       - uses: actions/upload-artifact@v7
         with:
           name: sitio
           path: dist/docs/browser
-          retention-days: 3
+          retention-days: 14
 
   test:
     name: Pruebas (docs, ui-core y CLI)${{ github.event_name == 'push' && github.ref != 'refs/heads/main' && ' · rama' || '' }}
@@ -104,20 +127,18 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # La imagen trae los navegadores en /ms-playwright (PLAYWRIGHT_BROWSERS_PATH) y sus
+    # dependencias. --user 1001 es el usuario del runner: el espacio de trabajo y HOME
+    # (/github/home) son suyos, así que checkout, pnpm, su caché y tmp/e2e se escriben sin
+    # problemas de permisos, y Firefox arranca (se niega si HOME es de otro usuario).
+    # --ipc=host, como recomienda Playwright para Chromium en Docker (memoria compartida).
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.build.outputs.playwright }}-noble
+      options: --user 1001 --ipc=host
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - project: chromium
-            browser: chromium
-          - project: firefox
-            browser: firefox
-          - project: webkit
-            browser: webkit
-          - project: android
-            browser: chromium
-          - project: iphone
-            browser: webkit
+        project: [chromium, firefox, webkit, android, iphone]
     steps:
       - uses: actions/checkout@v6
       - uses: pnpm/action-setup@v6
@@ -130,7 +151,6 @@ jobs:
         with:
           name: sitio
           path: dist/docs/browser
-      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
       - run: pnpm e2e --project=${{ matrix.project }}
       - if: failure()
         uses: actions/upload-artifact@v7

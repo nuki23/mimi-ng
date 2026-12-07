@@ -9,6 +9,7 @@ En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.9.0`) y `X.Y.W` la ante
 1. La puerta del grupo (`G<n>.P`; en la 0.4.0, la de los Blocks, `B.P`; en la 0.5.0, la `G3.P`; en la 0.6.0, la del refinamiento, `R.P6`; en la 0.7.0, `R.P7`; en la 0.8.0, `G4.P`; en la 0.9.0, `1.0-P9`) recorrida, con `/cerrar-grupo`, y todo lo suyo hecho: spec, CHANGELOG, conteos, `pnpm build`, `pnpm test` y `pnpm format:check` en verde.
 2. La versión en `packages/cli/package.json` (`"version": "X.Y.Z"`) y la sección `## X.Y.Z (DD/MM/AAAA): …` en `CHANGELOG.md`.
 3. El commit de la versión hecho y subido (`git status --short` sin cambios pendientes). La etiqueta va sobre ese commit.
+4. La CI de ese commit en verde, con los siete checks. Si un trabajo de Playwright falla por la máquina (se cancela al llegar al límite, no descarga el contenedor o el artefacto `sitio`, se queda sin memoria) y no por una prueba, no es un fallo de Mimi: se vuelve a correr como dice `docs/proceso/e2e.md`, «Si un trabajo de Playwright falla por la máquina». No se publica con un check en rojo ni saltándolo.
 
 ## Publicar en npm
 
