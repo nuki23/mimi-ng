@@ -64,6 +64,22 @@ La versión de la imagen sale del lockfile: «Formato y build» lee la versión 
 3. Comprueba que existe la imagen `v<versión>-noble` (Microsoft la publica con cada versión; la lista está en `https://mcr.microsoft.com/v2/playwright/tags/list`). Si todavía no está, espera o quédate en la anterior: la CI fallaría al descargar el contenedor.
 4. Nada que cambiar en `ci.yml`. Si un día se pasa a otra base de Ubuntu (`-noble`), se cambia en `container.image` del trabajo `e2e`.
 
+### Si un trabajo de Playwright falla por la máquina
+
+Primero, distinguir la máquina del código. En el registro del trabajo (Actions → la corrida → el trabajo):
+
+- **Es la máquina** si no llegó a correr ninguna prueba o se cortó sin un error de prueba: «The job running on runner … has exceeded the maximum execution time of 20 minutes» o «The operation was canceled» en un paso que no es `pnpm e2e`; «Initialize containers» que falla al descargar la imagen (`toomanyrequests`, `TLS handshake timeout`, `manifest unknown`); `pnpm install` o `download-artifact` con un error de red o «Artifact not found»; «The runner has received a shutdown signal» o se quedó sin memoria o disco (`ENOSPC`, `Killed`).
+- **Es el código** si `pnpm e2e` terminó con pruebas en rojo (`✘`, «N failed» y la anotación de la prueba en el PR). Eso se arregla como cualquier fallo: el artefacto `playwright-<proyecto>` trae el informe, las capturas y las trazas, y se reproduce en local (`pnpm e2e <archivo> --project=<proyecto>`; Firefox, WebKit y los teléfonos, si no arrancan en Windows, en la CI). No se reintenta hasta que pase: una prueba inestable es un fallo («Reglas», arriba).
+
+Si es la máquina:
+
+1. **Re-run failed jobs** (o «Re-run job» en ese trabajo): vuelve a correr solo lo que falló, con el mismo sitio (ver «Volver a correr la CI», abajo, si el artefacto caducó).
+2. Si vuelve a fallar igual, mira <https://www.githubstatus.com> (Actions, Packages) y el estado del registro de contenedores de Microsoft (`mcr.microsoft.com`); espera y vuelve a intentarlo más tarde. Lo que queda fuera de la CI no se arregla subiendo el `timeout-minutes` ni quitando el trabajo.
+3. Si falla siempre en el mismo paso de la máquina durante días (por ejemplo, la imagen de la versión del lockfile no existe, o el contenedor dejó de servir para un proyecto), es un cambio en la CI: se trabaja como tarea, con su commit, sin desactivar el check. El plan B documentado es volver a instalar el navegador en el runner con caché de `~/.cache/ms-playwright` y un `timeout-minutes` propio en el paso de instalación.
+4. Los siete checks son obligatorios en `main` (regla de la rama, arriba): un trabajo de la máquina en rojo bloquea la fusión hasta que se vuelva a correr en verde. Nunca se fusiona saltándolo.
+
+Antes del contenedor (hasta el 06/12/2026), la causa típica era `playwright install --with-deps`, que descarga paquetes de `apt` de un espejo de Ubuntu: en el PR #32, «Playwright (iphone)» se canceló dos veces a los 20 min en ese paso sin correr ninguna prueba. Con el contenedor, ese paso ya no existe; lo que queda es la descarga de la imagen (unos 2 GB, desde la red de Azure, normalmente en menos de un minuto).
+
 ### Volver a correr la CI
 
 El sitio compilado pasa de «Formato y build» a los trabajos de Playwright como el artefacto `sitio`, que se guarda **14 días** (`retention-days` en `ci.yml`; eran 3 hasta el 06/12/2026, y en el PR #32 un «Re-run failed jobs» unos días después falló porque ya había caducado).
