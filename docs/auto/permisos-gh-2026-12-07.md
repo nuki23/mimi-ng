@@ -269,3 +269,125 @@ Directiva nueva del sitio `apps/docs/src/app/core/scroll-region.ts` (`appScrollR
 | Playwright (iphone) · rama           | success   |  8,3 min |
 
 Firefox, WebKit y los teléfonos (NO COMPROBADOS en local) pasan en la CI con M2 y M4, también axe de Data Table. La espera con `gh run list --commit` en un bucle se cortó por su tope de 10 min sin ver la corrida (el filtro no devolvió nada); se consultó por rama y ya estaba terminada. El primer `git push` falló por la red (`Could not resolve host`) y se repitió.
+
+# Tercera parte (07/12/2026): D1, M3, M5, M.22 y el plan al día
+
+Pedido del usuario el 07/12/2026, con sus decisiones sobre el informe de la segunda parte (D1, M3, M5 y M.22 aprobadas; M4 y DP.6 a la plantilla nueva; 5.12 a la próxima rama; 5.14 al llegar a la 1.0-18; M.33 y «Coherencia del tamaño sm» solo anotadas). Misma rama, sin PR.
+
+## Commits
+
+| Commit    | Tarea                                                                |
+| --------- | -------------------------------------------------------------------- |
+| `4ce80e6` | D1 (1.0-15): borde de los campos con contraste de 3:1                |
+| `8a0c3da` | M3: cada «Copiar código» se describe con el encabezado de su sección |
+| `d572d2e` | M5: los títulos de los grupos del menú dejan de ser encabezados      |
+| `a018637` | M.22: la hoja de los Blocks lleva la versión en el `href`            |
+| `b1c089b` | Tarea 4: el plan al día (D9 a D13, 1.0-20 a 1.0-23, M.33 y M.34)     |
+| (este)    | Este informe                                                         |
+
+## Lo hecho
+
+**D1 (1.0-15), `4ce80e6`.** `--mimi-input` pasa a `oklch(0.65 0.014 292)` en claro y a `oklch(1 0.007 292 / 35%)` en oscuro (`theme-base.css`); el hover no cambia de fórmula y sube con él. Criterios de la tarea:
+
+- Reposo ≥ 3:1 frente al fondo, claro y oscuro: **sí** (3,10:1 y 3,22:1; también frente a `--mimi-card`). Prueba nueva en `theme/contrast.spec.ts`, que **falló antes** («claro, background: reposo 1.38:1») y pasa después.
+- Hover ≥ 3:1 y distinguible del reposo: **sí** (la misma prueba exige ≥ 3:1 y una diferencia > 1,2:1 entre hover y reposo).
+- El tono 292: **sí** (la prueba lo comprueba en los dos modos).
+- Capturas: `C:\t\capturas\2026-12-07\d1-aplicado\` (Input, Select y Textarea, claro y oscuro; 6 archivos). Los valores los aprobó el usuario sobre las capturas de la segunda parte.
+- Declaración de accesibilidad: la limitación se quitó de `/docs/accessibility` y «Qué cumple» dice ahora que el borde de los campos cumple 3:1. La prueba `guide-page/guide-pages.spec.ts` exigía la limitación: se cambió para exigir lo contrario (ya no puede volver la frase vieja).
+- CHANGELOG: entrada en «Sin publicar › Tema» como **cambio visual, no ruptura de API**, con cómo volver al borde de antes. Spec 13 (tabla de tokens) al día.
+- Comentarios de `theme-base.css` sin número de tarea (lo exige `internal-refs.spec.ts`: la CLI copia ese archivo).
+
+**M3, `8a0c3da`.** `CopyButton` (`apps/docs/src/app/code/copy-button.ts`) busca, al pintarse, el último `h2[id]` o `h3[id]` anterior en la página y lo pone en `aria-describedby`; sin encabezado antes, no pone nada. Dos pruebas nuevas en `copy-button.spec.ts`: la primera **falló antes** (`expected null to be 'uso'`). Límite: en las páginas de Blocks, los archivos del código llevan un `h3` sin id, así que esos botones se describen con «Código» (el `h2`); la plantilla nueva (1.0-20) puede darles id.
+
+**M5, `d572d2e`.** Los títulos de los grupos del menú (`layout/docs-sidebar.html`) pasan de `h2` a un `div` con id, y cada lista lleva `aria-labelledby` a su título. Los id llevan un prefijo por instancia (el menú está a la vez en escritorio y en el panel del teléfono). Prueba nueva (sin encabezados; ids sin repetir entre dos menús) que **falló antes**; se ajustó la prueba existente, que buscaba los `h2`.
+
+**M.22, `a018637`.** `BLOCKS_STYLESHEET` es `blocks.css?v=<versión de la CLI>` (`SITE.version`). Prueba nueva en `preview/block-preview-page.spec.ts` que **falló antes**. Spec 10 («Blocks») al día. El servidor de las pruebas (`e2e/serve.mjs`) ya ignora la query. **Límite (anotado en la tarea):** un despliegue del sitio sin cambiar la versión puede seguir sirviendo la hoja vieja hasta que caduque; el criterio «tras un despliegue con un Block cambiado» se cumple solo cuando cambia la versión.
+
+**Tarea 4, `b1c089b`** (solo documentos):
+
+- D9 a D13 en `docs/plan/version-1.0.md`, con la fecha; resumen en el índice.
+- D10: la 5.1 y la E.3 quitadas; su texto, en `docs/historial/plataforma.md` (sección nueva, sin tocar lo de D4) y `docs/historial/mimi-effects.md` (archivo nuevo); una línea en «Terminado».
+- D11 y D12: la 5.6, la 5.8, la 5.9 y la 5.10 pasan a la 0.9.x, en `plataforma.md` y en el índice; la 5.10 ya no depende de una página «Temas».
+- D9: `grupo-5.md`, el índice (las 8 líneas pasan a «v0.9.x (D9)»), la tabla de versiones, «Después de la 1.0.0» y la spec 4.
+- Cambios en tareas existentes: la 1.0-16 con su estado y el alcance del diseño; DP.6 marcada como absorbida por la 1.0-20 y DP.P como su puerta, con los datos corregidos (45 y 9); la 5.17 en `decisiones.md` (con D2 se para y se pregunta); `ideas-ia.md`, el punto (b) apunta a la 1.0-18 y la sección de temas dice que el Theme Studio es mimi-studio.
+- 1.0-17 y 1.0-18 completadas (sin duplicarlas). La 1.0-18 **no depende** de la 5.14: los `.txt` y `.md` los escribe el build; sin prerender, los `<link>` los pone Angular al abrir cada página.
+- En el índice, la lista de plataforma colgaba por error de «Ideas con IA»: pasó a su sección.
+
+## IDs nuevos
+
+- **1.0-20** Plantilla nueva de páginas de componente, Block y guía (absorbe DP.6; puerta DP.P).
+- **1.0-21** Temas descargables en el sitio (Mimi, Caramelo, 8 bits, Nube y Sobrio). Relación con la 5.2: la 5.2 (`/docs/theme`) arma un tema propio, y la 1.0-21 da temas completos ya hechos; las dos se quedan.
+- **1.0-22** Traducción al inglés (la 5.6 y la 5.9, D12 paso 2), con la medida de tokens.
+- **1.0-23** Variables de movimiento para temas (D13).
+- **M.33** axe intermitente en Data Table (oscuro).
+- **M.34** Coherencia del tamaño `sm`.
+- **D9 a D13** (decisiones).
+
+Ningún ID se reutilizó (las quitadas 5.1 y E.3 quedan en la regla 4 del plan).
+
+## Cuenta real de componentes y Blocks
+
+Del registro de la CLI (`packages/cli/src/registry.json`, el campo `type`): **45 componentes y 9 Blocks** (además, 12 utilidades, entre ellas `menu` y `option-list`, que tienen carpeta en `components/` pero no son componentes del catálogo, y 1 tema). Coincide con 45 y 9. Los 9 Blocks: dashboard-01, kanban-01, login-01, login-02, otp-01, pricing-01, settings-01, signup-01 y table-01. Se corrigió en el plan lo que decía 38 y 7 (DP.6 y DP.P). La auditoría del 12/11/2026, que es texto copiado, conserva sus números con una nota.
+
+## Contradicciones corregidas (con D2 y D9 a D13)
+
+1. `version-1.0.md`, el resumen del 23/11/2026 («El Grupo 5 y Mimi Effects pasan a después de la 1.0.0»): una nota con D9.
+2. `version-1.0.md`, la tabla de versiones: la fila 0.9.x suma el Grupo 5, el sitio nuevo y el inglés; la fila «Tras 1.0.0» ya no cita la 5.1, la 5.6 ni la 5.8.
+3. `version-1.0.md`, «Después de la 1.0.0»: sin el Grupo 5 (D9), la 5.1 (D10), la 5.6, la 5.8, la 5.9 ni la 5.10 (D11 y D12); `llms.txt` ya no es una idea.
+4. `version-1.0.md`, la 1.0-14: «y si la 5.6, el inglés, va antes» se corrigió con D12.
+5. `version-1.0.md`, «Lo siguiente», y `plan.md`, «En curso»: reescritos (citaban la 1.0-15, DP.6 y los menores, ya hechos o absorbidos).
+6. `version-1.0.md`, la línea «También pueden salir»: sin la M.22 (hecha); suma el Grupo 5, la M.32, la M.33 y la M.34.
+7. `plataforma.md`, la cabecera («el resto, después de la 1.0.0»): una nota con D10, D11 y D12.
+8. `plataforma.md`, la 5.10: ya no depende de la 5.2 ni de una página «Temas».
+9. `plan.md`, el índice del Grupo 5 y de la 5.6, la 5.8, la 5.9 y la 5.10: decían «después de la 1.0.0».
+10. `plan.md`, «Decisiones del usuario (02/12/2026)»: decía que el Grupo 5 iba después de la 1.0.
+11. `decisiones.md`, la 5.17: decía «irían en la versión siguiente»; con D2 se para y se pregunta. Y «D1 a D8» pasó a «D1 a D13».
+12. `mimi-effects.md`: la E.3 quitada, con su nota.
+13. `docs/spec.md`, línea del Grupo 5 (spec 4) y el header del sitio (spec 10): notas con D9, D11 y D12.
+
+## Contradicciones que no resolví (para el usuario)
+
+1. **El alcance de la 1.0** (`version-1.0.md`, línea 7: «La 1.0 son los 45 componentes y los 9 Blocks de la 0.8.0»): con D9, la 1.0 puede tener más componentes. Le puse solo la nota de D9; el alcance lo decides tú.
+2. **El preset `MIMI_THEME_NEUTRAL`** (`theme/neutral.ts`) sigue con el borde de antes (`oklch(0.88 0 0)` y 15 %): quien lo use no recibe D1. Opciones: (a) cambiarlo igual, a `oklch(0.65 0 0)` y 35 %, que es otro cambio visual; (b) dejarlo y decirlo en su documentación. No lo toqué.
+3. **«5 estilos base» del generador** (`ideas-ia.md`) **y los 5 temas de la 1.0-21:** anoté que «pueden ser» los mismos; no lo decidí.
+4. **El historial «no se edita»** (`CLAUDE.md`) y D10, que pide pasar el texto al historial: seguí el precedente de D4 y agregué una sección nueva a `docs/historial/plataforma.md` sin cambiar lo que había, más un archivo nuevo para la E.3.
+5. **Lo que el sitio usa por defecto** (oscuro y `sm`, 1.0-16) **y lo de los componentes** (claro según el sistema, `md`): lo anoté como decisión solo del sitio, que no cambia los valores de los componentes. Si querías otra cosa, dilo.
+
+## Comprobaciones
+
+- `pnpm format:check`: **verde** (salida 0).
+- `pnpm build`: **verde** (salida 0).
+- `pnpm test`: docs 663 de 663 y ui-core 1272 de 1272 en verde. CLI 222 de 223: falla `init.spec.ts` por el límite de 5 s (`Test timed out in 5000ms`), la **M.32** (anotada, sin arreglar a propósito). Sola, `pnpm test:cli`: 223 de 223 (salida 0).
+- Playwright en local, Chromium: 225 de 225 (salida 0, servidor propio de la prueba, puerto libre al terminar). **NO COMPROBADO en local:** Firefox, WebKit y los teléfonos (pasan en la CI, abajo).
+
+## Bundle
+
+| Medida     | Antes de esta parte | Después           |
+| ---------- | ------------------- | ----------------- |
+| JS inicial | 295,51 / 94,05 kB   | 295,66 / 94,11 kB |
+| CSS global | 157,24 / 22,48 kB   | 157,24 / 22,49 kB |
+
+(crudo / gzip, `apps/docs/scripts/check-initial-js.mjs`). El JS crece 0,15 kB crudo (menos de 1 kB), por M3 y M5 en el código del sitio: el `afterNextRender` de `CopyButton` y el prefijo de los id del menú. El CSS gana 0,01 kB gzip por el valor nuevo de `--mimi-input`. Ningún presupuesto se subió.
+
+## NO VERIFICADO
+
+- Firefox, WebKit y los teléfonos en local (la CI los pasa).
+- Con un lector de pantalla real, que NVDA lea la descripción de los botones de copiar (M3) y los nombres de las listas del menú (M5): comprobado en el DOM y con axe, no con el oído. Queda para la M.20.
+- Que «Para actualizar» del CHANGELOG de D1 (`ng g mimi` trae el `theme-base.css` nuevo) funcione en un proyecto real: no se probó con el `.tgz` en esta parte (es de la puerta de la próxima versión).
+
+## CI (tercera parte)
+
+Última corrida: workflow «CI» sobre **`b1c089b`** (el plan al día, con todo el código de esta parte; run 47937908983, push sin PR), esperada con `gh` (A11): **verde** en 8 min (22:48–22:56 UTC), con los 7 checks y sus nombres sin cambios.
+
+| Trabajo                              | Resultado | Duración |
+| ------------------------------------ | --------- | -------: |
+| ¿Corre la CI?                        | success   |      7 s |
+| Formato y build · rama               | success   |  1,1 min |
+| Pruebas (docs, ui-core y CLI) · rama | success   |  1,6 min |
+| Playwright (chromium) · rama         | success   |  4,3 min |
+| Playwright (firefox) · rama          | success   |  2,4 min |
+| Playwright (webkit) · rama           | success   |  4,2 min |
+| Playwright (android) · rama          | success   |  4,4 min |
+| Playwright (iphone) · rama           | success   |  6,6 min |
+
+El commit de este informe solo cambia este archivo; su corrida no se anota aquí.
