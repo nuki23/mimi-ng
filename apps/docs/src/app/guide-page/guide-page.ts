@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, effect, input, isDevMode } from '@angular/core';
 import { CodeBlock } from '../code/code-block';
+import { ScrollRegion } from '../core/scroll-region';
 import { DocText } from '../doc-page/doc-text';
 import { validateGuidePage } from './guide-page.rules';
 import type { GuidePage } from './guide-page.types';
@@ -11,7 +12,7 @@ import type { GuidePage } from './guide-page.types';
  */
 @Component({
   selector: 'app-guide-page',
-  imports: [CodeBlock, DocText],
+  imports: [CodeBlock, DocText, ScrollRegion],
   template: `
     @let p = page();
     <article class="flex flex-col gap-5" data-slot="guide-page">
@@ -62,7 +63,7 @@ import type { GuidePage } from './guide-page.types';
             @case ('table') {
               <div
                 class="overflow-x-auto rounded-card border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                tabindex="0"
+                appScrollRegion
                 role="region"
                 [attr.aria-label]="block.table.label"
               >

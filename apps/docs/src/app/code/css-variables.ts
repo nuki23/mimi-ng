@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ScrollRegion } from '../core/scroll-region';
 import { CodeBlock } from './code-block';
 import { COMPONENT_TOKENS, type TokenComponent } from './component-tokens';
 
@@ -8,7 +9,7 @@ import { COMPONENT_TOKENS, type TokenComponent } from './component-tokens';
  */
 @Component({
   selector: 'app-css-variables',
-  imports: [CodeBlock],
+  imports: [CodeBlock, ScrollRegion],
   template: `
     <p class="text-pretty">
       Se definen en tu styles.css o con el preset (<code
@@ -19,7 +20,7 @@ import { COMPONENT_TOKENS, type TokenComponent } from './component-tokens';
     </p>
     <div
       class="overflow-x-auto rounded-card border"
-      tabindex="0"
+      appScrollRegion
       role="region"
       aria-label="Variables CSS"
     >

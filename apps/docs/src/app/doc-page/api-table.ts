@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ScrollRegion } from '../core/scroll-region';
 import { DocText } from './doc-text';
 import type { ApiRow, OutputRow, PartRow, ServiceRow } from './doc-page.types';
 
@@ -50,12 +51,13 @@ const COLUMNS: Record<Kind, Column[]> = {
 /** Tabla de la API (Entradas, Salidas o Piezas) con las columnas fijas de la plantilla. */
 @Component({
   selector: 'app-api-table',
-  imports: [DocText],
+  imports: [DocText, ScrollRegion],
   template: `
-    <!-- Con scroll lateral en el teléfono: foco y nombre para recorrerla con el teclado (M.15). -->
+    <!-- Con scroll lateral en el teléfono: foco (solo si desborda, M2) y nombre para recorrerla
+         con el teclado (M.15). -->
     <div
       class="overflow-x-auto rounded-card border"
-      tabindex="0"
+      appScrollRegion
       role="region"
       [attr.aria-label]="regionLabel()"
     >
