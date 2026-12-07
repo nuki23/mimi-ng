@@ -588,7 +588,7 @@ Cada grupo es una versión menor. Hasta el Grupo 3 iba precedido por su tarea de
 
 - **Sheet/Drawer:** flotante, como el de shadcn: separado de los bordes de la pantalla, con el radio de las tarjetas y, en la versión inferior, una barra de agarre. **Hecho en la 0.8.0** (G4.2, con la R.34; ver «Grupo 4 (0.8.0)», arriba): 8 px de los bordes (`--mimi-sheet-inset`), el radio de las tarjetas en las cuatro esquinas también abajo, el fondo de Dialog (`--mimi-overlay` y su desenfoque), la sombra de los paneles, y el asa de 40×4 px en `--mimi-muted-foreground` (3:1 o más sobre la hoja, WCAG 1.4.11; con el color del borde quedaba en 1,25:1). En los menús dentro de la hoja, cada ítem mide 44 px de alto (objetivo táctil) y un submenú es un nivel aparte, con «Atrás» y su título en la cabecera.
 
-**Grupo 5: según lo que pidan los usuarios** (sin orden fijo; revisado en la G2.P: **sigue sin versión** hasta la G4.P, decidido por el usuario el 05/11/2026)
+**Grupo 5: según lo que pidan los usuarios** (sin orden fijo; revisado en la G2.P: **sigue sin versión** hasta la G4.P, decidido por el usuario el 05/11/2026; desde el 07/12/2026, D9 en `docs/plan/version-1.0.md`: **puede entrar en cualquier 0.9.x**, sin rupturas)
 
 | Componente           | Inspiración              | Depende de                |
 | -------------------- | ------------------------ | ------------------------- |
@@ -1516,7 +1516,7 @@ apps/docs/src/app/
 └── dev/                     # /dev/tokens, /dev/theme y /dev/code (internas, fuera del menú)
 ```
 
-- **Header:** fijo (`sticky`), 60px de alto, fondo `bg-background/78` con desenfoque de 14px y borde inferior. Contiene el botón de menú (solo bajo `lg`), el logo (enlace a `/`), la versión, el enlace a GitHub y el botón claro/oscuro. Sin nav superior, buscador ⌘K ni selector ES/EN: quedan para las tareas 5.10, 5.8 y 5.9.
+- **Header:** fijo (`sticky`), 60px de alto, fondo `bg-background/78` con desenfoque de 14px y borde inferior. Contiene el botón de menú (solo bajo `lg`), el logo (enlace a `/`), la versión, el enlace a GitHub y el botón claro/oscuro. Sin nav superior, buscador ⌘K ni selector ES/EN: quedan para las tareas 5.10, 5.8 y 5.9 (desde el 07/12/2026, en la 0.9.x, dentro del header nuevo de la 1.0-16; D11 y D12 en `docs/plan/version-1.0.md`).
   - **Versión:** `SITE.version`, que lee `packages/cli/package.json` (única fuente de la versión de Mimi, tarea 3.8) con el alias `@mimi-ng/cli/package.json` de `tsconfig.base.json` (y `resolveJsonModule`). Tiene que ser un alias y no una importación de paquete: `ng serve` deja los paquetes de `node_modules` fuera del bundle y Vite los busca desde la raíz del workspace, donde `@mimi-ng/cli` no está instalado. La prueba `site.spec.ts` lo comprueba.
   - **GitHub:** `SITE.githubUrl` (`https://github.com/nuki23/mimi-ng`). Lucide ya no tiene logos de marcas, así que el ícono es el SVG oficial de GitHub (Octicon mark-github, MIT) en línea, con `fill="currentColor"` y `aria-hidden`; el enlace lleva `aria-label="Repositorio de Mimi en GitHub"`.
 - **Grilla de la documentación:** `max-w-[1440px]`, `px-6`; columnas `240px | contenido | 200px`; separación de 28px (48px desde 1100px). Contenido con `max-w-[900px]`, 40px arriba y 120px abajo, y migas (sección › página) sacadas de `DOCS_NAV`.

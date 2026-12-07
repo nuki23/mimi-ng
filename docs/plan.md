@@ -18,7 +18,7 @@ Este plan es la lista de trabajo. Lo que es verdad del producto (API, tokens, re
 1. Una tarea por vez. Antes de escribir código, se propone un plan breve y se espera la aprobación (`CLAUDE.md`, «Forma de trabajar»), salvo en modo autónomo (`CLAUDE.md`, «Modo autónomo»).
 2. Antes de empezar, se leen de la tarea: «Leer antes», «Depende de», «Trampas conocidas» y «Criterios de hecho». Si una dependencia no está hecha, no se empieza.
 3. «PENDIENTE DE DECIDIR: …» significa que falta una decisión del usuario: se pregunta, no se supone, salvo en modo autónomo (ver «Decidido por defecto», abajo).
-4. Los IDs no se renumeran ni se reutilizan: el código y la spec los citan (por ejemplo, «plan, G1.5b» o «tarea 5.3»). Tampoco se reutilizan T.2 a T.5 (eran de un proyecto que salió de mimi-ng) ni los de las tareas quitadas (por ejemplo, M.7, M.10, 0.1.1-3, 5.3 y 5.4, el 02/12/2026). Una tarea nueva toma el siguiente número libre de su grupo; el mantenimiento sin grupo usa `M.<n>`; la puerta de cada grupo es `G<n>.P`.
+4. Los IDs no se renumeran ni se reutilizan: el código y la spec los citan (por ejemplo, «plan, G1.5b» o «tarea 5.3»). Tampoco se reutilizan T.2 a T.5 (eran de un proyecto que salió de mimi-ng) ni los de las tareas quitadas (por ejemplo, M.7, M.10, 0.1.1-3, 5.3 y 5.4, el 02/12/2026; 5.1 y E.3, el 07/12/2026). Una tarea nueva toma el siguiente número libre de su grupo; el mantenimiento sin grupo usa `M.<n>`; la puerta de cada grupo es `G<n>.P`.
 5. «Depende de» cita IDs. Para los componentes, la fuente de las dependencias es la tabla de su grupo en la spec 4, «Hoja de ruta»: si el plan y la spec no coinciden, se avisa al usuario en vez de elegir (en modo autónomo se decide por la spec y se registra como «Decidido por defecto»). Excepciones aprobadas por el usuario (dependencias de trabajo, no de componentes, que no van a la tabla de la spec 4): G2.7 y G2.8 dependen de G2.1 solo por el resultado del spike de la convención de valor; G2.1 depende de 5.17a (revisión móvil del Grupo 1); G2.8 depende de M.2 (provisional, por #33974).
 6. «Diseño:» indica el diseño **aprobado por el usuario** de la tarea, en su carpeta del repo (desde el 02/12/2026, D8: los diseños se hacen con el sistema de diseño «Mimi» y solo entra al repo cada uno aprobado, cuando toque). Es referencia de forma: la fuente de verdad de los valores es el código (`theme-base.css`, `utils/field-styles.ts` y `/docs/states`; decidido por el usuario el 14/11/2026). Los diseños viejos de Claude Design (`docs/design/`) se quitaron el 02/12/2026; las tareas hechas que los citan quedan como historia.
 7. Lo nuevo de aspecto que haga un componente (sin precedente en el tema) se documenta en la spec. Una decisión que sigue vigente va a la spec, no solo al plan. (Hasta el 14/11/2026 se anotaba en un archivo de correcciones de los diseños viejos, tarea D6, cerrada.)
@@ -82,9 +82,9 @@ Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
 
-(La 0.9.0 se publicó el 02/12/2026; registro en `docs/historial/plan-0.9.0.md`. Lo siguiente es la 0.9.x: la M.20 con `docs/plan/m20-lista.md`, la 1.0-15 (D1), los menores M2 a M5 de accesibilidad de la puerta, DP.6, DP.P y la 1.0-16 (D3) cuando haya un diseño aprobado; ver `docs/plan/version-1.0.md`.)
+(La 0.9.0 se publicó el 02/12/2026; registro en `docs/historial/plan-0.9.0.md`. **Lo siguiente** (al día el 07/12/2026) es la 0.9.x: la M.20 con `docs/plan/m20-lista.md`; la 5.12 en la próxima rama; la aprobación del diseño «Mimi · Landing nueva», que desbloquea la 1.0-16 (con 5.8 y 5.10, D11) y la 1.0-20 (con DP.P como su puerta), y detrás la 1.0-17, 1.0-18, 1.0-21, 1.0-22 (5.6 y 5.9, D12) y 1.0-23; la M.33 y la M.34. Hechas el 07/12/2026, sin publicar: la 1.0-15 (D1), la M.22 y los menores M2, M3 y M5 de la puerta; la M4, a medias (el resto, en la 1.0-20). Ver `docs/plan/version-1.0.md`.)
 
-(DP.2 a DP.5, hechas el 14/11/2026; la siguiente del plan de páginas es DP.6, Blocks y portada, y la puerta DP.P.)
+(DP.2 a DP.5, hechas el 14/11/2026; DP.6 la absorbió la 1.0-20 el 07/12/2026, y DP.P es la puerta de esa tarea.)
 
 ## Mantenimiento
 
@@ -93,6 +93,8 @@ Detalle: [docs/plan/mantenimiento.md](plan/mantenimiento.md), solo las abiertas.
 - [ ] M.20 Comprobación manual del Grupo 2 (teléfonos reales y paneles altos, NVDA, Firefox, Safari, VoiceOver, decisiones por defecto antes de la 1.0; la release de GitHub y la prueba desde npm de la 0.3.0, hechas; y lo manual de los Blocks de la 0.4.0 cuando se hagan; con la M.5 unida, NVDA en los overlays, D6; la hace el usuario; sus arreglos, la 1.0-12) · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.22 Hash de `blocks.css` en el sitio (hecha el 07/12/2026: la versión en el `href`) · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [ ] M.32 `init.spec.ts` de la CLI pasa del límite de 5 s cuando corren todas las pruebas a la vez (anotada el 07/12/2026, sin arreglar) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
+- [ ] M.33 axe intermitente en Data Table (oscuro) (anotada el 07/12/2026, sin arreglar) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
+- [ ] M.34 Coherencia del tamaño `sm` (Textarea, los campos con disparador, Badge y Toggle Group; cambio visual, no de API; anotada el 07/12/2026) · v0.9.x · M · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 
 ## Diseño
 
@@ -124,8 +126,8 @@ Detalle (en el historial desde el 02/12/2026; lo de DP.6 y DP.P, copiado en [doc
 - [x] DP.3 (14/11/2026) Tanda 3, capas flotantes (7 páginas) · sin versión · M · depende: DP.1 · [historial/docs-paginas/plan.md](historial/docs-paginas/plan.md)
 - [x] DP.4 (14/11/2026) Tanda 4, datos y fechas (9 páginas) · sin versión · L · depende: DP.1 · [historial/docs-paginas/plan.md](historial/docs-paginas/plan.md)
 - [x] DP.5 (14/11/2026; las 39 páginas con la plantilla y la lista de pendientes quitada; queda PD-9 para el usuario) Tanda 5, simples (8 páginas; Button salió en el piloto) · sin versión · M · depende: DP.1 · [historial/docs-paginas/plan.md](historial/docs-paginas/plan.md)
-- [ ] DP.6 Tanda 6, Blocks (`block-doc.ts`) y vitrina de la portada · v0.9.x (de la 0.9.0, al cerrar su puerta) · M · depende: DP.0 · [docs/plan/version-1.0.md](plan/version-1.0.md)
-- [ ] DP.P Puerta: prueba de estructura sin excepciones y Playwright de todas las páginas · v0.9.x (de la 0.9.0, al cerrar su puerta) · — · depende: DP.1 a DP.6 · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [x] DP.6 (**absorbida el 07/12/2026** por la 1.0-20, decidido por el usuario: las páginas de Blocks van en la plantilla nueva y la vitrina de la portada la reemplaza la 1.0-16) Tanda 6, Blocks (`block-doc.ts`, 9 Blocks) y vitrina de la portada · v0.9.x · M · depende: DP.0 · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] DP.P Puerta de la 1.0-20 (desde el 07/12/2026): prueba de estructura sin excepciones y Playwright de todas las páginas (45 componentes y 9 Blocks) · v0.9.x · — · depende: 1.0-20 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 
 ## Grupo 4 → v0.8.0: estructura (cerrado)
 
@@ -133,11 +135,10 @@ Cerrado el 23/11/2026 (puerta G4.P, recorrida en la rama `auto/0.8.0-puerta-2026
 
 ## Mimi Effects → después de la 1.0.0
 
-Detalle: [docs/plan/mimi-effects.md](plan/mimi-effects.md). **Decidido por el usuario el 23/11/2026** (la G4.P lo dejaba a su decisión): Mimi Effects pasa a **después de la 1.0.0**, en versiones menores de la 1.x (agregar componentes después de la 1.0 es compatible). Sin orden fijo.
+Detalle: [docs/plan/mimi-effects.md](plan/mimi-effects.md). **Decidido por el usuario el 23/11/2026** (la G4.P lo dejaba a su decisión): Mimi Effects pasa a **después de la 1.0.0**, en versiones menores de la 1.x (agregar componentes después de la 1.0 es compatible). Sin orden fijo. La E.3 se quitó el 07/12/2026 (D10; en «Terminado»).
 
 - [ ] E.1 Animated Theme Toggler · después de la 1.0.0 · — · depende: — · [docs/plan/mimi-effects.md](plan/mimi-effects.md)
 - [ ] E.2 Terminal · después de la 1.0.0 · — · depende: — · [docs/plan/mimi-effects.md](plan/mimi-effects.md)
-- [ ] E.3 Toggler y Terminal en el showcase · después de la 1.0.0 · — · depende: E.1, E.2 · [docs/plan/mimi-effects.md](plan/mimi-effects.md)
 - [ ] E.4 Marquee · después de la 1.0.0 · — · depende: — · [docs/plan/mimi-effects.md](plan/mimi-effects.md)
 - [ ] E.5 Bento Grid · después de la 1.0.0 · — · depende: — · [docs/plan/mimi-effects.md](plan/mimi-effects.md)
 - [ ] E.6 Number Ticker · después de la 1.0.0 · — · depende: — · [docs/plan/mimi-effects.md](plan/mimi-effects.md)
@@ -153,44 +154,45 @@ Detalle: [docs/plan/mimi-effects.md](plan/mimi-effects.md). **Decidido por el us
 - [ ] E.16 File Tree · después de la 1.0.0 · — · depende: — · [docs/plan/mimi-effects.md](plan/mimi-effects.md)
 - [ ] E.17 Code Comparison · después de la 1.0.0 · — · depende: — · [docs/plan/mimi-effects.md](plan/mimi-effects.md)
 
-## Grupo 5 → después de la 1.0.0 (según lo que pidan los usuarios)
+## Grupo 5 → cualquier 0.9.x (según lo que pidan los usuarios)
 
-Detalle: [docs/plan/grupo-5.md](plan/grupo-5.md). **Decidido por el usuario el 23/11/2026**: el Grupo 5 pasa a **después de la 1.0.0**, en versiones menores de la 1.x. Sin orden fijo.
+Detalle: [docs/plan/grupo-5.md](plan/grupo-5.md). Decidido por el usuario el 23/11/2026: después de la 1.0.0. **Cambiado por el usuario el 07/12/2026 (D9):** cada uno puede entrar en **cualquier 0.9.x**, sin orden fijo y sin rupturas.
 
-- [ ] G5.1 Sidebar de dashboard · después de la 1.0.0 · — · depende: G4.2, G1.2 · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.2 Time Picker · después de la 1.0.0 · — · depende: G1.1 · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.3 Carousel · después de la 1.0.0 · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.4 Image Preview · después de la 1.0.0 · — · depende: G1.6 · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.5 Timeline · después de la 1.0.0 · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.6 Resizable · después de la 1.0.0 · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.7 Hover Card · después de la 1.0.0 · — · depende: G1.1 · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.8 Rating · después de la 1.0.0 · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
-
-## Plataforma y experiencia
-
-Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están en el Grupo 2. La 5.3 y la 5.4 se quitaron el 02/12/2026 (D4; en «Terminado»).
+- [ ] G5.1 Sidebar de dashboard · v0.9.x (D9) · — · depende: G4.2, G1.2 · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.2 Time Picker · v0.9.x (D9) · — · depende: G1.1 · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.3 Carousel · v0.9.x (D9) · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.4 Image Preview · v0.9.x (D9) · — · depende: G1.6 · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.5 Timeline · v0.9.x (D9) · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.6 Resizable · v0.9.x (D9) · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.7 Hover Card · v0.9.x (D9) · — · depende: G1.1 · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.8 Rating · v0.9.x (D9) · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
 
 ## Ideas con IA (sin versión)
 
 [docs/plan/ideas-ia.md](plan/ideas-ia.md): una idea, sin tareas ni versión (anotada a pedido del usuario el 02/12/2026): el bloque de Mimi en el `AGENTS.md` del proyecto del usuario, `llms.txt` y `llms-full.txt` en el sitio (desde el 07/12/2026, la tarea 1.0-18), un plugin de Claude Code «mimi» (con `/mimi:update`, lo que era la 5.4) y, más adelante, un servidor MCP en la CLI. Desde el 07/12/2026, también «Después de la versión estable»: el generador de temas, «mimi-studio», los comandos de IA con la guía de buenas prácticas (1.0-17) y una propuesta de instalación.
 
-- [ ] 5.1 Schematic `theme` · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
+## Plataforma y experiencia
+
+Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están en el Grupo 2. La 5.3 y la 5.4 se quitaron el 02/12/2026 (D4), y la 5.1 el 07/12/2026 (D10); en «Terminado». (Hasta el 07/12/2026, esta lista colgaba por error de «Ideas con IA».)
+
 - [x] 5.5 (hecha el 02/12/2026: `/docs/migration`, plantilla de guías) Página «Migrar desde PrimeNG / NG-ZORRO» · v0.9.0 (tanda 3) · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.6 Documentación en español e inglés · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.8 Buscador ⌘K del showcase · después de la 1.0.0 · — · depende: G3.3 · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.9 Selector ES/EN en el header · después de la 1.0.0 · — · depende: 5.6 · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.10 Navegación superior del header · después de la 1.0.0 · — · depende: 5.2, 5.8 · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.12 GitHub Actions: pruebas de la CLI en proyectos limpios por versión de Angular (la CI de cada PR es la 1.0-5) · v0.9.x · — · depende: 1.0-5 · [docs/plan/plataforma.md](plan/plataforma.md)
+- [ ] 5.6 Documentación en español e inglés (D12: en la 1.0-22) · v0.9.x · — · depende: 1.0-20 · [docs/plan/plataforma.md](plan/plataforma.md)
+- [ ] 5.8 Buscador Ctrl K del sitio (D11: dentro de la 1.0-16) · v0.9.x · — · depende: G3.3, 1.0-16 · [docs/plan/plataforma.md](plan/plataforma.md)
+- [ ] 5.9 Selector ES/EN en el header (D11 y D12: entra con la 1.0-16, English se activa en la 1.0-22) · v0.9.x · — · depende: 1.0-16; English, 1.0-22 · [docs/plan/plataforma.md](plan/plataforma.md)
+- [ ] 5.10 Navegación superior del header (D11: dentro de la 1.0-16; ya no depende de una página «Temas») · v0.9.x · — · depende: 1.0-16, 5.8 · [docs/plan/plataforma.md](plan/plataforma.md)
+- [ ] 5.12 GitHub Actions: pruebas de la CLI en proyectos limpios por versión de Angular (la CI de cada PR es la 1.0-5; en la próxima rama, decidido por el usuario el 07/12/2026) · v0.9.x · — · depende: 1.0-5 · [docs/plan/plataforma.md](plan/plataforma.md)
 - [x] 5.13 (hecha el 02/12/2026: `/docs/compatibility`; la política de versiones de Angular, aceptada por el usuario el 02/12/2026) Tabla de compatibilidad en la documentación · v0.9.0 (tanda 3) · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.14 Prerender del showcase · v0.9.x · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
+- [ ] 5.14 Prerender del showcase (se decide al llegar a la 1.0-18: trae `@angular/ssr`, dependencia nueva; decidido por el usuario el 07/12/2026) · v0.9.x · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.15 Badge interactivo · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.18 Migraciones automáticas con `ng update` (idea, sin detallar; anotada el 16/11/2026) · después de la 1.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 
 ## Hasta la 1.0.0: 0.9.0, 0.9.x y 1.0.0
 
-Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0, `docs/auto/0.8.0-puerta-2026-11-23.md`, sección 4, con lo que decidió el usuario ese día; cambiado por el usuario el 02/12/2026, D1 a D3). **0.9.0:** CI, axe, la revisión completa de la API con las últimas rupturas, las páginas que faltan y la declaración de accesibilidad, en cuatro tandas. **0.9.x** (0.9.1… 0.9.9, 0.9.10, 0.9.11…): los arreglos de la M.20 manual del usuario, mejoras y componentes nuevos, **sin rupturas** (D2: si una mejora necesitara una, se para y se pregunta al usuario; la alternativa sería una 0.10.0). **Antes de la 1.0:** la revisión final del usuario (hasta el 02/12/2026, en la 0.9.9). **1.0.0:** el lanzamiento, **aplazado: la fecha la decide el usuario** (D2), cuando entra en vigor la política de compatibilidad (spec 12).
+Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0, `docs/auto/0.8.0-puerta-2026-11-23.md`, sección 4, con lo que decidió el usuario ese día; cambiado por el usuario el 02/12/2026, D1 a D3, y el 07/12/2026, D9 a D13). **0.9.0:** CI, axe, la revisión completa de la API con las últimas rupturas, las páginas que faltan y la declaración de accesibilidad, en cuatro tandas. **0.9.x** (0.9.1… 0.9.9, 0.9.10, 0.9.11…): los arreglos de la M.20 manual del usuario, mejoras y componentes nuevos, **sin rupturas** (D2: si una mejora necesitara una, se para y se pregunta al usuario; la alternativa sería una 0.10.0). **Antes de la 1.0:** la revisión final del usuario (hasta el 02/12/2026, en la 0.9.9). **1.0.0:** el lanzamiento, **aplazado: la fecha la decide el usuario** (D2), cuando entra en vigor la política de compatibilidad (spec 12).
 
-**Decisiones del usuario (02/12/2026):** **D1**, `--mimi-input` se oscurece (1.0-15); **D2**, la 1.0 se aplaza y las 0.9.x no traen rupturas; **D3**, rediseño de la página de inicio del sitio (1.0-16), primero el diseño aprobado, sin tocar los componentes. Las 1.0-1 a 1.0-4 pasaron a la M.28 (v0.8.0); después de la 1.0, el Grupo 5, Mimi Effects y lo de plataforma marcado «después de la 1.0.0».
+**Decisiones del usuario (02/12/2026):** **D1**, `--mimi-input` se oscurece (1.0-15); **D2**, la 1.0 se aplaza y las 0.9.x no traen rupturas; **D3**, rediseño de la página de inicio del sitio (1.0-16), primero el diseño aprobado, sin tocar los componentes. Las 1.0-1 a 1.0-4 pasaron a la M.28 (v0.8.0); después de la 1.0, Mimi Effects y lo de plataforma marcado «después de la 1.0.0».
+
+**Decisiones del usuario (07/12/2026):** **D9**, el Grupo 5 puede entrar en cualquier 0.9.x, sin rupturas; **D10**, se quitan la 5.1 y la E.3; **D11**, el buscador (5.8) y la navegación del header (5.10) van en la 0.9.x, dentro de la 1.0-16; **D12**, el inglés (5.6 y 5.9) va en la 0.9.x, en dos pasos (1.0-20 y 1.0-22); **D13**, variables de movimiento opcionales y neutras para los temas (1.0-23). Detalle en `docs/plan/version-1.0.md`.
 
 - [x] 1.0-5 (hecha el 23/11/2026: verde en GitHub en 6 min 56 s; rojo con una prueba rota) CI en GitHub Actions: build, test, format:check y Playwright en Chromium, Firefox y WebKit (y dos teléfonos emulados) en cada PR · v0.9.0 (tanda 1) · L · depende: M.12, M.17, M.18 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-6 Revisión completa de la API pública (lo que queda fijo en la 1.0), con las últimas rupturas (hecha el 26/11/2026: `docs/spec/api-1.0.md` y `api-1.0.spec.ts`; P1 a P6 decididas por el usuario el 29/11/2026 y aplicadas) · v0.9.0 (tanda 2) · L · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
@@ -202,10 +204,14 @@ Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/
 - [x] 1.0-P9 (cerrada el 02/12/2026; la 0.9.0, publicada el 02/12/2026, registro en `docs/historial/plan-0.9.0.md`: revisor y accesibilidad sobre la 0.9.0, con la actualización transaccional de la CLI; texto en `docs/historial/plan-0.9.0.md`; la 1.0-11, DP.6 y DP.P pasan a la 0.9.x) Puerta de la 0.9.0 · v0.9.0 (tanda 4) · M · depende: 1.0-5 a 1.0-11 y lo de la 0.9.0 en «Mantenimiento», «Plataforma» y «Páginas» · [docs/historial/plan-0.9.0.md](historial/plan-0.9.0.md)
 - [ ] 1.0-12 Arreglos de la M.20 (una subtarea por hallazgo del usuario; sin rupturas, D2: si hiciera falta una, se pregunta al usuario) · v0.9.x · ? · depende: M.20, 1.0-P9 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-15 Borde de los campos: oscurecer `--mimi-input` (≥ 3:1 en reposo y en hover, claro y oscuro; D1, decidido por el usuario el 02/12/2026; cambio visual, no ruptura) · v0.9.x · S · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
-- [ ] 1.0-16 Rediseño de la página de inicio del sitio (D3, decidido por el usuario el 02/12/2026; primero el diseño aprobado por el usuario, con el sistema de diseño «Mimi»; no toca los componentes) · v0.9.x · L · depende: el diseño aprobado · [docs/plan/version-1.0.md](plan/version-1.0.md)
-- [ ] 1.0-17 Guía de buenas prácticas, en escritorio y teléfono (anotada el 07/12/2026; solo documentación) · v0.9.x · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
-- [ ] 1.0-18 `llms.txt`, `llms-full.txt`, un `.md` por página y «Copiar como Markdown» en el sitio (anotada el 07/12/2026) · v0.9.x · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] 1.0-16 Rediseño de la página de inicio del sitio (D3; **diseño hecho en el lienzo «Mimi · Landing nueva» (fuera del repo), pendiente de aprobación del usuario**, 07/12/2026; con el header nuevo: 5.8 y 5.10, D11; no toca los componentes) · v0.9.x · L · depende: el diseño aprobado · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] 1.0-17 Guía de buenas prácticas: 30 reglas en 7 grupos con «Haz» y «Evita», y la lista antes de publicar (anotada el 07/12/2026; solo documentación) · v0.9.x · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] 1.0-18 `llms.txt`, `llms-full.txt`, un `.md` por página con sus `<link>` y «Copiar como Markdown» en el sitio, generados al compilar (anotada el 07/12/2026; no depende de la 5.14) · v0.9.x · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-19 Avisos en modo desarrollo (por ejemplo, una modal sobre otra; anotada el 07/12/2026) · v0.9.x o después · S · depende: 1.0-17 · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] 1.0-20 Plantilla nueva de las páginas de componente, de Block y de guía, con la estructura de dos idiomas y el texto en `rem` (absorbe DP.6; su puerta es DP.P; anotada el 07/12/2026) · v0.9.x · L · depende: el diseño aprobado · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] 1.0-21 Temas descargables en el sitio: Mimi, Caramelo, 8 bits, Nube y Sobrio (anotada el 07/12/2026) · v0.9.x · M · depende: 1.0-16; Nube, 1.0-23 · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] 1.0-22 Traducción al inglés, con `/en/llms.txt` y la medida de tokens (la 5.6 y la 5.9, D12; anotada el 07/12/2026) · v0.9.x · L · depende: 1.0-20 en todas las páginas · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] 1.0-23 Variables de movimiento para temas, neutras por defecto (D13; anotada el 07/12/2026) · v0.9.x · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-13 Revisión final del usuario, antes de la 1.0 (hasta el 02/12/2026, «y la 0.9.9»; D2) · la última 0.9.x antes de la 1.0 · M · depende: 1.0-12, M.20 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-14 Lanzamiento de la 1.0.0 (entra en vigor la política de compatibilidad), en la fecha que decida el usuario (D2) · v1.0.0 · M · depende: 1.0-13 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 
@@ -435,3 +441,8 @@ Una línea por tarea. La fecha es la del «Hecho» del plan cuando la tenía y, 
 - [x] 5.11 CodePreview e InstallCommand con `<mimi-tabs>` (20/10/2026).
 - [x] 5.3 Comando `mimi`: **quitada el 02/12/2026** (D4), sin hacer; se usan `ng add` y `ng g mimi` (`docs/historial/plataforma.md`).
 - [x] 5.4 `mimi update`: **quitada el 02/12/2026** (D4), sin hacer; pasa a la idea `/mimi:update` (`docs/plan/ideas-ia.md`; texto en `docs/historial/plataforma.md`).
+- [x] 5.1 Schematic `theme`: **quitada el 07/12/2026** (D10), sin hacer; la cubren los temas descargables (1.0-21), `/mimi:theme` y mimi-studio (texto en `docs/historial/plataforma.md`).
+
+**Mimi Effects** (`docs/historial/mimi-effects.md`)
+
+- [x] E.3 Toggler y Terminal en el showcase: **quitada el 07/12/2026** (D10), sin hacer; la página de inicio nueva (1.0-16) tiene su propio diseño.

@@ -4,7 +4,7 @@
 
 Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/auto/0.8.0-puerta-2026-11-23.md`, sección 4) y de lo que **decidió el usuario ese día**:
 
-- **El Grupo 5 y Mimi Effects pasan a después de la 1.0.0** (versiones menores de la 1.x: agregar un componente después de la 1.0 es compatible). La 1.0 son los 45 componentes y los 9 Blocks de la 0.8.0, estables, documentados y probados.
+- **El Grupo 5 y Mimi Effects pasan a después de la 1.0.0** (versiones menores de la 1.x: agregar un componente después de la 1.0 es compatible). La 1.0 son los 45 componentes y los 9 Blocks de la 0.8.0, estables, documentados y probados. (Cambiado el 07/12/2026, D9, abajo: el Grupo 5 puede entrar en cualquier 0.9.x; Mimi Effects sigue después de la 1.0.0.)
 - **0.9.0:** CI en GitHub Actions (build, test, format:check y Playwright en Chromium, Firefox y WebKit en cada PR), pruebas automáticas de accesibilidad con axe (M.15), revisión completa de la API y de los nombres inconsistentes (**las últimas rupturas**), `density`/`size` de Data Table, las páginas Personalización, Iconos y Migrar desde PrimeNG / NG-ZORRO, y la declaración de accesibilidad.
 - **0.9.x:** los arreglos de la M.20 manual del usuario.
 - **0.9.9:** la revisión final del usuario. (Cambiado el 02/12/2026, D2, abajo: la 0.9.9 es una 0.9.x más y la revisión final va antes de la 1.0.)
@@ -24,16 +24,24 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 - **D7, Theme Studio fuera de mimi-ng:** el usuario lo hará como proyecto aparte; se quita `docs/futuro/theme-studio.md`. La página «Tema» sencilla del sitio (5.2) se queda.
 - **D8, `docs/design/` fuera:** los diseños viejos de Claude Design (referencia histórica desde el 14/11/2026) se quitan del repo. Los diseños nuevos se harán con el sistema de diseño «Mimi», y solo entra al repo cada diseño aprobado, en una carpeta nueva, cuando toque (por ejemplo, el de la 1.0-16).
 
+**Decidido por el usuario el 07/12/2026** (rama `auto/permisos-gh-2026-12-07`, tercera parte):
+
+- **D9, componentes nuevos en la 0.9.x:** el Grupo 5 ([`grupo-5.md`](grupo-5.md)) puede entrar en cualquier 0.9.x, sin orden fijo y sin rupturas (coherente con D2: agregar un componente no rompe nada). Reemplaza, para el Grupo 5, lo decidido el 23/11/2026 («después de la 1.0.0»). Mimi Effects sigue después de la 1.0.0.
+- **D10, tareas quitadas:** la **5.1** (schematic `theme`: la cubren los temas descargables del sitio, 1.0-21, la idea `/mimi:theme` y el proyecto aparte mimi-studio, D7) y la **E.3** (Theme Toggler y Terminal en el sitio: la página de inicio nueva, 1.0-16, tiene su propio diseño). Sus IDs no se reutilizan; el texto, en `docs/historial/plataforma.md` (5.1) y `docs/historial/mimi-effects.md` (E.3), como con D4.
+- **D11, buscador y navegación del header en la 0.9.x:** el buscador Ctrl K (**5.8**) y la navegación del header (**5.10**) se adelantan a la 0.9.x y se hacen dentro de la **1.0-16**, con el diseño nuevo: header con Docs, Componentes y Blocks, buscador, menú de temas con el tamaño sm/md/lg dentro, y selector de idioma. La 5.10 ya no depende de una página «Temas».
+- **D12, inglés en la 0.9.x:** la **5.6** (documentación en inglés) y la **5.9** (selector de idioma) se adelantan a la 0.9.x, en dos pasos: (1) la plantilla nueva de páginas (1.0-20) deja la estructura de dos idiomas lista (los textos fuera del código de las páginas, rutas con prefijo `/en`), todavía solo en español; (2) después de aplicar la plantilla a todas las páginas, una tanda propia (1.0-22) traduce al inglés, publica `/en/llms.txt` y `/en/llms-full.txt` y activa English en el selector. Motivo: que las IA lean Mimi en inglés (el ahorro de tokens **no está medido**: lo mide la 1.0-22) y llegar a más gente. El usuario puede pedir que `llms.txt` en inglés salga antes que el sitio visible.
+- **D13, variables de movimiento para temas:** se agregan a los componentes variables nuevas y opcionales, con un valor neutro por defecto (Mimi se ve igual que hoy), para que un tema descargable pueda tener los efectos de Vuesax (el tema «Nube» de la 1.0-21). Detalle en la 1.0-23. Es una adición, no una ruptura.
+
 ## Versiones y tandas
 
-| Versión         | Qué cierra                                                                              | Tandas del agente | Del usuario                                      |
-| --------------- | --------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------ |
-| 0.9.0           | CI, axe, la API congelada (últimas rupturas), páginas, declaración                      | 4 (**publicada**) | la M.20 por bloques, en paralelo; la publicación |
-| 0.9.x           | Arreglos de la M.20, mejoras, componentes nuevos y lo menor que quede, **sin rupturas** | 1 por publicación | la M.20; qué entra en cada una                   |
-| 0.9.9, 0.9.10…  | Siguen como cualquier 0.9.x (D2): la 0.9.9 ya no es la candidata a 1.0                  | 1 por publicación | qué entra en cada una                            |
-| Antes de la 1.0 | Revisión final del usuario (decisiones por defecto incluidas)                           | 1 (sus arreglos)  | la revisión y la fecha de la 1.0                 |
-| 1.0.0           | Lanzamiento, en la fecha que decida el usuario                                          | 1                 | la fecha y la publicación                        |
-| Tras 1.0.0      | Grupo 5, Mimi Effects, plataforma (5.1, 5.6, 5.8…, 5.18)                                | —                 | qué pedir primero                                |
+| Versión         | Qué cierra                                                                                                                                                                                                              | Tandas del agente | Del usuario                                      |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------ |
+| 0.9.0           | CI, axe, la API congelada (últimas rupturas), páginas, declaración                                                                                                                                                      | 4 (**publicada**) | la M.20 por bloques, en paralelo; la publicación |
+| 0.9.x           | Arreglos de la M.20, mejoras, componentes nuevos (el Grupo 5, D9), el sitio nuevo (1.0-16 con 5.8 y 5.10, D11; 1.0-17 a 1.0-21, 1.0-23), el inglés (5.6 y 5.9 en la 1.0-22, D12) y lo menor que quede, **sin rupturas** | 1 por publicación | la M.20; los diseños; qué entra en cada una      |
+| 0.9.9, 0.9.10…  | Siguen como cualquier 0.9.x (D2): la 0.9.9 ya no es la candidata a 1.0                                                                                                                                                  | 1 por publicación | qué entra en cada una                            |
+| Antes de la 1.0 | Revisión final del usuario (decisiones por defecto incluidas)                                                                                                                                                           | 1 (sus arreglos)  | la revisión y la fecha de la 1.0                 |
+| 1.0.0           | Lanzamiento, en la fecha que decida el usuario                                                                                                                                                                          | 1                 | la fecha y la publicación                        |
+| Tras 1.0.0      | Mimi Effects, plataforma (5.15 y 5.18) y las ideas con IA                                                                                                                                                               | —                 | qué pedir primero                                |
 
 **Regla de la 0.9.0:** es la última versión con rupturas libres. Todo lo que cambie una API publicada va en la tanda 2 (1.0-6 a 1.0-8), con su «Cómo actualizar» en el CHANGELOG.
 
@@ -45,13 +53,16 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 
 ## 0.9.x: arreglos de la M.20, mejoras y componentes nuevos
 
-**Lo siguiente** (desde el 02/12/2026, con la 0.9.0 publicada): la M.20 del usuario con [`docs/plan/m20-lista.md`](m20-lista.md) (y sus arreglos, la 1.0-12); la 1.0-15 (D1, el borde de los campos); los menores M2 a M5 de accesibilidad de la puerta (`docs/auto/release-0.9.0-2026-12-02.md`); DP.6 y DP.P; y la 1.0-16 (D3, la página de inicio) cuando haya un diseño aprobado. Sin rupturas (D2).
+**Lo siguiente** (al día el 07/12/2026): la M.20 del usuario con [`docs/plan/m20-lista.md`](m20-lista.md) (y sus arreglos, la 1.0-12); la **5.12** (en la próxima rama, decidido por el usuario el 07/12/2026); la aprobación del diseño del lienzo «Mimi · Landing nueva» (fuera del repo) por el usuario, que desbloquea la 1.0-16 y la 1.0-20 (con DP.P como su puerta), y detrás la 1.0-17, la 1.0-18, la 1.0-21, la 1.0-22 y la 1.0-23; la M.33 y la M.34. La 5.14 se decide al llegar a la 1.0-18 (trae `@angular/ssr`, dependencia nueva). Sin rupturas (D2).
+
+**Hechas en la 0.9.x (sin publicar):** la 1.0-15 (D1) y la M.22 (07/12/2026); de los menores de accesibilidad de la puerta de la 0.9.0 (`docs/auto/release-0.9.0-2026-12-02.md`), sin casilla propia: **M2** (las regiones con scroll se enfocan solo si desbordan), **M3** (cada «Copiar código» se describe con el encabezado de su sección) y **M5** (los títulos del menú dejan de ser encabezados), hechas el 07/12/2026; **M4** a medias (los h1, las cabeceras de tabla y las piezas comunes del código en `rem`; el texto de las páginas, `text-[13px]`, va en la 1.0-20, decidido por el usuario el 07/12/2026). Informe: `docs/auto/permisos-gh-2026-12-07.md`.
 
 - [~] **1.0-11** (a falta de comprobación del usuario, 02/12/2026; publicada en la 0.9.0 como «parcial», decidido por el usuario: `/docs/accessibility`, enlazada desde Fundamentos e Introducción) Declaración de accesibilidad.
   - Depende de: M.15 (hecha) y la M.20 (la lista, por prioridad: `docs/plan/m20-lista.md`).
   - Objetivo WCAG 2.2 AA; qué se prueba solo (axe en la CI, las pruebas de teclado y ARIA de cada componente, Playwright en tres motores) y qué a mano (NVDA, VoiceOver, teléfonos reales: la M.20), componente por componente, con lo que falta dicho sin rodeos.
   - Se completa con los resultados de la M.20: deja de decir «parcial» y suma lo comprobado a «Cómo se comprueba».
-- [ ] **DP.6** y **DP.P** (plantilla de páginas: Blocks, portada y la puerta): pasaron de la 0.9.0 a la 0.9.x al cerrar su puerta (son del sitio, no del paquete). El plan de páginas (DP.0 a DP.5, hechas) pasó entero al historial el 02/12/2026 (`docs/historial/docs-paginas/`: `plan.md`, `auditoria.md`, `ejemplos.md` y `parte-c.md`); su detalle para estas dos, copiado aquí sin cambiar:
+- [x] **DP.6** (**absorbida el 07/12/2026** por la 1.0-20, decidido por el usuario: no se hace aparte; la vitrina de la portada la reemplaza la 1.0-16 y las páginas de los Blocks se hacen dentro de la 1.0-20) y [ ] **DP.P** (**desde el 07/12/2026, la puerta de la 1.0-20**). Datos al día el 07/12/2026 (el texto copiado de abajo es del 12/11/2026): hoy son **45 componentes y 9 Blocks** (registro de la CLI, `packages/cli/src/registry.json`), no 38 y 7.
+- Texto anterior (plantilla de páginas: Blocks, portada y la puerta): pasaron de la 0.9.0 a la 0.9.x al cerrar su puerta (son del sitio, no del paquete). El plan de páginas (DP.0 a DP.5, hechas) pasó entero al historial el 02/12/2026 (`docs/historial/docs-paginas/`: `plan.md`, `auditoria.md`, `ejemplos.md` y `parte-c.md`); su detalle para estas dos, copiado aquí sin cambiar:
   - **DP.6** Tanda 6, Blocks (`block-doc.ts`) y vitrina de la portada · M · Depende de: DP.0. De la tabla de tandas: «`block-doc.ts` (7 Blocks), portada · Blocks: Instalación con el texto fijo de la CLI en el desplegable y el código en `app-more`. Portada: la vitrina (ver la auditoría).» De la Parte C: «**Los Blocks no se migran a `app-doc-page`:** ya tienen la suya (`block-doc.ts`), que se ajusta en DP.6 a los mismos nombres de sección y desplegables. La prueba de C.2 cubre solo las páginas de componentes.»
     - De la auditoría, «Blocks (7 páginas)»: todas usan `blocks/block-doc.ts`, el único sitio con estructura común: (1) etiqueta «Block», h1 y descripción; (2) Vista previa (iframe con estados); (3) Instalación; (4) Uso, con Accesibilidad como h3; (5) Componentes que usa; (6) Código, archivo por archivo; (7) API (Entrada / Salida). Problemas:
       - **Instalación** repite en las 7 unas 250 palabras de texto fijo de la CLI: `aliases.pages`, `--name`, «la CLI no toca tus rutas» y la nota «¿La instalaste con la 0.4.0?». Además lleva un párrafo de landmarks que solo afecta a settings-01. Va al desplegable «Qué instala».
@@ -63,7 +74,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
       - **Inconsistencias:** Usa Reactive Forms, mientras que los Blocks usan Signal Forms. La tarjeta «Formularios listos» habla de `FormControl`. El enlace a Blocks enumera «inicio de sesión, registro, verificación, ajustes y precios» y omite table-01.
       - **Propuesta (DP.6):** una vitrina con un Select, un Date Picker y un Dialog abierto desde un botón; Signal Forms; el enlace a Blocks completo; una página índice de componentes, como destino de «Componentes».
     - Nota (02/12/2026): la portada se rediseña en la 1.0-16 (D3); la parte «vitrina de la portada» de DP.6 se revisa con ese diseño cuando esté aprobado.
-  - **DP.P** Puerta · Depende de: DP.1 a DP.6. De la tabla de tandas: «todas · La prueba de estructura sin excepciones, Playwright de las 38 páginas y los 7 Blocks, y los presupuestos de bundle sin subir.» Al final de cada tanda (y en la puerta): «Playwright en claro y oscuro (que cada ejemplo corra, que el orden de las secciones sea el de la plantilla y que no haya errores de consola) y la prueba de estructura (DP.0).»
+  - **DP.P** Puerta · Depende de (desde el 07/12/2026): la 1.0-20, sus dos PR. Recorre lo mismo sobre la plantilla nueva: la prueba de estructura sin excepciones en las páginas de componentes, de Blocks y de guías, Playwright de los 45 componentes y los 9 Blocks en claro y oscuro, y los presupuestos de bundle sin subir. Texto anterior: «Depende de: DP.1 a DP.6». De la tabla de tandas: «todas · La prueba de estructura sin excepciones, Playwright de las 38 páginas y los 7 Blocks, y los presupuestos de bundle sin subir.» Al final de cada tanda (y en la puerta): «Playwright en claro y oscuro (que cada ejemplo corra, que el orden de las secciones sea el de la plantilla y que no haya errores de consola) y la prueba de estructura (DP.0).»
 - [ ] **1.0-12** Arreglos de la M.20.
   - Depende de: M.20 (o el bloque que el usuario haya hecho), 1.0-P9.
   - Cada hallazgo del usuario es una subtarea (1.0-12a, 1.0-12b…) con una prueba que falla antes, si se puede automatizar. Sin rupturas (D2, 02/12/2026): si un arreglo necesitara una, el agente para y le pregunta al usuario.
@@ -77,25 +88,74 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
     - Una prueba que calcule los contrastes (que falle antes del cambio).
     - Capturas en claro y oscuro, fuera del repo (A10), para que el usuario apruebe el aspecto antes de cerrar la tarea.
     - Al terminar, se quita la limitación de la declaración de accesibilidad (`/docs/accessibility`), y la entrada va al CHANGELOG como cambio visual (no es una ruptura de API).
-- [ ] **1.0-16** Rediseño de la página de inicio del sitio (D3, decidido por el usuario el 02/12/2026). Proyecto nuevo de la 0.9.x, sin empezar.
-  - Primero, un diseño hecho con el sistema de diseño «Mimi», que aprueba el usuario; después se programa (no antes).
-  - Solo la página de inicio del sitio: no toca los componentes (sigue vigente que no hay rediseño de los componentes, 14/11/2026).
-  - Depende de: el diseño aprobado por el usuario.
+- [ ] **1.0-16** Rediseño de la página de inicio del sitio (D3, decidido por el usuario el 02/12/2026). **Estado (07/12/2026): diseño hecho en el lienzo «Mimi · Landing nueva» (fuera del repo), pendiente de aprobación del usuario.** Sigue sin programarse hasta la aprobación (D3).
+  - Primero, un diseño hecho con el sistema de diseño «Mimi», que aprueba el usuario; después se programa (no antes). Al aprobarlo, entra al repo en una carpeta nueva (D8).
+  - Diseño: lienzo «Mimi · Landing nueva», pendiente de aprobación, fuera del repo.
+  - Alcance del diseño:
+    - **Hero** con una app de ejemplo hecha con componentes de Mimi que cambia entre 5 vistas (Panel, Proyecto, Calendario, Equipo y Ajustes), con pestañas y un botón de pausa (WCAG 2.2.2: lo que se mueve solo se puede parar).
+    - **Secciones:** Así de simple, Cómo funciona, Temas, Accesibilidad, Buenas prácticas (la 1.0-17), Para desarrolladores, Blocks y el cierre.
+    - **Pie** con Para IA (la 1.0-18) y Versiones.
+    - **Header** (D11): Docs, Componentes y Blocks; el buscador Ctrl K (**5.8**); el menú «Tema» con el tamaño sm/md/lg dentro (los temas, 1.0-21); y el selector de idioma (**5.9**, con English desactivado hasta la 1.0-22). La navegación del header es la **5.10**.
+    - **Modo oscuro por defecto**; **tamaño sm por defecto**, con un selector sm/md/lg que cambia todo el sitio; versión para el teléfono.
+  - Solo el sitio: no toca los componentes (sigue vigente que no hay rediseño de los componentes, 14/11/2026). Las decisiones de sitio de arriba (oscuro y sm por defecto) no cambian los valores por defecto de los componentes.
+  - Depende de: el diseño aprobado por el usuario. Absorbe la parte «vitrina de la portada» de DP.6 (07/12/2026).
 - [ ] **1.0-17** Guía de buenas prácticas (anotada a pedido del usuario el 07/12/2026). Una guía del sitio (plantilla de guías, `app-guide-page`) con lo que conviene hacer al armar pantallas con Mimi, en escritorio y en el teléfono. Sin API nueva: solo documentación.
   - **Escritorio:** una sola ventana modal a la vez (nunca una modal sobre otra); un botón principal por vista; una escala de espacios consistente; la alineación del texto; los tamaños de texto; y los estados vacío, carga y error.
   - **Teléfono:** zonas táctiles de 44 px como mínimo; Sheet desde abajo en vez de Dialog; campos con texto de 16 px para que iOS no haga zoom; nada que dependa solo del hover; la acción principal al alcance del pulgar; y tablas que se convierten en tarjetas.
   - Cada punto con un ejemplo correcto y su motivo, y con lo que Mimi ya hace solo (por ejemplo, el Sheet de los paneles en el teléfono, las áreas táctiles de `md` o el `stack` de Table).
   - La usan los comandos de IA cuando lleguen (`ideas-ia.md`, «Después de la versión estable»).
-  - Depende de: —.
+  - **Diseño (07/12/2026):** lienzo «Mimi · Landing nueva», pendiente de aprobación, fuera del repo. **30 reglas en 7 grupos:** Jerarquía y orden, Texto, Formularios, Ventanas y avisos, Estados y respuesta, Color y accesibilidad, y En el teléfono (lo de escritorio y teléfono de arriba se reparte entre ellos). Cada regla con un ejemplo **«Haz»** y otro **«Evita»**, hechos con componentes de Mimi (ejemplos del sitio, con el límite de 80 líneas de `CLAUDE.md`, regla 11). Al final, una **lista para revisar antes de publicar** (la base del futuro `/mimi:review`). Una sección en la página de inicio (1.0-16) que lleva a la guía.
+  - Con la plantilla de guías nueva (1.0-20) si ya está; si no, con `app-guide-page`.
+  - Depende de: — (el diseño aprobado, para la forma de los «Haz» y «Evita»).
 - [ ] **1.0-18** `llms.txt` en el sitio (anotada a pedido del usuario el 07/12/2026; era el punto (b) de [`ideas-ia.md`](ideas-ia.md)).
   - `/llms.txt` (el índice) y `/llms-full.txt` (el texto de todas las páginas), generados al compilar desde las configuraciones de las páginas (`DocPage`) y las guías.
   - Un `.md` por página, enlazado desde su HTML con `<link rel="alternate" type="text/markdown">` y `<link rel="describedby">`.
-  - Un botón «Copiar como Markdown» en cada página de componente.
+  - Un botón «Copiar como Markdown» en cada página de componente (en el encabezado de la plantilla nueva, 1.0-20).
   - Sin dependencia nueva sin preguntar (spec 2). Los presupuestos del sitio no se suben sin el usuario (spec 10).
-  - Depende de: —.
+  - **Completada el 07/12/2026:** `/llms.txt` (el índice, con un enlace y una línea por página), `/llms-full.txt` (todas las páginas) y un `.md` por página, **generados al compilar** desde las configuraciones de las páginas (`DocPage`, las guías y los Blocks), no escritos a mano. Cada página enlaza su `.md` con `<link rel="alternate" type="text/markdown" href="….md">` y `<link rel="describedby" href="….md">`. «Copiar como Markdown» copia ese mismo texto.
+  - **Relación con la 5.14 (prerender):** la 1.0-18 **no depende** de la 5.14: los `.txt` y los `.md` son archivos estáticos que escribe el build. Lo único que cambia es dónde están los `<link>`: sin prerender, los pone Angular al abrir cada página (los ven los navegadores y los agentes que ejecutan JavaScript, no un lector que solo baja el HTML); con la 5.14, van en el HTML de cada página. La 5.14 se decide al llegar a esta tarea (decidido por el usuario el 07/12/2026: trae `@angular/ssr`, dependencia nueva).
+  - El inglés (`/en/llms.txt`, `/en/llms-full.txt`) es de la 1.0-22 (D12).
+  - Depende de: — (mejor después de la 1.0-20, para generar desde la estructura de textos nueva).
 - [ ] **1.0-19** Avisos en modo desarrollo (anotada a pedido del usuario el 07/12/2026; tarea posterior a la 1.0-17). Avisos en la consola, solo con `isDevMode()`, cuando el uso va contra la guía; por ejemplo, abrir una modal sobre otra. Sin cambiar el comportamiento ni la API, y sin código en producción (se comprueba con el bundle).
   - Depende de: 1.0-17.
-- También pueden salir en una 0.9.x, sin prisa y sin API nueva: **M.22** (en `mantenimiento.md`), **5.12** y **5.14** (en `plataforma.md`). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron.)
+- [ ] **1.0-20** Plantilla nueva de las páginas de componente, de Block y de guía (pedida por el usuario el 07/12/2026; referencia de forma: HeroUI). Absorbe DP.6; su puerta es **DP.P**.
+  - v0.9.x · L · Depende de: el diseño aprobado · Bloquea: 1.0-22, DP.P
+  - Diseño: lienzo «Mimi · Landing nueva», pendiente de aprobación, fuera del repo.
+  - **Página de componente:** título, una línea de descripción, «Copiar como Markdown» (1.0-18) y flechas anterior/siguiente; «Uso» con un playground y el código plegado («Ver código»); una sección por tipo de ejemplo, según el componente (Variantes, Colores, Tamaños, Con icono, Solo icono, Cargando, Deshabilitado, Ancho completo, Como enlace…); Personalización, API, Accesibilidad y Relacionados; el índice de la página con niveles.
+  - **Menú izquierdo:** los grupos Empezar (Introducción, Instalación, Temas, CLI, Versiones y Buenas prácticas), Para IA y los componentes.
+  - **Página de Block** (lo que era DP.6): vista previa real con selector de dispositivo, Instalación, Componentes que usa y API.
+  - **Página de guía:** pasos numerados, avisos, tablas y desplegables «Más detalles».
+  - **Dos idiomas, estructura lista (D12, paso 1):** los textos fuera del código de las páginas y las rutas con prefijo `/en`, todavía solo en español (sin traducir: eso es la 1.0-22).
+  - **Texto en `rem`:** convierte a `rem` el texto de las páginas (`text-[13px]` y parecidos), lo que quedó de la M4 de la puerta de la 0.9.0 (decidido por el usuario el 07/12/2026).
+  - **En dos PR:** primero la plantilla con 3 o 4 páginas (que el usuario revisa); después el resto.
+  - Criterios de hecho: la prueba de estructura (`doc-pages.spec.ts` y su par de guías y Blocks) al día y sin excepciones; las reglas de `CLAUDE.md` (regla 11 de Angular) y `docs/spec/plantilla-pagina.md` reescritas con la plantilla nueva; Playwright en claro y oscuro; los presupuestos sin subir (spec 10); DP.P recorrida.
+  - Sin tocar los componentes ni su API (D2).
+- [ ] **1.0-21** Temas descargables, solo en el sitio (pedida por el usuario el 07/12/2026).
+  - v0.9.x · M · Depende de: 1.0-16 (el menú «Tema» del header); los efectos de Nube, de la 1.0-23
+  - Diseño: lienzo «Mimi · Landing nueva», pendiente de aprobación, fuera del repo.
+  - **Cinco temas:** Mimi (el de hoy), Caramelo, 8 bits, Nube (estilo Vuesax) y Sobrio (estilo Ant Design). Cada uno, **un archivo `.css` con variables `--mimi-*`** en claro y en oscuro (los nombres de `theme-base.css`; ningún color fijo en los componentes).
+  - **Página «Temas»:** una galería, con «Usar» (cambia el sitio) y «Descargar» (el `.css`).
+  - **Menú «Tema» en el header:** los temas, el tamaño sm/md/lg y «Crea el tuyo · Próximamente», desactivado (será mimi-studio, D7).
+  - **No se instalan con `ng add`:** el usuario descarga el archivo y lo pone en su `styles.css`.
+  - **Relación con la 5.2** (la página `/docs/theme`, hecha en la 0.3.0): la 5.2 arma un tema propio (color principal, radio y densidad) y copia su CSS o su preset; la 1.0-21 da temas completos ya hechos. Las dos se quedan: la galería es el punto de partida y `/docs/theme` ajusta. Dónde vive cada una en el menú nuevo (Empezar › Temas) se decide con el diseño.
+  - Criterios de hecho: cada tema cumple el contraste de `theme/contrast.spec.ts` (texto 4,5:1; foco y borde de los campos 3:1) en claro y oscuro, con una prueba por tema; `/docs/states` se ve bien con cada uno (capturas fuera del repo, A10); los `.css` no entran en el CSS global del sitio (presupuestos, spec 10).
+- [ ] **1.0-22** Traducción al inglés (D12, paso 2; pedida por el usuario el 07/12/2026). Es la **5.6** y la **5.9**, adelantadas a la 0.9.x.
+  - v0.9.x · L · Depende de: 1.0-20 aplicada a **todas** las páginas (los textos fuera del código y las rutas `/en`)
+  - Traduce todas las páginas al inglés; publica `/en/llms.txt` y `/en/llms-full.txt` (con la 1.0-18); activa English en el selector de idioma (5.9, en el header de la 1.0-16).
+  - **Mide los tokens** de `llms-full.txt` en español y en inglés (el ahorro de D12 no está medido) y anota el resultado en la tarea.
+  - Los README (raíz y `packages/cli`) pasan a ser bilingües (lo que decía la 5.6).
+  - El usuario puede pedir que `/en/llms.txt` salga antes que el sitio visible en inglés (D12).
+- [ ] **1.0-23** Variables de movimiento para temas (D13; pedida por el usuario el 07/12/2026).
+  - v0.9.x · M · Depende de: — · Bloquea: los efectos del tema Nube (1.0-21)
+  - Variables **opcionales**, con un valor neutro por defecto, en los estilos de los campos (`utils/field-styles.ts`) y de Button:
+    - `--mimi-input-focus-line`: el grosor de una línea inferior que crece desde el centro al enfocar (`0` por defecto), y su color (por defecto, el del anillo, `--mimi-ring`);
+    - `--mimi-input-focus-lift`: cuánto sube el campo al enfocar (`0` por defecto);
+    - `--mimi-input-focus-shadow`: la sombra al enfocar (ninguna por defecto);
+    - `--mimi-button-hover-lift`: cuánto sube el botón con el ratón encima (`0` por defecto).
+  - Todas se anulan con `prefers-reduced-motion`, como `--mimi-press-scale`.
+  - Criterios de hecho: **Mimi se ve exactamente igual con los valores por defecto** (una prueba que lo compruebe: las clases y los estilos calculados sin las variables definidas no cambian); un tema que las define obtiene el efecto (una prueba); los tokens en la spec 13 y en «Variables CSS» de cada página; la entrada en el CHANGELOG como **adición**; el bundle contra los presupuestos (spec 10). Sin ruptura (D2).
+  - **Ideas aparte, no en esta tarea:** la etiqueta flotante en Form Field (una opción nueva, con cuidado de accesibilidad: la etiqueta siempre visible y asociada) y la onda al hacer clic (ya es la E.13, Ripple).
+- También pueden salir en una 0.9.x, sin prisa y sin API nueva: la **5.12** (en `plataforma.md`; en la próxima rama, decidido por el usuario el 07/12/2026), la **5.14** (se decide al llegar a la 1.0-18), la **M.32**, la **M.33** y la **M.34** (en `mantenimiento.md`), y el **Grupo 5** (D9, [`grupo-5.md`](grupo-5.md)). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron. La M.22 se hizo el 07/12/2026.)
 
 ## Antes de la 1.0: revisión final del usuario
 
@@ -111,7 +171,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 - [ ] **1.0-14** Lanzamiento de la 1.0.0, en la fecha que decida el usuario (D2, 02/12/2026).
   - Depende de: 1.0-13.
   - Versión 1.0.0; el CHANGELOG con «Compatibilidad desde la 1.0.0» (spec 12); la política visible en el sitio (instalación o una página «Versiones»); `/cerrar-grupo` comprueba desde aquí que no hay rupturas sin obsoleto.
-  - El usuario publica (npm, etiqueta, release, despliegue) y decide el anuncio (y si la 5.6, el inglés, va antes).
+  - El usuario publica (npm, etiqueta, release, despliegue) y decide el anuncio. (Hasta el 07/12/2026: «y si la 5.6, el inglés, va antes»; con D12, el inglés va en la 0.9.x, 1.0-22.)
 
 ## Hechas (antes del plan hasta la 1.0)
 
@@ -124,7 +184,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 
 ## Después de la 1.0.0
 
-- **Grupo 5** (`docs/plan/grupo-5.md`) y **Mimi Effects** (`docs/plan/mimi-effects.md`): decidido por el usuario el 23/11/2026. Sin orden fijo; primero lo que pidan los usuarios.
-- **Plataforma** (`docs/plan/plataforma.md`): 5.1 schematic `theme`, 5.6 inglés y 5.9 su selector, 5.8 buscador ⌘K, 5.10 navegación del header, 5.15 Badge interactivo y 5.18 migraciones con `ng update` (5.3 y 5.4 se quitaron el 02/12/2026, D4).
-- **Ideas con IA** ([`ideas-ia.md`](ideas-ia.md), sin versión ni tareas): el bloque de `AGENTS.md` que escribe la CLI, `llms.txt`, el plugin de Claude Code «mimi» y, más adelante, un servidor MCP.
+- **Mimi Effects** (`docs/plan/mimi-effects.md`): decidido por el usuario el 23/11/2026. Sin orden fijo; primero lo que pidan los usuarios. (El **Grupo 5** estaba aquí hasta el 07/12/2026; con D9 puede entrar en cualquier 0.9.x. La E.3 se quitó el 07/12/2026, D10.)
+- **Plataforma** (`docs/plan/plataforma.md`): 5.15 Badge interactivo y 5.18 migraciones con `ng update`. (5.3 y 5.4 se quitaron el 02/12/2026, D4; la 5.1, el 07/12/2026, D10. La 5.6 y la 5.9 pasaron a la 0.9.x, en la 1.0-22, D12; la 5.8 y la 5.10, a la 0.9.x, dentro de la 1.0-16, D11.)
+- **Ideas con IA** ([`ideas-ia.md`](ideas-ia.md), sin versión ni tareas): el bloque de `AGENTS.md` que escribe la CLI, el plugin de Claude Code «mimi», mimi-studio y, más adelante, un servidor MCP. (`llms.txt` es la 1.0-18 desde el 07/12/2026.)
 - Lo que el inventario de la puerta anotó para después y no está en ninguna tarea: rendimiento en ejecución (Data Table y Tree con miles de filas, listas largas en Select y Combobox, Lighthouse) y el menú de desbordamiento de Toolbar. Se crean como tareas cuando se trabajen.
