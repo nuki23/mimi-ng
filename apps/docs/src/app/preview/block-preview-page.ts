@@ -13,10 +13,15 @@ import {
   provideMimiErrorMessages,
 } from '@/components/ui/form-field/error-messages';
 import { THEME_STORAGE_KEY } from '../core/theme.service';
+import { SITE } from '../site';
 import { BLOCK_PREVIEWS } from './block-previews';
 
-/** Hoja con las clases de los Blocks (angular.json, `inject: false`; B.1-h). */
-export const BLOCKS_STYLESHEET = 'blocks.css';
+/**
+ * Hoja con las clases de los Blocks (angular.json, `inject: false`; B.1-h). Sale sin hash del
+ * build: la versión en el href evita que, tras publicar otra versión, se use la vieja de la caché
+ * (M.22).
+ */
+export const BLOCKS_STYLESHEET = `blocks.css?v=${SITE.version}`;
 
 /**
  * Vista previa de un Block a pantalla completa, sin el header ni el menú del sitio (los oculta

@@ -91,7 +91,7 @@ Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 Detalle: [docs/plan/mantenimiento.md](plan/mantenimiento.md), solo las abiertas. Desde el 23/11/2026, cada una abierta tiene su versión en el plan hasta la 1.0 ([docs/plan/version-1.0.md](plan/version-1.0.md), decidido por el usuario). Las hechas y las quitadas (M.7, M.10 y 0.1.1-3, el 02/12/2026; D4) están en «Terminado» y en [docs/historial/mantenimiento.md](historial/mantenimiento.md).
 
 - [ ] M.20 Comprobación manual del Grupo 2 (teléfonos reales y paneles altos, NVDA, Firefox, Safari, VoiceOver, decisiones por defecto antes de la 1.0; la release de GitHub y la prueba desde npm de la 0.3.0, hechas; y lo manual de los Blocks de la 0.4.0 cuando se hagan; con la M.5 unida, NVDA en los overlays, D6; la hace el usuario; sus arreglos, la 1.0-12) · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [ ] M.22 Hash de `blocks.css` en el sitio · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
+- [x] M.22 Hash de `blocks.css` en el sitio (hecha el 07/12/2026: la versión en el `href`) · v0.9.x · — · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [ ] M.32 `init.spec.ts` de la CLI pasa del límite de 5 s cuando corren todas las pruebas a la vez (anotada el 07/12/2026, sin arreglar) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 
 ## Diseño

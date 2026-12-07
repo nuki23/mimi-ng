@@ -7,6 +7,7 @@ import { routes } from '../app.routes';
 import { THEME_STORAGE_KEY } from '../core/theme.service';
 import { BLOCKS_STYLESHEET } from './block-preview-page';
 import { BLOCK_PREVIEWS } from './block-previews';
+import { SITE } from '../site';
 
 @Component({
   selector: 'app-fake-block',
@@ -52,6 +53,12 @@ describe('/preview/blocks/:name', () => {
     const links = TestBed.inject(DOCUMENT).head.querySelectorAll('link[data-mimi-blocks]');
     expect(links).toHaveLength(1);
     expect(links[0].getAttribute('href')).toBe(BLOCKS_STYLESHEET);
+  });
+
+  // M.22 (opción elegida por el usuario el 07/12/2026): blocks.css sale sin hash del build;
+  // la versión de la CLI en el href hace que cada versión nueva no use la hoja vieja de la caché.
+  it('la hoja de los Blocks lleva la versión de Mimi en el href (M.22)', () => {
+    expect(BLOCKS_STYLESHEET).toBe(`blocks.css?v=${SITE.version}`);
   });
 
   it('?state= pasa las entradas del estado al Block', async () => {
