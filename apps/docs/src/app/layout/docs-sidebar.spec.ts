@@ -42,10 +42,32 @@ describe('DocsSidebar', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    const titles = Array.from(el.querySelectorAll('h2')).map((h) => h.textContent?.trim());
+    const lists = Array.from(el.querySelectorAll('ul'));
+    const titles = lists.map((ul) =>
+      el.querySelector(`#${ul.getAttribute('aria-labelledby')}`)?.textContent?.trim(),
+    );
     expect(titles).toEqual(['Primeros pasos', 'Componentes']);
     expect(el.querySelector('nav')?.getAttribute('aria-label')).toBe('Documentación');
     expect(el.querySelectorAll('li').length).toBe(4);
+  });
+
+  // M5 (puerta de la 0.9.0, aprobado por el usuario el 07/12/2026): los títulos de los grupos
+  // eran h2 antes del h1 de la página. Ya no son encabezados: nombran su lista.
+  it('los títulos de los grupos no son encabezados y sus id no se repiten (M5)', async () => {
+    const a = TestBed.createComponent(DocsSidebar);
+    const b = TestBed.createComponent(DocsSidebar);
+    for (const f of [a, b]) f.componentRef.setInput('sections', nav);
+    await a.whenStable();
+    await b.whenStable();
+    const els = [a, b].map((f) => f.nativeElement as HTMLElement);
+    for (const el of els) {
+      expect(el.querySelectorAll('h1, h2, h3, h4, h5, h6, [role="heading"]').length).toBe(0);
+    }
+    const ids = els.flatMap((el) =>
+      Array.from(el.querySelectorAll('ul')).map((ul) => ul.getAttribute('aria-labelledby')),
+    );
+    expect(ids.every(Boolean)).toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('solo los ítems ready son enlaces; pending y soon quedan deshabilitados', async () => {
