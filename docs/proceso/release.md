@@ -2,11 +2,11 @@
 
 Lo ejecuta **el usuario** (el dueño del proyecto). Claude prepara la versión, comprueba lo que puede (`/cerrar-grupo`) y da estos comandos, pero no publica nada (`CLAUDE.md`, «Forma de trabajar», «Commit y push»). Aquí no hay tokens ni claves: cada servicio usa su propio inicio de sesión.
 
-En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.9.0`) y `X.Y.W` la anterior (por ejemplo, `0.8.0`).
+En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.9.1`) y `X.Y.W` la anterior (por ejemplo, `0.9.0`).
 
 ## Antes de publicar
 
-1. La puerta del grupo (`G<n>.P`; en la 0.4.0, la de los Blocks, `B.P`; en la 0.5.0, la `G3.P`; en la 0.6.0, la del refinamiento, `R.P6`; en la 0.7.0, `R.P7`; en la 0.8.0, `G4.P`; en la 0.9.0, `1.0-P9`) recorrida, con `/cerrar-grupo`, y todo lo suyo hecho: spec, CHANGELOG, conteos, `pnpm build`, `pnpm test` y `pnpm format:check` en verde.
+1. La puerta del grupo (`G<n>.P`; en la 0.4.0, la de los Blocks, `B.P`; en la 0.5.0, la `G3.P`; en la 0.6.0, la del refinamiento, `R.P6`; en la 0.7.0, `R.P7`; en la 0.8.0, `G4.P`; en la 0.9.0, `1.0-P9`; las 0.9.x no tienen puerta: basta lo demás de esta lista) recorrida, con `/cerrar-grupo`, y todo lo suyo hecho: spec, CHANGELOG, conteos, `pnpm build`, `pnpm test` y `pnpm format:check` en verde.
 2. La versión en `packages/cli/package.json` (`"version": "X.Y.Z"`) y la sección `## X.Y.Z (DD/MM/AAAA): …` en `CHANGELOG.md`.
 3. El commit de la versión hecho y subido (`git status --short` sin cambios pendientes). La etiqueta va sobre ese commit.
 4. La CI de ese commit en verde, con los siete checks. Si un trabajo de Playwright falla por la máquina (se cancela al llegar al límite, no descarga el contenedor o el artefacto `sitio`, se queda sin memoria) y no por una prueba, no es un fallo de Mimi: se vuelve a correr como dice `docs/proceso/e2e.md`, «Si un trabajo de Playwright falla por la máquina». No se publica con un check en rojo ni saltándolo.
@@ -121,7 +121,7 @@ En cada uno: `ng build` sin avisos y `ng serve` abre la página.
 
 ## Dónde se anota el resultado
 
-En el historial del grupo, `docs/historial/plan-grupo-<n>.md` (la 0.4.0, en `docs/historial/plan-blocks.md`; la 0.5.0, en `docs/historial/plan-grupo-3.md`, que se crea sin esa sección: agrégala al registrar; la 0.6.0, en `docs/historial/plan-refinamiento-0.6.0.md`; la 0.7.0, en `docs/historial/plan-refinamiento-0.7.0.md`; la 0.8.0, en `docs/historial/plan-grupo-4.md`, que ya tiene la sección vacía; la 0.9.0, en `docs/historial/plan-0.9.0.md`, que se crea sin esa sección: agrégala al registrar), en una sección «Publicación de la X.Y.Z (registro)» como la de la 0.2.0 en `plan-grupo-1.md`: fecha y hora de `npm publish`, que es `latest`, la etiqueta y su commit, si hubo release en GitHub, el despliegue y los escenarios con su resultado. Lo escribe Claude con los datos que dé el usuario, al cerrar la puerta.
+En el historial del grupo, `docs/historial/plan-grupo-<n>.md` (la 0.4.0, en `docs/historial/plan-blocks.md`; la 0.5.0, en `docs/historial/plan-grupo-3.md`, que se crea sin esa sección: agrégala al registrar; la 0.6.0, en `docs/historial/plan-refinamiento-0.6.0.md`; la 0.7.0, en `docs/historial/plan-refinamiento-0.7.0.md`; la 0.8.0, en `docs/historial/plan-grupo-4.md`, que ya tiene la sección vacía; la 0.9.0, en `docs/historial/plan-0.9.0.md`, que se crea sin esa sección: agrégala al registrar; las 0.9.x, sin puerta de grupo, en `docs/plan/version-1.0.md`, una sección por versión debajo del plan de la 0.9.x), en una sección «Publicación de la X.Y.Z (registro)» como la de la 0.2.0 en `plan-grupo-1.md`: fecha y hora de `npm publish`, que es `latest`, la etiqueta y su commit, si hubo release en GitHub, el despliegue y los escenarios con su resultado. Lo escribe Claude con los datos que dé el usuario, al cerrar la puerta.
 
 ## Si algo sale mal
 

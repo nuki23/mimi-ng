@@ -2,9 +2,9 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
-## Sin publicar
+## 0.9.1 (07/12/2026): campos con más contraste
 
-Sin rupturas: ningún nombre público cambia. Con el tema por defecto, solo cambia de aspecto el borde de los campos (abajo).
+La primera 0.9.x, sin rupturas (spec 12): ningún nombre público cambia. Con el tema por defecto y con `MIMI_THEME_NEUTRAL`, solo cambia de aspecto el borde de los campos (abajo).
 
 ### Tema
 
@@ -19,6 +19,16 @@ Sin rupturas: ningún nombre público cambia. Con el tema por defecto, solo camb
 ### CLI
 
 - **README al día:** quita el anuncio de `mimi update` (no está planeado) y describe lo que existe para actualizar: `ng g mimi` con la actualización de todo o nada (`--overwrite`, `--partial`, `--dry-run`). El sitio (inicio, Introducción e Instalación) dice lo mismo.
+
+### Documentación
+
+Arreglos del sitio, sin efecto en lo que copia la CLI:
+
+- **Tablas del sitio:** su región solo es una parada de tabulación cuando desborda de lado (antes, también vacía, sin nada que desplazar).
+- **Botones «Copiar código»:** cada uno se describe con el encabezado de su sección, así que el lector de pantalla ya no oye una lista de botones iguales.
+- **Tamaños en `rem`:** el título de cada página, los encabezados de tabla y el código crecen con el tamaño de letra del navegador.
+- **Menú lateral:** los títulos de los grupos dejan de ser encabezados (el primer encabezado de cada página es su título).
+- **Vista previa de los Blocks:** su hoja de estilos lleva la versión en la dirección, así que después de una versión nueva el navegador no usa la vieja de la caché.
 
 ## 0.9.0 (02/12/2026): la API que queda fija, CI, accesibilidad y actualización transaccional
 
