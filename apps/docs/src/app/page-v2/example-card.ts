@@ -21,6 +21,14 @@ import { Playground, playgroundCode, playgroundControls, playgroundInitial } fro
 
 let nextId = 0;
 
+/** El código de un ejemplo: el archivo, o todos con su nombre si tiene varios. */
+export function exampleFileCode(example: DocExample): string {
+  const files = example.files ?? [];
+  return files.length
+    ? files.map((file) => `// ${file.name}\n${trimCode(file.code)}`).join('\n\n')
+    : example.source;
+}
+
 /**
  * Un ejemplo de las páginas nuevas (1.0-20): la vista previa en una tarjeta plana y, debajo, su
  * código plegado. El ejemplo se crea con `ViewContainerRef` por lo mismo que `app-doc-example`.
@@ -97,10 +105,7 @@ export class ExampleCard {
     if (playground && this.controls().length) {
       return playgroundCode(playground, this.controls(), this.values());
     }
-    const files = this.example().files ?? [];
-    return files.length
-      ? files.map((file) => `// ${file.name}\n${trimCode(file.code)}`).join('\n\n')
-      : this.example().source;
+    return exampleFileCode(this.example());
   });
 
   private readonly host = viewChild.required('host', { read: ViewContainerRef });

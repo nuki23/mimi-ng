@@ -16,6 +16,8 @@ import { DateRangePhoneExample } from './examples/date-range-phone.example';
 
 /** La página del Date Range (tarea G2.9b), con la plantilla de página (DP.2). */
 export const DATE_RANGE_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Date Range',
   lead: 'Campo para elegir un periodo entre dos fechas en un calendario, con atajos opcionales y la cuenta de días.',
   demo: {
@@ -206,4 +208,8 @@ export const DATE_RANGE_PAGE: DocPage = {
     },
   ],
   tokens: 'date',
+  playground: {
+    inputs: ['size', 'disabled'],
+    code: '<mimi-date-range-picker [presets]="presets"{attrs} [(value)]="range" />',
+  },
 };

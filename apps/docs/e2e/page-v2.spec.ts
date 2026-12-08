@@ -208,7 +208,28 @@ test('Opciones del ejemplo: el teclado abre el panel, elige y la demo cambia en 
 });
 
 /** Las páginas con controles en «Uso» (D-3). */
-const PLAYGROUND_PAGES = ['button', 'badge', 'input', 'switch'];
+const PLAYGROUND_PAGES = [
+  'button',
+  'badge',
+  'input',
+  'switch',
+  // Formularios.
+  'textarea',
+  'password',
+  'number-input',
+  'input-mask',
+  'input-otp',
+  'select',
+  'combobox',
+  'checkbox',
+  'slider',
+  'date-picker',
+  'date-range',
+  'color-picker',
+  'file-upload',
+  'tags-input',
+  'toggle-group',
+];
 
 for (const name of PLAYGROUND_PAGES) {
   test(`Opciones del ejemplo: ${name}, axe sin violaciones con el panel abierto (claro y oscuro)`, async ({

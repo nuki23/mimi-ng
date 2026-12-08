@@ -137,6 +137,8 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
       const page: DocPage = {
         ...SELECT_PAGE,
         demo: { ...SELECT_PAGE.demo, component: Empty },
+        // La demo vacía no tiene las entradas de los controles.
+        playground: undefined,
         examples: {},
         forms: undefined,
         tokens: undefined,

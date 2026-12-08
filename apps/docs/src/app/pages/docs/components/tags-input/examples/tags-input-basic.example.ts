@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { MimiTagsInput } from '@/components/ui/tags-input';
+import type { MimiSize } from '@/components/ui/utils/size';
 
+// La demo de «Uso»: `size` y `disabled` los cambian los controles de la página.
 @Component({
   selector: 'app-tags-input-basic-example',
   imports: [MimiTagsInput],
@@ -13,6 +15,8 @@ import { MimiTagsInput } from '@/components/ui/tags-input';
         placeholder="Agregar otra…"
         [limit]="5"
         [normalize]="normalize"
+        [size]="size()"
+        [disabled]="disabled()"
         [(value)]="tags"
       />
     </div>
@@ -20,6 +24,8 @@ import { MimiTagsInput } from '@/components/ui/tags-input';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TagsInputBasicExample {
+  readonly size = input<MimiSize>();
+  readonly disabled = input(false);
   protected readonly tags = signal(['angular', 'diseño', 'ventas']);
   protected readonly normalize = (tag: string) => tag.trim().toLowerCase().replace(/^#/, '');
 }

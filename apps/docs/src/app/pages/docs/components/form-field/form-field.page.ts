@@ -37,6 +37,8 @@ import signalFormsSource from './examples/form-field-signal-forms.example' with 
 
 /** La página de Form Field (G1.12 y R.14), con la plantilla de página (DP.1). */
 export const FORM_FIELD_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'FormField',
   lead: 'Contenedor de un campo de formulario: une la etiqueta, el control y el mensaje de error, y lo muestra sin escribir ningún `@if`.',
   demo: {

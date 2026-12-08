@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { LucideCalendar } from '@lucide/angular';
 import { MimiInputMaskImports } from '@/components/ui/input-mask';
+import type { MimiSize } from '@/components/ui/utils/size';
 
+// La demo de «Uso»: `size` y `disabled` los cambian los controles de la página.
 @Component({
   selector: 'app-input-mask-basic-example',
   imports: [MimiInputMaskImports, LucideCalendar],
@@ -16,6 +18,8 @@ import { MimiInputMaskImports } from '@/components/ui/input-mask';
           ghost="55 0000 0000"
           autocomplete="tel-national"
           aria-describedby="phone-hint"
+          [size]="size()"
+          [disabled]="disabled()"
           [(value)]="phone"
         >
           <span mimiMaskPrefix>+52</span>
@@ -30,6 +34,8 @@ import { MimiInputMaskImports } from '@/components/ui/input-mask';
           ghost="DD/MM/AAAA"
           autocomplete="bday"
           aria-describedby="birth-hint"
+          [size]="size()"
+          [disabled]="disabled()"
           [(value)]="birth"
         >
           <svg mimiMaskStart lucideCalendar aria-hidden="true"></svg>
@@ -44,6 +50,8 @@ import { MimiInputMaskImports } from '@/components/ui/input-mask';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputMaskBasicExample {
+  readonly size = input<MimiSize>();
+  readonly disabled = input(false);
   protected readonly phone = signal('');
   protected readonly birth = signal('');
 }

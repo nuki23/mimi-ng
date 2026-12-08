@@ -31,6 +31,8 @@ import statesSource from './examples/combobox-states.example' with { loader: 'te
 
 /** La página de Combobox (G2.8 y R.16), con la plantilla de página (DP.1). */
 export const COMBOBOX_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Combobox',
   lead: 'Campo de texto que filtra una lista mientras escribes, para elegir una o varias opciones, crear valores o buscar en el servidor.',
   demo: {
@@ -324,4 +326,9 @@ export const COMBOBOX_PAGE: DocPage = {
     },
   ],
   tokens: ['combobox', 'chip'],
+  playground: {
+    // `disabled` comparte fila en la API («placeholder / disabled / id / aria-label»).
+    inputs: ['size', 'clearable', { name: 'disabled', type: 'boolean', default: 'false' }],
+    code: '<mimi-combobox placeholder="Busca una ciudad"{attrs} [(value)]="city">…</mimi-combobox>',
+  },
 };

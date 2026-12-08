@@ -22,6 +22,8 @@ import validateSource from './examples/tags-input-validate.example' with { loade
 
 /** La página de Tags Input (tarea G2.6), con la plantilla de página (DP). */
 export const TAGS_INPUT_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Tags Input',
   lead: 'Campo para varias etiquetas: se escriben, se ven como chips y se quitan con el teclado o el puntero.',
   demo: {
@@ -201,4 +203,9 @@ export const TAGS_INPUT_PAGE: DocPage = {
     },
   ],
   tokens: ['tagsInput', 'chip'],
+  playground: {
+    // `disabled` comparte fila en la API («placeholder / disabled / readonly / …»).
+    inputs: ['size', { name: 'disabled', type: 'boolean', default: 'false' }],
+    code: '<mimi-tags-input [limit]="5"{attrs} [(value)]="tags" />',
+  },
 };

@@ -1,5 +1,6 @@
 import type { DebugElement } from '@angular/core';
 import { By } from '@angular/platform-browser';
+import { exampleCards } from '../page-v2/example-card.testing';
 import { CodePreview } from './code-preview';
 
 /** Lo mínimo de un ComponentFixture que usan estas ayudas (sin importar @angular/core/testing). */
@@ -36,10 +37,12 @@ export async function settle(fixture: Fixture): Promise<void> {
  * archivo que muestra su pestaña Código (`code`; que el panel lo muestre lo prueba CodePreview).
  */
 export function examples(fixture: Fixture): { example: HTMLElement | null; code: string }[] {
-  return fixture.debugElement.queryAll(By.directive(CodePreview)).map((preview) => ({
+  const previews = fixture.debugElement.queryAll(By.directive(CodePreview)).map((preview) => ({
     example: (preview.nativeElement as HTMLElement).querySelector<HTMLElement>(
       '[data-slot="example"]',
     ),
     code: (preview.componentInstance as CodePreview).code(),
   }));
+  // La plantilla nueva (1.0-20): las tarjetas, con el archivo de cada ejemplo.
+  return [...previews, ...exampleCards(fixture)];
 }

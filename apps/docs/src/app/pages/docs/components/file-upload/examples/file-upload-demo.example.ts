@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { type MimiFileRejection, MimiFileUploadImports } from '@/components/ui/file-upload';
+import type { MimiSize } from '@/components/ui/utils/size';
 
+// La demo de «Uso»: `size` y `disabled` los cambian los controles de la página.
 @Component({
   selector: 'app-file-upload-demo-example',
   imports: [MimiFileUploadImports],
@@ -14,6 +16,8 @@ import { type MimiFileRejection, MimiFileUploadImports } from '@/components/ui/f
         multiple
         hint="PNG, JPG o PDF · hasta 10 MB"
         [maxSize]="10_000_000"
+        [size]="size()"
+        [disabled]="disabled()"
         [(value)]="files"
         (rejected)="rejected.set($event)"
       />
@@ -33,6 +37,8 @@ import { type MimiFileRejection, MimiFileUploadImports } from '@/components/ui/f
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FileUploadDemoExample {
+  readonly size = input<MimiSize>();
+  readonly disabled = input(false);
   protected readonly files = signal<File[]>([]);
   protected readonly rejected = signal<MimiFileRejection[]>([]);
 

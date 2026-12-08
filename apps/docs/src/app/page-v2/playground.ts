@@ -51,7 +51,9 @@ export function playgroundControls(
     const options = playground.options?.[row.name] ?? fromType;
     if (!options.length) return [];
     // Solo un literal entero: «'md' (o el del contenedor…)» hereda, así que no hay valor inicial.
-    const first = /^\s*'([^']*)'\s*$/.exec(row.default)?.[1] ?? null;
+    // `size` nunca lo tiene: todo control lo hereda del contenedor (el sitio va en `sm`), aunque su
+    // fila de la API diga solo `'md'`.
+    const first = row.name === 'size' ? null : (/^\s*'([^']*)'\s*$/.exec(row.default)?.[1] ?? null);
     return [
       {
         kind: 'options',

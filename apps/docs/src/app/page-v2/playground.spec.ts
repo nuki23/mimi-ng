@@ -60,6 +60,13 @@ describe('Controles de «Uso» (D-3)', () => {
     expect(playgroundCode(playground, controls, initial)).toContain('variant="soft"');
   });
 
+  it('`size` no tiene valor inicial aunque la API diga solo `md`: hereda el `sm` del sitio', () => {
+    const controls = playgroundControls({ inputs: ['size'], code: '<mimi-progress{attrs} />' }, [
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: '' },
+    ]);
+    expect(controls[0]).toMatchObject({ name: 'size', initial: null });
+  });
+
   it('una entrada que no está en la API (el disabled nativo de Input) se describe en la página', () => {
     const controls = playgroundControls(INPUT_PAGE.playground, INPUT_PAGE.api.inputs);
     expect(controls.map((c) => c.name)).toEqual(['size', 'disabled']);

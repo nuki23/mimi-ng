@@ -11,6 +11,25 @@ export const PAGE_V2_PATHS: ReadonlySet<string> = new Set([
   '/docs/components/badge',
   '/docs/components/input',
   '/docs/components/switch',
+  // Formularios (1.0-20, segunda parte).
+  ...[
+    'textarea',
+    'password',
+    'number-input',
+    'input-mask',
+    'input-otp',
+    'select',
+    'combobox',
+    'checkbox',
+    'slider',
+    'date-picker',
+    'date-range',
+    'color-picker',
+    'file-upload',
+    'tags-input',
+    'toggle-group',
+    'form-field',
+  ].map((name) => `/docs/components/${name}`),
 ]);
 
 /**
