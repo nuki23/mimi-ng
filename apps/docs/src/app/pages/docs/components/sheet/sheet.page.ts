@@ -16,6 +16,8 @@ import sizesSource from './examples/sheet-sizes.example' with { loader: 'text' }
 
 /** La página de Sheet (tarea G4.2), con la plantilla de página. */
 export const SHEET_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Sheet',
   lead: 'Panel modal pegado a un lado de la pantalla, para editar algo o navegar sin salir de la página. Abajo se cierra arrastrando la barra.',
   demo: {
@@ -185,4 +187,8 @@ export const SHEET_PAGE: DocPage = {
     dataAttributes: ['data-state', 'data-side', 'data-size'],
   },
   tokens: 'sheet',
+  playground: {
+    inputs: ['side', 'size'],
+    code: '<mimi-sheet{attrs}>…</mimi-sheet>',
+  },
 };

@@ -34,6 +34,13 @@ export const PAGE_V2_PATHS: ReadonlySet<string> = new Set([
     'dropdown-menu',
     'context-menu',
     'command',
+    // Ventanas y avisos.
+    'dialog',
+    'confirm',
+    'sheet',
+    'popover',
+    'tooltip',
+    'toast',
   ].map((name) => `/docs/components/${name}`),
 ]);
 

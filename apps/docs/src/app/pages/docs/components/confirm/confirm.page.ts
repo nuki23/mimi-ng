@@ -28,6 +28,8 @@ import sizesSource from './examples/confirm-sizes.example' with { loader: 'text'
 
 /** La página de Confirm (G1.7), con la plantilla de página (DP). Se usa con un servicio. */
 export const CONFIRM_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Confirm',
   lead: 'Diálogo que pregunta antes de una acción y espera la respuesta: dos botones, sin X, con `if (await confirm(…))` en tu código.',
   demo: {

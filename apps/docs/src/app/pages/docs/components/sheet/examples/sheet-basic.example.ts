@@ -1,14 +1,16 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MimiButton } from '@/components/ui/button';
 import { MimiFormFieldImports } from '@/components/ui/form-field';
 import { MimiInput } from '@/components/ui/input';
-import { MimiSheetImports } from '@/components/ui/sheet';
+import { MimiSheetImports, type MimiSheetSide } from '@/components/ui/sheet';
+import type { MimiSize } from '@/components/ui/utils/size';
 
+// La demo de «Uso»: `side` y `size` los cambian los controles de la página.
 @Component({
   selector: 'app-sheet-basic-example',
   imports: [MimiSheetImports, MimiButton, MimiInput, MimiFormFieldImports],
   template: `
-    <mimi-sheet>
+    <mimi-sheet [side]="side()" [size]="size()">
       <button mimiBtn variant="outline" mimiSheetTrigger>Editar cliente</button>
       <ng-template mimiSheetContent>
         <header mimiSheetHeader>
@@ -32,4 +34,7 @@ import { MimiSheetImports } from '@/components/ui/sheet';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SheetBasicExample {}
+export class SheetBasicExample {
+  readonly side = input<MimiSheetSide>('right');
+  readonly size = input<MimiSize>();
+}

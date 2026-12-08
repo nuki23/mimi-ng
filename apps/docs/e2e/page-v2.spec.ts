@@ -232,6 +232,10 @@ const PLAYGROUND_PAGES = [
   // Acciones y menús.
   'dropdown-menu',
   'command',
+  // Ventanas y avisos.
+  'sheet',
+  'popover',
+  'tooltip',
 ];
 
 for (const name of PLAYGROUND_PAGES) {
