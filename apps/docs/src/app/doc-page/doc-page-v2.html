@@ -1,0 +1,156 @@
+@let p = page();
+<!-- Plantilla nueva (1.0-20; docs/diseno/sitio-nuevo.md, «Plantilla de componente»). -->
+<!-- Las clases van en el div: components.css vale dentro de @scope (article), no en el article. -->
+<article data-slot="doc-page" data-layout="v2">
+  <div class="flex flex-col gap-16">
+    <app-page-head [title]="p.name" [lead]="p.lead" [markdown]="markdown()" />
+
+    <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="usage">
+      <h2 id="usage" [class]="h2">{{ text.sections.usage }}</h2>
+      <p data-slot="example-sentence" class="text-[0.875rem] text-pretty text-muted-foreground">
+        <app-doc-text [text]="p.demo.sentence" />
+      </p>
+      <app-example-card [example]="p.demo" [large]="true" />
+    </section>
+
+    <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="installation">
+      <h2 id="installation" [class]="h2">{{ text.sections.installation }}</h2>
+      <app-install-command [name]="p.install" />
+      <app-install-extras [name]="p.install" />
+      <app-code-block [code]="p.usage.code" lang="angular-ts" label="Cómo se usa" />
+      @if (p.usage.note) {
+        <p data-slot="usage-note" class="text-[0.875rem] text-pretty">
+          <app-doc-text [text]="p.usage.note" />
+        </p>
+      }
+    </section>
+
+    @if (blocks().length) {
+      <section class="flex scroll-mt-18 flex-col gap-12" aria-labelledby="examples">
+        <h2 id="examples" [class]="h2" class="-mb-8">{{ text.sections.examples }}</h2>
+        @for (block of blocks(); track $index) {
+          @if (block.kind === 'forms') {
+            <div class="flex flex-col gap-3">
+              <div>
+                <h3 [id]="formsId" [class]="h3">Formularios</h3>
+                <p class="mt-1 text-[0.84375rem] text-pretty text-muted-foreground">
+                  El mismo campo con Signal Forms, Reactive Forms y una plantilla con
+                  <app-doc-text text="`ngModel`" />, sin adaptadores.
+                </p>
+              </div>
+              <app-forms-tabs [component]="block.spec" />
+            </div>
+          } @else {
+            <div class="flex flex-col gap-3">
+              <div>
+                <h3 [id]="block.example.id" [class]="h3">{{ block.example.title }}</h3>
+                <p
+                  data-slot="example-sentence"
+                  class="mt-1 text-[0.84375rem] leading-normal text-pretty text-muted-foreground"
+                >
+                  <app-doc-text [text]="block.example.sentence" />
+                </p>
+              </div>
+              <app-example-card [example]="block.example" />
+              @if (block.example.more; as more) {
+                <app-more [summary]="more.title">
+                  <p data-slot="example-sentence" class="text-[0.84375rem] text-muted-foreground">
+                    <app-doc-text [text]="more.sentence" />
+                  </p>
+                  <app-example-card [example]="more" />
+                </app-more>
+              }
+            </div>
+          }
+        }
+      </section>
+    }
+
+    @if (tables().length) {
+      <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="customization">
+        <h2 id="customization" [class]="h2">{{ text.sections.customization }}</h2>
+        <p class="text-[0.875rem] text-pretty text-muted-foreground">
+          <app-doc-text [text]="customizationSentence()" />
+        </p>
+        @for (table of tables(); track table; let first = $first) {
+          @if (!first) {
+            <p data-slot="tokens-of" class="mt-2 text-[0.875rem] font-medium">
+              <app-doc-text [text]="'También las de `' + table + '`, que usa por dentro:'" />
+            </p>
+          }
+          <app-css-variables [component]="table" />
+        }
+      </section>
+    }
+
+    <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="api">
+      <h2 id="api" [class]="h2">{{ text.sections.api }}</h2>
+      <h3 id="inputs" [class]="h3">{{ apiTitles.inputs }}</h3>
+      <app-api-table kind="inputs" [rows]="p.api.inputs" />
+      @if (p.api.dataAttributes?.length) {
+        <p data-slot="data-attributes" class="text-[0.8125rem] text-pretty text-muted-foreground">
+          Atributos de estado:
+          @for (attr of p.api.dataAttributes; track attr; let last = $last) {
+            <app-doc-text [text]="'`' + attr + '`'" />{{ last ? '.' : ', ' }}
+          }
+        </p>
+      }
+      @if (p.api.outputs?.length) {
+        <h3 id="outputs" [class]="h3">{{ apiTitles.outputs }}</h3>
+        <app-api-table kind="outputs" [rows]="p.api.outputs!" />
+      }
+      @if (p.api.parts?.length) {
+        <h3 id="parts" [class]="h3">{{ apiTitles.parts }}</h3>
+        <app-api-table kind="parts" [rows]="p.api.parts!" />
+      }
+      @if (p.api.service?.length) {
+        <h3 id="service" [class]="h3">{{ apiTitles.service }}</h3>
+        <app-api-table kind="service" [rows]="p.api.service!" />
+      }
+    </section>
+
+    <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="accessibility">
+      <h2 id="accessibility" [class]="h2">{{ text.sections.accessibility }}</h2>
+      <ul
+        data-slot="accessibility"
+        class="flex list-disc flex-col gap-2 ps-4.5 text-[0.875rem] leading-relaxed text-pretty text-muted-foreground"
+      >
+        @for (point of p.accessibility.points; track $index) {
+          <li><app-doc-text [text]="point" /></li>
+        }
+      </ul>
+      @if (p.accessibility.more?.length) {
+        <app-more summary="Más detalles de teclado y accesibilidad">
+          <ul class="flex list-disc flex-col gap-1.5 ps-5">
+            @for (point of p.accessibility.more; track $index) {
+              <li><app-doc-text [text]="point" /></li>
+            }
+          </ul>
+        </app-more>
+      }
+    </section>
+
+    @if (p.related?.length) {
+      <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="related">
+        <h2 id="related" [class]="h2">{{ text.sections.related }}</h2>
+        <ul class="grid grid-cols-[repeat(auto-fit,minmax(10.625rem,1fr))] gap-3">
+          @for (item of p.related; track item.path) {
+            <li class="flex">
+              <a
+                [routerLink]="item.path"
+                class="flex w-full flex-col gap-1 rounded-card border bg-card px-4 py-3.5 mimi-transition hover:border-input focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                <span class="text-[0.84375rem] font-semibold">{{ item.name }}</span>
+                <span class="text-[0.78125rem] leading-normal text-muted-foreground">{{
+                  item.text
+                }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <app-page-pager />
+  </div>
+</article>

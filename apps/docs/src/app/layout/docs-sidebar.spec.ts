@@ -3,7 +3,13 @@ import { TestBed } from '@angular/core/testing';
 import { type Route, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../app.routes';
-import { DOCS_NAV, type DocsNavSection, findDocsNavEntry } from './docs-nav';
+import {
+  DOCS_NAV,
+  type DocsNavSection,
+  docsNavFor,
+  docsNavNeighbors,
+  findDocsNavEntry,
+} from './docs-nav';
 import { DocsSidebar } from './docs-sidebar';
 
 @Component({ template: '' })
@@ -11,7 +17,8 @@ class StubPage {}
 
 const nav: DocsNavSection[] = [
   {
-    title: 'Primeros pasos',
+    title: 'Empezar',
+    kind: 'start',
     items: [
       { title: 'Introducción', path: '/docs/introduction', status: 'ready' },
       { title: 'Instalación', path: '/docs/installation', status: 'ready' },
@@ -19,8 +26,16 @@ const nav: DocsNavSection[] = [
     ],
   },
   {
-    title: 'Componentes',
+    title: 'Formularios',
+    kind: 'components',
     items: [{ title: 'Select', path: '/docs/components/select', status: 'soon' }],
+  },
+  {
+    title: 'Autenticación',
+    kind: 'blocks',
+    items: [
+      { title: 'login-01', path: '/docs/blocks/login-01', status: 'ready', hint: 'login-01' },
+    ],
   },
 ];
 
@@ -46,9 +61,11 @@ describe('DocsSidebar', () => {
     const titles = lists.map((ul) =>
       el.querySelector(`#${ul.getAttribute('aria-labelledby')}`)?.textContent?.trim(),
     );
-    expect(titles).toEqual(['Primeros pasos', 'Componentes']);
+    expect(titles).toEqual(['Empezar', 'Formularios', 'Autenticación']);
     expect(el.querySelector('nav')?.getAttribute('aria-label')).toBe('Documentación');
-    expect(el.querySelectorAll('li').length).toBe(4);
+    expect(el.querySelectorAll('li').length).toBe(5);
+    // El id del Block, a la derecha (diseño, «Plantilla de Block»).
+    expect(el.querySelector('a[href="/docs/blocks/login-01"]')?.textContent).toContain('login-01');
   });
 
   // M5 (puerta de la 0.9.0, aprobado por el usuario el 07/12/2026): los títulos de los grupos
@@ -77,14 +94,14 @@ describe('DocsSidebar', () => {
     const el = fixture.nativeElement as HTMLElement;
 
     const links = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(links).toEqual(['/docs/introduction', '/docs/installation']);
+    expect(links).toEqual(['/docs/introduction', '/docs/installation', '/docs/blocks/login-01']);
 
     const disabled = Array.from(el.querySelectorAll('[aria-disabled="true"]'));
     expect(disabled.map((d) => d.tagName)).toEqual(['SPAN', 'SPAN']);
     expect(disabled[0].textContent).toContain('Temas');
-    expect(disabled[0].textContent).not.toContain('Próximamente');
+    expect(disabled[0].textContent).not.toContain('Pronto');
     expect(disabled[1].textContent).toContain('Select');
-    expect(disabled[1].textContent).toContain('Próximamente');
+    expect(disabled[1].textContent).toContain('Pronto');
   });
 
   it('marca el enlace activo con aria-current="page"', async () => {
@@ -130,8 +147,47 @@ describe('DOCS_NAV', () => {
 
   it('findDocsNavEntry da la sección y la página, sin fragmento ni query', () => {
     const entry = findDocsNavEntry('/docs/installation?x=1#step-2');
-    expect(entry?.section.title).toBe('Primeros pasos');
+    expect(entry?.section.title).toBe('Empezar');
     expect(entry?.item.title).toBe('Instalación');
     expect(findDocsNavEntry('/dev/tokens')).toBeNull();
+  });
+
+  it('menú nuevo (diseño del 08/12/2026): Empezar, Guías, Para IA, categorías y Blocks', () => {
+    expect(DOCS_NAV.map((s) => s.title)).toEqual([
+      'Empezar',
+      'Guías',
+      'Para IA',
+      'Formularios',
+      'Acciones y menús',
+      'Ventanas y avisos',
+      'Datos',
+      'Estructura',
+      'Estado y carga',
+      'Autenticación',
+      'Aplicación',
+      'Marketing',
+    ]);
+    const ai = DOCS_NAV.find((s) => s.kind === 'ai')!.items;
+    expect(ai.every((i) => i.status === 'soon')).toBe(true);
+  });
+
+  it('docsNavFor: los Blocks en sus páginas; la documentación en el resto', () => {
+    const kinds = (url: string) => [...new Set(docsNavFor(url).map((s) => s.kind))];
+    expect(kinds('/docs/blocks/login-01#x')).toEqual(['blocks']);
+    expect(kinds('/docs/components/button')).toEqual(['start', 'guides', 'ai', 'components']);
+  });
+
+  it('docsNavNeighbors: en el orden del menú de la página, sin las que no existen', () => {
+    const at = (url: string) => {
+      const { prev, next } = docsNavNeighbors(url);
+      return [prev?.title ?? null, next?.title ?? null];
+    };
+    // Instalación → Tema: se salta CLI, Versiones y Buenas prácticas («Pronto») y Para IA.
+    expect(at('/docs/introduction')).toEqual(['Inicio', 'Instalación']);
+    expect(at('/docs/installation')).toEqual(['Introducción', 'Tema']);
+    expect(at('/docs/components/button')).toEqual(['FormField', 'Toolbar']);
+    expect(at('/docs/blocks/login-01')).toEqual(['Inicio', 'login-02']);
+    expect(at('/docs/blocks/pricing-01')).toEqual(['kanban-01', null]);
+    expect(at('/dev/tokens')).toEqual([null, null]);
   });
 });

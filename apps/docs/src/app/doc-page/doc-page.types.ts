@@ -195,4 +195,20 @@ export interface DocPage {
    * Tags Input) y se pintan debajo con su nombre.
    */
   tokens?: TokenComponent | readonly TokenComponent[];
+  /**
+   * La plantilla nueva (1.0-20, diseño del 08/12/2026). En la primera parte, solo Button; las
+   * demás páginas siguen con la de siempre hasta la segunda parte.
+   */
+  layout?: 'v2';
+  /** «Componentes relacionados» de la plantilla nueva: tarjetas a otras páginas. */
+  related?: readonly DocRelated[];
+}
+
+/** Una tarjeta de «Componentes relacionados». */
+export interface DocRelated {
+  name: string;
+  /** Ruta del sitio (`/docs/components/toolbar`). */
+  path: string;
+  /** Para qué sirve, en una línea. */
+  text: string;
 }

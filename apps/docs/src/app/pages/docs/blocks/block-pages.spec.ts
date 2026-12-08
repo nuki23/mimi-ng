@@ -186,7 +186,7 @@ describe('Páginas de los Blocks', { timeout: 20_000 }, () => {
       expect(await preview.load()).toEqual(expect.any(Function));
       // Ruta y menú.
       expect(DOCS_ROUTES.some((r) => r.path === `blocks/${name}`)).toBe(true);
-      const nav = DOCS_NAV.find((s) => s.title === 'Blocks')!.items;
+      const nav = DOCS_NAV.filter((s) => s.kind === 'blocks').flatMap((s) => s.items);
       expect(nav.find((i) => i.path === `/docs/blocks/${name}`)?.status).toBe('ready');
     });
   }

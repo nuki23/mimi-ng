@@ -6,7 +6,7 @@ import { HighlighterService } from '../code/highlighter.service';
 import { DocPageView } from './doc-page';
 import { countSentences, countWords, usageTemplateLines, validateDocPage } from './doc-page.rules';
 import type { DocExample, DocPage } from './doc-page.types';
-import { textParts } from './doc-text';
+import { textLinks, textParts } from './doc-text';
 import registry from '@mimi-ng/cli/registry.json';
 import { INSTALL_MAP, installExtras } from './install-extras';
 
@@ -147,10 +147,15 @@ describe('textParts', () => {
       { code: true, text: 'x' },
       { code: false, text: '.' },
     ]);
-    // Solo rutas internas: un enlace externo queda como texto.
+    // Desde el 08/12/2026, también `https://` (las guías de la plantilla nueva); otro esquema
+    // queda como texto, y textLinks solo devuelve las rutas internas (las que se comprueban).
     expect(textParts('[web](https://example.com)')).toEqual([
-      { code: false, text: '[web](https://example.com)' },
+      { code: false, text: 'web', href: 'https://example.com' },
     ]);
+    expect(textParts('[web](http://example.com)')).toEqual([
+      { code: false, text: '[web](http://example.com)' },
+    ]);
+    expect(textLinks('[a](/docs/x) y [b](https://example.com)')).toEqual(['/docs/x']);
     expect(countWords('Usa [Textarea](/docs/components/textarea).')).toBe(2);
   });
 });

@@ -1,5 +1,5 @@
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
-import { DOCS_NAV } from '../src/app/layout/docs-nav';
+import { DOCS_NAV, type DocsNavKind } from '../src/app/layout/docs-nav';
 
 /**
  * Base común de las pruebas de extremo a extremo (M.18).
@@ -63,9 +63,9 @@ export const test = base.extend<Fixtures>({
 
 export { expect };
 
-/** Las páginas que existen (`status: 'ready'`) de una sección del menú, por su título. */
-export function navPaths(section?: 'Primeros pasos' | 'Componentes' | 'Blocks'): string[] {
-  return DOCS_NAV.filter((s) => !section || s.title === section)
+/** Las páginas que existen (`status: 'ready'`) del menú, o de un tipo de sección. */
+export function navPaths(kind?: DocsNavKind): string[] {
+  return DOCS_NAV.filter((s) => !kind || s.kind === kind)
     .flatMap((s) => s.items)
     .filter((item) => item.status === 'ready')
     .map((item) => item.path);

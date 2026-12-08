@@ -16,14 +16,33 @@ export function blockTexts(block: GuideBlock): string[] {
       return [...block.table.columns, ...block.table.rows.flat()];
     case 'subtitle':
       return [block.title];
+    case 'details':
+      return [block.summary, ...block.blocks.flatMap(blockTexts)];
+    case 'cards':
+      return block.cards.flatMap((c) => [
+        c.title,
+        c.text,
+        ...(c.path ? [`[${c.title}](${c.path})`] : []),
+      ]);
+    case 'steps':
+      return block.steps.flatMap((s) => [s.title, s.text]);
+    case 'links':
+      return block.links.flatMap((l) => (l.path ? [`[${l.label}](${l.path})`] : [l.label]));
     default:
       return [];
   }
 }
 
+/** Los bloques de una sección, con los de dentro de «Más detalles». */
+export function flatBlocks(blocks: readonly GuideBlock[]): GuideBlock[] {
+  return blocks.flatMap((b) => (b.kind === 'details' ? [b, ...flatBlocks(b.blocks)] : [b]));
+}
+
 /** Los enlaces internos de la guía, para comprobar que van a páginas que existen. */
 export function guideLinks(page: GuidePage): string[] {
-  return page.sections.flatMap((s) => s.blocks.flatMap((b) => blockTexts(b).flatMap(textLinks)));
+  return [...(page.intro ?? []), ...page.sections.flatMap((s) => s.blocks)].flatMap((b) =>
+    blockTexts(b).flatMap(textLinks),
+  );
 }
 
 /** Lo que no cumple la plantilla de guías (vacío si todo está bien). */
@@ -43,7 +62,7 @@ export function validateGuidePage(page: GuidePage): string[] {
   for (const section of page.sections) {
     addId(section.id);
     if (section.blocks.length === 0) errors.push(`«${section.id}» no tiene contenido`);
-    for (const block of section.blocks) {
+    for (const block of flatBlocks(section.blocks)) {
       if (block.kind === 'subtitle') addId(block.id);
       if (
         (block.kind === 'text' || block.kind === 'note') &&
@@ -75,7 +94,7 @@ export function validateGuidePage(page: GuidePage): string[] {
   for (const section of page.sections) {
     const titles = [
       section.title,
-      ...section.blocks.flatMap((b) => (b.kind === 'subtitle' ? [b.title] : [])),
+      ...flatBlocks(section.blocks).flatMap((b) => (b.kind === 'subtitle' ? [b.title] : [])),
     ];
     for (const title of titles)
       if (title.includes('`')) errors.push(`el título «${title}» lleva \``);

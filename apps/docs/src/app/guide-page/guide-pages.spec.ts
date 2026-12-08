@@ -13,6 +13,9 @@ import { IconsPage } from '../pages/docs/guides/icons-page';
 import { ICONS_GUIDE } from '../pages/docs/guides/icons.guide';
 import { MigrationPage } from '../pages/docs/guides/migration-page';
 import { MIGRATION_GUIDE } from '../pages/docs/guides/migration.guide';
+import { INSTALLATION_ES } from '../pages/docs/guides/installation.es';
+import { INTRODUCTION_ES } from '../pages/docs/guides/introduction.es';
+import { InstallationPage } from '../pages/docs/installation-page';
 import { IntroductionPage } from '../pages/docs/introduction-page';
 import { DOCS_ROUTES } from '../pages/docs/docs.routes';
 import { guideLinks, validateGuidePage } from './guide-page.rules';
@@ -25,7 +28,15 @@ const GUIDES: Record<string, { page: GuidePage; component: Type<unknown> }> = {
   '/docs/accessibility': { page: ACCESSIBILITY_GUIDE, component: AccessibilityPage },
   '/docs/compatibility': { page: COMPATIBILITY_GUIDE, component: CompatibilityPage },
   '/docs/migration': { page: MIGRATION_GUIDE, component: MigrationPage },
+  // Plantilla nueva (1.0-20, primera parte): sus textos en `*.es.ts` (D12).
+  '/docs/introduction': { page: INTRODUCTION_ES, component: IntroductionPage },
+  '/docs/installation': { page: INSTALLATION_ES, component: InstallationPage },
 };
+/** Las guías que se enlazan desde Introducción: las del grupo «Guías» del menú. */
+const GUIDE_PATHS = DOCS_NAV.filter((s) => s.kind === 'guides')
+  .flatMap((s) => s.items)
+  .map((i) => i.path)
+  .filter((p) => p in GUIDES);
 
 const items = DOCS_NAV.flatMap((section) => section.items);
 const ready = new Set(items.filter((item) => item.status === 'ready').map((item) => item.path));
@@ -46,9 +57,15 @@ async function render(component: Type<unknown>): Promise<HTMLElement> {
 }
 
 describe('Plantilla de las guías (guide-page)', () => {
-  it('ninguna página de «Primeros pasos» queda pendiente', () => {
-    const start = DOCS_NAV.find((s) => s.title === 'Primeros pasos')!;
-    expect(start.items.filter((item) => item.status !== 'ready').map((i) => i.title)).toEqual([]);
+  it('ninguna guía queda pendiente; en «Empezar», solo las que llegan después («Pronto»)', () => {
+    const guides = DOCS_NAV.filter((s) => s.kind === 'guides').flatMap((s) => s.items);
+    expect(guides.filter((item) => item.status !== 'ready').map((i) => i.title)).toEqual([]);
+    const start = DOCS_NAV.find((s) => s.kind === 'start')!.items;
+    expect(start.filter((i) => i.status !== 'ready').map((i) => i.title)).toEqual([
+      'CLI',
+      'Versiones',
+      'Buenas prácticas',
+    ]);
   });
 
   for (const [path, { page, component }] of Object.entries(GUIDES)) {
@@ -112,9 +129,28 @@ describe('Plantilla de las guías (guide-page)', () => {
 
   it('Introducción enlaza todas las guías', async () => {
     const el = await render(IntroductionPage);
-    const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('[data-test="guides"] a')).map(
-      (a) => a.getAttribute('href'),
-    );
-    expect(links.sort()).toEqual(Object.keys(GUIDES).sort());
+    const links = Array.from(
+      el.querySelectorAll<HTMLAnchorElement>('section:has(#guides) [data-slot="cards"] a'),
+    ).map((a) => a.getAttribute('href'));
+    expect(GUIDE_PATHS.length).toBe(5);
+    expect([...new Set(links)].sort()).toEqual([...GUIDE_PATHS].sort());
+  });
+
+  it('las guías nuevas (1.0-20): pasos numerados, «Copiar como Markdown» y las flechas', async () => {
+    const el = await render(InstallationPage);
+    const article = el.querySelector('[data-slot="guide-page"][data-layout="v2"]')!;
+    expect(article).not.toBeNull();
+    expect(article.querySelector('[data-slot="copy-markdown"]')).not.toBeNull();
+    expect(article.querySelector('[data-slot="page-pager"]')).not.toBeNull();
+    // El número del paso es decorativo; el lector oye «Paso 1: Requisitos».
+    const h2 = article.querySelector<HTMLElement>('h2#requirements')!;
+    expect(h2.querySelector('.sr-only')!.textContent).toBe('Paso 1: ');
+    expect(h2.textContent!.replace(/\s+/g, ' ').trim()).toMatch(/Paso 1: Requisitos$/);
+    expect(h2.querySelector('[aria-hidden="true"]')!.textContent!.trim()).toBe('1');
+    expect(h2.dataset['toc']).toBe('Requisitos');
+    // «Más detalles»: desplegables nativos, cerrados.
+    const details = Array.from(article.querySelectorAll('details'));
+    expect(details.length).toBeGreaterThan(4);
+    expect(details.every((d) => !d.open)).toBe(true);
   });
 });

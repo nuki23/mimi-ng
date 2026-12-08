@@ -3,7 +3,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { LucideChevronRight } from '@lucide/angular';
 import { filter, map } from 'rxjs';
-import { DOCS_NAV, findDocsNavEntry } from './docs-nav';
+import { docsNavFor, findDocsNavEntry } from './docs-nav';
+import { isPageV2, pageResources } from './page-v2';
 import { DocsSidebar } from './docs-sidebar';
 import { DocsToc } from './docs-toc';
 
@@ -26,5 +27,9 @@ export class DocsLayout {
   );
 
   protected readonly crumb = computed(() => findDocsNavEntry(this.url()));
-  protected readonly nav = DOCS_NAV;
+  /** El menú de la página: el de los Blocks en sus páginas; el de la documentación en el resto. */
+  protected readonly nav = computed(() => docsNavFor(this.url()));
+  /** ¿Página con la plantilla nueva (1.0-20, primera parte)? */
+  protected readonly v2 = computed(() => isPageV2(this.url()));
+  protected readonly resources = computed(() => (this.v2() ? pageResources(this.url()) : []));
 }

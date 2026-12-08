@@ -74,6 +74,7 @@ describe('buscador Ctrl K del sitio (5.8, D11)', () => {
     const groups = searchGroups([
       {
         title: 'Cualquiera',
+        kind: 'start',
         items: [
           { title: 'Instalación', path: '/docs/installation', status: 'ready' },
           { title: 'Button', path: '/docs/components/button', status: 'ready' },

@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { examples, PAGE_EXAMPLES_TIMEOUT, settle } from '../../../../code/code-preview.testing';
+import { PAGE_EXAMPLES_TIMEOUT, settle } from '../../../../code/code-preview.testing';
+import { exampleCards } from '../../../../page-v2/example-card.testing';
 import { HighlighterService } from '../../../../code/highlighter.service';
 import { ButtonPage } from './button-page';
 
@@ -21,7 +22,8 @@ describe('ButtonPage', () => {
       const fixture = TestBed.createComponent(ButtonPage);
       await settle(fixture);
 
-      const previews = examples(fixture);
+      // Plantilla nueva (1.0-20): cada ejemplo en una tarjeta con su código plegado.
+      const previews = exampleCards(fixture);
       // La demo, seis ejemplos y la matriz (en su desplegable).
       expect(previews.length).toBe(8);
       for (const { example, code } of previews) {

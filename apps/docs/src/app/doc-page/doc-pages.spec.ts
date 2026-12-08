@@ -197,6 +197,46 @@ const WRAPPER = /template:\s*'<app-doc-page \[page\]="page" \/>'/;
 
 // --- Pruebas -----------------------------------------------------------------------------------
 
+/**
+ * La plantilla nueva (1.0-20; diseño, «Plantilla de componente»): Uso, Instalación, Ejemplos,
+ * Personalización, API, Accesibilidad y Relacionados; cada ejemplo en una tarjeta que corre, con
+ * su frase y su código plegado; la cabecera con «Copiar como Markdown» y el pie con las flechas.
+ */
+function expectPageV2(article: Element, page: DocPage): void {
+  const h2 = Array.from(article.querySelectorAll('h2[id]')).map((h) => h.id);
+  expect(h2).toEqual([
+    'usage',
+    'installation',
+    ...(liveExamples(page).length || page.forms ? ['examples'] : []),
+    ...(page.tokens ? ['customization'] : []),
+    'api',
+    'accessibility',
+    ...(page.related?.length ? ['related'] : []),
+  ]);
+  const exampleIds = DOC_EXAMPLE_CATEGORIES.flatMap((c) => [
+    ...(c === 'forms' && page.forms ? [DOC_FORMS_ID] : []),
+    ...(page.examples[c] ?? []).map((e) => e.id),
+  ]);
+  const apiIds = (['inputs', 'outputs', 'parts', 'service'] as const).filter(
+    (s) => s === 'inputs' || page.api[s]?.length,
+  );
+  const h3 = Array.from(article.querySelectorAll('h3[id]')).map((h) => h.id);
+  expect(h3).toEqual([...exampleIds, ...apiIds]);
+  const cards = Array.from(article.querySelectorAll('app-example-card'));
+  expect(cards.length).toBe(liveExamples(page).length + 1);
+  for (const card of cards) {
+    const preview = card.querySelector('[data-slot="example-preview"]')!;
+    expect(preview.innerHTML.trim(), 'el ejemplo no corre').not.toBe('');
+    expect(card.querySelector('[data-slot="folded-code"]')).not.toBeNull();
+  }
+  expect(article.querySelectorAll('[data-slot="example-sentence"]').length).toBe(cards.length);
+  expect(article.querySelector('[data-slot="copy-markdown"]')).not.toBeNull();
+  expect(article.querySelector('[data-slot="page-pager"]')).not.toBeNull();
+  expect(article.querySelector('app-install-command')).not.toBeNull();
+  // Las páginas no escriben su HTML: si no fuera por la plantilla, no habría h1 único.
+  expect(article.querySelectorAll('h1').length).toBe(1);
+}
+
 describe('Plantilla de las páginas de componentes (doc-pages)', () => {
   it('hay páginas que comprobar', () => {
     expect(dirs.length).toBeGreaterThan(30);
@@ -277,6 +317,11 @@ describe('Plantilla de las páginas de componentes (doc-pages)', () => {
           const el = fixture.nativeElement as HTMLElement;
           const article = el.querySelector('article[data-slot="doc-page"]')!;
           expect(article).not.toBeNull();
+
+          if (page.layout === 'v2') {
+            expectPageV2(article, page);
+            return;
+          }
 
           const h2 = Array.from(article.querySelectorAll('h2[id]')).map((h) => h.id);
           expect(h2).toEqual(

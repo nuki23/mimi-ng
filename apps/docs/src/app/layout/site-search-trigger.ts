@@ -5,7 +5,7 @@
  * buscador, cuando llega. Así no cambia nada al cargar.
  */
 export const SEARCH_FIELD_CLASSES =
-  'flex h-[var(--mimi-input-h,2.5rem)] w-[220px] cursor-pointer items-center gap-2 rounded-[var(--mimi-radius)] border border-input bg-[color:var(--mimi-input-background,var(--mimi-background))] px-[var(--mimi-size-px,0.75rem)] text-[length:var(--mimi-size-text,0.875rem)] text-muted-foreground mimi-transition hover:border-[color:var(--mimi-input-hover,var(--mimi-input))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring max-lg:hidden [&_svg]:size-[var(--mimi-size-icon,1rem)] [&_svg]:shrink-0';
+  'flex whitespace-nowrap h-[var(--mimi-input-h,2.5rem)] w-[220px] cursor-pointer items-center gap-2 rounded-[var(--mimi-radius)] border border-input bg-[color:var(--mimi-input-background,var(--mimi-background))] px-[var(--mimi-size-px,0.75rem)] text-[length:var(--mimi-size-text,0.875rem)] text-muted-foreground mimi-transition hover:border-[color:var(--mimi-input-hover,var(--mimi-input))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring max-lg:hidden [&_svg]:size-[var(--mimi-size-icon,1rem)] [&_svg]:shrink-0';
 
 /** «⌘ K» en Mac y «Ctrl K» en el resto. */
 export function shortcutLabel(platform: string | undefined): string {

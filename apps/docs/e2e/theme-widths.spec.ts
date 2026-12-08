@@ -41,7 +41,10 @@ test.beforeEach(({}, testInfo) => {
 
 test('Button: borde y contorno de foco salen del tema', async ({ page }) => {
   await openDoc(page, '/docs/components/button');
-  const btn = page.locator('main app-code-preview button[mimiBtn][data-variant="outline"]').first();
+  // Button tiene la plantilla nueva (1.0-20): sus ejemplos van en app-example-card.
+  const btn = page
+    .locator('main [data-slot="example-preview"] button[mimiBtn][data-variant="outline"]')
+    .first();
   await keyboardFocus(page, btn);
   expect(await style(btn, 'border-top-width')).toBe('1px');
   expect(await style(btn, 'outline-width')).toBe('2px');

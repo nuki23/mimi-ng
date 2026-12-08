@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import type { PageResource } from './page-v2';
 
 export interface TocItem {
   id: string;
@@ -22,7 +23,8 @@ const HEADER_OFFSET = 76;
 export function readTocItems(container: ParentNode): TocItem[] {
   return Array.from(container.querySelectorAll<HTMLElement>('h2[id], h3[id]')).map((heading) => ({
     id: heading.id,
-    text: heading.textContent?.trim() ?? '',
+    // `data-toc`: el texto del índice cuando el encabezado lleva más (el número de un paso).
+    text: heading.dataset['toc'] ?? heading.textContent?.trim() ?? '',
     level: heading.tagName === 'H3' ? 3 : 2,
   }));
 }
@@ -40,6 +42,8 @@ export function readTocItems(container: ParentNode): TocItem[] {
 })
 export class DocsToc {
   readonly content = input.required<HTMLElement>();
+  /** «Recursos», debajo del índice (solo en las páginas nuevas, 1.0-20). */
+  readonly resources = input<readonly PageResource[]>([]);
 
   protected readonly items = signal<TocItem[]>([]);
   protected readonly activeId = signal<string | null>(null);
