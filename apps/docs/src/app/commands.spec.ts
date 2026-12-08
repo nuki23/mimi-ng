@@ -78,7 +78,8 @@ describe('comandos del sitio', () => {
   it('donde se habla de actualizar, describe ng g mimi con sus opciones', () => {
     const cli = fs.readFileSync(readmes[1], 'utf8');
     const install = fs.readFileSync(
-      path.join(ROOT, 'pages', 'docs', 'installation-page.html'),
+      // Desde la plantilla nueva (1.0-20), los textos de Instalación están aquí (D12).
+      path.join(ROOT, 'pages', 'docs', 'guides', 'installation.es.ts'),
       'utf8',
     );
     for (const text of [cli, install]) {

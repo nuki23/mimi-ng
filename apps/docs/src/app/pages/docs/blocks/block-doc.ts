@@ -4,6 +4,11 @@ import { CodeBlock } from '../../../code/code-block';
 import type { CodeLang } from '../../../code/highlighter.service';
 import { InstallCommand } from '../../../code/install-command';
 import { ScrollRegion } from '../../../core/scroll-region';
+import { docsNavItems } from '../../../layout/docs-nav';
+import { FoldedCode } from '../../../page-v2/folded-code';
+import { blockMarkdown } from '../../../page-v2/markdown';
+import { PageHead } from '../../../page-v2/page-head';
+import { PagePager } from '../../../page-v2/page-pager';
 import { BlockFrame, type BlockState } from './block-frame';
 import { pageInfo } from './page-code';
 
@@ -36,23 +41,46 @@ export interface BlockApiRow {
  */
 @Component({
   selector: 'app-block-doc',
-  imports: [CodeBlock, InstallCommand, BlockFrame, RouterLink, ScrollRegion],
+  imports: [
+    CodeBlock,
+    FoldedCode,
+    InstallCommand,
+    BlockFrame,
+    PageHead,
+    PagePager,
+    RouterLink,
+    ScrollRegion,
+  ],
   template: `
-    <article class="flex flex-col gap-5">
-      <p class="text-sm font-medium text-muted-foreground">Block</p>
-      <h1 class="-mt-4 text-[2.375rem] leading-[1.15] font-extrabold tracking-[-0.03em]">
-        {{ name() }}
-      </h1>
-      <p class="text-lg text-pretty text-muted-foreground">{{ description() }}</p>
+    <article
+      class="flex flex-col"
+      [class]="v2() ? 'gap-5 [&>h2]:mt-11 [&>h2]:scroll-mt-18' : 'gap-5'"
+      [attr.data-layout]="v2() ? 'v2' : null"
+    >
+      @if (v2()) {
+        <app-page-head
+          [title]="title()"
+          [id]="name()"
+          [lead]="description()"
+          [markdown]="markdown()"
+        />
+      } @else {
+        <p class="text-sm font-medium text-muted-foreground">Block</p>
+        <h1 class="-mt-4 text-[2.375rem] leading-[1.15] font-extrabold tracking-[-0.03em]">
+          {{ title() }}
+          <span
+            data-slot="page-id"
+            class="ml-2 align-baseline font-mono text-base font-normal tracking-normal text-muted-foreground"
+            >{{ name() }}</span
+          >
+        </h1>
+        <p class="text-lg text-pretty text-muted-foreground">{{ description() }}</p>
+      }
 
-      <h2 id="preview" class="mt-7 border-b pb-2.5 text-2xl font-bold tracking-[-0.02em]">
-        Vista previa
-      </h2>
+      <h2 id="preview" [class]="h2()">Vista previa</h2>
       <app-block-frame [name]="name()" [states]="states()" />
 
-      <h2 id="installation" class="mt-7 border-b pb-2.5 text-2xl font-bold tracking-[-0.02em]">
-        Instalación
-      </h2>
+      <h2 id="installation" [class]="h2()">Instalación</h2>
       <app-install-command [name]="name()" />
       @if (page(); as page) {
         <p data-slot="block-install" class="text-pretty">
@@ -166,7 +194,7 @@ export interface BlockApiRow {
         la página para los lectores de pantalla.
       </p>
 
-      <h2 id="usage" class="mt-7 border-b pb-2.5 text-2xl font-bold tracking-[-0.02em]">Uso</h2>
+      <h2 id="usage" [class]="h2()">Uso</h2>
       <ng-content />
 
       <h3 id="components" class="mt-2 text-lg font-semibold tracking-[-0.01em]">
@@ -176,7 +204,11 @@ export interface BlockApiRow {
         @for (component of components(); track component.name) {
           <li>
             <a
-              class="inline-flex rounded-full border px-3 py-1 font-mono text-[13px] hover:bg-accent"
+              [class]="
+                v2()
+                  ? 'inline-flex h-[var(--mimi-button-h,2rem)] items-center rounded-[var(--mimi-radius)] border border-input px-3 font-mono text-[0.8125rem] mimi-transition hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+                  : 'inline-flex rounded-full border px-3 py-1 font-mono text-[13px] hover:bg-accent'
+              "
               [routerLink]="component.path"
               >{{ component.name }}</a
             >
@@ -184,13 +216,19 @@ export interface BlockApiRow {
         }
       </ul>
 
-      <h2 id="code" class="mt-7 border-b pb-2.5 text-2xl font-bold tracking-[-0.02em]">Código</h2>
+      <h2 id="code" [class]="h2()">Código</h2>
       @for (file of files(); track file.name) {
         <h3 class="mt-2 font-mono text-sm font-semibold">{{ file.name }}</h3>
-        <app-code-block [code]="file.code" [lang]="file.lang" [label]="file.name" />
+        @if (v2()) {
+          <div class="overflow-hidden rounded-card border">
+            <app-folded-code [code]="file.code" [lang]="file.lang" [label]="file.name" />
+          </div>
+        } @else {
+          <app-code-block [code]="file.code" [lang]="file.lang" [label]="file.name" />
+        }
       }
 
-      <h2 id="api" class="mt-7 border-b pb-2.5 text-2xl font-bold tracking-[-0.02em]">API</h2>
+      <h2 id="api" [class]="h2()">API</h2>
       @for (table of tables(); track table.title) {
         @if (table.rows.length > 0) {
           <div
@@ -224,6 +262,9 @@ export interface BlockApiRow {
           </div>
         }
       }
+      @if (v2()) {
+        <app-page-pager class="mt-11" />
+      }
     </article>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -238,8 +279,32 @@ export class BlockDoc {
   readonly inputs = input<BlockApiRow[]>([]);
   readonly outputs = input<BlockApiRow[]>([]);
   readonly states = input<BlockState[]>([]);
+  /** La plantilla nueva (1.0-20, primera parte: solo login-01). */
+  readonly layout = input<'classic' | 'v2'>('classic');
+
+  protected readonly v2 = computed(() => this.layout() === 'v2');
+  protected readonly h2 = computed(() =>
+    this.v2()
+      ? 'text-[1.25rem] font-semibold tracking-[-0.015em]'
+      : 'mt-7 border-b pb-2.5 text-2xl font-bold tracking-[-0.02em]',
+  );
+  /** «Copiar como Markdown»: un resumen (el .md completo es la 1.0-18). */
+  protected readonly markdown = computed(() =>
+    blockMarkdown({
+      name: this.name(),
+      description: this.description(),
+      components: this.components().map((c) => c.name),
+      inputs: this.inputs(),
+      outputs: this.outputs(),
+    }),
+  );
 
   protected readonly page = computed(() => (this.kind() === 'page' ? pageInfo(this.name()) : null));
+
+  /** El nombre del Block en el menú del sitio («Inicio de sesión»; D-4); si no está, el id. */
+  protected readonly title = computed(
+    () => docsNavItems(['blocks']).find((item) => item.hint === this.name())?.title ?? this.name(),
+  );
 
   protected readonly tables = computed(() => [
     { title: 'Entrada', rows: this.inputs() },

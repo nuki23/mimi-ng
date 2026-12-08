@@ -28,12 +28,12 @@ import {
   type MimiResolvedPresentation,
   mimiResolvePresentation,
 } from '@/components/ui/utils/overlay-config';
-import { MimiSheetOverlay } from '@/components/ui/utils/sheet';
+import {
+  MIMI_SHEET_EDGE_CLASSES,
+  MIMI_SHEET_MENU_CLASSES,
+  MimiSheetOverlay,
+} from '@/components/ui/utils/sheet';
 import { cn } from '@/components/ui/utils/cn';
-
-/** En la hoja, el menú no lleva su caja: la pone la hoja. */
-const SHEET_PANEL_CLASSES =
-  'w-auto max-w-none rounded-none border-0 bg-transparent px-2 pt-0 pb-2 shadow-none [&_[role^=menuitem]]:min-h-11';
 import {
   MIMI_VIEWPORT_MARGIN,
   MimiOverlayFollow,
@@ -80,6 +80,7 @@ let nextId = 0;
       [mimiSheetSide]="mode() === 'fullscreen' ? 'full' : 'bottom'"
       [mimiSheetTitle]="sheetTitle() || ariaLabel() || triggerText()"
       [mimiSheetSize]="sized.effective()"
+      [mimiSheetClass]="sheetEdgeClasses"
       (mimiSheetClose)="close()"
     >
       @if (content(); as content) {
@@ -135,6 +136,10 @@ let nextId = 0;
     // El class y el aria-label son del panel: en el host no tendrían efecto o se heredarían.
     '[attr.class]': 'null',
     '[attr.aria-label]': 'null',
+    // `align` es un atributo HTML antiguo: el navegador lo convierte en text-align, y el panel
+    // (popover en línea) se monta dentro del elemento. Se lee la entrada y se quita el atributo,
+    // como en Popover, Select y Combobox (08/12/2026).
+    '[attr.align]': 'null',
     '[attr.data-state]': 'open() ? "open" : "closed"',
     '[attr.data-presentation]': 'open() ? mode() : null',
   },
@@ -162,7 +167,11 @@ export class MimiDropdownMenu {
   private readonly overlayConfig = inject(MIMI_OVERLAY_CONFIG);
   /** La presentación de esta apertura (se elige al abrir). */
   protected readonly mode = signal<MimiResolvedPresentation>('popover');
-  protected readonly sheetPanelClasses = computed(() => cn(this.userClass(), SHEET_PANEL_CLASSES));
+  /** En la hoja, el menú no lleva su caja (la pone la hoja) y sus ítems son como los de Select. */
+  protected readonly sheetPanelClasses = computed(() =>
+    cn(this.userClass(), MIMI_SHEET_MENU_CLASSES),
+  );
+  protected readonly sheetEdgeClasses = MIMI_SHEET_EDGE_CLASSES;
   protected readonly triggerText = computed(
     () => this.trigger()?.element.textContent?.trim() || null,
   );

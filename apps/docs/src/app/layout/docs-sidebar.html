@@ -1,14 +1,16 @@
-<nav aria-label="Documentación" class="flex flex-col gap-6">
+<!-- Menú nuevo (diseño del 08/12/2026, «Plantilla de componente»): grupos en gris, sin mayúsculas;
+     el actual en fondo muted, sin barra de color. -->
+<nav aria-label="Documentación" class="flex flex-col gap-5.5">
   @for (section of sections(); track section.title; let i = $index) {
-    <div class="flex flex-col gap-0.5" [attr.data-section]="section.title">
+    <div class="flex flex-col gap-px" [attr.data-section]="section.title">
       <!-- No es un encabezado: iban antes del h1 de la página (M5). Nombra su lista. -->
       <div
         [id]="uid + '-' + i"
-        class="px-3 pb-1.5 text-xs font-semibold tracking-[.06em] text-muted-foreground uppercase"
+        class="px-2.5 pb-1.5 text-[0.75rem] font-medium text-muted-foreground"
       >
         {{ section.title }}
       </div>
-      <ul class="flex flex-col gap-0.5" [attr.aria-labelledby]="uid + '-' + i">
+      <ul class="flex flex-col gap-px" [attr.aria-labelledby]="uid + '-' + i">
         @for (item of section.items; track item.path) {
           <li>
             @switch (item.status) {
@@ -17,28 +19,33 @@
                   [routerLink]="item.path"
                   routerLinkActive
                   ariaCurrentWhenActive="page"
-                  class="flex min-h-[34px] w-full items-center rounded-lg px-3 py-[7px] text-sm leading-[1.35] font-medium text-muted-foreground mimi-transition hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-secondary aria-[current=page]:font-semibold aria-[current=page]:text-secondary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-(--mimi-press-scale)"
+                  class="flex min-h-7.5 w-full items-center justify-between gap-2 rounded-md px-2.5 py-1 text-[0.8125rem] leading-[1.35] text-muted-foreground mimi-transition hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-muted aria-[current=page]:font-semibold aria-[current=page]:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-(--mimi-press-scale)"
                 >
                   {{ item.title }}
+                  @if (item.hint && item.hint !== item.title) {
+                    <span class="font-mono text-[0.6875rem] text-muted-foreground">{{
+                      item.hint
+                    }}</span>
+                  }
                 </a>
               }
               @case ('soon') {
                 <span
                   aria-disabled="true"
-                  class="flex min-h-[34px] items-center justify-between gap-2 px-3 text-sm text-muted-foreground opacity-55"
+                  class="flex min-h-7.5 items-center justify-between gap-2 px-2.5 text-[0.8125rem] text-muted-foreground"
                 >
-                  {{ item.title }}
+                  <span class="opacity-70">{{ item.title }}</span>
                   <span
-                    class="inline-flex h-[18px] items-center rounded-badge border px-[7px] text-[10px] font-semibold tracking-[.02em]"
+                    class="text-[0.625rem] font-semibold tracking-[.04em] text-muted-foreground uppercase"
                   >
-                    Próximamente
+                    Pronto
                   </span>
                 </span>
               }
               @default {
                 <span
                   aria-disabled="true"
-                  class="flex min-h-[34px] items-center px-3 py-[7px] text-sm leading-[1.35] text-muted-foreground opacity-55"
+                  class="flex min-h-7.5 items-center px-2.5 py-1 text-[0.8125rem] leading-[1.35] text-muted-foreground opacity-55"
                 >
                   {{ item.title }}
                 </span>

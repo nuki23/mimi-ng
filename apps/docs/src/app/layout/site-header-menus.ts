@@ -1,0 +1,183 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MimiBadge } from '@/components/ui/badge';
+import { MimiDropdownMenuImports } from '@/components/ui/dropdown-menu';
+import type { MimiSize } from '@/components/ui/utils/size';
+import { SiteSizeService } from '../core/site-size.service';
+import { SiteIconButton } from './icon-button';
+
+const SIZES: readonly MimiSize[] = ['sm', 'md', 'lg'];
+
+/** Los temas del sitio: hoy, Mimi; los otros cuatro llegan con la 1.0-21. */
+const THEMES = [
+  { id: 'mimi', name: 'Mimi', description: 'El de siempre: violeta y grises malva' },
+] as const;
+
+/**
+ * Los menús «Idioma» y «Tema» de la cabecera (diseño nuevo, 08/12/2026; D11), con el Dropdown Menu
+ * de Mimi. Van en un chunk diferido (`@defer` en `site-header.html`): Dropdown Menu trae
+ * `@angular/cdk/overlay`, `@angular/aria` y `tailwind-merge`, que no van en `main` (M.25). Mientras
+ * carga, la cabecera pinta los mismos disparadores, iguales y sin menú.
+ *
+ * - **Idioma:** Español marcado; English desactivado con «Pronto» hasta la traducción (1.0-22).
+ * - **Tema:** los temas que tiene el sitio (hoy, Mimi; los otros cuatro son la 1.0-21), el tamaño
+ *   de los componentes (`sm · md · lg`, todo el sitio) y «Crea el tuyo · Próximamente».
+ */
+@Component({
+  selector: 'app-site-header-menus',
+  imports: [MimiDropdownMenuImports, MimiBadge, SiteIconButton],
+  template: `
+    <!-- align="end" como atributo funciona desde el arreglo de Dropdown Menu del 08/12/2026. -->
+    <mimi-dropdown-menu align="end" aria-label="Idioma">
+      <!-- En el teléfono, el idioma va en el menú (mobile-nav). -->
+      <button
+        type="button"
+        appIconBtn="text"
+        mimiDropdownMenuTrigger
+        class="font-mono max-lg:hidden"
+      >
+        <!-- El nombre empieza por lo visible («ES»): 2.5.3, nombre que contiene la etiqueta. -->
+        ES<span class="sr-only">, idioma: Español</span
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <ng-template mimiDropdownMenuContent>
+        <mimi-menu-radio-group value="es" aria-label="Idioma">
+          <mimi-menu-radio-item value="es">Español</mimi-menu-radio-item>
+          <mimi-menu-radio-item value="en" disabled textValue="English">
+            <span class="flex w-full items-center gap-2">
+              English
+              <span mimiBadge variant="soft" tone="secondary" size="sm" class="ml-auto"
+                >Pronto</span
+              >
+            </span>
+          </mimi-menu-radio-item>
+        </mimi-menu-radio-group>
+      </ng-template>
+    </mimi-dropdown-menu>
+
+    <mimi-dropdown-menu align="end" aria-label="Tema" sheetTitle="Tema" class="w-[290px] p-1.5">
+      <!-- Un solo disparador: con texto desde lg; en el teléfono, el punto en un botón de 44 px. -->
+      <button
+        type="button"
+        appIconBtn="text"
+        mimiDropdownMenuTrigger
+        aria-label="Tema: Mimi"
+        class="max-lg:size-11 max-lg:px-0"
+      >
+        <span
+          aria-hidden="true"
+          class="size-4 rounded-full border border-input bg-primary lg:size-2.5"
+        ></span>
+        <span aria-hidden="true" class="max-lg:hidden">Tema: Mimi</span>
+        <svg
+          class="max-lg:hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <!-- Diseño del 08/12/2026 (docs/diseno/sitio-nuevo.md, «Cabecera»; Button.dc.html). -->
+      <ng-template mimiDropdownMenuContent>
+        <mimi-menu-radio-group value="mimi" aria-label="Tema">
+          @for (theme of themes; track theme.id) {
+            <mimi-menu-radio-item [value]="theme.id" [textValue]="theme.name" [class]="themeItem">
+              <span class="flex min-w-0 flex-1 items-center gap-2.5 text-left">
+                <!-- Las tres franjas del tema, con sus propios colores (tokens). -->
+                <span aria-hidden="true" data-slot="swatch" class="flex shrink-0">
+                  <span class="h-6 w-3.5 rounded-l-[4px] border border-border bg-background"></span>
+                  <span class="h-6 w-3.5 border-y border-border bg-primary"></span>
+                  <span class="h-6 w-3.5 rounded-r-[4px] border border-border bg-foreground"></span>
+                </span>
+                <span class="flex min-w-0 flex-1 flex-col">
+                  <span class="text-sm font-semibold">{{ theme.name }}</span>
+                  <span class="text-xs whitespace-normal text-muted-foreground">{{
+                    theme.description
+                  }}</span>
+                </span>
+                <svg
+                  data-slot="check"
+                  class="size-4 shrink-0 text-primary"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+            </mimi-menu-radio-item>
+          }
+        </mimi-menu-radio-group>
+        <mimi-menu-separator />
+        <!-- La etiqueta encima y sm · md · lg en una fila: un grupo de menuitemradio. -->
+        <mimi-menu-label class="pt-2 text-xs font-normal tracking-normal normal-case">
+          Tamaño de los componentes
+        </mimi-menu-label>
+        <mimi-menu-radio-group
+          [value]="size.size()"
+          (valueChange)="pickSize($event)"
+          aria-label="Tamaño de los componentes"
+          data-slot="size-segmented"
+          class="mx-2 mb-1.5 flex-row gap-0.5 rounded-[var(--mimi-radius)] bg-muted p-0.5"
+        >
+          @for (option of sizes; track option) {
+            <mimi-menu-radio-item [value]="option" [class]="sizeItem">{{
+              option
+            }}</mimi-menu-radio-item>
+          }
+        </mimi-menu-radio-group>
+        <mimi-menu-separator />
+        <mimi-menu-item disabled textValue="Crea el tuyo" class="min-h-11">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span class="flex w-full items-center gap-2">
+            Crea el tuyo
+            <span mimiBadge variant="outline" size="sm" class="ml-auto">Próximamente</span>
+          </span>
+        </mimi-menu-item>
+      </ng-template>
+    </mimi-dropdown-menu>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SiteHeaderMenus {
+  protected readonly size = inject(SiteSizeService);
+  protected readonly sizes = SIZES;
+  protected readonly themes = THEMES;
+  /** Fila de un tema: alta, sin el punto del radio (la marca es el check de la derecha). */
+  protected readonly themeItem =
+    'h-auto! min-h-12 py-2 [&>[data-slot=menu-mark]]:hidden [&:not([aria-checked=true])_[data-slot=check]]:invisible';
+  /** Un botón del control segmentado: el elegido, con fondo y sombra; en mono, centrado. */
+  protected readonly sizeItem =
+    'h-8 flex-1 justify-center px-0 font-mono text-[0.8125rem] text-muted-foreground [&>[data-slot=menu-mark]]:hidden [&>span]:flex-none aria-checked:bg-background aria-checked:text-foreground aria-checked:shadow-sm';
+
+  protected pickSize(value: unknown): void {
+    if (SIZES.includes(value as MimiSize)) this.size.set(value as MimiSize);
+  }
+}

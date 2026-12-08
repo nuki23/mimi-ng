@@ -9,12 +9,15 @@ export interface TextPart {
   href?: string;
 }
 
-/** `[Textarea](/docs/components/textarea)`: solo rutas internas del sitio. */
-const LINK = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+/**
+ * `[Textarea](/docs/components/textarea)`: una ruta del sitio, o una dirección `https://` (se abre
+ * en otra pestaña; desde el 08/12/2026, para las guías de la plantilla nueva).
+ */
+const LINK = /\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g;
 
 /** Los enlaces internos de un texto (`href`), para comprobarlos. */
 export function textLinks(text: string): string[] {
-  return [...text.matchAll(LINK)].map((m) => m[2]);
+  return [...text.matchAll(LINK)].map((m) => m[2]).filter((href) => href.startsWith('/'));
 }
 
 /** El texto sin la marca de los enlaces (para contar palabras). */
@@ -52,7 +55,7 @@ export function textParts(text: string): TextPart[] {
   // En una sola línea y sin espacios entre bloques: el espacio de la plantilla se pintaría
   // delante de la puntuación («`sm` , `md`»). El texto lleva sus propios espacios.
   // prettier-ignore
-  template: `@for (part of parts(); track $index) {@if (part.code) {<code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem]">{{ part.text }}</code>} @else if (part.href) {<a class="font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" [routerLink]="part.href">{{ part.text }}</a>} @else {<ng-container>{{ part.text }}</ng-container>}}`,
+  template: `@for (part of parts(); track $index) {@if (part.code) {<code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem]">{{ part.text }}</code>} @else if (part.href?.startsWith('/')) {<a class="font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" [routerLink]="part.href">{{ part.text }}</a>} @else if (part.href) {<a class="font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" [href]="part.href" target="_blank" rel="noopener noreferrer">{{ part.text }}</a>} @else {<ng-container>{{ part.text }}</ng-container>}}`,
   host: { class: 'contents' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

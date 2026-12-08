@@ -1,14 +1,21 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { HighlighterService } from '../../code/highlighter.service';
+import { INSTALLATION_ES } from './guides/installation.es';
 import { InstallationPage } from './installation-page';
 
+/**
+ * Instalación con la plantilla nueva (1.0-20): los textos están en `guides/installation.es.ts`
+ * (D12); la plantilla de guías la prueban guide-page/guide-pages.spec.ts y sus reglas.
+ */
 describe('InstallationPage', () => {
   async function setup() {
     TestBed.configureTestingModule({
       providers: [
+        provideRouter([]),
         {
           provide: HighlighterService,
-          useValue: { highlight: () => new Promise(() => undefined) },
+          useValue: { highlight: () => new Promise(() => undefined), peek: () => null },
         },
       ],
     });
@@ -18,44 +25,48 @@ describe('InstallationPage', () => {
     const commands = Array.from(el.querySelectorAll('app-code-block pre')).map((pre) =>
       pre.textContent?.trim(),
     );
-    return { el, commands };
+    return { el, commands, text: el.textContent!.replace(/\s+/g, ' ') };
+  }
+
+  /** El texto de un desplegable de «Más detalles», por su título. */
+  function details(el: HTMLElement, summary: string): string {
+    const item = Array.from(el.querySelectorAll('details')).find(
+      (d) => d.querySelector('summary')!.textContent!.trim() === summary,
+    );
+    expect(item, summary).toBeDefined();
+    return item!.textContent!.replace(/\s+/g, ' ');
   }
 
   it('actualización transaccional (02/12/2026): explica las salidas y --dry-run', async () => {
-    const { el } = await setup();
-    const item = el.querySelector('[data-test="transactional"]')!.textContent!.replace(/\s+/g, ' ');
+    const { el, text } = await setup();
+    const item = details(el, 'Si modificaste un componente');
     expect(item).toContain('no cambia nada');
     expect(item).toContain('--overwrite');
     expect(item).toContain('--partial');
-    expect(el.textContent).toContain('--dry-run');
-    expect(el.textContent).toContain('.modificado');
+    expect(text).toContain('--dry-run');
+    expect(text).toContain('.modificado');
   });
 
-  it('sigue el recorrido real de la CLI', async () => {
-    const { el } = await setup();
+  it('sigue el recorrido real de la CLI: cuatro pasos y «Más detalles»', async () => {
+    const { el, text } = await setup();
     expect(Array.from(el.querySelectorAll('h2[id]')).map((h) => h.id)).toEqual([
       'requirements',
       'install',
       'add',
       'use',
-      'files',
-      'updates',
-      'pnpm',
-      'no-styles',
+      'details',
     ]);
+    expect(INSTALLATION_ES.sections.filter((s) => s.step).map((s) => s.step)).toEqual([1, 2, 3, 4]);
     // La CLI ya está publicada en npm (tarea L.6).
-    expect(el.textContent).not.toContain('disponible pronto');
+    expect(text).not.toContain('disponible pronto');
   });
 
   it('anota el requisito de @scope como del sitio, no de la librería', async () => {
-    const fixture = TestBed.createComponent(InstallationPage);
-    await fixture.whenStable();
-    const note = (fixture.nativeElement as HTMLElement).querySelector(
-      '[data-test="site-requirement"]',
-    )!;
-    expect(note.textContent).toContain('@scope');
-    expect(note.textContent).toContain('Este sitio');
-    expect(note.textContent).toContain('no usan');
+    const { el } = await setup();
+    const note = details(el, 'Navegadores para ver este sitio');
+    expect(note).toContain('@scope');
+    expect(note).toContain('Este sitio');
+    expect(note).toContain('no usan');
   });
 
   it('muestra los comandos que existen hoy', async () => {
@@ -87,23 +98,19 @@ describe('InstallationPage', () => {
     expect(link.getAttribute('href')).toBe(
       'https://pnpm.io/settings/dependency-resolution#minimumreleaseage',
     );
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer');
   });
 
   it('explica cuándo usar la forma larga, y que sin ng add no funciona ninguna', async () => {
     const { el } = await setup();
-    const heading = el.querySelector('h3#add-long-form')!;
-    expect(heading.textContent?.trim()).toBe('Cuándo usar la forma larga');
-    const explanation = heading.nextElementSibling!.textContent!.replace(/\s+/g, ' ');
-    expect(explanation).toContain('Si Mimi no está en esa lista');
-    const block = heading.nextElementSibling!.nextElementSibling!;
-    expect(block.textContent).toContain('ng g @mimi-ng/cli:ui button');
-    const caveat = block.nextElementSibling!.textContent!.replace(/\s+/g, ' ');
-    expect(caveat).toContain('ninguna de las dos funciona');
+    const item = details(el, 'Cuándo usar la forma larga del comando');
+    expect(item).toContain('Si Mimi no está en esa lista');
+    expect(item).toContain('ng g @mimi-ng/cli:ui button');
+    expect(item).toContain('ninguna de las dos funciona');
   });
 
   it('para actualizar, solo lo que existe: ng g mimi con --overwrite, --partial y --dry-run', async () => {
-    const { el } = await setup();
-    const text = el.textContent!;
+    const { el, text } = await setup();
     for (const flag of ['--overwrite', '--partial', '--dry-run']) expect(text).toContain(flag);
     expect(el.querySelector('h3#update')).toBeNull();
     expect(text).not.toContain('mimi update');
@@ -111,9 +118,10 @@ describe('InstallationPage', () => {
   });
 
   it('explica qué modifica ng add y por qué .mimi/ va en git', async () => {
-    const { el } = await setup();
-    const files = Array.from(el.querySelectorAll('tbody td:first-child')).map((td) =>
-      td.textContent?.trim(),
+    const { el, text } = await setup();
+    const table = el.querySelector('[role="region"][aria-label="Lo que cambia"]')!;
+    const files = Array.from(table.querySelectorAll('tbody th')).map((th) =>
+      th.textContent?.trim(),
     );
     expect(files).toEqual([
       'src/styles.css',
@@ -124,7 +132,7 @@ describe('InstallationPage', () => {
       'mimi.json',
       '.mimi/',
     ]);
-    expect(el.textContent).toContain('Guarda la carpeta .mimi/ en git');
-    expect(el.textContent).toContain('ERR_PNPM_IGNORED_BUILDS');
+    expect(text).toContain('Guarda la carpeta .mimi/ en git');
+    expect(text).toContain('ERR_PNPM_IGNORED_BUILDS');
   });
 });

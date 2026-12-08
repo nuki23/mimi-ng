@@ -175,4 +175,28 @@ export const BUTTON_PAGE: DocPage = {
     dataAttributes: ['data-variant', 'data-tone', 'data-size', 'data-loading', 'data-disabled'],
   },
   tokens: 'button',
+  // Plantilla nueva (1.0-20, primera parte; diseño del 08/12/2026).
+  layout: 'v2',
+  related: [
+    {
+      name: 'Toggle Group',
+      path: '/docs/components/toggle-group',
+      text: 'Varios botones para elegir una o varias opciones.',
+    },
+    {
+      name: 'Toolbar',
+      path: '/docs/components/toolbar',
+      text: 'Una fila de botones con navegación por flechas.',
+    },
+    {
+      name: 'Dropdown Menu',
+      path: '/docs/components/dropdown-menu',
+      text: 'Un botón que abre una lista de acciones.',
+    },
+    {
+      name: 'Confirm',
+      path: '/docs/components/confirm',
+      text: 'Pide confirmación antes de una acción peligrosa.',
+    },
+  ],
 };

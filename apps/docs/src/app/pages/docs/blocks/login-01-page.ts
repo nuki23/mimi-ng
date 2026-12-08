@@ -17,6 +17,7 @@ import { pageFiles, pageInfo } from './page-code';
     <app-block-doc
       name="login-01"
       kind="page"
+      layout="v2"
       description="Inicio de sesión centrado: correo, contraseña con mostrar u ocultar, «recordarme» y botones de Google y GitHub. Listo para enchufar a tu autenticación con una salida."
       [components]="components"
       [files]="files"

@@ -23,9 +23,9 @@ describe('SelectPage', () => {
       const el = fixture.nativeElement as HTMLElement;
 
       const previews = examples(fixture);
-      // La demo y siete ejemplos (con «En el teléfono», R.34); los formularios van en las
-      // pestañas, sin ejemplos vivos.
-      expect(previews.length).toBe(8);
+      // La demo y ocho ejemplos (con «En el teléfono», R.34, y «Muchas opciones», 08/12/2026);
+      // los formularios van en las pestañas, sin ejemplos vivos.
+      expect(previews.length).toBe(9);
       for (const { example, code } of previews) {
         expect(example?.querySelector('mimi-select button[role="combobox"]')).not.toBeNull();
         expect(code).toContain("from '@/components/ui/select';");

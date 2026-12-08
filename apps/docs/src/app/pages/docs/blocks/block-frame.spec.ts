@@ -65,7 +65,8 @@ describe('BlockFrame', () => {
 
   it('el modo va en el <html> del iframe, no en el del sitio; sigue al sitio por defecto', () => {
     const theme = TestBed.inject(ThemeService);
-    theme.preference.set('light');
+    // El sitio es oscuro por defecto (08/12/2026): la prueba parte del claro elegido.
+    theme.setPreference('light');
     const { iframe, button, fixture } = create();
     // El entorno de pruebas no da documento al iframe: uno propio, como el de la vista previa.
     const frameDocument = document.implementation.createHTMLDocument('vista previa');

@@ -56,8 +56,15 @@ describe('marca del sitio (R.25)', () => {
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
   });
 
-  it('cabecera y menú móvil: el logo de cada tema, con alt «Mimi»', () => {
-    for (const file of ['src/app/layout/site-header.html', 'src/app/layout/mobile-nav.html']) {
+  it('cabecera (diseño nuevo, 08/12/2026): el símbolo, decorativo, en el enlace «Mimi, inicio»', () => {
+    const html = brandText('src/app/layout/site-header.html').replace(/\s+/g, ' ');
+    expect(html).toMatch(
+      /aria-label="Mimi, inicio"[^>]*> <!--[^>]*--> <img src="favicon\.svg" alt=""/,
+    );
+  });
+
+  it('menú móvil: el logo de cada tema, con alt «Mimi»', () => {
+    for (const file of ['src/app/layout/mobile-nav.html']) {
       const html = brandText(file).replace(/\s+/g, ' ');
       expect(html, file).toMatch(/src="mimi-logo-horizontal\.svg" alt="Mimi"[^>]*dark:hidden/);
       expect(html, file).toMatch(

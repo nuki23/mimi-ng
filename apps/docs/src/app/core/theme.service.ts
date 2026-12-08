@@ -1,4 +1,4 @@
-import { DOCUMENT, DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 
 export type ThemePreference = 'light' | 'dark';
 
@@ -6,33 +6,28 @@ export type ThemePreference = 'light' | 'dark';
 export const THEME_STORAGE_KEY = 'mimi-docs-theme';
 
 /**
- * Modo claro/oscuro del showcase. Si el usuario no eligió, sigue la preferencia del
- * sistema. La clase .dark en <html> la pone primero el script de index.html (para evitar el
- * parpadeo) y después la mantiene este servicio.
+ * Modo del sitio cuando el usuario no eligió (diseño nuevo, 08/12/2026: oscuro por defecto, sin
+ * seguir al sistema). Solo el sitio: los componentes siguen en claro por defecto. El script de
+ * index.html usa el mismo valor.
+ */
+export const SITE_DEFAULT_SCHEME: ThemePreference = 'dark';
+
+/**
+ * Modo claro/oscuro del showcase. Sin elección guardada, el del sitio (`SITE_DEFAULT_SCHEME`).
+ * La clase .dark en <html> la pone primero el script de index.html (para evitar el parpadeo) y
+ * después la mantiene este servicio.
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly window = this.document.defaultView;
-  private readonly media = this.window?.matchMedia?.('(prefers-color-scheme: dark)') ?? null;
 
-  /** Elección del usuario; null = sigue al sistema. */
+  /** Elección del usuario; null = la del sitio. */
   readonly preference = signal<ThemePreference | null>(this.readStored());
-  private readonly systemDark = signal(this.media?.matches ?? false);
 
-  readonly isDark = computed(
-    () => (this.preference() ?? (this.systemDark() ? 'dark' : 'light')) === 'dark',
-  );
+  readonly isDark = computed(() => (this.preference() ?? SITE_DEFAULT_SCHEME) === 'dark');
 
-  private readonly listenSystem = (() => {
-    const onChange = (event: MediaQueryListEvent) => {
-      this.systemDark.set(event.matches);
-      this.applyClass();
-    };
-    this.media?.addEventListener('change', onChange);
-    inject(DestroyRef).onDestroy(() => this.media?.removeEventListener('change', onChange));
-    this.applyClass();
-  })();
+  private readonly init = this.applyClass();
 
   toggle(): void {
     this.setPreference(this.isDark() ? 'light' : 'dark');
@@ -48,8 +43,9 @@ export class ThemeService {
     this.applyClass();
   }
 
-  private applyClass(): void {
+  private applyClass(): true {
     this.document.documentElement.classList.toggle('dark', this.isDark());
+    return true;
   }
 
   private readStored(): ThemePreference | null {

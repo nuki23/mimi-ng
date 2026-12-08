@@ -9,16 +9,23 @@
     />
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Aplica .dark antes de que cargue Angular para evitar el parpadeo. Misma clave que ThemeService. -->
+    <!--
+      Aplica .dark y data-size antes de que cargue Angular para evitar el parpadeo. Mismas claves y
+      valores por defecto que ThemeService (oscuro) y SiteSizeService (sm).
+    -->
     <script>
       (function () {
+        var html = document.documentElement;
+        var dark = true;
+        var size = 'sm';
         try {
           var stored = localStorage.getItem('mimi-docs-theme');
-          var dark = stored
-            ? stored === 'dark'
-            : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (dark) document.documentElement.classList.add('dark');
+          if (stored === 'light' || stored === 'dark') dark = stored === 'dark';
+          var storedSize = localStorage.getItem('mimi-docs-size');
+          if (storedSize === 'sm' || storedSize === 'md' || storedSize === 'lg') size = storedSize;
         } catch (e) {}
+        if (dark) html.classList.add('dark');
+        html.setAttribute('data-size', size);
       })();
     </script>
     <!-- Marca (R.25): copias de docs/brand/. El SVG primero; el .ico, para los navegadores sin SVG. -->

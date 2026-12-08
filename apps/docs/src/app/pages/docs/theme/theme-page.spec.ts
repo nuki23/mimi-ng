@@ -94,6 +94,7 @@ describe('ThemePage', () => {
   afterEach(() => {
     TestBed.inject(DOCUMENT).getElementById(MIMI_THEME_STYLE_ID)?.remove();
     TestBed.inject(DOCUMENT).documentElement.classList.remove('dark');
+    localStorage.removeItem('mimi-docs-theme');
   });
 
   async function setup() {
@@ -244,15 +245,19 @@ describe('ThemePage', () => {
   });
 
   it('la vista previa: oscuro solo en su contenedor, sin tocar el modo del sitio', async () => {
+    // La vista previa sigue al sitio, oscuro por defecto desde el 08/12/2026: parte del claro.
+    localStorage.setItem('mimi-docs-theme', 'light');
     const { fixture, el, doc } = await setup();
     const preview = el.querySelector<HTMLElement>('[data-slot="theme-preview"]')!;
     expect(preview.classList.contains('dark')).toBe(false);
+    // El modo del sitio (oscuro por defecto desde el 08/12/2026) no cambia.
+    const siteDark = doc.documentElement.classList.contains('dark');
     el.querySelector<HTMLButtonElement>(
       '[aria-label="Modo de la vista previa"] [mimiToggleGroupItem="dark"]',
     )!.click();
     await settle(fixture);
     expect(preview.classList.contains('dark')).toBe(true);
-    expect(doc.documentElement.classList.contains('dark')).toBe(false);
+    expect(doc.documentElement.classList.contains('dark')).toBe(siteDark);
   });
 
   it('cambia solo globales: el CSS no tiene variables de componente', async () => {

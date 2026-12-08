@@ -1,5 +1,5 @@
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
-import { DOCS_NAV } from '../src/app/layout/docs-nav';
+import { DOCS_NAV, type DocsNavKind } from '../src/app/layout/docs-nav';
 
 /**
  * Base común de las pruebas de extremo a extremo (M.18).
@@ -13,12 +13,17 @@ import { DOCS_NAV } from '../src/app/layout/docs-nav';
  */
 export const FIXED_NOW = new Date('2026-11-16T15:00:00Z');
 
-type Fixtures = { errors: string[] };
+type Fixtures = {
+  errors: string[];
+  /** Con `true`, el sitio con sus valores por defecto (oscuro y `sm`): `test.use({ siteDefaults: true })`. */
+  siteDefaults: boolean;
+};
 
 const BLOCKED_RESOURCE =
   /Failed to load resource|ERR_BLOCKED_BY_CLIENT|downloadable font|fonts\.googleapis|fonts\.gstatic/i;
 
 export const test = base.extend<Fixtures>({
+  siteDefaults: [false, { option: true }],
   errors: async ({ page }, use) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
@@ -30,22 +35,37 @@ export const test = base.extend<Fixtures>({
     });
     await use(errors);
   },
-  page: async ({ page, baseURL }, use) => {
+  page: async ({ page, baseURL, siteDefaults }, use) => {
     const origin = new URL(baseURL!).origin;
     await page.route(
       (url) => url.origin !== origin && url.protocol.startsWith('http'),
       (route) => route.abort('blockedbyclient'),
     );
     await page.clock.setFixedTime(FIXED_NOW);
+    // Diseño nuevo del sitio (08/12/2026): oscuro y `sm` por defecto. Las pruebas miden los
+    // componentes en sus valores por defecto (md) y en el modo que pide `openDoc` (claro u
+    // oscuro), así que, si la prueba no eligió otra cosa, se guardan como la elección del
+    // usuario. `siteDefaults` (abajo) lo apaga para probar los valores del sitio.
+    if (!siteDefaults) {
+      await page.addInitScript(() => {
+        try {
+          if (!localStorage.getItem('mimi-docs-size')) localStorage.setItem('mimi-docs-size', 'md');
+          const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+          localStorage.setItem('mimi-docs-theme', dark ? 'dark' : 'light');
+        } catch {
+          // about:blank y otras páginas sin localStorage.
+        }
+      });
+    }
     await use(page);
   },
 });
 
 export { expect };
 
-/** Las páginas que existen (`status: 'ready'`) de una sección del menú, por su título. */
-export function navPaths(section?: 'Primeros pasos' | 'Componentes' | 'Blocks'): string[] {
-  return DOCS_NAV.filter((s) => !section || s.title === section)
+/** Las páginas que existen (`status: 'ready'`) del menú, o de un tipo de sección. */
+export function navPaths(kind?: DocsNavKind): string[] {
+  return DOCS_NAV.filter((s) => !kind || s.kind === kind)
     .flatMap((s) => s.items)
     .filter((item) => item.status === 'ready')
     .map((item) => item.path);

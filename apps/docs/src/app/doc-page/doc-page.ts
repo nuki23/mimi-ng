@@ -12,6 +12,7 @@ import { FormsTabs } from '../code/forms-tabs';
 import { InstallCommand } from '../code/install-command';
 import { ApiTable } from './api-table';
 import { DocExampleView } from './doc-example';
+import { DocPageV2View } from './doc-page-v2';
 import { DocText } from './doc-text';
 import { validateDocPage } from './doc-page.rules';
 import {
@@ -41,6 +42,7 @@ type ExampleBlock = { kind: 'example'; example: DocExample } | { kind: 'forms'; 
     CodeBlock,
     CssVariables,
     DocExampleView,
+    DocPageV2View,
     DocText,
     FormsTabs,
     InstallCommand,

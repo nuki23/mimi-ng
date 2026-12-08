@@ -101,6 +101,34 @@ describe('MimiDropdownMenu', { timeout: 20_000 }, () => {
     document.body.innerHTML = '';
   });
 
+  it('align estático no queda como atributo HTML (el navegador lo convertiría en text-align)', async () => {
+    // 08/12/2026: con `align="end"` escrito así, Chrome alineaba a la derecha todo el menú (el
+    // panel, un popover en línea, se monta dentro del elemento). Como Popover, Select y Combobox.
+    @Component({
+      imports: [MimiDropdownMenuImports],
+      template: `<mimi-dropdown-menu align="end" [(open)]="open"
+        ><button mimiDropdownMenuTrigger>Abrir</button
+        ><ng-template mimiDropdownMenuContent
+          ><mimi-menu-item>Uno</mimi-menu-item></ng-template
+        ></mimi-dropdown-menu
+      >`,
+    })
+    class StaticAlign {
+      readonly open = signal(false);
+    }
+    const fixture = TestBed.createComponent(StaticAlign);
+    document.body.appendChild(fixture.nativeElement);
+    await settle(fixture);
+    const host = (fixture.nativeElement as HTMLElement).querySelector('mimi-dropdown-menu')!;
+    expect(host.hasAttribute('align')).toBe(false);
+    // La entrada sigue valiendo: el panel se alinea al final.
+    fixture.componentInstance.open.set(true);
+    await settle(fixture);
+    expect(document.querySelector('[role=menu]')!.getAttribute('data-align')).toBe('end');
+    fixture.componentInstance.open.set(false);
+    await settle(fixture);
+  });
+
   it('cerrado: el trigger lleva aria-haspopup="menu", aria-expanded e id, sin menú', async () => {
     const { trigger, menu } = await setup();
     expect(trigger.getAttribute('aria-haspopup')).toBe('menu');

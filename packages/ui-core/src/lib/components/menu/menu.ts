@@ -343,7 +343,7 @@ function menuSearchTerm(
       [attr.data-tone]="tone()"
       [attr.data-disabled]="disabled() ? '' : null"
     >
-      <span aria-hidden="true" [class]="iconClasses()"
+      <span aria-hidden="true" data-slot="menu-icon" [class]="iconClasses()"
         ><ng-content select="svg,[mimiMenuIcon]"
       /></span>
       <span #label [class]="labelClasses"><ng-content /></span>
@@ -399,7 +399,7 @@ export class MimiMenuItem {
       [attr.data-state]="checked() ? 'checked' : 'unchecked'"
       [attr.data-disabled]="disabled() ? '' : null"
     >
-      <span aria-hidden="true" [class]="iconClasses">
+      <span aria-hidden="true" data-slot="menu-mark" [class]="iconClasses">
         @if (checked()) {
           <svg
             viewBox="0 0 24 24"
@@ -475,7 +475,7 @@ export class MimiMenuRadioGroup {
       [attr.data-state]="checked() ? 'checked' : 'unchecked'"
       [attr.data-disabled]="disabled() ? '' : null"
     >
-      <span aria-hidden="true" [class]="iconClasses">
+      <span aria-hidden="true" data-slot="menu-mark" [class]="iconClasses">
         @if (checked()) {
           <svg viewBox="0 0 24 24" class="size-2! fill-current">
             <circle cx="12" cy="12" r="10" />
@@ -547,7 +547,9 @@ export class MimiMenuSeparator {
 @Component({
   selector: 'mimi-menu-sub-trigger',
   template: `
-    <span aria-hidden="true" [class]="iconClasses"><ng-content select="svg,[mimiMenuIcon]" /></span>
+    <span aria-hidden="true" data-slot="menu-icon" [class]="iconClasses"
+      ><ng-content select="svg,[mimiMenuIcon]"
+    /></span>
     <span #label [class]="labelClasses"><ng-content /></span>
   `,
   host: { style: 'display: contents', '[attr.class]': 'null' },

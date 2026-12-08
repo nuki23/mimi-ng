@@ -13,13 +13,40 @@ export interface GuidePage {
   lead: string;
   /** Los h2, en orden. */
   sections: readonly GuideSection[];
+  /**
+   * La plantilla nueva (1.0-20, diseño del 08/12/2026, «Plantilla de guía»): cabecera con la
+   * etiqueta del grupo, «Copiar como Markdown» y flechas; pasos numerados; anterior/siguiente.
+   */
+  layout?: 'v2';
+  /** La etiqueta de grupo de la plantilla nueva («Empezar»). */
+  group?: string;
+  /** Plantilla nueva: bloques entre la cabecera y la primera sección (un aviso). */
+  intro?: readonly GuideBlock[];
 }
 
 export interface GuideSection {
   /** Ancla del h2 (y de la TOC), en kebab-case, única en la página. */
   id: string;
   title: string;
+  /** En la plantilla nueva, el número del paso (un círculo delante del título). */
+  step?: number;
   blocks: readonly GuideBlock[];
+}
+
+/** Una tarjeta-enlace de la plantilla nueva (Introducción). */
+export interface GuideCard {
+  title: string;
+  /** Una línea, con la marca de texto. */
+  text: string;
+  /** Ruta del sitio; sin ella, la tarjeta no es un enlace. */
+  path?: string;
+}
+
+/** Un enlace en forma de botón pequeño (la lista de componentes de Introducción). */
+export interface GuideLink {
+  label: string;
+  /** Ruta del sitio; sin ella, solo el nombre (un componente sin página propia). */
+  path?: string;
 }
 
 /** Una tabla: la primera columna va en negrita si `strong`. Las celdas aceptan la marca de texto. */
@@ -40,7 +67,15 @@ export type GuideBlock =
    * Un h3 dentro de la sección, con su ancla. Sin ejemplos vivos: las guías no cargan la hoja de
    * las páginas de componentes (M.23); los ejemplos son código, y enlazan la página que los muestra.
    */
-  | { kind: 'subtitle'; id: string; title: string };
+  | { kind: 'subtitle'; id: string; title: string }
+  /** Plantilla nueva: un desplegable cerrado («Más detalles»), con bloques dentro (sin anidar). */
+  | { kind: 'details'; summary: string; blocks: readonly GuideBlock[] }
+  /** Plantilla nueva: tarjetas-enlace a otras páginas. */
+  | { kind: 'cards'; cards: readonly GuideCard[] }
+  /** Plantilla nueva: pasos cortos numerados (título y una línea). */
+  | { kind: 'steps'; steps: readonly { title: string; text: string }[] }
+  /** Plantilla nueva: enlaces en forma de botón pequeño. */
+  | { kind: 'links'; label: string; links: readonly GuideLink[] };
 
 /** Límites de la plantilla de guías (los comprueba `guide-pages.spec.ts`). */
 export const GUIDE_LIMITS = {
