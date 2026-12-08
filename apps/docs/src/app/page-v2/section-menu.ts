@@ -83,7 +83,9 @@ const KINDS: Record<'docs' | 'components' | 'blocks', readonly DocsNavKind[]> = 
       </mimi-dropdown-menu>
     }
   `,
-  host: { class: 'block lg:hidden' },
+  // Con estilos del componente y no con `block lg:hidden`: `components.css` va después del CSS
+  // global y su `.block` le ganaba a `lg:hidden` (se veía en escritorio).
+  styles: ':host { display: block } @media (width >= 64rem) { :host { display: none } }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SectionMenu {

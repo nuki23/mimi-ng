@@ -136,6 +136,14 @@ test('teléfono: «Componentes · Button» abre la lista, navega y marca la pág
   await expect(page).toHaveURL(/\/docs\/components\/badge$/);
 });
 
+test('escritorio: sin el desplegable del teléfono', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium', 'en escritorio');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openDoc(page, '/docs/components/button');
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('[data-slot="section-menu"]')).toBeHidden();
+});
+
 test('teléfono: el desplegable en una guía marca la página y pasa axe (claro y oscuro)', async ({
   page,
 }, testInfo) => {

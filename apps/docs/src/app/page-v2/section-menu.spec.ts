@@ -19,7 +19,6 @@ describe('SectionMenu (desplegable del teléfono, 08/12/2026)', () => {
     expect(trigger(el)!.textContent?.trim()).toBe('Componentes · Button');
     expect(trigger(el)!.getAttribute('aria-label')).toBe('Componentes · Button. Ir a otra página');
     expect(trigger(el)!.getAttribute('aria-haspopup')).toBe('menu');
-    expect(el.className).toContain('lg:hidden');
   });
 
   it('Blocks con su nombre y guías como «Docs»', async () => {
