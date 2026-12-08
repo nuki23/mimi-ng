@@ -1,13 +1,21 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { MimiButton } from '@/components/ui/button';
-import { MimiStepperImports } from '@/components/ui/stepper';
+import { MimiStepperImports, type MimiStepperOrientation } from '@/components/ui/stepper';
+import type { MimiSize } from '@/components/ui/utils/size';
 
+// La demo de «Uso»: `orientation` y `size` los cambian los controles de la página.
 @Component({
   selector: 'app-stepper-basic-example',
   imports: [MimiStepperImports, MimiButton],
   template: `
     <div class="flex w-full flex-col gap-4">
-      <mimi-stepper #pasos="mimiStepper" aria-label="Alta de cliente" [(value)]="step">
+      <mimi-stepper
+        #pasos="mimiStepper"
+        aria-label="Alta de cliente"
+        [orientation]="orientation()"
+        [size]="size()"
+        [(value)]="step"
+      >
         <mimi-step title="Cuenta">Elige tu correo y una contraseña.</mimi-step>
         <mimi-step title="Empresa">Nombre, NIF y dirección fiscal.</mimi-step>
         <mimi-step title="Plan">Mensual o anual; cámbialo cuando quieras.</mimi-step>
@@ -39,5 +47,8 @@ import { MimiStepperImports } from '@/components/ui/stepper';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepperBasicExample {
+  readonly orientation = input<MimiStepperOrientation>('horizontal');
+  readonly size = input<MimiSize>();
+
   protected readonly step = signal(2);
 }

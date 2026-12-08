@@ -243,6 +243,11 @@ const PLAYGROUND_PAGES = [
   'sortable-list',
   'pagination',
   'avatar',
+  // Estructura.
+  'card',
+  'accordion',
+  'tabs',
+  'stepper',
 ];
 
 for (const name of PLAYGROUND_PAGES) {

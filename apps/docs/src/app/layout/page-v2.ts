@@ -48,6 +48,12 @@ export const PAGE_V2_PATHS: ReadonlySet<string> = new Set([
     'sortable-list',
     'pagination',
     'avatar',
+    // Estructura.
+    'card',
+    'accordion',
+    'tabs',
+    'separator',
+    'stepper',
   ].map((name) => `/docs/components/${name}`),
 ]);
 

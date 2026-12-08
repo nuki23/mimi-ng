@@ -25,6 +25,8 @@ import statesSource from './examples/accordion-states.example' with { loader: 't
 
 /** La página de Accordion (tarea G4.1), con la plantilla de página. */
 export const ACCORDION_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Accordion',
   lead: 'Secciones que se abren y se cierran, una o varias a la vez, para preguntas frecuentes, ajustes o pasos largos.',
   demo: {
@@ -213,4 +215,8 @@ export const ACCORDION_PAGE: DocPage = {
     dataAttributes: ['data-state', 'data-size', 'data-multiple', 'data-disabled', 'data-indicator'],
   },
   tokens: 'accordion',
+  playground: {
+    inputs: ['indicator', 'size', 'multiple'],
+    code: '<mimi-accordion [(value)]="open"{attrs}>…</mimi-accordion>',
+  },
 };

@@ -22,6 +22,8 @@ import verticalSource from './examples/stepper-vertical.example' with { loader: 
 
 /** La página de Stepper (tarea G4.3), con la plantilla de página. */
 export const STEPPER_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Stepper',
   lead: 'Un proceso en pasos numerados, con su estado, para altas, compras o asistentes. En el teléfono, la lista pasa a vertical.',
   demo: {
@@ -189,4 +191,8 @@ export const STEPPER_PAGE: DocPage = {
     },
   ],
   tokens: 'stepper',
+  playground: {
+    inputs: ['orientation', 'size'],
+    code: '<mimi-stepper [(value)]="step"{attrs}>…</mimi-stepper>',
+  },
 };
