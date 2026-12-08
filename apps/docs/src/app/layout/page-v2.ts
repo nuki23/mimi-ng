@@ -29,6 +29,11 @@ export const PAGE_V2_PATHS: ReadonlySet<string> = new Set([
     'tags-input',
     'toggle-group',
     'form-field',
+    // Acciones y menús.
+    'toolbar',
+    'dropdown-menu',
+    'context-menu',
+    'command',
   ].map((name) => `/docs/components/${name}`),
 ]);
 

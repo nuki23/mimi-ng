@@ -55,7 +55,7 @@ describe('CommandPage', () => {
       // El diálogo empieza cerrado: su disparador está.
       expect(previews[2].example?.querySelector('mimi-command-dialog')).not.toBeNull();
       expect(previews[2].example?.querySelector('button')!.textContent).toContain('Buscar…');
-      expect(el.querySelector('#tokens')).not.toBeNull();
+      expect(el.querySelector('#customization')).not.toBeNull();
     },
     PAGE_EXAMPLES_TIMEOUT,
   );

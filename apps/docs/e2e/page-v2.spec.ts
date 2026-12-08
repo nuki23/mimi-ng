@@ -229,6 +229,9 @@ const PLAYGROUND_PAGES = [
   'file-upload',
   'tags-input',
   'toggle-group',
+  // Acciones y menús.
+  'dropdown-menu',
+  'command',
 ];
 
 for (const name of PLAYGROUND_PAGES) {
