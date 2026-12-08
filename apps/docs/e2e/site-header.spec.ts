@@ -71,6 +71,42 @@ test('menú Tema con el teclado: md cambia el tamaño de todo el sitio y se recu
   await expect(page.getByRole('button', { name: 'Tema: Mimi' })).toBeFocused();
 });
 
+test('menú Tema como el diseño: texto a la izquierda, sm · md · lg en una fila, «Crea el tuyo» desactivado', async ({
+  page,
+}) => {
+  await open(page, '/docs/components/button');
+  await page.getByRole('button', { name: 'Tema: Mimi' }).click();
+  const menu = page.getByRole('menu');
+  const mimi = menu.getByRole('menuitemradio', { name: /^Mimi/ });
+  await expect(mimi).toBeVisible();
+  await expect(mimi).toHaveAttribute('aria-checked', 'true');
+  // Las tres franjas y la descripción en muted.
+  await expect(mimi.locator('[data-slot="swatch"] > span')).toHaveCount(3);
+  await expect(mimi).toContainText('El de siempre');
+  for (const align of await menu
+    .locator('[role^="menuitem"], [role="presentation"]')
+    .evaluateAll((els) => els.map((el) => getComputedStyle(el).textAlign))) {
+    expect(['left', 'start']).toContain(align);
+  }
+  // Los tres tamaños en la misma fila.
+  const tops = await Promise.all(
+    ['sm', 'md', 'lg'].map(
+      async (name) => (await menu.getByRole('menuitemradio', { name }).boundingBox())!.y,
+    ),
+  );
+  expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(1);
+  await expect(menu.getByRole('menuitem', { name: /Crea el tuyo/ })).toHaveAttribute(
+    'aria-disabled',
+    'true',
+  );
+  await expect(menu.getByRole('menuitem', { name: /Crea el tuyo/ })).toContainText('Próximamente');
+  // Teclado: ↓ recorre las filas, Escape cierra y devuelve el foco.
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Tema: Mimi' })).toBeFocused();
+});
+
 test('menú Idioma: Español marcado y English desactivado', async ({ page }, info) => {
   test.skip(isPhone(info.project.name), 'en el teléfono el idioma va en el menú');
   await open(page, '/docs/introduction');
