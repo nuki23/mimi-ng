@@ -391,3 +391,5 @@ Del registro de la CLI (`packages/cli/src/registry.json`, el campo `type`): **45
 | Playwright (iphone) · rama           | success   |  6,6 min |
 
 El commit de este informe solo cambia este archivo; su corrida no se anota aquí.
+
+**Preset neutro con D1 (decidido por el usuario el 07/12/2026; resuelve el punto 2 de arriba):** `05c0a50`. `MIMI_THEME_NEUTRAL` pasa a `oklch(0.65 0 0)` en claro (1,44:1 → 3,23:1; hover 6,04:1) y a blanco al 35 % en oscuro (3,14:1 frente al fondo y 3,20:1 frente a la tarjeta; hover 4,32:1). Prueba nueva en `theme/contrast.spec.ts`, que falló antes (1.44:1); misma entrada del CHANGELOG. Bundle sin cambios (JS 295,66 / 94,11 kB; CSS 157,24 / 22,49 kB). `pnpm format:check`, `pnpm build` y `pnpm test` en verde (esta vez, CLI 223 de 223). **CI sobre `05c0a50`: verde** (run 47957041149, 9 min 23 s, 00:48–00:57 UTC del 08/12, los 7 checks).
