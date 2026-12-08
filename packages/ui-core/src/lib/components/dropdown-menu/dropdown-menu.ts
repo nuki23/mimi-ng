@@ -136,6 +136,10 @@ let nextId = 0;
     // El class y el aria-label son del panel: en el host no tendrían efecto o se heredarían.
     '[attr.class]': 'null',
     '[attr.aria-label]': 'null',
+    // `align` es un atributo HTML antiguo: el navegador lo convierte en text-align, y el panel
+    // (popover en línea) se monta dentro del elemento. Se lee la entrada y se quita el atributo,
+    // como en Popover, Select y Combobox (08/12/2026).
+    '[attr.align]': 'null',
     '[attr.data-state]': 'open() ? "open" : "closed"',
     '[attr.data-presentation]': 'open() ? mode() : null',
   },
