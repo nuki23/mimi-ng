@@ -74,5 +74,5 @@ export class InstallExtrasView {
   /** El nombre en el registro. */
   readonly name = input.required<string>();
   protected readonly extras = computed(() => installExtras(this.name()));
-  protected readonly code = 'rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[13px]';
+  protected readonly code = 'rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem]';
 }

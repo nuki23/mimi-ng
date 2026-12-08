@@ -1,12 +1,14 @@
 <nav aria-label="Documentación" class="flex flex-col gap-6">
-  @for (section of sections(); track section.title) {
+  @for (section of sections(); track section.title; let i = $index) {
     <div class="flex flex-col gap-0.5" [attr.data-section]="section.title">
-      <h2
+      <!-- No es un encabezado: iban antes del h1 de la página (M5). Nombra su lista. -->
+      <div
+        [id]="uid + '-' + i"
         class="px-3 pb-1.5 text-xs font-semibold tracking-[.06em] text-muted-foreground uppercase"
       >
         {{ section.title }}
-      </h2>
-      <ul class="flex flex-col gap-0.5">
+      </div>
+      <ul class="flex flex-col gap-0.5" [attr.aria-labelledby]="uid + '-' + i">
         @for (item of section.items; track item.path) {
           <li>
             @switch (item.status) {

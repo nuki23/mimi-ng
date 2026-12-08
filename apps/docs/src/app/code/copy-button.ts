@@ -3,6 +3,8 @@ import {
   Component,
   DOCUMENT,
   DestroyRef,
+  ElementRef,
+  afterNextRender,
   inject,
   input,
   signal,
@@ -33,6 +35,7 @@ export const COPIED_DURATION = 2000;
           : 'size-8 rounded-[8px] text-muted-foreground'
       "
       [attr.aria-label]="withLabel() ? null : label()"
+      [attr.aria-describedby]="describedBy()"
       (click)="copy()"
     >
       @if (copied()) {
@@ -58,8 +61,23 @@ export class CopyButton {
   readonly label = input('Copiar');
 
   protected readonly copied = signal(false);
+  /**
+   * id del encabezado de su sección (el h2 o h3 con id anterior en la página): los botones
+   * se llaman igual («Copiar código») y la descripción dice de qué sección es cada uno.
+   */
+  protected readonly describedBy = signal<string | null>(null);
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly window = inject(DOCUMENT).defaultView;
+
+  constructor() {
+    afterNextRender(() => {
+      const before = Array.from(
+        this.host.ownerDocument.querySelectorAll<HTMLElement>('h2[id], h3[id]'),
+      ).filter((h) => h.compareDocumentPosition(this.host) & Node.DOCUMENT_POSITION_FOLLOWING);
+      this.describedBy.set(before.at(-1)?.id ?? null);
+    });
+  }
   private timer: ReturnType<typeof setTimeout> | undefined;
   private readonly clearTimer = inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
 

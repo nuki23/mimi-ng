@@ -51,7 +51,9 @@
   --mimi-destructive: oklch(0.577 0.245 27.325);
   --mimi-destructive-foreground: oklch(0.985 0 0);
   --mimi-border: oklch(0.922 0.014 292);
-  --mimi-input: oklch(0.88 0.014 292);
+  /* Borde de los campos: ≥ 3:1 frente al fondo y la tarjeta (WCAG 1.4.11). Hasta la 0.9.0,
+     oklch(0.88 0.014 292), 1,38:1. */
+  --mimi-input: oklch(0.65 0.014 292);
   --mimi-input-background: oklch(1 0.007 292);
   /* Borde de un campo con el puntero encima (lo usa Pagination). */
   --mimi-input-hover: color-mix(in oklab, var(--mimi-foreground) 30%, var(--mimi-input));
@@ -546,7 +548,8 @@
   --mimi-destructive: oklch(0.704 0.191 22.216);
   --mimi-destructive-foreground: oklch(0.2 0.04 25);
   --mimi-border: oklch(1 0.007 292 / 10%);
-  --mimi-input: oklch(1 0.007 292 / 15%);
+  /* ≥ 3:1 frente al fondo y la tarjeta (WCAG 1.4.11). Hasta la 0.9.0, el 15 %: 1,57:1. */
+  --mimi-input: oklch(1 0.007 292 / 35%);
   --mimi-input-background: oklch(1 0.007 292 / 4.5%);
   /* En oscuro, el 30 % del diseño dejaba el borde casi blanco al pasar el ratón (informe del
      usuario, 12/11/2026): el 14 % sube de 15 % a ~27 % de blanco, un paso visible sin destacar. */

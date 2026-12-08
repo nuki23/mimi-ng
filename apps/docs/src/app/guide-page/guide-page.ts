@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, effect, input, isDevMode } from '@angular/core';
 import { CodeBlock } from '../code/code-block';
+import { ScrollRegion } from '../core/scroll-region';
 import { DocText } from '../doc-page/doc-text';
 import { validateGuidePage } from './guide-page.rules';
 import type { GuidePage } from './guide-page.types';
@@ -11,11 +12,11 @@ import type { GuidePage } from './guide-page.types';
  */
 @Component({
   selector: 'app-guide-page',
-  imports: [CodeBlock, DocText],
+  imports: [CodeBlock, DocText, ScrollRegion],
   template: `
     @let p = page();
     <article class="flex flex-col gap-5" data-slot="guide-page">
-      <h1 class="text-[38px] leading-[1.15] font-extrabold tracking-[-0.03em]">{{ p.name }}</h1>
+      <h1 class="text-[2.375rem] leading-[1.15] font-extrabold tracking-[-0.03em]">{{ p.name }}</h1>
       <p data-slot="lead" class="text-lg text-pretty text-muted-foreground">
         <app-doc-text [text]="p.lead" />
       </p>
@@ -62,12 +63,12 @@ import type { GuidePage } from './guide-page.types';
             @case ('table') {
               <div
                 class="overflow-x-auto rounded-card border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                tabindex="0"
+                appScrollRegion
                 role="region"
                 [attr.aria-label]="block.table.label"
               >
                 <table class="w-full text-start text-sm">
-                  <thead class="bg-muted text-[12.5px] text-muted-foreground">
+                  <thead class="bg-muted text-[0.78125rem] text-muted-foreground">
                     <tr>
                       @for (column of block.table.columns; track $index) {
                         <th scope="col" class="px-3 py-2 text-start font-semibold">{{ column }}</th>

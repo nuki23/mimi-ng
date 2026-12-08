@@ -8,6 +8,8 @@
  * nombres de nivel superior llevan el prefijo «contrast» para no chocar con los de ese archivo.
  */
 
+import { MIMI_THEME_NEUTRAL } from './neutral';
+
 type Oklab = { L: number; a: number; b: number; alpha: number };
 
 const contrastNode = (
@@ -292,6 +294,83 @@ describe('Contraste AA de los tokens (theme-base.css)', () => {
       ).toBeGreaterThanOrEqual(3);
       // El fondo suave solo, no: por eso hace falta el anillo.
       expect(ratio('var(--mimi-accent)', 'var(--mimi-popover)')).toBeLessThan(3);
+    }
+  });
+
+  // 1.0-15 (D1, aprobada por el usuario el 07/12/2026): el borde de los campos cumple WCAG 1.4.11.
+  // En reposo y en hover, ≥ 3:1 frente al fondo de la página y frente a la tarjeta (el borde con
+  // transparencia se compone sobre cada superficie); el hover se distingue del reposo; mismo tono
+  // 292 de los grises malva.
+  it('borde de los campos (1.0-15): ≥ 3:1 en reposo y en hover, claro y oscuro', () => {
+    for (const [modeName, mode] of [
+      ['claro', contrastBlock(':root')],
+      ['oscuro', new Map([...contrastBlock(':root'), ...contrastBlock('.dark')])],
+    ] as const) {
+      const r = contrastResolver(mode);
+      for (const surface of ['background', 'card'] as const) {
+        const under = r.color(`var(--mimi-${surface})`);
+        const ratio = (a: string, b: string) => {
+          const [hi, lo] = [luminance(r.color(a), under), luminance(r.color(b), under)].sort(
+            (p, q) => q - p,
+          );
+          return (hi + 0.05) / (lo + 0.05);
+        };
+        const rest = ratio('var(--mimi-input)', `var(--mimi-${surface})`);
+        const hover = ratio('var(--mimi-input-hover)', `var(--mimi-${surface})`);
+        const apart = ratio('var(--mimi-input-hover)', 'var(--mimi-input)');
+        expect(rest, `${modeName}, ${surface}: reposo ${rest.toFixed(2)}:1`).toBeGreaterThanOrEqual(
+          3,
+        );
+        expect(
+          hover,
+          `${modeName}, ${surface}: hover ${hover.toFixed(2)}:1`,
+        ).toBeGreaterThanOrEqual(3);
+        expect(apart, `${modeName}: hover/reposo ${apart.toFixed(2)}:1`).toBeGreaterThan(1.2);
+      }
+      expect(mode.get('input'), `${modeName}: tono 292`).toMatch(/\s292(\s|\))/);
+    }
+  });
+
+  // D1 también en el preset neutro (decidido por el usuario el 07/12/2026): sus colores se
+  // escriben encima de theme-base.css, así que el borde y el hover se miden con ellos.
+  it('borde de los campos del preset neutro: ≥ 3:1 en reposo y en hover, claro y oscuro', () => {
+    const kebab = (key: string) => key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+    const preset = (colors: object = {}) =>
+      Object.entries(colors).map(([k, v]) => [kebab(k), String(v)] as [string, string]);
+    for (const [modeName, mode] of [
+      ['claro', new Map([...contrastBlock(':root'), ...preset(MIMI_THEME_NEUTRAL.colors)])],
+      [
+        'oscuro',
+        new Map([
+          ...contrastBlock(':root'),
+          ...contrastBlock('.dark'),
+          ...preset(MIMI_THEME_NEUTRAL.darkColors),
+        ]),
+      ],
+    ] as const) {
+      const r = contrastResolver(mode);
+      for (const surface of ['background', 'card'] as const) {
+        const under = r.color(`var(--mimi-${surface})`);
+        const ratio = (a: string, b: string) => {
+          const [hi, lo] = [luminance(r.color(a), under), luminance(r.color(b), under)].sort(
+            (p, q) => q - p,
+          );
+          return (hi + 0.05) / (lo + 0.05);
+        };
+        const rest = ratio('var(--mimi-input)', `var(--mimi-${surface})`);
+        const hover = ratio('var(--mimi-input-hover)', `var(--mimi-${surface})`);
+        const apart = ratio('var(--mimi-input-hover)', 'var(--mimi-input)');
+        expect(rest, `${modeName}, ${surface}: reposo ${rest.toFixed(2)}:1`).toBeGreaterThanOrEqual(
+          3,
+        );
+        expect(
+          hover,
+          `${modeName}, ${surface}: hover ${hover.toFixed(2)}:1`,
+        ).toBeGreaterThanOrEqual(3);
+        expect(apart, `${modeName}: hover/reposo ${apart.toFixed(2)}:1`).toBeGreaterThan(1.2);
+      }
+      // Neutro puro, como el resto de los grises del preset.
+      expect(mode.get('input'), `${modeName}: croma 0`).toMatch(/^oklch\([\d.]+ 0 0/);
     }
   });
 });

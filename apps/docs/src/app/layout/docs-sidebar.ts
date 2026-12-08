@@ -15,4 +15,8 @@ import type { DocsNavSection } from './docs-nav';
 })
 export class DocsSidebar {
   readonly sections = input.required<DocsNavSection[]>();
+  /** Prefijo de los id de los títulos: el menú está a la vez en escritorio y en el panel móvil. */
+  protected readonly uid = `docs-nav-${nextId++}`;
 }
+
+let nextId = 0;

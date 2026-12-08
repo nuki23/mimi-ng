@@ -27,7 +27,8 @@ export const MIMI_THEME_NEUTRAL: MimiThemePreset = {
     accent: 'oklch(0.97 0 0)',
     accentForeground: 'oklch(0.205 0 0)',
     border: 'oklch(0.922 0 0)',
-    input: 'oklch(0.88 0 0)',
+    // Borde de los campos ≥ 3:1 (WCAG 1.4.11), como el tema por defecto. Hasta la 0.9.0, 0.88.
+    input: 'oklch(0.65 0 0)',
     inputBackground: 'oklch(1 0 0)',
     ring: 'oklch(0.708 0 0)',
     brandText: 'oklch(0.145 0 0)',
@@ -48,7 +49,8 @@ export const MIMI_THEME_NEUTRAL: MimiThemePreset = {
     accent: 'oklch(0.269 0 0)',
     accentForeground: 'oklch(0.985 0 0)',
     border: 'oklch(1 0 0 / 10%)',
-    input: 'oklch(1 0 0 / 15%)',
+    // ≥ 3:1 (WCAG 1.4.11). Hasta la 0.9.0, el 15 %.
+    input: 'oklch(1 0 0 / 35%)',
     inputBackground: 'oklch(1 0 0 / 4.5%)',
     ring: 'oklch(0.556 0 0)',
     brandText: 'oklch(0.985 0 0)',

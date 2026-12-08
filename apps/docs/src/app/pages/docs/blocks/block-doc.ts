@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { CodeBlock } from '../../../code/code-block';
 import type { CodeLang } from '../../../code/highlighter.service';
 import { InstallCommand } from '../../../code/install-command';
+import { ScrollRegion } from '../../../core/scroll-region';
 import { BlockFrame, type BlockState } from './block-frame';
 import { pageInfo } from './page-code';
 
@@ -35,11 +36,11 @@ export interface BlockApiRow {
  */
 @Component({
   selector: 'app-block-doc',
-  imports: [CodeBlock, InstallCommand, BlockFrame, RouterLink],
+  imports: [CodeBlock, InstallCommand, BlockFrame, RouterLink, ScrollRegion],
   template: `
     <article class="flex flex-col gap-5">
       <p class="text-sm font-medium text-muted-foreground">Block</p>
-      <h1 class="-mt-4 text-[38px] leading-[1.15] font-extrabold tracking-[-0.03em]">
+      <h1 class="-mt-4 text-[2.375rem] leading-[1.15] font-extrabold tracking-[-0.03em]">
         {{ name() }}
       </h1>
       <p class="text-lg text-pretty text-muted-foreground">{{ description() }}</p>
@@ -194,7 +195,7 @@ export interface BlockApiRow {
         @if (table.rows.length > 0) {
           <div
             class="overflow-x-auto rounded-card border"
-            tabindex="0"
+            appScrollRegion
             role="region"
             [attr.aria-label]="table.title"
           >

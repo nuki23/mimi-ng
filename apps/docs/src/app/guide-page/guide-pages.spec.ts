@@ -103,9 +103,11 @@ describe('Plantilla de las guías (guide-page)', () => {
     expect(text).toContain('prueba general con NVDA en la página de Select');
     // I2: 44 × 44 no es de todos los controles.
     expect(text).not.toContain('los controles miden 44 × 44');
-    // I3: el 3:1 de bordes no lo calcula ninguna prueba (y el de --mimi-input no llega).
+    // I3: el 3:1 de bordes en general no lo calcula ninguna prueba. Desde la 1.0-15, el del
+    // borde de los campos sí (theme/contrast.spec.ts): ya no es una limitación.
     expect(text).not.toContain('3:1 para bordes y controles');
-    expect(text).toContain('--mimi-input');
+    expect(text).toContain('3:1 para el anillo de foco y el borde de los campos');
+    expect(text).not.toContain('contrasta menos de 3:1');
   });
 
   it('Introducción enlaza todas las guías', async () => {

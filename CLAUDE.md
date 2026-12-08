@@ -141,6 +141,8 @@ Se activa solo cuando el prompt de la sesión dice «modo autónomo». Mientras 
 
 **A8. Siguen prohibidos:** push a `main`, fusionar a `main` (`gh pr merge` incluido), `--force`, publicar (npm, etiquetas, releases, despliegues), tocar los respaldos (`mimi-ng-respaldo-*`, `*.bundle`) y hacer commit de `.vscode/`. Los permisos del repo (`.claude/settings.json`) refuerzan algunas de estas reglas, pero son patrones de texto que se pueden esquivar: la regla vale aunque un comando no esté denegado. `.claude/settings.json` no se edita (está denegado); si hay que cambiarlo, lo hace el usuario.
 
+**A11. `gh`** (decidido por el usuario el 07/12/2026): está instalado y se puede usar para leer el estado de los PR y de la CI (`gh pr view`, `gh pr checks`, `gh pr list`, `gh run list`, `gh run view`, `gh run watch` con su límite de A9), siempre como `gh …` (no por su ruta completa: las reglas de `.claude/settings.json` miran el texto del comando). Abrir, fusionar o cerrar PR, publicar, borrar o cambiar el repo, y tocar secretos, workflows o la cuenta lo hace siempre el usuario.
+
 **A9. Esperas y procesos de fondo con límite de tiempo.** Ninguna espera ni proceso de fondo queda sin límite de tiempo (en este modo, tampoco los subagentes que lances: pídeselo en su prompt):
 
 - Todo bucle de espera lleva un tope (por ejemplo, 3 minutos para que un servidor arranque): `timeout 180 bash -c 'until …; do sleep 3; done'`. Si se cumple, se mata el proceso y se trata como **fallo** (no se espera más ni se vuelve a lanzar sin diagnosticar la causa). Un bucle que espera a un servidor mira también que el proceso siga vivo.

@@ -52,7 +52,7 @@ export class CodeBlock {
   /** Clases del <pre>, escritas completas para que Tailwind las detecte. */
   protected readonly preClass = computed(() => {
     const base =
-      'min-w-0 flex-1 overflow-x-auto font-mono text-[13px] text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring';
+      'min-w-0 flex-1 overflow-x-auto font-mono text-[0.8125rem] text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring';
     if (this.roomy()) return `${base} min-h-[260px] px-6 py-5 leading-[1.75]`;
     const left = this.prompt() ? '' : 'pl-5';
     const right = this.copyable() ? '' : 'pr-5';

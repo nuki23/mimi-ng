@@ -1,7 +1,7 @@
 @let p = page();
 <!-- Plantilla de página (docs/spec/plantilla-pagina.md). Orden, nombres e id fijos. -->
 <article class="flex flex-col gap-5" data-slot="doc-page">
-  <h1 class="text-[38px] leading-[1.15] font-extrabold tracking-[-0.03em]">{{ p.name }}</h1>
+  <h1 class="text-[2.375rem] leading-[1.15] font-extrabold tracking-[-0.03em]">{{ p.name }}</h1>
   <p data-slot="lead" class="text-lg text-pretty text-muted-foreground">
     <app-doc-text [text]="p.lead" />
   </p>
