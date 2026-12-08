@@ -40,7 +40,52 @@
         </svg>
       </button>
     </div>
-    <div class="flex-1 overflow-y-auto px-5 py-8">
+    <div class="flex flex-1 flex-col gap-6 overflow-y-auto px-5 py-6">
+      <!-- La navegación principal y el idioma de la cabecera (diseño nuevo, 08/12/2026). -->
+      <nav aria-label="Principal">
+        <ul class="flex flex-col gap-0.5">
+          @for (link of links; track link.section) {
+            <li>
+              <a
+                [routerLink]="link.path"
+                class="flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-medium mimi-transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {{ link.label }}
+              </a>
+            </li>
+          }
+          <li>
+            <a
+              [href]="site.githubUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-medium mimi-transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div role="group" aria-labelledby="mobile-nav-lang" class="flex flex-col gap-1">
+        <div
+          id="mobile-nav-lang"
+          class="px-3 pb-1 text-xs font-semibold tracking-[.06em] text-muted-foreground uppercase"
+        >
+          Idioma
+        </div>
+        <p class="flex min-h-11 items-center justify-between rounded-lg bg-muted px-3 text-sm">
+          Español <span class="sr-only">(actual)</span>
+          <span aria-hidden="true" class="font-bold text-brand-text">✓</span>
+        </p>
+        <p class="flex min-h-11 items-center justify-between px-3 text-sm text-muted-foreground">
+          English
+          <span
+            class="inline-flex h-[18px] items-center rounded-badge bg-muted px-2 text-[0.6875rem] font-semibold"
+          >
+            Pronto
+          </span>
+        </p>
+      </div>
       <!-- DOCS_NAV se carga al abrir el panel por primera vez y se queda (M.13). -->
       @if (sections(); as sections) {
         <app-docs-sidebar [sections]="sections" />

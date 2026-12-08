@@ -1,22 +1,51 @@
-import { Directive } from '@angular/core';
+import { Directive, computed, input } from '@angular/core';
 
 /**
- * Clases de `<button mimiBtn variant="ghost" size="icon">` con las de la cabecera (36px, radio y
- * ícono de 18px), ya fusionadas por `cn()` y escritas como literal (M.25). Así la cabecera y el
- * menú móvil no traen Button ni `tailwind-merge` al bundle inicial (`main`). La prueba
- * `icon-button.spec.ts` comprueba que siguen siendo iguales a las de Button: si cambia Button,
- * falla y hay que copiar la cadena nueva.
+ * Lo común de `<button mimiBtn variant="ghost" size="icon">`, ya fusionado por `cn()` y escrito
+ * como literal (M.25), sin el tamaño ni el radio. Así la cabecera y el menú móvil no traen Button
+ * ni `tailwind-merge` al bundle inicial (`main`).
  */
-export const SITE_ICON_BUTTON_CLASSES =
-  'relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap select-none border-[length:var(--mimi-button-border-width,var(--mimi-border-width,1px))] border-transparent font-sans leading-none font-[weight:var(--mimi-button-font-weight,500)] tracking-[var(--mimi-button-letter-spacing,normal)] [&_svg]:pointer-events-none [&_svg]:shrink-0 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-[length:var(--mimi-button-focus-ring-width,calc(var(--mimi-focus-ring-width,3px)_-_1px))] disabled:cursor-not-allowed disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:pointer-events-none aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] mimi-transition active:not-aria-busy:scale-[var(--mimi-button-press-scale,var(--mimi-press-scale))] aria-busy:disabled:cursor-progress aria-busy:disabled:opacity-85 aria-busy:aria-disabled:opacity-85 [button&]:aria-busy:cursor-progress [button&]:aria-busy:data-loading:pointer-events-auto p-0 bg-transparent text-foreground hover:not-disabled:not-aria-busy:bg-accent hover:not-disabled:not-aria-busy:text-accent-foreground size-9 rounded-[min(var(--mimi-radius),10px)] [&_svg]:size-[18px]';
+export const SITE_BUTTON_BASE =
+  'relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap select-none border-[length:var(--mimi-button-border-width,var(--mimi-border-width,1px))] border-transparent font-sans leading-none font-[weight:var(--mimi-button-font-weight,500)] tracking-[var(--mimi-button-letter-spacing,normal)] [&_svg]:pointer-events-none [&_svg]:shrink-0 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-[length:var(--mimi-button-focus-ring-width,calc(var(--mimi-focus-ring-width,3px)_-_1px))] disabled:cursor-not-allowed disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:pointer-events-none aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] mimi-transition active:not-aria-busy:scale-[var(--mimi-button-press-scale,var(--mimi-press-scale))] aria-busy:disabled:cursor-progress aria-busy:disabled:opacity-85 aria-busy:aria-disabled:opacity-85 [button&]:aria-busy:cursor-progress [button&]:aria-busy:data-loading:pointer-events-auto p-0 bg-transparent text-foreground hover:not-disabled:not-aria-busy:bg-accent hover:not-disabled:not-aria-busy:text-accent-foreground';
 
 /**
- * Botón de ícono del sitio (cabecera y menú móvil): el aspecto de `mimiBtn` fantasma de ícono sin
- * su lógica (no hay `loading` ni `disabled` en estos botones). Las clases propias de cada botón
- * (`-ml-2`, `lg:hidden`) se suman en el elemento y no chocan con estas.
+ * Clases de `<button mimiBtn variant="ghost" size="icon">` con las de la cabecera de antes (36px,
+ * radio y ícono de 18px). La prueba `icon-button.spec.ts` comprueba que siguen siendo iguales a
+ * las de Button: si cambia Button, falla y hay que copiar la cadena nueva.
+ */
+export const SITE_ICON_BUTTON_CLASSES = `${SITE_BUTTON_BASE} size-9 rounded-[min(var(--mimi-radius),10px)] [&_svg]:size-[18px]`;
+
+/**
+ * Las formas del botón del sitio (diseño nuevo, 08/12/2026):
+ * - `''` (por defecto): 36 px (el botón de cerrar del menú móvil).
+ * - `header`: ícono del tamaño del sitio (`sm · md · lg`: el alto de Button por la escala del tema).
+ * - `text`: con texto (idioma, tema), del tamaño del sitio.
+ * - `touch`: 44 px, la cabecera del teléfono.
+ */
+export type SiteButtonShape = '' | 'header' | 'text' | 'touch';
+
+const SHAPES: Record<SiteButtonShape, string> = {
+  '': 'size-9 rounded-[min(var(--mimi-radius),10px)] [&_svg]:size-[18px]',
+  header:
+    'size-[var(--mimi-button-h,2.5rem)] rounded-[min(var(--mimi-radius),10px)] [&_svg]:size-[var(--mimi-size-icon,1rem)]',
+  text: 'h-[var(--mimi-button-h,2.5rem)] gap-[var(--mimi-size-gap,0.5rem)] px-[var(--mimi-size-px,1rem)] text-[length:var(--mimi-size-text,0.875rem)] rounded-[min(var(--mimi-radius),10px)] [&_svg]:size-[var(--mimi-size-icon,1rem)]',
+  touch: 'size-11 rounded-[min(var(--mimi-radius),10px)] [&_svg]:size-5',
+};
+
+/** Las clases de cada forma, ya completas (para las pruebas y para quien no use la directiva). */
+export const siteButtonClasses = (shape: SiteButtonShape = '') =>
+  `${SITE_BUTTON_BASE} ${SHAPES[shape]}`;
+
+/**
+ * Botón del sitio (cabecera y menú móvil): el aspecto de `mimiBtn` fantasma sin su lógica (no hay
+ * `loading` ni `disabled` en estos botones). Las clases propias de cada botón (`-ml-2`,
+ * `lg:hidden`) se suman en el elemento y no chocan con estas.
  */
 @Directive({
   selector: 'button[appIconBtn], a[appIconBtn]',
-  host: { class: SITE_ICON_BUTTON_CLASSES },
+  host: { '[class]': 'classes()' },
 })
-export class SiteIconButton {}
+export class SiteIconButton {
+  readonly shape = input<SiteButtonShape>('', { alias: 'appIconBtn' });
+  protected readonly classes = computed(() => siteButtonClasses(this.shape()));
+}

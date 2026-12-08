@@ -1,124 +1,174 @@
-<header
-  class="sticky top-0 z-20 flex h-15 items-center gap-2 border-b bg-background/78 px-4 backdrop-blur-[14px] sm:gap-3 sm:px-6"
->
-  <button
-    type="button"
-    appIconBtn
-    class="-ml-2 lg:hidden"
-    aria-label="Abrir menú"
-    aria-controls="docs-mobile-nav"
-    [attr.aria-expanded]="mobileNav.isOpen()"
-    (click)="mobileNav.open()"
-  >
-    <!-- Lucide menu (ISC), en línea para que @lucide/angular no entre en el bundle inicial -->
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
+<header class="sticky top-0 z-20 border-b bg-background/78 backdrop-blur-[14px]">
+  <div class="mx-auto flex h-15 max-w-[1320px] items-center gap-2 px-3.5 sm:px-6 lg:gap-3">
+    <a
+      routerLink="/"
+      aria-label="Mimi, inicio"
+      class="flex shrink-0 items-center gap-2.5 rounded-lg p-1 mimi-transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-(--mimi-press-scale)"
     >
-      <path d="M4 5h16" />
-      <path d="M4 12h16" />
-      <path d="M4 19h16" />
-    </svg>
-  </button>
+      <!-- El símbolo de la marca (docs/brand/mimi-symbol.svg, copiado como favicon.svg). -->
+      <img src="favicon.svg" alt="" width="24" height="24" class="size-7.5 lg:size-6" />
+    </a>
+    <span
+      class="-ml-1 hidden items-center rounded-full border px-[7px] py-px font-mono text-[0.6875rem] text-muted-foreground lg:inline-flex"
+    >
+      v{{ site.version }}
+    </span>
 
-  <a
-    routerLink="/"
-    aria-label="Mimi, inicio"
-    class="-ml-1 flex shrink-0 items-center rounded-lg p-1 mimi-transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-(--mimi-press-scale)"
-  >
-    <!-- Logo (R.25): archivos de public/, copiados de docs/brand/. Uno por tema (.dark). -->
-    <img
-      src="mimi-logo-horizontal.svg"
-      alt="Mimi"
-      width="85"
-      height="36"
-      class="h-9 w-auto dark:hidden"
-    />
-    <img
-      src="mimi-logo-horizontal-dark.svg"
-      alt="Mimi"
-      width="85"
-      height="36"
-      class="hidden h-9 w-auto dark:block"
-    />
-  </a>
+    <!-- Navegación principal (5.10, D11). La sección actual en el color del texto. -->
+    <nav
+      aria-label="Principal"
+      class="hidden items-center gap-0.5 text-[0.8125rem] font-medium text-muted-foreground lg:flex"
+    >
+      @for (link of links; track link.section) {
+        <a
+          [routerLink]="link.path"
+          [attr.aria-current]="section() === link.section ? 'true' : null"
+          class="rounded-md px-2.5 py-1.5 mimi-transition hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=true]:font-semibold aria-[current=true]:text-foreground"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
 
-  <span
-    class="hidden h-[22px] items-center rounded-badge border px-2 font-mono text-xs text-muted-foreground min-[360px]:inline-flex"
-  >
-    v{{ site.version }}
-  </span>
+    <div class="flex-1"></div>
 
-  <div class="flex-1"></div>
+    <!-- Idioma y Tema (Dropdown Menu de Mimi), en diferido: no van en main (M.25). -->
+    @defer (on idle; on interaction) {
+      <app-site-header-menus />
+    } @placeholder {
+      <span class="contents">
+        <button
+          type="button"
+          appIconBtn="text"
+          aria-haspopup="menu"
+          class="font-mono max-lg:hidden"
+        >
+          ES<span class="sr-only">, idioma: Español</span
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          appIconBtn="text"
+          aria-label="Tema: Mimi"
+          aria-haspopup="menu"
+          class="max-lg:size-11 max-lg:px-0"
+        >
+          <span
+            aria-hidden="true"
+            class="size-4 rounded-full border border-input bg-primary lg:size-2.5"
+          ></span>
+          <span aria-hidden="true" class="max-lg:hidden">Tema: Mimi</span>
+          <svg
+            class="max-lg:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </span>
+    }
 
-  <a
-    [href]="site.githubUrl"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Repositorio de Mimi en GitHub"
-    appIconBtn
-  >
-    <!-- Octicon mark-github (MIT, © GitHub). Lucide ya no incluye logos de marcas. -->
-    <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-      <path
-        d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
-      />
-    </svg>
-  </a>
+    <button
+      type="button"
+      appIconBtn="header"
+      class="max-lg:size-11 max-lg:[&_svg]:size-5"
+      [attr.aria-label]="theme.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+      (click)="theme.toggle()"
+    >
+      @if (theme.isDark()) {
+        <!-- Lucide sun (ISC), en línea para que @lucide/angular no entre en el bundle inicial -->
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+      } @else {
+        <!-- Lucide moon (ISC), en línea para que @lucide/angular no entre en el bundle inicial -->
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+          />
+        </svg>
+      }
+    </button>
 
-  <button
-    type="button"
-    appIconBtn
-    [attr.aria-label]="theme.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
-    (click)="theme.toggle()"
-  >
-    @if (theme.isDark()) {
-      <!-- Lucide sun (ISC), en línea para que @lucide/angular no entre en el bundle inicial -->
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2" />
-        <path d="M12 20v2" />
-        <path d="m4.93 4.93 1.41 1.41" />
-        <path d="m17.66 17.66 1.41 1.41" />
-        <path d="M2 12h2" />
-        <path d="M20 12h2" />
-        <path d="m6.34 17.66-1.41 1.41" />
-        <path d="m19.07 4.93-1.41 1.41" />
-      </svg>
-    } @else {
-      <!-- Lucide moon (ISC), en línea para que @lucide/angular no entre en el bundle inicial -->
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
+    <a
+      [href]="site.githubUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Repositorio de Mimi en GitHub"
+      appIconBtn="header"
+      class="max-lg:hidden"
+    >
+      <!-- Octicon mark-github (MIT, © GitHub). Lucide ya no incluye logos de marcas. -->
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path
-          d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+          d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
         />
       </svg>
-    }
-  </button>
+    </a>
+
+    <button
+      type="button"
+      appIconBtn="touch"
+      class="-mr-1.5 lg:hidden"
+      aria-label="Abrir menú"
+      aria-controls="docs-mobile-nav"
+      [attr.aria-expanded]="mobileNav.isOpen()"
+      (click)="mobileNav.open()"
+    >
+      <!-- Lucide menu (ISC), en línea para que @lucide/angular no entre en el bundle inicial -->
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 5h16" />
+        <path d="M4 12h16" />
+        <path d="M4 19h16" />
+      </svg>
+    </button>
+  </div>
 </header>

@@ -11,12 +11,14 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
+import { SITE } from '../site';
 import type { DocsNavSection } from './docs-nav';
 import { DocsSidebar } from './docs-sidebar';
 import { SiteIconButton } from './icon-button';
 import { MobileNavService } from './mobile-nav.service';
+import { SITE_SECTIONS } from './site-sections';
 
 /**
  * Panel de navegación para pantallas menores a lg. Es un <dialog> modal nativo: el resto de
@@ -28,12 +30,15 @@ import { MobileNavService } from './mobile-nav.service';
  */
 @Component({
   selector: 'app-mobile-nav',
-  imports: [DocsSidebar, SiteIconButton],
+  imports: [DocsSidebar, SiteIconButton, RouterLink],
   templateUrl: './mobile-nav.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MobileNav {
   protected readonly nav = inject(MobileNavService);
+  /** La navegación principal de la cabecera (Docs · Componentes · Blocks) y GitHub. */
+  protected readonly links = SITE_SECTIONS;
+  protected readonly site = SITE;
   private readonly document = inject(DOCUMENT);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
