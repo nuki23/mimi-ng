@@ -27,6 +27,9 @@ import statesSource from './examples/select-states.example' with { loader: 'text
 // @ts-expect-error
 import phoneSource from './examples/select-phone.example' with { loader: 'text' };
 import { SelectPhoneExample } from './examples/select-phone.example';
+// @ts-expect-error
+import longListSource from './examples/select-long-list.example' with { loader: 'text' };
+import { SelectLongListExample } from './examples/select-long-list.example';
 
 /** La página de Select (tarea G1.5), con la plantilla de página (DP.0, piloto). */
 export const SELECT_PAGE: DocPage = {
@@ -104,6 +107,14 @@ export const SELECT_PAGE: DocPage = {
           'Debajo de 640 px se abre en una hoja inferior con la lista; `presentation="sheet"` la pide aquí y `"popover"` la evita.',
         component: SelectPhoneExample,
         source: phoneSource as string,
+      },
+      {
+        id: 'long-list',
+        title: 'Muchas opciones',
+        sentence:
+          'La lista se desplaza por dentro y abre en la opción elegida; en la hoja, el título y el buscador quedan fijos arriba.',
+        component: SelectLongListExample,
+        source: longListSource as string,
       },
     ],
     custom: [
