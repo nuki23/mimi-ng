@@ -1,0 +1,120 @@
+import { ApplicationRef } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { HighlighterService } from '../code/highlighter.service';
+import { BADGE_PAGE } from '../pages/docs/components/badge/badge.page';
+import { BUTTON_PAGE } from '../pages/docs/components/button/button.page';
+import { INPUT_PAGE } from '../pages/docs/components/input/input.page';
+import { SWITCH_PAGE } from '../pages/docs/components/switch/switch.page';
+import { ExampleCard } from './example-card';
+import { playgroundCode, playgroundControls, playgroundInitial } from './playground';
+
+const HIGHLIGHTER = {
+  provide: HighlighterService,
+  useValue: { highlight: () => new Promise(() => undefined), peek: () => null },
+};
+
+describe('Controles de «Uso» (D-3)', () => {
+  it('lee las opciones, el valor inicial y los booleanos de la API de Button', () => {
+    const controls = playgroundControls(BUTTON_PAGE.playground, BUTTON_PAGE.api.inputs);
+    expect(controls.map((c) => [c.kind, c.name])).toEqual([
+      ['options', 'variant'],
+      ['options', 'tone'],
+      ['options', 'size'],
+      ['boolean', 'disabled'],
+      ['boolean', 'loading'],
+    ]);
+    const [variant, tone, size] = controls;
+    expect(variant).toMatchObject({
+      options: ['solid', 'soft', 'outline', 'ghost', 'link'],
+      initial: 'solid',
+      label: 'Variante',
+    });
+    // «tono natural» no es un literal: sin valor inicial.
+    expect(tone).toMatchObject({ initial: null });
+    expect(tone.kind === 'options' && tone.options.length).toBe(6);
+    // `options` de la página: sin `icon`.
+    // «'md' (o el del contenedor con mimiSize)»: hereda el tamaño del sitio, sin valor inicial.
+    expect(size).toMatchObject({ options: ['sm', 'md', 'lg'], initial: null });
+  });
+
+  it('el código escribe solo lo que no es el valor por defecto de la API', () => {
+    const playground = BUTTON_PAGE.playground!;
+    const controls = playgroundControls(playground, BUTTON_PAGE.api.inputs);
+    const initial = playgroundInitial(controls, playground);
+    expect(playgroundCode(playground, controls, initial)).toBe('<button mimiBtn>Guardar</button>');
+    expect(
+      playgroundCode(playground, controls, {
+        ...initial,
+        variant: 'soft',
+        tone: 'danger',
+        disabled: true,
+      }),
+    ).toBe('<button mimiBtn variant="soft" tone="danger" disabled>Guardar</button>');
+  });
+
+  it('`values` abre la demo con otro valor y el código lo escribe (Badge en soft)', () => {
+    const playground = BADGE_PAGE.playground!;
+    const controls = playgroundControls(playground, BADGE_PAGE.api.inputs);
+    const initial = playgroundInitial(controls, playground);
+    expect(initial['variant']).toBe('soft');
+    expect(playgroundCode(playground, controls, initial)).toContain('variant="soft"');
+  });
+
+  it('una entrada que no está en la API (el disabled nativo de Input) se describe en la página', () => {
+    const controls = playgroundControls(INPUT_PAGE.playground, INPUT_PAGE.api.inputs);
+    expect(controls.map((c) => c.name)).toEqual(['size', 'disabled']);
+    expect(playgroundControls(SWITCH_PAGE.playground, SWITCH_PAGE.api.inputs).length).toBe(2);
+  });
+
+  describe('en la tarjeta de «Uso»', () => {
+    async function render(withPlayground = true): Promise<HTMLElement> {
+      TestBed.configureTestingModule({ providers: [HIGHLIGHTER] });
+      const fixture = TestBed.createComponent(ExampleCard);
+      fixture.componentRef.setInput('example', BUTTON_PAGE.demo);
+      if (withPlayground) {
+        fixture.componentRef.setInput('playground', BUTTON_PAGE.playground);
+        fixture.componentRef.setInput('api', BUTTON_PAGE.api.inputs);
+      }
+      await fixture.whenStable();
+      return fixture.nativeElement as HTMLElement;
+    }
+
+    it('«Opciones del ejemplo» abre el panel; elegir una opción cambia la demo y el código', async () => {
+      const el = await render();
+      const toggle = el.querySelector<HTMLButtonElement>('[data-slot="playground-toggle"]')!;
+      expect(toggle.getAttribute('aria-label')).toBe('Opciones del ejemplo');
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+      const panel = el.querySelector(`#${toggle.getAttribute('aria-controls')}`)!;
+      expect(panel.hasAttribute('hidden')).toBe(true);
+
+      toggle.click();
+      await TestBed.inject(ApplicationRef).whenStable();
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
+      expect(panel.hasAttribute('hidden')).toBe(false);
+      const group = panel.querySelector('[data-control="variant"]')!;
+      expect(group.getAttribute('role')).toBe('radiogroup');
+      expect(document.getElementById(group.getAttribute('aria-labelledby')!)).not.toBeNull();
+
+      const demo = el.querySelector('app-button-demo-example button')!;
+      expect(demo.getAttribute('data-variant')).toBe('solid');
+      Array.from(group.querySelectorAll<HTMLButtonElement>('button'))
+        .find((b) => b.textContent!.trim() === 'soft')!
+        .click();
+      await TestBed.inject(ApplicationRef).whenStable();
+      expect(demo.getAttribute('data-variant')).toBe('soft');
+      expect(el.querySelector('[data-slot="folded-code"] pre')!.textContent).toContain(
+        '<button mimiBtn variant="soft">Guardar</button>',
+      );
+
+      panel.querySelector<HTMLElement>('[data-control="disabled"] [role="switch"]')!.click();
+      await TestBed.inject(ApplicationRef).whenStable();
+      expect((demo as HTMLButtonElement).disabled).toBe(true);
+    });
+
+    it('sin controles, no hay botón', async () => {
+      const el = await render(false);
+      expect(el.querySelector('[data-slot="playground-toggle"]')).toBeNull();
+      expect(el.querySelector('[data-slot="folded-code"] pre')!.textContent).toContain('mimiBtn');
+    });
+  });
+});

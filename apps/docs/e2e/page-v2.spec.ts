@@ -166,6 +166,66 @@ test('teléfono: el desplegable en una guía marca la página y pasa axe (claro 
   }
 });
 
+test('Opciones del ejemplo: el teclado abre el panel, elige y la demo cambia en vivo', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/components/button');
+  const toggle = page.getByRole('button', { name: 'Opciones del ejemplo' });
+  // 32 px, arriba a la derecha de la vista previa.
+  const box = (await toggle.boundingBox())!;
+  const preview = (await page.locator('[data-slot="example-preview"]').first().boundingBox())!;
+  expect(Math.round(box.width)).toBe(32);
+  expect(preview.x + preview.width - (box.x + box.width)).toBeCloseTo(12, 0);
+  expect(box.y - preview.y).toBeCloseTo(12, 0);
+
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  const variant = page.getByRole('radiogroup', { name: 'Variante' });
+  await expect(variant).toBeVisible();
+  // Tab entra en el primer grupo, en la opción elegida; las flechas eligen.
+  await page.keyboard.press('Tab');
+  await expect(variant.getByRole('radio', { name: 'solid' })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(variant.getByRole('radio', { name: 'soft' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
+  const demo = page.locator('app-button-demo-example button');
+  await expect(demo).toHaveAttribute('data-variant', 'soft');
+  await expect(page.locator('[data-slot="folded-code"] pre').first()).toContainText(
+    '<button mimiBtn variant="soft">Guardar</button>',
+  );
+  // Los booleanos, con Switch: Espacio.
+  await page.getByRole('switch', { name: 'Desactivado' }).focus();
+  await page.keyboard.press('Space');
+  await expect(demo).toBeDisabled();
+  // Cerrar devuelve el foco al botón (es el mismo botón).
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(variant).toBeHidden();
+});
+
+/** Las páginas con controles en «Uso» (D-3). */
+const PLAYGROUND_PAGES = ['button', 'badge', 'input', 'switch'];
+
+for (const name of PLAYGROUND_PAGES) {
+  test(`Opciones del ejemplo: ${name}, axe sin violaciones con el panel abierto (claro y oscuro)`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name === 'firefox', 'axe corre en chromium y android');
+    const { describeViolations, runAxe } = await import('./axe');
+    for (const scheme of ['light', 'dark'] as const) {
+      await openDoc(page, `/docs/components/${name}`, scheme);
+      await page.getByRole('button', { name: 'Opciones del ejemplo' }).click();
+      await expect(page.locator('[data-slot="playground"]')).toBeVisible();
+      const violations = await runAxe(page, '[data-slot="example"]');
+      expect(violations, `${name} (${scheme}): ${describeViolations(violations)}`).toEqual([]);
+    }
+  });
+}
+
 for (const path of PAGES) {
   test(`${path}: a 390 px no se desborda a lo ancho`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });

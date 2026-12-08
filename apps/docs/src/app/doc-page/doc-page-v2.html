@@ -10,7 +10,12 @@
       <p data-slot="example-sentence" class="text-[0.875rem] text-pretty text-muted-foreground">
         <app-doc-text [text]="p.demo.sentence" />
       </p>
-      <app-example-card [example]="p.demo" [large]="true" />
+      <app-example-card
+        [example]="p.demo"
+        [large]="true"
+        [playground]="p.playground"
+        [api]="p.api.inputs"
+      />
     </section>
 
     <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="installation">
@@ -22,6 +27,23 @@
         <p data-slot="usage-note" class="text-[0.875rem] text-pretty">
           <app-doc-text [text]="p.usage.note" />
         </p>
+      }
+      @if (p.usage.more; as more) {
+        <app-more [summary]="more.summary" data-slot="usage-more">
+          @if (more.ordered) {
+            <ol class="flex list-decimal flex-col gap-1.5 ps-5">
+              @for (item of more.items; track $index) {
+                <li><app-doc-text [text]="item" /></li>
+              }
+            </ol>
+          } @else {
+            <ul class="flex list-disc flex-col gap-1.5 ps-5">
+              @for (item of more.items; track $index) {
+                <li><app-doc-text [text]="item" /></li>
+              }
+            </ul>
+          }
+        </app-more>
       }
     </section>
 

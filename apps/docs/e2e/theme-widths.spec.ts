@@ -55,7 +55,9 @@ test('Button: borde y contorno de foco salen del tema', async ({ page }) => {
 
 test('Input: borde, anillo de foco y sombra de los campos salen del tema', async ({ page }) => {
   await openDoc(page, '/docs/components/input');
-  const input = page.locator('main app-code-preview input[mimiInput]').first();
+  const input = page
+    .locator('main :is(app-code-preview, [data-slot="example-preview"]) input[mimiInput]')
+    .first();
   expect(await style(input, 'border-top-width')).toBe('1px');
   // Sin foco, sin sombra visible.
   expect(await style(input, 'box-shadow')).not.toMatch(/\d+px \d+px \d+px [1-9]|0px [1-9]px/);
@@ -70,11 +72,19 @@ test('Input: borde, anillo de foco y sombra de los campos salen del tema', async
 
 test('Card, Badge y Tabs: el borde sale del tema', async ({ page }) => {
   const cases: [path: string, selector: string, prop: string][] = [
-    ['/docs/components/card', 'main app-code-preview [mimiCard]', 'border-top-width'],
-    ['/docs/components/badge', 'main app-code-preview span[mimiBadge]', 'border-top-width'],
+    [
+      '/docs/components/card',
+      'main :is(app-code-preview, [data-slot="example-preview"]) [mimiCard]',
+      'border-top-width',
+    ],
+    [
+      '/docs/components/badge',
+      'main :is(app-code-preview, [data-slot="example-preview"]) span[mimiBadge]',
+      'border-top-width',
+    ],
     [
       '/docs/components/tabs',
-      'main app-code-preview mimi-tabs [class*="border-b-[length:"]',
+      'main :is(app-code-preview, [data-slot="example-preview"]) mimi-tabs [class*="border-b-[length:"]',
       'border-bottom-width',
     ],
   ];
@@ -89,7 +99,11 @@ test('Card, Badge y Tabs: el borde sale del tema', async ({ page }) => {
 
 test('Tabs: el contorno de foco de la pestaña sale del tema', async ({ page }) => {
   await openDoc(page, '/docs/components/tabs');
-  const tab = page.locator('main app-code-preview [role="tab"][aria-selected="true"]').first();
+  const tab = page
+    .locator(
+      'main :is(app-code-preview, [data-slot="example-preview"]) [role="tab"][aria-selected="true"]',
+    )
+    .first();
   await keyboardFocus(page, tab);
   expect(await style(tab, 'outline-width')).toBe('2px');
   await setTheme(page);
@@ -98,7 +112,10 @@ test('Tabs: el contorno de foco de la pestaña sale del tema', async ({ page }) 
 
 test('Select abierto: el borde del panel sale del tema', async ({ page }) => {
   await openDoc(page, '/docs/components/select');
-  await page.locator('main app-code-preview [role="combobox"]').first().click();
+  await page
+    .locator('main :is(app-code-preview, [data-slot="example-preview"]) [role="combobox"]')
+    .first()
+    .click();
   const panel = page
     .locator('.cdk-overlay-pane [class*="border-[length:var(--mimi-border-width"]')
     .first();

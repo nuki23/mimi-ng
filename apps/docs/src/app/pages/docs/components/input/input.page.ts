@@ -138,4 +138,10 @@ export const INPUT_PAGE: DocPage = {
     dataAttributes: ['data-size', 'data-invalid', 'data-disabled'],
   },
   tokens: 'input',
+  layout: 'v2',
+  playground: {
+    // `disabled` es el atributo nativo del <input>: no está en la API de Mimi.
+    inputs: ['size', { name: 'disabled', type: 'boolean', default: 'false' }],
+    code: '<input mimiInput id="email" type="email"{attrs} />',
+  },
 };

@@ -8,6 +8,9 @@ export const PAGE_V2_PATHS: ReadonlySet<string> = new Set([
   '/docs/introduction',
   '/docs/installation',
   '/docs/components/button',
+  '/docs/components/badge',
+  '/docs/components/input',
+  '/docs/components/switch',
   '/docs/blocks/login-01',
 ]);
 

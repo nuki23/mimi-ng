@@ -1,4 +1,5 @@
-import type { Type } from '@angular/core';
+import { reflectComponentType, type Type } from '@angular/core';
+import { validatePlayground } from '../page-v2/playground';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { PAGE_EXAMPLES_TIMEOUT, settle } from '../code/code-preview.testing';
@@ -284,6 +285,14 @@ describe('Plantilla de las páginas de componentes (doc-pages)', () => {
           docFs.existsSync(`${UI_DIR}${dir}/${dir}-texts.ts`) ||
           /provideMimi\w+Text\(/.test(read(`${base}-page.ts`));
         if (hasTexts) expect(page.texts?.length, 'falta «texts»').toBeGreaterThan(0);
+      });
+
+      it('los controles de «Uso» salen de la API y la demo tiene sus entradas', () => {
+        if (!page.playground) return;
+        const demoInputs = (reflectComponentType(page.demo.component)?.inputs ?? []).map(
+          (i) => i.templateName,
+        );
+        expect(validatePlayground(page.playground, page.api.inputs, demoInputs)).toEqual([]);
       });
 
       it('los enlaces internos van a páginas que existen', () => {

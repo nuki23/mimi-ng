@@ -59,6 +59,19 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
     });
   });
 
+  describe('FoldedCode corto', () => {
+    it('tres líneas o menos no se pliegan: sin «Ver código» y con «Copiar»', async () => {
+      TestBed.configureTestingModule({ providers: [HIGHLIGHTER] });
+      const fixture = TestBed.createComponent(FoldedCode);
+      fixture.componentRef.setInput('code', '<button mimiBtn>Guardar</button>');
+      await fixture.whenStable();
+      const el = fixture.nativeElement as HTMLElement;
+      expect(el.querySelector('[data-slot="fade"]')).toBeNull();
+      expect(el.querySelector('button[aria-expanded]')).toBeNull();
+      expect(el.querySelector('app-copy-button')).not.toBeNull();
+    });
+  });
+
   describe('PageHead y PagePager', () => {
     let writeText: ReturnType<typeof vi.fn>;
     beforeEach(() => {
@@ -204,7 +217,7 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
       expect(isPageV2('/en/docs/installation?x=1')).toBe(true);
       expect(isPageV2('/docs/blocks/login-01')).toBe(true);
       expect(isPageV2('/docs/introduction')).toBe(true);
-      expect(isPageV2('/docs/components/input')).toBe(false);
+      expect(isPageV2('/docs/components/tabs')).toBe(false);
       expect(isPageV2('/docs/blocks/login-02')).toBe(false);
     });
 

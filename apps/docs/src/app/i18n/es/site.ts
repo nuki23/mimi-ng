@@ -25,6 +25,32 @@ export const SITE_TEXT_ES = {
     /** El nombre del botón: «Componentes · Button. Ir a otra página». */
     label: (section: string, page: string) => `${section} · ${page}. Ir a otra página`,
   },
+  /** Los controles de «Uso» (D-3): el botón, el grupo de los booleanos y el nombre de cada entrada. */
+  playground: {
+    toggle: 'Opciones del ejemplo',
+    panel: 'Opciones del ejemplo',
+    state: 'Estado',
+    labels: {
+      variant: 'Variante',
+      tone: 'Tono',
+      size: 'Tamaño',
+      orientation: 'Orientación',
+      side: 'Lado',
+      align: 'Alineación',
+      type: 'Tipo',
+      disabled: 'Desactivado',
+      loading: 'Cargando',
+      readonly: 'Solo lectura',
+      invalid: 'Inválido',
+      multiple: 'Varios',
+      required: 'Obligatorio',
+      checked: 'Activado',
+      indeterminate: 'Indeterminado',
+      showError: 'Mostrar el error',
+      clearable: 'Con borrar',
+      searchable: 'Con búsqueda',
+    } as Readonly<Record<string, string>>,
+  },
   sections: {
     usage: 'Uso',
     installation: 'Instalación',

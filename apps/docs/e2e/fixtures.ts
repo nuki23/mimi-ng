@@ -83,9 +83,14 @@ export async function openDoc(page: Page, path: string, scheme: 'light' | 'dark'
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
 }
 
-/** La vista previa de un ejemplo de la plantilla, por el id de su encabezado (`h3#id`). */
+/**
+ * La vista previa de un ejemplo de la plantilla, por el id de su encabezado (`h3#id`). En la
+ * plantilla nueva (1.0-20), el h3 va en un div y la tarjeta es la hermana siguiente de ese div.
+ */
 export function example(page: Page, id: string): Locator {
-  return page.locator(`[id="${id}"] + app-doc-example app-code-preview`);
+  return page.locator(
+    `[id="${id}"] + app-doc-example app-code-preview, div:has(> div > [id="${id}"]) > app-example-card [data-slot="example-preview"]`,
+  );
 }
 
 export const isPhone = (projectName: string) =>

@@ -1,19 +1,33 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { MimiButton } from '@/components/ui/button';
+import type { MimiButtonSize, MimiButtonTone, MimiButtonVariant } from '@/components/ui/button';
 
+// La demo de «Uso»: las entradas las cambian los controles de la página (Opciones del ejemplo).
 @Component({
   selector: 'app-button-demo-example',
   imports: [MimiButton],
   template: `
-    <div class="flex flex-wrap items-center justify-center gap-3">
-      <button mimiBtn variant="outline">Cancelar</button>
-      <button mimiBtn variant="soft" tone="danger">Eliminar</button>
-      <button mimiBtn [loading]="saving()" (click)="save()">Guardar</button>
-    </div>
+    <button
+      mimiBtn
+      [variant]="variant()"
+      [tone]="tone()"
+      [size]="size()"
+      [disabled]="disabled()"
+      [loading]="loading() || saving()"
+      (click)="save()"
+    >
+      Guardar
+    </button>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonDemoExample {
+  readonly variant = input<MimiButtonVariant>('solid');
+  readonly tone = input<MimiButtonTone>();
+  readonly size = input<MimiButtonSize>();
+  readonly disabled = input(false);
+  readonly loading = input(false);
+
   protected readonly saving = signal(false);
 
   protected save(): void {

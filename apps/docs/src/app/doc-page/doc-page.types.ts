@@ -202,6 +202,33 @@ export interface DocPage {
   layout?: 'v2';
   /** «Componentes relacionados» de la plantilla nueva: tarjetas a otras páginas. */
   related?: readonly DocRelated[];
+  /**
+   * Los controles de «Uso» (D-3, decidido por el usuario el 08/12/2026): el botón «Opciones del
+   * ejemplo» y el panel. La demo recibe los valores como entradas (las declara con los mismos
+   * nombres) y el código de «Uso» pasa a ser `code` con los atributos elegidos.
+   */
+  playground?: DocPlayground;
+}
+
+/**
+ * Una entrada que controla el panel de «Uso». Con un nombre, sale de `api.inputs`: sus opciones,
+ * del tipo (`'a' | 'b'` o `boolean`), y el valor inicial, del primer literal de `default`. Con un
+ * objeto, se describe aquí (por ejemplo, el `disabled` nativo de Input, que no está en la API).
+ */
+export type DocPlaygroundInput = string | Pick<ApiRow, 'name' | 'type' | 'default'>;
+
+export interface DocPlayground {
+  /** Las entradas que se controlan, en orden: las de opciones primero, los booleanos en «Estado». */
+  inputs: readonly DocPlaygroundInput[];
+  /** Las opciones de una entrada, si no son todas las del tipo (Button, sin `icon`). */
+  options?: Readonly<Record<string, readonly string[]>>;
+  /**
+   * Los valores con los que abre la demo, si no son los de la API (Badge abre en `soft`). El
+   * código sigue escribiendo todo lo que no es el valor por defecto de la API.
+   */
+  values?: Readonly<Record<string, string | boolean>>;
+  /** El código de la demo, con `{attrs}` donde van los atributos elegidos. */
+  code: string;
 }
 
 /** Una tarjeta de «Componentes relacionados». */
