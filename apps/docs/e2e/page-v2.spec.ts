@@ -236,6 +236,13 @@ const PLAYGROUND_PAGES = [
   'sheet',
   'popover',
   'tooltip',
+  // Datos.
+  'table',
+  'data-table',
+  'tree',
+  'sortable-list',
+  'pagination',
+  'avatar',
 ];
 
 for (const name of PLAYGROUND_PAGES) {

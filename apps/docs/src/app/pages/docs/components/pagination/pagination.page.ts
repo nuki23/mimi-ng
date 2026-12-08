@@ -26,6 +26,8 @@ const clientsFile = { name: 'clients.ts', code: clientsSource as string };
 
 /** La página de Pagination (G1.11), con la plantilla de página (DP.4). */
 export const PAGINATION_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Pagination',
   lead: 'Píldora compacta para moverse entre páginas: anterior, la página que se puede escribir, el total, siguiente y los registros por página.',
   demo: {
@@ -210,4 +212,8 @@ export const PAGINATION_PAGE: DocPage = {
     },
   ],
   tokens: 'pagination',
+  playground: {
+    inputs: ['variant', 'size', 'disabled'],
+    code: '<mimi-pagination [(page)]="page" [total]="240"{attrs} />',
+  },
 };

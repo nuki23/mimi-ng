@@ -43,7 +43,7 @@ describe('PaginationPage', () => {
         previews[2].example!.querySelector('mimi-pagination[data-variant="floating"]'),
       ).not.toBeNull();
       expect(el.querySelector('#texts')).not.toBeNull();
-      expect(el.querySelector('#tokens')).not.toBeNull();
+      expect(el.querySelector('#customization')).not.toBeNull();
     },
     PAGE_EXAMPLES_TIMEOUT,
   );

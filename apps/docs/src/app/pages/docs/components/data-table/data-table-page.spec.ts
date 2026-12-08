@@ -80,7 +80,7 @@ describe('DataTablePage', () => {
       expect(server.querySelector('[data-slot="range"]')!.textContent).toBe('1–5 de 32');
       // Varios archivos en los avanzados, y las tablas de textos y de tokens.
       expect(el.querySelector('#texts')).not.toBeNull();
-      expect(el.querySelector('#tokens')).not.toBeNull();
+      expect(el.querySelector('#customization')).not.toBeNull();
     },
     PAGE_EXAMPLES_TIMEOUT,
   );

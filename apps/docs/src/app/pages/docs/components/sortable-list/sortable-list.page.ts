@@ -19,6 +19,8 @@ import statesSource from './examples/sortable-list-states.example' with { loader
 
 /** La página de Sortable List (G3.2), con la plantilla de página (DP.4). */
 export const SORTABLE_LIST_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Sortable List',
   lead: 'Lista que se reordena arrastrando desde su asa, con el dedo o con el teclado, y que anuncia dónde quedó cada elemento.',
   demo: {
@@ -223,4 +225,8 @@ export const SORTABLE_LIST_PAGE: DocPage = {
     },
   ],
   tokens: 'sortable',
+  playground: {
+    inputs: ['size', 'disabled'],
+    code: '<mimi-sortable-list [(items)]="steps"{attrs} />',
+  },
 };

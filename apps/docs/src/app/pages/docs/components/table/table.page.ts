@@ -19,6 +19,8 @@ import phoneSource from './examples/table-phone.example' with { loader: 'text' }
 
 /** La página de Table (R.20, PD-2 opción C), con la plantilla de página. */
 export const TABLE_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Table',
   lead: 'Tu `<table>` con `@for` y `@if`, con el aspecto de Mimi, y un estado sin interfaz para ordenar, buscar, paginar, elegir y expandir filas.',
   demo: {
@@ -208,4 +210,9 @@ export const TABLE_PAGE: DocPage = {
     dataAttributes: ['data-size', 'data-selected', 'data-sorted'],
   },
   tokens: 'dataTable',
+  playground: {
+    // La fila de la API es «size (en la tabla)»: el nombre de la entrada va aquí.
+    inputs: [{ name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md' (o el del contenedor)" }],
+    code: '<table mimiTable{attrs}>…</table>',
+  },
 };

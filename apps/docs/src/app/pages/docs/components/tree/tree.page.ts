@@ -21,6 +21,8 @@ import statesSource from './examples/tree-states.example' with { loader: 'text' 
 
 /** La página de Tree (G3.1), con la plantilla de página (DP.4). */
 export const TREE_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Tree',
   lead: 'Árbol para jerarquías que se abren y se cierran, como archivos, categorías o permisos: elige un nodo o marca varios con casillas.',
   demo: {
@@ -214,4 +216,8 @@ export const TREE_PAGE: DocPage = {
     { constant: 'MIMI_TREE_TEXT_ES', provider: 'provideMimiTreeText', path: 'tree/tree-texts' },
   ],
   tokens: 'tree',
+  playground: {
+    inputs: ['size', 'disabled'],
+    code: '<mimi-tree [nodes]="nodes" [(value)]="selected"{attrs} />',
+  },
 };

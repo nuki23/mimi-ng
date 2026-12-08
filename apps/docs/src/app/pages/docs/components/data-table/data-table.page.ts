@@ -31,6 +31,8 @@ const customersFile = { name: 'customers.ts', code: customersSource as string };
 
 /** La página de Data Table (G3.4), con la plantilla de página (DP.4). */
 export const DATA_TABLE_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Data Table',
   lead: 'Tabla de datos que busca, filtra, ordena y pagina tus filas: tú das los datos y las columnas, ella hace el resto.',
   demo: {
@@ -364,4 +366,8 @@ export const DATA_TABLE_PAGE: DocPage = {
     },
   ],
   tokens: 'dataTable',
+  playground: {
+    inputs: ['size', 'density'],
+    code: '<mimi-data-table [data]="orders" [columns]="columns" selectable{attrs} />',
+  },
 };

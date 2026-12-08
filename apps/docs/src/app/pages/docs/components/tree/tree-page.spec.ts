@@ -59,7 +59,7 @@ describe('TreePage', () => {
       // Las pestañas de formularios (R.13), los textos y las variables.
       expect(el.querySelector('app-forms-tabs')).not.toBeNull();
       expect(el.querySelector('#texts')).not.toBeNull();
-      expect(el.querySelector('#tokens')).not.toBeNull();
+      expect(el.querySelector('#customization')).not.toBeNull();
     },
     PAGE_EXAMPLES_TIMEOUT,
   );

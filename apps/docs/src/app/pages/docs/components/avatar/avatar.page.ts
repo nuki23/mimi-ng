@@ -16,6 +16,8 @@ import sizesSource from './examples/avatar-sizes.example' with { loader: 'text' 
 
 /** La página de Avatar (tarea 2.8), con la plantilla de página (DP.2). */
 export const AVATAR_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Avatar',
   lead: 'Foto de una persona con iniciales de respaldo, que se ven mientras la imagen carga, si falla o si no hay imagen.',
   demo: {
@@ -127,4 +129,8 @@ export const AVATAR_PAGE: DocPage = {
     dataAttributes: ['data-size', 'data-state'],
   },
   tokens: 'avatar',
+  playground: {
+    inputs: ['size'],
+    code: '<mimi-avatar{attrs}>…</mimi-avatar>',
+  },
 };

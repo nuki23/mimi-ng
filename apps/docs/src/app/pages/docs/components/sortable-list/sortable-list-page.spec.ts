@@ -56,7 +56,7 @@ describe('SortableListPage', () => {
       expect(board.querySelectorAll('mimi-sortable-group mimi-sortable-list').length).toBe(3);
       expect(board.querySelector('[data-slot="empty"]')!.textContent!.trim()).toBe('Suelta aquí');
       expect(el.querySelector('#texts')).not.toBeNull();
-      expect(el.querySelector('#tokens')).not.toBeNull();
+      expect(el.querySelector('#customization')).not.toBeNull();
     },
     PAGE_EXAMPLES_TIMEOUT,
   );

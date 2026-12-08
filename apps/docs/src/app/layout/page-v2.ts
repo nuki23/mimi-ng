@@ -41,6 +41,13 @@ export const PAGE_V2_PATHS: ReadonlySet<string> = new Set([
     'popover',
     'tooltip',
     'toast',
+    // Datos.
+    'table',
+    'data-table',
+    'tree',
+    'sortable-list',
+    'pagination',
+    'avatar',
   ].map((name) => `/docs/components/${name}`),
 ]);
 
