@@ -25,6 +25,34 @@ test('las flechas navegan dentro del sitio y se actualizan con la página', asyn
   await expect(pager.getByRole('link')).toHaveCount(2);
 });
 
+test('código plegado: el desvanecido del diseño y «Ver código» no tapa líneas legibles', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/components/button');
+  const folded = page.locator('[data-slot="folded-code"][data-state="closed"]').first();
+  await folded.scrollIntoViewIfNeeded();
+  const m = await folded.evaluate((el) => {
+    const pre = getComputedStyle(el.querySelector('pre')!);
+    const box = el.getBoundingClientRect();
+    const fade = el.querySelector<HTMLElement>('[data-slot="fade"]')!;
+    const button = fade.querySelector('button')!.getBoundingClientRect();
+    return {
+      padTop: parseFloat(pre.paddingTop),
+      line: parseFloat(pre.lineHeight),
+      fadeH: fade.getBoundingClientRect().height,
+      fadeBg: getComputedStyle(fade).backgroundImage,
+      buttonTop: button.top - box.top,
+      buttonCenter: (button.left + button.right) / 2 - (box.left + box.right) / 2,
+    };
+  });
+  // .fade del diseño: 64 px, degradado al fondo del bloque, sólido desde el 70 %.
+  expect(m.fadeH).toBe(64);
+  expect(m.fadeBg).toMatch(/^linear-gradient\(rgba\(0, 0, 0, 0\) 0%, .+ 70%\)$/);
+  expect(Math.abs(m.buttonCenter)).toBeLessThanOrEqual(1);
+  // Las dos primeras líneas quedan enteras por encima del botón.
+  expect(m.buttonTop).toBeGreaterThanOrEqual(m.padTop + 2 * m.line - 0.5);
+});
+
 test('«Ver código» se abre y se cierra con el teclado', async ({ page }) => {
   await openDoc(page, '/docs/components/button');
   const show = page.getByRole('button', { name: 'Ver código' }).first();

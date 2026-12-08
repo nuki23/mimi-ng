@@ -21,7 +21,11 @@ let nextId = 0;
       data-slot="folded-code"
       [attr.data-state]="open() ? 'open' : 'closed'"
     >
-      <div [id]="id" class="overflow-hidden" [class.max-h-[5.25rem]]="!open()">
+      <!--
+        Plegado: el relleno, una línea entera y los 64 px del desvanecido (16 + 22 + 64 ≈ 102 px).
+        Con los 84 px del lienzo, «Ver código» tapaba la segunda línea, que todavía se leía (08/12/2026).
+      -->
+      <div [id]="id" class="overflow-hidden" [class.max-h-[6.375rem]]="!open()">
         <app-code-block
           [code]="code()"
           [lang]="lang()"
@@ -48,6 +52,7 @@ let nextId = 0;
         </div>
       } @else {
         <div
+          data-slot="fade"
           class="absolute inset-x-0 bottom-0 flex h-16 items-end justify-center bg-linear-to-b from-transparent to-muted to-70% pb-2.5"
         >
           <button
