@@ -4,6 +4,7 @@ import { CodeBlock } from '../../../code/code-block';
 import type { CodeLang } from '../../../code/highlighter.service';
 import { InstallCommand } from '../../../code/install-command';
 import { ScrollRegion } from '../../../core/scroll-region';
+import { docsNavItems } from '../../../layout/docs-nav';
 import { FoldedCode } from '../../../page-v2/folded-code';
 import { blockMarkdown } from '../../../page-v2/markdown';
 import { PageHead } from '../../../page-v2/page-head';
@@ -57,11 +58,21 @@ export interface BlockApiRow {
       [attr.data-layout]="v2() ? 'v2' : null"
     >
       @if (v2()) {
-        <app-page-head [title]="name()" [lead]="description()" [markdown]="markdown()" />
+        <app-page-head
+          [title]="title()"
+          [id]="name()"
+          [lead]="description()"
+          [markdown]="markdown()"
+        />
       } @else {
         <p class="text-sm font-medium text-muted-foreground">Block</p>
         <h1 class="-mt-4 text-[2.375rem] leading-[1.15] font-extrabold tracking-[-0.03em]">
-          {{ name() }}
+          {{ title() }}
+          <span
+            data-slot="page-id"
+            class="ml-2 align-baseline font-mono text-base font-normal tracking-normal text-muted-foreground"
+            >{{ name() }}</span
+          >
         </h1>
         <p class="text-lg text-pretty text-muted-foreground">{{ description() }}</p>
       }
@@ -289,6 +300,11 @@ export class BlockDoc {
   );
 
   protected readonly page = computed(() => (this.kind() === 'page' ? pageInfo(this.name()) : null));
+
+  /** El nombre del Block en el menú del sitio («Inicio de sesión»; D-4); si no está, el id. */
+  protected readonly title = computed(
+    () => docsNavItems(['blocks']).find((item) => item.hint === this.name())?.title ?? this.name(),
+  );
 
   protected readonly tables = computed(() => [
     { title: 'Entrada', rows: this.inputs() },

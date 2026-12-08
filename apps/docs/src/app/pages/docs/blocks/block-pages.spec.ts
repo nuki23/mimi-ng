@@ -127,7 +127,11 @@ describe('Páginas de los Blocks', { timeout: 20_000 }, () => {
       await fixture.whenStable();
       const el = fixture.nativeElement as HTMLElement;
 
-      expect(el.querySelector('h1')?.textContent?.trim()).toBe(name);
+      // D-4 (08/12/2026): el nombre del menú como título y el id visible, en mono.
+      const navTitle = DOCS_NAV.flatMap((s) => s.items).find((i) => i.hint === name)!.title;
+      const h1 = el.querySelector('h1')!;
+      expect(h1.firstChild?.textContent?.trim()).toBe(navTitle);
+      expect(h1.querySelector('[data-slot="page-id"]')?.textContent?.trim()).toBe(name);
       expect(el.querySelector('iframe')?.getAttribute('src')).toBe(`/preview/blocks/${name}`);
       expect(el.textContent).toContain(`ng g mimi ${name}`);
       // Ningún Block pone <main>: la página lo dice (con lo del <header>).

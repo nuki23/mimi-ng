@@ -190,7 +190,7 @@ test('buscador en el teléfono: el botón de 44 px abre el diálogo', async ({ p
   const dialog = page.getByRole('dialog', { name: 'Buscar en la documentación' });
   await expect(searchBox(page)).toBeVisible();
   await page.keyboard.type('login 01');
-  await expect(dialog.getByRole('option')).toHaveText(['login-01']);
+  await expect(dialog.getByRole('option')).toHaveText(['Inicio de sesión']);
 });
 
 for (const scheme of ['dark', 'light'] as const) {

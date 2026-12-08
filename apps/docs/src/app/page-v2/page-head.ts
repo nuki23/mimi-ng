@@ -29,6 +29,14 @@ import { docsNavNeighbors } from '../layout/docs-nav';
       <div class="flex flex-wrap items-center justify-between gap-3">
         <h1 class="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.025em] sm:text-[2rem]">
           {{ title() }}
+          @if (id()) {
+            <!-- El id de un Block junto al nombre (diseño, BlockLogin; D-4, 08/12/2026). -->
+            <span
+              data-slot="page-id"
+              class="ml-2 align-baseline font-mono text-sm font-normal tracking-normal text-muted-foreground"
+              >{{ id() }}</span
+            >
+          }
         </h1>
         <div class="flex items-center gap-1.5">
           <button
@@ -117,6 +125,8 @@ export class PageHead {
   /** La etiqueta de grupo de las guías («Empezar»). */
   readonly group = input<string>('');
   readonly title = input.required<string>();
+  /** El id que va junto al título, en mono (el de un Block: `login-01`). */
+  readonly id = input<string>('');
   /** La descripción, con la marca de `<app-doc-text>`. */
   readonly lead = input.required<string>();
   /** Lo que copia «Copiar como Markdown». */

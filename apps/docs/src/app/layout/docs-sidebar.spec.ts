@@ -171,6 +171,33 @@ describe('DOCS_NAV', () => {
     expect(ai.every((i) => i.status === 'soon')).toBe(true);
   });
 
+  it('D-4 (08/12/2026): cada Block con su nombre en español y su id en mono a la derecha', async () => {
+    const blocks = DOCS_NAV.filter((s) => s.kind === 'blocks').flatMap((s) => s.items);
+    expect(blocks.map((b) => [b.title, b.hint])).toEqual([
+      ['Inicio de sesión', 'login-01'],
+      ['Inicio dividido', 'login-02'],
+      ['Registro', 'signup-01'],
+      ['Código de verificación', 'otp-01'],
+      ['Panel', 'dashboard-01'],
+      ['Tabla', 'table-01'],
+      ['Ajustes', 'settings-01'],
+      ['Kanban', 'kanban-01'],
+      ['Precios', 'pricing-01'],
+    ]);
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(DocsSidebar);
+    fixture.componentRef.setInput('sections', docsNavFor('/docs/blocks/login-01'));
+    await fixture.whenStable();
+    const link = (fixture.nativeElement as HTMLElement).querySelector(
+      'a[href="/docs/blocks/otp-01"]',
+    )!;
+    expect(link.firstChild?.textContent?.trim()).toBe('Código de verificación');
+    const id = link.querySelector('span')!;
+    expect(id.textContent?.trim()).toBe('otp-01');
+    expect(id.className).toContain('font-mono');
+    expect(id.className).toContain('text-muted-foreground');
+  });
+
   it('docsNavFor: los Blocks en sus páginas; la documentación en el resto', () => {
     const kinds = (url: string) => [...new Set(docsNavFor(url).map((s) => s.kind))];
     expect(kinds('/docs/blocks/login-01#x')).toEqual(['blocks']);
@@ -186,8 +213,8 @@ describe('DOCS_NAV', () => {
     expect(at('/docs/introduction')).toEqual(['Inicio', 'Instalación']);
     expect(at('/docs/installation')).toEqual(['Introducción', 'Tema']);
     expect(at('/docs/components/button')).toEqual(['FormField', 'Toolbar']);
-    expect(at('/docs/blocks/login-01')).toEqual(['Inicio', 'login-02']);
-    expect(at('/docs/blocks/pricing-01')).toEqual(['kanban-01', null]);
+    expect(at('/docs/blocks/login-01')).toEqual(['Inicio', 'Inicio dividido']);
+    expect(at('/docs/blocks/pricing-01')).toEqual(['Kanban', null]);
     expect(at('/dev/tokens')).toEqual([null, null]);
   });
 });

@@ -65,7 +65,7 @@ describe('buscador Ctrl K del sitio (5.8, D11)', () => {
       expect(text, group).toContain(group);
     }
     expect(options()).toContain('Button');
-    expect(options()).toContain('login-01');
+    expect(options()).toContain('Inicio de sesión');
     expect(options()).toContain('Instalación');
     expect(options()).toContain(`Copiar ${INSTALL_COMMAND}`);
   });
@@ -96,7 +96,17 @@ describe('buscador Ctrl K del sitio (5.8, D11)', () => {
     await type(fixture, input, 'instalacion');
     expect(options()).toEqual(['Instalación']);
     await type(fixture, input, 'login 01');
-    expect(options()).toEqual(['login-01']);
+    expect(options()).toEqual(['Inicio de sesión']);
+  });
+
+  it('D-4 (08/12/2026): un Block se encuentra por su nombre, sin tildes, y por su id', async () => {
+    const { fixture, input } = await openSearch();
+    await type(fixture, input, 'codigo de verificacion');
+    expect(options()).toEqual(['Código de verificación']);
+    await type(fixture, input, 'otp-01');
+    expect(options()).toEqual(['Código de verificación']);
+    await type(fixture, input, 'kanban');
+    expect(options()).toEqual(['Kanban']);
   });
 
   it('sin resultados sugiere el nombre en inglés', async () => {

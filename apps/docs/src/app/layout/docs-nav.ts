@@ -158,31 +158,33 @@ export const DOCS_NAV: DocsNavSection[] = [
     ],
   },
   // Pantallas enteras (B.1): no cuentan como componentes. En sus páginas, el menú muestra solo
-  // estos grupos (diseño, «Plantilla de Block»). El título del menú es el id: el h1 de cada página.
+  // estos grupos (diseño, «Plantilla de Block»). Cada Block, con su nombre en español y su id a la
+  // derecha (D-4, decidido por el usuario el 08/12/2026). Solo del sitio: el registro de la CLI no
+  // cambia.
   {
     title: 'Autenticación',
     kind: 'blocks',
     items: [
-      block('login-01', 'login-01'),
-      block('login-02', 'login-02'),
-      block('signup-01', 'signup-01'),
-      block('otp-01', 'otp-01'),
+      block('Inicio de sesión', 'login-01'),
+      block('Inicio dividido', 'login-02'),
+      block('Registro', 'signup-01'),
+      block('Código de verificación', 'otp-01'),
     ],
   },
   {
     title: 'Aplicación',
     kind: 'blocks',
     items: [
-      block('dashboard-01', 'dashboard-01'),
-      block('table-01', 'table-01'),
-      block('settings-01', 'settings-01'),
-      block('kanban-01', 'kanban-01'),
+      block('Panel', 'dashboard-01'),
+      block('Tabla', 'table-01'),
+      block('Ajustes', 'settings-01'),
+      block('Kanban', 'kanban-01'),
     ],
   },
   {
     title: 'Marketing',
     kind: 'blocks',
-    items: [block('pricing-01', 'pricing-01')],
+    items: [block('Precios', 'pricing-01')],
   },
 ];
 
