@@ -8,6 +8,7 @@ import { DocPageV2View } from '../doc-page/doc-page-v2';
 import type { DocPage } from '../doc-page/doc-page.types';
 import { BUTTON_PAGE } from '../pages/docs/components/button/button.page';
 import { SELECT_PAGE } from '../pages/docs/components/select/select.page';
+import { LOGIN_01_BLOCK } from '../pages/docs/blocks/login-01.block';
 import { INSTALLATION_ES } from '../pages/docs/guides/installation.es';
 import { FoldedCode } from './folded-code';
 import { blockMarkdown, docPageMarkdown, guideMarkdown } from './markdown';
@@ -195,6 +196,14 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
       expect(md).toContain('### Si usas pnpm');
     });
 
+    it('Block: el título es el nombre del menú con el id (D-4), y lleva el uso y la accesibilidad', () => {
+      const md = blockMarkdown({ ...LOGIN_01_BLOCK, title: 'Inicio de sesión' });
+      expect(md.startsWith('# Inicio de sesión (login-01)\n')).toBe(true);
+      expect(md).toContain('## Uso');
+      expect(md).toContain('`provideMimiErrorMessages`');
+      expect(md).toContain('## Accesibilidad\n\n- Un solo `h1`');
+    });
+
     it('Block: instalación, componentes y API', () => {
       const md = blockMarkdown({
         name: 'login-01',
@@ -218,7 +227,9 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
       expect(isPageV2('/docs/blocks/login-01')).toBe(true);
       expect(isPageV2('/docs/introduction')).toBe(true);
       expect(isPageV2('/docs/components/tabs')).toBe(false);
-      expect(isPageV2('/docs/blocks/login-02')).toBe(false);
+      // Todos los Blocks (segunda parte); no la portada de los Blocks ni otra ruta.
+      expect(isPageV2('/docs/blocks/pricing-01#api')).toBe(true);
+      expect(isPageV2('/docs/blocks')).toBe(false);
     });
 
     it('Recursos: el código fuente de un componente o un Block, y siempre los cambios', () => {

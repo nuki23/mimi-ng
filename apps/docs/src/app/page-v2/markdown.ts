@@ -77,22 +77,35 @@ interface BlockRow {
   description: string;
 }
 
-/** El resumen de la página de un Block: qué es, instalación, componentes que usa y API. */
+/**
+ * El resumen de la página de un Block: qué es, instalación, uso, accesibilidad, componentes que
+ * usa y API. El título es el nombre del menú con el id (D-4): «# Inicio de sesión (login-01)».
+ */
 export function blockMarkdown(block: {
   name: string;
+  /** El nombre del menú; sin él, el título es el id. */
+  title?: string;
   description: string;
+  usage?: { note: string; code: string };
+  accessibility?: readonly string[];
   components: readonly string[];
   inputs: readonly BlockRow[];
   outputs: readonly BlockRow[];
 }): string {
   const rows = (list: readonly BlockRow[]) =>
     list.map((row) => [`\`${row.name}\``, `\`${row.type}\``, row.default, row.description]);
+  const title =
+    block.title && block.title !== block.name ? `${block.title} (${block.name})` : block.name;
   return (
     [
-      `# ${block.name}`,
+      `# ${title}`,
       block.description,
       '## Instalación',
       fence(`ng g mimi ${block.name}`, 'bash'),
+      ...(block.usage ? ['## Uso', mdText(block.usage.note), fence(block.usage.code, 'ts')] : []),
+      ...(block.accessibility?.length
+        ? ['## Accesibilidad', block.accessibility.map((point) => `- ${mdText(point)}`).join('\n')]
+        : []),
       '## Componentes que usa',
       block.components.map((name) => `- ${name}`).join('\n'),
       '## API',

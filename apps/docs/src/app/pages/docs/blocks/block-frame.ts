@@ -82,7 +82,7 @@ export class BlockFrame {
   /** Nombre del Block en el registro, p. ej. `login-01`. */
   readonly name = input.required<string>();
   /** Estados que se pueden elegir (entradas del Block en `BLOCK_PREVIEWS`). */
-  readonly states = input<BlockState[]>([]);
+  readonly states = input<readonly BlockState[]>([]);
 
   protected readonly mobileWidth = MOBILE_WIDTH;
   protected readonly width = signal<string | null>('desktop');

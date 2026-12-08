@@ -11,13 +11,15 @@ export const PAGE_V2_PATHS: ReadonlySet<string> = new Set([
   '/docs/components/badge',
   '/docs/components/input',
   '/docs/components/switch',
-  '/docs/blocks/login-01',
 ]);
 
-/** ¿La URL es de una página con la plantilla nueva? Ignora el fragmento, la query y `/en`. */
+/**
+ * ¿La URL es de una página con la plantilla nueva? Ignora el fragmento, la query y `/en`. Todos
+ * los Blocks la tienen (segunda parte de la 1.0-20).
+ */
 export function isPageV2(url: string): boolean {
   const path = url.split(/[?#]/)[0].replace(/^\/en(?=\/)/, '');
-  return PAGE_V2_PATHS.has(path);
+  return PAGE_V2_PATHS.has(path) || /^\/docs\/blocks\/[a-z0-9-]+$/.test(path);
 }
 
 /** Un enlace de «Recursos», en «En esta página». */

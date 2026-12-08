@@ -14,6 +14,39 @@ import { Table01Page } from './table-01-page';
 import { Kanban01Page } from './kanban-01-page';
 import { Dashboard01Page } from './dashboard-01-page';
 import { Signup01Page } from './signup-01-page';
+import type { BlockPage } from './block-page.types';
+import { DASHBOARD_01_BLOCK } from './dashboard-01.block';
+import { KANBAN_01_BLOCK } from './kanban-01.block';
+import { LOGIN_01_BLOCK } from './login-01.block';
+import { LOGIN_02_BLOCK } from './login-02.block';
+import { OTP_01_BLOCK } from './otp-01.block';
+import { PRICING_01_BLOCK } from './pricing-01.block';
+import { SETTINGS_01_BLOCK } from './settings-01.block';
+import { SIGNUP_01_BLOCK } from './signup-01.block';
+import { TABLE_01_BLOCK } from './table-01.block';
+
+/** Las configuraciones, por id (las lee también el script de `llms.txt`, 1.0-18). */
+const BLOCKS: Record<string, BlockPage> = {
+  'login-01': LOGIN_01_BLOCK,
+  'login-02': LOGIN_02_BLOCK,
+  'signup-01': SIGNUP_01_BLOCK,
+  'otp-01': OTP_01_BLOCK,
+  'settings-01': SETTINGS_01_BLOCK,
+  'table-01': TABLE_01_BLOCK,
+  'kanban-01': KANBAN_01_BLOCK,
+  'dashboard-01': DASHBOARD_01_BLOCK,
+  'pricing-01': PRICING_01_BLOCK,
+};
+
+// Las pruebas corren en Node (ver commands.spec.ts).
+const blockNode = (
+  globalThis as unknown as { process: { cwd(): string; getBuiltinModule(id: string): unknown } }
+).process;
+const docFs = blockNode.getBuiltinModule('node:fs') as {
+  existsSync(p: string): boolean;
+  readFileSync(p: string, e: 'utf8'): string;
+};
+const BLOCKS_DIR = `${blockNode.cwd()}/apps/docs/src/app/pages/docs/blocks/`;
 
 interface Case {
   name: string;
@@ -197,5 +230,29 @@ describe('Páginas de los Blocks', { timeout: 20_000 }, () => {
 
   it('cada Block de la vista previa tiene su página', () => {
     expect(Object.keys(BLOCK_PREVIEWS).sort()).toEqual(CASES.map((c) => c.name).sort());
+  });
+
+  describe('como configuración (1.0-20; D-6)', () => {
+    for (const { name, kind, components, states } of CASES) {
+      it(`${name}: su <id>.block.ts, y la página solo pinta <app-block-doc [block]>`, () => {
+        const block = BLOCKS[name];
+        expect(block, `${name}: falta en BLOCKS`).toBeDefined();
+        expect(block.name).toBe(name);
+        expect(block.kind).toBe(kind);
+        expect([...block.components]).toEqual(components);
+        expect(block.states.map((s) => s.id)).toEqual(states);
+        expect(block.accessibility.length).toBeGreaterThan(0);
+        expect(block.usage.note.trim()).not.toBe('');
+        const source = docFs.readFileSync(`${BLOCKS_DIR}${name}-page.ts`, 'utf8');
+        expect(source).toContain('template: `<app-block-doc [block]="block" />`');
+        expect(docFs.existsSync(`${BLOCKS_DIR}${name}.block.ts`)).toBe(true);
+      });
+
+      it(`${name}: la pestaña dice el nombre del menú y el id (D-4)`, () => {
+        const navTitle = DOCS_NAV.flatMap((s) => s.items).find((i) => i.hint === name)!.title;
+        const route = DOCS_ROUTES.find((r) => r.path === `blocks/${name}`)!;
+        expect(route.title).toBe(`${navTitle} (${name}) · Blocks · Mimi`);
+      });
+    }
   });
 });
