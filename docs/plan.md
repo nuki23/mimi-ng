@@ -82,7 +82,7 @@ Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
 - 1.0-16 · `auto/diseno-3a-2026-12-08` · modo autónomo · 08/12/2026 · hecha la cabecera y la base (oscuro y `sm`); falta la página de inicio
-- 5.9 y 5.10 · `auto/diseno-3a-2026-12-08` · modo autónomo · 08/12/2026 · en la cabecera nueva; English, en la 1.0-22
+- 5.9 · `auto/diseno-3a-2026-12-08` · modo autónomo · 08/12/2026 · el selector está en la cabecera nueva; English, en la 1.0-22
 
 (La 0.9.0 se publicó el 02/12/2026; registro en `docs/historial/plan-0.9.0.md`. **Lo siguiente** (al día el 07/12/2026) es la 0.9.x: la M.20 con `docs/plan/m20-lista.md`; la 5.12 en la próxima rama; el diseño «Mimi · Landing nueva», aprobado por el usuario el 08/12/2026 ([docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md)), que desbloquea la 1.0-16 (con 5.8 y 5.10, D11) y la 1.0-20 (con DP.P como su puerta), y detrás la 1.0-17, 1.0-18, 1.0-21, 1.0-22 (5.6 y 5.9, D12) y 1.0-23; la M.33 y la M.34. Hechas el 07/12/2026, sin publicar: la 1.0-15 (D1), la M.22 y los menores M2, M3 y M5 de la puerta; la M4, a medias (el resto, en la 1.0-20). Ver `docs/plan/version-1.0.md`.)
 
@@ -179,9 +179,9 @@ Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están 
 
 - [x] 5.5 (hecha el 02/12/2026: `/docs/migration`, plantilla de guías) Página «Migrar desde PrimeNG / NG-ZORRO» · v0.9.0 (tanda 3) · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.6 Documentación en español e inglés (D12: en la 1.0-22) · v0.9.x · — · depende: 1.0-20 · [docs/plan/plataforma.md](plan/plataforma.md)
-- [ ] 5.8 Buscador Ctrl K del sitio (D11: dentro de la 1.0-16) · v0.9.x · — · depende: G3.3, 1.0-16 · [docs/plan/plataforma.md](plan/plataforma.md)
+- [x] 5.8 Buscador Ctrl K del sitio (D11: dentro de la 1.0-16) · v0.9.x · — · depende: G3.3, 1.0-16 · [docs/plan/plataforma.md](plan/plataforma.md)
 - [~] 5.9 Selector ES/EN en el header (D11 y D12: entra con la 1.0-16, English se activa en la 1.0-22) · v0.9.x · — · depende: 1.0-16; English, 1.0-22 · [docs/plan/plataforma.md](plan/plataforma.md)
-- [~] 5.10 Navegación superior del header (D11: dentro de la 1.0-16; ya no depende de una página «Temas») · v0.9.x · — · depende: 1.0-16, 5.8 · [docs/plan/plataforma.md](plan/plataforma.md)
+- [x] 5.10 Navegación superior del header (D11: dentro de la 1.0-16; ya no depende de una página «Temas») · v0.9.x · — · depende: 1.0-16, 5.8 · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.12 GitHub Actions: pruebas de la CLI en proyectos limpios por versión de Angular (la CI de cada PR es la 1.0-5; en la próxima rama, decidido por el usuario el 07/12/2026) · v0.9.x · — · depende: 1.0-5 · [docs/plan/plataforma.md](plan/plataforma.md)
 - [x] 5.13 (hecha el 02/12/2026: `/docs/compatibility`; la política de versiones de Angular, aceptada por el usuario el 02/12/2026) Tabla de compatibilidad en la documentación · v0.9.0 (tanda 3) · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.14 Prerender del showcase (se decide al llegar a la 1.0-18: trae `@angular/ssr`, dependencia nueva; decidido por el usuario el 07/12/2026) · v0.9.x · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)

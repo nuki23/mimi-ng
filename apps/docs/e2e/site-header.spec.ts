@@ -101,7 +101,7 @@ test('teléfono: Tema (hoja), modo y menú de 44 px; el menú trae la navegació
 }, info) => {
   test.skip(!isPhone(info.project.name), 'solo en los teléfonos');
   await open(page, '/docs/introduction');
-  for (const name of ['Tema: Mimi', 'Cambiar a modo claro', 'Abrir menú']) {
+  for (const name of ['Buscar componentes', 'Tema: Mimi', 'Cambiar a modo claro', 'Abrir menú']) {
     const box = (await page.getByRole('button', { name }).boundingBox())!;
     expect(box.width, name).toBeGreaterThanOrEqual(44);
     expect(box.height, name).toBeGreaterThanOrEqual(44);
@@ -115,7 +115,65 @@ test('teléfono: Tema (hoja), modo y menú de 44 px; el menú trae la navegació
   await expect(dialog.getByRole('group', { name: 'Idioma' })).toContainText('Pronto');
 });
 
+/**
+ * El campo del buscador abierto. Se espera el campo y no el `role="dialog"`: el contenedor del
+ * CDK mide 0×0 (el panel de Dialog es `fixed`), y Playwright lo daría por oculto.
+ */
+const searchBox = (page: import('@playwright/test').Page) =>
+  page.getByRole('dialog', { name: 'Buscar en la documentación' }).locator('input');
+
+test('buscador: Ctrl K lo abre, busca sin tildes, Enter navega y Escape devuelve el foco', async ({
+  page,
+}, info) => {
+  test.skip(isPhone(info.project.name), 'el atajo es de teclado físico');
+  await open(page, '/docs/introduction');
+  await page.locator('app-site-search').waitFor({ state: 'attached', timeout: 15_000 });
+  const field = page.locator('[data-slot="search-field"]');
+  await expect(field).toContainText(/Ctrl K|⌘ K/);
+  await page.keyboard.press('ControlOrMeta+k');
+  const dialog = page.getByRole('dialog', { name: 'Buscar en la documentación' });
+  await expect(searchBox(page)).toBeFocused();
+  await page.keyboard.type('instalacion');
+  await expect(dialog.getByRole('option')).toHaveText(['Instalación']);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/docs\/installation$/);
+  await expect(dialog).toHaveCount(0);
+  // Con el campo: Escape cierra y el foco vuelve al campo.
+  await field.click();
+  await expect(searchBox(page)).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(field).toBeFocused();
+});
+
+test('buscador en el teléfono: el botón de 44 px abre el diálogo', async ({ page }, info) => {
+  test.skip(!isPhone(info.project.name), 'solo en los teléfonos');
+  await open(page, '/docs/introduction');
+  await page.locator('app-site-search').waitFor({ state: 'attached', timeout: 15_000 });
+  await page.getByRole('button', { name: 'Buscar componentes' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Buscar en la documentación' });
+  await expect(searchBox(page)).toBeVisible();
+  await page.keyboard.type('login 01');
+  await expect(dialog.getByRole('option')).toHaveText(['login-01']);
+});
+
 for (const scheme of ['dark', 'light'] as const) {
+  test(`axe sin violaciones en el buscador abierto (${scheme})`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'axe corre en chromium y android');
+    await page.addInitScript((s) => localStorage.setItem('mimi-docs-theme', s), scheme);
+    await open(page, '/docs/introduction');
+    await page.locator('app-site-search').waitFor({ state: 'attached', timeout: 15_000 });
+    const opener = page.getByRole('button', { name: 'Buscar componentes' });
+    await (
+      (await opener.isVisible()) ? opener : page.locator('[data-slot="search-field"]')
+    ).click();
+    await expect(searchBox(page)).toBeFocused();
+    await page.keyboard.type('but');
+    await expect(page.getByRole('option').first()).toBeVisible();
+    const violations = await runAxe(page);
+    expect(violations, describeViolations(violations)).toEqual([]);
+  });
+
   test(`axe sin violaciones en la cabecera y sus menús (${scheme})`, async ({
     page,
     browserName,

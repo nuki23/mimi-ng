@@ -32,6 +32,53 @@
 
     <div class="flex-1"></div>
 
+    <!-- Buscador Ctrl K (5.8): Command en un Dialog, en diferido (M.25). Mientras carga, los
+         mismos disparadores; Ctrl K funciona en cuanto carga (en el primer momento libre). -->
+    @defer (on idle; on interaction) {
+      <app-site-search />
+    } @placeholder {
+      <span class="contents">
+        <button type="button" data-slot="search-field" aria-haspopup="dialog" [class]="searchField">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+          </svg>
+          <span class="flex-1 text-start">Buscar componentes…</span>
+          <kbd class="rounded-md border px-1.5 py-px font-mono text-[0.6875rem]">{{
+            shortcut
+          }}</kbd>
+        </button>
+        <button
+          type="button"
+          appIconBtn="touch"
+          aria-haspopup="dialog"
+          aria-label="Buscar componentes"
+          class="lg:hidden"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+          </svg>
+        </button>
+      </span>
+    }
+
     <!-- Idioma y Tema (Dropdown Menu de Mimi), en diferido: no van en main (M.25). -->
     @defer (on idle; on interaction) {
       <app-site-header-menus />

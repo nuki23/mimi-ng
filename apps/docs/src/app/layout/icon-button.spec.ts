@@ -46,7 +46,8 @@ describe('SiteIconButton (M.25)', () => {
     const byLabel = (label: string) => el.querySelector<HTMLElement>(`[aria-label="${label}"]`)!;
     const menu = byLabel('Abrir menú');
     const github = byLabel('Repositorio de Mimi en GitHub');
-    const mode = byLabel('Cambiar a modo claro');
+    // «Cambiar a modo claro» u «oscuro», según el modo que haya: no depende del orden de las pruebas.
+    const mode = el.querySelector<HTMLElement>('[aria-label^="Cambiar a modo"]')!;
     // Diseño nuevo (08/12/2026): en el teléfono, 44 px; desde lg, el tamaño del sitio.
     expect(sorted(menu.className)).toEqual(
       sorted(`${siteButtonClasses('touch')} -mr-1.5 lg:hidden`),

@@ -1,0 +1,187 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DOCUMENT,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { Router } from '@angular/router';
+import {
+  MIMI_COMMAND_TEXT_ES,
+  MimiCommandImports,
+  type MimiCommandGroup,
+  type MimiCommandItem,
+  provideMimiCommandText,
+} from '@/components/ui/command';
+import { ThemeService } from '../core/theme.service';
+import { DOCS_NAV, type DocsNavItem, type DocsNavSection } from './docs-nav';
+import { SiteIconButton } from './icon-button';
+import { SEARCH_FIELD_CLASSES, shortcutLabel } from './site-search-trigger';
+
+/** Lo que hace un resultado: ir a una página o una acción. */
+export type SiteSearchData = { path: string } | { action: 'toggle-theme' | 'copy-install' };
+
+/** El comando que copia la acción «Copiar». */
+export const INSTALL_COMMAND = 'ng add @mimi-ng/cli';
+
+/**
+ * Componentes, Blocks y Guías, a partir del menú y por la ruta de cada página (no por los títulos
+ * de las secciones, que cambian con el menú nuevo de la 1.0-20).
+ */
+export function searchGroups(nav: readonly DocsNavSection[]): MimiCommandGroup<SiteSearchData>[] {
+  const all = nav.flatMap((s) => s.items).filter((item) => item.status === 'ready');
+  const isComponent = (item: DocsNavItem) => item.path.startsWith('/docs/components/');
+  const isBlock = (item: DocsNavItem) => item.path.startsWith('/docs/blocks/');
+  return [
+    { label: 'Componentes', items: pages(all.filter(isComponent)) },
+    { label: 'Blocks', items: pages(all.filter(isBlock), true) },
+    { label: 'Guías', items: pages(all.filter((i) => !isComponent(i) && !isBlock(i))) },
+  ];
+}
+
+/** Páginas del menú como resultados. */
+function pages(items: readonly DocsNavItem[], ids = false): MimiCommandItem<SiteSearchData>[] {
+  return items.map((item) => {
+    const id = item.path.split('/').pop()!;
+    return {
+      id: item.path,
+      label: item.title,
+      // Un Block se encuentra por su nombre o por su id (diseño, «Buscador Ctrl K»); los
+      // componentes, también por su nombre en la URL (`date-picker`).
+      keywords: ids ? [id, id.replace(/-/g, ' ')] : [id],
+      data: { path: item.path },
+    };
+  });
+}
+
+/**
+ * Buscador Ctrl K del sitio (5.8, D11; diseño nuevo, 08/12/2026, «Buscador Ctrl K»): el Command de
+ * Mimi en un Dialog (`mimi-command-dialog`), con los resultados agrupados en Componentes, Blocks,
+ * Guías y Acciones. No distingue tildes (el filtro de Command). Se abre con Ctrl K (⌘K en Mac) o con
+ * el campo de la cabecera. Va en un chunk diferido (`@defer` en `site-header.html`): Command trae
+ * `@angular/aria`, el cdk y `tailwind-merge`, que no van en `main` (M.25).
+ */
+@Component({
+  selector: 'app-site-search',
+  imports: [MimiCommandImports, SiteIconButton],
+  providers: [
+    provideMimiCommandText({
+      ...MIMI_COMMAND_TEXT_ES,
+      placeholder: 'Buscar componentes, Blocks y guías…',
+      label: 'Buscar en la documentación',
+      noResultsHint:
+        'Los componentes tienen nombre en inglés: prueba, por ejemplo, «Dialog» en vez de «diálogo».',
+    }),
+  ],
+  template: `
+    <!-- El campo de la cabecera (desde lg): abre el buscador. -->
+    <button
+      type="button"
+      data-slot="search-field"
+      aria-haspopup="dialog"
+      [class]="fieldClasses"
+      (click)="open.set(true)"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m21 21-4.34-4.34" />
+        <circle cx="11" cy="11" r="8" />
+      </svg>
+      <span class="flex-1 text-start">Buscar componentes…</span>
+      <kbd class="rounded-md border px-1.5 py-px font-mono text-[0.6875rem]">{{
+        shortcutLabel
+      }}</kbd>
+    </button>
+    <!-- En el teléfono: un botón de 44 px. -->
+    <button
+      type="button"
+      appIconBtn="touch"
+      aria-haspopup="dialog"
+      aria-label="Buscar componentes"
+      class="lg:hidden"
+      (click)="open.set(true)"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m21 21-4.34-4.34" />
+        <circle cx="11" cy="11" r="8" />
+      </svg>
+    </button>
+
+    <mimi-command-dialog [(open)]="open" [items]="items()" (run)="run($event)" />
+    <p class="sr-only" role="status">{{ status() }}</p>
+  `,
+  host: { class: 'contents' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SiteSearch {
+  private readonly router = inject(Router);
+  private readonly theme = inject(ThemeService);
+  private readonly window = inject(DOCUMENT).defaultView;
+
+  readonly open = signal(false);
+  /** Lo que se anuncia después de una acción (por ejemplo, «Copiado»). */
+  protected readonly status = signal('');
+
+  protected readonly fieldClasses = SEARCH_FIELD_CLASSES;
+  protected readonly shortcutLabel = shortcutLabel(this.window?.navigator.platform);
+
+  private readonly pageGroups: MimiCommandGroup<SiteSearchData>[] = searchGroups(DOCS_NAV);
+
+  protected readonly items = computed<MimiCommandGroup<SiteSearchData>[]>(() => [
+    ...this.pageGroups,
+    {
+      label: 'Acciones',
+      items: [
+        {
+          id: 'toggle-theme',
+          label: this.theme.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro',
+          keywords: ['tema', 'modo', 'oscuro', 'claro', 'dark', 'light'],
+          data: { action: 'toggle-theme' },
+        },
+        {
+          id: 'copy-install',
+          label: `Copiar ${INSTALL_COMMAND}`,
+          keywords: ['instalar', 'cli', 'install'],
+          data: { action: 'copy-install' },
+        },
+      ],
+    },
+  ]);
+
+  protected run(item: MimiCommandItem<SiteSearchData>): void {
+    const data = item.data;
+    if (!data) return;
+    if ('path' in data) {
+      void this.router.navigateByUrl(data.path);
+    } else if (data.action === 'toggle-theme') {
+      this.theme.toggle();
+    } else {
+      void this.copy(INSTALL_COMMAND);
+    }
+  }
+
+  private async copy(text: string): Promise<void> {
+    try {
+      await this.window?.navigator.clipboard.writeText(text);
+      this.status.set(`Copiado: ${text}`);
+    } catch {
+      this.status.set('No se pudo copiar');
+    }
+  }
+}
