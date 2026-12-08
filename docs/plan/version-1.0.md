@@ -53,7 +53,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 
 ## 0.9.x: arreglos de la M.20, mejoras y componentes nuevos
 
-**Lo siguiente** (al día el 07/12/2026): la M.20 del usuario con [`docs/plan/m20-lista.md`](m20-lista.md) (y sus arreglos, la 1.0-12); la **5.12** (en la próxima rama, decidido por el usuario el 07/12/2026); la aprobación del diseño del lienzo «Mimi · Landing nueva» (fuera del repo) por el usuario, que desbloquea la 1.0-16 y la 1.0-20 (con DP.P como su puerta), y detrás la 1.0-17, la 1.0-18, la 1.0-21, la 1.0-22 y la 1.0-23; la M.33 y la M.34. La 5.14 se decide al llegar a la 1.0-18 (trae `@angular/ssr`, dependencia nueva). Sin rupturas (D2).
+**Lo siguiente** (al día el 07/12/2026): la M.20 del usuario con [`docs/plan/m20-lista.md`](m20-lista.md) (y sus arreglos, la 1.0-12); la **5.12** (en la próxima rama, decidido por el usuario el 07/12/2026); el diseño del lienzo «Mimi · Landing nueva», **aprobado por el usuario el 08/12/2026** ([`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md)), que desbloquea la 1.0-16 y la 1.0-20 (con DP.P como su puerta), y detrás la 1.0-17, la 1.0-18, la 1.0-21, la 1.0-22 y la 1.0-23; la M.33 y la M.34. La 5.14 se decide al llegar a la 1.0-18 (trae `@angular/ssr`, dependencia nueva). Sin rupturas (D2).
 
 **Hechas en la 0.9.x (sin publicar):** la 1.0-15 (D1) y la M.22 (07/12/2026); de los menores de accesibilidad de la puerta de la 0.9.0 (`docs/auto/release-0.9.0-2026-12-02.md`), sin casilla propia: **M2** (las regiones con scroll se enfocan solo si desbordan), **M3** (cada «Copiar código» se describe con el encabezado de su sección) y **M5** (los títulos del menú dejan de ser encabezados), hechas el 07/12/2026; **M4** a medias (los h1, las cabeceras de tabla y las piezas comunes del código en `rem`; el texto de las páginas, `text-[13px]`, va en la 1.0-20, decidido por el usuario el 07/12/2026). Informe: `docs/auto/permisos-gh-2026-12-07.md`.
 
@@ -88,9 +88,9 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
     - Una prueba que calcule los contrastes (que falle antes del cambio).
     - Capturas en claro y oscuro, fuera del repo (A10), para que el usuario apruebe el aspecto antes de cerrar la tarea.
     - Al terminar, se quita la limitación de la declaración de accesibilidad (`/docs/accessibility`), y la entrada va al CHANGELOG como cambio visual (no es una ruptura de API).
-- [ ] **1.0-16** Rediseño de la página de inicio del sitio (D3, decidido por el usuario el 02/12/2026). **Estado (07/12/2026): diseño hecho en el lienzo «Mimi · Landing nueva» (fuera del repo), pendiente de aprobación del usuario.** Sigue sin programarse hasta la aprobación (D3).
+- [ ] **1.0-16** Rediseño de la página de inicio del sitio (D3, decidido por el usuario el 02/12/2026). **Estado (08/12/2026): diseño aprobado por el usuario el 08/12/2026** (la puerta de diseño D3 de la 1.0-16, 1.0-17, 1.0-18, 1.0-20, 1.0-21 y 1.0-22): [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md). Antes (07/12/2026): diseño hecho en el lienzo, pendiente de aprobación.
   - Primero, un diseño hecho con el sistema de diseño «Mimi», que aprueba el usuario; después se programa (no antes). Al aprobarlo, entra al repo en una carpeta nueva (D8).
-  - Diseño: lienzo «Mimi · Landing nueva», pendiente de aprobación, fuera del repo.
+  - Diseño: [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md), aprobado por el usuario el 08/12/2026 (puerta de diseño D3; las vistas del lienzo «Mimi · Landing nueva» quedan fuera del repo).
   - Alcance del diseño:
     - **Hero** con una app de ejemplo hecha con componentes de Mimi que cambia entre 5 vistas (Panel, Proyecto, Calendario, Equipo y Ajustes), con pestañas y un botón de pausa (WCAG 2.2.2: lo que se mueve solo se puede parar).
     - **Secciones:** Así de simple, Cómo funciona, Temas, Accesibilidad, Buenas prácticas (la 1.0-17), Para desarrolladores, Blocks y el cierre.
@@ -104,10 +104,11 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - **Teléfono:** zonas táctiles de 44 px como mínimo; Sheet desde abajo en vez de Dialog; campos con texto de 16 px para que iOS no haga zoom; nada que dependa solo del hover; la acción principal al alcance del pulgar; y tablas que se convierten en tarjetas.
   - Cada punto con un ejemplo correcto y su motivo, y con lo que Mimi ya hace solo (por ejemplo, el Sheet de los paneles en el teléfono, las áreas táctiles de `md` o el `stack` de Table).
   - La usan los comandos de IA cuando lleguen (`ideas-ia.md`, «Después de la versión estable»).
-  - **Diseño (07/12/2026):** lienzo «Mimi · Landing nueva», pendiente de aprobación, fuera del repo. **30 reglas en 7 grupos:** Jerarquía y orden, Texto, Formularios, Ventanas y avisos, Estados y respuesta, Color y accesibilidad, y En el teléfono (lo de escritorio y teléfono de arriba se reparte entre ellos). Cada regla con un ejemplo **«Haz»** y otro **«Evita»**, hechos con componentes de Mimi (ejemplos del sitio, con el límite de 80 líneas de `CLAUDE.md`, regla 11). Al final, una **lista para revisar antes de publicar** (la base del futuro `/mimi:review`). Una sección en la página de inicio (1.0-16) que lleva a la guía.
+  - **Diseño (aprobado por el usuario el 08/12/2026):** [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md), «Buenas prácticas» (las vistas del lienzo quedan fuera del repo). **30 reglas en 7 grupos:** Jerarquía y orden, Texto, Formularios, Ventanas y avisos, Estados y respuesta, Color y accesibilidad, y En el teléfono (lo de escritorio y teléfono de arriba se reparte entre ellos). Cada regla con un ejemplo **«Haz»** y otro **«Evita»**, hechos con componentes de Mimi (ejemplos del sitio, con el límite de 80 líneas de `CLAUDE.md`, regla 11). Al final, una **lista para revisar antes de publicar** (la base del futuro `/mimi:review`). Una sección en la página de inicio (1.0-16) que lleva a la guía.
   - Con la plantilla de guías nueva (1.0-20) si ya está; si no, con `app-guide-page`.
   - Depende de: — (el diseño aprobado, para la forma de los «Haz» y «Evita»).
 - [ ] **1.0-18** `llms.txt` en el sitio (anotada a pedido del usuario el 07/12/2026; era el punto (b) de [`ideas-ia.md`](ideas-ia.md)).
+  - Diseño: [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md), «Para IA», aprobado por el usuario el 08/12/2026 (puerta de diseño D3).
   - `/llms.txt` (el índice) y `/llms-full.txt` (el texto de todas las páginas), generados al compilar desde las configuraciones de las páginas (`DocPage`) y las guías.
   - Un `.md` por página, enlazado desde su HTML con `<link rel="alternate" type="text/markdown">` y `<link rel="describedby">`.
   - Un botón «Copiar como Markdown» en cada página de componente (en el encabezado de la plantilla nueva, 1.0-20).
@@ -120,7 +121,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - Depende de: 1.0-17.
 - [ ] **1.0-20** Plantilla nueva de las páginas de componente, de Block y de guía (pedida por el usuario el 07/12/2026; referencia de forma: HeroUI). Absorbe DP.6; su puerta es **DP.P**.
   - v0.9.x · L · Depende de: el diseño aprobado · Bloquea: 1.0-22, DP.P
-  - Diseño: lienzo «Mimi · Landing nueva», pendiente de aprobación, fuera del repo.
+  - Diseño: [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md), aprobado por el usuario el 08/12/2026 (puerta de diseño D3; las vistas del lienzo «Mimi · Landing nueva» quedan fuera del repo).
   - **Página de componente:** título, una línea de descripción, «Copiar como Markdown» (1.0-18) y flechas anterior/siguiente; «Uso» con un playground y el código plegado («Ver código»); una sección por tipo de ejemplo, según el componente (Variantes, Colores, Tamaños, Con icono, Solo icono, Cargando, Deshabilitado, Ancho completo, Como enlace…); Personalización, API, Accesibilidad y Relacionados; el índice de la página con niveles.
   - **Menú izquierdo:** los grupos Empezar (Introducción, Instalación, Temas, CLI, Versiones y Buenas prácticas), Para IA y los componentes.
   - **Página de Block** (lo que era DP.6): vista previa real con selector de dispositivo, Instalación, Componentes que usa y API.
@@ -132,7 +133,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - Sin tocar los componentes ni su API (D2).
 - [ ] **1.0-21** Temas descargables, solo en el sitio (pedida por el usuario el 07/12/2026).
   - v0.9.x · M · Depende de: 1.0-16 (el menú «Tema» del header); los efectos de Nube, de la 1.0-23
-  - Diseño: lienzo «Mimi · Landing nueva», pendiente de aprobación, fuera del repo.
+  - Diseño: [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md), aprobado por el usuario el 08/12/2026 (puerta de diseño D3; las vistas del lienzo «Mimi · Landing nueva» quedan fuera del repo).
   - **Cinco temas:** Mimi (el de hoy), Caramelo, 8 bits, Nube (estilo Vuesax) y Sobrio (estilo Ant Design). Cada uno, **un archivo `.css` con variables `--mimi-*`** en claro y en oscuro (los nombres de `theme-base.css`; ningún color fijo en los componentes).
   - **Página «Temas»:** una galería, con «Usar» (cambia el sitio) y «Descargar» (el `.css`).
   - **Menú «Tema» en el header:** los temas, el tamaño sm/md/lg y «Crea el tuyo · Próximamente», desactivado (será mimi-studio, D7).
@@ -141,6 +142,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - Criterios de hecho: cada tema cumple el contraste de `theme/contrast.spec.ts` (texto 4,5:1; foco y borde de los campos 3:1) en claro y oscuro, con una prueba por tema; `/docs/states` se ve bien con cada uno (capturas fuera del repo, A10); los `.css` no entran en el CSS global del sitio (presupuestos, spec 10).
 - [ ] **1.0-22** Traducción al inglés (D12, paso 2; pedida por el usuario el 07/12/2026). Es la **5.6** y la **5.9**, adelantadas a la 0.9.x.
   - v0.9.x · L · Depende de: 1.0-20 aplicada a **todas** las páginas (los textos fuera del código y las rutas `/en`)
+  - Diseño: [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md) («Cabecera», «Idioma»), aprobado por el usuario el 08/12/2026 (puerta de diseño D3).
   - Traduce todas las páginas al inglés; publica `/en/llms.txt` y `/en/llms-full.txt` (con la 1.0-18); activa English en el selector de idioma (5.9, en el header de la 1.0-16).
   - **Mide los tokens** de `llms-full.txt` en español y en inglés (el ahorro de D12 no está medido) y anota el resultado en la tarea.
   - Los README (raíz y `packages/cli`) pasan a ser bilingües (lo que decía la 5.6).
