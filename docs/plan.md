@@ -98,6 +98,7 @@ Detalle: [docs/plan/mantenimiento.md](plan/mantenimiento.md), solo las abiertas.
 - [ ] M.32 `init.spec.ts` de la CLI pasa del límite de 5 s cuando corren todas las pruebas a la vez (anotada el 07/12/2026, sin arreglar) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [ ] M.33 axe intermitente en Data Table (oscuro) (anotada el 07/12/2026, sin arreglar) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [ ] M.34 Coherencia del tamaño `sm` (Textarea, los campos con disparador, Badge y Toggle Group; cambio visual, no de API; anotada el 07/12/2026) · v0.9.x · M · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
+- [x] M.35 Select, Dropdown Menu y Context Menu en la hoja del teléfono (de borde a borde, ítems como las opciones de Select, desplazamiento) y `align` como atributo en Dropdown Menu (hecha el 08/12/2026, sin rupturas) · v0.9.x · M · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 
 ## Diseño
 

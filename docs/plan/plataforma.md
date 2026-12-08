@@ -12,6 +12,7 @@ Las tareas que eran la Fase 5. Conservan sus números porque el código y la spe
 - [x] 5.8 Buscador Ctrl K (⌘K en Mac) en el header del sitio, con Command (G3.3). **Desde el 07/12/2026 (D11): v0.9.x, dentro de la 1.0-16**, con el diseño nuevo.
   - Depende de: G3.3 (hecha), 1.0-16 (el diseño aprobado)
   - Hecha el 08/12/2026 en la rama `auto/diseno-3a-2026-12-08` (modo autónomo): `layout/site-search.ts`, en diferido; spec 10, «Header». Informe: `docs/auto/diseno-3a-2026-12-08.md`.
+  - **D-2 (decidido por el usuario el 08/12/2026, opción a):** se deja así: Ctrl K no responde hasta que carga el chunk del buscador (en diferido, normalmente menos de un segundo después de abrir la página). Desde la segunda pasada, los Blocks se encuentran por su nombre en español y por su id (D-4).
 - [~] 5.9 Selector ES/EN en el header (el idioma va como prefijo en la ruta). **Desde el 07/12/2026 (D11 y D12): v0.9.x**; el selector entra con el header de la 1.0-16 (English desactivado) y se activa en la 1.0-22.
   - Estado (08/12/2026): el selector está en la cabecera nueva (rama `auto/diseno-3a-2026-12-08`), con Español marcado y English desactivado con «Pronto»; en el teléfono, en el menú. Falta activar English (1.0-22).
   - Depende de: 1.0-16; English, de la 1.0-22
