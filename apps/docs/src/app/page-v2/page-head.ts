@@ -12,6 +12,7 @@ import { MimiButton } from '@/components/ui/button';
 import { DocText } from '../doc-page/doc-text';
 import { siteText } from '../i18n/locale';
 import { docsNavNeighbors } from '../layout/docs-nav';
+import { SectionMenu } from './section-menu';
 
 /**
  * Cabecera de una página nueva (1.0-20; diseño, «Plantilla de componente» y «de guía»): la
@@ -20,9 +21,11 @@ import { docsNavNeighbors } from '../layout/docs-nav';
  */
 @Component({
   selector: 'app-page-head',
-  imports: [DocText, MimiButton, RouterLink],
+  imports: [DocText, MimiButton, RouterLink, SectionMenu],
   template: `
     <div class="flex flex-col gap-2.5" data-slot="page-head">
+      <!-- Por debajo de lg: «Componentes · Button», la lista de la sección (ButtonMovil). -->
+      <app-section-menu [path]="path" class="mb-1.5" />
       @if (group()) {
         <span class="text-[0.8125rem] font-medium text-muted-foreground">{{ group() }}</span>
       }
@@ -138,6 +141,7 @@ export class PageHead {
 
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly url = inject(Router).url;
+  protected readonly path = this.url.split(/[?#]/)[0];
   protected readonly neighbors = computed(() => docsNavNeighbors(this.url));
 
   protected readonly copied = signal(false);

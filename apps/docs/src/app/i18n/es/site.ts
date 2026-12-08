@@ -17,6 +17,14 @@ export const SITE_TEXT_ES = {
   hideCode: 'Ocultar',
   moreDetails: 'Más detalles',
   whatIsCopied: 'Qué se copia a tu proyecto',
+  /** El desplegable del teléfono encima del título («Componentes · Button»). */
+  sectionMenu: {
+    docs: 'Docs',
+    components: 'Componentes',
+    blocks: 'Blocks',
+    /** El nombre del botón: «Componentes · Button. Ir a otra página». */
+    label: (section: string, page: string) => `${section} · ${page}. Ir a otra página`,
+  },
   sections: {
     usage: 'Uso',
     installation: 'Instalación',

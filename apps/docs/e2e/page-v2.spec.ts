@@ -100,6 +100,64 @@ test('«En esta página» tiene niveles y «Recursos»; el menú marca la págin
   await expect(menu.getByRole('link', { name: /llms\.txt/ })).toHaveCount(0);
 });
 
+test('teléfono: «Componentes · Button» abre la lista, navega y marca la página', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'android', 'el desplegable es del teléfono');
+  await openDoc(page, '/docs/components/button', 'dark');
+  const trigger = page.locator('[data-slot="section-menu"]');
+  await expect(trigger).toHaveText('Componentes · Button');
+  const box = (await trigger.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  // Encima del título.
+  expect(box.y).toBeLessThan((await page.locator('h1').boundingBox())!.y);
+  await trigger.click();
+  const sheet = page.locator('mimi-sheet-frame[data-state="open"]');
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByRole('menuitemradio', { name: 'Button' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
+  // Abre en la página actual: con el foco y a la vista; ↓ sigue desde ahí.
+  const current = sheet.getByRole('menuitemradio', { name: 'Button' });
+  await expect(current).toBeFocused();
+  await expect(current).toBeInViewport();
+  await page.keyboard.press('ArrowDown');
+  await expect(sheet.getByRole('menuitemradio', { name: 'Toolbar', exact: true })).toBeFocused();
+  // Escape cierra y devuelve el foco al disparador.
+  await page.keyboard.press('Escape');
+  await expect(sheet).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page
+    .locator('mimi-sheet-frame[data-state="open"]')
+    .getByRole('menuitemradio', { name: 'Badge' })
+    .click();
+  await expect(page).toHaveURL(/\/docs\/components\/badge$/);
+});
+
+test('teléfono: el desplegable en una guía marca la página y pasa axe (claro y oscuro)', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'android', 'el desplegable es del teléfono');
+  const { describeViolations, runAxe } = await import('./axe');
+  for (const scheme of ['light', 'dark'] as const) {
+    await openDoc(page, '/docs/installation', scheme);
+    await page.locator('[data-slot="section-menu"]').click();
+    const sheet = page.locator('mimi-sheet-frame[data-state="open"]');
+    await expect(sheet.getByRole('menuitemradio', { name: 'Instalación' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    await sheet.evaluate((el) =>
+      Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
+    );
+    const violations = await runAxe(page, 'mimi-sheet-frame');
+    expect(violations, describeViolations(violations)).toEqual([]);
+    await page.keyboard.press('Escape');
+  }
+});
+
 for (const path of PAGES) {
   test(`${path}: a 390 px no se desborda a lo ancho`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
