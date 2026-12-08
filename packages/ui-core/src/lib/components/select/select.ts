@@ -71,7 +71,13 @@ import {
   type MimiResolvedPresentation,
   mimiResolvePresentation,
 } from '@/components/ui/utils/overlay-config';
-import { MimiSheetOutlet, MimiSheetOverlay } from '@/components/ui/utils/sheet';
+import {
+  MIMI_SHEET_EDGE_CLASSES,
+  MIMI_SHEET_ITEM_CLASSES,
+  MIMI_SHEET_SCROLL_HINT_CLASSES,
+  MimiSheetOutlet,
+  MimiSheetOverlay,
+} from '@/components/ui/utils/sheet';
 import { MIMI_SELECT_TEXT } from './select-texts';
 
 /*
@@ -251,9 +257,15 @@ const SEARCH_BAR_CLASSES =
   'flex h-10 shrink-0 items-center gap-2 border-b-[length:var(--mimi-border-width,1px)] border-border px-3 text-muted-foreground';
 const SHEET_SEARCH_BAR_CLASSES =
   'mx-3 mb-2 flex h-11 shrink-0 items-center gap-2 rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-select-border,var(--mimi-input-border,var(--mimi-input)))] px-3 text-muted-foreground focus-within:border-ring';
-/** En la hoja, la lista ocupa lo que quede y cada opción mide 44 px (objetivo táctil). */
-const SHEET_LIST_CLASSES = 'max-h-none min-h-0 flex-1 px-2 pb-2';
-const SHEET_OPTION_CLASSES = cn(OPTION_CLASSES, 'h-11');
+/**
+ * En la hoja, la lista ocupa lo que quede y se desplaza sola (el título y el buscador quedan
+ * arriba), con la señal de que sigue más abajo; cada opción mide 44 px (objetivo táctil).
+ */
+const SHEET_LIST_CLASSES = cn(
+  'max-h-none min-h-0 flex-1 overscroll-contain px-2 pb-2',
+  MIMI_SHEET_SCROLL_HINT_CLASSES,
+);
+const SHEET_OPTION_CLASSES = cn(OPTION_CLASSES, MIMI_SHEET_ITEM_CLASSES);
 
 const SEARCH_INPUT_CLASSES =
   'h-full min-w-0 flex-1 border-0 bg-transparent font-sans text-sm text-foreground outline-none placeholder:text-muted-foreground';
@@ -539,7 +551,7 @@ const SEARCH_INPUT_CLASSES =
       [mimiSheetSide]="mode() === 'fullscreen' ? 'full' : 'bottom'"
       [mimiSheetTitle]="sheetTitle() || panelLabel()"
       [mimiSheetSize]="sized.effective()"
-      [mimiSheetClass]="panelClass()"
+      [mimiSheetClass]="sheetClasses()"
       (mimiSheetClose)="close(false)"
       (mimiSheetDetach)="onSheetDetach()"
     >
@@ -747,6 +759,8 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
 
   protected readonly classes = computed(() => cn(TRIGGER_CLASSES, this.userClass()));
   protected readonly panelClasses = computed(() => cn(PANEL_CLASSES, this.panelClass()));
+  /** La hoja, de borde a borde; `panelClass` del usuario gana. */
+  protected readonly sheetClasses = computed(() => cn(MIMI_SHEET_EDGE_CLASSES, this.panelClass()));
 
   private readonly declared = contentChildren(MimiOptionItem, { descendants: true });
 

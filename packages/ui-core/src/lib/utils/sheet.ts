@@ -52,6 +52,44 @@ import {
  * Impórtala siempre con su archivo (`@/components/ui/utils/sheet`): trae el CDK.
  */
 
+/**
+ * La hoja inferior de los paneles de los componentes (Select, Dropdown Menu, Context Menu) en el
+ * teléfono (08/12/2026, informe del usuario): de borde a borde, pegada abajo, sin borde a los lados
+ * ni abajo y con el margen de la zona segura. El alto máximo es el de siempre sin los márgenes.
+ * El componente público Sheet no la usa: conserva su margen (`--mimi-sheet-inset`).
+ * @internal No forma parte de la API de Mimi.
+ */
+export const MIMI_SHEET_EDGE_CLASSES =
+  '[--mimi-sheet-inset:0px] rounded-b-none border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)]';
+
+/**
+ * Una opción de Select en la hoja: 44 px (objetivo táctil), padding de 8 px a los lados, 14 px y
+ * el texto a la izquierda. Los ítems de los menús en la hoja (abajo) se ven igual.
+ * @internal No forma parte de la API de Mimi.
+ */
+export const MIMI_SHEET_ITEM_CLASSES = 'h-11 px-2 text-sm text-left';
+
+/**
+ * El menú en la hoja: sin su caja (la pone la hoja), con los ítems como las opciones de Select
+ * (`MIMI_SHEET_ITEM_CLASSES`), la marca de las casillas y los radios a la derecha (donde Select pone
+ * la suya) y, si ningún ítem lleva ícono, sin la columna vacía del ícono.
+ * @internal No forma parte de la API de Mimi.
+ */
+export const MIMI_SHEET_MENU_CLASSES = [
+  'w-auto max-w-none rounded-none border-0 bg-transparent px-2 pt-0 pb-2 shadow-none',
+  '[&_[role^=menuitem]]:h-11 [&_[role^=menuitem]]:px-2 [&_[role^=menuitem]]:text-sm [&_[role^=menuitem]]:text-left',
+  '[&_[data-slot=menu-mark]]:order-last',
+  '[&:not(:has([data-slot=menu-icon]:not(:empty)))_[data-slot=menu-icon]]:hidden',
+].join(' ');
+
+/**
+ * Señal de que la lista sigue más abajo: una sombra suave en el borde de abajo, que desaparece al
+ * llegar al final (la tapa un fondo que se desplaza con el contenido). Con los colores del tema.
+ * @internal No forma parte de la API de Mimi.
+ */
+export const MIMI_SHEET_SCROLL_HINT_CLASSES =
+  '[background:linear-gradient(to_top,var(--mimi-sheet-bg,var(--mimi-popover))_40%,transparent)_bottom/100%_1.25rem_no-repeat_local,linear-gradient(to_top,color-mix(in_oklab,var(--mimi-foreground)_16%,transparent),transparent)_bottom/100%_0.75rem_no-repeat_scroll]';
+
 /** Dónde va la hoja. `full` = pantalla completa. */
 export type MimiSheetSide = 'bottom' | 'left' | 'right' | 'full';
 

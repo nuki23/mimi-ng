@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { MimiOverlayPresentation } from '@/components/ui/utils/overlay-config';
+import { MIMI_SHEET_SCROLL_HINT_CLASSES } from '@/components/ui/utils/sheet';
 import { MimiSelectImports, type MimiOption } from './select';
 
 // R.34: Select en el teléfono abre un diálogo (la hoja inferior) con su lista. No mete el panel
@@ -107,6 +108,12 @@ describe('Select en la hoja (R.34)', { timeout: 20_000 }, () => {
     ]);
     // Objetivos táctiles de 44 px.
     expect(options()[0].className).toContain('h-11');
+    // 08/12/2026: la hoja de borde a borde, la opción con las clases compartidas con los menús y
+    // la lista con la señal de que sigue más abajo.
+    expect(sheet()!.className).toContain('[--mimi-sheet-inset:0px]');
+    expect(options()[0].className).toContain('text-left');
+    expect(listbox.className).toContain(MIMI_SHEET_SCROLL_HINT_CLASSES);
+    expect(listbox.className).toContain('overscroll-contain');
     // Tocar una opción elige y cierra.
     options()[2].click();
     await new Promise((resolve) => setTimeout(resolve, 0));

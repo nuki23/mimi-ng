@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MimiContextMenuImports } from '@/components/ui/context-menu';
 import type { MimiOverlayPresentation } from '@/components/ui/utils/overlay-config';
+import { MIMI_SHEET_MENU_CLASSES } from '@/components/ui/utils/sheet';
 import { MimiDropdownMenuImports } from './dropdown-menu';
 
 // R.34: Dropdown y Context Menu en la hoja inferior en el teléfono (y con `presentation`).
@@ -74,8 +75,15 @@ describe('Menús en la hoja (R.34)', () => {
     expect(sheet()!.querySelector('[data-slot="title"]')!.textContent?.trim()).toBe('Acciones');
     const menu = sheet()!.querySelector('[role="menu"]')!;
     expect(menu).not.toBeNull();
-    // Objetivos táctiles de 44 px en la hoja (revisión de accesibilidad H5).
-    expect(menu.className).toContain('[&_[role^=menuitem]]:min-h-11');
+    // Objetivos táctiles de 44 px en la hoja (revisión de accesibilidad H5), y desde el
+    // 08/12/2026 los ítems como las opciones de Select y la hoja de borde a borde.
+    const classes = menu.className.split(' ');
+    for (const c of MIMI_SHEET_MENU_CLASSES.split(' ')) expect(classes).toContain(c);
+    expect(classes).toContain('[&_[role^=menuitem]]:h-11');
+    expect(sheet()!.className).toContain('[--mimi-sheet-inset:0px]');
+    expect(sheet()!.className).toContain('pb-[env(safe-area-inset-bottom)]');
+    // La columna del ícono se marca para poder esconderla si ningún ítem lleva ícono.
+    expect(menu.querySelector('[role="menuitem"] > [data-slot="menu-icon"]')).not.toBeNull();
     expect(document.activeElement?.closest('[role="menu"]')).toBe(menu);
     // Elegir un ítem cierra la hoja.
     menu.querySelector<HTMLElement>('[role="menuitem"]')!.click();

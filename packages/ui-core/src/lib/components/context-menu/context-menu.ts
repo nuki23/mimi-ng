@@ -37,12 +37,12 @@ import {
   type MimiResolvedPresentation,
   mimiResolvePresentation,
 } from '@/components/ui/utils/overlay-config';
-import { MimiSheetOverlay } from '@/components/ui/utils/sheet';
+import {
+  MIMI_SHEET_EDGE_CLASSES,
+  MIMI_SHEET_MENU_CLASSES,
+  MimiSheetOverlay,
+} from '@/components/ui/utils/sheet';
 import { cn } from '@/components/ui/utils/cn';
-
-/** En la hoja, el menú no lleva su caja: la pone la hoja. */
-const SHEET_PANEL_CLASSES =
-  'w-auto max-w-none rounded-none border-0 bg-transparent px-2 pt-0 pb-2 shadow-none [&_[role^=menuitem]]:min-h-11';
 import {
   MIMI_VIEWPORT_MARGIN,
   MimiOverlayFollow,
@@ -89,6 +89,7 @@ const handled = new WeakSet<Event>();
       [mimiSheetSide]="mode() === 'fullscreen' ? 'full' : 'bottom'"
       [mimiSheetTitle]="sheetTitle() || ariaLabel() || null"
       [mimiSheetSize]="sized.effective()"
+      [mimiSheetClass]="sheetEdgeClasses"
       (mimiSheetClose)="close()"
     >
       @for (key of [openKey()]; track key) {
@@ -170,7 +171,11 @@ export class MimiContextMenu {
   private readonly overlayConfig = inject(MIMI_OVERLAY_CONFIG);
   /** La presentación de esta apertura (se elige al abrir). */
   protected readonly mode = signal<MimiResolvedPresentation>('popover');
-  protected readonly sheetPanelClasses = computed(() => cn(this.userClass(), SHEET_PANEL_CLASSES));
+  /** En la hoja, el menú no lleva su caja (la pone la hoja) y sus ítems son como los de Select. */
+  protected readonly sheetPanelClasses = computed(() =>
+    cn(this.userClass(), MIMI_SHEET_MENU_CLASSES),
+  );
+  protected readonly sheetEdgeClasses = MIMI_SHEET_EDGE_CLASSES;
 
   protected readonly content = contentChild(MimiContextMenuContent);
   protected readonly sized = inject(MimiSized);
