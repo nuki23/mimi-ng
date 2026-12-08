@@ -10,7 +10,8 @@ Entra lo fusionado desde la 0.9.0: D1 en el tema por defecto y en `MIMI_THEME_NE
 | --------- | ----------------------------------------------------------------------------------- |
 | `3debfa5` | 1. Versión 0.9.1 y CHANGELOG                                                        |
 | `6e13d5e` | 2. «Cómo actualizar desde la 0.9.0» en el CHANGELOG, según la prueba con el paquete |
-| (este)    | 3. Este informe                                                                     |
+| `7501e90` | 3. Este informe (CI en verde sobre él)                                              |
+| (este)    | El resultado de la CI en el informe                                                 |
 
 ## 1. Versión y CHANGELOG (`3debfa5`)
 
@@ -98,7 +99,7 @@ npx ng build
 
 Presupuestos sin cambio (JS: aviso 345, error 360 kB; CSS: aviso 180, error 195 kB). Frente a la 0.9.0, el CSS crece por las variables de grosor y sombra y el borde nuevo, y el JS por M3 y M5 (ya informados en sus ramas).
 
-**CI:** ver abajo.
+**CI** (`gh run watch 47982177048`, run de push sobre `7501e90`, que contiene la versión y el CHANGELOG): **los 7 checks en verde**: Formato y build, Pruebas (docs, ui-core y CLI) y Playwright en chromium, firefox, webkit, android e iphone (más el paso previo «¿Corre la CI?»). Ningún Playwright falló por la máquina. El primer `gh run watch` se cortó por un error de red local («error connecting to api.github.com»), no de la CI; el segundo terminó con salida 0. El commit de esta línea (solo el informe) lanza otra CI.
 
 ## NO VERIFICADO
 
@@ -109,6 +110,6 @@ Presupuestos sin cambio (JS: aviso 345, error 360 kB; CSS: aviso 180, error 195 
 
 ## Para publicar
 
-La etiqueta `v0.9.1`: como la `v0.9.0`, que va sobre la fusión del PR en `main` (`be7890d`), ponla sobre el commit de fusión de esta rama en `main`; su contenido es el del último commit de la rama (ver el mensaje final). Después, `docs/proceso/release.md`: `npm publish` desde `packages/cli`, la etiqueta, la release de GitHub y el despliegue. Si publicas otro día, cambia la fecha del CHANGELOG.
+La etiqueta `v0.9.1`: como la `v0.9.0`, que va sobre la fusión del PR en `main` (`be7890d`), ponla sobre el commit de fusión de esta rama en `main`; su contenido es el del último commit de la rama. Si prefieres etiquetar antes de fusionar, el último commit de la rama (el de esta línea): el código y el CHANGELOG son los de `7501e90`, con la CI en verde. Después, `docs/proceso/release.md`: `npm publish` desde `packages/cli`, la etiqueta, la release de GitHub y el despliegue. Si publicas otro día, cambia la fecha del CHANGELOG.
 
 Limpieza: los proyectos de prueba y el `.tgz` siguen en `C:\t\prueba-0.9.1\` por si quieres verlos; ningún servidor quedó levantado.
