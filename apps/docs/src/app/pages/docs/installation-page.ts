@@ -87,7 +87,7 @@ export class InstallationPage {
     '    "pages": "src/app/pages"',
     '  },',
     '  "components": {',
-    '    "button": { "version": "0.9.0" }',
+    '    "button": { "version": "0.9.1" }',
     '  }',
     '}',
   ].join('\n');
