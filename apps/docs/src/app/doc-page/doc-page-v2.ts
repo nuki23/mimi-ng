@@ -19,6 +19,7 @@ import {
   type DocPage,
   tokenTables,
 } from './doc-page.types';
+import { docTextsCode, docTextsSentence } from './doc-texts';
 import { InstallExtrasView } from './install-extras';
 import { More } from './more';
 
@@ -59,6 +60,10 @@ export class DocPageV2View {
   protected readonly formsId = DOC_FORMS_ID;
   protected readonly h2 = 'text-[1.25rem] font-semibold tracking-[-0.015em]';
   protected readonly h3 = 'text-[0.9375rem] font-semibold';
+
+  /** «Textos» (el proveedor de textos), dentro de API, después de Servicio: el orden de la spec. */
+  protected readonly textsSentence = computed(() => docTextsSentence(this.page().texts ?? []));
+  protected readonly textsCode = computed(() => docTextsCode(this.page().texts ?? []));
 
   protected readonly markdown = computed(() => docPageMarkdown(this.page()));
   protected readonly tables = computed(() => tokenTables(this.page()));

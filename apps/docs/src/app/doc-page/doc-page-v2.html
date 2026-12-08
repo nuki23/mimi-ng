@@ -107,6 +107,13 @@
         <h3 id="service" [class]="h3">{{ apiTitles.service }}</h3>
         <app-api-table kind="service" [rows]="p.api.service!" />
       }
+      @if (p.texts?.length) {
+        <h3 id="texts" [class]="h3">{{ apiTitles.texts }}</h3>
+        <p data-slot="texts-sentence" class="text-[0.875rem] text-pretty text-muted-foreground">
+          <app-doc-text [text]="textsSentence()" />
+        </p>
+        <app-code-block [code]="textsCode()" lang="typescript" label="Textos en español" />
+      }
     </section>
 
     <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="accessibility">

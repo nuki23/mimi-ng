@@ -4,7 +4,10 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { HighlighterService } from '../code/highlighter.service';
 import { isPageV2, pageResources } from '../layout/page-v2';
+import { DocPageV2View } from '../doc-page/doc-page-v2';
+import type { DocPage } from '../doc-page/doc-page.types';
 import { BUTTON_PAGE } from '../pages/docs/components/button/button.page';
+import { SELECT_PAGE } from '../pages/docs/components/select/select.page';
 import { INSTALLATION_ES } from '../pages/docs/guides/installation.es';
 import { FoldedCode } from './folded-code';
 import { blockMarkdown, docPageMarkdown, guideMarkdown } from './markdown';
@@ -23,6 +26,9 @@ const HIGHLIGHTER = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class HeadHost {}
+
+@Component({ template: '<p>demo</p>', changeDetection: ChangeDetectionStrategy.OnPush })
+class Empty {}
 
 describe('Plantilla nueva (1.0-20): piezas', () => {
   describe('FoldedCode', () => {
@@ -107,6 +113,49 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
       await new Promise((resolve) => setTimeout(resolve));
       TestBed.tick();
       expect(el.querySelector('[role="status"]')!.textContent).toBe('No se pudo copiar');
+    });
+  });
+
+  describe('Textos (el proveedor de textos) en la página nueva', () => {
+    it('va en API, después de Servicio, con la frase y el código de Select', async () => {
+      TestBed.configureTestingModule({ providers: [HIGHLIGHTER, provideRouter([])] });
+      const fixture = TestBed.createComponent(DocPageV2View);
+      const page: DocPage = {
+        ...SELECT_PAGE,
+        demo: { ...SELECT_PAGE.demo, component: Empty },
+        examples: {},
+        forms: undefined,
+        tokens: undefined,
+        layout: 'v2',
+      };
+      fixture.componentRef.setInput('page', page);
+      await fixture.whenStable();
+      const el = fixture.nativeElement as HTMLElement;
+      const h3 = Array.from(el.querySelectorAll('h3[id]')).map((h) => h.id);
+      expect(h3.at(-1)).toBe('texts');
+      expect(el.querySelector('#texts')!.closest('section')!.getAttribute('aria-labelledby')).toBe(
+        'api',
+      );
+      expect(el.querySelector('[data-slot="texts-sentence"]')!.textContent).toContain(
+        'MIMI_SELECT_TEXT_ES trae el español',
+      );
+      expect(el.querySelector('#texts ~ app-code-block pre')!.textContent).toContain(
+        'provideMimiSelectText(MIMI_SELECT_TEXT_ES)',
+      );
+    });
+
+    it('una página sin textos no tiene la sección', async () => {
+      TestBed.configureTestingModule({ providers: [HIGHLIGHTER, provideRouter([])] });
+      const fixture = TestBed.createComponent(DocPageV2View);
+      fixture.componentRef.setInput('page', BUTTON_PAGE);
+      await fixture.whenStable();
+      expect((fixture.nativeElement as HTMLElement).querySelector('#texts')).toBeNull();
+    });
+
+    it('el Markdown también los lleva', () => {
+      const md = docPageMarkdown(SELECT_PAGE);
+      expect(md).toContain('### Textos');
+      expect(md).toContain('provideMimiSelectText(MIMI_SELECT_TEXT_ES)');
     });
   });
 

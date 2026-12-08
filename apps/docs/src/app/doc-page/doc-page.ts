@@ -24,6 +24,7 @@ import {
   type DocPage,
   tokenTables,
 } from './doc-page.types';
+import { docTextsCode, docTextsSentence } from './doc-texts';
 import { InstallExtrasView } from './install-extras';
 import { More } from './more';
 
@@ -79,33 +80,10 @@ export class DocPageView {
   /** Las tablas de «Variables CSS»: la del componente y, si hay, las de lo que usa por dentro. */
   protected readonly tables = computed(() => tokenTables(this.page()));
 
-  protected readonly textsSentence = computed(() => {
-    const names = (this.page().texts ?? []).map((t) => `\`${t.constant}\``);
-    const list =
-      names.length > 1 ? `${names.slice(0, -1).join(', ')} y ${names.at(-1)}` : (names[0] ?? '');
-    const verb = names.length > 1 ? 'traen' : 'trae';
-    return `Los textos propios están en inglés por defecto. ${list} ${verb} el español; lo que no definas sigue en inglés.`;
-  });
+  protected readonly textsSentence = computed(() => docTextsSentence(this.page().texts ?? []));
 
   /** El código de «Textos»: los proveedores con las constantes en español. */
-  protected readonly textsCode = computed(() => {
-    const texts = this.page().texts ?? [];
-    if (!texts.length) return '';
-    const [first] = texts;
-    return [
-      '// app.config.ts',
-      ...texts.map(
-        (t) => `import { ${t.constant}, ${t.provider} } from '@/components/ui/${t.path}';`,
-      ),
-      '',
-      'export const appConfig: ApplicationConfig = {',
-      '  providers: [',
-      ...texts.map((t) => `    ${t.provider}(${t.constant}),${t.note ? ` // ${t.note}` : ''}`),
-      `    // o solo algunos: ${first.provider}({ ...${first.constant}, … })`,
-      '  ],',
-      '};',
-    ].join('\n');
-  });
+  protected readonly textsCode = computed(() => docTextsCode(this.page().texts ?? []));
 
   constructor() {
     effect(() => {

@@ -1,6 +1,7 @@
 import { trimCode } from '../code/code-block';
 import { plainText } from '../doc-page/doc-text';
 import type { DocPage } from '../doc-page/doc-page.types';
+import { docTextsCode, docTextsSentence } from '../doc-page/doc-texts';
 import type { GuideBlock, GuidePage } from '../guide-page/guide-page.types';
 
 /**
@@ -57,6 +58,9 @@ export function docPageMarkdown(page: DocPage): string {
             page.api.outputs.map((row) => [`\`${row.name}\``, `\`${row.type}\``, row.description]),
           ),
         ]
+      : []),
+    ...(page.texts?.length
+      ? ['### Textos', mdText(docTextsSentence(page.texts)), fence(docTextsCode(page.texts), 'ts')]
       : []),
     '## Accesibilidad',
     page.accessibility.points.map((point) => `- ${mdText(point)}`).join('\n'),

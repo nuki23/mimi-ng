@@ -220,8 +220,10 @@ function expectPageV2(article: Element, page: DocPage): void {
   const apiIds = (['inputs', 'outputs', 'parts', 'service'] as const).filter(
     (s) => s === 'inputs' || page.api[s]?.length,
   );
+  // «Textos», dentro de API después de Servicio (el orden de la spec); las variables, en Personalización.
+  const textsIds = page.texts?.length ? ['texts'] : [];
   const h3 = Array.from(article.querySelectorAll('h3[id]')).map((h) => h.id);
-  expect(h3).toEqual([...exampleIds, ...apiIds]);
+  expect(h3).toEqual([...exampleIds, ...apiIds, ...textsIds]);
   const cards = Array.from(article.querySelectorAll('app-example-card'));
   expect(cards.length).toBe(liveExamples(page).length + 1);
   for (const card of cards) {
