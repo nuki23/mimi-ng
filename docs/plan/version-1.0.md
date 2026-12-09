@@ -127,7 +127,16 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - Depende de: 1.0-17.
 - [~] **1.0-20** Plantilla nueva de las páginas de componente, de Block y de guía (pedida por el usuario el 07/12/2026; referencia de forma: HeroUI). Absorbe DP.6; su puerta es **DP.P**.
   - v0.9.x · L · Depende de: el diseño aprobado · Bloquea: 1.0-22, DP.P
-  - Estado (08/12/2026): **primera parte hecha** en la rama `auto/diseno-3a-2026-12-08` (modo autónomo): Button, login-01, Instalación e Introducción, con el menú lateral nuevo, el índice con niveles y «Recursos», «Copiar como Markdown» (un resumen), las flechas, los ejemplos con el código plegado, la estructura de dos idiomas y el texto en `rem`. Lo que falta y en qué se aparta del diseño: `docs/auto/diseno-3a-2026-12-08.md`. La spec ya describe la plantilla nueva (`docs/spec/plantilla-pagina.md`, «Plantilla nueva»). Falta la segunda parte (las demás páginas), y con ella reescribir la regla 11 de `CLAUDE.md` y quitar la plantilla anterior.
+  - Estado (08/12/2026): **primera parte hecha** en la rama `auto/diseno-3a-2026-12-08` (modo autónomo): Button, login-01, Instalación e Introducción, con el menú lateral nuevo, el índice con niveles y «Recursos», «Copiar como Markdown» (un resumen), las flechas, los ejemplos con el código plegado, la estructura de dos idiomas y el texto en `rem`. Lo que falta y en qué se aparta del diseño: `docs/auto/diseno-3a-2026-12-08.md`.
+  - Estado (08/12/2026, rama `auto/diseno-3b-2026-12-08`, modo autónomo): **segunda parte hecha**. Informe: `docs/auto/diseno-3b-2026-12-08.md`.
+    - «Textos» en API.
+    - La pieza de controles de «Uso» (D-3) en 35 páginas.
+    - Los 9 Blocks como configuración (`BlockPage`), con su nombre en la pestaña y en el Markdown.
+    - Las 44 páginas de componentes y las 9 guías que quedaban con la plantilla nueva. Las guías con partes en vivo (Tamaños, Estados, Tema) usan el bloque `live`.
+    - El desplegable del teléfono con «Filtrar…».
+    - Se quitó la plantilla anterior: ya no hay interruptor `layout`, la plantilla del sitio es la única.
+    - La spec (`docs/spec/plantilla-pagina.md`, «Plantilla del sitio») y la regla 11 de `CLAUDE.md`, al día.
+    - **Falta:** la puerta **DP.P**, que se recorre aparte; los controles de Toolbar y Context Menu, cuya demo de «Uso» pasaría de 60 líneas; y la revisión de las capturas contra el lienzo, que hace el usuario.
   - Diseño: [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md), aprobado por el usuario el 08/12/2026 (puerta de diseño D3; las vistas del lienzo «Mimi · Landing nueva» quedan fuera del repo).
   - **Página de componente:** título, una línea de descripción, «Copiar como Markdown» (1.0-18) y flechas anterior/siguiente; «Uso» con un playground y el código plegado («Ver código»); una sección por tipo de ejemplo, según el componente (Variantes, Colores, Tamaños, Con icono, Solo icono, Cargando, Deshabilitado, Ancho completo, Como enlace…); Personalización, API, Accesibilidad y Relacionados; el índice de la página con niveles.
   - **Menú izquierdo:** los grupos Empezar (Introducción, Instalación, Temas, CLI, Versiones y Buenas prácticas), Para IA y los componentes.
@@ -139,9 +148,9 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - **Decisiones del usuario (08/12/2026)**, sobre la primera parte:
     - **D-4 (a):** cada Block con un nombre en español en la configuración del sitio (no en el registro de la CLI), con el id en mono al lado; hecho el 08/12/2026 (segunda pasada de `diseno-3a`).
     - **D-5 (a):** se mantiene el grupo «Guías» del menú lateral (el diseño no lo tiene; sin él, esas páginas quedaban sin entrada).
-    - **Pendiente de la segunda parte (3B), D-3 (a):** una pieza genérica de controles para «Uso», como en el diseño aprobado (`Button.dc.html`): el botón «Opciones del ejemplo» arriba a la derecha de la demo y el panel de controles debajo. Hoy «Uso» pinta la demo de siempre.
-    - **Pendiente de la segunda parte (3B):** la sección «Textos» (el proveedor de textos) de la página nueva de componente; Button no la tiene y la plantilla nueva todavía no la pinta.
-    - **Pendiente de la segunda parte (3B), por D-6:** los Blocks pasan a configuración (como `DocPage`), para que los lea el script de la 1.0-18.
+    - **D-3 (a), hecha en la segunda parte (08/12/2026):** una pieza genérica de controles para «Uso», como en el diseño aprobado (`Button.dc.html`): el botón «Opciones del ejemplo» arriba a la derecha de la demo y el panel de controles debajo (`page-v2/playground.ts`, `DocPage.playground`).
+    - **Hecha en la segunda parte (08/12/2026):** la sección «Textos» (el proveedor de textos), como último h3 de API.
+    - **Hecha en la segunda parte (08/12/2026), por D-6:** los Blocks como configuración (`BlockPage`, `pages/docs/blocks/<id>.block.ts`), para que los lea el script de la 1.0-18.
   - Criterios de hecho: la prueba de estructura (`doc-pages.spec.ts` y su par de guías y Blocks) al día y sin excepciones; las reglas de `CLAUDE.md` (regla 11 de Angular) y `docs/spec/plantilla-pagina.md` reescritas con la plantilla nueva; Playwright en claro y oscuro; los presupuestos sin subir (spec 10); DP.P recorrida.
   - Sin tocar los componentes ni su API (D2).
 - [ ] **1.0-21** Temas descargables, solo en el sitio (pedida por el usuario el 07/12/2026).

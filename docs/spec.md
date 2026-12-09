@@ -1510,7 +1510,8 @@ apps/docs/src/app/
 │   ├── site-header.*        # Header fijo
 │   ├── docs-nav.ts          # Configuración de la sidebar (DOCS_NAV)
 │   ├── docs-sidebar.*       # Sidebar generada desde DOCS_NAV
-│   ├── docs-layout.*        # Grilla: sidebar + migas + contenido + TOC
+│   ├── docs-layout.*        # Grilla: sidebar + contenido (820 px) + TOC con «Recursos»
+│   ├── page-resources.ts    # «Recursos» de cada página (código fuente y CHANGELOG)
 │   ├── docs-toc.*           # TOC automática
 │   └── mobile-nav.*         # Panel lateral (< lg) y su servicio
 ├── pages/                   # home-page, not-found-page, docs/*-page
