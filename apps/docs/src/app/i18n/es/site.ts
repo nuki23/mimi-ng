@@ -37,6 +37,9 @@ export const SITE_TEXT_ES = {
     state: 'Estado',
     /** El Select de un control sin valor por defecto (`tone` de Button: el tono natural). */
     none: 'Por defecto',
+    /** La primera opción del tamaño: la demo hereda el del contenedor y el código no lleva `size`. */
+    auto: 'Auto',
+    sizeHint: 'Hereda el tamaño del contenedor; en este sitio es sm.',
     labels: {
       variant: 'Variante',
       tone: 'Tono',

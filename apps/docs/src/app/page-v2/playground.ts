@@ -25,6 +25,16 @@ export type PlaygroundValues = Readonly<Record<string, string | boolean | null>>
 
 const LITERALS = /^\s*'[^']*'(\s*\|\s*'[^']*')*\s*$/;
 
+/** La opción «Auto» del tamaño: la demo no recibe `size` y hereda el del contenedor. */
+export const AUTO = 'auto';
+
+/** El valor que recibe la demo: «Auto» y lo no elegido, nada (la entrada se queda sin valor). */
+export function demoValue(
+  value: string | boolean | null | undefined,
+): string | boolean | undefined {
+  return value === AUTO || value === null ? undefined : value;
+}
+
 /**
  * Los controles de una página, leídos de su API (D-3): `'a' | 'b'` da un grupo de opciones;
  * `boolean`, un interruptor. Una entrada que no se puede controlar (un `string` libre sin
@@ -54,12 +64,14 @@ export function playgroundControls(
     const fromType = LITERALS.test(row.type)
       ? [...row.type.matchAll(/'([^']*)'/g)].map((m) => m[1])
       : [];
-    const options = playground.options?.[row.name] ?? fromType;
-    if (!options.length) return [];
+    const listed = playground.options?.[row.name] ?? fromType;
+    if (!listed.length) return [];
+    // `size` hereda el del contenedor (el sitio va en `sm`), aunque su fila de la API diga solo
+    // `'md'`: su primera opción es «Auto», marcada al empezar, y el código no lleva `size`.
+    const auto = row.name === 'size';
+    const options = auto ? [AUTO, ...listed] : listed;
     // Solo un literal entero: «'md' (o el del contenedor…)» hereda, así que no hay valor inicial.
-    // `size` nunca lo tiene: todo control lo hereda del contenedor (el sitio va en `sm`), aunque su
-    // fila de la API diga solo `'md'`.
-    const first = row.name === 'size' ? null : (/^\s*'([^']*)'\s*$/.exec(row.default)?.[1] ?? null);
+    const first = auto ? AUTO : (/^\s*'([^']*)'\s*$/.exec(row.default)?.[1] ?? null);
     return [
       {
         kind: 'options',
@@ -161,13 +173,21 @@ export function playgroundCode(
                 size="sm"
                 [attr.data-control]="c.name"
                 [aria-labelledby]="id() + '-' + c.name"
+                [aria-describedby]="c.options[0] === auto ? id() + '-size-hint' : undefined"
                 [value]="values()[c.name] ?? null"
                 (valueChange)="pick(c, $event)"
               >
                 @for (option of c.options; track option) {
-                  <button [mimiToggleGroupItem]="option" class="font-mono">{{ option }}</button>
+                  <button [mimiToggleGroupItem]="option" [class.font-mono]="option !== auto">
+                    {{ option === auto ? text.auto : option }}
+                  </button>
                 }
               </mimi-toggle-group>
+            }
+            @if (c.options[0] === auto) {
+              <span [id]="id() + '-size-hint'" class="text-[0.75rem] text-muted-foreground">{{
+                text.sizeHint
+              }}</span>
             }
           </div>
         }
@@ -205,6 +225,7 @@ export class Playground {
   readonly id = input.required<string>();
 
   protected readonly text = siteText().playground;
+  protected readonly auto = AUTO;
 
   protected choices(): readonly PlaygroundControl[] {
     return this.controls().filter((c) => c.kind === 'options');

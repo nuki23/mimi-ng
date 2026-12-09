@@ -44,8 +44,23 @@ describe('Controles de «Uso» (D-3)', () => {
     ]);
     expect(variant.kind === 'options' && variant.list).toBeNull();
     // `options` de la página: sin `icon`.
-    // «'md' (o el del contenedor con mimiSize)»: hereda el tamaño del sitio, sin valor inicial.
-    expect(size).toMatchObject({ options: ['sm', 'md', 'lg'], initial: null });
+    // «'md' (o el del contenedor con mimiSize)»: hereda el tamaño del sitio. La primera opción es
+    // «Auto», marcada al empezar: el código no lleva `size`.
+    expect(size).toMatchObject({ options: ['auto', 'sm', 'md', 'lg'], initial: 'auto' });
+  });
+
+  it('«Auto» en el tamaño: el código sin `size`; sm, md o lg lo escriben', () => {
+    const playground = BUTTON_PAGE.playground!;
+    const controls = playgroundControls(playground, BUTTON_PAGE.api.inputs);
+    const initial = playgroundInitial(controls, playground);
+    expect(initial['size']).toBe('auto');
+    expect(playgroundCode(playground, controls, initial)).toBe('<button mimiBtn>Guardar</button>');
+    expect(playgroundCode(playground, controls, { ...initial, size: 'lg' })).toBe(
+      '<button mimiBtn size="lg">Guardar</button>',
+    );
+    expect(playgroundCode(playground, controls, { ...initial, size: 'md' })).toBe(
+      '<button mimiBtn size="md">Guardar</button>',
+    );
   });
 
   it('el código escribe solo lo que no es el valor por defecto de la API', () => {
@@ -71,11 +86,15 @@ describe('Controles de «Uso» (D-3)', () => {
     expect(playgroundCode(playground, controls, initial)).toContain('variant="soft"');
   });
 
-  it('`size` no tiene valor inicial aunque la API diga solo `md`: hereda el `sm` del sitio', () => {
+  it('`size` empieza en «Auto» aunque la API diga solo `md`: hereda el `sm` del sitio', () => {
     const controls = playgroundControls({ inputs: ['size'], code: '<mimi-progress{attrs} />' }, [
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: '' },
     ]);
-    expect(controls[0]).toMatchObject({ name: 'size', initial: null });
+    expect(controls[0]).toMatchObject({
+      name: 'size',
+      options: ['auto', 'sm', 'md', 'lg'],
+      initial: 'auto',
+    });
   });
 
   it('una entrada que no está en la API (el disabled nativo de Input) se describe en la página', () => {
@@ -133,6 +152,33 @@ describe('Controles de «Uso» (D-3)', () => {
       panel.querySelector<HTMLElement>('[data-control="disabled"] [role="switch"]')!.click();
       await TestBed.inject(ApplicationRef).whenStable();
       expect((demo as HTMLButtonElement).disabled).toBe(true);
+    });
+
+    it('el tamaño empieza en «Auto», con la frase debajo; lg cambia la demo y el código', async () => {
+      const el = await render();
+      el.querySelector<HTMLButtonElement>('[data-slot="playground-toggle"]')!.click();
+      await TestBed.inject(ApplicationRef).whenStable();
+      const group = el.querySelector('[data-control="size"]')!;
+      const items = Array.from(group.querySelectorAll<HTMLButtonElement>('button'));
+      expect(items.map((b) => b.textContent!.trim())).toEqual(['Auto', 'sm', 'md', 'lg']);
+      expect(items[0].getAttribute('aria-checked')).toBe('true');
+      const hint = document.getElementById(group.getAttribute('aria-describedby')!)!;
+      expect(hint.textContent).toContain('Hereda el tamaño del contenedor');
+      expect(hint.textContent).toContain('sm');
+      const code = () => el.querySelector('[data-slot="folded-code"] pre')!.textContent!;
+      expect(code()).not.toContain('size=');
+
+      const demo = el.querySelector('app-button-demo-example button')!;
+      items[3].click();
+      await TestBed.inject(ApplicationRef).whenStable();
+      expect(items[3].getAttribute('aria-checked')).toBe('true');
+      expect(demo.getAttribute('data-size')).toBe('lg');
+      expect(code()).toContain('<button mimiBtn size="lg">Guardar</button>');
+
+      // De vuelta a «Auto»: el código vuelve a no llevar `size`.
+      items[0].click();
+      await TestBed.inject(ApplicationRef).whenStable();
+      expect(code()).not.toContain('size=');
     });
 
     it('sin controles, no hay botón', async () => {

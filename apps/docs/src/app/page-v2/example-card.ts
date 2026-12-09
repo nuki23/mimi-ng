@@ -17,7 +17,13 @@ import { trimCode } from '../code/code-block';
 import type { ApiRow, DocExample, DocPlayground } from '../doc-page/doc-page.types';
 import { siteText } from '../i18n/locale';
 import { FoldedCode } from './folded-code';
-import { Playground, playgroundCode, playgroundControls, playgroundInitial } from './playground';
+import {
+  demoValue,
+  Playground,
+  playgroundCode,
+  playgroundControls,
+  playgroundInitial,
+} from './playground';
 
 let nextId = 0;
 
@@ -126,7 +132,7 @@ export class ExampleCard {
       if (!ref || !this.controls().length) return;
       untracked(() => {
         for (const [name, value] of Object.entries(values)) {
-          ref.setInput(name, value ?? undefined);
+          ref.setInput(name, demoValue(value));
         }
       });
     });

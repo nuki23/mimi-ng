@@ -213,6 +213,35 @@ test('Opciones del ejemplo: el teclado abre el panel, elige y la demo cambia en 
   await expect(variant).toBeHidden();
 });
 
+test('Opciones del ejemplo: el tamaño empieza en «Auto» (el sm del sitio) y lg se elige con flechas', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/components/button');
+  await page.getByRole('button', { name: 'Opciones del ejemplo' }).click();
+  const size = page.getByRole('radiogroup', { name: 'Tamaño' });
+  const auto = size.getByRole('radio', { name: 'Auto' });
+  await expect(auto).toHaveAttribute('aria-checked', 'true');
+  await expect(
+    page.getByText('Hereda el tamaño del contenedor; en este sitio es sm.'),
+  ).toBeVisible();
+  const code = page.locator('[data-slot="folded-code"] pre').first();
+  await expect(code).not.toContainText('size=');
+  const demo = page.locator('app-button-demo-example button');
+  const small = (await demo.boundingBox())!.height;
+
+  await auto.focus();
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+  await expect(size.getByRole('radio', { name: 'lg' })).toHaveAttribute('aria-checked', 'true');
+  await expect(demo).toHaveAttribute('data-size', 'lg');
+  await expect(code).toContainText('<button mimiBtn size="lg">Guardar</button>');
+  expect((await demo.boundingBox())!.height).toBeGreaterThan(small);
+
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowLeft');
+  await expect(auto).toHaveAttribute('aria-checked', 'true');
+  await expect(code).not.toContainText('size=');
+  expect((await demo.boundingBox())!.height).toBe(small);
+});
+
 /** Las páginas con controles en «Uso» (D-3). */
 const PLAYGROUND_PAGES = [
   'button',
