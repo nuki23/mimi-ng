@@ -45,7 +45,7 @@ export function exampleFileCode(example: DocExample): string {
     <div class="overflow-hidden rounded-card border bg-card" data-slot="example">
       <div
         data-slot="example-preview"
-        class="relative flex flex-wrap items-center justify-center gap-2.5 px-6 py-9"
+        class="relative flex flex-wrap items-center justify-center gap-2.5 bg-card px-6 py-9"
         [class.min-h-45]="!large()"
         [class.min-h-75]="large()"
       >

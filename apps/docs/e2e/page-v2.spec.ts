@@ -248,22 +248,26 @@ const PLAYGROUND_PAGES = [
   'accordion',
   'tabs',
   'stepper',
+  // Estado y carga.
+  'progress',
 ];
 
+// Una prueba por página y modo: las páginas grandes (Select, Data Table) no caben dos veces en
+// los 30 s de una prueba.
 for (const name of PLAYGROUND_PAGES) {
-  test(`Opciones del ejemplo: ${name}, axe sin violaciones con el panel abierto (claro y oscuro)`, async ({
-    page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name === 'firefox', 'axe corre en chromium y android');
-    const { describeViolations, runAxe } = await import('./axe');
-    for (const scheme of ['light', 'dark'] as const) {
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`Opciones del ejemplo: ${name}, axe sin violaciones con el panel abierto (${scheme})`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name === 'firefox', 'axe corre en chromium y android');
+      const { describeViolations, runAxe } = await import('./axe');
       await openDoc(page, `/docs/components/${name}`, scheme);
       await page.getByRole('button', { name: 'Opciones del ejemplo' }).click();
       await expect(page.locator('[data-slot="playground"]')).toBeVisible();
       const violations = await runAxe(page, '[data-slot="example"]');
       expect(violations, `${name} (${scheme}): ${describeViolations(violations)}`).toEqual([]);
-    }
-  });
+    });
+  }
 }
 
 for (const path of PAGES) {

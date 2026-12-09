@@ -49,7 +49,12 @@ test('Table, scroll: la tabla se desliza y la primera columna queda fija', async
     return { first, second, overflow: el.scrollWidth - el.clientWidth };
   });
   expect(before.overflow).toBeGreaterThan(0);
-  await scroller.evaluate((el) => (el.scrollLeft = 80));
+  // Lo que se pueda desplazar, hasta 80 px (con la plantilla nueva, la vista previa es más ancha).
+  const moved = await scroller.evaluate((el) => {
+    el.scrollLeft = 80;
+    return el.scrollLeft;
+  });
+  expect(moved).toBeGreaterThan(0);
   await expect
     .poll(() =>
       scroller.evaluate((el) => el.querySelector('tbody td')!.getBoundingClientRect().left),
@@ -58,7 +63,7 @@ test('Table, scroll: la tabla se desliza y la primera columna queda fija', async
   const second = await scroller.evaluate(
     (el) => el.querySelectorAll('tbody td')[1].getBoundingClientRect().left,
   );
-  expect(second).toBeLessThan(before.second - 40);
+  expect(second).toBeCloseTo(before.second - moved, 0);
 });
 
 test('Data Table: tarjetas con casilla y acciones; buscar, filtrar y ordenar en una hoja', async ({

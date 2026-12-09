@@ -22,6 +22,8 @@ import tonesSource from './examples/progress-tones.example' with { loader: 'text
 
 /** La página de Progress (tarea G2.10), con la plantilla de página (DP.2). */
 export const PROGRESS_PAGE: DocPage = {
+  // Plantilla nueva (1.0-20, segunda parte).
+  layout: 'v2',
   name: 'Progress',
   lead: 'Indicador del avance de una tarea, determinado o indeterminado, en barra o en círculo y en cinco tonos.',
   demo: {
@@ -160,4 +162,8 @@ export const PROGRESS_PAGE: DocPage = {
     dataAttributes: ['data-state', 'data-tone', 'data-shape', 'data-size'],
   },
   tokens: 'progress',
+  playground: {
+    inputs: ['tone', 'shape', 'size'],
+    code: '<mimi-progress [value]="value"{attrs} />',
+  },
 };

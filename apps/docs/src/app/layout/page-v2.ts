@@ -54,6 +54,10 @@ export const PAGE_V2_PATHS: ReadonlySet<string> = new Set([
     'tabs',
     'separator',
     'stepper',
+    // Estado y carga.
+    'progress',
+    'skeleton',
+    'loading',
   ].map((name) => `/docs/components/${name}`),
 ]);
 

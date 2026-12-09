@@ -87,9 +87,12 @@ for (const side of ['right', 'left', 'bottom'] as const) {
   });
 }
 
-test('Blocks: a 360 px, cada estado del selector cabe en su botón', async ({ page }, info) => {
-  test.skip(!isPhone(info.project.name), 'solo en los teléfonos');
-  for (const name of ['dashboard-01', 'kanban-01', 'table-01']) {
+// Una prueba por Block: tres páginas con su vista previa no caben en los 30 s de una prueba.
+for (const name of ['dashboard-01', 'kanban-01', 'table-01']) {
+  test(`Blocks: a 360 px, cada estado del selector cabe en su botón (${name})`, async ({
+    page,
+  }, info) => {
+    test.skip(!isPhone(info.project.name), 'solo en los teléfonos');
     await openDoc(page, `/docs/blocks/${name}`);
     const buttons = page.locator('[data-slot="states"] button');
     expect(await buttons.count()).toBeGreaterThan(1);
@@ -97,8 +100,8 @@ test('Blocks: a 360 px, cada estado del selector cabe en su botón', async ({ pa
       els.filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent!.trim()),
     );
     expect(overflow, name).toEqual([]);
-  }
-});
+  });
+}
 
 test('Reflujo a 320 px (WCAG 1.4.10): la cabecera del sitio no desborda en las guías', async ({
   page,

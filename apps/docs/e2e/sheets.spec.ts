@@ -153,20 +153,21 @@ test('foco: entra en la hoja del menú y Escape la cierra y lo devuelve al dispa
   await expect(trigger).toBeFocused();
 });
 
+// Una prueba por hoja y modo: tres páginas grandes no caben en los 30 s de una sola prueba.
 for (const scheme of ['light', 'dark'] as const) {
-  test(`axe sin violaciones con cada hoja abierta (${scheme})`, async ({ page }) => {
-    for (const [path, trigger] of [
-      ['/docs/components/dropdown-menu', menuTrigger],
-      ['/docs/components/select', longSelect],
-      ['/docs/components/select', longSearchSelect],
-    ] as const) {
+  for (const [name, path, trigger] of [
+    ['el menú', '/docs/components/dropdown-menu', menuTrigger],
+    ['Select con 60 opciones', '/docs/components/select', longSelect],
+    ['Select con búsqueda', '/docs/components/select', longSearchSelect],
+  ] as const) {
+    test(`axe sin violaciones con la hoja abierta: ${name} (${scheme})`, async ({ page }) => {
       await open(page, path, trigger, scheme);
       const violations = await runAxe(page, 'mimi-sheet-frame');
       expect(violations, `${path}: ${describeViolations(violations)}`).toEqual([]);
       await page.keyboard.press('Escape');
       await expect(sheet(page)).toHaveCount(0);
-    }
-  });
+    });
+  }
 }
 
 test('escritorio: el panel de Select con 60 opciones mide 280 px y abre en la opción 50', async ({
