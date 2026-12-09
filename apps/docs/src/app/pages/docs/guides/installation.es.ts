@@ -177,7 +177,7 @@ export const INSTALLATION_ES: GuidePage = {
             },
             {
               kind: 'text',
-              text: 'Los que no tocaste se actualizan solos cuando ejecutas `ng g mimi` con una versión nueva de la CLI, y te dice cuáles («button actualizado de 0.9.0 a 0.9.1»). Si tu Prettier les dio otro formato, no cuentan como modificados. El tema también se actualiza (`components/ui/theme/` y las utilidades que copió `ng add`), si no lo modificaste: los componentes nuevos usan tokens nuevos. Si lo modificaste, no se toca y el aviso te dice qué hacer.',
+              text: 'Los que no tocaste se actualizan solos cuando ejecutas `ng g mimi` con una versión nueva de la CLI, y te dice cuáles («button actualizado de 0.9.1 a 0.9.2»). Si tu Prettier les dio otro formato, no cuentan como modificados. El tema también se actualiza (`components/ui/theme/` y las utilidades que copió `ng add`), si no lo modificaste: los componentes nuevos usan tokens nuevos. Si lo modificaste, no se toca y el aviso te dice qué hacer.',
             },
             {
               kind: 'text',
@@ -224,7 +224,7 @@ export const INSTALLATION_ES: GuidePage = {
                 '    "pages": "src/app/pages"',
                 '  },',
                 '  "components": {',
-                '    "button": { "version": "0.9.1" }',
+                '    "button": { "version": "0.9.2" }',
                 '  }',
                 '}',
               ].join('\n'),

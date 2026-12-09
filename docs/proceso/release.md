@@ -2,7 +2,7 @@
 
 Lo ejecuta **el usuario** (el dueño del proyecto). Claude prepara la versión, comprueba lo que puede (`/cerrar-grupo`) y da estos comandos, pero no publica nada (`CLAUDE.md`, «Forma de trabajar», «Commit y push»). Aquí no hay tokens ni claves: cada servicio usa su propio inicio de sesión.
 
-En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.9.1`) y `X.Y.W` la anterior (por ejemplo, `0.9.0`).
+En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.9.2`) y `X.Y.W` la anterior (por ejemplo, `0.9.1`).
 
 ## Antes de publicar
 
