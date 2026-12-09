@@ -175,6 +175,7 @@ export function playgroundCode(
                 class="font-mono"
                 [attr.data-control]="c.name"
                 [aria-labelledby]="id() + '-' + c.name"
+                [aria-describedby]="c.options[0] === auto ? id() + '-size-hint' : undefined"
                 [options]="c.list"
                 [placeholder]="text.none"
                 [value]="text$(values()[c.name])"

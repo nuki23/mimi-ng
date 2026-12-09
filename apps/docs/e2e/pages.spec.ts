@@ -16,6 +16,15 @@ for (const path of PAGES) {
     expect(overflow, 'la página no se desplaza de lado').toBeLessThanOrEqual(0);
     expect(errors).toEqual([]);
   });
+
+  // En oscuro también (revisor, DP.P): en Chromium, para no duplicar los cinco proyectos.
+  test(`abre sin errores en oscuro: ${path}`, async ({ page, errors }, testInfo) => {
+    test.skip(testInfo.project.name !== 'chromium', 'el oscuro, solo en chromium');
+    await openDoc(page, path, 'dark');
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    if (path !== '/') await expect(page.locator('main article').first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
 }
 
 test('una ruta que no existe muestra la página 404', async ({ page }) => {

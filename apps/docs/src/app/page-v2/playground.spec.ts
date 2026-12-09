@@ -8,7 +8,7 @@ import { NUMBER_INPUT_PAGE } from '../pages/docs/components/number-input/number-
 import { PASSWORD_PAGE } from '../pages/docs/components/password/password.page';
 import { SWITCH_PAGE } from '../pages/docs/components/switch/switch.page';
 import { ExampleCard } from './example-card';
-import { playgroundCode, playgroundControls, playgroundInitial } from './playground';
+import { Playground, playgroundCode, playgroundControls, playgroundInitial } from './playground';
 
 const HIGHLIGHTER = {
   provide: HighlighterService,
@@ -128,6 +128,29 @@ describe('Controles de «Uso» (D-3)', () => {
     ).toBe(
       '<mimi-password size="lg" meter><input mimiInput type="password" disabled /></mimi-password>',
     );
+  });
+
+  it('la frase de «Auto» describe también un tamaño que va en un Select (revisor, DP.P)', async () => {
+    TestBed.configureTestingModule({ providers: [HIGHLIGHTER] });
+    const sizes = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'huge-one', 'huge-two'];
+    const controls = playgroundControls({ inputs: ['size'], code: '<x{attrs} />' }, [
+      {
+        name: 'size',
+        type: sizes.map((s) => `'${s}'`).join(' | '),
+        default: "'md'",
+        description: '',
+      },
+    ]);
+    expect(controls[0].kind === 'options' && controls[0].list).not.toBeNull();
+    const fixture = TestBed.createComponent(Playground);
+    fixture.componentRef.setInput('controls', controls);
+    fixture.componentRef.setInput('values', playgroundInitial(controls));
+    fixture.componentRef.setInput('id', 'p');
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const trigger = el.querySelector('mimi-select[data-control="size"] [aria-describedby]');
+    const hint = document.getElementById(trigger?.getAttribute('aria-describedby') ?? '');
+    expect(hint?.textContent).toContain('Hereda el tamaño del contenedor');
   });
 
   describe('en la tarjeta de «Uso»', () => {
