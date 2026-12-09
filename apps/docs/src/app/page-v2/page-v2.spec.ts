@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { HighlighterService } from '../code/highlighter.service';
-import { isPageV2, pageResources } from '../layout/page-v2';
+import { pageResources } from '../layout/page-resources';
 import { DocPageV2View } from '../doc-page/doc-page-v2';
 import type { DocPage } from '../doc-page/doc-page.types';
 import { BUTTON_PAGE } from '../pages/docs/components/button/button.page';
@@ -142,7 +142,6 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
         examples: {},
         forms: undefined,
         tokens: undefined,
-        layout: 'v2',
       };
       fixture.componentRef.setInput('page', page);
       await fixture.whenStable();
@@ -221,22 +220,11 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
     });
   });
 
-  describe('Rutas de la plantilla nueva', () => {
-    it('las páginas de componentes, guías y Blocks, también con /en, # y ?', () => {
-      expect(isPageV2('/docs/components/button')).toBe(true);
-      expect(isPageV2('/docs/components/button#api')).toBe(true);
-      expect(isPageV2('/en/docs/installation?x=1')).toBe(true);
-      expect(isPageV2('/docs/blocks/login-01')).toBe(true);
-      expect(isPageV2('/docs/introduction')).toBe(true);
-      expect(isPageV2('/docs/components/tabs')).toBe(true);
-      expect(isPageV2('/docs/theme')).toBe(true);
-      expect(isPageV2('/docs/migration#ng-zorro')).toBe(true);
-      // Fuera del sitio de documentación: la portada y las páginas de desarrollo.
-      expect(isPageV2('/')).toBe(false);
-      expect(isPageV2('/dev/tokens')).toBe(false);
-      // Todos los Blocks (segunda parte); no la portada de los Blocks ni otra ruta.
-      expect(isPageV2('/docs/blocks/pricing-01#api')).toBe(true);
-      expect(isPageV2('/docs/blocks')).toBe(false);
+  describe('Recursos de la página', () => {
+    it('con /en, # y ?: el código fuente del componente', () => {
+      expect(pageResources('/en/docs/components/tabs?x=1#api')[0].href).toContain(
+        '/lib/components/tabs',
+      );
     });
 
     it('Recursos: el código fuente de un componente o un Block, y siempre los cambios', () => {

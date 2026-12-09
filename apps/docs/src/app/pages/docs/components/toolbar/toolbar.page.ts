@@ -24,8 +24,6 @@ import verticalSource from './examples/toolbar-vertical.example' with { loader: 
 
 /** La página de Toolbar (G1.10), con la plantilla de página (DP.1). */
 export const TOOLBAR_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Toolbar',
   lead: 'Barra de herramientas en una píldora, horizontal o vertical: herramienta activa, interruptores, acciones, separadores y contadores.',
   demo: {

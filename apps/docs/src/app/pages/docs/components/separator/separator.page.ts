@@ -16,8 +16,6 @@ import verticalSource from './examples/separator-vertical.example' with { loader
 
 /** La página de Separator (tarea 2.6), con la plantilla de página (DP.2). */
 export const SEPARATOR_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Separator',
   lead: 'Línea de 1 px para separar contenido, en horizontal o en vertical, solo visual o anunciada a los lectores de pantalla.',
   demo: {

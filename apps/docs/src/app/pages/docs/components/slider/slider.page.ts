@@ -19,8 +19,6 @@ import statesSource from './examples/slider-states.example' with { loader: 'text
 
 /** La página de Slider (tarea G2.7), con la plantilla de página (DP.2). */
 export const SLIDER_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Slider',
   lead: 'Control para elegir un valor o un rango arrastrando o con el teclado, con marcas y el valor en una burbuja.',
   demo: {

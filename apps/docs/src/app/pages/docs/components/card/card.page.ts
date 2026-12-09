@@ -25,8 +25,6 @@ import variantsSource from './examples/card-variants.example' with { loader: 'te
 
 /** La página de Card (tarea 2.5; superficie y piezas opcionales desde la R.19), con la plantilla. */
 export const CARD_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Card',
   lead: 'Una superficie (fondo, borde, radio y sombra) para cualquier elemento, con piezas opcionales para el encabezado, el contenido y el pie.',
   demo: {

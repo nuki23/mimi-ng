@@ -7,7 +7,6 @@ import { INTRODUCTION_COMPONENTS } from './introduction-components';
  */
 export const INTRODUCTION_ES: GuidePage = {
   name: 'Introducción',
-  layout: 'v2',
   group: 'Empezar',
   lead: 'Componentes para Angular 22 y Tailwind CSS 4 que no se instalan como dependencia: la CLI copia el código a tu proyecto y, desde ahí, es tuyo.',
   sections: [

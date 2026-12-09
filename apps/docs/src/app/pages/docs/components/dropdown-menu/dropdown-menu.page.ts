@@ -29,8 +29,6 @@ import { DropdownMenuPhoneExample } from './examples/dropdown-menu-phone.example
 
 /** La página de Dropdown Menu (tarea G1.3), con la plantilla de página. */
 export const DROPDOWN_MENU_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Dropdown Menu',
   lead: 'Lista de acciones que se abre desde un botón y se maneja entera con el teclado, con íconos, atajos y submenús.',
   demo: {

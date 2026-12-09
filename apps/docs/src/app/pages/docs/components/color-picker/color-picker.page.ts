@@ -19,8 +19,6 @@ import { ColorPickerPhoneExample } from './examples/color-picker-phone.example';
 
 /** La página del Color Picker (tarea G2.12), con la plantilla de página (DP.2). */
 export const COLOR_PICKER_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Color Picker',
   lead: 'Selector de color con área de saturación y brillo, tono, valor escrito en HEX u OKLCH y paleta, suelto o en un panel.',
   demo: {

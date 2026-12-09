@@ -1,7 +1,7 @@
 @let p = page();
 <!-- Plantilla nueva (1.0-20; docs/diseno/sitio-nuevo.md, «Plantilla de componente»). -->
 <!-- Las clases van en el div: components.css vale dentro de @scope (article), no en el article. -->
-<article data-slot="doc-page" data-layout="v2">
+<article data-slot="doc-page">
   <div class="flex flex-col gap-16">
     <app-page-head [title]="p.name" [lead]="p.lead" [markdown]="markdown()" />
 

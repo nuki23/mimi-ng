@@ -22,8 +22,6 @@ import statesSource from './examples/password-states.example' with { loader: 'te
 
 /** La página de Password (tarea G2.3), con la plantilla de página (DP.1). */
 export const PASSWORD_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Password',
   lead: 'Campo de contraseña con un botón para mostrarla u ocultarla y, si lo pides, un medidor orientativo con reglas.',
   demo: {

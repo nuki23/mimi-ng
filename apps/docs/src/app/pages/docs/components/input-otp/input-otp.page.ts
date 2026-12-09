@@ -19,8 +19,6 @@ import verifySource from './examples/input-otp-verify.example' with { loader: 't
 
 /** La página de Input OTP (tarea G2.5), con la plantilla de página (DP). */
 export const INPUT_OTP_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Input OTP',
   lead: 'Campo para un código de un solo uso en casillas: el sistema puede proponerlo desde el SMS y se puede pegar entero.',
   demo: {

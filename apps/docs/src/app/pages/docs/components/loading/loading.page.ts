@@ -13,8 +13,6 @@ import viewSource from './examples/loading-view.example' with { loader: 'text' }
 
 /** La página de Loading (R.23), con la plantilla de página. */
 export const LOADING_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Loading',
   lead: 'Una capa de carga para toda la vista o para un contenedor: lo de debajo no se puede pulsar ni enfocar, y se anuncia.',
   demo: {

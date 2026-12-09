@@ -7,7 +7,6 @@ import { ThemeCustomize, ThemeExport, ThemePreview } from './theme-live';
  */
 export const THEME_ES: GuidePage = {
   name: 'Tema',
-  layout: 'v2',
   group: 'Empezar',
   lead: 'Cambia el color principal, el radio y la densidad, mira el resultado en componentes reales y copia el CSS o el preset para tu proyecto.',
   intro: [

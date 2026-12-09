@@ -16,8 +16,6 @@ import shapesSource from './examples/skeleton-shapes.example' with { loader: 'te
 
 /** La página de Skeleton (tarea 2.7), con la plantilla de página (DP.2). */
 export const SKELETON_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Skeleton',
   lead: 'Bloque que late mientras el contenido carga, con el tamaño y la forma del contenido que va a reemplazar.',
   demo: {

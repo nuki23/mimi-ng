@@ -21,8 +21,6 @@ import simulatedSource from './examples/simulated-upload' with { loader: 'text' 
 
 /** La página de File Upload (tarea G2.11), con la plantilla de página (DP.2). */
 export const FILE_UPLOAD_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'File Upload',
   lead: 'Zona para elegir archivos con un clic, el teclado o arrastrando, con validación y la lista con el progreso que da tu app.',
   demo: {

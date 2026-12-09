@@ -8,7 +8,6 @@ import type { GuidePage } from '../../../guide-page/guide-page.types';
  */
 export const INSTALLATION_ES: GuidePage = {
   name: 'Instalación',
-  layout: 'v2',
   group: 'Empezar',
   lead: 'Mimi se instala con una CLI que copia los componentes a tu proyecto. Desde ese momento, el código es tuyo.',
   intro: [

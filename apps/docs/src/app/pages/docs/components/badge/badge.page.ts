@@ -133,7 +133,6 @@ export const BADGE_PAGE: DocPage = {
     dataAttributes: ['data-variant', 'data-tone', 'data-size'],
   },
   tokens: 'badge',
-  layout: 'v2',
   playground: {
     inputs: ['variant', 'size'],
     values: { variant: 'soft' },

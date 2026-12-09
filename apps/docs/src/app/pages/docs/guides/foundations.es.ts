@@ -8,7 +8,6 @@ import { FOUNDATION_TEXTS, FoundationData as D } from './foundations.data';
  */
 export const FOUNDATIONS_ES: GuidePage = {
   name: 'Fundamentos',
-  layout: 'v2',
   group: 'Guías',
   lead: 'Lo que conviene saber antes de usar Mimi: qué copia la CLI, cómo se importa, dónde va `class`, la accesibilidad y la base técnica.',
   sections: [

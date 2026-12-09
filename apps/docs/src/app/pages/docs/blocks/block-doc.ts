@@ -37,7 +37,6 @@ import { pageInfo } from './page-code';
     @let b = block();
     <article
       class="flex flex-col gap-5 [&>h2]:mt-11 [&>h2]:scroll-mt-18 [&>h3]:scroll-mt-18"
-      data-layout="v2"
       data-slot="block-doc"
     >
       <app-page-head

@@ -16,8 +16,6 @@ import statesSource from './examples/number-input-states.example' with { loader:
 
 /** La página de Number Input (tarea G2.2), con la plantilla de página (DP). */
 export const NUMBER_INPUT_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Number Input',
   lead: 'Campo numérico con botones − y +, límites y el formato del idioma: moneda, decimales o unidades.',
   demo: {

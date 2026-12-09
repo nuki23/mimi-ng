@@ -22,8 +22,6 @@ import { DatePickerPhoneExample } from './examples/date-picker-phone.example';
 
 /** La página del Date Picker y del calendario (tarea G2.9a), con la plantilla de página (DP.2). */
 export const DATE_PICKER_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Date Picker',
   lead: 'Botón con la fecha que abre un calendario, en el idioma de la app y con fechas no disponibles.',
   demo: {

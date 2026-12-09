@@ -25,8 +25,6 @@ import toolbarSource from './examples/tooltip-toolbar.example' with { loader: 't
 
 /** La página de Tooltip (tarea G1.2), con la plantilla de página. */
 export const TOOLTIP_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Tooltip',
   lead: 'Texto breve que aparece al pasar el puntero o al llegar con el teclado a un elemento, con el atributo `mimiTooltip`.',
   demo: {

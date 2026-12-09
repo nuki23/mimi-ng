@@ -176,8 +176,6 @@ export const BUTTON_PAGE: DocPage = {
     dataAttributes: ['data-variant', 'data-tone', 'data-size', 'data-loading', 'data-disabled'],
   },
   tokens: 'button',
-  // Plantilla nueva (1.0-20, primera parte; diseño del 08/12/2026).
-  layout: 'v2',
   playground: {
     inputs: ['variant', 'tone', 'size', 'disabled', 'loading'],
     options: { size: ['sm', 'md', 'lg'] },

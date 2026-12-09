@@ -31,7 +31,9 @@ export function exampleFileCode(example: DocExample): string {
 
 /**
  * Un ejemplo de las páginas nuevas (1.0-20): la vista previa en una tarjeta plana y, debajo, su
- * código plegado. El ejemplo se crea con `ViewContainerRef` por lo mismo que `app-doc-example`.
+ * código plegado. El ejemplo se crea con `ViewContainerRef.createComponent`, no con
+ * `NgComponentOutlet`: ese viene del módulo común de `@angular/common`, que esbuild movía al JS
+ * inicial del sitio (+3,7 kB, medido el 14/11/2026).
  * Los ejemplos que no fijan tamaño siguen el tamaño del sitio (heredado de `<html>`).
  *
  * Con `playground` (la demo de «Uso», D-3): el botón «Opciones del ejemplo» arriba a la derecha

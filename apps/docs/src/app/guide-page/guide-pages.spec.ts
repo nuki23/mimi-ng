@@ -156,7 +156,7 @@ describe('Plantilla de las guías (guide-page)', () => {
 
   it('las guías nuevas (1.0-20): pasos numerados, «Copiar como Markdown» y las flechas', async () => {
     const el = await render(InstallationPage);
-    const article = el.querySelector('[data-slot="guide-page"][data-layout="v2"]')!;
+    const article = el.querySelector('[data-slot="guide-page"]')!;
     expect(article).not.toBeNull();
     expect(article.querySelector('[data-slot="copy-markdown"]')).not.toBeNull();
     expect(article.querySelector('[data-slot="page-pager"]')).not.toBeNull();

@@ -151,7 +151,6 @@ async remove() {
 
 /** Migrar desde PrimeNG / NG-ZORRO (5.5): equivalencias de componentes y de API, con ejemplos. */
 export const MIGRATION_ES: GuidePage = {
-  layout: 'v2',
   group: 'Guías',
   name: 'Migrar desde PrimeNG / NG-ZORRO',
   lead: 'Qué componente de Mimi reemplaza a cada uno de PrimeNG y NG-ZORRO, cómo se traducen sus entradas más comunes y qué cambia al pasar.',

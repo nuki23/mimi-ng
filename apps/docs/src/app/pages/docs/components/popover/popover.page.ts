@@ -25,8 +25,6 @@ import { PopoverPhoneExample } from './examples/popover-phone.example';
 
 /** La página de Popover (tarea G1.1), con la plantilla de página. */
 export const POPOVER_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Popover',
   lead: 'Panel flotante junto a un botón, para contenido breve o un formulario pequeño, que se cierra con Escape o con un clic fuera.',
   demo: {

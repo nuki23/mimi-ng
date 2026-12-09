@@ -25,8 +25,6 @@ import textSource from './examples/toggle-group-text.example' with { loader: 'te
 
 /** La página de Toggle Group (tarea G2.1), con la plantilla de página (DP.2). */
 export const TOGGLE_GROUP_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Toggle Group',
   lead: 'Control segmentado para elegir una opción, como una radio, o varias, como botones de alternancia.',
   demo: {

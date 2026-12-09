@@ -13,8 +13,6 @@ import statesSource from './examples/textarea-states.example' with { loader: 'te
 
 /** La página de Textarea (tarea 2.3), con la plantilla de página (DP.1). */
 export const TEXTAREA_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Textarea',
   lead: 'Campo de texto de varias líneas sobre el `<textarea>` nativo: funciona con cualquier formulario y se pone en rojo solo con error.',
   demo: {

@@ -31,8 +31,6 @@ import verticalSource from './examples/tabs-vertical.example' with { loader: 'te
 
 /** La página de Tabs (tareas G1.9, B.10 y R.17), con la plantilla de página (DP.2). */
 export const TABS_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Tabs',
   lead: 'Pestañas para pasar entre secciones de un mismo contenido, con un indicador que se desliza a la elegida.',
   demo: {

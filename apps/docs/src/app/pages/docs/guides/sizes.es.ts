@@ -8,7 +8,6 @@ import { SIZE_COMPONENTS, SIZE_HOW, SIZE_SCALE, SIZE_ZONE } from './sizes.data';
  */
 export const SIZES_ES: GuidePage = {
   name: 'Tamaños',
-  layout: 'v2',
   group: 'Guías',
   lead: 'Una sola escala, `sm | md | lg`, para todos los componentes: vive en el tema y cada componente lee sus medidas de ahí. `md` es el de siempre.',
   sections: [

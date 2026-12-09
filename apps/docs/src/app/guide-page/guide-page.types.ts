@@ -14,12 +14,7 @@ export interface GuidePage {
   lead: string;
   /** Los h2, en orden. */
   sections: readonly GuideSection[];
-  /**
-   * La plantilla nueva (1.0-20, diseño del 08/12/2026, «Plantilla de guía»): cabecera con la
-   * etiqueta del grupo, «Copiar como Markdown» y flechas; pasos numerados; anterior/siguiente.
-   */
-  layout?: 'v2';
-  /** La etiqueta de grupo de la plantilla nueva («Empezar»). */
+  /** La etiqueta de grupo de la cabecera («Empezar»). */
   group?: string;
   /** Plantilla nueva: bloques entre la cabecera y la primera sección (un aviso). */
   intro?: readonly GuideBlock[];

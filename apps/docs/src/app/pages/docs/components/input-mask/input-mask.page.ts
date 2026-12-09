@@ -19,8 +19,6 @@ import statesSource from './examples/input-mask-states.example' with { loader: '
 
 /** La página de Input Mask (tareas G2.4a y G2.4b), con la plantilla de página (DP). */
 export const INPUT_MASK_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Input Mask',
   lead: 'Campo que da formato mientras escribes, como un teléfono, una fecha o una tarjeta, y guarda solo los dígitos.',
   demo: {

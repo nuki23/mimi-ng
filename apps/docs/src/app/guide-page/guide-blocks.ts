@@ -27,9 +27,9 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
 }
 
 /**
- * Los bloques de una guía (`guide-page.types.ts`), con el aspecto de la plantilla de siempre o el
- * de la nueva (`v2`: texto de apoyo en gris, notas en fondo muted, tablas planas, «Más detalles»
- * y tarjetas). Se usa a sí mismo dentro de «Más detalles».
+ * Los bloques de una guía (`guide-page.types.ts`), con el aspecto de la plantilla nueva (1.0-20):
+ * texto de apoyo en gris, notas en fondo muted, tablas planas, «Más detalles» y tarjetas. Se usa
+ * a sí mismo dentro de «Más detalles».
  */
 @Component({
   selector: 'app-guide-blocks',
@@ -56,7 +56,7 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
                 </svg>
               </summary>
               <div class="flex flex-col gap-3 px-4 pb-4">
-                <app-guide-blocks [blocks]="details.blocks" [v2]="v2()" />
+                <app-guide-blocks [blocks]="details.blocks" />
               </div>
             </details>
           }
@@ -65,29 +65,25 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
         @let block = item.block;
         @switch (block.kind) {
           @case ('text') {
-            <p [class]="paragraph()"><app-doc-text [text]="block.text" /></p>
+            <p [class]="paragraph"><app-doc-text [text]="block.text" /></p>
           }
           @case ('note') {
             <p
               data-slot="note"
-              [class]="
-                v2()
-                  ? 'rounded-card bg-muted px-4.5 py-4 text-[0.875rem] leading-relaxed text-pretty text-muted-foreground'
-                  : 'rounded-card border bg-muted/50 px-4 py-3 text-sm text-pretty'
-              "
+              class="rounded-card bg-muted px-4.5 py-4 text-[0.875rem] leading-relaxed text-pretty text-muted-foreground"
             >
               <app-doc-text [text]="block.text" />
             </p>
           }
           @case ('list') {
             @if (block.ordered) {
-              <ol [class]="'flex list-decimal flex-col gap-1.5 ps-5 ' + paragraph()">
+              <ol [class]="'flex list-decimal flex-col gap-1.5 ps-5 ' + paragraph">
                 @for (entry of block.items; track $index) {
                   <li><app-doc-text [text]="entry" /></li>
                 }
               </ol>
             } @else {
-              <ul [class]="'flex list-disc flex-col gap-1.5 ps-5 ' + paragraph()">
+              <ul [class]="'flex list-disc flex-col gap-1.5 ps-5 ' + paragraph">
                 @for (entry of block.items; track $index) {
                   <li><app-doc-text [text]="entry" /></li>
                 }
@@ -98,19 +94,12 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
             <app-code-block
               [code]="block.code"
               [lang]="block.lang"
-              [prompt]="v2() && block.lang === 'bash' && isCommand(block.code) ? '$' : null"
+              [prompt]="block.lang === 'bash' && isCommand(block.code) ? '$' : null"
               [label]="block.label ?? 'Código'"
             />
           }
           @case ('subtitle') {
-            <h3
-              [id]="block.id"
-              [class]="
-                v2()
-                  ? 'mt-2 text-[0.9375rem] font-semibold'
-                  : 'mt-2 text-lg font-semibold tracking-[-0.01em]'
-              "
-            >
+            <h3 [id]="block.id" class="mt-2 text-[0.9375rem] font-semibold">
               {{ block.title }}
             </h3>
           }
@@ -121,14 +110,11 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
               role="region"
               [attr.aria-label]="block.table.label"
             >
-              <table class="w-full text-start" [class]="v2() ? 'text-[0.8125rem]' : 'text-sm'">
-                <thead
-                  class="bg-muted text-muted-foreground"
-                  [class]="v2() ? 'text-[0.75rem]' : 'text-[0.78125rem]'"
-                >
+              <table class="w-full text-start text-[0.8125rem]">
+                <thead class="bg-muted text-[0.75rem] text-muted-foreground">
                   <tr>
                     @for (column of block.table.columns; track $index) {
-                      <th scope="col" class="text-start" [class]="v2() ? head2 : head">
+                      <th scope="col" class="px-4 py-2.5 text-start font-medium">
                         {{ column }}
                       </th>
                     }
@@ -139,11 +125,11 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
                     <tr class="border-t align-top">
                       @for (cell of row; track $index) {
                         @if ($first) {
-                          <th scope="row" class="text-start font-medium" [class]="cellPad()">
+                          <th scope="row" class="px-4 py-2.5 text-start leading-normal font-medium">
                             <app-doc-text [text]="cell" />
                           </th>
                         } @else {
-                          <td [class]="cellPad()"><app-doc-text [text]="cell" /></td>
+                          <td class="px-4 py-2.5 leading-normal"><app-doc-text [text]="cell" /></td>
                         }
                       }
                     </tr>
@@ -231,18 +217,10 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
 })
 export class GuideBlocks {
   readonly blocks = input.required<readonly GuideBlock[]>();
-  /** El aspecto de la plantilla nueva. */
-  readonly v2 = input(false);
 
   protected readonly items = computed(() => groupDetails(this.blocks()));
-  protected readonly head = 'px-3 py-2 font-semibold';
-  protected readonly head2 = 'px-4 py-2.5 font-medium';
-  protected readonly cellPad = computed(() =>
-    this.v2() ? 'px-4 py-2.5 leading-normal' : 'px-3 py-2',
-  );
-  protected readonly paragraph = computed(() =>
-    this.v2() ? 'text-[0.90625rem] leading-[1.7] text-pretty text-muted-foreground' : 'text-pretty',
-  );
+  protected readonly paragraph =
+    'text-[0.90625rem] leading-[1.7] text-pretty text-muted-foreground';
 
   /** Un comando de una línea (lleva `$` delante); un registro de varias líneas, no. */
   protected isCommand(code: string): boolean {

@@ -30,8 +30,6 @@ import askNameDialogSource from './examples/ask-name-dialog' with { loader: 'tex
 
 /** La página de Dialog (G1.6 y R.6/R.7), con la plantilla de página (DP.1). */
 export const DIALOG_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Dialog',
   lead: 'Ventana modal para editar algo o pedir una decisión sin salir de la página, en tu plantilla o abriendo un componente tuyo.',
   demo: {

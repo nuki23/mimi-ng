@@ -76,8 +76,6 @@ const INPUTS: ApiRow[] = [
 
 /** La página de Checkbox (R.3: página propia), con la plantilla de página (DP.1). */
 export const CHECKBOX_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Checkbox',
   lead: 'Casilla para marcar una opción que se confirma después, como aceptar los términos al enviar un formulario.',
   demo: {

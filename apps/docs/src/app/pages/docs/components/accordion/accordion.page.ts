@@ -25,8 +25,6 @@ import statesSource from './examples/accordion-states.example' with { loader: 't
 
 /** La página de Accordion (tarea G4.1), con la plantilla de página. */
 export const ACCORDION_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Accordion',
   lead: 'Secciones que se abren y se cierran, una o varias a la vez, para preguntas frecuentes, ajustes o pasos largos.',
   demo: {

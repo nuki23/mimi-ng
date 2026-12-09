@@ -50,16 +50,6 @@ export const DOC_EXAMPLE_CATEGORIES = [
 ] as const;
 export type DocExampleCategory = (typeof DOC_EXAMPLE_CATEGORIES)[number];
 
-/** Los `id` fijos de las secciones (h2), en orden. */
-export const DOC_SECTIONS = ['installation', 'usage', 'examples', 'accessibility', 'api'] as const;
-export const DOC_SECTION_TITLES: Record<(typeof DOC_SECTIONS)[number], string> = {
-  installation: 'Instalación',
-  usage: 'Uso',
-  examples: 'Ejemplos',
-  accessibility: 'Accesibilidad y teclado',
-  api: 'API',
-};
-
 /** Los `id` fijos de los h3 de la API, en orden (los que haya). */
 export const DOC_API_SECTIONS = [
   'inputs',
@@ -195,11 +185,6 @@ export interface DocPage {
    * Tags Input) y se pintan debajo con su nombre.
    */
   tokens?: TokenComponent | readonly TokenComponent[];
-  /**
-   * La plantilla nueva (1.0-20, diseño del 08/12/2026). En la primera parte, solo Button; las
-   * demás páginas siguen con la de siempre hasta la segunda parte.
-   */
-  layout?: 'v2';
   /** «Componentes relacionados» de la plantilla nueva: tarjetas a otras páginas. */
   related?: readonly DocRelated[];
   /**

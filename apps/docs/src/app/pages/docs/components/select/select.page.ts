@@ -33,8 +33,6 @@ import { SelectLongListExample } from './examples/select-long-list.example';
 
 /** La página de Select (tarea G1.5), con la plantilla de página (DP.0, piloto). */
 export const SELECT_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Select',
   lead: 'Lista desplegable para elegir una opción, con buscador, grupos, botón de limpiar y estado de carga.',
   demo: {

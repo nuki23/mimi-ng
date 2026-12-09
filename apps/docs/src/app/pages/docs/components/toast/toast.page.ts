@@ -28,8 +28,6 @@ import tonesSource from './examples/toast-tones.example' with { loader: 'text' }
 
 /** La página de Toast (G1.8), con la plantilla de página (DP). Se usa con un servicio. */
 export const TOAST_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Toast',
   lead: 'Avisos breves que aparecen en una esquina y se van solos, lanzados desde tu código sin poner nada en la plantilla.',
   demo: {

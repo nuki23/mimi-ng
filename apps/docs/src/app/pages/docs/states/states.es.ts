@@ -8,7 +8,6 @@ import { StatesScroll } from './states-scroll';
  */
 export const STATES_ES: GuidePage = {
   name: 'Estados',
-  layout: 'v2',
   group: 'Guías',
   lead: 'Todos los controles de formulario con cada estado forzado a la vista: el hover, el foco, el clic, el deshabilitado, la solo lectura y el error.',
   intro: [

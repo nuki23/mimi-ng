@@ -18,8 +18,6 @@ import { CommandPhoneExample } from './examples/command-phone.example';
 
 /** La página de Command (G3.3), con la plantilla de página (DP). */
 export const COMMAND_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Command',
   lead: 'Paleta de comandos que se abre con ⌘K o Ctrl+K, filtra mientras escribes y ejecuta el elegido con Enter; también va dentro de la página.',
   demo: {

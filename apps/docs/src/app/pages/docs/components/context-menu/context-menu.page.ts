@@ -27,8 +27,6 @@ import { ContextMenuPhoneExample } from './examples/context-menu-phone.example';
 
 /** La página de Context Menu (tarea G1.4), con la plantilla de página. */
 export const CONTEXT_MENU_PAGE: DocPage = {
-  // Plantilla nueva (1.0-20, segunda parte).
-  layout: 'v2',
   name: 'Context Menu',
   lead: 'Menú que aparece con el clic derecho sobre una zona, una lista o una tabla, en el punto del puntero.',
   demo: {
