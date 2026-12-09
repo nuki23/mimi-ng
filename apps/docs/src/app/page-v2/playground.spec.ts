@@ -4,6 +4,8 @@ import { HighlighterService } from '../code/highlighter.service';
 import { BADGE_PAGE } from '../pages/docs/components/badge/badge.page';
 import { BUTTON_PAGE } from '../pages/docs/components/button/button.page';
 import { INPUT_PAGE } from '../pages/docs/components/input/input.page';
+import { NUMBER_INPUT_PAGE } from '../pages/docs/components/number-input/number-input.page';
+import { PASSWORD_PAGE } from '../pages/docs/components/password/password.page';
 import { SWITCH_PAGE } from '../pages/docs/components/switch/switch.page';
 import { ExampleCard } from './example-card';
 import { playgroundCode, playgroundControls, playgroundInitial } from './playground';
@@ -103,14 +105,39 @@ describe('Controles de «Uso» (D-3)', () => {
     expect(playgroundControls(SWITCH_PAGE.playground, SWITCH_PAGE.api.inputs).length).toBe(2);
   });
 
+  it('Number Input y Password tienen «Desactivado»; en Password va en el <input> (`{attrs:disabled}`)', () => {
+    const number = playgroundControls(NUMBER_INPUT_PAGE.playground, NUMBER_INPUT_PAGE.api.inputs);
+    expect(number.map((c) => [c.kind, c.name])).toEqual([
+      ['options', 'size'],
+      ['boolean', 'disabled'],
+    ]);
+    const numberStart = playgroundInitial(number, NUMBER_INPUT_PAGE.playground);
+    expect(numberStart['disabled']).toBe(false);
+    expect(
+      playgroundCode(NUMBER_INPUT_PAGE.playground!, number, { ...numberStart, disabled: true }),
+    ).toBe('<mimi-number-input [(value)]="qty" [min]="0" [max]="10" disabled />');
+
+    const password = playgroundControls(PASSWORD_PAGE.playground, PASSWORD_PAGE.api.inputs);
+    expect(password.map((c) => c.name)).toEqual(['size', 'meter', 'disabled']);
+    const start = playgroundInitial(password, PASSWORD_PAGE.playground);
+    expect(playgroundCode(PASSWORD_PAGE.playground!, password, start)).toBe(
+      '<mimi-password meter><input mimiInput type="password" /></mimi-password>',
+    );
+    expect(
+      playgroundCode(PASSWORD_PAGE.playground!, password, { ...start, size: 'lg', disabled: true }),
+    ).toBe(
+      '<mimi-password size="lg" meter><input mimiInput type="password" disabled /></mimi-password>',
+    );
+  });
+
   describe('en la tarjeta de «Uso»', () => {
-    async function render(withPlayground = true): Promise<HTMLElement> {
+    async function render(withPlayground = true, page = BUTTON_PAGE): Promise<HTMLElement> {
       TestBed.configureTestingModule({ providers: [HIGHLIGHTER] });
       const fixture = TestBed.createComponent(ExampleCard);
-      fixture.componentRef.setInput('example', BUTTON_PAGE.demo);
+      fixture.componentRef.setInput('example', page.demo);
       if (withPlayground) {
-        fixture.componentRef.setInput('playground', BUTTON_PAGE.playground);
-        fixture.componentRef.setInput('api', BUTTON_PAGE.api.inputs);
+        fixture.componentRef.setInput('playground', page.playground);
+        fixture.componentRef.setInput('api', page.api.inputs);
       }
       await fixture.whenStable();
       return fixture.nativeElement as HTMLElement;
@@ -179,6 +206,31 @@ describe('Controles de «Uso» (D-3)', () => {
       items[0].click();
       await TestBed.inject(ApplicationRef).whenStable();
       expect(code()).not.toContain('size=');
+    });
+
+    it('«Desactivado» desactiva la demo de Number Input y la de Password', async () => {
+      for (const page of [NUMBER_INPUT_PAGE, PASSWORD_PAGE]) {
+        TestBed.resetTestingModule();
+        const el = await render(true, page);
+        el.querySelector<HTMLButtonElement>('[data-slot="playground-toggle"]')!.click();
+        await TestBed.inject(ApplicationRef).whenStable();
+        const fields = () =>
+          Array.from(el.querySelectorAll<HTMLInputElement>('[data-slot="example-preview"] input'));
+        expect(fields().length, page.name).toBeGreaterThan(0);
+        expect(
+          fields().some((f) => f.disabled),
+          page.name,
+        ).toBe(false);
+        el.querySelector<HTMLElement>('[data-control="disabled"] [role="switch"]')!.click();
+        await TestBed.inject(ApplicationRef).whenStable();
+        expect(
+          fields().every((f) => f.disabled),
+          page.name,
+        ).toBe(true);
+        expect(el.querySelector('[data-slot="folded-code"] pre')!.textContent, page.name).toContain(
+          'disabled',
+        );
+      }
     });
 
     it('sin controles, no hay botón', async () => {

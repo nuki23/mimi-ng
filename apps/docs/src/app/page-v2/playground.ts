@@ -115,13 +115,17 @@ export function playgroundInitial(
   );
 }
 
-/** El código con los atributos que no son los de por defecto: `variant="soft" disabled`. */
+/**
+ * El código con los atributos que no son los de por defecto: `variant="soft" disabled`. Van en
+ * `{attrs}`, salvo los de una entrada con su propio lugar, `{attrs:<nombre>}` (el `disabled` de
+ * Password va en el `<input>`, no en `<mimi-password>`).
+ */
 export function playgroundCode(
   playground: DocPlayground,
   controls: readonly PlaygroundControl[],
   values: PlaygroundValues,
 ): string {
-  const attrs = controls.flatMap((c) => {
+  const attr = (c: PlaygroundControl): string[] => {
     const value = values[c.name];
     if (value === c.initial || value === null || value === undefined) return [];
     if (c.kind === 'boolean') {
@@ -129,8 +133,16 @@ export function playgroundCode(
       return c.model ? [`[${c.name}]="true"`] : [c.name];
     }
     return [`${c.name}="${value}"`];
-  });
-  return playground.code.replace('{attrs}', attrs.length ? ` ${attrs.join(' ')}` : '');
+  };
+  const join = (attrs: string[]) => (attrs.length ? ` ${attrs.join(' ')}` : '');
+  let code = playground.code;
+  const shared: string[] = [];
+  for (const c of controls) {
+    const slot = `{attrs:${c.name}}`;
+    if (code.includes(slot)) code = code.replace(slot, join(attr(c)));
+    else shared.push(...attr(c));
+  }
+  return code.replace('{attrs}', join(shared));
 }
 
 /**

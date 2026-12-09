@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
-import { form, FormField, required } from '@angular/forms/signals';
+import { disabled, form, FormField, required } from '@angular/forms/signals';
 import { MimiInput } from '@/components/ui/input';
 import { MimiPassword } from '@/components/ui/password';
 import type { MimiSize } from '@/components/ui/utils/size';
 
-// La demo de «Uso»: `size` y `meter` los cambian los controles de la página.
+// La demo de «Uso»: `size`, `meter` y `disabled` los cambian los controles de la página. Con
+// Signal Forms, `disabled` va en el formulario (no en el <input>).
 @Component({
   selector: 'app-password-new-example',
   imports: [MimiPassword, MimiInput, FormField],
@@ -29,7 +30,11 @@ import type { MimiSize } from '@/components/ui/utils/size';
 export class PasswordNewExample {
   readonly size = input<MimiSize>();
   readonly meter = input(true);
+  readonly disabled = input(false);
 
   protected readonly data = signal({ password: '' });
-  protected readonly account = form(this.data, (p) => required(p.password));
+  protected readonly account = form(this.data, (p) => {
+    required(p.password);
+    disabled(p.password, () => this.disabled());
+  });
 }

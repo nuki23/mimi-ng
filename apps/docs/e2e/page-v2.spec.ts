@@ -242,6 +242,30 @@ test('Opciones del ejemplo: el tamaño empieza en «Auto» (el sm del sitio) y l
   expect((await demo.boundingBox())!.height).toBe(small);
 });
 
+for (const name of ['number-input', 'password']) {
+  test(`Opciones del ejemplo: «Desactivado» en ${name}, con el teclado`, async ({ page }) => {
+    await openDoc(page, `/docs/components/${name}`);
+    await page.getByRole('button', { name: 'Opciones del ejemplo' }).click();
+    const fields = page.locator('[data-slot="example-preview"]').first().locator('input');
+    await expect(fields.first()).toBeEnabled();
+    await page.getByRole('switch', { name: 'Desactivado' }).focus();
+    await page.keyboard.press('Space');
+    for (const field of await fields.all()) await expect(field).toBeDisabled();
+    await expect(page.locator('[data-slot="folded-code"] pre').first()).toContainText('disabled');
+  });
+}
+
+test('Number Input: la demo de «Uso» en tres columnas en escritorio y en una en el teléfono', async ({
+  page,
+}, testInfo) => {
+  await openDoc(page, '/docs/components/number-input');
+  const preview = page.locator('[data-slot="example-preview"]').first();
+  const qty = (await preview.getByText('Cantidad', { exact: true }).boundingBox())!;
+  const weight = (await preview.getByText('Peso', { exact: true }).boundingBox())!;
+  if (testInfo.project.name === 'android') expect(weight.y).toBeGreaterThan(qty.y + 40);
+  else expect(Math.abs(weight.y - qty.y)).toBeLessThan(2);
+});
+
 /** Las páginas con controles en «Uso» (D-3). */
 const PLAYGROUND_PAGES = [
   'button',

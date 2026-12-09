@@ -212,7 +212,11 @@ export interface DocPlayground {
    * código sigue escribiendo todo lo que no es el valor por defecto de la API.
    */
   values?: Readonly<Record<string, string | boolean>>;
-  /** El código de la demo, con `{attrs}` donde van los atributos elegidos. */
+  /**
+   * El código de la demo, con `{attrs}` donde van los atributos elegidos. Una entrada cuyo
+   * atributo va en otro elemento lleva su propio lugar, `{attrs:<nombre>}` (Password: `disabled`
+   * en el `<input>`).
+   */
   code: string;
 }
 
