@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { HighlighterService } from '../../code/highlighter.service';
-import { FOUNDATION_PACKAGES } from './foundations-page';
+import { FOUNDATION_PACKAGES } from './guides/foundations.data';
 import { INTRODUCTION_COMPONENTS, IntroductionPage } from './introduction-page';
 
 async function render(): Promise<HTMLElement> {

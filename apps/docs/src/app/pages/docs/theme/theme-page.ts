@@ -5,22 +5,17 @@ import {
   DestroyRef,
   computed,
   effect,
+  forwardRef,
   inject,
   signal,
 } from '@angular/core';
-import { MimiBadge } from '@/components/ui/badge';
-import { MimiButton } from '@/components/ui/button';
-import { MimiCardImports } from '@/components/ui/card';
-import { MimiCheckbox } from '@/components/ui/checkbox';
-import { MimiInput } from '@/components/ui/input';
-import { MimiSwitch } from '@/components/ui/switch';
 import { MIMI_THEME, applyMimiTheme, mimiThemeToCss } from '@/components/ui/theme/provider';
 import type { MimiThemePreset } from '@/components/ui/theme/types';
-import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
-import { CodeBlock } from '../../../code/code-block';
-import { CopyButton } from '../../../code/copy-button';
 import { ThemeService } from '../../../core/theme.service';
+import { GuidePageView } from '../../../guide-page/guide-page';
 import { bestText } from './theme-color';
+import { THEME_EDITOR, type ThemeEditor } from './theme-editor';
+import { THEME_ES } from './theme.es';
 
 /** Muestras de color de la página «Tema» (spec 11). `base` es el neutro. */
 export const THEME_SWATCHES: readonly { value: string; label: string }[] = [
@@ -92,42 +87,38 @@ export function themePresetCode(preset: MimiThemePreset): string {
   ].join('\n');
 }
 
-/** Página «Tema» (plan 5.2; spec 11). */
+/**
+ * Página «Tema» (plan 5.2; spec 11), con la plantilla nueva de guía (1.0-20): los textos, en
+ * `theme.es.ts`; las tres piezas vivas (`theme-live.ts`) leen el estado de la página con
+ * `THEME_EDITOR`.
+ */
 @Component({
   selector: 'app-theme-page',
-  imports: [
-    MimiToggleGroupImports,
-    MimiButton,
-    MimiBadge,
-    MimiInput,
-    MimiSwitch,
-    MimiCheckbox,
-    MimiCardImports,
-    CodeBlock,
-    CopyButton,
-  ],
-  templateUrl: './theme-page.html',
+  imports: [GuidePageView],
+  template: '<app-guide-page [page]="page" />',
+  providers: [{ provide: THEME_EDITOR, useExisting: forwardRef(() => ThemePage) }],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ThemePage {
+export class ThemePage implements ThemeEditor {
+  protected readonly page = THEME_ES;
   private readonly document = inject(DOCUMENT);
   /** Preset de la app (provideMimiTheme), si lo hay: es el tema «de fábrica» y se restaura al salir. */
   private readonly appPreset = inject(MIMI_THEME, { optional: true });
   /** El modo del sitio: la vista previa solo puede forzar el oscuro (ver la plantilla). */
-  protected readonly siteDark = inject(ThemeService).isDark;
+  readonly siteDark = inject(ThemeService).isDark;
 
-  protected readonly swatches = THEME_SWATCHES;
-  protected readonly radii = THEME_RADII;
-  protected readonly densities = THEME_DENSITIES;
+  readonly swatches = THEME_SWATCHES;
+  readonly radii = THEME_RADII;
+  readonly densities = THEME_DENSITIES;
 
   /** `base`, una muestra o un `#rrggbb` del selector nativo. */
-  protected readonly primary = signal<string | null>('base');
-  protected readonly custom = signal(CUSTOM_START);
-  protected readonly radius = signal<string | null>('12');
-  protected readonly density = signal<string | null>('normal');
-  protected readonly previewMode = signal<string | null>('light');
+  readonly primary = signal<string | null>('base');
+  readonly custom = signal(CUSTOM_START);
+  readonly radius = signal<string | null>('12');
+  readonly density = signal<string | null>('normal');
+  readonly previewMode = signal<string | null>('light');
   /** La vista previa en oscuro: lo pidió el usuario o el sitio ya está en oscuro. */
-  protected readonly previewDark = computed(() => this.siteDark() || this.previewMode() === 'dark');
+  readonly previewDark = computed(() => this.siteDark() || this.previewMode() === 'dark');
 
   readonly preset = computed(() =>
     themePagePreset({
@@ -136,20 +127,20 @@ export class ThemePage {
       density: this.density() ?? 'normal',
     }),
   );
-  protected readonly isFactory = computed(() => Object.keys(this.preset()).length === 0);
-  protected readonly css = computed(
+  readonly isFactory = computed(() => Object.keys(this.preset()).length === 0);
+  readonly css = computed(
     () => mimiThemeToCss(this.preset()) || '/* Sin cambios: el tema de fábrica. */\n',
   );
-  protected readonly code = computed(() => themePresetCode(this.preset()));
+  readonly code = computed(() => themePresetCode(this.preset()));
 
   /** Contraste del texto sobre el principal (null con el neutro, que ya pasa en la base). */
-  protected readonly contrast = computed(() => {
+  readonly contrast = computed(() => {
     const primary = this.primary();
     return !primary || primary === 'base' ? null : bestText(primary);
   });
   /** Ni el texto claro ni el oscuro llegan a 4,5:1 (spec 13, «Colores»). */
-  protected readonly lowContrast = computed(() => (this.contrast()?.ratio ?? 21) < 4.5);
-  protected readonly ratioText = computed(() => this.contrast()?.ratio.toFixed(2) ?? '');
+  readonly lowContrast = computed(() => (this.contrast()?.ratio ?? 21) < 4.5);
+  readonly ratioText = computed(() => this.contrast()?.ratio.toFixed(2) ?? '');
 
   constructor() {
     effect(() => applyMimiTheme(this.document, this.isFactory() ? this.appPreset : this.preset()));
@@ -157,7 +148,7 @@ export class ThemePage {
     inject(DestroyRef).onDestroy(() => applyMimiTheme(this.document, this.appPreset));
   }
 
-  protected pickCustom(event: Event): void {
+  pickCustom(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
     this.custom.set(value);
     this.primary.set(value);

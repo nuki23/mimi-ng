@@ -35,7 +35,9 @@ const OTHER = `<!-- Cualquier svg vale: de un paquete, de un sprite o escrito a 
 <button mimiBtn><span class="material-symbols-outlined text-base" aria-hidden="true">add</span> Nuevo</button>`;
 
 /** Iconos (1.0-10): los tuyos por contenido, los tamaños, los internos y otros paquetes. */
-export const ICONS_GUIDE: GuidePage = {
+export const ICONS_ES: GuidePage = {
+  layout: 'v2',
+  group: 'Guías',
   name: 'Iconos',
   lead: 'Mimi no trae una librería de íconos: pones los tuyos dentro de cada componente, y él los coloca, los dimensiona y les da el color del texto.',
   sections: [

@@ -222,13 +222,18 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
   });
 
   describe('Rutas de la plantilla nueva', () => {
-    it('solo las cuatro páginas de la primera parte, también con /en, # y ?', () => {
+    it('las páginas de componentes, guías y Blocks, también con /en, # y ?', () => {
       expect(isPageV2('/docs/components/button')).toBe(true);
       expect(isPageV2('/docs/components/button#api')).toBe(true);
       expect(isPageV2('/en/docs/installation?x=1')).toBe(true);
       expect(isPageV2('/docs/blocks/login-01')).toBe(true);
       expect(isPageV2('/docs/introduction')).toBe(true);
-      expect(isPageV2('/docs/components/tabs')).toBe(false);
+      expect(isPageV2('/docs/components/tabs')).toBe(true);
+      expect(isPageV2('/docs/theme')).toBe(true);
+      expect(isPageV2('/docs/migration#ng-zorro')).toBe(true);
+      // Fuera del sitio de documentación: la portada y las páginas de desarrollo.
+      expect(isPageV2('/')).toBe(false);
+      expect(isPageV2('/dev/tokens')).toBe(false);
       // Todos los Blocks (segunda parte); no la portada de los Blocks ni otra ruta.
       expect(isPageV2('/docs/blocks/pricing-01#api')).toBe(true);
       expect(isPageV2('/docs/blocks')).toBe(false);

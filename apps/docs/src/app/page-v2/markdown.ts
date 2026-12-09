@@ -151,6 +151,8 @@ function guideBlockMarkdown(block: GuideBlock): string {
       return block.links
         .map((l) => (l.path ? `[${l.label}](${SITE_ORIGIN}${l.path})` : l.label))
         .join(' · ');
+    case 'live':
+      return `_(${block.label}: interactivo, en el sitio.)_`;
   }
 }
 

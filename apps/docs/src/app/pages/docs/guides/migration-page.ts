@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { GuidePageView } from '../../../guide-page/guide-page';
-import { MIGRATION_GUIDE } from './migration.guide';
+import { MIGRATION_ES } from './migration.es';
 
 @Component({
   selector: 'app-migration-page',
@@ -9,5 +9,5 @@ import { MIGRATION_GUIDE } from './migration.guide';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MigrationPage {
-  protected readonly page = MIGRATION_GUIDE;
+  protected readonly page = MIGRATION_ES;
 }

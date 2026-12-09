@@ -1,3 +1,4 @@
+import type { Type } from '@angular/core';
 import type { CodeLang } from '../code/highlighter.service';
 
 /**
@@ -75,7 +76,14 @@ export type GuideBlock =
   /** Plantilla nueva: pasos cortos numerados (título y una línea). */
   | { kind: 'steps'; steps: readonly { title: string; text: string }[] }
   /** Plantilla nueva: enlaces en forma de botón pequeño. */
-  | { kind: 'links'; label: string; links: readonly GuideLink[] };
+  | { kind: 'links'; label: string; links: readonly GuideLink[] }
+  /**
+   * Una pieza viva de la página (1.0-20, segunda parte): lo interactivo de Tema, Tamaños o
+   * Estados, que no es texto. `label` dice qué es (lo usa «Copiar como Markdown»). Sus textos, si
+   * tiene, van en su componente; las piezas de una misma página comparten su estado con un
+   * servicio que provee la página.
+   */
+  | { kind: 'live'; component: Type<unknown>; label: string };
 
 /** Límites de la plantilla de guías (los comprueba `guide-pages.spec.ts`). */
 export const GUIDE_LIMITS = {

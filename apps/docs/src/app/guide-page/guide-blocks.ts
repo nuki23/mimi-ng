@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { GuideLive } from './guide-live';
 import { CodeBlock } from '../code/code-block';
 import { ScrollRegion } from '../core/scroll-region';
 import { DocText } from '../doc-page/doc-text';
@@ -32,7 +33,7 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
  */
 @Component({
   selector: 'app-guide-blocks',
-  imports: [CodeBlock, DocText, RouterLink, ScrollRegion],
+  imports: [CodeBlock, DocText, GuideLive, RouterLink, ScrollRegion],
   template: `
     @for (item of items(); track $index) {
       @if (item.kind === 'details') {
@@ -215,6 +216,11 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
                 </li>
               }
             </ul>
+          }
+          @case ('live') {
+            <div data-slot="live" class="contents">
+              <ng-container [appGuideLive]="block.component" />
+            </div>
           }
         }
       }

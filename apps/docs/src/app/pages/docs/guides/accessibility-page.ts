@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { GuidePageView } from '../../../guide-page/guide-page';
-import { ACCESSIBILITY_GUIDE } from './accessibility.guide';
+import { ACCESSIBILITY_ES } from './accessibility.es';
 
 @Component({
   selector: 'app-accessibility-page',
@@ -9,5 +9,5 @@ import { ACCESSIBILITY_GUIDE } from './accessibility.guide';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccessibilityPage {
-  protected readonly page = ACCESSIBILITY_GUIDE;
+  protected readonly page = ACCESSIBILITY_ES;
 }

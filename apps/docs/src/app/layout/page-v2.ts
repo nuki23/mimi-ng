@@ -7,6 +7,18 @@
 export const PAGE_V2_PATHS: ReadonlySet<string> = new Set([
   '/docs/introduction',
   '/docs/installation',
+  // Las guías (1.0-20, segunda parte).
+  ...[
+    'foundations',
+    'customization',
+    'sizes',
+    'states',
+    'theme',
+    'icons',
+    'accessibility',
+    'compatibility',
+    'migration',
+  ].map((name) => `/docs/${name}`),
   '/docs/components/button',
   '/docs/components/badge',
   '/docs/components/input',

@@ -1,7 +1,9 @@
 import type { GuidePage } from '../../../guide-page/guide-page.types';
 
 /** Compatibilidad (5.13): lo que pide Mimi, lo que se prueba y lo que no, sin adornos. */
-export const COMPATIBILITY_GUIDE: GuidePage = {
+export const COMPATIBILITY_ES: GuidePage = {
+  layout: 'v2',
+  group: 'Guías',
   name: 'Compatibilidad',
   lead: 'Qué versiones de Angular, Tailwind CSS y Node necesita Mimi, en qué navegadores y lectores de pantalla se prueba, y qué está sin comprobar todavía.',
   sections: [

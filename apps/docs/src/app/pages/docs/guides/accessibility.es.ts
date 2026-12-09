@@ -8,7 +8,9 @@ Qué esperabas: que se anuncie el día.
 Qué pasa: no se anuncia nada.`;
 
 /** Declaración de accesibilidad (1.0-11): qué cumple, cómo se comprueba, límites y contacto. */
-export const ACCESSIBILITY_GUIDE: GuidePage = {
+export const ACCESSIBILITY_ES: GuidePage = {
+  layout: 'v2',
+  group: 'Guías',
   name: 'Accesibilidad',
   lead: 'Declaración parcial: qué nivel de accesibilidad busca Mimi, qué se comprueba en cada cambio y qué no, los límites que conocemos y cómo avisar de un problema.',
   sections: [
