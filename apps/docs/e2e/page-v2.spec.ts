@@ -114,26 +114,33 @@ test('teléfono: «Componentes · Button» abre la lista, navega y marca la pág
   await trigger.click();
   const sheet = page.locator('mimi-sheet-frame[data-state="open"]');
   await expect(sheet).toBeVisible();
-  await expect(sheet.getByRole('menuitemradio', { name: 'Button' })).toHaveAttribute(
-    'aria-checked',
-    'true',
-  );
-  // Abre en la página actual: con el foco y a la vista; ↓ sigue desde ahí.
-  const current = sheet.getByRole('menuitemradio', { name: 'Button' });
-  await expect(current).toBeFocused();
+  // La hoja va de borde a borde y abre con el foco en «Filtrar…».
+  const filter = sheet.getByRole('combobox');
+  await expect(filter).toBeFocused();
+  await expect(filter).toHaveAttribute('placeholder', 'Filtrar…');
+  expect((await sheet.boundingBox())!.width).toBeCloseTo(page.viewportSize()!.width, 0);
+  // La página actual, marcada («Actual») y a la vista.
+  const current = sheet.getByRole('option', { name: 'Button' });
+  await expect(current.locator('[data-slot="shortcut"]')).toHaveText('Actual');
   await expect(current).toBeInViewport();
-  await page.keyboard.press('ArrowDown');
-  await expect(sheet.getByRole('menuitemradio', { name: 'Toolbar', exact: true })).toBeFocused();
-  // Escape cierra y devuelve el foco al disparador.
+  // Cada opción, área táctil de 44 px como mínimo.
+  expect((await current.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await filter.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  // Filtrar y elegir con el teclado.
+  await filter.fill('tool');
+  await expect(sheet.getByRole('option')).toHaveCount(2);
+  // Escape: con texto, Command lo borra primero; el segundo cierra la hoja.
+  await page.keyboard.press('Escape');
+  await expect(filter).toHaveValue('');
   await page.keyboard.press('Escape');
   await expect(sheet).toHaveCount(0);
   await expect(trigger).toBeFocused();
   await trigger.click();
-  await page
-    .locator('mimi-sheet-frame[data-state="open"]')
-    .getByRole('menuitemradio', { name: 'Badge' })
-    .click();
+  const again = page.locator('mimi-sheet-frame[data-state="open"]');
+  await again.getByRole('combobox').fill('badge');
+  await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/docs\/components\/badge$/);
+  await expect(page.locator('[data-slot="section-menu"]')).toHaveText('Componentes · Badge');
 });
 
 test('escritorio: sin el desplegable del teléfono', async ({ page }, testInfo) => {
@@ -153,10 +160,9 @@ test('teléfono: el desplegable en una guía marca la página y pasa axe (claro 
     await openDoc(page, '/docs/installation', scheme);
     await page.locator('[data-slot="section-menu"]').click();
     const sheet = page.locator('mimi-sheet-frame[data-state="open"]');
-    await expect(sheet.getByRole('menuitemradio', { name: 'Instalación' })).toHaveAttribute(
-      'aria-checked',
-      'true',
-    );
+    await expect(
+      sheet.getByRole('option', { name: 'Instalación' }).locator('[data-slot="shortcut"]'),
+    ).toHaveText('Actual');
     await sheet.evaluate((el) =>
       Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
     );

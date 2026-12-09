@@ -24,6 +24,11 @@ export const SITE_TEXT_ES = {
     blocks: 'Blocks',
     /** El nombre del botón: «Componentes · Button. Ir a otra página». */
     label: (section: string, page: string) => `${section} · ${page}. Ir a otra página`,
+    /** El buscador de la hoja (diseño, «Filtrar…»). */
+    filter: 'Filtrar…',
+    filterLabel: (section: string) => `Filtrar ${section.toLowerCase()}`,
+    /** La marca de la página actual en la lista. */
+    current: 'Actual',
   },
   /** Los controles de «Uso» (D-3): el botón, el grupo de los booleanos y el nombre de cada entrada. */
   playground: {
