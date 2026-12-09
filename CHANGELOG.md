@@ -2,7 +2,31 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
-## 0.9.1 (07/12/2026): campos con más contraste
+## 0.9.2 (09/12/2026): hojas del teléfono en Select y menús, y el sitio nuevo
+
+Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia. Cambia el aspecto de la hoja inferior de Select, Dropdown Menu y Context Menu en el teléfono, y se arregla `align="end"` de Dropdown Menu escrito como atributo. El sitio de documentación estrena diseño.
+
+### Cómo actualizar desde la 0.9.1
+
+Instala la 0.9.2 (`npm i -D @mimi-ng/cli@0.9.2`, o con tu gestor) y ejecuta `ng g mimi` con tus componentes (por ejemplo, `ng g mimi select dropdown-menu context-menu`); con `--dry-run` ves antes lo que haría. Si no modificaste nada, se actualizan solos y la CLI lo dice («select actualizado de 0.9.1 a 0.9.2»). Cambian `utils/sheet.ts` y `menu/menu.ts`: si modificaste alguno, `ng g mimi` no cambia nada y muestra el aviso de siempre, con sus tres salidas (`--overwrite`, adaptar a mano o `--partial`; ver «Cómo actualizar desde la 0.9.0», en la 0.9.1).
+
+### Componentes
+
+- **Select, Dropdown Menu y Context Menu en el teléfono:** la hoja inferior ocupa todo el ancho, pegada abajo, con el margen de la zona segura (`env(safe-area-inset-bottom)`). Los ítems de los menús se ven como las opciones de Select: 44 px, `text-sm`, texto a la izquierda y la marca de las casillas y los radios a la derecha; si ningún ítem lleva ícono, no queda la columna vacía. En Select, solo la lista se desplaza (el título y la búsqueda quedan arriba) y una sombra suave abajo avisa de que hay más opciones. Es un cambio de aspecto, no de API. En Select, `panelClass` gana a las clases nuevas de la hoja.
+- **Dropdown Menu: `align="end"` escrito como atributo** ya no alinea a la derecha el texto del menú (el navegador lo convertía en `text-align`). `align` sigue siendo la misma entrada, con los mismos valores.
+- **Archivos que cambian:** `utils/sheet.ts` (constantes nuevas, marcadas `@internal`), `menu/menu.ts` (atributos `data-slot` nuevos en el ícono y la marca), `select/select.ts`, `dropdown-menu/dropdown-menu.ts` y `context-menu/context-menu.ts`.
+
+### Documentación
+
+El sitio, con el diseño nuevo; sin efecto en lo que copia la CLI:
+
+- **Cabecera nueva:** Docs, Componentes y Blocks; buscador con Ctrl K; idioma (English, pronto); menú «Tema» con el tamaño de los componentes (sm, md, lg). El sitio abre en oscuro y en `sm`.
+- **Todas las páginas con la plantilla nueva** (componentes, Blocks y guías): menú lateral por grupos, índice «En esta página», «Copiar como Markdown» (un resumen), anterior y siguiente, y el código de los ejemplos plegado.
+- **Controles en «Uso»:** variante, tono, tamaño («Auto» hereda el del contenedor), desactivado y los demás interruptores de cada componente, con la demo y el código en vivo.
+- **Blocks con nombre en español** (login-01, «Inicio de sesión»…), que también encuentra el buscador.
+- **En el teléfono**, un desplegable con filtro encima del título para saltar a otra página de la sección.
+
+## 0.9.1 (08/12/2026): campos con más contraste
 
 La primera 0.9.x, sin rupturas (spec 12): ningún nombre público cambia. Con el tema por defecto y con `MIMI_THEME_NEUTRAL`, solo cambia de aspecto el borde de los campos (abajo).
 
