@@ -214,4 +214,8 @@ export const COLOR_PICKER_PAGE: DocPage = {
     },
   ],
   tokens: 'colorPicker',
+  playground: {
+    inputs: ['size', 'disabled'],
+    code: '<mimi-color-input [swatches]="palette"{attrs} [(value)]="brand" />',
+  },
 };

@@ -197,4 +197,8 @@ export const INPUT_OTP_PAGE: DocPage = {
     ],
   },
   tokens: 'inputOtp',
+  playground: {
+    inputs: ['size', { name: 'disabled', type: 'boolean', default: 'false' }],
+    code: '<mimi-input-otp [separatorAfter]="3" [(value)]="code"{attrs} />',
+  },
 };

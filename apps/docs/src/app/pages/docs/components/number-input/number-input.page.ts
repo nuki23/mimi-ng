@@ -179,4 +179,9 @@ export const NUMBER_INPUT_PAGE: DocPage = {
     },
   ],
   tokens: 'numberInput',
+  playground: {
+    // La API junta «disabled / readonly» en una fila: `disabled` se describe aquí.
+    inputs: ['size', { name: 'disabled', type: 'boolean', default: 'false' }],
+    code: '<mimi-number-input [(value)]="qty" [min]="0" [max]="10"{attrs} />',
+  },
 };

@@ -201,4 +201,9 @@ export const TAGS_INPUT_PAGE: DocPage = {
     },
   ],
   tokens: ['tagsInput', 'chip'],
+  playground: {
+    // `disabled` comparte fila en la API («placeholder / disabled / readonly / …»).
+    inputs: ['size', { name: 'disabled', type: 'boolean', default: 'false' }],
+    code: '<mimi-tags-input [limit]="5"{attrs} [(value)]="tags" />',
+  },
 };

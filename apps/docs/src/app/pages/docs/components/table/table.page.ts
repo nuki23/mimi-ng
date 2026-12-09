@@ -208,4 +208,9 @@ export const TABLE_PAGE: DocPage = {
     dataAttributes: ['data-size', 'data-selected', 'data-sorted'],
   },
   tokens: 'dataTable',
+  playground: {
+    // La fila de la API es «size (en la tabla)»: el nombre de la entrada va aquí.
+    inputs: [{ name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md' (o el del contenedor)" }],
+    code: '<table mimiTable{attrs}>…</table>',
+  },
 };

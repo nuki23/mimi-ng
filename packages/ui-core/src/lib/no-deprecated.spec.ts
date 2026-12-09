@@ -102,7 +102,8 @@ describe('sin obsoletos antes de la 1.0 (M.28)', () => {
     expect(rels).toContain('packages/ui-core/src/lib/components/button/button.ts');
     expect(rels).toContain('packages/ui-core/src/lib/theme/theme-base.css');
     expect(rels).toContain('packages/cli/src/ui/index.ts');
-    expect(rels).toContain('apps/docs/src/app/pages/docs/foundations-page.html');
+    // Un .html del sitio (foundations-page.html pasó a configuración en la 1.0-20, 08/12/2026).
+    expect(rels).toContain('apps/docs/src/app/doc-page/doc-page-v2.html');
   });
 
   it('nada marcado como obsoleto ni como «hasta la 1.0»', () => {

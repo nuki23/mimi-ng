@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { MimiTreeImports, type MimiTreeNode } from '@/components/ui/tree';
+import type { MimiSize } from '@/components/ui/utils/size';
 
 const NODES: MimiTreeNode[] = [
   {
@@ -25,6 +26,7 @@ const NODES: MimiTreeNode[] = [
   { id: 'notas', label: 'notas.txt', meta: '1 KB' },
 ];
 
+// La demo de «Uso»: `size` y `disabled` los cambian los controles de la página.
 @Component({
   selector: 'app-tree-demo-example',
   imports: [MimiTreeImports],
@@ -32,6 +34,8 @@ const NODES: MimiTreeNode[] = [
     <div class="flex w-full max-w-sm flex-col gap-3">
       <mimi-tree
         aria-label="Mis archivos"
+        [size]="size()"
+        [disabled]="disabled()"
         [nodes]="nodes"
         [(value)]="selected"
         [(expanded)]="open"
@@ -44,6 +48,8 @@ const NODES: MimiTreeNode[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TreeDemoExample {
+  readonly size = input<MimiSize>();
+  readonly disabled = input(false);
   protected readonly nodes = NODES;
   protected readonly selected = signal<string | null | string[]>('contrato');
   protected readonly open = signal(['docs']);

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { GuidePageView } from '../../../guide-page/guide-page';
-import { ICONS_GUIDE } from './icons.guide';
+import { ICONS_ES } from './icons.es';
 
 @Component({
   selector: 'app-icons-page',
@@ -9,5 +9,5 @@ import { ICONS_GUIDE } from './icons.guide';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconsPage {
-  protected readonly page = ICONS_GUIDE;
+  protected readonly page = ICONS_ES;
 }

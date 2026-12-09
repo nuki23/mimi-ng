@@ -225,4 +225,8 @@ export const TOGGLE_GROUP_PAGE: DocPage = {
     ],
   },
   tokens: 'toggleGroup',
+  playground: {
+    inputs: ['variant', 'size', 'disabled'],
+    code: '<mimi-toggle-group aria-label="Periodo"{attrs} [(value)]="period">…</mimi-toggle-group>',
+  },
 };

@@ -1,4 +1,5 @@
-import type { Type } from '@angular/core';
+import { reflectComponentType, type Type } from '@angular/core';
+import { validatePlayground } from '../page-v2/playground';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { PAGE_EXAMPLES_TIMEOUT, settle } from '../code/code-preview.testing';
@@ -94,13 +95,7 @@ import { TOGGLE_GROUP_PAGE } from '../pages/docs/components/toggle-group/toggle-
 import { ToggleGroupPage } from '../pages/docs/components/toggle-group/toggle-group-page';
 import { allTexts, liveExamples, validateDocPage } from './doc-page.rules';
 import { textLinks } from './doc-text';
-import {
-  DOC_API_SECTIONS,
-  DOC_EXAMPLE_CATEGORIES,
-  DOC_FORMS_ID,
-  DOC_SECTIONS,
-  type DocPage,
-} from './doc-page.types';
+import { DOC_EXAMPLE_CATEGORIES, DOC_FORMS_ID, type DocPage } from './doc-page.types';
 
 /**
  * La plantilla de las páginas de componentes (`docs/spec/plantilla-pagina.md`; PD-4 variante A y
@@ -220,8 +215,10 @@ function expectPageV2(article: Element, page: DocPage): void {
   const apiIds = (['inputs', 'outputs', 'parts', 'service'] as const).filter(
     (s) => s === 'inputs' || page.api[s]?.length,
   );
+  // «Textos», dentro de API después de Servicio (el orden de la spec); las variables, en Personalización.
+  const textsIds = page.texts?.length ? ['texts'] : [];
   const h3 = Array.from(article.querySelectorAll('h3[id]')).map((h) => h.id);
-  expect(h3).toEqual([...exampleIds, ...apiIds]);
+  expect(h3).toEqual([...exampleIds, ...apiIds, ...textsIds]);
   const cards = Array.from(article.querySelectorAll('app-example-card'));
   expect(cards.length).toBe(liveExamples(page).length + 1);
   for (const card of cards) {
@@ -284,6 +281,14 @@ describe('Plantilla de las páginas de componentes (doc-pages)', () => {
         if (hasTexts) expect(page.texts?.length, 'falta «texts»').toBeGreaterThan(0);
       });
 
+      it('los controles de «Uso» salen de la API y la demo tiene sus entradas', () => {
+        if (!page.playground) return;
+        const demoInputs = (reflectComponentType(page.demo.component)?.inputs ?? []).map(
+          (i) => i.templateName,
+        );
+        expect(validatePlayground(page.playground, page.api.inputs, demoInputs)).toEqual([]);
+      });
+
       it('los enlaces internos van a páginas que existen', () => {
         const ready = new Set(
           DOCS_NAV.flatMap((s) => s.items)
@@ -317,52 +322,7 @@ describe('Plantilla de las páginas de componentes (doc-pages)', () => {
           const el = fixture.nativeElement as HTMLElement;
           const article = el.querySelector('article[data-slot="doc-page"]')!;
           expect(article).not.toBeNull();
-
-          if (page.layout === 'v2') {
-            expectPageV2(article, page);
-            return;
-          }
-
-          const h2 = Array.from(article.querySelectorAll('h2[id]')).map((h) => h.id);
-          expect(h2).toEqual(
-            DOC_SECTIONS.filter((s) => s !== 'examples' || liveExamples(page).length || page.forms),
-          );
-          expect(article.querySelectorAll('h2').length).toBe(h2.length);
-
-          const exampleIds = DOC_EXAMPLE_CATEGORIES.flatMap((c) => [
-            ...(c === 'forms' && page.forms ? [DOC_FORMS_ID] : []),
-            ...(page.examples[c] ?? []).map((e) => e.id),
-          ]);
-          const apiIds = DOC_API_SECTIONS.filter((s) =>
-            s === 'inputs'
-              ? true
-              : s === 'outputs'
-                ? page.api.outputs?.length
-                : s === 'parts'
-                  ? page.api.parts?.length
-                  : s === 'service'
-                    ? page.api.service?.length
-                    : s === 'texts'
-                      ? page.texts?.length
-                      : page.tokens,
-          );
-          const h3 = Array.from(article.querySelectorAll('h3[id]')).map((h) => h.id);
-          expect(h3).toEqual([...exampleIds, ...apiIds]);
-
-          const previews = Array.from(article.querySelectorAll('app-code-preview'));
-          expect(previews.length).toBe(liveExamples(page).length + 1);
-          for (const preview of previews) {
-            const sentence = preview.previousElementSibling;
-            expect(sentence?.getAttribute('data-slot')).toBe('example-sentence');
-            expect(sentence?.textContent?.trim()).not.toBe('');
-            // El lienzo: los puntos decorativos y, después, el ejemplo pintado.
-            const canvas = preview.querySelector('[data-slot="example"]');
-            const host = canvas?.lastElementChild;
-            expect(host && host !== canvas?.firstElementChild, 'el ejemplo no corre').toBe(true);
-            expect(host!.innerHTML.trim()).not.toBe('');
-          }
-          expect(article.querySelector('app-install-command')).not.toBeNull();
-          expect(article.querySelector('app-install-extras')).not.toBeNull();
+          expectPageV2(article, page);
         },
         PAGE_EXAMPLES_TIMEOUT,
       );

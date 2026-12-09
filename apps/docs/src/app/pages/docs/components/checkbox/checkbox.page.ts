@@ -167,4 +167,8 @@ export const CHECKBOX_PAGE: DocPage = {
     dataAttributes: ['data-state', 'data-disabled', 'data-size'],
   },
   tokens: 'checkbox',
+  playground: {
+    inputs: ['size', 'indeterminate', 'disabled'],
+    code: '<mimi-checkbox [(checked)]="news"{attrs}>Enviarme novedades</mimi-checkbox>',
+  },
 };

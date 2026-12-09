@@ -189,4 +189,8 @@ export const STEPPER_PAGE: DocPage = {
     },
   ],
   tokens: 'stepper',
+  playground: {
+    inputs: ['orientation', 'size'],
+    code: '<mimi-stepper [(value)]="step"{attrs}>…</mimi-stepper>',
+  },
 };

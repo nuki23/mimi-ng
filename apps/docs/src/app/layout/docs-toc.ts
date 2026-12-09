@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import type { PageResource } from './page-v2';
+import type { PageResource } from './page-resources';
 
 export interface TocItem {
   id: string;

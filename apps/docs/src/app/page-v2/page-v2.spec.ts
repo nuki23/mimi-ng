@@ -3,8 +3,12 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { HighlighterService } from '../code/highlighter.service';
-import { isPageV2, pageResources } from '../layout/page-v2';
+import { pageResources } from '../layout/page-resources';
+import { DocPageV2View } from '../doc-page/doc-page-v2';
+import type { DocPage } from '../doc-page/doc-page.types';
 import { BUTTON_PAGE } from '../pages/docs/components/button/button.page';
+import { SELECT_PAGE } from '../pages/docs/components/select/select.page';
+import { LOGIN_01_BLOCK } from '../pages/docs/blocks/login-01.block';
 import { INSTALLATION_ES } from '../pages/docs/guides/installation.es';
 import { FoldedCode } from './folded-code';
 import { blockMarkdown, docPageMarkdown, guideMarkdown } from './markdown';
@@ -23,6 +27,9 @@ const HIGHLIGHTER = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class HeadHost {}
+
+@Component({ template: '<p>demo</p>', changeDetection: ChangeDetectionStrategy.OnPush })
+class Empty {}
 
 describe('Plantilla nueva (1.0-20): piezas', () => {
   describe('FoldedCode', () => {
@@ -50,6 +57,19 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
       hide.click();
       await fixture.whenStable();
       expect(root.getAttribute('data-state')).toBe('closed');
+    });
+  });
+
+  describe('FoldedCode corto', () => {
+    it('tres líneas o menos no se pliegan: sin «Ver código» y con «Copiar»', async () => {
+      TestBed.configureTestingModule({ providers: [HIGHLIGHTER] });
+      const fixture = TestBed.createComponent(FoldedCode);
+      fixture.componentRef.setInput('code', '<button mimiBtn>Guardar</button>');
+      await fixture.whenStable();
+      const el = fixture.nativeElement as HTMLElement;
+      expect(el.querySelector('[data-slot="fade"]')).toBeNull();
+      expect(el.querySelector('button[aria-expanded]')).toBeNull();
+      expect(el.querySelector('app-copy-button')).not.toBeNull();
     });
   });
 
@@ -110,6 +130,50 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
     });
   });
 
+  describe('Textos (el proveedor de textos) en la página nueva', () => {
+    it('va en API, después de Servicio, con la frase y el código de Select', async () => {
+      TestBed.configureTestingModule({ providers: [HIGHLIGHTER, provideRouter([])] });
+      const fixture = TestBed.createComponent(DocPageV2View);
+      const page: DocPage = {
+        ...SELECT_PAGE,
+        demo: { ...SELECT_PAGE.demo, component: Empty },
+        // La demo vacía no tiene las entradas de los controles.
+        playground: undefined,
+        examples: {},
+        forms: undefined,
+        tokens: undefined,
+      };
+      fixture.componentRef.setInput('page', page);
+      await fixture.whenStable();
+      const el = fixture.nativeElement as HTMLElement;
+      const h3 = Array.from(el.querySelectorAll('h3[id]')).map((h) => h.id);
+      expect(h3.at(-1)).toBe('texts');
+      expect(el.querySelector('#texts')!.closest('section')!.getAttribute('aria-labelledby')).toBe(
+        'api',
+      );
+      expect(el.querySelector('[data-slot="texts-sentence"]')!.textContent).toContain(
+        'MIMI_SELECT_TEXT_ES trae el español',
+      );
+      expect(el.querySelector('#texts ~ app-code-block pre')!.textContent).toContain(
+        'provideMimiSelectText(MIMI_SELECT_TEXT_ES)',
+      );
+    });
+
+    it('una página sin textos no tiene la sección', async () => {
+      TestBed.configureTestingModule({ providers: [HIGHLIGHTER, provideRouter([])] });
+      const fixture = TestBed.createComponent(DocPageV2View);
+      fixture.componentRef.setInput('page', BUTTON_PAGE);
+      await fixture.whenStable();
+      expect((fixture.nativeElement as HTMLElement).querySelector('#texts')).toBeNull();
+    });
+
+    it('el Markdown también los lleva', () => {
+      const md = docPageMarkdown(SELECT_PAGE);
+      expect(md).toContain('### Textos');
+      expect(md).toContain('provideMimiSelectText(MIMI_SELECT_TEXT_ES)');
+    });
+  });
+
   describe('Markdown (resumen; el .md completo es la 1.0-18)', () => {
     it('componente: título, frase, instalación, ejemplos y API', () => {
       const md = docPageMarkdown(BUTTON_PAGE);
@@ -133,6 +197,14 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
       expect(md).toContain('### Si usas pnpm');
     });
 
+    it('Block: el título es el nombre del menú con el id (D-4), y lleva el uso y la accesibilidad', () => {
+      const md = blockMarkdown({ ...LOGIN_01_BLOCK, title: 'Inicio de sesión' });
+      expect(md.startsWith('# Inicio de sesión (login-01)\n')).toBe(true);
+      expect(md).toContain('## Uso');
+      expect(md).toContain('`provideMimiErrorMessages`');
+      expect(md).toContain('## Accesibilidad\n\n- Un solo `h1`');
+    });
+
     it('Block: instalación, componentes y API', () => {
       const md = blockMarkdown({
         name: 'login-01',
@@ -148,15 +220,11 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
     });
   });
 
-  describe('Rutas de la plantilla nueva', () => {
-    it('solo las cuatro páginas de la primera parte, también con /en, # y ?', () => {
-      expect(isPageV2('/docs/components/button')).toBe(true);
-      expect(isPageV2('/docs/components/button#api')).toBe(true);
-      expect(isPageV2('/en/docs/installation?x=1')).toBe(true);
-      expect(isPageV2('/docs/blocks/login-01')).toBe(true);
-      expect(isPageV2('/docs/introduction')).toBe(true);
-      expect(isPageV2('/docs/components/input')).toBe(false);
-      expect(isPageV2('/docs/blocks/login-02')).toBe(false);
+  describe('Recursos de la página', () => {
+    it('con /en, # y ?: el código fuente del componente', () => {
+      expect(pageResources('/en/docs/components/tabs?x=1#api')[0].href).toContain(
+        '/lib/components/tabs',
+      );
     });
 
     it('Recursos: el código fuente de un componente o un Block, y siempre los cambios', () => {

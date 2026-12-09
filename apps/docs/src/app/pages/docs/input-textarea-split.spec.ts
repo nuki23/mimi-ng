@@ -29,13 +29,16 @@ describe('Input y Textarea, dos páginas', () => {
   });
 
   it('los Blocks enlazan textarea a su página', () => {
+    // Desde la 1.0-20 (segunda parte), un Block da el nombre del componente y la página arma el
+    // enlace con él (`/docs/components/<nombre>`): textarea ya no puede apuntar a input.
     const dir = `${APP}/pages/docs/blocks`;
-    for (const file of splitFs.readdirSync(dir).filter((f) => f.endsWith('-page.ts'))) {
+    for (const file of splitFs.readdirSync(dir).filter((f) => f.endsWith('.block.ts'))) {
       const code = splitFs.readFileSync(`${dir}/${file}`, 'utf8');
-      expect(code, file).not.toContain("{ name: 'textarea', path: '/docs/components/input' }");
+      expect(code, file).not.toContain("path: '/docs/components/");
     }
-    expect(splitFs.readFileSync(`${dir}/settings-01-page.ts`, 'utf8')).toContain(
-      "{ name: 'textarea', path: '/docs/components/textarea' }",
+    expect(splitFs.readFileSync(`${dir}/settings-01.block.ts`, 'utf8')).toContain("'textarea',");
+    expect(splitFs.readFileSync(`${dir}/block-doc.ts`, 'utf8')).toContain(
+      `[routerLink]="'/docs/components/' + component"`,
     );
   });
 });

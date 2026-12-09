@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { MimiInputOtp } from '@/components/ui/input-otp';
+import type { MimiSize } from '@/components/ui/utils/size';
 
+// La demo de «Uso»: `size` y `disabled` los cambian los controles de la página.
 @Component({
   selector: 'app-input-otp-verify-example',
   imports: [MimiInputOtp],
@@ -18,6 +20,8 @@ import { MimiInputOtp } from '@/components/ui/input-otp';
         [success]="status() === 'ok'"
         [invalid]="status() === 'error'"
         [touched]="true"
+        [size]="size()"
+        [disabled]="disabled()"
         [(value)]="code"
       />
       <span id="otp-msg" role="status" class="min-h-5 text-[13px]" [class]="messageClass()">
@@ -28,6 +32,8 @@ import { MimiInputOtp } from '@/components/ui/input-otp';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputOtpVerifyExample {
+  readonly size = input<MimiSize>();
+  readonly disabled = input(false);
   protected readonly code = signal('');
   protected readonly status = computed(() =>
     this.code().length < 6 ? 'typing' : this.code() === '246810' ? 'ok' : 'error',

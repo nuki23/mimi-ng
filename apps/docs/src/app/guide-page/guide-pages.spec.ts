@@ -4,18 +4,26 @@ import { provideRouter } from '@angular/router';
 import { HighlighterService } from '../code/highlighter.service';
 import { DOCS_NAV } from '../layout/docs-nav';
 import { AccessibilityPage } from '../pages/docs/guides/accessibility-page';
-import { ACCESSIBILITY_GUIDE } from '../pages/docs/guides/accessibility.guide';
+import { ACCESSIBILITY_ES } from '../pages/docs/guides/accessibility.es';
 import { CompatibilityPage } from '../pages/docs/guides/compatibility-page';
-import { COMPATIBILITY_GUIDE } from '../pages/docs/guides/compatibility.guide';
+import { COMPATIBILITY_ES } from '../pages/docs/guides/compatibility.es';
 import { CustomizationPage } from '../pages/docs/guides/customization-page';
-import { CUSTOMIZATION_GUIDE } from '../pages/docs/guides/customization.guide';
+import { CUSTOMIZATION_ES } from '../pages/docs/guides/customization.es';
 import { IconsPage } from '../pages/docs/guides/icons-page';
-import { ICONS_GUIDE } from '../pages/docs/guides/icons.guide';
+import { ICONS_ES } from '../pages/docs/guides/icons.es';
 import { MigrationPage } from '../pages/docs/guides/migration-page';
-import { MIGRATION_GUIDE } from '../pages/docs/guides/migration.guide';
+import { MIGRATION_ES } from '../pages/docs/guides/migration.es';
 import { INSTALLATION_ES } from '../pages/docs/guides/installation.es';
 import { INTRODUCTION_ES } from '../pages/docs/guides/introduction.es';
+import { FoundationsPage } from '../pages/docs/foundations-page';
+import { FOUNDATIONS_ES } from '../pages/docs/guides/foundations.es';
+import { SIZES_ES } from '../pages/docs/guides/sizes.es';
 import { InstallationPage } from '../pages/docs/installation-page';
+import { SizesPage } from '../pages/docs/sizes-page';
+import { StatesPage } from '../pages/docs/states/states-page';
+import { STATES_ES } from '../pages/docs/states/states.es';
+import { ThemePage } from '../pages/docs/theme/theme-page';
+import { THEME_ES } from '../pages/docs/theme/theme.es';
 import { IntroductionPage } from '../pages/docs/introduction-page';
 import { DOCS_ROUTES } from '../pages/docs/docs.routes';
 import { guideLinks, validateGuidePage } from './guide-page.rules';
@@ -23,11 +31,11 @@ import type { GuidePage } from './guide-page.types';
 
 /** Las guías con la plantilla (tanda 3 de la 0.9.0): ruta → configuración y componente. */
 const GUIDES: Record<string, { page: GuidePage; component: Type<unknown> }> = {
-  '/docs/customization': { page: CUSTOMIZATION_GUIDE, component: CustomizationPage },
-  '/docs/icons': { page: ICONS_GUIDE, component: IconsPage },
-  '/docs/accessibility': { page: ACCESSIBILITY_GUIDE, component: AccessibilityPage },
-  '/docs/compatibility': { page: COMPATIBILITY_GUIDE, component: CompatibilityPage },
-  '/docs/migration': { page: MIGRATION_GUIDE, component: MigrationPage },
+  '/docs/customization': { page: CUSTOMIZATION_ES, component: CustomizationPage },
+  '/docs/icons': { page: ICONS_ES, component: IconsPage },
+  '/docs/accessibility': { page: ACCESSIBILITY_ES, component: AccessibilityPage },
+  '/docs/compatibility': { page: COMPATIBILITY_ES, component: CompatibilityPage },
+  '/docs/migration': { page: MIGRATION_ES, component: MigrationPage },
   // Plantilla nueva (1.0-20, primera parte): sus textos en `*.es.ts` (D12).
   '/docs/introduction': { page: INTRODUCTION_ES, component: IntroductionPage },
   '/docs/installation': { page: INSTALLATION_ES, component: InstallationPage },
@@ -37,6 +45,16 @@ const GUIDE_PATHS = DOCS_NAV.filter((s) => s.kind === 'guides')
   .flatMap((s) => s.items)
   .map((i) => i.path)
   .filter((p) => p in GUIDES);
+/**
+ * Las que eran HTML propio y pasaron a la plantilla en la 1.0-20 (segunda parte): Tema, Tamaños y
+ * Estados con piezas vivas (`kind: 'live'`). Introducción no las enlaza en sus tarjetas.
+ */
+Object.assign(GUIDES, {
+  '/docs/foundations': { page: FOUNDATIONS_ES, component: FoundationsPage },
+  '/docs/sizes': { page: SIZES_ES, component: SizesPage },
+  '/docs/theme': { page: THEME_ES, component: ThemePage },
+  '/docs/states': { page: STATES_ES, component: StatesPage },
+});
 
 const items = DOCS_NAV.flatMap((section) => section.items);
 const ready = new Set(items.filter((item) => item.status === 'ready').map((item) => item.path));
@@ -106,15 +124,15 @@ describe('Plantilla de las guías (guide-page)', () => {
   }
 
   it('decisiones del usuario (02/12/2026): la declaración es «parcial» y la política de Angular, la acordada', () => {
-    expect(ACCESSIBILITY_GUIDE.lead).toMatch(/^Declaración parcial/);
-    const policy = COMPATIBILITY_GUIDE.sections.find((s) => s.id === 'angular-policy')!;
+    expect(ACCESSIBILITY_ES.lead).toMatch(/^Declaración parcial/);
+    const policy = COMPATIBILITY_ES.sections.find((s) => s.id === 'angular-policy')!;
     const text = JSON.stringify(policy.blocks);
     expect(text).toContain('la versión mayor actual de Angular: hoy, la 22');
     expect(text).toContain('la adopta una versión menor de Mimi');
   });
 
   it('la declaración no promete lo que no se prueba (revisión de accesibilidad de la puerta)', () => {
-    const text = JSON.stringify(ACCESSIBILITY_GUIDE.sections);
+    const text = JSON.stringify(ACCESSIBILITY_ES.sections);
     // I1: Fundamentos y la spec cuentan una prueba general con NVDA en Select.
     expect(text).not.toContain('Ningún componente se probó');
     expect(text).toContain('prueba general con NVDA en la página de Select');
@@ -138,7 +156,7 @@ describe('Plantilla de las guías (guide-page)', () => {
 
   it('las guías nuevas (1.0-20): pasos numerados, «Copiar como Markdown» y las flechas', async () => {
     const el = await render(InstallationPage);
-    const article = el.querySelector('[data-slot="guide-page"][data-layout="v2"]')!;
+    const article = el.querySelector('[data-slot="guide-page"]')!;
     expect(article).not.toBeNull();
     expect(article.querySelector('[data-slot="copy-markdown"]')).not.toBeNull();
     expect(article.querySelector('[data-slot="page-pager"]')).not.toBeNull();

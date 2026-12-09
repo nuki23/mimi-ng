@@ -39,3 +39,8 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
   - Pruebas: `dropdown-menu-sheet.spec.ts`, `select-sheet.spec.ts` y `dropdown-menu.spec.ts` (fallan sin el arreglo); e2e `apps/docs/e2e/sheets.spec.ts` (390 × 844, chromium y android: medidas, desplazamiento, foco y axe en claro y oscuro) y `apps/docs/e2e/menu-align.spec.ts`. Medidas antes y después: `docs/auto/diseno-3a-2026-12-08.md`, «Segunda pasada».
   - Pendiente de comprobación manual (usuario): el teclado de un teléfono real con el buscador de Select abierto, y VoiceOver o TalkBack.
   - v0.9.x · M · Depende de: — · Bloquea: —
+- [ ] M.36 Command: la página o el ítem actual (`aria-current`) y Escape con el campo vacío. **Anotada el 09/12/2026** (decisiones 5 y 6 (b) del usuario sobre `docs/auto/diseno-3b-2026-12-08.md`), para la próxima tanda de calidad. **Sin rupturas** (D2): solo entradas y salidas nuevas, opcionales.
+  - **Un campo opcional `current`** en el ítem de Command (o una entrada equivalente) que ponga `aria-current="page"` (o `true`) y su marca visible. Hoy el desplegable de sección del teléfono (`apps/docs/src/app/layout/section-menu.ts`) escribe «Actual» como texto.
+  - **Una salida `escape`** cuando se pulsa Escape con el campo de búsqueda vacío (Command corta la propagación de Escape). Hoy el sitio la escucha en la fase de captura con la directiva `EmptyEscape` (`section-menu.ts`); con la salida, `EmptyEscape` se quita.
+  - Criterios de hecho: pruebas que fallan antes en `command.spec.ts`; la spec de Command al día; el desplegable del teléfono usa las dos piezas nuevas y sus e2e (`page-v2.spec.ts`, teléfono) siguen en verde; axe sin violaciones; el CHANGELOG lo anota como mejora sin ruptura.
+  - v0.9.x · S · Depende de: — · Bloquea: —

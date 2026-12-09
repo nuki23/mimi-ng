@@ -207,4 +207,8 @@ export const COMMAND_PAGE: DocPage = {
     },
   ],
   tokens: 'command',
+  playground: {
+    inputs: ['size'],
+    code: '<mimi-command [items]="actions"{attrs} />',
+  },
 };

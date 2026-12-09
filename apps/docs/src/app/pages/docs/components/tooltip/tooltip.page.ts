@@ -184,4 +184,8 @@ export const TOOLTIP_PAGE: DocPage = {
     dataAttributes: ['data-tooltip-state'],
   },
   tokens: 'tooltip',
+  playground: {
+    inputs: ['mimiTooltipSide', 'mimiTooltipAlign', 'mimiTooltipSize'],
+    code: '<button mimiBtn mimiTooltip="Guarda los cambios del borrador"{attrs}>Guardar</button>',
+  },
 };

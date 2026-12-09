@@ -223,4 +223,8 @@ export const SORTABLE_LIST_PAGE: DocPage = {
     },
   ],
   tokens: 'sortable',
+  playground: {
+    inputs: ['size', 'disabled'],
+    code: '<mimi-sortable-list [(items)]="steps"{attrs} />',
+  },
 };

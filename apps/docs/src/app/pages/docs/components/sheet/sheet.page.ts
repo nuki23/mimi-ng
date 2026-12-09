@@ -185,4 +185,8 @@ export const SHEET_PAGE: DocPage = {
     dataAttributes: ['data-state', 'data-side', 'data-size'],
   },
   tokens: 'sheet',
+  playground: {
+    inputs: ['side', 'size'],
+    code: '<mimi-sheet{attrs}>…</mimi-sheet>',
+  },
 };

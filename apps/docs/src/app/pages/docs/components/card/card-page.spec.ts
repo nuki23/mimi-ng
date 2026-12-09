@@ -34,7 +34,9 @@ describe('CardPage', () => {
         expect(example?.querySelector('[mimiCard]')).not.toBeNull();
         expect(example?.querySelector('mimi-card')).toBeNull();
         expect(code).not.toContain('<mimi-card');
-        expect(code).toContain("import { MimiCardImports } from '@/components/ui/card';");
+        expect(code).toMatch(
+          /import \{ MimiCardImports(, type MimiCardVariant)? \} from '@\/components\/ui\/card';/,
+        );
         expect(code).toMatch(/export class Card\w+Example/);
       }
       // El botón de alternar no cambia su nombre: el estado lo dice aria-pressed (APG Button).

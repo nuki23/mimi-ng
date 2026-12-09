@@ -1,11 +1,19 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { MimiAccordionImports } from '@/components/ui/accordion';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { MimiAccordionImports, type MimiAccordionIndicator } from '@/components/ui/accordion';
+import type { MimiSize } from '@/components/ui/utils/size';
 
+// La demo de «Uso»: `size`, `indicator` y `multiple` los cambian los controles de la página.
 @Component({
   selector: 'app-accordion-faq-example',
   imports: [MimiAccordionImports],
   template: `
-    <mimi-accordion class="w-full max-w-lg" [(value)]="open">
+    <mimi-accordion
+      class="w-full max-w-lg"
+      [size]="size()"
+      [indicator]="indicator()"
+      [multiple]="multiple()"
+      [(value)]="open"
+    >
       <mimi-accordion-item value="envio" title="¿Cuánto tarda el envío?">
         Entre 2 y 4 días hábiles en la península. Te mandamos el número de seguimiento por correo.
       </mimi-accordion-item>
@@ -20,5 +28,9 @@ import { MimiAccordionImports } from '@/components/ui/accordion';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccordionFaqExample {
+  readonly size = input<MimiSize>();
+  readonly indicator = input<MimiAccordionIndicator>('chevron');
+  readonly multiple = input(false);
+
   protected readonly open = signal<string | readonly string[] | null>('envio');
 }

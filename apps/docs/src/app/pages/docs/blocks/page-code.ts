@@ -10,7 +10,7 @@ import {
   routeLine,
   routesFile,
 } from '../../../../../../../packages/cli/src/utils/pages';
-import type { BlockFile } from './block-doc';
+import type { BlockFile } from './block-page.types';
 
 /** Nombres de la página que genera un Block (`login-01` → `login`, `LoginPage`…). */
 export function pageInfo(item: string) {

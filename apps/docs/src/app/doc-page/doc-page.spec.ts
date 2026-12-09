@@ -244,15 +244,18 @@ describe('DocPageView', () => {
 
   it('pinta las secciones con sus nombres e id fijos, en orden', async () => {
     const el = await render();
-    expect(Array.from(el.querySelectorAll('h2')).map((h) => [h.id, h.textContent?.trim()])).toEqual(
-      [
-        ['installation', 'Instalación'],
-        ['usage', 'Uso'],
-        ['examples', 'Ejemplos'],
-        ['accessibility', 'Accesibilidad y teclado'],
-        ['api', 'API'],
-      ],
-    );
+    // La plantilla de 1.0-20: Uso, Instalación, Ejemplos, Personalización (tokens), API y
+    // Accesibilidad.
+    expect(
+      Array.from(el.querySelectorAll('h2[id]')).map((h) => [h.id, h.textContent?.trim()]),
+    ).toEqual([
+      ['usage', 'Uso'],
+      ['installation', 'Instalación'],
+      ['examples', 'Ejemplos'],
+      ['customization', 'Personalización'],
+      ['api', 'API'],
+      ['accessibility', 'Accesibilidad'],
+    ]);
     // Los ejemplos van en el orden de las categorías (sizes antes que custom), no en el del objeto.
     expect(Array.from(el.querySelectorAll('h3[id]')).map((h) => h.id)).toEqual([
       'sizes',
@@ -260,19 +263,20 @@ describe('DocPageView', () => {
       'inputs',
       'outputs',
       'service',
-      'tokens',
     ]);
     expect(el.querySelector('h1')?.textContent?.trim()).toBe('Fake');
   });
 
-  it('cada ejemplo lleva su frase delante y corre en la vista previa', async () => {
+  it('cada ejemplo lleva su frase y corre en su tarjeta', async () => {
     const el = await render();
-    const previews = Array.from(el.querySelectorAll('app-code-preview'));
-    expect(previews.length).toBe(4); // demo, sizes, su matriz y custom
-    for (const preview of previews) {
-      expect(preview.previousElementSibling?.getAttribute('data-slot')).toBe('example-sentence');
-      expect(preview.querySelector('app-fake-example button')).not.toBeNull();
+    const cards = Array.from(el.querySelectorAll('app-example-card'));
+    expect(cards.length).toBe(4); // demo, sizes, su matriz y custom
+    for (const card of cards) {
+      expect(
+        card.querySelector('[data-slot="example-preview"] app-fake-example button'),
+      ).not.toBeNull();
     }
+    expect(el.querySelectorAll('[data-slot="example-sentence"]').length).toBe(cards.length);
   });
 
   it('los desplegables están cerrados y el código en línea se pinta como <code>', async () => {

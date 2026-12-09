@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { GuidePageView } from '../../../guide-page/guide-page';
-import { CUSTOMIZATION_GUIDE } from './customization.guide';
+import { CUSTOMIZATION_ES } from './customization.es';
 
 @Component({
   selector: 'app-customization-page',
@@ -9,5 +9,5 @@ import { CUSTOMIZATION_GUIDE } from './customization.guide';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CustomizationPage {
-  protected readonly page = CUSTOMIZATION_GUIDE;
+  protected readonly page = CUSTOMIZATION_ES;
 }

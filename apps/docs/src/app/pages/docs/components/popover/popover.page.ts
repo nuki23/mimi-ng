@@ -230,4 +230,8 @@ export const POPOVER_PAGE: DocPage = {
     dataAttributes: ['data-state', 'data-side', 'data-align'],
   },
   tokens: 'popover',
+  playground: {
+    inputs: ['side', 'align', 'size'],
+    code: '<mimi-popover{attrs}>…</mimi-popover>',
+  },
 };

@@ -127,4 +127,8 @@ export const AVATAR_PAGE: DocPage = {
     dataAttributes: ['data-size', 'data-state'],
   },
   tokens: 'avatar',
+  playground: {
+    inputs: ['size'],
+    code: '<mimi-avatar{attrs}>…</mimi-avatar>',
+  },
 };

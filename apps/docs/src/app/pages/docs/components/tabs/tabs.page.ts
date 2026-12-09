@@ -253,4 +253,8 @@ export const TABS_PAGE: DocPage = {
     ],
   },
   tokens: 'tabs',
+  playground: {
+    inputs: ['variant', 'orientation', 'size'],
+    code: '<mimi-tabs [(value)]="section"{attrs}>…</mimi-tabs>',
+  },
 };

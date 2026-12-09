@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { GuidePageView } from '../../../guide-page/guide-page';
-import { COMPATIBILITY_GUIDE } from './compatibility.guide';
+import { COMPATIBILITY_ES } from './compatibility.es';
 
 @Component({
   selector: 'app-compatibility-page',
@@ -9,5 +9,5 @@ import { COMPATIBILITY_GUIDE } from './compatibility.guide';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CompatibilityPage {
-  protected readonly page = COMPATIBILITY_GUIDE;
+  protected readonly page = COMPATIBILITY_ES;
 }

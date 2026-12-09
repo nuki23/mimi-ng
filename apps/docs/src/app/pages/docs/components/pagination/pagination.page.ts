@@ -210,4 +210,8 @@ export const PAGINATION_PAGE: DocPage = {
     },
   ],
   tokens: 'pagination',
+  playground: {
+    inputs: ['variant', 'size', 'disabled'],
+    code: '<mimi-pagination [(page)]="page" [total]="240"{attrs} />',
+  },
 };

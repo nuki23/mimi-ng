@@ -160,4 +160,8 @@ export const PROGRESS_PAGE: DocPage = {
     dataAttributes: ['data-state', 'data-tone', 'data-shape', 'data-size'],
   },
   tokens: 'progress',
+  playground: {
+    inputs: ['tone', 'shape', 'size'],
+    code: '<mimi-progress [value]="value"{attrs} />',
+  },
 };

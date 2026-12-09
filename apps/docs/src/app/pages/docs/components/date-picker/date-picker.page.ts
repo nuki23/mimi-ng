@@ -244,4 +244,8 @@ export const DATE_PICKER_PAGE: DocPage = {
     },
   ],
   tokens: 'date',
+  playground: {
+    inputs: ['size', 'disabled'],
+    code: '<mimi-date-picker placeholder="Elige un día"{attrs} [(value)]="date" />',
+  },
 };

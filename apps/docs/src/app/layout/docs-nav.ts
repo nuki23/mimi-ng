@@ -193,6 +193,16 @@ export function docsNavItems(kinds: readonly DocsNavKind[], nav = DOCS_NAV): Doc
   return nav.filter((s) => kinds.includes(s.kind)).flatMap((s) => s.items);
 }
 
+/** El nombre de un Block en el menú («Inicio de sesión»; D-4); si no está, su id. */
+export function blockTitle(id: string, nav = DOCS_NAV): string {
+  return docsNavItems(['blocks'], nav).find((item) => item.hint === id)?.title ?? id;
+}
+
+/** El título de la pestaña de un Block: «Inicio de sesión (login-01) · Blocks · Mimi». */
+export function blockRouteTitle(id: string, nav = DOCS_NAV): string {
+  return `${blockTitle(id, nav)} (${id}) · Blocks · Mimi`;
+}
+
 /** El menú de una página: el de los Blocks en sus páginas; el de la documentación en el resto. */
 export function docsNavFor(url: string, nav = DOCS_NAV): DocsNavSection[] {
   const blocks = url.split(/[?#]/)[0].startsWith('/docs/blocks');

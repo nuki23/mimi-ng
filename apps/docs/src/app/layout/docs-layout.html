@@ -8,22 +8,7 @@
   </aside>
 
   <div class="min-w-0 pt-10 pb-30">
-    <div
-      #content
-      class="flex flex-col gap-5"
-      [class.max-w-[900px]]="!v2()"
-      [class.max-w-[820px]]="v2()"
-    >
-      <!-- Las páginas nuevas (1.0-20) llevan su propia cabecera: sin migas. -->
-      @if (!v2()) {
-        @if (crumb(); as crumb) {
-          <p class="flex items-center gap-1.5 text-[0.8125rem] text-muted-foreground">
-            <span>{{ crumb.section.title }}</span>
-            <svg lucideChevronRight [size]="14" aria-hidden="true"></svg>
-            <span class="font-medium text-foreground">{{ crumb.item.title }}</span>
-          </p>
-        }
-      }
+    <div #content class="flex max-w-[820px] flex-col gap-5">
       <router-outlet />
     </div>
   </div>

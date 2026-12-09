@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { MimiSlider, type MimiSliderValue } from '@/components/ui/slider';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { MimiSlider, type MimiSliderShowValue, type MimiSliderValue } from '@/components/ui/slider';
+import type { MimiSize } from '@/components/ui/utils/size';
 
+// La demo de «Uso»: `size`, `disabled` y `showValue` (en Volumen) los cambian los controles.
 @Component({
   selector: 'app-slider-basic-example',
   imports: [MimiSlider],
@@ -11,7 +13,14 @@ import { MimiSlider, type MimiSliderValue } from '@/components/ui/slider';
           <span id="volume" class="font-medium">Volumen</span>
           <span class="text-muted-foreground tabular-nums">{{ volume() }}%</span>
         </div>
-        <mimi-slider aria-labelledby="volume" [format]="percent" [(value)]="volume" />
+        <mimi-slider
+          aria-labelledby="volume"
+          [showValue]="showValue()"
+          [size]="size()"
+          [disabled]="disabled()"
+          [format]="percent"
+          [(value)]="volume"
+        />
       </div>
       <div class="flex flex-col gap-3">
         <div class="flex justify-between text-sm">
@@ -20,6 +29,8 @@ import { MimiSlider, type MimiSliderValue } from '@/components/ui/slider';
         <mimi-slider
           aria-labelledby="opacity"
           showValue="always"
+          [size]="size()"
+          [disabled]="disabled()"
           [format]="percent"
           [(value)]="opacity"
         />
@@ -29,6 +40,10 @@ import { MimiSlider, type MimiSliderValue } from '@/components/ui/slider';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SliderBasicExample {
+  readonly size = input<MimiSize>();
+  readonly disabled = input(false);
+  readonly showValue = input<MimiSliderShowValue>('auto');
+
   protected readonly volume = signal<MimiSliderValue>(60);
   protected readonly opacity = signal<MimiSliderValue>(80);
   protected readonly percent = (v: number) => `${v}%`;

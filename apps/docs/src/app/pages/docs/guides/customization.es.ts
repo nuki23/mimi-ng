@@ -58,7 +58,8 @@ mimi-switch.is-healthy[data-state='checked'] {
 }`;
 
 /** Personalización (1.0-9): el preset, los tokens, los tamaños, el modo oscuro y `class`. */
-export const CUSTOMIZATION_GUIDE: GuidePage = {
+export const CUSTOMIZATION_ES: GuidePage = {
+  group: 'Guías',
   name: 'Personalización',
   lead: 'Cómo cambiar el aspecto de Mimi sin pelear con los componentes: el preset del tema, las variables CSS, los tamaños, el modo oscuro y `class`.',
   sections: [

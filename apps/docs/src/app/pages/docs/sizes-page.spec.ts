@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { HighlighterService } from '../../code/highlighter.service';
-import { SIZE_COMPONENTS, SIZE_SCALE, SizesPage } from './sizes-page';
+import { provideRouter } from '@angular/router';
+import { SIZE_COMPONENTS, SIZE_SCALE } from './guides/sizes.data';
+import { SizesPage } from './sizes-page';
 
 const sizesNode = (
   globalThis as unknown as { process: { cwd(): string; getBuiltinModule(id: string): unknown } }
@@ -53,17 +55,18 @@ describe('página de Tamaños', () => {
   it('pinta las dos tablas y la demostración en los tres tamaños', async () => {
     TestBed.configureTestingModule({
       providers: [
+        provideRouter([]),
         {
           provide: HighlighterService,
-          useValue: { highlight: () => new Promise(() => undefined) },
+          useValue: { highlight: () => new Promise(() => undefined), peek: () => null },
         },
       ],
     });
     const fixture = TestBed.createComponent(SizesPage);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelectorAll('[data-test="scale"] tbody tr').length).toBe(SIZE_SCALE.length);
-    expect(el.querySelectorAll('[data-test="components"] tbody tr').length).toBe(
+    expect(el.querySelectorAll('[aria-label="La escala"] tbody tr').length).toBe(SIZE_SCALE.length);
+    expect(el.querySelectorAll('[aria-label="Componentes"] tbody tr').length).toBe(
       SIZE_COMPONENTS.length,
     );
     for (const size of ['sm', 'md', 'lg']) {

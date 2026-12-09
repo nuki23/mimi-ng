@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { MimiButton } from '@/components/ui/button';
-import { CodeBlock } from '../code/code-block';
+import { CodeBlock, trimCode } from '../code/code-block';
 import { CopyButton } from '../code/copy-button';
 import type { CodeLang } from '../code/highlighter.service';
 import { siteText } from '../i18n/locale';
@@ -19,22 +19,24 @@ let nextId = 0;
     <div
       class="relative bg-muted"
       data-slot="folded-code"
-      [attr.data-state]="open() ? 'open' : 'closed'"
+      [attr.data-state]="open() || short() ? 'open' : 'closed'"
     >
       <!--
         Plegado: el relleno, una línea entera y los 64 px del desvanecido (16 + 22 + 64 ≈ 102 px).
         Con los 84 px del lienzo, «Ver código» tapaba la segunda línea, que todavía se leía (08/12/2026).
       -->
-      <div [id]="id" class="overflow-hidden" [class.max-h-[6.375rem]]="!open()">
+      <div [id]="id" class="overflow-hidden" [class.max-h-[6.375rem]]="!open() && !short()">
         <app-code-block
           [code]="code()"
           [lang]="lang()"
           [bordered]="false"
-          [copyable]="false"
+          [copyable]="short()"
           [label]="label()"
         />
       </div>
-      @if (open()) {
+      @if (short()) {
+        <!-- Tres líneas o menos caben enteras: sin plegar, con «Copiar» en el bloque. -->
+      } @else if (open()) {
         <div class="flex justify-end gap-1 px-2.5 pb-2.5">
           <app-copy-button [text]="code()" [withLabel]="true" />
           <button
@@ -91,4 +93,6 @@ export class FoldedCode {
   protected readonly text = siteText();
   protected readonly id = `folded-code-${nextId++}`;
   readonly open = signal(false);
+  /** Un código corto (el de los controles de «Uso», por ejemplo) no se pliega. */
+  protected readonly short = computed(() => trimCode(this.code()).split('\n').length <= 3);
 }

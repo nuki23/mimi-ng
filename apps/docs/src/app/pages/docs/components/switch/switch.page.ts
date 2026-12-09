@@ -167,4 +167,8 @@ export const SWITCH_PAGE: DocPage = {
     dataAttributes: ['data-state', 'data-disabled', 'data-size'],
   },
   tokens: 'switch',
+  playground: {
+    inputs: ['size', 'disabled'],
+    code: '<mimi-switch [(checked)]="airplane"{attrs}>Modo avión</mimi-switch>',
+  },
 };

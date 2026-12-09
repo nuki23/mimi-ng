@@ -114,26 +114,33 @@ test('teléfono: «Componentes · Button» abre la lista, navega y marca la pág
   await trigger.click();
   const sheet = page.locator('mimi-sheet-frame[data-state="open"]');
   await expect(sheet).toBeVisible();
-  await expect(sheet.getByRole('menuitemradio', { name: 'Button' })).toHaveAttribute(
-    'aria-checked',
-    'true',
-  );
-  // Abre en la página actual: con el foco y a la vista; ↓ sigue desde ahí.
-  const current = sheet.getByRole('menuitemradio', { name: 'Button' });
-  await expect(current).toBeFocused();
+  // La hoja va de borde a borde y abre con el foco en «Filtrar…».
+  const filter = sheet.getByRole('combobox');
+  await expect(filter).toBeFocused();
+  await expect(filter).toHaveAttribute('placeholder', 'Filtrar…');
+  expect((await sheet.boundingBox())!.width).toBeCloseTo(page.viewportSize()!.width, 0);
+  // La página actual, marcada («Actual») y a la vista.
+  const current = sheet.getByRole('option', { name: 'Button' });
+  await expect(current.locator('[data-slot="shortcut"]')).toHaveText('Actual');
   await expect(current).toBeInViewport();
-  await page.keyboard.press('ArrowDown');
-  await expect(sheet.getByRole('menuitemradio', { name: 'Toolbar', exact: true })).toBeFocused();
-  // Escape cierra y devuelve el foco al disparador.
+  // Cada opción, área táctil de 44 px como mínimo.
+  expect((await current.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await filter.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  // Filtrar y elegir con el teclado.
+  await filter.fill('tool');
+  await expect(sheet.getByRole('option')).toHaveCount(2);
+  // Escape: con texto, Command lo borra primero; el segundo cierra la hoja.
+  await page.keyboard.press('Escape');
+  await expect(filter).toHaveValue('');
   await page.keyboard.press('Escape');
   await expect(sheet).toHaveCount(0);
   await expect(trigger).toBeFocused();
   await trigger.click();
-  await page
-    .locator('mimi-sheet-frame[data-state="open"]')
-    .getByRole('menuitemradio', { name: 'Badge' })
-    .click();
+  const again = page.locator('mimi-sheet-frame[data-state="open"]');
+  await again.getByRole('combobox').fill('badge');
+  await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/docs\/components\/badge$/);
+  await expect(page.locator('[data-slot="section-menu"]')).toHaveText('Componentes · Badge');
 });
 
 test('escritorio: sin el desplegable del teléfono', async ({ page }, testInfo) => {
@@ -153,10 +160,9 @@ test('teléfono: el desplegable en una guía marca la página y pasa axe (claro 
     await openDoc(page, '/docs/installation', scheme);
     await page.locator('[data-slot="section-menu"]').click();
     const sheet = page.locator('mimi-sheet-frame[data-state="open"]');
-    await expect(sheet.getByRole('menuitemradio', { name: 'Instalación' })).toHaveAttribute(
-      'aria-checked',
-      'true',
-    );
+    await expect(
+      sheet.getByRole('option', { name: 'Instalación' }).locator('[data-slot="shortcut"]'),
+    ).toHaveText('Actual');
     await sheet.evaluate((el) =>
       Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
     );
@@ -165,6 +171,164 @@ test('teléfono: el desplegable en una guía marca la página y pasa axe (claro 
     await page.keyboard.press('Escape');
   }
 });
+
+test('Opciones del ejemplo: el teclado abre el panel, elige y la demo cambia en vivo', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/components/button');
+  const toggle = page.getByRole('button', { name: 'Opciones del ejemplo' });
+  // 32 px, arriba a la derecha de la vista previa.
+  const box = (await toggle.boundingBox())!;
+  const preview = (await page.locator('[data-slot="example-preview"]').first().boundingBox())!;
+  expect(Math.round(box.width)).toBe(32);
+  expect(preview.x + preview.width - (box.x + box.width)).toBeCloseTo(12, 0);
+  expect(box.y - preview.y).toBeCloseTo(12, 0);
+
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  const variant = page.getByRole('radiogroup', { name: 'Variante' });
+  await expect(variant).toBeVisible();
+  // Tab entra en el primer grupo, en la opción elegida; las flechas eligen.
+  await page.keyboard.press('Tab');
+  await expect(variant.getByRole('radio', { name: 'solid' })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(variant.getByRole('radio', { name: 'soft' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
+  const demo = page.locator('app-button-demo-example button');
+  await expect(demo).toHaveAttribute('data-variant', 'soft');
+  await expect(page.locator('[data-slot="folded-code"] pre').first()).toContainText(
+    '<button mimiBtn variant="soft">Guardar</button>',
+  );
+  // Los booleanos, con Switch: Espacio.
+  await page.getByRole('switch', { name: 'Desactivado' }).focus();
+  await page.keyboard.press('Space');
+  await expect(demo).toBeDisabled();
+  // Cerrar devuelve el foco al botón (es el mismo botón).
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(variant).toBeHidden();
+});
+
+test('Opciones del ejemplo: el tamaño empieza en «Auto» (el sm del sitio) y lg se elige con flechas', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/components/button');
+  await page.getByRole('button', { name: 'Opciones del ejemplo' }).click();
+  const size = page.getByRole('radiogroup', { name: 'Tamaño' });
+  const auto = size.getByRole('radio', { name: 'Auto' });
+  await expect(auto).toHaveAttribute('aria-checked', 'true');
+  await expect(
+    page.getByText('Hereda el tamaño del contenedor; en este sitio es sm.'),
+  ).toBeVisible();
+  const code = page.locator('[data-slot="folded-code"] pre').first();
+  await expect(code).not.toContainText('size=');
+  const demo = page.locator('app-button-demo-example button');
+  const small = (await demo.boundingBox())!.height;
+
+  await auto.focus();
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+  await expect(size.getByRole('radio', { name: 'lg' })).toHaveAttribute('aria-checked', 'true');
+  await expect(demo).toHaveAttribute('data-size', 'lg');
+  await expect(code).toContainText('<button mimiBtn size="lg">Guardar</button>');
+  expect((await demo.boundingBox())!.height).toBeGreaterThan(small);
+
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowLeft');
+  await expect(auto).toHaveAttribute('aria-checked', 'true');
+  await expect(code).not.toContainText('size=');
+  expect((await demo.boundingBox())!.height).toBe(small);
+});
+
+for (const name of ['number-input', 'password']) {
+  test(`Opciones del ejemplo: «Desactivado» en ${name}, con el teclado`, async ({ page }) => {
+    await openDoc(page, `/docs/components/${name}`);
+    await page.getByRole('button', { name: 'Opciones del ejemplo' }).click();
+    const fields = page.locator('[data-slot="example-preview"]').first().locator('input');
+    await expect(fields.first()).toBeEnabled();
+    await page.getByRole('switch', { name: 'Desactivado' }).focus();
+    await page.keyboard.press('Space');
+    for (const field of await fields.all()) await expect(field).toBeDisabled();
+    await expect(page.locator('[data-slot="folded-code"] pre').first()).toContainText('disabled');
+  });
+}
+
+test('Number Input: la demo de «Uso» en tres columnas en escritorio y en una en el teléfono', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/components/number-input');
+  const preview = page.locator('[data-slot="example-preview"]').first();
+  const qty = (await preview.getByText('Cantidad', { exact: true }).boundingBox())!;
+  const weight = (await preview.getByText('Peso', { exact: true }).boundingBox())!;
+  // Por el ancho de la vista (el `sm` de Tailwind, 640 px), no por el proyecto: Android e iPhone.
+  if (page.viewportSize()!.width < 640) expect(weight.y).toBeGreaterThan(qty.y + 40);
+  else expect(Math.abs(weight.y - qty.y)).toBeLessThan(2);
+});
+
+/** Las páginas con controles en «Uso» (D-3). */
+const PLAYGROUND_PAGES = [
+  'button',
+  'badge',
+  'input',
+  'switch',
+  // Formularios.
+  'textarea',
+  'password',
+  'number-input',
+  'input-mask',
+  'input-otp',
+  'select',
+  'combobox',
+  'checkbox',
+  'slider',
+  'date-picker',
+  'date-range',
+  'color-picker',
+  'file-upload',
+  'tags-input',
+  'toggle-group',
+  // Acciones y menús.
+  'dropdown-menu',
+  'command',
+  // Ventanas y avisos.
+  'sheet',
+  'popover',
+  'tooltip',
+  // Datos.
+  'table',
+  'data-table',
+  'tree',
+  'sortable-list',
+  'pagination',
+  'avatar',
+  // Estructura.
+  'card',
+  'accordion',
+  'tabs',
+  'stepper',
+  // Estado y carga.
+  'progress',
+];
+
+// Una prueba por página y modo: las páginas grandes (Select, Data Table) no caben dos veces en
+// los 30 s de una prueba.
+for (const name of PLAYGROUND_PAGES) {
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`Opciones del ejemplo: ${name}, axe sin violaciones con el panel abierto (${scheme})`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name === 'firefox', 'axe corre en chromium y android');
+      const { describeViolations, runAxe } = await import('./axe');
+      await openDoc(page, `/docs/components/${name}`, scheme);
+      await page.getByRole('button', { name: 'Opciones del ejemplo' }).click();
+      await expect(page.locator('[data-slot="playground"]')).toBeVisible();
+      const violations = await runAxe(page, '[data-slot="example"]');
+      expect(violations, `${name} (${scheme}): ${describeViolations(violations)}`).toEqual([]);
+    });
+  }
+}
 
 for (const path of PAGES) {
   test(`${path}: a 390 px no se desborda a lo ancho`, async ({ page }) => {

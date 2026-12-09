@@ -33,7 +33,8 @@ export const BUTTON_PAGE: DocPage = {
   demo: {
     id: 'demo',
     title: '',
-    sentence: 'Las acciones de un formulario. Pulsa «Guardar» para ver el estado de carga.',
+    sentence:
+      'Cambia la variante, el tono y el tamaño en «Opciones del ejemplo». Pulsa «Guardar» para ver el estado de carga.',
     component: ButtonDemoExample,
     source: demoSource as string,
   },
@@ -175,8 +176,11 @@ export const BUTTON_PAGE: DocPage = {
     dataAttributes: ['data-variant', 'data-tone', 'data-size', 'data-loading', 'data-disabled'],
   },
   tokens: 'button',
-  // Plantilla nueva (1.0-20, primera parte; diseño del 08/12/2026).
-  layout: 'v2',
+  playground: {
+    inputs: ['variant', 'tone', 'size', 'disabled', 'loading'],
+    options: { size: ['sm', 'md', 'lg'] },
+    code: '<button mimiBtn{attrs}>Guardar</button>',
+  },
   related: [
     {
       name: 'Toggle Group',

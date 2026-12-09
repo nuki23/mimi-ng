@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { blockRouteTitle } from '../../layout/docs-nav';
 
 /**
  * Rutas de la documentación (/docs/...). Se cargan con loadChildren desde app.routes.ts, así
@@ -300,50 +301,51 @@ export const DOCS_ROUTES: Routes = [
     loadComponent: () =>
       import('./components/form-field/form-field-page').then((m) => m.FormFieldPage),
   },
-  // Blocks (B.1): una página por Block, con la plantilla BlockDoc.
+  // Blocks (B.1): una página por Block, con la plantilla BlockDoc. El título de la pestaña lleva
+  // el nombre del menú y el id (D-4): «Inicio de sesión (login-01) · Blocks · Mimi».
   {
     path: 'blocks/login-01',
-    title: 'login-01 · Blocks · Mimi',
+    title: blockRouteTitle('login-01'),
     loadComponent: () => import('./blocks/login-01-page').then((m) => m.Login01Page),
   },
   {
     path: 'blocks/login-02',
-    title: 'login-02 · Blocks · Mimi',
+    title: blockRouteTitle('login-02'),
     loadComponent: () => import('./blocks/login-02-page').then((m) => m.Login02Page),
   },
   {
     path: 'blocks/signup-01',
-    title: 'signup-01 · Blocks · Mimi',
+    title: blockRouteTitle('signup-01'),
     loadComponent: () => import('./blocks/signup-01-page').then((m) => m.Signup01Page),
   },
   {
     path: 'blocks/otp-01',
-    title: 'otp-01 · Blocks · Mimi',
+    title: blockRouteTitle('otp-01'),
     loadComponent: () => import('./blocks/otp-01-page').then((m) => m.Otp01Page),
   },
   {
     path: 'blocks/settings-01',
-    title: 'settings-01 · Blocks · Mimi',
+    title: blockRouteTitle('settings-01'),
     loadComponent: () => import('./blocks/settings-01-page').then((m) => m.Settings01Page),
   },
   {
     path: 'blocks/table-01',
-    title: 'table-01 · Blocks · Mimi',
+    title: blockRouteTitle('table-01'),
     loadComponent: () => import('./blocks/table-01-page').then((m) => m.Table01Page),
   },
   {
     path: 'blocks/kanban-01',
-    title: 'kanban-01 · Blocks · Mimi',
+    title: blockRouteTitle('kanban-01'),
     loadComponent: () => import('./blocks/kanban-01-page').then((m) => m.Kanban01Page),
   },
   {
     path: 'blocks/dashboard-01',
-    title: 'dashboard-01 · Blocks · Mimi',
+    title: blockRouteTitle('dashboard-01'),
     loadComponent: () => import('./blocks/dashboard-01-page').then((m) => m.Dashboard01Page),
   },
   {
     path: 'blocks/pricing-01',
-    title: 'pricing-01 · Blocks · Mimi',
+    title: blockRouteTitle('pricing-01'),
     loadComponent: () => import('./blocks/pricing-01-page').then((m) => m.Pricing01Page),
   },
 ];

@@ -1,21 +1,24 @@
-import type { ComponentFixture } from '@angular/core/testing';
+import type { DebugElement } from '@angular/core';
 import { By } from '@angular/platform-browser';
-import { FoldedCode } from './folded-code';
+import { ExampleCard, exampleFileCode } from './example-card';
+
+/** Lo mínimo de un ComponentFixture que usa esta ayuda (sin importar @angular/core/testing). */
+interface Fixture {
+  debugElement: DebugElement;
+}
 
 /**
  * Los ejemplos de una página nueva (1.0-20), como `examples()` de `code-preview.testing.ts`: la
- * vista previa de cada tarjeta y el código que muestra su código plegado.
+ * vista previa de cada tarjeta y el archivo del ejemplo (el que muestra «Ver código»). En «Uso»
+ * con controles (D-3), el código visible es el de los controles; aquí sigue siendo el archivo de
+ * la demo, que es lo que estas pruebas comprueban. El código de los controles lo prueba
+ * `playground.spec.ts`.
  */
-export function exampleCards(
-  fixture: ComponentFixture<unknown>,
-): { example: HTMLElement | null; code: string }[] {
-  return fixture.debugElement.queryAll(By.css('[data-slot="example"]')).map((card) => {
-    const folded = card.query(By.directive(FoldedCode));
-    return {
-      example: (card.nativeElement as HTMLElement).querySelector<HTMLElement>(
-        '[data-slot="example-preview"]',
-      ),
-      code: (folded.componentInstance as FoldedCode).code(),
-    };
-  });
+export function exampleCards(fixture: Fixture): { example: HTMLElement | null; code: string }[] {
+  return fixture.debugElement.queryAll(By.directive(ExampleCard)).map((card) => ({
+    example: (card.nativeElement as HTMLElement).querySelector<HTMLElement>(
+      '[data-slot="example-preview"]',
+    ),
+    code: exampleFileCode((card.componentInstance as ExampleCard).example()),
+  }));
 }

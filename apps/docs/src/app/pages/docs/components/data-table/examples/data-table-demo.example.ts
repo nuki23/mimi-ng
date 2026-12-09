@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { MimiDataTableImports, type MimiTableColumn } from '@/components/ui/data-table';
+import type { MimiTableDensity } from '@/components/ui/data-table';
+import type { MimiSize } from '@/components/ui/utils/size';
 
 interface Order {
   id: number;
@@ -18,6 +20,7 @@ const ORDERS: Order[] = [
   { id: 1047, customer: 'Librería Norte', status: 'Pagado', total: 158 },
 ];
 
+// La demo de «Uso»: `size` y `density` los cambian los controles de la página.
 @Component({
   selector: 'app-data-table-demo-example',
   imports: [MimiDataTableImports],
@@ -26,6 +29,8 @@ const ORDERS: Order[] = [
       aria-label="Pedidos"
       searchPlaceholder="Buscar pedido…"
       selectable
+      [size]="size()"
+      [density]="density()"
       [data]="orders"
       [columns]="columns"
       [pageSize]="5"
@@ -39,6 +44,8 @@ const ORDERS: Order[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataTableDemoExample {
+  readonly size = input<MimiSize>();
+  readonly density = input<MimiTableDensity>('compact');
   protected readonly orders = ORDERS;
   protected readonly selection = signal<unknown[]>([]);
   protected readonly columns: MimiTableColumn<Order>[] = [

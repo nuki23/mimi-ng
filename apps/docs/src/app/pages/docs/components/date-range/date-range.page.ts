@@ -206,4 +206,8 @@ export const DATE_RANGE_PAGE: DocPage = {
     },
   ],
   tokens: 'date',
+  playground: {
+    inputs: ['size', 'disabled'],
+    code: '<mimi-date-range-picker [presets]="presets"{attrs} [(value)]="range" />',
+  },
 };

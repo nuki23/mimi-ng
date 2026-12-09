@@ -249,4 +249,8 @@ export const DROPDOWN_MENU_PAGE: DocPage = {
     dataAttributes: ['data-state', 'data-tone', 'data-disabled'],
   },
   tokens: 'menu',
+  playground: {
+    inputs: ['side', 'align', 'size'],
+    code: '<mimi-dropdown-menu{attrs}>…</mimi-dropdown-menu>',
+  },
 };

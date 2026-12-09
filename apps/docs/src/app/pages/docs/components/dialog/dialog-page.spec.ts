@@ -26,7 +26,7 @@ describe('DialogPage', () => {
       expect(previews.length).toBe(8);
       // La página empieza por el servicio (PD-7, decidido por el usuario el 14/11/2026): la demo,
       // antes de Instalación, en dos archivos (quien abre y el diálogo), 60 líneas como máximo.
-      const first = el.querySelector('app-code-preview')!;
+      const first = el.querySelector('app-example-card')!;
       expect(first.querySelector('app-dialog-ask-name-example')).not.toBeNull();
       expect(
         first.compareDocumentPosition(el.querySelector('#installation')!) &

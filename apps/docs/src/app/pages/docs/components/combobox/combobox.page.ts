@@ -324,4 +324,9 @@ export const COMBOBOX_PAGE: DocPage = {
     },
   ],
   tokens: ['combobox', 'chip'],
+  playground: {
+    // `disabled` comparte fila en la API («placeholder / disabled / id / aria-label»).
+    inputs: ['size', 'clearable', { name: 'disabled', type: 'boolean', default: 'false' }],
+    code: '<mimi-combobox placeholder="Busca una ciudad"{attrs} [(value)]="city">…</mimi-combobox>',
+  },
 };

@@ -343,4 +343,9 @@ export const SELECT_PAGE: DocPage = {
   },
   texts: [{ constant: 'MIMI_SELECT_TEXT_ES', provider: 'provideMimiSelectText', path: 'select' }],
   tokens: 'select',
+  playground: {
+    inputs: ['size', 'clearable', 'disabled'],
+    values: { clearable: true },
+    code: '<mimi-select search{attrs} [(value)]="country">…</mimi-select>',
+  },
 };

@@ -194,4 +194,8 @@ export const CARD_PAGE: DocPage = {
     dataAttributes: ['data-variant', 'data-size', 'data-interactive', 'data-card-part'],
   },
   tokens: 'card',
+  playground: {
+    inputs: ['variant', 'size', 'interactive'],
+    code: '<section mimiCard{attrs}>…</section>',
+  },
 };

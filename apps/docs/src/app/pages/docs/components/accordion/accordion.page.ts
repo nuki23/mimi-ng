@@ -213,4 +213,8 @@ export const ACCORDION_PAGE: DocPage = {
     dataAttributes: ['data-state', 'data-size', 'data-multiple', 'data-disabled', 'data-indicator'],
   },
   tokens: 'accordion',
+  playground: {
+    inputs: ['indicator', 'size', 'multiple'],
+    code: '<mimi-accordion [(value)]="open"{attrs}>…</mimi-accordion>',
+  },
 };

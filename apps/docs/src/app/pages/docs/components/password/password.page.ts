@@ -170,4 +170,10 @@ export const PASSWORD_PAGE: DocPage = {
     },
   ],
   tokens: 'password',
+  playground: {
+    // `disabled` es el atributo nativo del <input>: no está en la API de Mimi.
+    inputs: ['size', 'meter', { name: 'disabled', type: 'boolean', default: 'false' }],
+    values: { meter: true },
+    code: '<mimi-password{attrs}><input mimiInput type="password"{attrs:disabled} /></mimi-password>',
+  },
 };

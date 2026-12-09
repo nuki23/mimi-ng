@@ -214,4 +214,8 @@ export const TREE_PAGE: DocPage = {
     { constant: 'MIMI_TREE_TEXT_ES', provider: 'provideMimiTreeText', path: 'tree/tree-texts' },
   ],
   tokens: 'tree',
+  playground: {
+    inputs: ['size', 'disabled'],
+    code: '<mimi-tree [nodes]="nodes" [(value)]="selected"{attrs} />',
+  },
 };

@@ -133,4 +133,9 @@ export const BADGE_PAGE: DocPage = {
     dataAttributes: ['data-variant', 'data-tone', 'data-size'],
   },
   tokens: 'badge',
+  playground: {
+    inputs: ['variant', 'size'],
+    values: { variant: 'soft' },
+    code: '<span mimiBadge{attrs} tone="success">Entregado</span>',
+  },
 };

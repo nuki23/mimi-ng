@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MimiCard } from '@/components/ui/card';
 import { MimiTableImports, mimiTableState } from '@/components/ui/table';
+import type { MimiSize } from '@/components/ui/utils/size';
 
 const INVOICES = [
   { id: 'F-1041', client: 'Hotel Brisa', amount: 1250, paid: true },
@@ -9,12 +10,13 @@ const INVOICES = [
   { id: 'F-1044', client: 'Editorial Faro', amount: 96, paid: false },
 ];
 
+// La demo de «Uso»: `size` lo cambian los controles de la página.
 @Component({
   selector: 'app-table-demo-example',
   imports: [MimiTableImports, MimiCard],
   template: `
     <div mimiCard class="w-full overflow-x-auto">
-      <table mimiTable>
+      <table mimiTable [size]="size()">
         <caption mimiCaption>
           Facturas de noviembre
         </caption>
@@ -52,6 +54,7 @@ const INVOICES = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TableDemoExample {
+  readonly size = input<MimiSize>();
   protected readonly table = mimiTableState(INVOICES, { columns: ['id', 'client', 'amount'] });
   protected readonly total = INVOICES.reduce((sum, invoice) => sum + invoice.amount, 0);
 }

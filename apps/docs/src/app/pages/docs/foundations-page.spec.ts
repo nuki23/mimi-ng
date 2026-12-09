@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { HighlighterService } from '../../code/highlighter.service';
+import { FoundationsPage } from './foundations-page';
 import {
   FOUNDATION_PACKAGES,
   FOUNDATION_TEXTS,
   type FoundationPackage,
-  FoundationsPage,
-} from './foundations-page';
+} from './guides/foundations.data';
 
 /*
  * La página tiene que decir la verdad: la tabla de paquetes se compara con el registro de la CLI

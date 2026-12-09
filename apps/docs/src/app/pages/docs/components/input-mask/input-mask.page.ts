@@ -217,4 +217,8 @@ export const INPUT_MASK_PAGE: DocPage = {
     ],
   },
   tokens: 'inputMask',
+  playground: {
+    inputs: ['size', { name: 'disabled', type: 'boolean', default: 'false' }],
+    code: '<mimi-input-mask mask="00 0000 0000" [(value)]="phone"{attrs} />',
+  },
 };

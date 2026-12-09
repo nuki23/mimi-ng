@@ -102,4 +102,9 @@ export const TEXTAREA_PAGE: DocPage = {
     dataAttributes: ['data-size', 'data-invalid', 'data-disabled'],
   },
   tokens: 'textarea',
+  playground: {
+    // `disabled` es el atributo nativo del <textarea>: no está en la API de Mimi.
+    inputs: ['size', { name: 'disabled', type: 'boolean', default: 'false' }],
+    code: '<textarea mimiTextarea id="message" rows="3"{attrs}></textarea>',
+  },
 };

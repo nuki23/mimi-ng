@@ -238,4 +238,8 @@ export const FILE_UPLOAD_PAGE: DocPage = {
     },
   ],
   tokens: ['fileUpload', 'progress'],
+  playground: {
+    inputs: ['size', 'disabled'],
+    code: '<mimi-file-upload accept="image/*,.pdf" multiple{attrs} [(value)]="files" />',
+  },
 };

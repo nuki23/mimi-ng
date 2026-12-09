@@ -208,4 +208,8 @@ export const SLIDER_PAGE: DocPage = {
     },
   ],
   tokens: 'slider',
+  playground: {
+    inputs: ['showValue', 'size', 'disabled'],
+    code: '<mimi-slider aria-labelledby="volume"{attrs} [(value)]="volume" />',
+  },
 };

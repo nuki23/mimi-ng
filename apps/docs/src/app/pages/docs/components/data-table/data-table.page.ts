@@ -364,4 +364,8 @@ export const DATA_TABLE_PAGE: DocPage = {
     },
   ],
   tokens: 'dataTable',
+  playground: {
+    inputs: ['size', 'density'],
+    code: '<mimi-data-table [data]="orders" [columns]="columns" selectable{attrs} />',
+  },
 };

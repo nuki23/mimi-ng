@@ -41,13 +41,14 @@ const CASES: Case[] = [
   {
     page: 'dropdown-menu',
     // Dentro de la página: la cabecera también tiene menús (Idioma, Tema; 08/12/2026).
-    trigger: '[data-slot="doc-page"] button[aria-haspopup="menu"]',
+    trigger: '[data-slot="doc-page"] [data-slot="example"] button[aria-haspopup="menu"]',
     panel: '[role="menu"]',
     phone: 'bottom',
   },
   {
     page: 'popover',
-    trigger: '[data-slot="doc-page"] button[aria-haspopup="dialog"]',
+    // En los ejemplos: el desplegable del teléfono también abre una hoja (dialog).
+    trigger: '[data-slot="doc-page"] [data-slot="example"] button[aria-haspopup="dialog"]',
     panel: '[role="dialog"]',
     phone: 'same',
   },

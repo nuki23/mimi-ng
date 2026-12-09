@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { MimiButton } from '@/components/ui/button';
 import { MimiCommandImports, type MimiCommandItem } from '@/components/ui/command';
+import type { MimiSize } from '@/components/ui/utils/size';
 
+// La demo de «Uso»: `size` lo cambian los controles de la página.
 @Component({
   selector: 'app-command-inline-example',
   imports: [MimiCommandImports, MimiButton],
@@ -12,6 +14,7 @@ import { MimiCommandImports, type MimiCommandItem } from '@/components/ui/comman
         placeholder="Busca una acción…"
         class="[--mimi-command-list-height:220px]"
         [items]="actions"
+        [size]="size()"
         [(query)]="query"
         (run)="last.set($event.label)"
       >
@@ -39,6 +42,7 @@ import { MimiCommandImports, type MimiCommandItem } from '@/components/ui/comman
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CommandInlineExample {
+  readonly size = input<MimiSize>();
   protected readonly actions: MimiCommandItem[] = [
     { id: 'rename', label: 'Renombrar proyecto', shortcut: ['F2'] },
     { id: 'duplicate', label: 'Duplicar proyecto', shortcut: ['⌘', 'D'] },

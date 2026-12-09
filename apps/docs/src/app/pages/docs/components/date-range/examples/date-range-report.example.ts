@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import {
   type MimiDateRange,
   mimiAddDays,
@@ -24,6 +24,7 @@ function presets(today: string): MimiDateRangePreset[] {
   ];
 }
 
+// La demo de «Uso»: `size` y `disabled` los cambian los controles de la página.
 @Component({
   selector: 'app-date-range-report-example',
   imports: [MimiDateRangePicker],
@@ -39,6 +40,8 @@ function presets(today: string): MimiDateRangePreset[] {
         placeholder="Elige un periodo"
         [maxDate]="today"
         [presets]="presets"
+        [size]="size()"
+        [disabled]="disabled()"
         [(value)]="range"
       />
       <p class="text-[13px] text-muted-foreground">
@@ -49,6 +52,8 @@ function presets(today: string): MimiDateRangePreset[] {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateRangeReportExample {
+  readonly size = input<'sm' | 'md' | 'lg'>();
+  readonly disabled = input(false);
   protected readonly today = toMimiDate(new Date());
   protected readonly presets = presets(this.today);
   protected readonly range = signal<MimiDateRange | null>(this.presets[2].range);
