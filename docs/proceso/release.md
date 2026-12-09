@@ -7,7 +7,7 @@ En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.9.2`) y `X.Y.W` la ante
 ## Antes de publicar
 
 1. La puerta del grupo (`G<n>.P`; en la 0.4.0, la de los Blocks, `B.P`; en la 0.5.0, la `G3.P`; en la 0.6.0, la del refinamiento, `R.P6`; en la 0.7.0, `R.P7`; en la 0.8.0, `G4.P`; en la 0.9.0, `1.0-P9`; las 0.9.x no tienen puerta: basta lo demás de esta lista) recorrida, con `/cerrar-grupo`, y todo lo suyo hecho: spec, CHANGELOG, conteos, `pnpm build`, `pnpm test` y `pnpm format:check` en verde.
-2. La versión en `packages/cli/package.json` (`"version": "X.Y.Z"`) y la sección `## X.Y.Z (DD/MM/AAAA): …` en `CHANGELOG.md`.
+2. La versión en `packages/cli/package.json` (`"version": "X.Y.Z"`) y la sección `## X.Y.Z (DD/MM/AAAA): …` en `CHANGELOG.md`. El CHANGELOG no tiene sección «Sin publicar»: lo que cambia entre versiones se anota en la sección «Para el CHANGELOG» del informe de cada tanda (`docs/auto/…`), y la preparación de la versión lo pasa de ahí a la sección nueva.
 3. El commit de la versión hecho y subido (`git status --short` sin cambios pendientes). La etiqueta va sobre ese commit.
 4. La CI de ese commit en verde, con los siete checks. Si un trabajo de Playwright falla por la máquina (se cancela al llegar al límite, no descarga el contenedor o el artefacto `sitio`, se queda sin memoria) y no por una prueba, no es un fallo de Mimi: se vuelve a correr como dice `docs/proceso/e2e.md`, «Si un trabajo de Playwright falla por la máquina». No se publica con un check en rojo ni saltándolo.
 
@@ -54,8 +54,7 @@ En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.9.2`) y `X.Y.W` la ante
 
 2. Release en GitHub (en el repositorio, «Releases» → «Draft a new release»):
    - Etiqueta: `vX.Y.Z`.
-   - Título: «X.Y.Z — <subtítulo de la sección en el CHANGELOG>». Por ejemplo, la sección `## 0.2.0 (21/10/2026): overlays y navegación` da «0.2.0 — overlays y navegación».
-   - PENDIENTE: el usuario confirma si el release de la 0.2.0 se publicó en GitHub (no consta en el repositorio).
+   - Título: «vX.Y.Z», el nombre de la etiqueta (así se publicaron la 0.9.0 y la 0.9.1). El subtítulo del CHANGELOG no va en el título.
    - Descripción: la sección `## X.Y.Z …` de `CHANGELOG.md` pegada **sin su título** (desde la primera línea debajo del `##` hasta antes de la sección de la versión anterior).
    - Marcar «Set as the latest release» («Latest»).
 
