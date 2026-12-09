@@ -257,12 +257,13 @@ for (const name of ['number-input', 'password']) {
 
 test('Number Input: la demo de «Uso» en tres columnas en escritorio y en una en el teléfono', async ({
   page,
-}, testInfo) => {
+}) => {
   await openDoc(page, '/docs/components/number-input');
   const preview = page.locator('[data-slot="example-preview"]').first();
   const qty = (await preview.getByText('Cantidad', { exact: true }).boundingBox())!;
   const weight = (await preview.getByText('Peso', { exact: true }).boundingBox())!;
-  if (testInfo.project.name === 'android') expect(weight.y).toBeGreaterThan(qty.y + 40);
+  // Por el ancho de la vista (el `sm` de Tailwind, 640 px), no por el proyecto: Android e iPhone.
+  if (page.viewportSize()!.width < 640) expect(weight.y).toBeGreaterThan(qty.y + 40);
   else expect(Math.abs(weight.y - qty.y)).toBeLessThan(2);
 });
 
