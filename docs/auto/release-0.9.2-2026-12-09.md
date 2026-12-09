@@ -10,7 +10,8 @@ Entra lo fusionado desde la 0.9.1: la tanda 3A (M.35: las hojas del teléfono en
 | --------- | ---------------------------------------------------------------------- |
 | `d655d74` | 1. Versión 0.9.2 y CHANGELOG; la fecha de la 0.9.1                     |
 | `26e4267` | 2. `docs/proceso/release.md`: título del release y «Para el CHANGELOG» |
-| (este)    | 4. Este informe, con la prueba del paquete (punto 3)                   |
+| `19c3461` | 4. Este informe, con la prueba del paquete (punto 3)                   |
+| (este)    | El resultado de la CI en el informe                                    |
 
 ## 1. Versión y CHANGELOG
 
@@ -109,7 +110,7 @@ Presupuestos sin cambio (JS: aviso 345, error 360 kB; CSS: aviso 180, error 195 
 
 ## CI
 
-Pendiente: se anota abajo cuando termine la del push de este informe.
+`gh run watch 48426870618` (run de push sobre `19c3461`, que contiene la versión, el CHANGELOG y este informe; tope de 40 minutos): salida 0, **los 7 checks en verde**: Formato y build, Pruebas (docs, ui-core y CLI) y Playwright en chromium, firefox, webkit, android e iphone (más el paso previo «¿Corre la CI?»). Ningún Playwright falló por la máquina. El commit de esta línea (solo el informe) lanza otra CI.
 
 ## Alertas
 
