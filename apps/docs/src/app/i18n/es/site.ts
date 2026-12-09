@@ -35,6 +35,8 @@ export const SITE_TEXT_ES = {
     toggle: 'Opciones del ejemplo',
     panel: 'Opciones del ejemplo',
     state: 'Estado',
+    /** El Select de un control sin valor por defecto (`tone` de Button: el tono natural). */
+    none: 'Por defecto',
     labels: {
       variant: 'Variante',
       tone: 'Tono',

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
+import { MimiSelect } from '@/components/ui/select';
 import { MimiSwitch } from '@/components/ui/switch';
 import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
 import type { ApiRow, DocPlayground } from '../doc-page/doc-page.types';
@@ -12,6 +13,11 @@ export type PlaygroundControl =
       label: string;
       options: readonly string[];
       initial: string | null;
+      /**
+       * Muchas opciones largas (más de 4 y más de 28 caracteres en total, como `tone` de Button):
+       * un Select en vez de un Toggle Group, que tiene columnas iguales y no cabe en 390 px.
+       */
+      list: readonly { label: string; value: string }[] | null;
     }
   | { kind: 'boolean'; name: string; label: string; initial: boolean; model: boolean };
 
@@ -61,6 +67,10 @@ export function playgroundControls(
         label,
         options,
         initial: first !== null && options.includes(first) ? first : null,
+        list:
+          options.length > 4 && options.join('').length > 28
+            ? options.map((o) => ({ label: o, value: o }))
+            : null,
       },
     ];
   });
@@ -113,12 +123,13 @@ export function playgroundCode(
 
 /**
  * El panel de controles de «Uso» (D-3; `Button.dc.html`): una rejilla con un grupo de botones por
- * entrada con opciones (Toggle Group de Mimi) y los booleanos juntos en «Estado» (Switch de Mimi).
+ * entrada con opciones (Toggle Group de Mimi; un Select si son muchas y largas, `list`) y los
+ * booleanos juntos en «Estado» (Switch de Mimi).
  * Cada grupo se nombra con su etiqueta visible; el nombre de la entrada, en mono, al lado.
  */
 @Component({
   selector: 'app-playground',
-  imports: [MimiSwitch, MimiToggleGroupImports],
+  imports: [MimiSelect, MimiSwitch, MimiToggleGroupImports],
   template: `
     <div
       data-slot="playground"
@@ -134,18 +145,30 @@ export function playgroundCode(
               class="flex justify-between gap-2 text-[0.75rem] text-muted-foreground"
               >{{ c.label }}<span class="font-mono" aria-hidden="true">{{ c.name }}</span></span
             >
-            <mimi-toggle-group
-              size="sm"
-              class="flex-wrap"
-              [attr.data-control]="c.name"
-              [aria-labelledby]="id() + '-' + c.name"
-              [value]="values()[c.name] ?? null"
-              (valueChange)="pick(c, $event)"
-            >
-              @for (option of c.options; track option) {
-                <button [mimiToggleGroupItem]="option" class="font-mono">{{ option }}</button>
-              }
-            </mimi-toggle-group>
+            @if (c.list) {
+              <mimi-select
+                size="sm"
+                class="font-mono"
+                [attr.data-control]="c.name"
+                [aria-labelledby]="id() + '-' + c.name"
+                [options]="c.list"
+                [placeholder]="text.none"
+                [value]="text$(values()[c.name])"
+                (valueChange)="pick(c, $event)"
+              />
+            } @else {
+              <mimi-toggle-group
+                size="sm"
+                [attr.data-control]="c.name"
+                [aria-labelledby]="id() + '-' + c.name"
+                [value]="values()[c.name] ?? null"
+                (valueChange)="pick(c, $event)"
+              >
+                @for (option of c.options; track option) {
+                  <button [mimiToggleGroupItem]="option" class="font-mono">{{ option }}</button>
+                }
+              </mimi-toggle-group>
+            }
           </div>
         }
       }
@@ -191,7 +214,12 @@ export class Playground {
     return this.controls().filter((c) => c.kind === 'boolean');
   }
 
-  /** El Toggle Group simple no deja el grupo vacío: siempre llega un valor. */
+  /** El valor de un control de opciones, para el Select. */
+  protected text$(value: string | boolean | null | undefined): string | null {
+    return typeof value === 'string' ? value : null;
+  }
+
+  /** El Toggle Group simple y el Select no dejan el control vacío: siempre llega un valor. */
   protected pick(control: PlaygroundControl, value: unknown): void {
     if (typeof value === 'string') this.set(control.name, value);
   }

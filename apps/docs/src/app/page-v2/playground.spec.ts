@@ -32,6 +32,17 @@ describe('Controles de «Uso» (D-3)', () => {
     // «tono natural» no es un literal: sin valor inicial.
     expect(tone).toMatchObject({ initial: null });
     expect(tone.kind === 'options' && tone.options.length).toBe(6);
+    // Seis tonos largos no caben en un Toggle Group a 390 px: van en un Select. Las cinco
+    // variantes (25 caracteres) sí caben.
+    expect(tone.kind === 'options' && tone.list?.map((o) => o.value)).toEqual([
+      'primary',
+      'secondary',
+      'success',
+      'warning',
+      'info',
+      'danger',
+    ]);
+    expect(variant.kind === 'options' && variant.list).toBeNull();
     // `options` de la página: sin `icon`.
     // «'md' (o el del contenedor con mimiSize)»: hereda el tamaño del sitio, sin valor inicial.
     expect(size).toMatchObject({ options: ['sm', 'md', 'lg'], initial: null });
@@ -112,6 +123,12 @@ describe('Controles de «Uso» (D-3)', () => {
       expect(el.querySelector('[data-slot="folded-code"] pre')!.textContent).toContain(
         '<button mimiBtn variant="soft">Guardar</button>',
       );
+
+      // El tono, en un Select con su etiqueta visible y «Por defecto» mientras no se elige.
+      const tone = panel.querySelector('mimi-select[data-control="tone"]')!;
+      expect(tone).not.toBeNull();
+      expect(tone.textContent).toContain('Por defecto');
+      expect(panel.querySelector('mimi-toggle-group[data-control="tone"]')).toBeNull();
 
       panel.querySelector<HTMLElement>('[data-control="disabled"] [role="switch"]')!.click();
       await TestBed.inject(ApplicationRef).whenStable();

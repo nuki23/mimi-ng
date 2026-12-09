@@ -103,6 +103,23 @@ for (const name of ['dashboard-01', 'kanban-01', 'table-01']) {
   });
 }
 
+test('Tema, en el teléfono: los colores de «Color principal» no se pisan', async ({
+  page,
+}, info) => {
+  test.skip(!isPhone(info.project.name), 'solo en los teléfonos');
+  await openDoc(page, '/docs/theme');
+  const items = page.locator('[aria-labelledby="theme-primary"] button');
+  await expect(items.first()).toBeVisible();
+  const cut = await items.evaluateAll((els) =>
+    els.filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent!.trim()),
+  );
+  expect(cut).toEqual([]);
+  // La página no se desplaza a lo ancho: lo hace solo la fila de colores.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    page.viewportSize()!.width,
+  );
+});
+
 test('Reflujo a 320 px (WCAG 1.4.10): la cabecera del sitio no desborda en las guías', async ({
   page,
 }, info) => {

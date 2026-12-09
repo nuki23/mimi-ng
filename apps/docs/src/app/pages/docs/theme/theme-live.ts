@@ -19,19 +19,23 @@ import { THEME_EDITOR } from './theme-editor';
     <div class="flex flex-col gap-2">
       <span id="theme-primary" class="text-[0.875rem] font-medium">Color principal</span>
       <div class="flex flex-wrap items-center gap-3">
-        <mimi-toggle-group aria-labelledby="theme-primary" [(value)]="t.primary">
-          @for (swatch of t.swatches; track swatch.value) {
-            <button [mimiToggleGroupItem]="swatch.value">
-              <span
-                aria-hidden="true"
-                class="size-3 shrink-0 rounded-full border"
-                [class.bg-foreground]="swatch.value === 'base'"
-                [style.background]="swatch.value === 'base' ? null : swatch.value"
-              ></span>
-              {{ swatch.label }}
-            </button>
-          }
-        </mimi-toggle-group>
+        <!-- A su ancho natural, con scroll lateral si no cabe (a 390 px las cinco columnas iguales
+             del Toggle Group se pisaban). -->
+        <div class="max-w-full overflow-x-auto" data-slot="primary-scroll">
+          <mimi-toggle-group class="w-max" aria-labelledby="theme-primary" [(value)]="t.primary">
+            @for (swatch of t.swatches; track swatch.value) {
+              <button [mimiToggleGroupItem]="swatch.value">
+                <span
+                  aria-hidden="true"
+                  class="size-3 shrink-0 rounded-full border"
+                  [class.bg-foreground]="swatch.value === 'base'"
+                  [style.background]="swatch.value === 'base' ? null : swatch.value"
+                ></span>
+                {{ swatch.label }}
+              </button>
+            }
+          </mimi-toggle-group>
+        </div>
         <label class="inline-flex items-center gap-2 text-[0.875rem]">
           <input
             type="color"
