@@ -77,7 +77,7 @@ const BOX_CLASSES = cn(
 
 /** El texto: 14px, cifras tabulares y un poco de espacio, como el diseño (el marcador igual). */
 const TEXT =
-  'text-[length:var(--mimi-field-text,0.875rem)] tabular-nums tracking-[.02em] whitespace-pre';
+  'text-[length:var(--mimi-field-text,0.875rem)] leading-5 tabular-nums tracking-[.02em] whitespace-pre';
 const INPUT_CLASSES = cn(
   'relative h-full w-full min-w-0 border-0 bg-transparent p-0 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed',
   TEXT,

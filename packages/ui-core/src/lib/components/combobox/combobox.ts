@@ -115,7 +115,7 @@ const ICON = {
 } as const;
 
 const BOX_CLASSES = cn(
-  'group/combobox relative flex w-full min-w-0 cursor-text items-center pr-2.5 font-sans text-[length:var(--mimi-field-text,0.875rem)] text-foreground mimi-transition',
+  'group/combobox relative flex w-full min-w-0 cursor-text items-center pr-2.5 font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
   'rounded-[var(--mimi-combobox-radius,var(--mimi-radius,0.75rem))]',
   // Los estados de todos los campos (utils/field-styles): el foco está en el <input> de dentro.
   fieldBoxStyles,
@@ -130,7 +130,7 @@ const BOX_MODE_CLASSES = {
 } as const;
 
 const INPUT_BASE =
-  'min-w-0 flex-1 border-0 bg-transparent font-sans text-[length:var(--mimi-field-text,0.875rem)] text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
+  'min-w-0 flex-1 border-0 bg-transparent font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
 const INPUT_MODE_CLASSES = {
   single: cn(INPUT_BASE, 'h-full p-0'),
   // El alto del campo sigue al del chip (la escala del tema), para que la caja no crezca en `sm`.

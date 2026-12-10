@@ -47,7 +47,10 @@ jobs:
           - angular: next
             pm: npm
     steps:
+      # Sin dejar el token en .git/config: después corren paquetes de terceros (`npx @angular/cli`).
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v6
         with:

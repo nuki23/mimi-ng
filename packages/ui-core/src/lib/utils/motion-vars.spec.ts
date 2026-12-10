@@ -1,5 +1,6 @@
 import { mimiThemeToCss } from '@/components/ui/theme/provider';
 import { mimiButtonVariants } from '@/components/ui/button';
+import { cn } from '@/components/ui/utils/cn';
 import {
   fieldBoxStyles,
   fieldNativeStyles,
@@ -25,7 +26,7 @@ const THEME_CSS = motionFs.readFileSync(
 
 /** La línea: sin respaldo en el grosor, así que sin la variable la imagen no es válida (none). */
 const LINE =
-  '[background-image:linear-gradient(to_top,var(--mimi-input-focus-line-color,var(--mimi-ring))_var(--mimi-input-focus-line),transparent_var(--mimi-input-focus-line))]';
+  'bg-[image:linear-gradient(to_top,var(--mimi-input-focus-line-color,var(--mimi-ring))_var(--mimi-input-focus-line),transparent_var(--mimi-input-focus-line))]';
 
 describe('Variables de movimiento para temas (1.0-23)', () => {
   it.each([
@@ -47,8 +48,27 @@ describe('Variables de movimiento para temas (1.0-23)', () => {
       `${on}:shadow-[shadow:var(--mimi-input-focus-shadow,var(--mimi-shadow-field,0_0_transparent))]`,
     );
     expect(classes).toContain(LINE);
-    expect(classes).toContain('[background-size:0%_100%]');
-    expect(classes).toContain(`${on}:[background-size:100%_100%]`);
+    expect(classes).toContain('bg-[length:0%_100%]');
+    expect(classes).toContain(`${on}:bg-[length:100%_100%]`);
+  });
+
+  // Revisor de la tanda de calidad (10/12/2026, H4): un campo con fondo propio
+  // (class="bg-[url(…)] bg-[length:…]") no puede perderlo por la línea. `cn` (tailwind-merge)
+  // tiene que ver las clases de la línea como rivales de las del usuario y quitarlas.
+  it.each([
+    ['caja', fieldBoxStyles],
+    ['Input y Textarea', fieldNativeStyles],
+    ['disparador', fieldTriggerStyles],
+    ['caja de Select', fieldTriggerBoxStyles],
+  ])('%s: la imagen y el tamaño de fondo del usuario ganan a los de la línea', (_name, styles) => {
+    const withImage = cn(styles, 'bg-[url(/icono.svg)]').split(' ');
+    expect(withImage.filter((c) => c.includes('focus-line'))).toEqual([]);
+    expect(withImage).toContain('bg-[url(/icono.svg)]');
+    const withSize = cn(styles, 'bg-[length:1rem_1rem]').split(' ');
+    expect(withSize.filter((c) => !c.includes(':') || c.startsWith('bg-['))).not.toContainEqual(
+      expect.stringMatching(/0%_100%/),
+    );
+    expect(withSize).toContain('bg-[length:1rem_1rem]');
   });
 
   it('Button: sube con el ratón encima, sin respaldo y solo sin movimiento reducido', () => {

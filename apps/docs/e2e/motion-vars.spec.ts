@@ -14,7 +14,7 @@ test.beforeEach(({}, testInfo) => {
 
 /** Las clases nuevas: las que leen una de las variables, y las del fondo de la línea. */
 const NEW_CLASS =
-  /focus-line|focus-lift|focus-shadow|hover-lift|^(\S+:)?bg-no-repeat$|^(\S+:)?bg-bottom$|background-size/;
+  /focus-line|focus-lift|focus-shadow|hover-lift|^(\S+:)?bg-no-repeat$|^(\S+:)?bg-bottom$|bg-\[length:/;
 /** Con la línea, el fondo lleva tamaño, posición y repetición fijos: sin imagen no pintan nada. */
 const IGNORED = new Set([
   'background-size',

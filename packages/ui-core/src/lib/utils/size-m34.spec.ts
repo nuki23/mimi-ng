@@ -37,10 +37,14 @@ describe('M.34: el tamaño sm, coherente', () => {
     expect(at('toggle-group-text')).toEqual(['0.78125rem', 'initial', 'initial']);
   });
 
-  it('Textarea: la letra de la escala, con el respaldo de siempre (--mimi-input-font-size)', () => {
+  // El token del tema va primero (revisor, 10/12/2026): un tema que fija --mimi-input-font-size,
+  // --mimi-badge-font-size o --mimi-toggle-group-font-size lo ve también en sm, como en la 0.9.2;
+  // la escala solo baja el valor por defecto. Lo comprueba en el navegador
+  // apps/docs/e2e/size-user-tokens.spec.ts.
+  it('Textarea: --mimi-input-font-size del tema, y si no, la letra de la escala', () => {
     const variants = source('textarea/textarea.variants.ts');
     expect(variants).toContain(
-      'text-[length:var(--mimi-field-text,var(--mimi-input-font-size,0.875rem))]',
+      'text-[length:var(--mimi-input-font-size,var(--mimi-field-text,0.875rem))]',
     );
   });
 
@@ -54,14 +58,16 @@ describe('M.34: el tamaño sm, coherente', () => {
     ['color-picker/color-picker.ts', 1],
   ])('%s: el campo lee --mimi-field-text (respaldo 0.875rem, el text-sm de antes)', (path, n) => {
     expect(source(path).split(FIELD).length - 1).toBe(n);
+    // text-sm también fijaba el alto de línea (20 px); sin él, se heredaría (revisor, H3).
+    expect(source(path).split(`${FIELD} leading-5`).length - 1).toBe(n);
   });
 
-  it('Badge y Toggle Group: la letra de la escala, con su token de siempre de respaldo', () => {
+  it('Badge y Toggle Group: su token del tema, y si no, la letra de la escala', () => {
     expect(source('badge/badge.variants.ts')).toContain(
-      'text-[length:var(--mimi-badge-text,var(--mimi-badge-font-size,0.75rem))]',
+      'text-[length:var(--mimi-badge-font-size,var(--mimi-badge-text,0.75rem))]',
     );
     expect(source('toggle-group/toggle-group.ts')).toContain(
-      'text-[length:var(--mimi-toggle-group-text,var(--mimi-toggle-group-font-size,0.84375rem))]',
+      'text-[length:var(--mimi-toggle-group-font-size,var(--mimi-toggle-group-text,0.84375rem))]',
     );
   });
 });
