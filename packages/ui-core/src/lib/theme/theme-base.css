@@ -127,7 +127,8 @@
   --mimi-press-scale-sm: 0.9;
   --mimi-transition:
     background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease,
-    scale 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+    scale 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.15s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-size 0.2s ease;
 
   /* Sombras */
   --mimi-shadow-card:

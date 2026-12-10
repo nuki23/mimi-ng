@@ -96,6 +96,9 @@ export const mimiButtonVariants = cva(
     controlDisabledStyles,
     // Escala al presionar: --mimi-button-press-scale → --mimi-press-scale (spec 6.6).
     'mimi-transition active:not-aria-busy:scale-[var(--mimi-button-press-scale,var(--mimi-press-scale))]',
+    // Sube con el ratón encima, para temas (--mimi-button-hover-lift): sin respaldo, así que sin la
+    // variable no hace nada (`translate: none`); nunca con movimiento reducido.
+    'motion-safe:not-disabled:not-aria-disabled:not-aria-busy:hover:[translate:0_calc(var(--mimi-button-hover-lift)*-1)]',
     // Cargando: opacidad 85% y cursor de progreso (gana a disabled:). Un <button> que carga lleva
     // aria-disabled, cuyo pointer-events-none quitaría el cursor: en ese caso el puntero
     // vuelve (solo con data-loading, que pone Button cuando bloquea los clics) y el hover y el

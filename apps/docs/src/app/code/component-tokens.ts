@@ -236,6 +236,12 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       preset: true,
       description: 'Escala al presionar (1 con movimiento reducido).',
     },
+    {
+      name: '--mimi-button-hover-lift',
+      default: '— (no sube)',
+      preset: true,
+      description: 'Para temas: cuánto sube con el ratón encima. Nunca con movimiento reducido.',
+    },
   ],
   card: [
     {
@@ -445,6 +451,32 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       inherits: '--mimi-disabled-opacity',
       preset: true,
       description: 'Opacidad deshabilitado.',
+    },
+    {
+      name: '--mimi-input-focus-line',
+      default: '— (sin línea)',
+      preset: true,
+      description: 'Para temas: grosor de una línea abajo que crece desde el centro al enfocar.',
+    },
+    {
+      name: '--mimi-input-focus-line-color',
+      default: 'ring',
+      inherits: '--mimi-ring',
+      preset: true,
+      description: 'Color de esa línea.',
+    },
+    {
+      name: '--mimi-input-focus-lift',
+      default: '— (no sube)',
+      preset: true,
+      description: 'Para temas: cuánto sube al enfocar. Nunca con movimiento reducido.',
+    },
+    {
+      name: '--mimi-input-focus-shadow',
+      default: 'la del campo',
+      inherits: '--mimi-shadow-field',
+      preset: true,
+      description: 'Para temas: la sombra al enfocar.',
     },
     {
       name: '--mimi-input-bg',

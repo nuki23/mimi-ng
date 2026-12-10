@@ -179,7 +179,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - **Mide los tokens** de `llms-full.txt` en español y en inglés (el ahorro de D12 no está medido) y anota el resultado en la tarea.
   - Los README (raíz y `packages/cli`) pasan a ser bilingües (lo que decía la 5.6).
   - El usuario puede pedir que `/en/llms.txt` salga antes que el sitio visible en inglés (D12).
-- [ ] **1.0-23** Variables de movimiento para temas (D13; pedida por el usuario el 07/12/2026).
+- [x] **1.0-23** Variables de movimiento para temas (D13; pedida por el usuario el 07/12/2026). **Hecha el 09/12/2026** (rama `auto/calidad-2026-12-09`, punto 8): las cinco variables en `utils/field-styles.ts` (todos los campos, al enfocar y con el panel abierto) y en Button, sin definir en el tema; `--mimi-transition` anima también `background-size`; el preset tipado (`components.input.focusLine`, `focusLineColor`, `focusLift`, `focusShadow`; `components.button.hoverLift`); pruebas `utils/motion-vars.spec.ts` y `apps/docs/e2e/motion-vars.spec.ts` (con y sin las clases nuevas, la misma imagen y los mismos estilos calculados; con un tema, el efecto; con movimiento reducido, nada sube); spec 6.6 y 13, y «Variables CSS» de Input y Button. Diferencia con lo escrito abajo: la sombra no se anula con movimiento reducido (no se mueve).
   - v0.9.x · M · Depende de: — · Bloquea: los efectos del tema Nube (1.0-21)
   - Variables **opcionales**, con un valor neutro por defecto, en los estilos de los campos (`utils/field-styles.ts`) y de Button:
     - `--mimi-input-focus-line`: el grosor de una línea inferior que crece desde el centro al enfocar (`0` por defecto), y su color (por defecto, el del anillo, `--mimi-ring`);
