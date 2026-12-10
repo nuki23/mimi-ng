@@ -149,6 +149,19 @@ describe('MimiDropdownMenu', { timeout: 20_000 }, () => {
     expect(focused()).toContain('Ajustes');
   });
 
+  // 09/12/2026 (tanda de calidad, punto 5): con un radio marcado que no es el primero, el foco
+  // sigue yendo al primer ítem, como pide el patrón Menu Button de la WAI-ARIA APG (Enter, Espacio
+  // o ↓ abren «y mueven el foco al primer ítem»; ↑, al último). El marcado se anuncia con
+  // aria-checked al llegar a él con las flechas.
+  it('foco al abrir con un radio marcado: el primer ítem (APG), no el marcado', async () => {
+    const { host, focused, open, item } = await setup();
+    host.order.set('date');
+    await open();
+    expect(focused()).toContain('Ajustes');
+    expect(item('Fecha').getAttribute('aria-checked')).toBe('true');
+    expect(document.activeElement).not.toBe(item('Fecha'));
+  });
+
   // Alarma: el foco inicial depende de enviar Home/End al ngMenu (aria no tiene un método público).
   // Si aria cambia su teclado, esta prueba falla.
   it('foco al abrir: ↓ en el trigger va al primer ítem y ↑ al último', async () => {
