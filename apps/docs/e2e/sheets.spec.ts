@@ -125,6 +125,49 @@ test('Select con 60 opciones en la hoja: la lista se desplaza sola y abre en la 
   );
 });
 
+/** Distancia entre el centro de la opción y el centro de la parte visible de la lista, en px. */
+async function offCenter(list: Locator, option: Locator) {
+  const [l, o] = await Promise.all([list.boundingBox(), option.boundingBox()]);
+  const listBox = await list.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return { top: r.top + el.clientTop, height: el.clientHeight };
+  });
+  expect(l && o).toBeTruthy();
+  return Math.abs(o!.y + o!.height / 2 - (listBox.top + listBox.height / 2));
+}
+
+test('Select en la hoja: al abrir, la opción elegida (de las últimas) queda centrada', async ({
+  page,
+}) => {
+  // «Puerto Rico» es la 50 de 60: con 10 opciones debajo, cabe en el centro.
+  await open(page, '/docs/components/select', longSelect);
+  const list = sheet(page).getByRole('listbox');
+  const chosen = sheet(page).getByRole('option', { name: 'Puerto Rico' });
+  await expect(chosen).toHaveAttribute('aria-selected', 'true');
+  const height = (await chosen.boundingBox())!.height;
+  expect(await offCenter(list, chosen)).toBeLessThanOrEqual(height / 2);
+  // Otra de las últimas, elegida con el teclado: al volver a abrir, también en el centro.
+  await page.keyboard.press('End');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Enter');
+  await expect(sheet(page)).toHaveCount(0);
+  await longSelect(page).click();
+  await expect(sheet(page)).toHaveAttribute('data-state', 'open');
+  await expect
+    .poll(() => sheet(page).evaluate((el) => el.getAnimations().length), { timeout: 3_000 })
+    .toBe(0);
+  const other = sheet(page).getByRole('option', { name: 'Turquía' });
+  await expect(other).toHaveAttribute('aria-selected', 'true');
+  // La 57 de 60: con 3 debajo no puede subir al centro; la lista queda al final y la opción, a la vista.
+  await expect(other).toBeInViewport();
+  const scroll = await sheet(page)
+    .getByRole('listbox')
+    .evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
+  expect(scroll).toBeLessThanOrEqual(1);
+});
+
 test('Select con buscador en la hoja: el buscador queda fijo y la lista se desplaza', async ({
   page,
 }) => {
