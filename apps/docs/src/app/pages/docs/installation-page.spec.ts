@@ -101,6 +101,20 @@ describe('InstallationPage', () => {
     expect(link.getAttribute('rel')).toBe('noopener noreferrer');
   });
 
+  // Revisión de la tanda de calidad (10/12/2026, decisión 2 del usuario): con pnpm, en CI se
+  // instala con frozen-lockfile; ng add se corre en tu máquina y se sube el lockfile.
+  it('pnpm en CI: ng add en tu máquina y el lockfile subido; si no, ERR_PNPM_OUTDATED_LOCKFILE', async () => {
+    const { el } = await setup();
+    const heading = el.querySelector('h3#pnpm-ci')!;
+    expect(heading, 'el subtítulo «En CI» dentro de «Si usas pnpm»').not.toBeNull();
+    expect(heading.textContent?.trim()).toBe('En CI');
+    const text = heading.nextElementSibling!.textContent!.replace(/\s+/g, ' ');
+    expect(text).toContain('ng add');
+    expect(text).toContain('lockfile');
+    expect(text).toContain('frozen-lockfile');
+    expect(text).toContain('ERR_PNPM_OUTDATED_LOCKFILE');
+  });
+
   it('explica cuándo usar la forma larga, y que sin ng add no funciona ninguna', async () => {
     const { el } = await setup();
     const item = details(el, 'Cuándo usar la forma larga del comando');
