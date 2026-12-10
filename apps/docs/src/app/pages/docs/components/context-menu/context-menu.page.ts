@@ -152,6 +152,13 @@ export const CONTEXT_MENU_PAGE: DocPage = {
         description: 'Título de la hoja. Sin él, el `aria-label` del menú.',
       },
       {
+        name: 'sheetClass',
+        type: 'string',
+        default: "''",
+        description:
+          'Clases de la hoja del teléfono, mezcladas con `cn()`: por ejemplo, para que vuelva a flotar.',
+      },
+      {
         name: 'open',
         type: 'boolean (model)',
         default: 'false',

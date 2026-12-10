@@ -80,7 +80,7 @@ let nextId = 0;
       [mimiSheetSide]="mode() === 'fullscreen' ? 'full' : 'bottom'"
       [mimiSheetTitle]="sheetTitle() || ariaLabel() || triggerText()"
       [mimiSheetSize]="sized.effective()"
-      [mimiSheetClass]="sheetEdgeClasses"
+      [mimiSheetClass]="sheetEdgeClasses()"
       (mimiSheetClose)="close()"
     >
       @if (content(); as content) {
@@ -163,6 +163,12 @@ export class MimiDropdownMenu {
   readonly presentation = input<MimiOverlayPresentation>('auto');
   /** Título de la hoja. Sin él, el `aria-label` o el texto del trigger. */
   readonly sheetTitle = input<string>();
+  /**
+   * Clases de la hoja del teléfono (el marco, no el menú: ese es `class`), mezcladas con `cn()`
+   * sobre las de la hoja de borde a borde. Para la hoja flotante:
+   * `sheetClass="[--mimi-sheet-inset:0.5rem] rounded-b-[var(--mimi-radius-card)] border-x border-b pb-0"`.
+   */
+  readonly sheetClass = input('');
 
   private readonly overlayConfig = inject(MIMI_OVERLAY_CONFIG);
   /** La presentación de esta apertura (se elige al abrir). */
@@ -171,7 +177,10 @@ export class MimiDropdownMenu {
   protected readonly sheetPanelClasses = computed(() =>
     cn(this.userClass(), MIMI_SHEET_MENU_CLASSES),
   );
-  protected readonly sheetEdgeClasses = MIMI_SHEET_EDGE_CLASSES;
+  /** La hoja, de borde a borde; `sheetClass` del usuario gana (como `panelClass` en Select). */
+  protected readonly sheetEdgeClasses = computed(() =>
+    cn(MIMI_SHEET_EDGE_CLASSES, this.sheetClass()),
+  );
   protected readonly triggerText = computed(
     () => this.trigger()?.element.textContent?.trim() || null,
   );
