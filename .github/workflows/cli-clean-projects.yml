@@ -62,19 +62,29 @@ jobs:
           tgz=$(ls "$RUNNER_TEMP"/pack/*.tgz)
           echo "TGZ=$tgz" >> "$GITHUB_ENV"
           echo "Paquete: $tgz"
-      - name: Yarn (clásico, con corepack)
+      # El yarn clásico que trae la imagen del runner, fuera del repo: dentro, corepack lee el
+      # «packageManager» (pnpm) del package.json raíz y se niega (primera corrida, 10/12/2026).
+      - name: Yarn (clásico, el de la imagen)
         if: matrix.pm == 'yarn'
-        run: corepack enable && yarn --version
+        working-directory: ${{ runner.temp }}
+        run: yarn --version
       - name: ng new
         working-directory: ${{ runner.temp }}
         run: >
           npx -y @angular/cli@${{ matrix.angular }} new app --style=tailwind --skip-git --defaults
           --ssr=false --ai-config=none --package-manager=${{ matrix.pm }}
+      # En CI, pnpm instala con frozen-lockfile y `ng add` agrega dependencias: sin esto, pnpm
+      # falla con ERR_PNPM_OUTDATED_LOCKFILE (primera corrida, 10/12/2026). En la máquina del
+      # usuario no pasa. pnpm 12 ya no lee npm_config_*; npm y yarn ignoran la variable.
       - name: ng add (el paquete del commit)
         working-directory: ${{ runner.temp }}/app
+        env:
+          pnpm_config_frozen_lockfile: 'false'
         run: npx ng add "$TGZ" --skip-confirmation
       - name: ng g mimi
         working-directory: ${{ runner.temp }}/app
+        env:
+          pnpm_config_frozen_lockfile: 'false'
         run: npx ng g mimi button input select dropdown-menu context-menu
       - name: Una página que los usa
         run: cp .github/cli-clean/app.ts "$RUNNER_TEMP/app/src/app/app.ts"
