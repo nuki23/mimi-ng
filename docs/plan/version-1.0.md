@@ -191,6 +191,19 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - **Ideas aparte, no en esta tarea:** la etiqueta flotante en Form Field (una opción nueva, con cuidado de accesibilidad: la etiqueta siempre visible y asociada) y la onda al hacer clic (ya es la E.13, Ripple).
 - También pueden salir en una 0.9.x, sin prisa y sin API nueva: la **5.12** (en `plataforma.md`; en la próxima rama, decidido por el usuario el 07/12/2026), la **5.14** (se decide al llegar a la 1.0-18), la **M.32**, la **M.33** y la **M.34** (en `mantenimiento.md`), y el **Grupo 5** (D9, [`grupo-5.md`](grupo-5.md)). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron. La M.22 se hizo el 07/12/2026.)
 
+## Publicación de la 0.9.1 (registro)
+
+Faltaba; se anotó el 10/12/2026, a pedido del usuario, solo con lo que dan npm y git ese día (`npm view @mimi-ng/cli time --prefer-online`, `npm view @mimi-ng/cli@0.9.1 dist --prefer-online` y `git log -1 v0.9.1`). Lo que no sale de ahí queda como «sin dato».
+
+- `@mimi-ng/cli@0.9.1` publicada en npm el `2026-12-08T05:03:25.373Z` (UTC; las 00:03 del 08/12/2026 en Colombia, UTC−5).
+- `dist-tags` en ese momento: sin dato (hoy, `latest` es la 0.9.2).
+- Paquete publicado: 195 archivos, 1 449 336 bytes sin empaquetar, shasum `183a9a71bf29da1ac5ba9e67de575022428dbcbd`.
+- Etiqueta anotada `v0.9.1`, del 08/12/2026 a las 00:04:40 (UTC−5), sobre `51ef4c3`: `Merge pull request #35 from nuki23/auto/release-0.9.1-2026-12-07`, la fusión en `main`.
+- Quién publicó: sin dato. El proceso (`docs/proceso/release.md`) dice que publica el usuario.
+- Release de GitHub: sin dato.
+- Despliegue del sitio: sin dato.
+- Escenarios probados con el paquete real: sin dato. La preparación está en `docs/auto/release-0.9.1-2026-12-07.md`; el resultado después de publicar no está anotado.
+
 ## Publicación de la 0.9.2 (registro)
 
 La hizo el usuario (`docs/proceso/release.md`). Datos del usuario, anotados el 09/12/2026; los de npm y de git, comprobados también por Claude ese día:
