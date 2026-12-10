@@ -7,22 +7,26 @@ import { expect, openDoc, test } from './fixtures';
  * `--mimi-button-hover-lift`. Sin definirlas, Mimi se ve exactamente igual: las clases que las
  * leen no pintan nada (se comparan los estilos calculados y la imagen, con y sin esas clases).
  * Un tema que las define obtiene el efecto, y con movimiento reducido no se mueve nada.
+ *
+ * La línea es una sombra interior (`inset-shadow`): sin la variable, `--tw-inset-shadow` vuelve a
+ * su inicial registrado con `@property` (`0 0 #0000`) y `box-shadow` no cambia. Como depende de
+ * `@property`, corre en los tres motores de escritorio (los teléfonos emulados no aportan nada:
+ * son los mismos motores).
  */
 test.beforeEach(({}, testInfo) => {
-  test.skip(testInfo.project.name !== 'chromium', 'estilos calculados, en Chromium');
+  test.skip(
+    !['chromium', 'firefox', 'webkit'].includes(testInfo.project.name),
+    'estilos calculados, en los motores de escritorio',
+  );
 });
 
-/** Las clases nuevas: las que leen una de las variables, y las del fondo de la línea. */
-const NEW_CLASS =
-  /focus-line|focus-lift|focus-shadow|hover-lift|^(\S+:)?bg-no-repeat$|^(\S+:)?bg-bottom$|bg-\[length:/;
-/** Con la línea, el fondo lleva tamaño, posición y repetición fijos: sin imagen no pintan nada. */
-const IGNORED = new Set([
-  'background-size',
-  'background-position',
-  'background-position-x',
-  'background-position-y',
-  'background-repeat',
-]);
+/** Las clases nuevas: las que leen una de las variables. */
+const NEW_CLASS = /focus-line|focus-lift|focus-shadow|hover-lift/;
+/**
+ * Solo se deja fuera la variable interna con la sombra de la línea (sin el tema, vacía: no pinta
+ * nada por sí misma). Todo lo demás se compara, también `box-shadow` y `--tw-inset-shadow`.
+ */
+const IGNORED = new Set(['--mimi-field-line']);
 
 const CASES = [
   // [página, elemento, cómo se pone en el estado]
@@ -105,6 +109,46 @@ for (const [path, selector, how] of CASES) {
   });
 }
 
+// Revisión de la tanda de calidad (10/12/2026, decisión 3 del usuario): un campo con fondo propio
+// (imagen y no-repeat, sin tamaño; por ejemplo, una lupa) se ve como en la 0.9.2, en reposo y
+// con el foco. En la 0.9.2 los campos no ponían nada de fondo salvo el color, así que el tamaño y
+// la posición calculados son los del navegador: `auto` y `0% 0%`. El fondo propio va en `style`
+// (en la prueba no se pueden generar clases nuevas de Tailwind); solo fija imagen y repetición.
+const OWN_BACKGROUND =
+  "background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'/%3E\"); background-repeat: no-repeat;";
+
+for (const [path, selector, how] of CASES.filter(([, , how]) => how !== 'hover')) {
+  test(`${path}: un fondo propio conserva su tamaño y su posición, en reposo y con el foco`, async ({
+    page,
+  }) => {
+    await openDoc(page, path);
+    const el = await target(page, selector, how);
+    await el.evaluate((node, css) => node.setAttribute('style', css), OWN_BACKGROUND);
+    const background = () =>
+      el.evaluate((n) => {
+        const cs = getComputedStyle(n);
+        return {
+          size: cs.backgroundSize,
+          position: cs.backgroundPosition,
+          image: cs.backgroundImage,
+        };
+      });
+    const rest = await background();
+    expect(rest.image).toContain('data:image/svg+xml');
+    expect({ size: rest.size, position: rest.position }).toEqual({
+      size: 'auto',
+      position: '0% 0%',
+    });
+    await enter(page, selector, how);
+    const focused = await background();
+    expect(focused.image).toContain('data:image/svg+xml');
+    expect({ size: focused.size, position: focused.position }).toEqual({
+      size: 'auto',
+      position: '0% 0%',
+    });
+  });
+}
+
 const THEME = `:root {
   --mimi-input-focus-line: 2px;
   --mimi-input-focus-lift: 2px;
@@ -126,14 +170,15 @@ test('un tema que las define: el campo sube, tiene línea y sombra; el botón su
     return {
       translate: cs.translate,
       image: cs.backgroundImage,
-      size: cs.backgroundSize,
       shadow: cs.boxShadow,
     };
   });
   expect(s.translate).toBe('0px -2px');
-  expect(s.image).toContain('linear-gradient');
-  expect(s.size).toBe('100% 100%');
+  // La línea: una sombra interior de 2 px abajo (y la de foco del tema, con su -6px).
+  expect(s.shadow).toMatch(/inset 0px -2px 0px 0px|0px -2px 0px 0px inset/);
   expect(s.shadow).toContain('-6px');
+  // Sin nada de fondo: la línea no es una imagen.
+  expect(s.image).toBe('none');
 
   await openDoc(page, '/docs/components/button');
   await page.addStyleTag({ content: THEME });
@@ -156,13 +201,11 @@ test('con movimiento reducido no sube nada (la línea y la sombra, sí: no se mu
     const cs = getComputedStyle(n);
     return {
       translate: cs.translate,
-      image: cs.backgroundImage,
-      transition: cs.transitionProperty,
+      shadow: cs.boxShadow,
     };
   });
   expect(s.translate).toBe('none');
-  expect(s.image).toContain('linear-gradient');
-  expect(s.transition).not.toContain('background-size');
+  expect(s.shadow).toMatch(/inset 0px -2px 0px 0px|0px -2px 0px 0px inset/);
 
   await openDoc(page, '/docs/components/button');
   await page.addStyleTag({ content: THEME });

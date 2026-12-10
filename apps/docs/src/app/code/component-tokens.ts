@@ -456,7 +456,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       name: '--mimi-input-focus-line',
       default: '— (sin línea)',
       preset: true,
-      description: 'Para temas: grosor de una línea abajo que crece desde el centro al enfocar.',
+      description: 'Para temas: grosor de una línea abajo al enfocar (una sombra interior).',
     },
     {
       name: '--mimi-input-focus-line-color',

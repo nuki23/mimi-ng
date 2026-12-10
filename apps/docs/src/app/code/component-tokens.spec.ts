@@ -141,6 +141,8 @@ const GLOBALS = new Set([
   '--mimi-field-text',
   '--mimi-badge-text',
   '--mimi-toggle-group-text',
+  // La sombra de la línea del foco (1.0-23), escrita una vez en el campo: no es un token.
+  '--mimi-field-line',
   // Card (R.19).
   '--mimi-card-p',
   '--mimi-card-gap-s',

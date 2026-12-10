@@ -1351,11 +1351,11 @@ Los estados, iguales en todos (tokens de Input: `--mimi-input-border`, `-border-
 
 Tres variables controlan las micro-animaciones del tema Mimi:
 
-| Variable                | Valor                                                                                                                                                                                            | Uso                                                                                              |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| `--mimi-transition`     | `background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .25s ease, scale .15s cubic-bezier(.2,.8,.2,1), translate .15s cubic-bezier(.2,.8,.2,1), background-size .2s ease` | Lista completa de transiciones de los componentes interactivos.                                  |
-| `--mimi-press-scale`    | `0.975`                                                                                                                                                                                          | Escala al hacer clic (`:active`) en botones.                                                     |
-| `--mimi-press-scale-sm` | `0.9`                                                                                                                                                                                            | Escala al hacer clic en Switch y Checkbox (diseño: `scale(0.9)`). Preset: `motion.pressScaleSm`. |
+| Variable                | Valor                                                                                                                                                                  | Uso                                                                                              |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `--mimi-transition`     | `background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .25s ease, scale .15s cubic-bezier(.2,.8,.2,1), translate .15s cubic-bezier(.2,.8,.2,1)` | Lista completa de transiciones de los componentes interactivos.                                  |
+| `--mimi-press-scale`    | `0.975`                                                                                                                                                                | Escala al hacer clic (`:active`) en botones.                                                     |
+| `--mimi-press-scale-sm` | `0.9`                                                                                                                                                                  | Escala al hacer clic en Switch y Checkbox (diseño: `scale(0.9)`). Preset: `motion.pressScaleSm`. |
 
 La transición anima la propiedad `scale`, no `transform`: en Tailwind 4, `scale-*` escribe `scale`. Así funciona `active:scale-(--mimi-press-scale)`. `translate` también está en la lista: mueve el pulgar del Switch (`translate-x-4`) y servirá para `--mimi-lift` (hoy `0px`) con `translate-y-*`. Con movimiento reducido se quita.
 
@@ -1374,12 +1374,12 @@ Con `prefers-reduced-motion: reduce`, `--mimi-press-scale` y `--mimi-press-scale
 
 **Variables de movimiento para temas (1.0-23, D13, 09/12/2026; adición, sin ruptura).** Opcionales y **sin definir en el tema Mimi**, así que Mimi se ve y se mueve igual que antes; un tema descargable (por ejemplo, «Nube», 1.0-21) las define para tener efectos:
 
-- `--mimi-input-focus-line` y `--mimi-input-focus-line-color` (por defecto, `--mimi-ring`): una línea abajo que crece desde el centro al enfocar un campo (un fondo `linear-gradient` cuyo `background-size` pasa de `0% 100%` a `100% 100%`; por eso `--mimi-transition` anima `background-size`).
+- `--mimi-input-focus-line` y `--mimi-input-focus-line-color` (por defecto, `--mimi-ring`): una línea abajo al enfocar un campo. Es una sombra interior (la de `inset-shadow` de Tailwind 4, en su ranura `--tw-inset-shadow`, que se suma al anillo y a la sombra del campo), solo en el estado de foco o abierto, sin animación de crecer (aparece con la transición de `box-shadow`). **Técnica final (revisión de la tanda de calidad, 10/12/2026, decisión del usuario):** la primera versión era un fondo `linear-gradient` con `background-size` animado, pero obligaba a poner en reposo `bg-no-repeat bg-bottom` y un tamaño de fondo en todos los campos, y un campo con un fondo propio (una lupa con imagen y `no-repeat`) dejaba de verlo, lo que en una 0.9.x es una ruptura de comportamiento (D2). Ahora los campos no ponen ninguna clase de fondo salvo el color, como en la 0.9.2, y `--mimi-transition` vuelve a ser la de la 0.9.2.
 - `--mimi-input-focus-lift`: cuánto sube el campo al enfocar (`translate`).
 - `--mimi-input-focus-shadow`: la sombra al enfocar (respaldo: `--mimi-shadow-field`).
 - `--mimi-button-hover-lift`: cuánto sube Button con el ratón encima.
 
-Valen en todos los campos (`utils/field-styles.ts`: Input, Textarea, las cajas, los disparadores y la caja de Select, al enfocar o con el panel abierto) y en Button. **Por qué no cambia nada sin ellas:** la línea y las subidas se escriben sin respaldo (`var(--mimi-input-focus-lift)`); sin la variable, la declaración no es válida y la propiedad queda en su valor inicial (sin imagen, `translate: none`). La sombra tiene de respaldo la de siempre. Lo comprueba `apps/docs/e2e/motion-vars.spec.ts`: con las clases nuevas y sin ellas, los mismos estilos calculados y la misma imagen, píxel a píxel (salvo `background-size`, `background-position` y `background-repeat`, que sin imagen no pintan nada). **Movimiento reducido:** las subidas solo se aplican con `motion-safe:`; la línea aparece sin crecer (la transición de movimiento reducido no anima `background-size`) y la sombra se mantiene: no se mueven. En el preset tipado: `components.input.focusLine`, `focusLineColor`, `focusLift`, `focusShadow` y `components.button.hoverLift`.
+Valen en todos los campos (`utils/field-styles.ts`: Input, Textarea, las cajas, los disparadores y la caja de Select, al enfocar o con el panel abierto) y en Button. **Por qué no cambia nada sin ellas:** la línea y las subidas se escriben sin respaldo (`var(--mimi-input-focus-lift)`); sin la variable, la declaración no es válida y la propiedad queda en su valor inicial (`translate: none`). La línea se escribe una vez en el campo, en la variable interna `--mimi-field-line` (sin respaldo en el grosor: sin `--mimi-input-focus-line` no vale), y cada estado pone `--tw-inset-shadow: var(--mimi-field-line, 0 0 #0000)`: la ranura de sombra interior que el anillo y la sombra del campo ya suman en su `box-shadow`. Sin tema, vale `0 0 #0000`, lo mismo que en reposo. **El respaldo es obligatorio:** Tailwind registra `--tw-inset-shadow` con `syntax: "*"`, y con esa sintaxis un valor que no vale no vuelve al inicial: queda vacío y anula el `box-shadow` entero, anillo incluido (lo encontró la comparación píxel a píxel). La sombra tiene de respaldo la de siempre. Lo comprueba `apps/docs/e2e/motion-vars.spec.ts`: con las clases nuevas y sin ellas, todos los estilos calculados iguales (también `box-shadow`) y la misma imagen, píxel a píxel; y un campo con un fondo propio (imagen y `no-repeat`, sin tamaño) conserva `background-size: auto` y `background-position: 0% 0%`, en reposo y con el foco. **Movimiento reducido:** las subidas solo se aplican con `motion-safe:`; la línea y la sombra se mantienen: no se mueven. En el preset tipado: `components.input.focusLine`, `focusLineColor`, `focusLift`, `focusShadow` y `components.button.hoverLift`.
 
 La transición se aplica con una utilidad de Tailwind 4, definida en `theme-base.css`:
 
@@ -1965,23 +1965,23 @@ Una tabla por componente (21: los de la 0.1.0 y los del Grupo 1; más las del Gr
 
 #### Input (`input`)
 
-| Variable                        | Qué controla                                                                        | Hereda de                 | Valor por defecto      |
-| ------------------------------- | ----------------------------------------------------------------------------------- | ------------------------- | ---------------------- |
-| `--mimi-input-bg`               | Fondo                                                                               | `--mimi-input-background` | —                      |
-| `--mimi-input-fg`               | Texto                                                                               | `--mimi-foreground`       | —                      |
-| `--mimi-input-border`           | Borde                                                                               | `--mimi-input`            | —                      |
-| `--mimi-input-border-hover`     | Borde en hover                                                                      | `--mimi-input-hover`      | —                      |
-| `--mimi-input-border-focus`     | Borde con foco                                                                      | `--mimi-ring`             | —                      |
-| `--mimi-input-ring`             | Halo con foco                                                                       | `--mimi-focus-ring`       | —                      |
-| `--mimi-input-radius`           | Radio                                                                               | `--mimi-radius`           | —                      |
-| `--mimi-input-height`           | Altura                                                                              | `--mimi-control-height`   | —                      |
-| `--mimi-input-px`               | Relleno horizontal                                                                  | —                         | `12px`                 |
-| `--mimi-input-placeholder`      | Placeholder                                                                         | `--mimi-muted-foreground` | —                      |
-| `--mimi-input-error`            | Borde con error                                                                     | `--mimi-destructive`      | —                      |
-| `--mimi-input-focus-line`       | Para temas: grosor de una línea abajo que crece desde el centro al enfocar (1.0-23) | —                         | sin definir: sin línea |
-| `--mimi-input-focus-line-color` | Color de esa línea                                                                  | `--mimi-ring`             | —                      |
-| `--mimi-input-focus-lift`       | Para temas: cuánto sube al enfocar (1.0-23)                                         | —                         | sin definir: no sube   |
-| `--mimi-input-focus-shadow`     | Para temas: sombra al enfocar (1.0-23)                                              | `--mimi-shadow-field`     | —                      |
+| Variable                        | Qué controla                                                                   | Hereda de                 | Valor por defecto      |
+| ------------------------------- | ------------------------------------------------------------------------------ | ------------------------- | ---------------------- |
+| `--mimi-input-bg`               | Fondo                                                                          | `--mimi-input-background` | —                      |
+| `--mimi-input-fg`               | Texto                                                                          | `--mimi-foreground`       | —                      |
+| `--mimi-input-border`           | Borde                                                                          | `--mimi-input`            | —                      |
+| `--mimi-input-border-hover`     | Borde en hover                                                                 | `--mimi-input-hover`      | —                      |
+| `--mimi-input-border-focus`     | Borde con foco                                                                 | `--mimi-ring`             | —                      |
+| `--mimi-input-ring`             | Halo con foco                                                                  | `--mimi-focus-ring`       | —                      |
+| `--mimi-input-radius`           | Radio                                                                          | `--mimi-radius`           | —                      |
+| `--mimi-input-height`           | Altura                                                                         | `--mimi-control-height`   | —                      |
+| `--mimi-input-px`               | Relleno horizontal                                                             | —                         | `12px`                 |
+| `--mimi-input-placeholder`      | Placeholder                                                                    | `--mimi-muted-foreground` | —                      |
+| `--mimi-input-error`            | Borde con error                                                                | `--mimi-destructive`      | —                      |
+| `--mimi-input-focus-line`       | Para temas: grosor de una línea abajo al enfocar, una sombra interior (1.0-23) | —                         | sin definir: sin línea |
+| `--mimi-input-focus-line-color` | Color de esa línea                                                             | `--mimi-ring`             | —                      |
+| `--mimi-input-focus-lift`       | Para temas: cuánto sube al enfocar (1.0-23)                                    | —                         | sin definir: no sube   |
+| `--mimi-input-focus-shadow`     | Para temas: sombra al enfocar (1.0-23)                                         | `--mimi-shadow-field`     | —                      |
 
 Las cuatro `--mimi-input-focus-*` valen en **todos los campos** (Input, Textarea y los de `utils/field-styles.ts`: las cajas, los disparadores y la caja de Select, también con el panel abierto).
 

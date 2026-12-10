@@ -169,9 +169,9 @@ export interface MimiInputTokens extends MimiControlTokens {
   disabledOpacity?: string | number;
   /**
    * Efectos al enfocar un campo, para temas (todos los campos, `utils/field-styles.ts`). Sin
-   * definir, nada: Mimi se ve igual. `focusLine`: grosor de una línea abajo que crece desde el
-   * centro (`focusLineColor`, por defecto el del anillo). `focusLift`: cuánto sube (nunca con
-   * movimiento reducido). `focusShadow`: la sombra.
+   * definir, nada: Mimi se ve igual. `focusLine`: grosor de una línea abajo, una sombra interior
+   * que aparece con el foco (`focusLineColor`, por defecto el del anillo; no toca el fondo del
+   * campo). `focusLift`: cuánto sube (nunca con movimiento reducido). `focusShadow`: la sombra.
    */
   focusLine?: string;
   focusLineColor?: string;

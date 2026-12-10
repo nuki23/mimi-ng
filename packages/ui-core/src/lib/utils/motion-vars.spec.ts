@@ -24,9 +24,27 @@ const THEME_CSS = motionFs.readFileSync(
   'utf8',
 );
 
-/** La línea: sin respaldo en el grosor, así que sin la variable la imagen no es válida (none). */
-const LINE =
-  'bg-[image:linear-gradient(to_top,var(--mimi-input-focus-line-color,var(--mimi-ring))_var(--mimi-input-focus-line),transparent_var(--mimi-input-focus-line))]';
+/**
+ * La línea: una sombra interior, solo en el estado. Su valor se escribe una vez en el campo
+ * (`--mimi-field-line`, sin respaldo en el grosor: sin la variable no vale) y cada estado lo pone
+ * en la ranura de Tailwind, con el respaldo de reposo (`0 0 #0000`): sin él, `--tw-inset-shadow`
+ * (registrada con `syntax: "*"`) quedaría vacía y se llevaría el `box-shadow` entero (el anillo).
+ */
+const LINE_VALUE =
+  '[--mimi-field-line:inset_0_calc(var(--mimi-input-focus-line)*-1)_0_0_var(--mimi-input-focus-line-color,var(--mimi-ring))]';
+const LINE = '[--tw-inset-shadow:var(--mimi-field-line,0_0_#0000)]';
+
+/** La utilidad de una clase, sin sus variantes (`data-[readonly]:bg-[color:…]` → `bg-[color:…]`). */
+function utility(cls: string): string {
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < cls.length; i++) {
+    if (cls[i] === '[') depth++;
+    else if (cls[i] === ']') depth--;
+    else if (cls[i] === ':' && depth === 0) start = i + 1;
+  }
+  return cls.slice(start);
+}
 
 describe('Variables de movimiento para temas (1.0-23)', () => {
   it.each([
@@ -47,28 +65,31 @@ describe('Variables de movimiento para temas (1.0-23)', () => {
     expect(classes).toContain(
       `${on}:shadow-[shadow:var(--mimi-input-focus-shadow,var(--mimi-shadow-field,0_0_transparent))]`,
     );
-    expect(classes).toContain(LINE);
-    expect(classes).toContain('bg-[length:0%_100%]');
-    expect(classes).toContain(`${on}:bg-[length:100%_100%]`);
+    expect(classes).toContain(LINE_VALUE);
+    expect(classes).toContain(`${on}:${LINE}`);
+    expect(classes, 'la línea solo en el estado').not.toContain(LINE);
   });
 
-  // Revisor de la tanda de calidad (10/12/2026, H4): un campo con fondo propio
-  // (class="bg-[url(…)] bg-[length:…]") no puede perderlo por la línea. `cn` (tailwind-merge)
-  // tiene que ver las clases de la línea como rivales de las del usuario y quitarlas.
+  // Revisión de la tanda de calidad (10/12/2026, decisión del usuario): un campo con fondo propio
+  // (una lupa: imagen y no-repeat, sin tamaño) se ve como en la 0.9.2. En reposo y en cada estado,
+  // los campos no ponen nada de fondo salvo el color: ni imagen, ni tamaño, ni posición, ni
+  // repetición. Lo que se ve en el navegador lo comprueba apps/docs/e2e/motion-vars.spec.ts.
   it.each([
     ['caja', fieldBoxStyles],
     ['Input y Textarea', fieldNativeStyles],
     ['disparador', fieldTriggerStyles],
     ['caja de Select', fieldTriggerBoxStyles],
-  ])('%s: la imagen y el tamaño de fondo del usuario ganan a los de la línea', (_name, styles) => {
-    const withImage = cn(styles, 'bg-[url(/icono.svg)]').split(' ');
-    expect(withImage.filter((c) => c.includes('focus-line'))).toEqual([]);
-    expect(withImage).toContain('bg-[url(/icono.svg)]');
-    const withSize = cn(styles, 'bg-[length:1rem_1rem]').split(' ');
-    expect(withSize.filter((c) => !c.includes(':') || c.startsWith('bg-['))).not.toContainEqual(
-      expect.stringMatching(/0%_100%/),
+  ])('%s: ninguna clase de fondo salvo el color', (_name, styles) => {
+    const background = styles
+      .split(' ')
+      .map(utility)
+      .filter((c) => c.startsWith('bg-') || c.startsWith('[background'));
+    expect(background.length, 'hay alguna clase de fondo (el color)').toBeGreaterThan(0);
+    expect(background.filter((c) => !c.startsWith('bg-[color:'))).toEqual([]);
+    // Y el fondo del usuario se suma sin que `cn` quite nada de Mimi que no sea del fondo.
+    expect(cn(styles, 'bg-[url(/icono.svg)] bg-no-repeat')).toBe(
+      `${styles} bg-[url(/icono.svg)] bg-no-repeat`,
     );
-    expect(withSize).toContain('bg-[length:1rem_1rem]');
   });
 
   it('Button: sube con el ratón encima, sin respaldo y solo sin movimiento reducido', () => {
@@ -77,7 +98,7 @@ describe('Variables de movimiento para temas (1.0-23)', () => {
     );
   });
 
-  it('el tema no las define (neutras) y la transición anima la línea, salvo con movimiento reducido', () => {
+  it('el tema no las define (neutras) y la transición es la de la 0.9.2 (la línea va con box-shadow)', () => {
     for (const name of [
       'input-focus-line',
       'input-focus-line-color',
@@ -90,7 +111,9 @@ describe('Variables de movimiento para temas (1.0-23)', () => {
     const [normal, reduced] = [...THEME_CSS.matchAll(/--mimi-transition:\s*([^;]+);/g)].map(
       (m) => m[1],
     );
-    expect(normal).toContain('background-size');
+    expect(normal.replace(/\s+/g, ' ').trim()).toBe(
+      'background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease, scale 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.15s cubic-bezier(0.2, 0.8, 0.2, 1)',
+    );
     expect(reduced).not.toContain('background-size');
   });
 
