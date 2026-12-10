@@ -60,6 +60,7 @@ export const COMMAND_PAGE: DocPage = {
         "`shortcut`: el atajo de la derecha (`['⌘', 'N']`). Solo se muestra: regístralo tú si lo quieres.",
         '`tone`: el color de la caja del ícono (`info`, `success`, `warning` o `danger`).',
         '`disabled`: se ve pero no se puede ejecutar. `data`: tus datos, para `(run)`.',
+        "`current`: la página o el paso en que estás (`'page'`, `'step'`, `'location'` o `true`): lleva `aria-current` y una marca a la derecha.",
         'Un grupo es `{ label, items }`; en `[items]` caben comandos sueltos y grupos.',
       ],
     },
@@ -171,6 +172,12 @@ export const COMMAND_PAGE: DocPage = {
         type: 'MimiCommandItem',
         description:
           'Se ejecutó un comando (Enter o clic; los deshabilitados no). El diálogo se cierra antes.',
+      },
+      {
+        name: 'escape',
+        type: 'void',
+        description:
+          'Solo `mimi-command`. Escape con el buscador vacío: para cerrar la hoja o el panel que la contiene.',
       },
     ],
     dataAttributes: ['data-state', 'data-size'],

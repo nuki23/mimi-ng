@@ -31,6 +31,7 @@ const GROUPS: MimiCommandGroup<string>[] = [
       [(query)]="query"
       [class]="extra()"
       (run)="ran.push($event)"
+      (escape)="escaped = escaped + 1"
     >
       <ng-template mimiCommandIcon let-item>
         <svg data-test="icon" [attr.data-id]="item.id" viewBox="0 0 24 24"></svg>
@@ -38,6 +39,7 @@ const GROUPS: MimiCommandGroup<string>[] = [
       <button data-test="empty-action" mimiCommandEmpty>Buscar en la documentación</button>
     </mimi-command>
     <mimi-command data-test="loose" [items]="loose" />
+    <mimi-command data-test="current" [items]="pages" />
     <button data-test="opener">Abrir</button>
     <mimi-command-dialog [(open)]="open" [items]="groups" (run)="dialogRan.push($event)">
       <ng-template mimiCommandIcon let-item>
@@ -48,6 +50,14 @@ const GROUPS: MimiCommandGroup<string>[] = [
 })
 class Host {
   readonly groups = GROUPS;
+  /** M.36: la página actual, con `current`. */
+  readonly pages: MimiCommandItem[] = [
+    { id: 'button', label: 'Button' },
+    { id: 'card', label: 'Card', current: 'page' },
+    { id: 'dialog', label: 'Dialog', current: true },
+    { id: 'input', label: 'Input', current: false },
+  ];
+  escaped = 0;
   readonly loose: MimiCommandItem[] = [
     { id: 'a', label: 'Uno' },
     { id: 'b', label: 'Dos' },
@@ -326,5 +336,50 @@ describe('MimiCommand', { timeout: 20_000 }, () => {
     );
     expect(ng0103).toEqual([]);
     errors.mockRestore();
+  });
+
+  it('M.36: `current` pone aria-current y la marca visible solo en ese comando', async () => {
+    const { root, options } = await setup();
+    const list = root.querySelector<HTMLElement>('[data-test="current"]')!;
+    const [button, card, dialog, input] = options(list);
+    expect(card.getAttribute('aria-current')).toBe('page');
+    expect(dialog.getAttribute('aria-current')).toBe('true');
+    expect(button.hasAttribute('aria-current')).toBe(false);
+    expect(input.hasAttribute('aria-current')).toBe(false);
+    // La marca se ve (no solo se anuncia) y no se repite en los demás.
+    expect(card.querySelector('[data-slot="current"]')).not.toBeNull();
+    expect(dialog.querySelector('[data-slot="current"]')).not.toBeNull();
+    expect(button.querySelector('[data-slot="current"]')).toBeNull();
+    expect(input.querySelector('[data-slot="current"]')).toBeNull();
+    expect(card.querySelector('[data-slot="current"]')!.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('M.36: Escape con el campo vacío emite `escape`; con texto lo borra y no emite', async () => {
+    const { host, input, press, type } = await setup();
+    await type('fact');
+    const first = await press(input(), 'Escape');
+    expect(host.query()).toBe('');
+    expect(host.escaped).toBe(0);
+    expect(first.defaultPrevented).toBe(true);
+    const second = await press(input(), 'Escape');
+    expect(host.escaped).toBe(1);
+    expect(second.defaultPrevented).toBe(true);
+    // Con una tecla modificadora, no.
+    await press(input(), 'Escape', { ctrlKey: true });
+    expect(host.escaped).toBe(1);
+  });
+
+  it('M.36: en el diálogo, Escape cierra y la paleta de dentro no emite `escape`', async () => {
+    const { fixture, host, root } = await setup();
+    host.open.set(true);
+    await settle(fixture);
+    const field = document.querySelector<HTMLInputElement>('.cdk-dialog-container input')!;
+    field.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+    );
+    await settle(fixture);
+    expect(host.open()).toBe(false);
+    expect(host.escaped).toBe(0);
+    expect(root).toBeTruthy();
   });
 });

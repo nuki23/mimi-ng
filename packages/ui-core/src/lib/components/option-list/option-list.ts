@@ -42,6 +42,8 @@ export interface MimiListOption<T = unknown> {
   disabled?: boolean;
   /** Texto atenuado de la derecha. */
   hint?: string;
+  /** La opción actual (`aria-current`; `true` se escribe `"true"`). La marca visible la pone quien la usa. */
+  current?: boolean | 'page' | 'step' | 'location';
 }
 
 /** Un grupo de opciones con su etiqueta. La misma forma que `MimiOptionGroup` de Select. */
@@ -421,6 +423,7 @@ const SKELETON_CLASSES =
               [class]="optionClasses()"
               [attr.data-key]="row.key"
               [attr.data-state]="isSelected(row.key) ? 'checked' : 'unchecked'"
+              [attr.aria-current]="row.option.current || null"
             >
               @if (multi()) {
                 <span
