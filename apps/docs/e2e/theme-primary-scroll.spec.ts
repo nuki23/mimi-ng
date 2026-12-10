@@ -34,6 +34,25 @@ test('a 390 px, la sombra del borde marca de qué lado hay más colores', async 
   }
 });
 
+// Revisión del usuario (10/12/2026, decisión 6): en oscuro la sombra se veía poco (el color del
+// texto, claro, al 18 % sobre un fondo oscuro); en oscuro va más opaca, en claro no cambia.
+/** La opacidad del color del borde de la sombra (el primer color del degradado). */
+async function edgeAlpha(page: import('@playwright/test').Page): Promise<number> {
+  const image = await page
+    .locator('[data-slot="primary-more-end"]')
+    .evaluate((n) => getComputedStyle(n).backgroundImage);
+  const match = /\/\s*([\d.]+)\s*\)|rgba\([^)]*,\s*([\d.]+)\s*\)/.exec(image);
+  expect(match, `un color con alfa en «${image}»`).not.toBeNull();
+  return Number(match![1] ?? match![2]);
+}
+
+test('la sombra del borde: 18 % en claro y más opaca en oscuro', async ({ page }) => {
+  await openDoc(page, '/docs/theme', 'light');
+  expect(await edgeAlpha(page)).toBeCloseTo(0.18, 2);
+  await openDoc(page, '/docs/theme', 'dark');
+  expect(await edgeAlpha(page)).toBeCloseTo(0.3, 2);
+});
+
 test('a 1440 px caben todos: sin sombras', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await openDoc(page, '/docs/theme');

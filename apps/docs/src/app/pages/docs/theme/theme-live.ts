@@ -2,6 +2,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   ElementRef,
   inject,
@@ -17,6 +18,7 @@ import { MimiSwitch } from '@/components/ui/switch';
 import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
 import { CodeBlock } from '../../../code/code-block';
 import { CopyButton } from '../../../code/copy-button';
+import { ThemeService } from '../../../core/theme.service';
 import { THEME_EDITOR } from './theme-editor';
 
 /** «Personalizar»: el color principal, el radio y la densidad. */
@@ -32,8 +34,9 @@ import { THEME_EDITOR } from './theme-editor';
              del Toggle Group se pisaban). -->
         <!-- Una sombra en el borde (con el color del texto del tema, muy suave) avisa que hay más
              colores de ese lado; no tapa clics ni se anuncia (09/12/2026). El degradado va en
-             style y no en una clase: es solo de esta página y así no pesa en el CSS global. -->
-        <div class="relative max-w-full">
+             style y no en una clase: es solo de esta página y así no pesa en el CSS global. En
+             oscuro, más opaca (el texto claro al 18 % sobre el fondo oscuro casi no se veía). -->
+        <div class="relative max-w-full" [style.--mimi-docs-edge]="edgeMix()">
           <span
             aria-hidden="true"
             data-slot="primary-more-start"
@@ -41,7 +44,7 @@ import { THEME_EDITOR } from './theme-editor';
             style="
               background: linear-gradient(
                 to right,
-                color-mix(in oklab, var(--mimi-foreground) 18%, transparent),
+                color-mix(in oklab, var(--mimi-foreground) var(--mimi-docs-edge, 18%), transparent),
                 transparent
               );
             "
@@ -54,7 +57,7 @@ import { THEME_EDITOR } from './theme-editor';
             style="
               background: linear-gradient(
                 to left,
-                color-mix(in oklab, var(--mimi-foreground) 18%, transparent),
+                color-mix(in oklab, var(--mimi-foreground) var(--mimi-docs-edge, 18%), transparent),
                 transparent
               );
             "
@@ -116,8 +119,11 @@ import { THEME_EDITOR } from './theme-editor';
 })
 export class ThemeCustomize {
   protected readonly editor = inject(THEME_EDITOR);
+  private readonly site = inject(ThemeService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly scroller = viewChild.required<ElementRef<HTMLElement>>('scroller');
+  /** La opacidad de la sombra del borde: en oscuro, más (10/12/2026). */
+  protected readonly edgeMix = computed(() => (this.site.isDark() ? '30%' : '18%'));
   /** De qué lado hay más colores fuera de la vista. */
   protected readonly more = signal({ start: false, end: false });
 
