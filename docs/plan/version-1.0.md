@@ -191,6 +191,18 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - **Ideas aparte, no en esta tarea:** la etiqueta flotante en Form Field (una opción nueva, con cuidado de accesibilidad: la etiqueta siempre visible y asociada) y la onda al hacer clic (ya es la E.13, Ripple).
 - También pueden salir en una 0.9.x, sin prisa y sin API nueva: la **5.12** (en `plataforma.md`; en la próxima rama, decidido por el usuario el 07/12/2026), la **5.14** (se decide al llegar a la 1.0-18), la **M.32**, la **M.33** y la **M.34** (en `mantenimiento.md`), y el **Grupo 5** (D9, [`grupo-5.md`](grupo-5.md)). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron. La M.22 se hizo el 07/12/2026.)
 
+## Publicación de la 0.9.2 (registro)
+
+La hizo el usuario (`docs/proceso/release.md`). Datos del usuario, anotados el 09/12/2026; los de npm y de git, comprobados también por Claude ese día:
+
+- `@mimi-ng/cli@0.9.2` publicada en npm el `2026-12-10T00:05:40.485Z` (UTC; las 19:05 del 09/12/2026 en Colombia, UTC−5), según `npm view @mimi-ng/cli time --json`.
+- `dist-tags`: `{ latest: '0.9.2' }`.
+- Paquete publicado: 195 archivos, 1 452 477 bytes sin empaquetar, shasum `3482161f9ad6a8616f81a3c50aa0f89a1339d945` (`npm view @mimi-ng/cli@0.9.2 dist`). Los mismos 195 archivos que el `pnpm pack` de la preparación; el shasum no se compara, porque `npm publish` vuelve a empaquetar (el `.tgz` de la preparación da otro).
+- Etiqueta anotada `v0.9.2` sobre `3096218` (`Merge pull request #38 from nuki23/auto/release-0.9.2-2026-12-09`, la fusión en `main`), según `git log -1 --oneline v0.9.2`.
+- Release de GitHub «v0.9.2», creada desde la etiqueta (dato del usuario).
+- Despliegue: Cloudflare Workers Builds al fusionar el PR #38 en `main`, sin `wrangler` a mano (dato del usuario).
+- Escenarios: los de `docs/auto/release-0.9.2-2026-12-09.md` con el `.tgz` real y npm (proyecto nuevo; actualización desde la 0.9.1 sin modificar; con `menu.ts` modificado, que bloquea sin cambiar nada; las hojas a 390 px). **Sin comprobar:** pnpm, yarn, y `--overwrite` y `--partial` con `menu.ts` modificado.
+
 ## Antes de la 1.0: revisión final del usuario
 
 (Hasta el 02/12/2026, «0.9.9: revisión final del usuario». Con D2, la 0.9.9 es una 0.9.x más, y esta revisión va en la última 0.9.x antes de la 1.0, cuando el usuario fije la fecha.)
