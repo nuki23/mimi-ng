@@ -219,7 +219,7 @@ const OPTION_CLASSES = cn(
 );
 
 const TRIGGER_CLASSES = cn(
-  'group/select relative flex w-full min-w-0 items-center gap-2 pr-2.5 pl-3 font-sans text-sm text-foreground mimi-transition',
+  'group/select relative flex w-full min-w-0 items-center gap-2 pr-2.5 pl-3 font-sans text-[length:var(--mimi-field-text,0.875rem)] text-foreground mimi-transition',
   'h-[var(--mimi-select-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))]',
   // Borde, hover, foco (solo con el teclado: `data-focus-visible`, origen del FocusMonitor),
   // clic (se hunde y crece el halo), error, deshabilitado y solo lectura: los de todos los campos

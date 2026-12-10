@@ -137,6 +137,10 @@ const GLOBALS = new Set([
   '--mimi-toggle-group-px',
   '--mimi-badge-h',
   '--mimi-badge-px-s',
+  // La letra en sm (M.34): `initial` en md y lg.
+  '--mimi-field-text',
+  '--mimi-badge-text',
+  '--mimi-toggle-group-text',
   // Card (R.19).
   '--mimi-card-p',
   '--mimi-card-gap-s',

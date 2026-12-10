@@ -34,7 +34,7 @@ import {
 
 /** El disparador: la caja de Input con un botón (los estados de Input, spec 13, «Campos»). */
 export const MIMI_DATE_TRIGGER_CLASSES = cn(
-  'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-3 text-left font-sans text-sm text-foreground',
+  'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-3 text-left font-sans text-[length:var(--mimi-field-text,0.875rem)] text-foreground',
   'rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))] [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground',
   // Borde, hover, foco (solo con el teclado), clic (se hunde y crece el halo), error,
   // deshabilitado y solo lectura: los de todos los campos (utils/field-styles).

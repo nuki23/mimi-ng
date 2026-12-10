@@ -46,19 +46,22 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
     component:
       'Button, Input, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Color Picker',
     changes:
-      'Alto 32 / 40 / 48 px (Textarea, su alto mínimo): quedan alineados al píxel. Button cambia además el relleno y el texto; Input y Password, el texto. Los demás conservan texto de 14 px.',
+      'Alto 32 / 40 / 48 px (Textarea, su alto mínimo): quedan alineados al píxel. Button cambia además el relleno y el texto; Input y Password, el texto (13 / 14 / 15 px). Los demás, texto de 13 px en sm y de 14 px en md y lg.',
   },
   { component: 'Avatar', changes: 'Diámetro 32 / 40 / 56 px y texto de las iniciales.' },
   { component: 'Switch', changes: 'Pista 32×18 / 36×20 / 44×24 px.' },
   { component: 'Checkbox', changes: 'Casilla 14 / 16 / 20 px.' },
-  { component: 'Badge', changes: 'Alto 18 / 22 / 26 px y relleno.' },
+  { component: 'Badge', changes: 'Alto 18 / 22 / 26 px, relleno y texto (11 / 12 / 12 px).' },
   {
     component: 'Chip',
     changes:
       'Alto 22 / 26 / 30 px y texto 12 / 13 / 14 px. Dentro de un Combobox o Tags Input toma su tamaño.',
   },
   { component: 'Tabs', changes: 'Pestaña subrayada 36 / 44 / 52 px; píldora 30 / 34 / 40 px.' },
-  { component: 'Toggle Group', changes: 'Alto del botón 28 / 32 / 40 px y relleno.' },
+  {
+    component: 'Toggle Group',
+    changes: 'Alto del botón 28 / 32 / 40 px, relleno y texto (12,5 / 13,5 / 13,5 px).',
+  },
   {
     component: 'Pagination, Progress',
     changes:

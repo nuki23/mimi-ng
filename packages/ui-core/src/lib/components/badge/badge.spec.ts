@@ -44,7 +44,7 @@ describe('MimiBadge', () => {
       'h-[var(--mimi-badge-h,var(--mimi-badge-height,22px))]',
       'px-[var(--mimi-badge-px-s,var(--mimi-badge-px,0.625rem))]',
       'rounded-badge',
-      'text-[length:var(--mimi-badge-font-size,0.75rem)]',
+      'text-[length:var(--mimi-badge-text,var(--mimi-badge-font-size,0.75rem))]',
       'font-[weight:var(--mimi-badge-font-weight,600)]',
       'border-[length:var(--mimi-border-width,1px)]',
     ]) {
