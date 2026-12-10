@@ -50,6 +50,13 @@ export const PASSWORD_PAGE: DocPage = {
       'export class SignUpComponent {}',
     ].join('\n'),
     note: 'El `<input mimiInput>` es tuyo, con su `autocomplete` y su formulario. Mostrar solo cambia su `type`.',
+    more: {
+      summary: 'Desactivado con Signal Forms',
+      items: [
+        'Sin formulario, o con Reactive Forms, `disabled` va en el `<input>` (el código de «Uso» lo escribe así).',
+        'Con Signal Forms (`[formField]`), el estado sale del esquema: usa la regla `disabled()` del formulario, no el atributo, que Signal Forms no deja escribir en el campo.',
+      ],
+    },
   },
   examples: {
     sizes: [

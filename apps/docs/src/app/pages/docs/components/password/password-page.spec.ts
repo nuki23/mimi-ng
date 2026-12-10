@@ -9,6 +9,13 @@ import { PASSWORD_PAGE } from './password.page';
 describe('PasswordPage', () => {
   it('cumple la plantilla', () => expect(validateDocPage(PASSWORD_PAGE)).toEqual([]));
 
+  // 09/12/2026 (revisor de la DP.P, hallazgo 4): el código de «Uso» pone `disabled` en el
+  // <input>; con Signal Forms eso no vale, va en el formulario.
+  it('«Uso» explica `disabled` con Signal Forms: la regla disabled() del formulario', () => {
+    const items = PASSWORD_PAGE.usage.more?.items ?? [];
+    expect(items.some((t) => t.includes('Signal Forms') && t.includes('`disabled()`'))).toBe(true);
+  });
+
   it(
     'cada ejemplo corre en Preview y su pestaña Código muestra el archivo real',
     async () => {

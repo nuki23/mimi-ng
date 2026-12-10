@@ -100,6 +100,8 @@ export function validatePlayground(
     const name = typeof entry === 'string' ? entry : entry.name;
     if (!controls.some((c) => c.name === name)) errors.push(`«${name}» no se puede controlar`);
     if (!demoInputs.includes(name)) errors.push(`la demo no tiene la entrada «${name}»`);
+    // Sin su etiqueta, el control muestra el nombre de la entrada en inglés («meter»).
+    if (!siteText().playground.labels[name]) errors.push(`«${name}» no tiene etiqueta en site.ts`);
   }
   if (!playground.code.includes('{attrs}')) errors.push('el código no tiene «{attrs}»');
   return errors;
@@ -175,7 +177,7 @@ export function playgroundCode(
                 class="font-mono"
                 [attr.data-control]="c.name"
                 [aria-labelledby]="id() + '-' + c.name"
-                [aria-describedby]="c.options[0] === auto ? id() + '-size-hint' : undefined"
+                [aria-describedby]="values()[c.name] === auto ? id() + '-size-hint' : undefined"
                 [options]="c.list"
                 [placeholder]="text.none"
                 [value]="text$(values()[c.name])"
@@ -186,7 +188,7 @@ export function playgroundCode(
                 size="sm"
                 [attr.data-control]="c.name"
                 [aria-labelledby]="id() + '-' + c.name"
-                [aria-describedby]="c.options[0] === auto ? id() + '-size-hint' : undefined"
+                [aria-describedby]="values()[c.name] === auto ? id() + '-size-hint' : undefined"
                 [value]="values()[c.name] ?? null"
                 (valueChange)="pick(c, $event)"
               >
@@ -197,7 +199,8 @@ export function playgroundCode(
                 }
               </mimi-toggle-group>
             }
-            @if (c.options[0] === auto) {
+            <!-- La frase de «Auto», solo con «Auto» elegido (con lg, el código ya dice el tamaño). -->
+            @if (values()[c.name] === auto) {
               <span [id]="id() + '-size-hint'" class="text-[0.75rem] text-muted-foreground">{{
                 text.sizeHint
               }}</span>

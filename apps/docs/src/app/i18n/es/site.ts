@@ -64,6 +64,7 @@ export const SITE_TEXT_ES = {
       interactive: 'Interactiva',
       showValue: 'Mostrar el valor',
       range: 'Rango',
+      meter: 'Medidor',
       mimiTooltipSide: 'Lado',
       mimiTooltipAlign: 'Alineación',
       mimiTooltipSize: 'Tamaño',
