@@ -160,11 +160,23 @@ export interface MimiButtonTokens extends MimiControlTokens {
   pressScale?: string | number;
   fontWeight?: string | number;
   letterSpacing?: string;
+  /** Cuánto sube con el ratón encima (`--mimi-button-hover-lift`). Sin definir, nada; nunca con movimiento reducido. */
+  hoverLift?: string;
 }
 
 /** El color del marcador va en el CSS, con --mimi-input-placeholder (spec 6.2). */
 export interface MimiInputTokens extends MimiControlTokens {
   disabledOpacity?: string | number;
+  /**
+   * Efectos al enfocar un campo, para temas (todos los campos, `utils/field-styles.ts`). Sin
+   * definir, nada: Mimi se ve igual. `focusLine`: grosor de una línea abajo, una sombra interior
+   * que aparece con el foco (`focusLineColor`, por defecto el del anillo; no toca el fondo del
+   * campo). `focusLift`: cuánto sube (nunca con movimiento reducido). `focusShadow`: la sombra.
+   */
+  focusLine?: string;
+  focusLineColor?: string;
+  focusLift?: string;
+  focusShadow?: string;
 }
 
 export interface MimiCardTokens {

@@ -9,7 +9,7 @@ import { MimiDropdownMenuImports } from './dropdown-menu';
 @Component({
   imports: [MimiDropdownMenuImports, MimiContextMenuImports],
   template: `
-    <mimi-dropdown-menu [presentation]="presentation()" [(open)]="open">
+    <mimi-dropdown-menu [presentation]="presentation()" [sheetClass]="sheetClass()" [(open)]="open">
       <button data-test="trigger" mimiDropdownMenuTrigger>Acciones</button>
       <ng-template mimiDropdownMenuContent>
         <mimi-menu-item (selected)="picked.set('editar')">Editar</mimi-menu-item>
@@ -22,7 +22,7 @@ import { MimiDropdownMenuImports } from './dropdown-menu';
         </mimi-menu-sub>
       </ng-template>
     </mimi-dropdown-menu>
-    <mimi-context-menu aria-label="Archivo">
+    <mimi-context-menu aria-label="Archivo" [sheetClass]="sheetClass()">
       <div data-test="area" mimiContextMenuTrigger>Zona</div>
       <ng-template mimiContextMenuContent>
         <mimi-menu-item>Copiar</mimi-menu-item>
@@ -32,6 +32,7 @@ import { MimiDropdownMenuImports } from './dropdown-menu';
 })
 class Host {
   readonly presentation = signal<MimiOverlayPresentation>('auto');
+  readonly sheetClass = signal('');
   readonly open = signal(false);
   readonly picked = signal('');
 }
@@ -204,5 +205,48 @@ describe('Menús en la hoja (R.34)', () => {
     expect(sheet()?.dataset['side']).toBe('bottom');
     expect(sheet()!.querySelector('[data-slot="title"]')!.textContent?.trim()).toBe('Archivo');
     expect(sheet()!.querySelector('[role="menu"]')).not.toBeNull();
+  });
+
+  // 09/12/2026 (tanda de calidad, punto 6): como `panelClass` en Select, `sheetClass` gana a las
+  // clases de la hoja de borde a borde: con ella se vuelve a la hoja flotante.
+  const FLOATING =
+    '[--mimi-sheet-inset:0.5rem] rounded-b-[var(--mimi-radius-card)] border-x border-b pb-0';
+
+  const expectFloating = () => {
+    const classes = sheet()!.className.split(' ');
+    for (const c of FLOATING.split(' ')) expect(classes).toContain(c);
+    for (const c of ['[--mimi-sheet-inset:0px]', 'rounded-b-none', 'border-x-0', 'border-b-0']) {
+      expect(classes).not.toContain(c);
+    }
+    expect(classes).not.toContain('pb-[env(safe-area-inset-bottom)]');
+  };
+
+  it('Dropdown Menu: sheetClass vuelve a la hoja flotante (gana con cn)', async () => {
+    narrow = true;
+    const { host, el, settle } = await setup();
+    host.sheetClass.set(FLOATING);
+    el.querySelector<HTMLElement>('[data-test="trigger"]')!.click();
+    await settle();
+    expectFloating();
+  });
+
+  it('Context Menu: sheetClass vuelve a la hoja flotante (gana con cn)', async () => {
+    narrow = true;
+    const { host, el, settle } = await setup();
+    host.sheetClass.set(FLOATING);
+    el.querySelector<HTMLElement>('[data-test="area"]')!.dispatchEvent(
+      new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 10, clientY: 10 }),
+    );
+    await settle();
+    expectFloating();
+  });
+
+  it('sin sheetClass, la hoja sigue de borde a borde', async () => {
+    narrow = true;
+    const { el, settle } = await setup();
+    el.querySelector<HTMLElement>('[data-test="trigger"]')!.click();
+    await settle();
+    expect(sheet()!.className).toContain('[--mimi-sheet-inset:0px]');
+    expect(sheet()!.className).toContain('rounded-b-none');
   });
 });

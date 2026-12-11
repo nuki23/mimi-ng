@@ -70,6 +70,11 @@ export interface MimiCommandItem<T = unknown> {
   tone?: MimiCommandTone;
   /** Se ve pero no se puede ejecutar. */
   disabled?: boolean;
+  /**
+   * El comando de la página o del paso en que estás: lleva `aria-current` (`'page'`, `'step'`,
+   * `'location'`, o `true`) y una marca visible a la derecha. Opcional.
+   */
+  current?: boolean | 'page' | 'step' | 'location';
   /** Datos propios, para `(run)`. */
   data?: T;
 }
@@ -154,6 +159,7 @@ let nextId = 0;
 
 const ICON = {
   viewBox: '0 0 24 24',
+  check: 'M20 6 9 17l-5-5',
   search: ['m21 21-4.34-4.34', 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z'],
   searchX: [
     'm13.5 8.5-5 5',
@@ -224,6 +230,7 @@ const toOption = (item: MimiCommandItem): MimiListOption<MimiCommandItem> => ({
   label: item.label,
   value: item,
   disabled: item.disabled,
+  current: item.current,
 });
 
 /**
@@ -231,9 +238,11 @@ const toOption = (item: MimiCommandItem): MimiListOption<MimiCommandItem> => ({
  *
  * - `items`: comandos sueltos o en grupos (`{ label, items }`).
  * - `run`: el comando que se ejecutó (Enter o clic).
+ * - `escape`: Escape con el campo vacío (para cerrar lo que la contenga).
  * - `<ng-template mimiCommandIcon let-item>`: el ícono de cada comando.
  *
- * Dentro de la página, Escape vacía lo escrito; en `mimi-command-dialog`, cierra.
+ * Dentro de la página, Escape vacía lo escrito y, vacío, emite `escape`; en
+ * `mimi-command-dialog`, cierra.
  */
 @Component({
   selector: 'mimi-command',
@@ -334,6 +343,22 @@ const toOption = (item: MimiCommandItem): MimiListOption<MimiCommandItem> => ({
         </span>
       }
       <mimi-highlight class="flex-1" [text]="option.label" [query]="query" />
+      @if (option.value.current) {
+        <!-- La marca de la página actual; el lector oye aria-current, en la opción. -->
+        <svg
+          aria-hidden="true"
+          data-slot="current"
+          class="size-4 shrink-0 text-primary"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          [attr.viewBox]="icon.viewBox"
+        >
+          <path [attr.d]="icon.check" />
+        </svg>
+      }
       @if (option.value.shortcut?.length) {
         <span aria-hidden="true" data-slot="shortcut" class="flex shrink-0 gap-[3px]">
           @for (key of option.value.shortcut; track $index) {
@@ -363,6 +388,12 @@ export class MimiCommand<T = unknown> {
 
   /** Se ejecutó un comando (Enter o clic). */
   readonly run = output<MimiCommandItem<T>>();
+  /**
+   * Escape con el campo vacío, en la página (no en `mimi-command-dialog`, que se cierra). Con
+   * texto, Escape lo borra y no emite. Sirve para cerrar lo que contenga la paleta (una hoja, un
+   * popover): Command no deja pasar Escape hacia arriba.
+   */
+  readonly escape = output<void>();
 
   private readonly ownIcon = contentChild(MimiCommandIcon);
   protected readonly iconTemplate = computed(
@@ -457,6 +488,10 @@ export class MimiCommand<T = unknown> {
       event.preventDefault();
       this.query.set('');
       this.list()?.gotoFirst();
+    } else if (event.key === 'Escape') {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      this.escape.emit();
     }
   }
 }

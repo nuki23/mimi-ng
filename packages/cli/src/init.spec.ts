@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { SchematicTestRunner, type UnitTestTree } from '@angular-devkit/schematics/testing';
 import { describe, expect, it } from 'vitest';
 import registryJson from './registry.json';
+import { COLD_START_TIMEOUT } from './testing/harness';
 
 /**
  * Pruebas de init y ng-add con SchematicTestRunner, sobre workspaces creados en memoria con
@@ -79,57 +80,64 @@ const nodeTasks = (runner: SchematicTestRunner) =>
   runner.tasks.filter((task) => task.name === 'node-package').length;
 
 describe('init', () => {
-  it('proyecto limpio: archivos, CSS, alias, dependencias y mimi.json', async () => {
-    const { runner, run } = harness();
-    const workspace = await createWorkspace(runner);
-    const tree = await run({}, workspace);
+  // La primera del archivo: paga el arranque en frío del worker (M.32), como en ui, blocks y pages.
+  it(
+    'proyecto limpio: archivos, CSS, alias, dependencias y mimi.json',
+    { timeout: COLD_START_TIMEOUT },
+    async () => {
+      const { runner, run } = harness();
+      const workspace = await createWorkspace(runner);
+      const tree = await run({}, workspace);
 
-    // Tema y utilidades, idénticos a ui-core. Sin field-state ni índice de utils.
-    for (const file of BASE_FILES) {
-      expect(tree.readContent(`/${UI}/${file}`), file).toBe(
-        readFileSync(join(uiCoreLib, file), 'utf8'),
+      // Tema y utilidades, idénticos a ui-core. Sin field-state ni índice de utils.
+      for (const file of BASE_FILES) {
+        expect(tree.readContent(`/${UI}/${file}`), file).toBe(
+          readFileSync(join(uiCoreLib, file), 'utf8'),
+        );
+      }
+      expect(tree.exists(`/${UI}/utils/field-state.ts`)).toBe(false);
+      expect(tree.exists(`/${UI}/utils/index.ts`)).toBe(false);
+
+      // El tema se importa justo después de Tailwind; .mimi/ (en la raíz) no se escanea.
+      const css = tree.readContent(STYLES);
+      expect(css).toMatch(
+        /@import 'tailwindcss';\r?\n@import "\.\/app\/components\/ui\/theme\/theme-base\.css";\r?\n@source not "\.\.\/\.\.\/\.\.\/\.mimi";/,
       );
-    }
-    expect(tree.exists(`/${UI}/utils/field-state.ts`)).toBe(false);
-    expect(tree.exists(`/${UI}/utils/index.ts`)).toBe(false);
+      expect(css.match(/@source/g)).toHaveLength(1);
 
-    // El tema se importa justo después de Tailwind; .mimi/ (en la raíz) no se escanea.
-    const css = tree.readContent(STYLES);
-    expect(css).toMatch(
-      /@import 'tailwindcss';\r?\n@import "\.\/app\/components\/ui\/theme\/theme-base\.css";\r?\n@source not "\.\.\/\.\.\/\.\.\/\.mimi";/,
-    );
-    expect(css.match(/@source/g)).toHaveLength(1);
+      // Alias en tsconfig.json, conservando los comentarios de Angular.
+      const tsconfig = tree.readContent('/tsconfig.json');
+      expect(tsconfig.startsWith('/* To learn more about Typescript configuration file')).toBe(
+        true,
+      );
+      expect(tsconfig).toContain('"@/components/ui/*": [');
+      expect(tsconfig).toContain(`"./${UI}/*"`);
 
-    // Alias en tsconfig.json, conservando los comentarios de Angular.
-    const tsconfig = tree.readContent('/tsconfig.json');
-    expect(tsconfig.startsWith('/* To learn more about Typescript configuration file')).toBe(true);
-    expect(tsconfig).toContain('"@/components/ui/*": [');
-    expect(tsconfig).toContain(`"./${UI}/*"`);
+      // Dependencias con las versiones del registro; sin íconos por defecto.
+      const pkg = json(tree, '/package.json');
+      for (const name of ['clsx', 'tailwind-merge', 'class-variance-authority']) {
+        expect(pkg.dependencies[name], name).toBe(version(name));
+      }
+      expect(pkg.dependencies['@lucide/angular']).toBeUndefined();
+      // Una sola instalación agendada (runner.tasks guarda las de la última ejecución).
+      expect(nodeTasks(runner)).toBe(1);
 
-    // Dependencias con las versiones del registro; sin íconos por defecto.
-    const pkg = json(tree, '/package.json');
-    for (const name of ['clsx', 'tailwind-merge', 'class-variance-authority']) {
-      expect(pkg.dependencies[name], name).toBe(version(name));
-    }
-    expect(pkg.dependencies['@lucide/angular']).toBeUndefined();
-    // Una sola instalación agendada (runner.tasks guarda las de la última ejecución).
-    expect(nodeTasks(runner)).toBe(1);
-
-    expect(json(tree, '/mimi.json')).toEqual({
-      style: 'mimi',
-      tailwind: { css: 'projects/app/src/styles.css' },
-      aliases: {
-        components: UI,
-        utils: `${UI}/utils`,
-        theme: 'projects/app/src/app/mimi.preset.ts',
-        // Desde la 0.4.0: la hermana de components/ (B.1-a).
-        blocks: 'projects/app/src/app/blocks',
-        // Desde la B.11: las páginas, también hermana de components/.
-        pages: 'projects/app/src/app/pages',
-      },
-      components: {},
-    });
-  });
+      expect(json(tree, '/mimi.json')).toEqual({
+        style: 'mimi',
+        tailwind: { css: 'projects/app/src/styles.css' },
+        aliases: {
+          components: UI,
+          utils: `${UI}/utils`,
+          theme: 'projects/app/src/app/mimi.preset.ts',
+          // Desde la 0.4.0: la hermana de components/ (B.1-a).
+          blocks: 'projects/app/src/app/blocks',
+          // Desde la B.11: las páginas, también hermana de components/.
+          pages: 'projects/app/src/app/pages',
+        },
+        components: {},
+      });
+    },
+  );
 
   it('muestra los siguientes pasos', async () => {
     const { runner, run, logs } = harness();

@@ -224,11 +224,15 @@ describe('Controles de «Uso» (D-3)', () => {
       expect(items[3].getAttribute('aria-checked')).toBe('true');
       expect(demo.getAttribute('data-size')).toBe('lg');
       expect(code()).toContain('<button mimiBtn size="lg">Guardar</button>');
+      // La frase de «Auto» solo con «Auto» (09/12/2026): con lg, ni la frase ni la referencia.
+      expect(el.querySelector('[id$="-size-hint"]')).toBeNull();
+      expect(group.hasAttribute('aria-describedby')).toBe(false);
 
-      // De vuelta a «Auto»: el código vuelve a no llevar `size`.
+      // De vuelta a «Auto»: el código vuelve a no llevar `size`, y vuelve la frase.
       items[0].click();
       await TestBed.inject(ApplicationRef).whenStable();
       expect(code()).not.toContain('size=');
+      expect(el.querySelector('[id$="-size-hint"]')?.textContent).toContain('Hereda');
     });
 
     it('«Desactivado» desactiva la demo de Number Input y la de Password', async () => {

@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { MimiBadge } from '@/components/ui/badge';
 import { MimiButton } from '@/components/ui/button';
 import { MimiCardImports } from '@/components/ui/card';
@@ -8,6 +18,7 @@ import { MimiSwitch } from '@/components/ui/switch';
 import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
 import { CodeBlock } from '../../../code/code-block';
 import { CopyButton } from '../../../code/copy-button';
+import { ThemeService } from '../../../core/theme.service';
 import { THEME_EDITOR } from './theme-editor';
 
 /** «Personalizar»: el color principal, el radio y la densidad. */
@@ -21,20 +32,57 @@ import { THEME_EDITOR } from './theme-editor';
       <div class="flex flex-wrap items-center gap-3">
         <!-- A su ancho natural, con scroll lateral si no cabe (a 390 px las cinco columnas iguales
              del Toggle Group se pisaban). -->
-        <div class="max-w-full overflow-x-auto" data-slot="primary-scroll">
-          <mimi-toggle-group class="w-max" aria-labelledby="theme-primary" [(value)]="t.primary">
-            @for (swatch of t.swatches; track swatch.value) {
-              <button [mimiToggleGroupItem]="swatch.value">
-                <span
-                  aria-hidden="true"
-                  class="size-3 shrink-0 rounded-full border"
-                  [class.bg-foreground]="swatch.value === 'base'"
-                  [style.background]="swatch.value === 'base' ? null : swatch.value"
-                ></span>
-                {{ swatch.label }}
-              </button>
-            }
-          </mimi-toggle-group>
+        <!-- Una sombra en el borde (con el color del texto del tema, muy suave) avisa que hay más
+             colores de ese lado; no tapa clics ni se anuncia (09/12/2026). El degradado va en
+             style y no en una clase: es solo de esta página y así no pesa en el CSS global. En
+             oscuro, más opaca (el texto claro al 18 % sobre el fondo oscuro casi no se veía). -->
+        <div class="relative max-w-full" [style.--mimi-docs-edge]="edgeMix()">
+          <span
+            aria-hidden="true"
+            data-slot="primary-more-start"
+            class="pointer-events-none absolute inset-y-0 left-0 z-10 w-4"
+            style="
+              background: linear-gradient(
+                to right,
+                color-mix(in oklab, var(--mimi-foreground) var(--mimi-docs-edge, 18%), transparent),
+                transparent
+              );
+            "
+            [class.hidden]="!more().start"
+          ></span>
+          <span
+            aria-hidden="true"
+            data-slot="primary-more-end"
+            class="pointer-events-none absolute inset-y-0 right-0 z-10 w-4"
+            style="
+              background: linear-gradient(
+                to left,
+                color-mix(in oklab, var(--mimi-foreground) var(--mimi-docs-edge, 18%), transparent),
+                transparent
+              );
+            "
+            [class.hidden]="!more().end"
+          ></span>
+          <div
+            #scroller
+            class="max-w-full overflow-x-auto"
+            data-slot="primary-scroll"
+            (scroll)="measure()"
+          >
+            <mimi-toggle-group class="w-max" aria-labelledby="theme-primary" [(value)]="t.primary">
+              @for (swatch of t.swatches; track swatch.value) {
+                <button [mimiToggleGroupItem]="swatch.value">
+                  <span
+                    aria-hidden="true"
+                    class="size-3 shrink-0 rounded-full border"
+                    [class.bg-foreground]="swatch.value === 'base'"
+                    [style.background]="swatch.value === 'base' ? null : swatch.value"
+                  ></span>
+                  {{ swatch.label }}
+                </button>
+              }
+            </mimi-toggle-group>
+          </div>
         </div>
         <label class="inline-flex items-center gap-2 text-[0.875rem]">
           <input
@@ -71,6 +119,34 @@ import { THEME_EDITOR } from './theme-editor';
 })
 export class ThemeCustomize {
   protected readonly editor = inject(THEME_EDITOR);
+  private readonly site = inject(ThemeService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly scroller = viewChild.required<ElementRef<HTMLElement>>('scroller');
+  /** La opacidad de la sombra del borde: en oscuro, más (10/12/2026). */
+  protected readonly edgeMix = computed(() => (this.site.isDark() ? '30%' : '18%'));
+  /** De qué lado hay más colores fuera de la vista. */
+  protected readonly more = signal({ start: false, end: false });
+
+  constructor() {
+    // Al pintar y cada vez que cambia el ancho (girar el teléfono, cambiar el tema).
+    afterNextRender(() => {
+      const el = this.scroller().nativeElement;
+      this.measure();
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(() => this.measure());
+      observer.observe(el);
+      if (el.firstElementChild) observer.observe(el.firstElementChild);
+      this.destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
+
+  protected measure(): void {
+    const el = this.scroller().nativeElement;
+    const start = el.scrollLeft > 1;
+    const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+    const now = this.more();
+    if (now.start !== start || now.end !== end) this.more.set({ start, end });
+  }
 }
 
 /** «Vista previa»: componentes reales con el tema elegido, en claro u oscuro. */

@@ -41,7 +41,7 @@ const BOX_CLASSES = cn(
 );
 
 const INPUT_CLASSES =
-  'h-7 min-w-[var(--mimi-tags-input-input-min-width,120px)] flex-1 border-0 bg-transparent px-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
+  'h-7 min-w-[var(--mimi-tags-input-input-min-width,120px)] flex-1 border-0 bg-transparent px-1 text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
 
 /** Por defecto, solo quita los espacios de los lados. */
 const trim = (tag: string): string => tag.trim();

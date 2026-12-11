@@ -1,0 +1,103 @@
+# La CLI en proyectos limpios (5.12, decidida por el usuario el 07/12/2026). Empaqueta la CLI del
+# commit (`pnpm pack`, lo mismo que se publica), crea un proyecto con `ng new` de cada versión de
+# Angular soportada y con cada gestor de paquetes, y en él: `ng add` del paquete, `ng g mimi` de
+# varios componentes, una página que los usa, `ng build` en verde y que el CSS traiga las
+# utilidades de Tailwind (docs/proceso/release.md, «Prueba con el paquete real»).
+#
+# Versiones de Angular: la política de la 5.13 (aceptada el 02/12/2026) es probar la mayor actual
+# (hoy, 22). `next` corre solo para avisar: no bloquea (continue-on-error) y sirve para ver venir
+# la mayor siguiente. Al adoptar una mayor nueva, se agrega a la matriz.
+#
+# Sin secretos ni permisos de escritura, como ci.yml: solo lee el repo. No cambia ci.yml.
+# Corre en los PR, en main, en las ramas auto/… (para verla antes del PR) y una vez por semana
+# (una versión de parche de Angular o de Tailwind también puede romper un proyecto limpio).
+name: CLI en proyectos limpios
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'auto/**']
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cli-clean-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NG_CLI_ANALYTICS: 'false'
+  CI: 'true'
+
+jobs:
+  clean:
+    name: ng ${{ matrix.angular }} · ${{ matrix.pm }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    continue-on-error: ${{ matrix.angular == 'next' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        angular: ['22']
+        pm: [npm, pnpm, yarn]
+        include:
+          - angular: next
+            pm: npm
+    steps:
+      # Sin dejar el token en .git/config: después corren paquetes de terceros (`npx @angular/cli`).
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Empaquetar la CLI
+        run: |
+          pnpm build:cli
+          mkdir -p "$RUNNER_TEMP/pack"
+          (cd packages/cli && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
+          tgz=$(ls "$RUNNER_TEMP"/pack/*.tgz)
+          echo "TGZ=$tgz" >> "$GITHUB_ENV"
+          echo "Paquete: $tgz"
+      # El yarn clásico que trae la imagen del runner, fuera del repo: dentro, corepack lee el
+      # «packageManager» (pnpm) del package.json raíz y se niega (primera corrida, 10/12/2026).
+      - name: Yarn (clásico, el de la imagen)
+        if: matrix.pm == 'yarn'
+        working-directory: ${{ runner.temp }}
+        run: yarn --version
+      - name: ng new
+        working-directory: ${{ runner.temp }}
+        run: >
+          npx -y @angular/cli@${{ matrix.angular }} new app --style=tailwind --skip-git --defaults
+          --ssr=false --ai-config=none --package-manager=${{ matrix.pm }}
+      # En CI, pnpm instala con frozen-lockfile y `ng add` agrega dependencias: sin esto, pnpm
+      # falla con ERR_PNPM_OUTDATED_LOCKFILE (primera corrida, 10/12/2026). En la máquina del
+      # usuario no pasa. pnpm 12 ya no lee npm_config_*; npm y yarn ignoran la variable.
+      - name: ng add (el paquete del commit)
+        working-directory: ${{ runner.temp }}/app
+        env:
+          pnpm_config_frozen_lockfile: 'false'
+        run: npx ng add "$TGZ" --skip-confirmation
+      - name: ng g mimi
+        working-directory: ${{ runner.temp }}/app
+        env:
+          pnpm_config_frozen_lockfile: 'false'
+        run: npx ng g mimi button input select dropdown-menu context-menu
+      - name: Una página que los usa
+        run: cp .github/cli-clean/app.ts "$RUNNER_TEMP/app/src/app/app.ts"
+      - name: ng build
+        working-directory: ${{ runner.temp }}/app
+        run: npx ng build
+      - name: El CSS trae el tema y las utilidades de Tailwind
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          css=$(ls dist/app/browser/*.css)
+          grep -q -- '--mimi-primary' $css || { echo "::error::El CSS no trae el tema"; exit 1; }
+          grep -q 'border-dashed' $css || { echo "::error::El CSS no trae las utilidades"; exit 1; }
+          echo "CSS: $(wc -c < $css) bytes"

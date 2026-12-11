@@ -326,6 +326,11 @@ export const INSTALLATION_ES: GuidePage = {
               kind: 'text',
               text: 'Desde pnpm 11, `minimumReleaseAge` vale 1440 minutos por defecto: pnpm espera 24 horas antes de instalar una versión recién publicada. Si `minimumReleaseAgeStrict` no está configurado, pnpm instala de todos modos una versión que no cumple esa espera, para que la instalación no falle. Más detalles en la [documentación de pnpm](https://pnpm.io/settings/dependency-resolution#minimumreleaseage).',
             },
+            { kind: 'subtitle', id: 'pnpm-ci', title: 'En CI' },
+            {
+              kind: 'text',
+              text: '`ng add @mimi-ng/cli` se ejecuta en tu máquina: agrega dependencias y actualiza el lockfile, que subes al repositorio con lo demás. En CI no se ejecuta `ng add`. pnpm instala allí con `frozen-lockfile`, y si el lockfile no trae las dependencias que agregó Mimi, falla con `ERR_PNPM_OUTDATED_LOCKFILE`.',
+            },
           ],
         },
         {

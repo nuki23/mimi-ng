@@ -301,6 +301,13 @@
   --mimi-button-px-s: var(--mimi-button-px, var(--mimi-size-px));
   --mimi-input-h: var(--mimi-input-height, var(--mimi-size-height));
   --mimi-input-text: var(--mimi-input-font-size, var(--mimi-size-text));
+  /*
+   * La letra de Textarea y de los campos con disparador, de Badge y de Toggle Group. Solo
+   * `sm` la baja; en `md` y `lg`, `initial` deja el respaldo de cada componente (el de siempre).
+   */
+  --mimi-field-text: initial;
+  --mimi-badge-text: initial;
+  --mimi-toggle-group-text: initial;
   --mimi-avatar-s: var(--mimi-avatar-size, 2.5rem);
   --mimi-avatar-text: 0.875rem;
   --mimi-switch-w: var(--mimi-switch-width, 2.25rem);
@@ -384,6 +391,9 @@
   --mimi-button-px-s: var(--mimi-size-px);
   --mimi-input-h: var(--mimi-input-height-sm, var(--mimi-size-height));
   --mimi-input-text: var(--mimi-size-text);
+  --mimi-field-text: var(--mimi-size-text);
+  --mimi-badge-text: 0.6875rem;
+  --mimi-toggle-group-text: 0.78125rem;
   --mimi-avatar-s: var(--mimi-avatar-size-sm, 2rem);
   --mimi-avatar-text: 0.75rem;
   --mimi-switch-w: 2rem;
@@ -461,6 +471,9 @@
   --mimi-button-px-s: var(--mimi-size-px);
   --mimi-input-h: var(--mimi-input-height-lg, var(--mimi-size-height));
   --mimi-input-text: var(--mimi-size-text);
+  --mimi-field-text: initial;
+  --mimi-badge-text: initial;
+  --mimi-toggle-group-text: initial;
   --mimi-avatar-s: var(--mimi-avatar-size-lg, 3.5rem);
   --mimi-avatar-text: 1.125rem;
   --mimi-switch-w: 2.75rem;

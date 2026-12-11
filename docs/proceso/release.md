@@ -62,7 +62,10 @@ En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.9.2`) y `X.Y.W` la ante
 
 Datos de `wrangler.jsonc` (raíz del repositorio): el Worker se llama `mimi-ng-docs`, sirve solo archivos estáticos de `./dist/docs/browser` (la salida de `pnpm build:docs`), en modo SPA (`not_found_handling: "single-page-application"`), y solo en el dominio propio, ng.mimiworks.dev (`workers_dev: false`, `preview_urls: false`). Wrangler 4 se usa con `npx`, sin instalarlo como dependencia (spec 2).
 
-1. Compilar y desplegar:
+El Worker `mimi-ng-docs` está conectado a `nuki23/mimi-ng` con Workers Builds (confirmado por el usuario el 09/12/2026): **cada push a `main` despliega el sitio solo**, también la fusión del PR de la versión. No hay que ejecutar nada.
+
+1. Después de fusionar, comprobar en Cloudflare (Workers & Pages → `mimi-ng-docs`) que el último despliegue es el del commit de la versión y que terminó bien.
+2. **Solo como respaldo, si Workers Builds falla:** compilar y desplegar a mano.
 
    ```sh
    pnpm build:docs
@@ -75,7 +78,6 @@ Datos de `wrangler.jsonc` (raíz del repositorio): el Worker se llama `mimi-ng-d
    npx wrangler@4 login
    ```
 
-2. PENDIENTE: el usuario comprueba en Cloudflare, Settings → Builds, si hay un repositorio conectado; si lo hay, cada push a main publica el sitio. (La spec 10, «Despliegue», habla de Workers Builds desde GitHub.) Si es así, el `npx wrangler@4 deploy` manual no hace falta; cuando el usuario confirme el dato, se corrige este paso.
 3. Comprobar el sitio en el navegador con **Ctrl+F5** (recarga sin caché): la versión nueva en la landing y en la página de Instalación, y una página de un componente nuevo. `index.html` no tiene caché larga, pero el navegador puede mostrar la versión anterior hasta recargar.
 
 ## Probar desde npm

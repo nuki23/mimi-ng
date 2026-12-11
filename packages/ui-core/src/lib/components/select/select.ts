@@ -219,7 +219,7 @@ const OPTION_CLASSES = cn(
 );
 
 const TRIGGER_CLASSES = cn(
-  'group/select relative flex w-full min-w-0 items-center gap-2 pr-2.5 pl-3 font-sans text-sm text-foreground mimi-transition',
+  'group/select relative flex w-full min-w-0 items-center gap-2 pr-2.5 pl-3 font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
   'h-[var(--mimi-select-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))]',
   // Borde, hover, foco (solo con el teclado: `data-focus-visible`, origen del FocusMonitor),
   // clic (se hunde y crece el halo), error, deshabilitado y solo lectura: los de todos los campos
@@ -921,10 +921,39 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
     }
     this.state.set('open');
     // En la hoja, la abre y la cierra `mimiSheet`; el foco va adentro y vuelve solo (cdk).
-    if (this.mode() !== 'popover') return;
+    if (this.mode() !== 'popover') {
+      this.centerSelected();
+      return;
+    }
     this.rendered.set(true);
     // Safari no enfoca un botón al hacer clic: sin foco no habría teclado.
     if (!this.search()) this.refocus({ preventScroll: true });
+  }
+
+  /**
+   * En la hoja, la opción elegida queda en el centro de la lista al abrir (no solo a la vista):
+   * se ve lo que hay arriba y abajo de ella. La hoja se pinta fuera de esta vista y en uno o dos
+   * cuadros, así que se espera a que la opción exista (hasta 10 cuadros). Solo desplaza la lista,
+   * nunca la página (sin `scrollIntoView`). Cerca del final, la lista se queda al final.
+   */
+  private centerSelected(): void {
+    const key = this.selectedKey();
+    const win = this.document.defaultView;
+    if (key === null || !win) return;
+    let frames = 0;
+    const step = () => {
+      const option = this.document.getElementById(`${this.listId}-${key}`);
+      const list = option?.closest<HTMLElement>('[role="listbox"]');
+      if (!option || !list || !list.clientHeight) {
+        if (++frames < 10 && this.sheetOpen()) win.requestAnimationFrame(step);
+        return;
+      }
+      const box = list.getBoundingClientRect();
+      const item = option.getBoundingClientRect();
+      const center = box.top + list.clientTop + list.clientHeight / 2;
+      list.scrollTop += item.top + item.height / 2 - center;
+    };
+    win.requestAnimationFrame(step);
   }
 
   private hide(): void {

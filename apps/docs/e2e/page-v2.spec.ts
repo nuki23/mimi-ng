@@ -119,9 +119,11 @@ test('teléfono: «Componentes · Button» abre la lista, navega y marca la pág
   await expect(filter).toBeFocused();
   await expect(filter).toHaveAttribute('placeholder', 'Filtrar…');
   expect((await sheet.boundingBox())!.width).toBeCloseTo(page.viewportSize()!.width, 0);
-  // La página actual, marcada («Actual») y a la vista.
-  const current = sheet.getByRole('option', { name: 'Button' });
-  await expect(current.locator('[data-slot="shortcut"]')).toHaveText('Actual');
+  // La página actual, marcada (aria-current y su marca, M.36) y a la vista; solo ella.
+  const current = sheet.getByRole('option', { name: 'Button', exact: true });
+  await expect(current).toHaveAttribute('aria-current', 'page');
+  await expect(current.locator('[data-slot="current"]')).toBeVisible();
+  await expect(sheet.locator('[role="option"][aria-current]')).toHaveCount(1);
   await expect(current).toBeInViewport();
   // Cada opción, área táctil de 44 px como mínimo.
   expect((await current.boundingBox())!.height).toBeGreaterThanOrEqual(44);
@@ -160,9 +162,10 @@ test('teléfono: el desplegable en una guía marca la página y pasa axe (claro 
     await openDoc(page, '/docs/installation', scheme);
     await page.locator('[data-slot="section-menu"]').click();
     const sheet = page.locator('mimi-sheet-frame[data-state="open"]');
-    await expect(
-      sheet.getByRole('option', { name: 'Instalación' }).locator('[data-slot="shortcut"]'),
-    ).toHaveText('Actual');
+    await expect(sheet.getByRole('option', { name: 'Instalación' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
     await sheet.evaluate((el) =>
       Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
     );

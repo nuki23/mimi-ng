@@ -625,7 +625,7 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
 
 /** El disparador: la caja de Input con la muestra y el valor. */
 const TRIGGER_CLASSES = cn(
-  'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-3 text-left font-mono text-sm text-foreground',
+  'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-3 text-left font-mono text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground',
   'rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))]',
   // Los estados de todos los campos (utils/field-styles), como el disparador de Date Picker.
   fieldTriggerStyles,

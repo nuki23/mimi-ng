@@ -18,7 +18,7 @@ export const mimiTextareaVariants = cva([
   'min-h-[var(--mimi-textarea-min-height,var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem))))]',
   'px-[var(--mimi-input-px,0.75rem)]',
   'py-[var(--mimi-textarea-py,calc((var(--mimi-textarea-min-height,var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem))))_-_var(--mimi-textarea-line-height,1.25rem)_-_2*var(--mimi-input-border-width,var(--mimi-border-width,1px)))/2))]',
-  'font-sans text-[length:var(--mimi-input-font-size,0.875rem)] leading-[var(--mimi-textarea-line-height,1.25rem)] text-[color:var(--mimi-input-fg,var(--mimi-foreground))]',
+  'font-sans text-[length:var(--mimi-input-font-size,var(--mimi-field-text,0.875rem))] leading-[var(--mimi-textarea-line-height,1.25rem)] text-[color:var(--mimi-input-fg,var(--mimi-foreground))]',
   'resize-y mimi-transition disabled:resize-none',
   'placeholder:text-[color:var(--mimi-input-placeholder,var(--mimi-muted-foreground))]',
   // Hover, clic y solo lectura como Input (utils/field-styles).
