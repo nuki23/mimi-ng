@@ -129,7 +129,11 @@ describe('Plantilla de las guías (guide-page)', () => {
           );
           // Las tablas: encabezados de columna y de fila, y una región con nombre que se desplaza,
           // con el anillo de foco del tema (revisión de accesibilidad de la puerta, M1).
-          for (const region of Array.from(el.querySelectorAll<HTMLElement>('[role="region"]'))) {
+          // (Solo las de las tablas: los bloques de código también son regiones con nombre.)
+          const tables = Array.from(el.querySelectorAll<HTMLElement>('[role="region"]')).filter(
+            (region) => region.querySelector('table'),
+          );
+          for (const region of tables) {
             expect(region.getAttribute('aria-label')).toBeTruthy();
             expect(region.className).toContain('focus-visible:outline-ring');
             expect(region.querySelectorAll('thead th[scope="col"]').length).toBeGreaterThan(0);

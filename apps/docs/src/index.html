@@ -23,7 +23,8 @@
         var size = 'sm';
         var path = location.pathname;
         var en = path === '/en' || path.indexOf('/en/') === 0;
-        html.lang = en ? 'en' : 'es';
+        // Las vistas previas de los Blocks están en inglés en los dos idiomas.
+        html.lang = en || path.indexOf('/preview/') === 0 ? 'en' : 'es';
         try {
           if (
             !en &&

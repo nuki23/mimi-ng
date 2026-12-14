@@ -93,6 +93,19 @@ test('/en/llms.txt y /en/llms-full.txt: el índice en inglés, con enlaces a /en
   expect(text).toContain('(https://ng.mimiworks.dev/en/docs/components/button.md)');
   const md = await request.get('/en/docs/components/button.md');
   expect(md.ok()).toBe(true);
+  expect(md.headers()['content-type']).toMatch(/^text\/markdown/);
   expect(await md.text()).toContain('## Installation');
-  expect((await request.get('/en/llms-full.txt')).ok()).toBe(true);
+  // El servidor devuelve index.html (200) para lo que no existe: se mira el contenido.
+  const full = await (await request.get('/en/llms-full.txt')).text();
+  expect(full.startsWith('# Mimi')).toBe(true);
+  expect(full).toContain('## Installation');
+});
+
+test('/llms.txt y /llms-full.txt en español (1.0-18)', async ({ request }) => {
+  const index = await (await request.get('/llms.txt')).text();
+  expect(index.startsWith('# Mimi')).toBe(true);
+  expect(index).toContain('(https://ng.mimiworks.dev/docs/components/button.md)');
+  const full = await (await request.get('/llms-full.txt')).text();
+  expect(full.startsWith('# Mimi')).toBe(true);
+  expect(full).toContain('## Instalación');
 });

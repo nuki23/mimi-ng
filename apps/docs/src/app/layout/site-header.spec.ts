@@ -84,7 +84,9 @@ describe('cabecera del sitio (diseño nuevo, 08/12/2026; D11)', () => {
       ['English', 'false'],
     ]);
     expect(items()[1].getAttribute('aria-disabled')).not.toBe('true');
-    expect(items()[1].querySelector('[lang="en"]')).not.toBeNull();
+    // El idioma de cada opción, en el elemento con el rol (o un antepasado): es el que lee el
+    // lector de pantalla al enfocarla (revisión de accesibilidad M-1).
+    expect(items().map((i) => i.closest('[lang]')?.getAttribute('lang'))).toEqual(['es', 'en']);
     items()[1].click();
     await fixture.whenStable();
     expect(switchTo).toHaveBeenCalledWith('en');

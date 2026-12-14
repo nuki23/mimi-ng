@@ -218,9 +218,8 @@ export class Dashboard01Menu {
  * dashboard-01 (Block de Mimi): la pantalla de inicio de una aplicación. En escritorio, un menú
  * lateral; en el teléfono, el menú se abre en un Sheet desde la izquierda. Cabecera con saludo y
  * «New customer», cuatro métricas (Card), los ingresos por mes, los clientes recientes (Table) y
- * la actividad reciente. Los números son fijos y la actividad es una lista escrita aquí
- * (decidido por el usuario el 07/11/2026): cuando existan Number Ticker y Timeline, puedes
- * cambiarlos.
+ * la actividad reciente. Los números son fijos y la actividad es una lista escrita aquí: cuando
+ * existan Number Ticker y Timeline, puedes cambiarlos.
  *
  * Es una página: `ng g mimi dashboard-01` la genera en tu carpeta de páginas (`aliases.pages` de
  * mimi.json; por defecto, `src/app/pages/dashboard/`, u otro nombre con `--name`) junto con su

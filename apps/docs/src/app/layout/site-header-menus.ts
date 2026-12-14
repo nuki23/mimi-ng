@@ -59,9 +59,10 @@ const THEMES = [{ id: 'mimi', name: 'Mimi' }] as const;
           [aria-label]="t.language"
         >
           @for (option of languages; track option.locale) {
-            <mimi-menu-radio-item [value]="option.locale" [textValue]="option.name"
-              ><span [attr.lang]="option.locale">{{ option.name }}</span></mimi-menu-radio-item
-            >
+            <!-- lang en la opción misma: es lo que lee el lector de pantalla al enfocarla. -->
+            <mimi-menu-radio-item [value]="option.locale" [attr.lang]="option.locale">{{
+              option.name
+            }}</mimi-menu-radio-item>
           }
         </mimi-menu-radio-group>
       </ng-template>

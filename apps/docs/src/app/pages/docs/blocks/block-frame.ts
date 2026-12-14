@@ -69,7 +69,7 @@ export const MOBILE_WIDTH = 375;
         [class.w-full]="width() !== 'mobile'"
         [style.width.px]="width() === 'mobile' ? mobileWidth : null"
         [src]="src()"
-        [title]="'Vista previa de ' + name()"
+        [title]="t.preview(name())"
         (load)="applyMode()"
       ></iframe>
     </div>

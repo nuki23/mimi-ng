@@ -23,10 +23,11 @@ export const routes: Routes = [
     loadChildren: () => import('./pages/docs/docs.routes').then((m) => m.DOCS_ROUTES),
   },
   // Vista previa de un Block a pantalla completa, sin el shell (App lo oculta): la carga el
-  // iframe de la página del Block (B.1-g).
+  // iframe de la página del Block (B.1-g). En inglés en los dos idiomas: los Blocks están en
+  // inglés (el título y `<html lang="en">`, revisión de accesibilidad de la 1.0-22).
   {
     path: 'preview/blocks/:name',
-    title: byLocale('Vista previa de un Block · Mimi', 'Block preview · Mimi'),
+    title: 'Block preview · Mimi',
     loadComponent: () => import('./preview/block-preview-page').then((m) => m.BlockPreviewPage),
   },
   // Uso interno, solo en desarrollo: no aparecen en el menú (dev/dev.routes.ts).

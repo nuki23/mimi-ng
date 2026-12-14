@@ -11,8 +11,10 @@
       {{ prompt }}
     </span>
   }
+  <!-- Una región con nombre: un pre con aria-label y sin rol no se anuncia (rol generic). -->
   <pre
     tabindex="0"
+    role="region"
     [attr.aria-label]="label()"
     [class]="preClass()"
   ><code class="shiki-code" [attr.data-highlighted]="highlighted() ? '' : null">@if (highlighted(); as html) {<span [innerHTML]="html"></span>} @else {<span>{{ trimmed() }}</span>}</code></pre>

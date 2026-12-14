@@ -166,6 +166,8 @@ export const SITE_TEXT_ES = {
     state: 'Estado del Block',
     normal: 'Normal',
     open: 'Abrir en una pestaña',
+    /** El título del iframe. */
+    preview: (name: string) => `Vista previa de ${name}`,
   },
   /** El índice de la página (`docs-toc`) y el menú lateral. */
   toc: {

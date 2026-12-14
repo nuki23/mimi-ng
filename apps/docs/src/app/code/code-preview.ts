@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { LucideCode, LucideEye } from '@lucide/angular';
 import { MimiTabsImports } from '@/components/ui/tabs';
+import { injectUiText } from '../i18n/ui-text';
 import { CodeBlock, trimCode } from './code-block';
 import { CopyButton } from './copy-button';
 import { type CodeLang, HighlighterService } from './highlighter.service';
@@ -58,6 +59,7 @@ export class CodePreview {
   protected readonly panelClass = 'border-t p-0 focus-visible:-outline-offset-2';
 
   private readonly highlighter = inject(HighlighterService);
+  protected readonly ui = injectUiText();
 
   constructor() {
     // El código se resalta por adelantado cuando el navegador está libre: al abrir la pestaña

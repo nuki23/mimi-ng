@@ -10,11 +10,25 @@ export interface UiText {
   readonly copied: string;
   readonly copyCode: string;
   readonly code: string;
+  /** El nombre del bloque con el código de un ejemplo (una región). */
+  readonly exampleCode: string;
 }
 
 const UI_TEXT: Readonly<Record<'es' | 'en', UiText>> = {
-  es: { copy: 'Copiar', copied: 'Copiado', copyCode: 'Copiar código', code: 'Código' },
-  en: { copy: 'Copy', copied: 'Copied', copyCode: 'Copy code', code: 'Code' },
+  es: {
+    copy: 'Copiar',
+    copied: 'Copiado',
+    copyCode: 'Copiar código',
+    code: 'Código',
+    exampleCode: 'Código del ejemplo',
+  },
+  en: {
+    copy: 'Copy',
+    copied: 'Copied',
+    copyCode: 'Copy code',
+    code: 'Code',
+    exampleCode: 'Example code',
+  },
 };
 
 /** Las palabras en el idioma de la página (en un contexto de inyección). */

@@ -148,6 +148,7 @@ export const SITE_TEXT_EN: SiteText = {
     state: 'Block state',
     normal: 'Normal',
     open: 'Open in a new tab',
+    preview: (name: string) => `Preview of ${name}`,
   },
   toc: {
     onThisPage: 'On this page',

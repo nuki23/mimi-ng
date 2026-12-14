@@ -78,6 +78,8 @@ describe('llms.txt (1.0-18)', () => {
     expect(all).not.toMatch(/docs\/(auto|plan|spec|historial)|CLAUDE\.md/);
     // Los números de tarea y de decisión del plan (R.11, M.34, G3.1, 1.0-18, PD-4, D-6).
     expect(all).not.toMatch(/\b(R|M)\.\d+\b|\bG\d+\.\d+\b|\b1\.0-\d+\b|\bPD-\d+\b|\bD-\d+\b/);
+    // Ni el proceso del repo (las decisiones del usuario, con su fecha).
+    expect(all).not.toMatch(/decidid[oa] por (el usuario|defecto)/i);
     // Correos: solo los de ejemplo.
     // (`tailwindcss@4.3.3` es un paquete con su versión, no un correo.)
     const emails = all.match(/[\w.+-]+@[a-z][\w-]*(\.[a-z][\w-]*)*\.[a-z]{2,}\b/gi) ?? [];

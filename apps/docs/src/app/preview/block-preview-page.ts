@@ -40,7 +40,7 @@ export const BLOCKS_STYLESHEET = `blocks.css?v=${SITE.version}`;
   providers: [provideMimiErrorMessages(MIMI_ERROR_MESSAGES_EN)],
   template: `
     @if (missing()) {
-      <p class="p-8 text-muted-foreground">No hay ningún Block llamado «{{ name }}».</p>
+      <p class="p-8 text-muted-foreground">There is no Block called “{{ name }}”.</p>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,6 +55,8 @@ export class BlockPreviewPage {
   protected readonly missing = signal(false);
 
   constructor() {
+    // Los Blocks están en inglés, también en el sitio en español (WCAG 3.1.1).
+    this.document.documentElement.lang = 'en';
     this.addStylesheet();
     this.followTheme();
     const preview = BLOCK_PREVIEWS[this.name];

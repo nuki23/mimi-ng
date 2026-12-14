@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { ThemeService } from '../../../core/theme.service';
+import { SITE_LOCALE } from '../../../i18n/locale';
 import { BlockFrame, MOBILE_WIDTH } from './block-frame';
 
 /** Marco de la vista previa de un Block (B.1-g). */
@@ -27,6 +28,12 @@ describe('BlockFrame', () => {
     expect(el.querySelector('a[target="_blank"]')?.getAttribute('href')).toBe(
       '/preview/blocks/login-01',
     );
+  });
+
+  it('en inglés, el título del iframe también (1.0-22, revisión de accesibilidad I-1)', () => {
+    TestBed.configureTestingModule({ providers: [{ provide: SITE_LOCALE, useValue: 'en' }] });
+    const { iframe } = create();
+    expect(iframe.title).toBe('Preview of login-01');
   });
 
   it('ancho móvil: 375 px', () => {
