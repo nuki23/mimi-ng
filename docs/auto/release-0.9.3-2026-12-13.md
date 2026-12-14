@@ -14,14 +14,16 @@ Ninguna entrada, salida, selector, exportación pública ni valor por defecto ca
 
 ## Commits
 
-| Commit    | Tarea                                                                                    |
-| --------- | ---------------------------------------------------------------------------------------- |
-| `8baaf0f` | Aparte: el render de las guías con 20 s en `guide-pages.spec.ts` (ver «Puertas», abajo). |
-| `ab94fab` | 1. Versión 0.9.3 y su CHANGELOG.                                                         |
-| `c0c73d1` | 2 y 3. Este informe, con la prueba del paquete.                                          |
-| `54ec303` | Aparte: el campo del buscador, oculto en el teléfono desde que se crea (ver «CI»).       |
-| `a5abe74` | La primera CI (iPhone en rojo) y su arreglo, en el informe.                              |
-| (este)    | La segunda CI, en verde, en el informe.                                                  |
+| Commit          | Tarea                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| `8baaf0f`       | Aparte: el render de las guías con 20 s en `guide-pages.spec.ts` (ver «Puertas», abajo). |
+| `ab94fab`       | 1. Versión 0.9.3 y su CHANGELOG.                                                         |
+| `c0c73d1`       | 2 y 3. Este informe, con la prueba del paquete.                                          |
+| `54ec303`       | Aparte: el campo del buscador, oculto en el teléfono desde que se crea (ver «CI»).       |
+| `a5abe74`       | La primera CI (iPhone en rojo) y su arreglo, en el informe.                              |
+| `6e1768b`       | La segunda CI, en verde, en el informe.                                                  |
+| (antes de este) | Aparte: `motion-vars.spec.ts` espera el valor final, no 400 ms (ver «CI»).               |
+| (este)          | La tercera CI (WebKit en rojo) y su arreglo, en el informe.                              |
 
 ## 1. Versión y CHANGELOG
 
@@ -188,7 +190,15 @@ Presupuestos sin cambio: JS, aviso 345 y error 360 kB; CSS, aviso 180 y error 19
 - Playwright en chromium, firefox, webkit, android e **iphone**;
 - «CLI en proyectos limpios» (`49207088855`), también en verde.
 
-El commit de esta línea (solo el informe) lanza otra CI.
+**Tercera vuelta, sobre `6e1768b`** (solo este informe; `gh run watch 49208844894`): **falló**, con 7 de 8 en verde (iPhone también) y «CLI en proyectos limpios» en verde.
+
+- **Qué falló:** Playwright (webkit), `motion-vars.spec.ts › un tema que las define…`: `translate` esperado `0px -2px`, recibido **`0px -1.949895px`**. Los otros 197 pasaron.
+- **Por qué:** la prueba es de la tanda de calidad. Esperaba 400 ms fijos a una transición de 0.15 s y leía el valor. Con el equipo de la CI cargado, WebKit aún no había llegado al final. El código no cambió entre la segunda vuelta (verde) y esta, así que es intermitente.
+- **Arreglo** (commit aparte, solo la prueba): `expect.poll` hasta el valor final, en vez del tiempo fijo. Vale para la subida del campo, su sombra (la línea y el `-6px`) y la subida del botón. Lo que comprueba no cambia.
+- **Verde:** con `--repeat-each=10`, esa prueba 20 de 20 en chromium y firefox, y el archivo entero 26 de 26. WebKit no está instalado aquí: lo comprueba la CI siguiente.
+- **Riesgo que queda:** las pruebas «sin las variables, se ve igual…» del mismo archivo también esperan 400 ms. Comparan dos lecturas del mismo elemento y han pasado en todas las vueltas; no las cambié.
+
+El commit de esta línea lanza otra CI; su resultado va en el mensaje final al usuario.
 
 ## Alertas
 
