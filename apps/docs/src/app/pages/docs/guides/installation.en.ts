@@ -82,7 +82,7 @@ export const INSTALLATION_EN: Translation<typeof INSTALLATION_ES> = {
       title: 'Add components',
       blocks: [
         {
-          text: 'Each component is copied to `src/app/components/ui/<nombre>`, along with what it needs (for example, FormField brings `utils/field-state.ts`), and any missing dependencies are installed:',
+          text: 'Each component is copied to `src/app/components/ui/<name>`, along with what it needs (for example, FormField brings `utils/field-state.ts`), and any missing dependencies are installed:',
         },
         { label: 'Add Button' },
         { text: 'You can ask for several at once:' },
@@ -116,7 +116,7 @@ export const INSTALLATION_EN: Translation<typeof INSTALLATION_ES> = {
               text: 'The ones you did not touch are updated automatically when you run `ng g mimi` with a new version of the CLI, and it tells you which ones (for example, button from 0.9.2 to 0.9.3). If your Prettier reformatted them, they do not count as modified. The theme is updated too (`components/ui/theme/` and the utilities that `ng add` copied), if you did not modify it: new components use new tokens. If you modified it, it is left alone and the warning tells you what to do.',
             },
             {
-              text: 'All or nothing: if you modified a file of a component from an earlier version, none of its files is updated (so versions do not mix), nor the components that need it (Confirm uses Button). The warning says which one was not updated and why. To update it, save your changes (for example, in git), use `--overwrite` and apply them again, or merge them by hand with the original copy in `.mimi/base/`. With `--overwrite`, your version stays next to the original, in `.mimi/base/<archivo>.modificado`.',
+              text: 'All or nothing: if you modified a file of a component from an earlier version, none of its files is updated (so versions do not mix), nor the components that need it (Confirm uses Button). The warning says which one was not updated and why. To update it, save your changes (for example, in git), use `--overwrite` and apply them again, or merge them by hand with the original copy in `.mimi/base/`. With `--overwrite`, your version stays next to the original, in `.mimi/base/<file>.modificado`.',
             },
             {
               text: 'No mismatched pieces: if what you modified would stay on its version while something it uses is updated (your old Button with the new theme, or your Data Table with the new table), the CLI changes nothing and shows you the plan with three ways out: `--overwrite` on what you modified, adapt it by hand and run it again, or `--partial` to apply what it can (it may not compile until you adapt it). A Block you modified does not stop it: it is your screen.',
@@ -195,7 +195,7 @@ export const INSTALLATION_EN: Translation<typeof INSTALLATION_ES> = {
               text: 'If `ng build` succeeds but the components show up without styles, and the compiled CSS is much smaller than usual (in one test, about 33 kB instead of about 100 kB), your system may be blocking Tailwind’s native binary. We saw it on Windows, with Application Control, which blocked the Tailwind 4.3.5 binary: Tailwind then uses a fallback that does not scan your files, and gives no error. It is not a Mimi issue, but you will notice it here.',
             },
             {
-              text: 'To check, look for a class from your components (for example `bg-background`) in the `styles-*.css` of `dist/<proyecto>/browser`: if it is not there, Tailwind scanned nothing. And to see whether it is the block, load the binary from the project root (Windows x64):',
+              text: 'To check, look for a class from your components (for example `bg-background`) in the `styles-*.css` of `dist/<project>/browser`: if it is not there, Tailwind scanned nothing. And to see whether it is the block, load the binary from the project root (Windows x64):',
             },
             { label: 'Load the Tailwind binary' },
             {

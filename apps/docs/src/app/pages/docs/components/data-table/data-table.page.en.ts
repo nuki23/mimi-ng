@@ -130,7 +130,10 @@ export const DATA_TABLE_PAGE_EN: Translation<typeof DATA_TABLE_PAGE> = {
       },
     ],
     parts: [
-      { description: 'Custom cell for a column, with `let-row` and `let-value="value"`.' },
+      {
+        selector: 'ng-template[mimiTableCell="<column>"]',
+        description: 'Custom cell for a column, with `let-row` and `let-value="value"`.',
+      },
       {
         description:
           'Expandable row detail (`let-row`, `let-toggle="toggle"` to close it); adds the arrow column.',

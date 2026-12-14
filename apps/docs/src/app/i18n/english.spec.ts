@@ -5,6 +5,7 @@ import { TOKEN_DESCRIPTIONS_EN } from '../code/component-tokens.en';
 import { COMPONENT_TOKENS } from '../code/component-tokens';
 import { componentTokens } from '../code/css-variables';
 import { DOCS_NAV_EN, DOCS_NAV_ES } from '../layout/docs-nav';
+import { CONTENT_EN } from '../llms/content';
 import { NAV_TITLES_EN } from './en/nav';
 import { SITE_LOCALE } from './locale';
 import { HighlighterService } from '../code/highlighter.service';
@@ -92,6 +93,29 @@ describe('el sitio en inglés (1.0-22)', () => {
       expect(el.querySelector('[data-slot="example-preview"]')!.hasAttribute('lang')).toBe(false);
     });
   }
+
+  // Revisión del usuario (14/12/2026): en inglés, las fechas con el mes en letras y los
+  // marcadores (`<name>`, `<project>`) en inglés. El código de los ejemplos no se mira: no cambia.
+  it('en inglés, ninguna fecha DD/MM/AAAA ni marcador en español (<nombre>, <proyecto>…)', () => {
+    const texts: string[] = [];
+    const walk = (value: unknown, key = ''): void => {
+      if (key === 'code' || key === 'files') return;
+      if (typeof value === 'string') texts.push(value);
+      else if (Array.isArray(value)) value.forEach((v) => walk(v));
+      else if (value && typeof value === 'object')
+        for (const [k, v] of Object.entries(value)) walk(v, k);
+    };
+    for (const entry of CONTENT_EN) walk(entry.page);
+    const dates = texts.flatMap((t) => t.match(/\b\d{1,2}\/\d{1,2}\/\d{4}\b/g) ?? []);
+    expect(dates.filter((d) => !/^0+\/0+\/0+$/.test(d))).toEqual([]);
+    const placeholders = texts.flatMap(
+      (t) =>
+        t.match(
+          /<(?:[^<>\s]*[áéíóúñ][^<>\s]*|nombre|proyecto|archivo|columna|ruta|carpeta|componente|valor|paquete|clave|texto|tema|ejemplo|tu-[a-z-]+)>/g,
+        ) ?? [],
+    );
+    expect(placeholders).toEqual([]);
+  });
 
   function start(locale: 'es' | 'en', url: string) {
     TestBed.configureTestingModule({

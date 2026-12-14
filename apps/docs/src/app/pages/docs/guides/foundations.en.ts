@@ -21,7 +21,7 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
           text: '`ng add @mimi-ng/cli` copies the theme (`theme/`) and two utilities to `src/app/components/ui/`: `cn`, which merges your classes with the component’s, and `control-styles`, with the focus, disabled and pressed styles the controls share. The rest of what it does (the theme import, the alias, the dependencies) is in [Installation](/docs/installation).',
         },
         {
-          text: 'Each `ng g mimi <nombre>` copies the component’s folder and whatever it needs:',
+          text: 'Each `ng g mimi <name>` copies the component’s folder and whatever it needs:',
         },
         {
           items: [
@@ -256,7 +256,7 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
           text: 'Mimi is at 0.x: until it reaches 1.0, the API can change between minor versions, and what changes, changes in that version, without old transition names. The CHANGELOG says in each version what breaks and how to update. It works with Angular 22 or later and Tailwind CSS 4.',
         },
         {
-          text: 'To update a component, first update `@mimi-ng/cli` and run `ng g mimi <nombre>` again. It updates the component, what it needs and the theme, if you did not modify them. The unit is the component: if you modified any of its files, none of them is updated (nor the components that depend on it), and a warning tells you why and what to do; `--overwrite` replaces them.',
+          text: 'To update a component, first update `@mimi-ng/cli` and run `ng g mimi <name>` again. It updates the component, what it needs and the theme, if you did not modify them. The unit is the component: if you modified any of its files, none of them is updated (nor the components that depend on it), and a warning tells you why and what to do; `--overwrite` replaces them.',
         },
         {
           text: 'The same goes for the theme: if you modified it, it is not touched. The details are in [Installation](/docs/installation).',

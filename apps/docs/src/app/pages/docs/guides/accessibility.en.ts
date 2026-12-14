@@ -14,7 +14,7 @@ export const ACCESSIBILITY_EN: Translation<typeof ACCESSIBILITY_ES> = {
           text: 'WCAG 2.2, level AA, in every component and Block, with the WAI-ARIA Authoring Practices Guide (APG) patterns for keyboard and roles.',
         },
         {
-          text: 'Partial statement (version 0.9.0, 12/02/2026): it covers what is checked on every change, but not yet testing with screen readers and real phones. Read the known limitations, below. It will be completed before 0.9.9.',
+          text: 'Partial statement (version 0.9.0, December 2, 2026): it covers what is checked on every change, but not yet testing with screen readers and real phones. Read the known limitations, below. It will be completed before 0.9.9.',
         },
         {
           text: 'Mimi gives you accessible components, but your app’s accessibility also depends on how you use them: the names (`aria-label` or a label), the page order, your colors and your texts.',
