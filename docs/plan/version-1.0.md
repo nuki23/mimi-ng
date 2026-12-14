@@ -108,7 +108,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - **Diseño (aprobado por el usuario el 08/12/2026):** [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md), «Buenas prácticas» (las vistas del lienzo quedan fuera del repo). **30 reglas en 7 grupos:** Jerarquía y orden, Texto, Formularios, Ventanas y avisos, Estados y respuesta, Color y accesibilidad, y En el teléfono (lo de escritorio y teléfono de arriba se reparte entre ellos). Cada regla con un ejemplo **«Haz»** y otro **«Evita»**, hechos con componentes de Mimi (ejemplos del sitio, con el límite de 80 líneas de `CLAUDE.md`, regla 11). Al final, una **lista para revisar antes de publicar** (la base del futuro `/mimi:review`). Una sección en la página de inicio (1.0-16) que lleva a la guía.
   - Con la plantilla de guías nueva (1.0-20) si ya está; si no, con `app-guide-page`.
   - Depende de: — (el diseño aprobado, para la forma de los «Haz» y «Evita»).
-- [ ] **1.0-18** `llms.txt` en el sitio (anotada a pedido del usuario el 07/12/2026; era el punto (b) de [`ideas-ia.md`](ideas-ia.md)).
+- [~] **1.0-18** `llms.txt` en el sitio (anotada a pedido del usuario el 07/12/2026; era el punto (b) de [`ideas-ia.md`](ideas-ia.md)).
   - Diseño: [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md), «Para IA», aprobado por el usuario el 08/12/2026 (puerta de diseño D3).
   - `/llms.txt` (el índice) y `/llms-full.txt` (el texto de todas las páginas), generados al compilar desde las configuraciones de las páginas (`DocPage`) y las guías.
   - Un `.md` por página, enlazado desde su HTML con `<link rel="alternate" type="text/markdown">` y `<link rel="describedby">`.
@@ -172,14 +172,14 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - **No se instalan con `ng add`:** el usuario descarga el archivo y lo pone en su `styles.css`.
   - **Relación con la 5.2** (la página `/docs/theme`, hecha en la 0.3.0): la 5.2 arma un tema propio (color principal, radio y densidad) y copia su CSS o su preset; la 1.0-21 da temas completos ya hechos. Las dos se quedan: la galería es el punto de partida y `/docs/theme` ajusta. Dónde vive cada una en el menú nuevo (Empezar › Temas) se decide con el diseño.
   - Criterios de hecho: cada tema cumple el contraste de `theme/contrast.spec.ts` (texto 4,5:1; foco y borde de los campos 3:1) en claro y oscuro, con una prueba por tema; `/docs/states` se ve bien con cada uno (capturas fuera del repo, A10); los `.css` no entran en el CSS global del sitio (presupuestos, spec 10).
-- [ ] **1.0-22** Traducción al inglés (D12, paso 2; pedida por el usuario el 07/12/2026). Es la **5.6** y la **5.9**, adelantadas a la 0.9.x.
+- [~] **1.0-22** Traducción al inglés (D12, paso 2; pedida por el usuario el 07/12/2026). Es la **5.6** y la **5.9**, adelantadas a la 0.9.x.
   - v0.9.x · L · Depende de: 1.0-20 aplicada a **todas** las páginas (los textos fuera del código y las rutas `/en`)
   - Diseño: [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md) («Cabecera», «Idioma»), aprobado por el usuario el 08/12/2026 (puerta de diseño D3).
   - Traduce todas las páginas al inglés; publica `/en/llms.txt` y `/en/llms-full.txt` (con la 1.0-18); activa English en el selector de idioma (5.9, en el header de la 1.0-16).
   - **Mide los tokens** de `llms-full.txt` en español y en inglés (el ahorro de D12 no está medido) y anota el resultado en la tarea.
   - Los README (raíz y `packages/cli`) pasan a ser bilingües (lo que decía la 5.6).
   - El usuario puede pedir que `/en/llms.txt` salga antes que el sitio visible en inglés (D12).
-- [x] **1.0-23** Variables de movimiento para temas (D13; pedida por el usuario el 07/12/2026). **Hecha el 09/12/2026** (rama `auto/calidad-2026-12-09`, punto 8): las cinco variables en `utils/field-styles.ts` (todos los campos, al enfocar y con el panel abierto) y en Button, sin definir en el tema; `--mimi-transition` anima también `background-size`; el preset tipado (`components.input.focusLine`, `focusLineColor`, `focusLift`, `focusShadow`; `components.button.hoverLift`); pruebas `utils/motion-vars.spec.ts` y `apps/docs/e2e/motion-vars.spec.ts` (con y sin las clases nuevas, la misma imagen y los mismos estilos calculados; con un tema, el efecto; con movimiento reducido, nada sube); spec 6.6 y 13, y «Variables CSS» de Input y Button. Diferencia con lo escrito abajo: la sombra no se anula con movimiento reducido (no se mueve).
+- [x] **1.0-23** Variables de movimiento para temas (D13; pedida por el usuario el 07/12/2026). **Hecha el 09/12/2026** (rama `auto/calidad-2026-12-09`, punto 8): las cinco variables en `utils/field-styles.ts` (todos los campos, al enfocar y con el panel abierto) y en Button, sin definir en el tema; `--mimi-transition` queda como en la 0.9.2 (la línea del foco es una sombra interior desde la revisión del usuario del 10/12/2026, y ya no anima `background-size`); el preset tipado (`components.input.focusLine`, `focusLineColor`, `focusLift`, `focusShadow`; `components.button.hoverLift`); pruebas `utils/motion-vars.spec.ts` y `apps/docs/e2e/motion-vars.spec.ts` (con y sin las clases nuevas, la misma imagen y los mismos estilos calculados; con un tema, el efecto; con movimiento reducido, nada sube); spec 6.6 y 13, y «Variables CSS» de Input y Button. Diferencia con lo escrito abajo: la sombra no se anula con movimiento reducido (no se mueve).
   - v0.9.x · M · Depende de: — · Bloquea: los efectos del tema Nube (1.0-21)
   - Variables **opcionales**, con un valor neutro por defecto, en los estilos de los campos (`utils/field-styles.ts`) y de Button:
     - `--mimi-input-focus-line`: el grosor de una línea inferior que crece desde el centro al enfocar (`0` por defecto), y su color (por defecto, el del anillo, `--mimi-ring`). **Técnica final** (10/12/2026, decisión del usuario en la revisión de la tanda de calidad): una sombra interior (la ranura `--tw-inset-shadow` de Tailwind 4), sin animación de crecer. La primera versión, un fondo con `background-size` animado, ponía clases de fondo en reposo en todos los campos y rompía un fondo propio (D2). Spec 6.6;
@@ -215,6 +215,18 @@ La hizo el usuario (`docs/proceso/release.md`). Datos del usuario, anotados el 0
 - Release de GitHub «v0.9.2», creada desde la etiqueta (dato del usuario).
 - Despliegue: Cloudflare Workers Builds al fusionar el PR #38 en `main`, sin `wrangler` a mano (dato del usuario).
 - Escenarios: los de `docs/auto/release-0.9.2-2026-12-09.md` con el `.tgz` real y npm (proyecto nuevo; actualización desde la 0.9.1 sin modificar; con `menu.ts` modificado, que bloquea sin cambiar nada; las hojas a 390 px). **Sin comprobar:** pnpm, yarn, y `--overwrite` y `--partial` con `menu.ts` modificado.
+
+## Publicación de la 0.9.3 (registro)
+
+La hizo el usuario (`docs/proceso/release.md`). Datos del usuario, anotados el 14/12/2026; los de npm y de git, comprobados también por Claude ese día:
+
+- `@mimi-ng/cli@0.9.3` publicada en npm el `2026-12-14T05:08:10.735Z` (UTC; las 00:08 del 14/12/2026 en Colombia, UTC−5), según `npm view @mimi-ng/cli time --prefer-online`.
+- `dist-tags`: `{ latest: '0.9.3' }` (`npm view @mimi-ng/cli dist-tags --prefer-online`).
+- Paquete publicado: 195 archivos, 1 461 583 bytes sin empaquetar, shasum `0ef9893de2166dec46679b9c6b1449f09b51586f` (`npm view @mimi-ng/cli@0.9.3 dist`). Los mismos 195 archivos que el `pnpm pack` de la preparación; el shasum no se compara (`npm publish` vuelve a empaquetar).
+- Etiqueta anotada `v0.9.3` sobre `c18c3ee` (`Merge pull request #40 from nuki23/auto/release-0.9.3-2026-12-13`, la fusión en `main`), según `git log -1 --oneline v0.9.3`.
+- Release de GitHub «v0.9.3», creada desde la etiqueta (dato del usuario).
+- Despliegue: Cloudflare Workers Builds al fusionar el PR #40 en `main` (dato del usuario).
+- Escenarios: los de `docs/auto/release-0.9.3-2026-12-13.md` con el `.tgz` real y npm (proyecto nuevo con select, dropdown-menu, command, input y badge; actualización desde la 0.9.2 de npm sin modificar, con el tema; con `select.ts` modificado, que bloquea sin cambiar nada; un campo con fondo propio, igual que en la 0.9.2). **Sin comprobar:** pnpm, yarn, y `--overwrite` y `--partial` con `select.ts` modificado.
 
 ## Antes de la 1.0: revisión final del usuario
 
