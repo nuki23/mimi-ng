@@ -96,6 +96,7 @@ Detalle: [docs/plan/mantenimiento.md](plan/mantenimiento.md), solo las abiertas.
 - [~] M.33 axe intermitente en Data Table (oscuro) (anotada el 07/12/2026; 09/12/2026: no se reproduce en 504 corridas, sin arreglo) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.34 Coherencia del tamaño `sm` (Textarea, los campos con disparador, Badge y Toggle Group; cambio visual, no de API; anotada el 07/12/2026; hecha el 09/12/2026, a falta de que el usuario apruebe las capturas) · v0.9.x · M · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.35 Select, Dropdown Menu y Context Menu en la hoja del teléfono (de borde a borde, ítems como las opciones de Select, desplazamiento) y `align` como atributo en Dropdown Menu (hecha el 08/12/2026, sin rupturas) · v0.9.x · M · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
+- [ ] M.37 Tres hallazgos menores de accesibilidad del sitio: «Saltar al contenido», la sección actual en el menú del teléfono y «Idioma» leído dos veces (para la próxima tanda de calidad; anotada el 14/12/2026) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.36 Command: `aria-current` en el ítem actual y una salida `escape` con el campo vacío (decisiones 5 y 6 (b) del usuario, 09/12/2026; sin rupturas; hecha el 09/12/2026) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 
 ## Diseño
@@ -214,6 +215,7 @@ Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/
 - [ ] 1.0-21 Temas descargables en el sitio: Mimi, Caramelo, 8 bits, Nube y Sobrio (anotada el 07/12/2026; diseño aprobado el 08/12/2026, [docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md)) · v0.9.x · M · depende: 1.0-16; Nube, 1.0-23 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-22 Traducción al inglés, con `/en/llms.txt` y la medida de tokens (la 5.6 y la 5.9, D12; anotada el 07/12/2026; diseño aprobado el 08/12/2026, [docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md)) · v0.9.x · L · depende: 1.0-20 en todas las páginas · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-23 Variables de movimiento para temas, neutras por defecto (D13; anotada el 07/12/2026; hecha el 09/12/2026) · v0.9.x · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] 1.0-24 Traducir al inglés las demos de los componentes y los controles de `/docs/states` (anotada el 14/12/2026, aparte de la 1.0-22; antes, el usuario decide cómo se separan los textos del código de los ejemplos) · v0.9.x · L · depende: 1.0-22 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-13 Revisión final del usuario, antes de la 1.0 (hasta el 02/12/2026, «y la 0.9.9»; D2) · la última 0.9.x antes de la 1.0 · M · depende: 1.0-12, M.20 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-14 Lanzamiento de la 1.0.0 (entra en vigor la política de compatibilidad), en la fecha que decida el usuario (D2) · v1.0.0 · M · depende: 1.0-13 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 
