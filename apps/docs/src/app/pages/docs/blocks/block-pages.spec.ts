@@ -2,7 +2,9 @@ import type { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { HighlighterService } from '../../../code/highlighter.service';
+import { missingTranslations } from '../../../i18n/translate';
 import { DOCS_NAV } from '../../../layout/docs-nav';
+import { CONTENT_ES } from '../../../llms/content';
 import { BLOCK_PREVIEWS } from '../../../preview/block-previews';
 import { DOCS_ROUTES } from '../docs.routes';
 import { Login01Page } from './login-01-page';
@@ -230,6 +232,14 @@ describe('Páginas de los Blocks', { timeout: 20_000 }, () => {
 
   it('cada Block de la vista previa tiene su página', () => {
     expect(Object.keys(BLOCK_PREVIEWS).sort()).toEqual(CASES.map((c) => c.name).sort());
+  });
+
+  it('cada Block tiene su traducción al inglés completa (1.0-22)', () => {
+    for (const { name } of CASES) {
+      const entry = CONTENT_ES.find((e) => e.kind === 'block' && e.path === `/docs/blocks/${name}`);
+      expect(entry?.en, `falta ${name}.block.en.ts`).toBeDefined();
+      expect(missingTranslations(entry!.page, entry!.en), name).toEqual([]);
+    }
   });
 
   describe('como configuración (1.0-20; D-6)', () => {

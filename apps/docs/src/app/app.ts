@@ -10,6 +10,7 @@ import {
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { MobileNav } from './layout/mobile-nav';
 import { SiteHeader } from './layout/site-header';
+import { injectShellText } from './layout/shell-text';
 
 /** Rutas que se muestran sin el shell del sitio (la vista previa de los Blocks, B.1-g). */
 const isPreview = (url: string) => url.startsWith('/preview/');
@@ -23,6 +24,7 @@ const isPreview = (url: string) => url.startsWith('/preview/');
 })
 export class App {
   private readonly main = viewChild<ElementRef<HTMLElement>>('main');
+  protected readonly skipText = injectShellText().skip;
 
   /**
    * Sin el header ni el menú. Empieza con la URL del documento (antes de la primera navegación

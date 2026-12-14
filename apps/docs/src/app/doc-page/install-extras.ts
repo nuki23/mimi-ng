@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { injectSiteText } from '../i18n/site-text';
 import installMap from './install-map.json';
 import { More } from './more';
 
@@ -30,16 +31,16 @@ export function installExtras(name: string): InstallExtras {
   selector: 'app-install-extras',
   imports: [More],
   template: `
-    <app-more summary="Qué instala">
+    <app-more [summary]="t.install.what">
       @let x = extras();
       @if (!x.items.length && !x.packages.length && !x.css.length) {
-        <p>Solo sus archivos: lo demás ya lo trajo <code [class]="code">ng add</code>.</p>
+        <p>{{ t.install.onlyFiles }}<code [class]="code">ng add</code>.</p>
       } @else {
-        <p>Además de sus archivos, si tu proyecto no los tiene:</p>
+        <p>{{ t.install.besides }}</p>
         <ul class="flex list-disc flex-col gap-1.5 ps-5">
           @if (x.items.length) {
             <li data-slot="install-items">
-              Copia
+              {{ t.install.copies }}
               @for (item of x.items; track item; let last = $last) {
                 <code [class]="code">{{ item }}</code
                 >{{ last ? '.' : ', ' }}
@@ -48,17 +49,17 @@ export function installExtras(name: string): InstallExtras {
           }
           @if (x.packages.length) {
             <li data-slot="install-packages">
-              Instala
+              {{ t.install.installs }}
               @for (pkg of x.packages; track pkg; let last = $last) {
                 <code [class]="code">{{ pkg }}</code
                 >{{ last ? '.' : ', ' }}
               }
-              Las versiones, en Fundamentos.
+              {{ t.install.versions }}
             </li>
           }
           @if (x.css.length) {
             <li data-slot="install-css">
-              Agrega a tu CSS global, después del tema:
+              {{ t.install.css }}
               @for (css of x.css; track css; let last = $last) {
                 <code [class]="code">&#64;import "{{ css }}";</code>{{ last ? '' : ', ' }}
               }
@@ -73,6 +74,7 @@ export function installExtras(name: string): InstallExtras {
 export class InstallExtrasView {
   /** El nombre en el registro. */
   readonly name = input.required<string>();
+  protected readonly t = injectSiteText();
   protected readonly extras = computed(() => installExtras(this.name()));
   protected readonly code = 'rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem]';
 }

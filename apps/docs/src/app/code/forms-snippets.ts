@@ -34,12 +34,6 @@ export interface FormsSpec {
 export const FORMS_KINDS = ['signal', 'reactive', 'template'] as const;
 export type FormsKind = (typeof FORMS_KINDS)[number];
 
-export const FORMS_LABELS: Record<FormsKind, string> = {
-  signal: 'Signal Forms',
-  reactive: 'Reactive Forms',
-  template: 'Plantilla (ngModel)',
-};
-
 const attrsFor = (kind: FormsKind, field: string): string =>
   kind === 'signal'
     ? `[formField]="f.${field}"`

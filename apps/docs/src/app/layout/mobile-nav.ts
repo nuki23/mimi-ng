@@ -13,11 +13,14 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
+import { LANGUAGES, SITE_LOCALE, type SiteLocale } from '../i18n/locale';
+import { SiteLocaleService } from '../i18n/site-locale.service';
 import { SITE } from '../site';
 import type { DocsNavSection } from './docs-nav';
 import { DocsSidebar } from './docs-sidebar';
 import { SiteIconButton } from './icon-button';
 import { MobileNavService } from './mobile-nav.service';
+import { injectShellText } from './shell-text';
 import { SITE_SECTIONS } from './site-sections';
 
 /**
@@ -39,7 +42,17 @@ export class MobileNav {
   /** La navegación principal de la cabecera (Docs · Componentes · Blocks) y GitHub. */
   protected readonly links = SITE_SECTIONS;
   protected readonly site = SITE;
+  protected readonly t = injectShellText();
+  protected readonly locale = inject(SITE_LOCALE);
+  /** Cada idioma con su nombre en ese idioma. */
+  protected readonly languages = LANGUAGES;
   private readonly document = inject(DOCUMENT);
+
+  private readonly siteLocale = inject(SiteLocaleService);
+
+  protected switchTo(locale: SiteLocale): void {
+    this.siteLocale.switchTo(locale);
+  }
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   /** Secciones de la navegación; null hasta la primera apertura. */

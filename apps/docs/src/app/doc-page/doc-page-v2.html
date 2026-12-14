@@ -22,7 +22,7 @@
       <h2 id="installation" [class]="h2">{{ text.sections.installation }}</h2>
       <app-install-command [name]="p.install" />
       <app-install-extras [name]="p.install" />
-      <app-code-block [code]="p.usage.code" lang="angular-ts" label="Cómo se usa" />
+      <app-code-block [code]="p.usage.code" lang="angular-ts" [label]="text.usageCode" />
       @if (p.usage.note) {
         <p data-slot="usage-note" class="text-[0.875rem] text-pretty">
           <app-doc-text [text]="p.usage.note" />
@@ -54,10 +54,9 @@
           @if (block.kind === 'forms') {
             <div class="flex flex-col gap-3">
               <div>
-                <h3 [id]="formsId" [class]="h3">Formularios</h3>
+                <h3 [id]="formsId" [class]="h3">{{ text.forms.title }}</h3>
                 <p class="mt-1 text-[0.84375rem] text-pretty text-muted-foreground">
-                  El mismo campo con Signal Forms, Reactive Forms y una plantilla con
-                  <app-doc-text text="`ngModel`" />, sin adaptadores.
+                  <app-doc-text [text]="text.forms.sentence" />
                 </p>
               </div>
               <app-forms-tabs [component]="block.spec" />
@@ -97,7 +96,7 @@
         @for (table of tables(); track table; let first = $first) {
           @if (!first) {
             <p data-slot="tokens-of" class="mt-2 text-[0.875rem] font-medium">
-              <app-doc-text [text]="'También las de `' + table + '`, que usa por dentro:'" />
+              <app-doc-text [text]="text.tokensOf(table)" />
             </p>
           }
           <app-css-variables [component]="table" />
@@ -111,7 +110,7 @@
       <app-api-table kind="inputs" [rows]="p.api.inputs" />
       @if (p.api.dataAttributes?.length) {
         <p data-slot="data-attributes" class="text-[0.8125rem] text-pretty text-muted-foreground">
-          Atributos de estado:
+          {{ text.dataAttributes }}:
           @for (attr of p.api.dataAttributes; track attr; let last = $last) {
             <app-doc-text [text]="'`' + attr + '`'" />{{ last ? '.' : ', ' }}
           }
@@ -134,7 +133,7 @@
         <p data-slot="texts-sentence" class="text-[0.875rem] text-pretty text-muted-foreground">
           <app-doc-text [text]="textsSentence()" />
         </p>
-        <app-code-block [code]="textsCode()" lang="typescript" label="Textos en español" />
+        <app-code-block [code]="textsCode()" lang="typescript" [label]="text.textsCode" />
       }
     </section>
 
@@ -149,7 +148,7 @@
         }
       </ul>
       @if (p.accessibility.more?.length) {
-        <app-more summary="Más detalles de teclado y accesibilidad">
+        <app-more [summary]="text.accessibilityMore">
           <ul class="flex list-disc flex-col gap-1.5 ps-5">
             @for (point of p.accessibility.more; track $index) {
               <li><app-doc-text [text]="point" /></li>

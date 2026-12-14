@@ -59,14 +59,7 @@ export const DOC_API_SECTIONS = [
   'texts',
   'tokens',
 ] as const;
-export const DOC_API_TITLES: Record<(typeof DOC_API_SECTIONS)[number], string> = {
-  inputs: 'Entradas',
-  outputs: 'Salidas',
-  parts: 'Piezas',
-  service: 'Servicio',
-  texts: 'Textos',
-  tokens: 'Variables CSS',
-};
+// Sus títulos, en cada idioma: `api` de `i18n/<idioma>/site.ts`.
 
 /** El h3 de las pestañas de formularios (R.13), dentro de Ejemplos. */
 export const DOC_FORMS_ID = 'forms';

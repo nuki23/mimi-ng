@@ -1,5 +1,5 @@
 <p class="text-pretty text-[0.875rem] text-muted-foreground">
-  Radio no está en la lista: Mimi no lo tiene (lo más parecido es Toggle Group).
+  {{ tx.radio }}
   @for (row of notes; track row.id) {
     {{ row.name }}: {{ row.note }}
   }
@@ -11,7 +11,9 @@
   <table class="w-max border-separate border-spacing-x-3 border-spacing-y-2 text-left text-sm">
     <thead>
       <tr>
-        <th scope="col" class="px-1 text-xs font-semibold text-muted-foreground">Control</th>
+        <th scope="col" class="px-1 text-xs font-semibold text-muted-foreground">
+          {{ tx.control }}
+        </th>
         @for (state of states; track state.id) {
           <th scope="col" class="px-1 text-xs font-semibold text-muted-foreground">
             {{ state.label }}
@@ -124,7 +126,7 @@ Hola</textarea>
                   }
                   @case ('password-show') {
                     @if (d) {
-                      <span class="text-xs text-muted-foreground">No aplica</span>
+                      <span class="text-xs text-muted-foreground">{{ tx.na }}</span>
                     } @else {
                       <mimi-password>
                         <input
@@ -245,14 +247,14 @@ Hola</textarea>
                   }
                   @case ('tree') {
                     @if (r || e) {
-                      <span class="text-xs text-muted-foreground">No aplica</span>
+                      <span class="text-xs text-muted-foreground">{{ tx.na }}</span>
                     } @else {
                       <mimi-tree aria-label="Archivos" value="app" [nodes]="tree" [disabled]="d" />
                     }
                   }
                   @case ('button') {
                     @if (r || e) {
-                      <span class="text-xs text-muted-foreground">No aplica</span>
+                      <span class="text-xs text-muted-foreground">{{ tx.na }}</span>
                     } @else {
                       <button mimiBtn [disabled]="d">Guardar</button>
                     }
@@ -268,12 +270,11 @@ Hola</textarea>
 </div>
 
 <p class="text-[0.875rem] text-pretty text-muted-foreground">
-  El Tree elige con el fondo suave de la marca y su texto; el anillo sale solo con el foco de
-  teclado.
+  {{ tx.tree }}
 </p>
 
 @if (!forcedRules()) {
   <p data-test="forced-missing" class="text-[0.875rem] text-destructive">
-    No se pudieron copiar los estilos de hover y foco: la cuadrícula muestra solo los estados fijos.
+    {{ tx.missing }}
   </p>
 }

@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MIMI_CALENDAR_TEXT_ES, provideMimiCalendarText } from '@/components/ui/calendar';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { DATE_RANGE_PAGE } from './date-range.page';
+import { DATE_RANGE_PAGE_EN } from './date-range.page.en';
 
 /** Documentación del Date Range: la configuración está en date-range.page.ts (plantilla de página). */
 @Component({
@@ -14,5 +16,5 @@ import { DATE_RANGE_PAGE } from './date-range.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateRangePage {
-  protected readonly page = DATE_RANGE_PAGE;
+  protected readonly page = injectLocalized(DATE_RANGE_PAGE, DATE_RANGE_PAGE_EN);
 }

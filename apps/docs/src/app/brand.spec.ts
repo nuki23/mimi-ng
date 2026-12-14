@@ -58,9 +58,13 @@ describe('marca del sitio (R.25)', () => {
 
   it('cabecera (diseño nuevo, 08/12/2026): el símbolo, decorativo, en el enlace «Mimi, inicio»', () => {
     const html = brandText('src/app/layout/site-header.html').replace(/\s+/g, ' ');
+    // El nombre sale de los textos del marco (1.0-22): «Mimi, inicio» / «Mimi, home».
     expect(html).toMatch(
-      /aria-label="Mimi, inicio"[^>]*> <!--[^>]*--> <img src="favicon\.svg" alt=""/,
+      /\[attr\.aria-label\]="t\.home"[^>]*> <!--[^>]*--> <img src="favicon\.svg" alt=""/,
     );
+    const shell = brandText('src/app/layout/shell-text.ts');
+    expect(shell).toContain("home: 'Mimi, inicio'");
+    expect(shell).toContain("home: 'Mimi, home'");
   });
 
   it('menú móvil: el logo de cada tema, con alt «Mimi»', () => {

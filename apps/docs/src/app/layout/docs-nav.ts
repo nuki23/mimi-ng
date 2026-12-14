@@ -12,6 +12,9 @@
  * - pending: la página todavía no existe; se ve atenuada y no es clicable.
  * - soon: llega más adelante; atenuada, no clicable y con la etiqueta «Pronto».
  */
+import { NAV_TITLES_EN } from '../i18n/en/nav';
+import { byLocale } from '../i18n/locale';
+
 export type DocsNavStatus = 'ready' | 'pending' | 'soon';
 
 export interface DocsNavItem {
@@ -40,7 +43,8 @@ const soon = (title: string, path: string): DocsNavItem => ({ title, path, statu
 const component = (title: string, name: string) => ready(title, `/docs/components/${name}`);
 const block = (title: string, id: string) => ready(title, `/docs/blocks/${id}`, id);
 
-export const DOCS_NAV: DocsNavSection[] = [
+/** El menú en español: la fuente. El de esta carga de la página es `DOCS_NAV`. */
+export const DOCS_NAV_ES: DocsNavSection[] = [
   {
     title: 'Empezar',
     kind: 'start',
@@ -188,6 +192,25 @@ export const DOCS_NAV: DocsNavSection[] = [
   },
 ];
 
+/** Un menú con los títulos en inglés (los que no están en `titles` se quedan: los componentes). */
+export function localizeNav(
+  nav: readonly DocsNavSection[],
+  titles: Readonly<Record<string, string>>,
+): DocsNavSection[] {
+  const t = (title: string) => titles[title] ?? title;
+  return nav.map((section) => ({
+    ...section,
+    title: t(section.title),
+    items: section.items.map((item) => ({ ...item, title: t(item.title) })),
+  }));
+}
+
+/** El menú en inglés (1.0-22). */
+export const DOCS_NAV_EN: DocsNavSection[] = localizeNav(DOCS_NAV_ES, NAV_TITLES_EN);
+
+/** El menú en el idioma de esta carga de la página (el idioma no cambia sin recargar). */
+export const DOCS_NAV: DocsNavSection[] = byLocale(DOCS_NAV_ES, DOCS_NAV_EN);
+
 /** Las páginas de un tipo de sección, en el orden del menú. */
 export function docsNavItems(kinds: readonly DocsNavKind[], nav = DOCS_NAV): DocsNavItem[] {
   return nav.filter((s) => kinds.includes(s.kind)).flatMap((s) => s.items);
@@ -236,7 +259,7 @@ export function docsNavNeighbors(
     .filter((i) => i.status === 'ready');
   const index = list.findIndex((i) => i.path === path);
   if (index < 0) return { prev: null, next: null };
-  const home: DocsNavItem = { title: 'Inicio', path: '/', status: 'ready' };
+  const home: DocsNavItem = { title: byLocale('Inicio', 'Home'), path: '/', status: 'ready' };
   return {
     prev: index > 0 ? list[index - 1] : home,
     next: list[index + 1] ?? null,

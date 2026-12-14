@@ -5,6 +5,7 @@ import {
   ViewContainerRef,
   computed,
   effect,
+  inject,
   input,
   linkedSignal,
   signal,
@@ -15,7 +16,8 @@ import { LucideSlidersHorizontal } from '@lucide/angular';
 import { MimiButton } from '@/components/ui/button';
 import { trimCode } from '../code/code-block';
 import type { ApiRow, DocExample, DocPlayground } from '../doc-page/doc-page.types';
-import { siteText } from '../i18n/locale';
+import { SITE_LOCALE } from '../i18n/locale';
+import { injectSiteText } from '../i18n/site-text';
 import { FoldedCode } from './folded-code';
 import {
   demoValue,
@@ -57,7 +59,10 @@ export function exampleFileCode(example: DocExample): string {
         [class.min-h-45]="!large()"
         [class.min-h-75]="large()"
       >
-        <ng-container #host />
+        <!-- Las demos están en español (su código no separa los textos): en /en lo declaran. -->
+        <div class="contents" data-slot="example-demo" [attr.lang]="demoLang">
+          <ng-container #host />
+        </div>
         <!-- Después de la demo en el DOM: con Tab, demo → botón → panel (el panel va debajo). -->
         @if (controls().length) {
           <button
@@ -99,10 +104,13 @@ export class ExampleCard {
   readonly playground = input<DocPlayground>();
   readonly api = input<readonly ApiRow[]>([]);
 
-  protected readonly text = siteText().playground;
+  protected readonly text = injectSiteText().playground;
+  protected readonly demoLang = inject(SITE_LOCALE) === 'es' ? null : 'es';
   protected readonly panelId = `playground-${nextId++}`;
   protected readonly open = signal(false);
-  protected readonly controls = computed(() => playgroundControls(this.playground(), this.api()));
+  protected readonly controls = computed(() =>
+    playgroundControls(this.playground(), this.api(), this.text.labels),
+  );
   protected readonly values = linkedSignal(() =>
     playgroundInitial(this.controls(), this.playground()),
   );

@@ -439,7 +439,7 @@ El pegamento del CDK es todo API pública y documentada: el `tabindex` itinerant
 **Costos y riesgos:**
 
 - Dos dependencias más en el proyecto del usuario.
-- aria exige **la misma versión exacta** de cdk. La CLI ya alinea toda peerDependency `@angular/*` al rango de `@angular/core` del proyecto (sección 5, «Qué hace `mimi`», punto 7). Como aria y cdk salen juntas, el gestor de paquetes resuelve las dos a la misma versión.
+- aria exige **la misma versión exacta** de cdk. La CLI ya alinea toda peerDependency `@angular/*` al rango de `@angular/core` del proyecto (sección 5, «Qué hace `mimi`», punto 7). Como aria y cdk salen juntas, el gestor de paquetes resuelve las dos a la misma versión. **Con un Angular de prueba** (un `@angular/core` cuyo rango lleva «-», por ejemplo `^22.4.0-next.0`; tanda 3C, 14/12/2026), los paquetes `@angular/*` que se agregan van en la **versión exacta**: la de `node_modules/@angular/core` si está instalado o, si no, la del rango sin `^` ni `~`. Con `^`, npm elegía para aria y para el cdk dos `next` distintas y daba ERESOLVE. Con una versión estable, el rango tal cual. Lo comprueba `ui.spec.ts`, y en la CI el trabajo «ng next · npm» de `cli-clean-projects.yml`.
 - aria figura como «New» en la documentación. Si cambia, se revisa con la rutina de la sección 12.
 
 #### Rodeos de aria
@@ -1553,7 +1553,14 @@ apps/docs/src/app/
 | `/dev/tokens`, `/dev/theme`, `/dev/code`                        | Páginas internas, sin sidebar y fuera del menú. **Solo en desarrollo:** sus rutas están en `app/dev/dev.routes.ts`, que la configuración `production` reemplaza por una lista vacía (`fileReplacements` en `angular.json`), y el build de producción usa `styles.prod.css` (importa `styles.css` y agrega `@source not './app/dev'`), así que sus clases no llegan al CSS del sitio (tarea 4.4) |
 | `**`                                                            | 404                                                                                                                                                                                                                                                                                                                                                                                             |
 
-Las rutas y los archivos están en inglés; los títulos visibles, en español. El idioma se separará con un prefijo en la ruta (tarea 5.9).
+Las rutas y los archivos están en inglés; los títulos visibles, en español o en inglés.
+
+**Idiomas** (1.0-22, 14/12/2026; diseño, «Idioma»): el español va en las rutas sin prefijo y el inglés en `/en/…`, con las mismas rutas (`APP_BASE_HREF` es `/en/` en inglés). El idioma sale de la URL al cargar la página (`SITE_LOCALE`) y cambiarlo la vuelve a cargar (`switchLocale`), así que nada reacciona al cambio en vivo.
+
+- El selector de la cabecera y el del menú del teléfono guardan la elección en `localStorage` (`mimi-docs-locale`), como el tema. El script de `index.html` pone `<html lang>` según la URL y, si se eligió inglés, lleva una URL sin `/en` a la misma página en inglés (salvo `/preview/…`).
+- Cada página tiene `<link rel="alternate" hreflang>` hacia sus dos versiones y `x-default` hacia el español (`SiteLocaleService`).
+- `llms.txt`, `llms-full.txt` y los `.md` también están en inglés, en `/en/` (el mismo script de la 1.0-18).
+- Cómo se escriben las traducciones: `docs/spec/plantilla-pagina.md`, «Dos idiomas». Los textos de los componentes de las demos siguen en español también en `/en` (los proveedores `MIMI_*_TEXT_ES` de las páginas).
 
 El router usa `withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' })` y `ViewportScroller.setOffset([0, 76])` (60px del header + 16px), para que los anclas no queden debajo del header.
 
@@ -1729,6 +1736,8 @@ El showcase se publica en **https://ng.mimiworks.dev** con **Cloudflare Workers*
 
 - **`wrangler.jsonc`** (raíz): sirve `dist/docs/browser` con `not_found_handling: "single-page-application"`. Sin `*.workers.dev` ni URLs de vista previa (`workers_dev: false`, `preview_urls: false`): solo el dominio propio.
 - **Build (Workers Builds, desde GitHub):** `pnpm build:docs` (`ng build docs`, sin la CLI), que antes ejecuta `apps/docs/scripts/check-public.mjs`: falla si `apps/docs/public` tiene archivos que no sean `.svg`, `.png`, `.ico`, `.webp` o `_headers`. Todo lo que está en `public/` se publica tal cual, y como Cloudflare compila desde GitHub, esa verificación es la última barrera para que un documento que cayó ahí por error no llegue al sitio (la prueba `public-files.spec.ts` ejecuta el mismo script). Un tipo nuevo se agrega a propósito en el script.
+  - El orden completo de `build:docs`: `check-public.mjs`, `install-map.mjs`, `ng build docs`, `apps/docs/scripts/llms.mjs` y `check-initial-js.mjs`.
+  - `llms.mjs` (1.0-18 y 1.0-22) escribe en la salida `llms.txt`, `llms-full.txt` y un `.md` por página (`docs/**/*.md`), y lo mismo en inglés bajo `en/`. Se publican con el sitio. Que Cloudflare sirva los `.md` como `text/markdown` no está comprobado; el servidor de las pruebas (`e2e/serve.mjs`) sí lo hace.
 - **Despliegue automático:** el Worker `mimi-ng-docs` está conectado a `nuki23/mimi-ng` con Workers Builds (confirmado por el usuario el 09/12/2026): cada push a `main` compila y despliega el sitio. Nada de una rama llega al sitio hasta que se fusiona. Respaldo, solo si Workers Builds falla: `pnpm build:docs` y `npx wrangler@4 deploy` a mano. Wrangler no es dependencia del repositorio; la versión mayor se fija en el comando y se revisa según la sección 12.
 - **Versiones del build:** Node en `.node-version` (24.18.0, dentro del rango de Angular 22); pnpm con la variable `PNPM_VERSION` del panel, igual a `packageManager` (12.5.1).
 - **Rutas:** una ruta sin archivo entrega `index.html` con estado 200 y la resuelve Angular. Recargar `/docs/components/button` funciona, y una ruta inexistente muestra la 404 del showcase, pero con estado **200** (soft 404). Por eso la 404 agrega `<meta name="robots" content="noindex">` mientras se muestra. El estado 404 real llega con el prerender (tarea 5.14).

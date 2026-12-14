@@ -4,7 +4,9 @@ import {
   provideMimiStepperText,
 } from '@/components/ui/stepper/stepper-texts';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { STEPPER_PAGE } from './stepper.page';
+import { STEPPER_PAGE_EN } from './stepper.page.en';
 
 /** Documentación de Stepper: la configuración está en stepper.page.ts (plantilla de página). */
 @Component({
@@ -17,5 +19,5 @@ import { STEPPER_PAGE } from './stepper.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepperPage {
-  protected readonly page = STEPPER_PAGE;
+  protected readonly page = injectLocalized(STEPPER_PAGE, STEPPER_PAGE_EN);
 }

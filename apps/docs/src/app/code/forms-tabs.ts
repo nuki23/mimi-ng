@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { MimiTabsImports } from '@/components/ui/tabs';
+import { injectSiteText } from '../i18n/site-text';
 import { CodeBlock } from './code-block';
-import { FORMS_KINDS, FORMS_LABELS, FORMS_SPECS, formsSnippet } from './forms-snippets';
+import { FORMS_KINDS, FORMS_SPECS, formsSnippet } from './forms-snippets';
 
 /**
  * «Con formularios» (R.13): el mismo campo con Signal Forms, Reactive Forms y plantilla, en
@@ -15,7 +16,7 @@ import { FORMS_KINDS, FORMS_LABELS, FORMS_SPECS, formsSnippet } from './forms-sn
     <div class="overflow-hidden rounded-card border bg-card">
       <mimi-tabs
         preserveContent
-        aria-label="Tipo de formulario"
+        [aria-label]="t.forms.kind"
         class="ms-3 w-full max-w-md border-b-0"
         style="gap: 0"
       >
@@ -25,7 +26,7 @@ import { FORMS_KINDS, FORMS_LABELS, FORMS_SPECS, formsSnippet } from './forms-sn
               [code]="tab.code"
               lang="angular-ts"
               [bordered]="false"
-              label="Código del formulario"
+              [label]="t.forms.code"
             />
           </mimi-tab>
         }
@@ -38,13 +39,14 @@ export class FormsTabs {
   /** Clave del componente en `FORMS_SPECS` (la de su página: `select`, `date-picker`…). */
   readonly component = input.required<string>();
 
+  protected readonly t = injectSiteText();
   protected readonly tabs = computed(() => {
     const spec = FORMS_SPECS[this.component()];
     if (!spec)
       throw new Error(`[Mimi docs] FormsTabs: «${this.component()}» no está en FORMS_SPECS.`);
     return FORMS_KINDS.map((kind) => ({
       id: kind,
-      label: FORMS_LABELS[kind],
+      label: this.t.forms.labels[kind],
       code: formsSnippet(spec, kind),
     }));
   });

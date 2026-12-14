@@ -1,5 +1,12 @@
 import { Routes } from '@angular/router';
+import { NAV_TITLES_EN } from '../../i18n/en/nav';
+import { byLocale } from '../../i18n/locale';
 import { blockRouteTitle } from '../../layout/docs-nav';
+
+/** El título de la pestaña de una guía, en el idioma de esta carga: «Tema · Mimi» / «Theme · Mimi». */
+function guideTitle(es: string): string {
+  return `${byLocale(es, NAV_TITLES_EN[es] ?? es)} · Mimi`;
+}
 
 /**
  * Rutas de la documentación (/docs/...). Se cargan con loadChildren desde app.routes.ts, así
@@ -10,58 +17,58 @@ export const DOCS_ROUTES: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'introduction' },
   {
     path: 'introduction',
-    title: 'Introducción · Mimi',
+    title: guideTitle('Introducción'),
     loadComponent: () => import('./introduction-page').then((m) => m.IntroductionPage),
   },
   {
     path: 'installation',
-    title: 'Instalación · Mimi',
+    title: guideTitle('Instalación'),
     loadComponent: () => import('./installation-page').then((m) => m.InstallationPage),
   },
   {
     path: 'foundations',
-    title: 'Fundamentos · Mimi',
+    title: guideTitle('Fundamentos'),
     loadComponent: () => import('./foundations-page').then((m) => m.FoundationsPage),
   },
   {
     path: 'sizes',
-    title: 'Tamaños · Mimi',
+    title: guideTitle('Tamaños'),
     loadComponent: () => import('./sizes-page').then((m) => m.SizesPage),
   },
   {
     path: 'states',
-    title: 'Estados · Mimi',
+    title: guideTitle('Estados'),
     loadComponent: () => import('./states/states-page').then((m) => m.StatesPage),
   },
   {
     path: 'theme',
-    title: 'Tema · Mimi',
+    title: guideTitle('Tema'),
     loadComponent: () => import('./theme/theme-page').then((m) => m.ThemePage),
   },
   // Guías de «Primeros pasos» con la plantilla de guías (guide-page/; tanda 3 de la 0.9.0).
   {
     path: 'customization',
-    title: 'Personalización · Mimi',
+    title: guideTitle('Personalización'),
     loadComponent: () => import('./guides/customization-page').then((m) => m.CustomizationPage),
   },
   {
     path: 'icons',
-    title: 'Iconos · Mimi',
+    title: guideTitle('Iconos'),
     loadComponent: () => import('./guides/icons-page').then((m) => m.IconsPage),
   },
   {
     path: 'accessibility',
-    title: 'Accesibilidad · Mimi',
+    title: guideTitle('Accesibilidad'),
     loadComponent: () => import('./guides/accessibility-page').then((m) => m.AccessibilityPage),
   },
   {
     path: 'compatibility',
-    title: 'Compatibilidad · Mimi',
+    title: guideTitle('Compatibilidad'),
     loadComponent: () => import('./guides/compatibility-page').then((m) => m.CompatibilityPage),
   },
   {
     path: 'migration',
-    title: 'Migrar desde PrimeNG / NG-ZORRO · Mimi',
+    title: guideTitle('Migrar desde PrimeNG / NG-ZORRO'),
     loadComponent: () => import('./guides/migration-page').then((m) => m.MigrationPage),
   },
   {

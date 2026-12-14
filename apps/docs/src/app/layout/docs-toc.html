@@ -1,6 +1,6 @@
 @if (items().length > 0) {
-  <nav aria-label="En esta página" class="sticky top-15 flex flex-col gap-1 py-10">
-    <p class="pb-1.5 text-[0.8125rem] font-semibold">En esta página</p>
+  <nav [attr.aria-label]="t.onThisPage" class="sticky top-15 flex flex-col gap-1 py-10">
+    <p class="pb-1.5 text-[0.8125rem] font-semibold">{{ t.onThisPage }}</p>
     <ul class="flex flex-col gap-1">
       @for (item of items(); track item.id) {
         <li [class.pl-3]="item.level === 3">
@@ -16,7 +16,7 @@
       }
     </ul>
     @if (resources().length) {
-      <p class="pt-4 pb-1.5 text-[0.8125rem] font-semibold">Recursos</p>
+      <p class="pt-4 pb-1.5 text-[0.8125rem] font-semibold">{{ t.resources }}</p>
       <ul class="flex flex-col gap-1" data-slot="resources">
         @for (resource of resources(); track resource.href) {
           <li>

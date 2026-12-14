@@ -3,7 +3,56 @@
 [![npm](https://img.shields.io/npm/v/@mimi-ng/cli)](https://www.npmjs.com/package/@mimi-ng/cli)
 [![Licencia: MIT](https://img.shields.io/npm/l/@mimi-ng/cli)](LICENSE)
 
-> Angular + Tailwind CSS components you copy into your project. Docs in Spanish; English coming soon.
+**[English](#english)** · **[Español](#español)**
+
+## English
+
+UI component library for **Angular 22** and **Tailwind CSS 4**, distributed as source code: a CLI copies each component into your project, and from then on the code is yours.
+
+- Documentation: https://ng.mimiworks.dev/en
+- Package: [`@mimi-ng/cli`](https://www.npmjs.com/package/@mimi-ng/cli) (0.x preview)
+
+Mimi for Angular is a [Mimi Works](https://mimiworks.dev) project.
+
+### Why "Mimi"
+
+Mimi comes from "mi, mi" ("my, my" in Spanish): my components, my tools, my work. It started as what I used in my own projects. But the idea I care about most is the opposite: that what you build with Mimi is yours. That is why Mimi is not installed as a closed box: the CLI copies each component into your project, and from then on the code is yours. You can change it as you like, and Mimi respects your changes when new versions come out.
+
+### Quick start
+
+In an Angular 22 project with Tailwind CSS 4 (`ng new my-app --style=tailwind`):
+
+```sh
+ng add @mimi-ng/cli
+ng g mimi button input card
+```
+
+```ts
+import { MimiButton } from '@/components/ui/button';
+
+@Component({
+  selector: 'app-root',
+  imports: [MimiButton],
+  template: `<button mimiBtn>Save</button>`,
+})
+export class App {}
+```
+
+More details in [`packages/cli/README.md`](packages/cli/README.md) and on the [Installation page](https://ng.mimiworks.dev/en/docs/installation).
+
+### Structure and development
+
+The repository holds the docs site (`apps/docs`), the component source (`packages/ui-core`) and the CLI (`packages/cli`). It needs Node.js 24.15+ and pnpm 12, and everything runs from the root: `pnpm install`, `pnpm dev` (the site at http://localhost:4200), `pnpm build`, `pnpm test` and `pnpm format`. The full list of commands, and how to try the CLI without publishing it, are in the Spanish section below. The project documents ([`docs/spec.md`](docs/spec.md), [`docs/plan.md`](docs/plan.md)) are in Spanish.
+
+### Contributing
+
+Bugs and suggestions go to the [repository issues](https://github.com/nuki23/mimi-ng/issues), in English or Spanish.
+
+### License
+
+[MIT](LICENSE). Third-party notices (Lucide, Octicons) are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## Español
 
 Librería de componentes UI para **Angular 22** y **Tailwind CSS 4** que se distribuye como código fuente: una CLI copia cada componente a tu proyecto y desde ese momento el código es tuyo.
 
@@ -14,7 +63,7 @@ Librería de componentes UI para **Angular 22** y **Tailwind CSS 4** que se dist
 
 Mimi para Angular es un proyecto de [Mimi Works](https://mimiworks.dev).
 
-## Por qué "Mimi"
+### Por qué "Mimi"
 
 Mimi viene de "mi, mi": mis componentes, mis herramientas, mis desarrollos. Empezó como lo que yo usaba en mis propios proyectos.
 
@@ -22,7 +71,7 @@ Pero la idea que más me importa es la contraria: que lo que construyas con Mimi
 
 Mimi nació como "lo mío". Su promesa es que sea tuyo.
 
-## Inicio rápido
+### Inicio rápido
 
 En un proyecto de Angular 22 con Tailwind CSS 4 (`ng new mi-app --style=tailwind`):
 
@@ -44,7 +93,7 @@ export class App {}
 
 Más detalles en [`packages/cli/README.md`](packages/cli/README.md) y en la [página de Instalación](https://ng.mimiworks.dev/docs/installation).
 
-## Estructura
+### Estructura
 
 ```
 apps/docs/          # Showcase: documentación y entorno de pruebas
@@ -54,7 +103,7 @@ docs/               # Especificación (spec.md), plan de tareas (plan.md y plan/
 angular.json        # Workspace de Angular con los proyectos "docs" y "ui-core"
 ```
 
-## Desarrollo
+### Desarrollo
 
 Requiere Node.js 24.15+ y pnpm 12 (ver `docs/spec.md`, sección 2). Todo se ejecuta desde la raíz.
 
@@ -70,7 +119,7 @@ pnpm test:cli       # solo la CLI (compila antes)
 pnpm format         # formatear con Prettier (pnpm format:check solo revisa)
 ```
 
-## Probar la CLI sin publicarla
+### Probar la CLI sin publicarla
 
 1. Compila la CLI y empaquétala en una carpeta **fuera de este repositorio** (aquí, `<carpeta-de-pruebas>`):
 
@@ -89,16 +138,16 @@ pnpm format         # formatear con Prettier (pnpm format:check solo revisa)
 
 3. Si vuelves a empaquetar la misma versión, dale otro nombre al `.tgz` antes de instalarlo: pnpm guarda en caché el contenido por nombre de archivo.
 
-## Contribuir
+### Contribuir
 
 Los errores y las sugerencias van en los [issues del repositorio](https://github.com/nuki23/mimi-ng/issues).
 
-## Documentación del proyecto
+### Documentación del proyecto
 
 - [`docs/spec.md`](docs/spec.md): especificación completa.
 - [`docs/plan.md`](docs/plan.md): índice de tareas, con el detalle de cada una en [`docs/plan/`](docs/plan/).
 - [`CHANGELOG.md`](CHANGELOG.md): cambios por versión.
 
-## Licencia
+### Licencia
 
 [MIT](LICENSE). Los avisos de terceros (Lucide, Octicons) están en [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

@@ -48,7 +48,9 @@ describe('/preview/blocks/:name', () => {
     // El Block va junto a la página (mismo lugar del router-outlet).
     const root = harness.fixture.nativeElement as HTMLElement;
     expect(root.querySelector('h1')?.textContent).toBe('Bloque falso');
-    expect(TestBed.inject(DOCUMENT).title).toBe('Vista previa de un Block · Mimi');
+    // Los Blocks están en inglés: la vista previa también, en los dos idiomas del sitio (I-1).
+    expect(TestBed.inject(DOCUMENT).title).toBe('Block preview · Mimi');
+    expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe('en');
     await harness.navigateByUrl('/preview/blocks/fake-01?state=loading');
     const links = TestBed.inject(DOCUMENT).head.querySelectorAll('link[data-mimi-blocks]');
     expect(links).toHaveLength(1);
@@ -73,7 +75,7 @@ describe('/preview/blocks/:name', () => {
 
   it('un nombre desconocido lo dice', async () => {
     const harness = await open('/preview/blocks/nope');
-    expect(harness.routeNativeElement?.textContent).toContain('No hay ningún Block llamado «nope»');
+    expect(harness.routeNativeElement?.textContent).toContain('There is no Block called “nope”');
   });
 
   it('?theme=dark pone .dark en el <html> del documento', async () => {

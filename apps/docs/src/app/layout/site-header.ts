@@ -7,6 +7,7 @@ import { ThemeService } from '../core/theme.service';
 import { SITE } from '../site';
 import { SiteIconButton } from './icon-button';
 import { MobileNavService } from './mobile-nav.service';
+import { injectShellText } from './shell-text';
 import { SiteHeaderMenus } from './site-header-menus';
 import { SiteSearch } from './site-search';
 import { SEARCH_FIELD_CLASSES, shortcutLabel } from './site-search-trigger';
@@ -29,6 +30,7 @@ export class SiteHeader {
   protected readonly mobileNav = inject(MobileNavService);
   protected readonly site = SITE;
   protected readonly links = SITE_SECTIONS;
+  protected readonly t = injectShellText();
   /** El campo del buscador mientras carga (el mismo que pinta `app-site-search`). */
   protected readonly searchField = SEARCH_FIELD_CLASSES;
   protected readonly shortcut = shortcutLabel(inject(DOCUMENT).defaultView?.navigator.platform);

@@ -4,7 +4,9 @@ import {
   provideMimiNumberInputText,
 } from '@/components/ui/number-input';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { NUMBER_INPUT_PAGE } from './number-input.page';
+import { NUMBER_INPUT_PAGE_EN } from './number-input.page.en';
 
 /** Documentación de Number Input: la configuración está en number-input.page.ts (plantilla de página). */
 @Component({
@@ -17,5 +19,5 @@ import { NUMBER_INPUT_PAGE } from './number-input.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NumberInputPage {
-  protected readonly page = NUMBER_INPUT_PAGE;
+  protected readonly page = injectLocalized(NUMBER_INPUT_PAGE, NUMBER_INPUT_PAGE_EN);
 }

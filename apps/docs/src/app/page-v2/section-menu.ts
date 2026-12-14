@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 import { MimiButton } from '@/components/ui/button';
 import { MimiCommand, type MimiCommandGroup, type MimiCommandItem } from '@/components/ui/command';
 import { MimiSheetImports } from '@/components/ui/sheet';
-import { siteText } from '../i18n/locale';
+import { injectSiteText } from '../i18n/site-text';
 import {
   type DocsNavKind,
   type DocsNavSection,
@@ -101,7 +101,7 @@ export class SectionMenu {
   /** El menú del sitio (en las pruebas, otro). */
   readonly nav = input<DocsNavSection[]>(DOCS_NAV);
 
-  protected readonly text = siteText();
+  protected readonly text = injectSiteText();
   protected readonly open = signal(false);
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);

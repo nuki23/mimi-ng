@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MIMI_TREE_TEXT_ES, provideMimiTreeText } from '@/components/ui/tree';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { TREE_PAGE } from './tree.page';
+import { TREE_PAGE_EN } from './tree.page.en';
 
 /** Documentación de Tree: la configuración está en tree.page.ts (plantilla de página). */
 @Component({
@@ -14,5 +16,5 @@ import { TREE_PAGE } from './tree.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TreePage {
-  protected readonly page = TREE_PAGE;
+  protected readonly page = injectLocalized(TREE_PAGE, TREE_PAGE_EN);
 }

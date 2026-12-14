@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { LucideCheck, LucideCopy } from '@lucide/angular';
 import { MimiButton } from '@/components/ui/button';
+import { injectUiText } from '../i18n/ui-text';
 
 /** Tiempo que se muestra el estado «Copiado». */
 export const COPIED_DURATION = 2000;
@@ -44,10 +45,10 @@ export const COPIED_DURATION = 2000;
         <svg lucideCopy [size]="withLabel() ? 14 : 16" aria-hidden="true"></svg>
       }
       @if (withLabel()) {
-        {{ copied() ? 'Copiado' : 'Copiar' }}
+        {{ copied() ? ui.copied : ui.copy }}
       }
     </button>
-    <span class="sr-only" aria-live="polite">{{ copied() ? 'Copiado' : '' }}</span>
+    <span class="sr-only" aria-live="polite">{{ copied() ? ui.copied : '' }}</span>
   `,
   host: { class: 'inline-flex' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -57,8 +58,9 @@ export class CopyButton {
   readonly text = input.required<string>();
   /** Muestra «Copiar»/«Copiado» junto al ícono. */
   readonly withLabel = input(false);
-  /** aria-label de la variante solo ícono. */
-  readonly label = input('Copiar');
+  protected readonly ui = injectUiText();
+  /** aria-label de la variante solo ícono (por defecto, «Copiar» en el idioma de la página). */
+  readonly label = input(this.ui.copy);
 
   protected readonly copied = signal(false);
   /**

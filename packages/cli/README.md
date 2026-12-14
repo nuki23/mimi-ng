@@ -3,7 +3,94 @@
 [![npm](https://img.shields.io/npm/v/@mimi-ng/cli)](https://www.npmjs.com/package/@mimi-ng/cli)
 [![Licencia: MIT](https://img.shields.io/npm/l/@mimi-ng/cli)](https://github.com/nuki23/mimi-ng/blob/main/LICENSE)
 
-> Angular + Tailwind CSS components you copy into your project. Docs in Spanish; English coming soon.
+**[English](#english)** · **[Español](#español)**
+
+## English
+
+Components for **Angular** and **Tailwind CSS 4** that a CLI copies into your project: from then on, the code is yours. One prefix (`mimi`), an optional typed theme, and forms with automatic errors.
+
+**0.x preview:** the API may change between minor versions until 1.0.
+
+Documentation: **https://ng.mimiworks.dev/en**
+
+### Requirements
+
+- Angular 22 (each Mimi version is tested with the current Angular major; see [Compatibility](https://ng.mimiworks.dev/en/docs/compatibility)).
+- Tailwind CSS 4. For a new project: `ng new my-app --style=tailwind`. For an existing one, follow the [Tailwind CSS guide for Angular](https://tailwindcss.com/docs/installation/framework-guides/angular).
+- Node.js `^22.22.3`, `^24.15.0` or `>=26` (the ones Angular 22 requires).
+
+### Installation
+
+```sh
+ng add @mimi-ng/cli
+```
+
+It checks Angular and Tailwind (if something is missing, it stops without changing anything) and sets up the project:
+
+- imports the Mimi theme in your global CSS, right after `@import "tailwindcss"`, and excludes `.mimi/` from the Tailwind scan (`@source not "../.mimi";`, with Tailwind 4.1 or later);
+- adds the `@/components/ui/*` alias to `tsconfig.json`;
+- registers the CLI in `angular.json`, so `ng g mimi` works;
+- installs `clsx`, `tailwind-merge` and `class-variance-authority` with your package manager;
+- creates `mimi.json` and the `.mimi/` folder.
+
+With `--icons` it also installs [`@lucide/angular`](https://lucide.dev) for your icons.
+
+**If you set up the CSS by hand, or installed with 0.3.0 or earlier,** add this after `@import "tailwindcss"` (the path goes from your global CSS to the `.mimi/` folder at the root; with `src/styles.css`, like this):
+
+```css
+@source not "../.mimi";
+```
+
+Without that line, Tailwind scans the original copies in `.mimi/` (they are in git) and your CSS keeps their classes even after you change them. `ng g mimi` warns you if it is missing. It needs Tailwind 4.1 or later: 4.0 does not understand `@source not`.
+
+### Adding components
+
+```sh
+ng g mimi button              # one
+ng g mimi button input card   # several at once
+ng g mimi                     # a menu to choose (interactive terminal)
+ng g @mimi-ng/cli:ui button   # long form (if Mimi is not in schematicCollections)
+```
+
+Each component is copied to `src/app/components/ui/<name>`, with whatever it needs, and missing dependencies are installed. Some use `@angular/cdk` and `@angular/aria` internally, official packages from the Angular team: `ng g mimi` installs them when needed (aria at the exact version of your cdk) and adds the CDK styles to your global CSS. Mimi needs `@angular/cdk` and `@angular/aria` 22.2.4 or later (with 22.2.3, Combobox and Select can fail when destroyed): if you already have an older version, `ng g mimi` warns you (it does not change them for you); update them with `ng update @angular/cdk @angular/aria`. More in [Foundations](https://ng.mimiworks.dev/en/docs/foundations).
+
+Then you import it like any other:
+
+```ts
+import { MimiButton } from '@/components/ui/button';
+
+@Component({
+  selector: 'app-root',
+  imports: [MimiButton],
+  template: `<button mimiBtn>Hello, Mimi</button>`,
+})
+export class App {}
+```
+
+The list of components and Blocks, with their commands, is in the Spanish section: [Componentes](#componentes) and [Blocks](#blocks) (the names are the same in both languages). Each has its page at `https://ng.mimiworks.dev/en/docs/components/<name>` or `/en/docs/blocks/<name>`.
+
+**Blocks** are screens and sections (sign in, sign up, settings, pricing…) built with Mimi components, added with the same command. **Pages** (`login-01`, `dashboard-01`…) are generated as a page of yours in `src/app/pages/<name>/` (`aliases.pages` in `mimi.json`), and the CLI gives you the line for `app.routes.ts` (it does not touch your routes); `--name` picks another name. **Sections** (`pricing-01`) are copied to `src/app/blocks/<name>` (`aliases.blocks`). If you modify a Block, `ng g mimi` does not touch it again when updating.
+
+### Your changes
+
+- Keep the `.mimi/` folder in git: it has the original copy of each file, and with it Mimi knows what you changed.
+- Components you modified are never overwritten unless you ask: `--overwrite` replaces them, and your version stays in `.mimi/base/<file>.modificado` to compare.
+- The ones you did not touch are updated when you run `ng g mimi` again with a new CLI version.
+- The update is all or nothing: if what you modified would stay on its version next to new pieces that do not fit (and the project might not compile), `ng g mimi` changes nothing and shows you the plan with the ways out: `--overwrite`, adapt it by hand, or `--partial` to apply what it can. `--dry-run` shows the changes without writing.
+
+### If you use pnpm
+
+Since pnpm 10, dependency install scripts are blocked until you approve them, and the install can fail with `ERR_PNPM_IGNORED_BUILDS`. Approve them with `pnpm approve-builds`. More on the [Installation page](https://ng.mimiworks.dev/en/docs/installation).
+
+### If the components have no styles
+
+If `ng build` succeeds but the components have no styles and the compiled CSS is much smaller than usual, your system may be blocking Tailwind’s native binary (we saw it on Windows, with App Control, with Tailwind 4.3.5). Tailwind then falls back to a mode that does not scan your files, with no error. It is not caused by Mimi. The Spanish section, [Si los componentes salen sin estilos](#si-los-componentes-salen-sin-estilos), has the commands to check it and the fixes.
+
+### License
+
+MIT. Includes Lucide icons (ISC); see `THIRD_PARTY_NOTICES.md`.
+
+## Español
 
 Componentes para **Angular** y **Tailwind CSS 4** que una CLI copia a tu proyecto: desde ese momento, el código es tuyo. Un solo prefijo (`mimi`), tema opcional y tipado, y formularios con errores automáticos.
 
@@ -15,13 +102,13 @@ Documentación: **https://ng.mimiworks.dev**
 
 ![Página de inicio de Mimi para Angular en ng.mimiworks.dev](https://raw.githubusercontent.com/nuki23/mimi-ng/main/docs/assets/mimi-ng-showcase.png)
 
-## Requisitos
+### Requisitos
 
 - Angular 22 (cada versión de Mimi se prueba con la mayor actual de Angular; ver [Compatibilidad](https://ng.mimiworks.dev/docs/compatibility)).
 - Tailwind CSS 4. Para un proyecto nuevo: `ng new mi-app --style=tailwind`. Si tu proyecto ya existe, sigue la [guía de Tailwind CSS para Angular](https://tailwindcss.com/docs/installation/framework-guides/angular).
 - Node.js `^22.22.3`, `^24.15.0` o `>=26` (los que exige Angular 22).
 
-## Instalación
+### Instalación
 
 ```sh
 ng add @mimi-ng/cli
@@ -45,7 +132,7 @@ Con `--icons` instala también [`@lucide/angular`](https://lucide.dev) para tus 
 
 Sin esa línea, Tailwind escanea las copias originales de `.mimi/` (van en git) y tu CSS lleva sus clases aunque ya las hayas cambiado. `ng g mimi` te avisa si falta. Necesita Tailwind 4.1 o superior: la 4.0 no entiende `@source not`.
 
-## Agregar componentes
+### Agregar componentes
 
 ```sh
 ng g mimi button              # uno
@@ -69,7 +156,7 @@ import { MimiButton } from '@/components/ui/button';
 export class App {}
 ```
 
-## Componentes
+### Componentes
 
 - **Accordion**: `ng g mimi accordion` · [documentación](https://ng.mimiworks.dev/docs/components/accordion)
 - **Avatar**: `ng g mimi avatar` · [documentación](https://ng.mimiworks.dev/docs/components/avatar)
@@ -117,7 +204,7 @@ export class App {}
 - **Tooltip**: `ng g mimi tooltip` · [documentación](https://ng.mimiworks.dev/docs/components/tooltip)
 - **Tree**: `ng g mimi tree` · [documentación](https://ng.mimiworks.dev/docs/components/tree)
 
-## Blocks
+### Blocks
 
 Pantallas y secciones (inicio de sesión, registro, ajustes, precios…) hechas con los componentes de Mimi. Se agregan con el mismo comando, por ejemplo `ng g mimi` seguido del nombre del Block, y los componentes que usan van a la carpeta de siempre.
 
@@ -136,18 +223,18 @@ El Block es tuyo; si lo modificas, `ng g mimi` no lo vuelve a tocar al actualiza
 - **table-01** (página: clientes con la Data Table en escritorio y una lista de tarjetas en móvil): `ng g mimi table-01` · [documentación](https://ng.mimiworks.dev/docs/blocks/table-01)
 - **signup-01** (página: registro con validación, medidor de contraseña y confirmación): `ng g mimi signup-01` · [documentación](https://ng.mimiworks.dev/docs/blocks/signup-01)
 
-## Tus cambios
+### Tus cambios
 
 - Guarda la carpeta `.mimi/` en git: tiene la copia original de cada archivo, y con ella Mimi sabe qué cambiaste tú.
 - Los componentes que modificaste nunca se sobrescriben sin que lo pidas: `--overwrite` los reemplaza, y tu versión queda en `.mimi/base/<archivo>.modificado` para comparar.
 - Los que no tocaste se actualizan al volver a ejecutar `ng g mimi` con una versión nueva de la CLI.
 - La actualización es de todo o nada: si lo que modificaste se quedaría en su versión junto a piezas nuevas que no encajan (y el proyecto podría no compilar), `ng g mimi` no cambia nada y te muestra el plan con las salidas: `--overwrite`, adaptarlo a mano, o `--partial` para aplicar lo posible. `--dry-run` muestra los cambios sin escribir.
 
-## Si usas pnpm
+### Si usas pnpm
 
 Desde pnpm 10, los scripts de instalación de las dependencias están bloqueados hasta que los apruebes, y la instalación puede fallar con `ERR_PNPM_IGNORED_BUILDS`. Apruébalos con `pnpm approve-builds`. Más detalles en la [página de Instalación](https://ng.mimiworks.dev/docs/installation).
 
-## Si los componentes salen sin estilos
+### Si los componentes salen sin estilos
 
 Si `ng build` termina bien pero los componentes salen sin estilos, y el CSS compilado pesa mucho menos de lo normal (en una prueba, unos 33 kB en vez de unos 100 kB), puede que tu sistema bloquee el binario nativo de Tailwind. Lo vimos en Windows, con el Control de aplicaciones, que bloqueó el binario de Tailwind 4.3.5: Tailwind usa entonces un respaldo que no escanea tus archivos, y no da ningún error. No es de Mimi.
 
@@ -159,7 +246,7 @@ node -e "require('./node_modules/@tailwindcss/oxide-win32-x64-msvc/tailwindcss-o
 
 Si falla con `ERR_DLOPEN_FAILED`, permite ese archivo en la política de tu sistema (con quien la administre) o fija una versión de Tailwind cuyo binario cargue; en la prueba donde lo vimos, la 4.3.3: `npm i -D --save-exact tailwindcss@4.3.3 @tailwindcss/postcss@4.3.3`. No desactives la política de seguridad para esto. Con otra versión, o en otro equipo, el resultado puede ser distinto.
 
-## Licencia
+### Licencia
 
 MIT. Incluye íconos de Lucide (ISC); ver `THIRD_PARTY_NOTICES.md`.
 

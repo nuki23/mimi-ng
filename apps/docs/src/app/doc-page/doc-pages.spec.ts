@@ -94,6 +94,8 @@ import { TabsPage } from '../pages/docs/components/tabs/tabs-page';
 import { TOGGLE_GROUP_PAGE } from '../pages/docs/components/toggle-group/toggle-group.page';
 import { ToggleGroupPage } from '../pages/docs/components/toggle-group/toggle-group-page';
 import { allTexts, liveExamples, validateDocPage } from './doc-page.rules';
+import { CONTENT_ES } from '../llms/content';
+import { type Translation, missingTranslations, translate } from '../i18n/translate';
 import { textLinks } from './doc-text';
 import { DOC_EXAMPLE_CATEGORIES, DOC_FORMS_ID, type DocPage } from './doc-page.types';
 
@@ -270,6 +272,17 @@ describe('Plantilla de las páginas de componentes (doc-pages)', () => {
       it('cumple la plantilla (secciones, límites, frases y nombres internos)', () => {
         const allowed = EXCEPTIONS[dir] ?? [];
         expect(validateDocPage(page).filter((e) => !allowed.some((a) => e.includes(a)))).toEqual(
+          [],
+        );
+      });
+
+      it('en inglés: la traducción está completa y cumple los mismos límites (1.0-22)', () => {
+        const entry = CONTENT_ES.find((e) => e.kind === 'component' && e.page === page);
+        expect(entry?.en, `falta ${dir}.page.en.ts`).toBeDefined();
+        expect(missingTranslations(page, entry!.en)).toEqual([]);
+        const english = translate(page, entry!.en as Translation<DocPage>);
+        const allowed = EXCEPTIONS[dir] ?? [];
+        expect(validateDocPage(english).filter((e) => !allowed.some((a) => e.includes(a)))).toEqual(
           [],
         );
       });

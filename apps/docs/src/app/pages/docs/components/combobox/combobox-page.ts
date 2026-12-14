@@ -2,7 +2,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MIMI_CHIP_TEXT_ES, provideMimiChipText } from '@/components/ui/chip';
 import { MIMI_COMBOBOX_TEXT_ES, provideMimiComboboxText } from '@/components/ui/combobox';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { COMBOBOX_PAGE } from './combobox.page';
+import { COMBOBOX_PAGE_EN } from './combobox.page.en';
 
 /** Documentación de Combobox: la configuración está en combobox.page.ts (plantilla de página). */
 @Component({
@@ -18,5 +20,5 @@ import { COMBOBOX_PAGE } from './combobox.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ComboboxPage {
-  protected readonly page = COMBOBOX_PAGE;
+  protected readonly page = injectLocalized(COMBOBOX_PAGE, COMBOBOX_PAGE_EN);
 }

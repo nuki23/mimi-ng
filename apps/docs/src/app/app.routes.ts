@@ -1,12 +1,16 @@
 import { Routes } from '@angular/router';
 import { loadComponentsStyles } from './core/components-styles';
 import { DEV_ROUTES } from './dev/dev.routes';
+import { byLocale } from './i18n/locale';
 
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    title: 'Mimi · Componentes para Angular y Tailwind CSS',
+    title: byLocale(
+      'Mimi · Componentes para Angular y Tailwind CSS',
+      'Mimi · Components for Angular and Tailwind CSS',
+    ),
     loadComponent: () => import('./pages/home-page').then((m) => m.HomePage),
   },
   {
@@ -19,17 +23,18 @@ export const routes: Routes = [
     loadChildren: () => import('./pages/docs/docs.routes').then((m) => m.DOCS_ROUTES),
   },
   // Vista previa de un Block a pantalla completa, sin el shell (App lo oculta): la carga el
-  // iframe de la página del Block (B.1-g).
+  // iframe de la página del Block (B.1-g). En inglés en los dos idiomas: los Blocks están en
+  // inglés (el título y `<html lang="en">`, revisión de accesibilidad de la 1.0-22).
   {
     path: 'preview/blocks/:name',
-    title: 'Vista previa de un Block · Mimi',
+    title: 'Block preview · Mimi',
     loadComponent: () => import('./preview/block-preview-page').then((m) => m.BlockPreviewPage),
   },
   // Uso interno, solo en desarrollo: no aparecen en el menú (dev/dev.routes.ts).
   ...DEV_ROUTES,
   {
     path: '**',
-    title: 'Página no encontrada · Mimi',
+    title: byLocale('Página no encontrada · Mimi', 'Page not found · Mimi'),
     loadComponent: () => import('./pages/not-found-page').then((m) => m.NotFoundPage),
   },
 ];

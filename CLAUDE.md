@@ -90,8 +90,8 @@ packages/cli/       # @mimi-ng/cli (Angular Schematics)
   - `git add` solo de rutas concretas de lo que tocaste en esa tarea: nunca `git add -A` ni `git add .`, nunca `.vscode/`.
   - `git config user.email` debe ser exactamente `220945288+nuki23@users.noreply.github.com`; si no, **no hagas el commit** y avísale. No cambies la configuración global de git.
   - El mensaje, solo el acordado: sin pie «Co-Authored-By», sin «Generated with…», sin «Claude-Session» ni ninguna mención a Claude o a una IA.
-  - Antes del push, verifica autor y mensaje con `git log -1 --format='%an <%ae>%n%B'`.
-  - Push sin `--force`. Si algo falla, detente y avisa.
+  - Después de cada commit, verifica autor y mensaje con `git log -1 --format='%an <%ae>%n%B'`; antes del push, los de todos los commits que van a subir (`git log origin/<rama>..HEAD --format='%an <%ae>%n%B'`, o `main..HEAD` si la rama no está en GitHub).
+  - Push sin `--force`. Si algo falla, detente y avisa. En modo autónomo, un solo push al terminar la tanda (A5).
 - **No publiques nada** (npm, tags, releases, despliegues): lo hace siempre el usuario, aunque autorice commits. Puedes darle los comandos (`docs/proceso/release.md`).
 - **Rupturas y obsoletos** (decidido por el usuario el 16/11/2026; spec 12): **hasta la 0.9.0** las rupturas estaban permitidas (desde ella, ninguna en las 0.9.x: ver abajo) y **no se mantienen obsoletos** (nada de alias ni exports `@deprecated` de transición: lo que cambia, cambia en esa versión), y cada ruptura va al CHANGELOG con cómo actualizar. **Desde la 1.0.0**, los cambios en componentes, `utils` y tema son compatibles; lo que se quite se marca obsoleto y vive al menos una versión menor. `/cerrar-grupo` lo comprueba según la versión.
   - **Desde la 0.9.0 (decidido por el usuario el 02/12/2026, D2 en `docs/plan/version-1.0.md`):** la 0.9.0 fue la última con rupturas libres; **ninguna 0.9.x trae rupturas** (después de la 0.9.9 siguen la 0.9.10, la 0.9.11…; la 1.0 se aplaza y su fecha la decide el usuario). Si un arreglo o una mejora necesitara una ruptura, detente y pregúntale al usuario (la alternativa sería una 0.10.0).
@@ -121,7 +121,12 @@ Se activa solo cuando el prompt de la sesión dice «modo autónomo». Mientras 
 
 **A4. Rupturas.** Hasta la 0.9.0 se permitían cambios de API, sin obsoletos de transición; **en las 0.9.x, ninguna ruptura** (D2, 02/12/2026; ver «Rupturas y obsoletos» en «Forma de trabajar»): si hiciera falta una, se detiene (A7). Todo lo que cambie algo publicado en la 0.2.0 se marca **RUPTURA** en el registro. El CHANGELOG no tiene sección «Sin publicar»: las rupturas las pasa al CHANGELOG la puerta del grupo, desde el registro.
 
-**A5. Commits.** Un commit por tarea en la rama, con las barreras de «Commit y push» (identidad noreply, `git add` de rutas concretas, nunca `-A` ni `.`, nunca `.vscode/`, sin atribución ni mención a Claude o a una IA, sin `--force`). Después de cada commit, push de la rama `auto/…` (nunca de otra). Fusionar a `main` lo hace siempre el usuario.
+**A5. Commits y un solo push** (el push, decidido por el usuario el 14/12/2026). Un commit por tarea en la rama, con las barreras de «Commit y push» (identidad noreply, `git add` de rutas concretas, nunca `-A` ni `.`, nunca `.vscode/`, sin atribución ni mención a Claude o a una IA, sin `--force`), y con `pnpm format:check`, `pnpm test` y `pnpm build` terminados y en 0 antes de cada uno.
+
+- **Un solo push, al terminar la tanda completa** (todas sus tareas, el informe y las revisiones), de la rama `auto/…` (nunca de otra). La CI se espera solo después de ese push (`gh run watch`, con el límite de A9).
+- **Si la CI falla:** se arregla, commit (con las mismas comprobaciones) y otro push; y se vuelve a esperar la CI.
+- **Riesgo aceptado por el usuario:** mientras no hay push, los commits solo están en el PC.
+- Fusionar a `main` lo hace siempre el usuario.
 
 **A6. Informe y criterios manuales.** El informe de cada tarea (plan breve, criterios de hecho con su evidencia, bundle crudo y gzip antes y después, CSS global, alertas, NO COMPROBADO y lista de archivos) va en `docs/auto/<rama sin «auto/»>.md` (por ejemplo, `docs/auto/grupo-2-2026-11-05.md`), una sección por tarea, y entra en el commit de la tarea. Antes de escribirlo se hace una revisión crítica propia: si la evidencia prueba de verdad cada criterio, si se salió del alcance, y los riesgos de bundle, accesibilidad, compatibilidad y privacidad.
 

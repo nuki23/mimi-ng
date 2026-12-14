@@ -15,6 +15,9 @@ import { ThemeService } from '../../../core/theme.service';
 import { GuidePageView } from '../../../guide-page/guide-page';
 import { bestText } from './theme-color';
 import { THEME_EDITOR, type ThemeEditor } from './theme-editor';
+import { SITE_LOCALE } from '../../../i18n/locale';
+import { injectLocalized } from '../../../i18n/localized';
+import { THEME_EN } from './theme.en';
 import { THEME_ES } from './theme.es';
 
 /** Muestras de color de la página «Tema» (spec 11). `base` es el neutro. */
@@ -41,6 +44,19 @@ export const THEME_DENSITIES: readonly { value: string; label: string; css: stri
   { value: 'normal', label: 'Normal', css: '40px' },
   { value: 'comfy', label: 'Cómoda', css: '44px' },
 ];
+
+/** Los nombres de las muestras, los radios y las densidades en inglés (1.0-22). */
+const OPTION_LABELS_EN: Readonly<Record<string, string>> = {
+  Neutro: 'Neutral',
+  Violeta: 'Violet',
+  Esmeralda: 'Emerald',
+  Azul: 'Blue',
+  Naranja: 'Orange',
+  Total: 'Full',
+  Compacta: 'Compact',
+  Normal: 'Normal',
+  Cómoda: 'Comfortable',
+};
 
 /** Valor propio del `<input type="color">` antes de elegir uno. */
 const CUSTOM_START = '#4f46e5';
@@ -100,16 +116,20 @@ export function themePresetCode(preset: MimiThemePreset): string {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemePage implements ThemeEditor {
-  protected readonly page = THEME_ES;
+  protected readonly page = injectLocalized(THEME_ES, THEME_EN);
   private readonly document = inject(DOCUMENT);
   /** Preset de la app (provideMimiTheme), si lo hay: es el tema «de fábrica» y se restaura al salir. */
   private readonly appPreset = inject(MIMI_THEME, { optional: true });
   /** El modo del sitio: la vista previa solo puede forzar el oscuro (ver la plantilla). */
   readonly siteDark = inject(ThemeService).isDark;
 
-  readonly swatches = THEME_SWATCHES;
-  readonly radii = THEME_RADII;
-  readonly densities = THEME_DENSITIES;
+  private readonly en = inject(SITE_LOCALE) === 'en';
+  /** Los nombres de las opciones en el idioma de la página (los valores no cambian). */
+  private readonly named = <T extends { value: string; label: string }>(list: readonly T[]) =>
+    this.en ? list.map((o) => ({ ...o, label: OPTION_LABELS_EN[o.label] ?? o.label })) : list;
+  readonly swatches = this.named(THEME_SWATCHES);
+  readonly radii = this.named(THEME_RADII);
+  readonly densities = this.named(THEME_DENSITIES);
 
   /** `base`, una muestra o un `#rrggbb` del selector nativo. */
   readonly primary = signal<string | null>('base');
@@ -129,7 +149,11 @@ export class ThemePage implements ThemeEditor {
   );
   readonly isFactory = computed(() => Object.keys(this.preset()).length === 0);
   readonly css = computed(
-    () => mimiThemeToCss(this.preset()) || '/* Sin cambios: el tema de fábrica. */\n',
+    () =>
+      mimiThemeToCss(this.preset()) ||
+      (this.en
+        ? '/* No changes: the default theme. */\n'
+        : '/* Sin cambios: el tema de fábrica. */\n'),
   );
   readonly code = computed(() => themePresetCode(this.preset()));
 

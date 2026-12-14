@@ -6,6 +6,7 @@ import {
   input,
   isDevMode,
 } from '@angular/core';
+import { injectSiteText } from '../i18n/site-text';
 import { guideMarkdown } from '../page-v2/markdown';
 import { PageHead } from '../page-v2/page-head';
 import { PagePager } from '../page-v2/page-pager';
@@ -46,7 +47,7 @@ import type { GuidePage } from './guide-page.types';
                 aria-hidden="true"
                 class="me-2.5 inline-grid size-6 place-items-center rounded-full bg-muted align-[2px] font-mono text-[0.75rem] font-normal"
                 >{{ section.step }}</span
-              ><span class="sr-only">Paso {{ section.step }}: </span>
+              ><span class="sr-only">{{ text.step(section.step) }}: </span>
             }
             {{ section.title }}
           </h2>
@@ -61,7 +62,8 @@ import type { GuidePage } from './guide-page.types';
 export class GuidePageView {
   readonly page = input.required<GuidePage>();
 
-  protected readonly markdown = computed(() => guideMarkdown(this.page()));
+  protected readonly text = injectSiteText();
+  protected readonly markdown = computed(() => guideMarkdown(this.page(), this.text));
 
   constructor() {
     if (isDevMode()) {

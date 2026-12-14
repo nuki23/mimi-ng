@@ -12,12 +12,29 @@
     <!--
       Aplica .dark y data-size antes de que cargue Angular para evitar el parpadeo. Mismas claves y
       valores por defecto que ThemeService (oscuro) y SiteSizeService (sm).
+      El idioma (1.0-22): lang según la URL (/en/… es inglés) y, si se eligió inglés en el selector
+      (mimi-docs-locale, como el tema), una URL sin /en abre la misma página en inglés. Las vistas
+      previas de los Blocks (/preview/…) no cambian.
     -->
     <script>
       (function () {
         var html = document.documentElement;
         var dark = true;
         var size = 'sm';
+        var path = location.pathname;
+        var en = path === '/en' || path.indexOf('/en/') === 0;
+        // Las vistas previas de los Blocks están en inglés en los dos idiomas.
+        html.lang = en || path.indexOf('/preview/') === 0 ? 'en' : 'es';
+        try {
+          if (
+            !en &&
+            path.indexOf('/preview/') !== 0 &&
+            localStorage.getItem('mimi-docs-locale') === 'en'
+          ) {
+            location.replace('/en' + (path === '/' ? '/' : path) + location.search + location.hash);
+            return;
+          }
+        } catch (e) {}
         try {
           var stored = localStorage.getItem('mimi-docs-theme');
           if (stored === 'light' || stored === 'dark') dark = stored === 'dark';

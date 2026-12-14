@@ -2,7 +2,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MIMI_DIALOG_TEXT_ES, provideMimiDialogText } from '@/components/ui/dialog';
 import { MIMI_SELECT_TEXT_ES, provideMimiSelectText } from '@/components/ui/select';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { DIALOG_PAGE } from './dialog.page';
+import { DIALOG_PAGE_EN } from './dialog.page.en';
 
 /** Documentación de Dialog: la configuración está en dialog.page.ts (plantilla de página). */
 @Component({
@@ -18,5 +20,5 @@ import { DIALOG_PAGE } from './dialog.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DialogPage {
-  protected readonly page = DIALOG_PAGE;
+  protected readonly page = injectLocalized(DIALOG_PAGE, DIALOG_PAGE_EN);
 }

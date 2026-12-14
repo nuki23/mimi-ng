@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { GuidePageView } from '../../../guide-page/guide-page';
+import { injectLocalized } from '../../../i18n/localized';
+import { ACCESSIBILITY_EN } from './accessibility.en';
 import { ACCESSIBILITY_ES } from './accessibility.es';
 
 @Component({
@@ -9,5 +11,5 @@ import { ACCESSIBILITY_ES } from './accessibility.es';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccessibilityPage {
-  protected readonly page = ACCESSIBILITY_ES;
+  protected readonly page = injectLocalized(ACCESSIBILITY_ES, ACCESSIBILITY_EN);
 }

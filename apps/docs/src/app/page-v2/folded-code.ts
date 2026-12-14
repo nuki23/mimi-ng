@@ -3,7 +3,8 @@ import { MimiButton } from '@/components/ui/button';
 import { CodeBlock, trimCode } from '../code/code-block';
 import { CopyButton } from '../code/copy-button';
 import type { CodeLang } from '../code/highlighter.service';
-import { siteText } from '../i18n/locale';
+import { injectSiteText } from '../i18n/site-text';
+import { injectUiText } from '../i18n/ui-text';
 
 let nextId = 0;
 
@@ -31,7 +32,7 @@ let nextId = 0;
           [lang]="lang()"
           [bordered]="false"
           [copyable]="short()"
-          [label]="label()"
+          [label]="label() ?? ui.exampleCode"
         />
       </div>
       @if (short()) {
@@ -88,9 +89,11 @@ let nextId = 0;
 export class FoldedCode {
   readonly code = input.required<string>();
   readonly lang = input<CodeLang>('angular-ts');
-  readonly label = input('Código del ejemplo');
+  /** El nombre del bloque de código; por defecto, «Código del ejemplo» en el idioma de la página. */
+  readonly label = input<string>();
 
-  protected readonly text = siteText();
+  protected readonly text = injectSiteText();
+  protected readonly ui = injectUiText();
   protected readonly id = `folded-code-${nextId++}`;
   readonly open = signal(false);
   /** Un código corto (el de los controles de «Uso», por ejemplo) no se pliega. */

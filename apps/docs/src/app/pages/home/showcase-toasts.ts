@@ -3,6 +3,7 @@ import { MimiButton } from '@/components/ui/button';
 import { MimiCardImports } from '@/components/ui/card';
 import { injectMimiToast } from '@/components/ui/toast';
 import type { MimiSize } from '@/components/ui/utils/size';
+import { injectShowcaseText } from './showcase-text';
 
 /** Vitrina de la landing: Toast en sus tres tamaños. */
 @Component({
@@ -11,13 +12,13 @@ import type { MimiSize } from '@/components/ui/utils/size';
   template: `
     <div mimiCard class="flex flex-col">
       <div mimiCardHeader>
-        <h3 mimiCardTitle class="font-bold">Avisos</h3>
-        <p mimiCardDescription>Toast en tres tamaños: pruébalos.</p>
+        <h3 mimiCardTitle class="font-bold">{{ t.title }}</h3>
+        <p mimiCardDescription>{{ t.description }}</p>
       </div>
       <div mimiCardContent class="flex flex-wrap gap-2">
         @for (size of sizes; track size) {
           <button mimiBtn variant="outline" [size]="size" (click)="show(size)">
-            Aviso {{ size }}
+            {{ t.button }} {{ size }}
           </button>
         }
       </div>
@@ -27,11 +28,12 @@ import type { MimiSize } from '@/components/ui/utils/size';
 })
 export class ShowcaseToasts {
   private readonly toast = injectMimiToast();
+  protected readonly t = injectShowcaseText().toasts;
   protected readonly sizes: MimiSize[] = ['sm', 'md', 'lg'];
 
   protected show(size: MimiSize): void {
-    this.toast.success('Preferencias guardadas', {
-      description: `Un aviso de tamaño ${size}.`,
+    this.toast.success(this.t.saved, {
+      description: this.t.size(size),
       size,
     });
   }

@@ -13,22 +13,15 @@ import { MimiButton } from '@/components/ui/button';
 import { MimiCardImports } from '@/components/ui/card';
 import { CodeBlock } from '../code/code-block';
 import { SITE } from '../site';
+import { injectHomeText } from './home/home-text';
 import { ShowcasePreferences } from './home/showcase-preferences';
 import { ShowcaseTeam } from './home/showcase-team';
 import { ShowcaseToasts } from './home/showcase-toasts';
 
-interface Feature {
-  icon: 'git-merge' | 'layers' | 'arrow-left-right' | 'list-checks';
-  title: string;
-  body: string;
-  /**
-   * Etiqueta para lo que todavía no existe (del todo): «Próximamente», o qué parte falta.
-   * Ninguna tarjeta enlaza a una página.
-   */
-  badge?: string;
-}
-
-/** Landing del showcase (spec 10, «Landing»). Ruta lazy: nada de aquí va al bundle inicial. */
+/**
+ * Landing del showcase (spec 10, «Landing»). Ruta lazy: nada de aquí va al bundle inicial. Los
+ * textos, en los dos idiomas, en `home/home-text.ts` (1.0-22).
+ */
 @Component({
   selector: 'app-home-page',
   imports: [
@@ -53,27 +46,5 @@ interface Feature {
 export class HomePage {
   protected readonly version = SITE.version;
 
-  protected readonly features: Feature[] = [
-    {
-      icon: 'git-merge',
-      title: 'Actualiza sin perder tus cambios',
-      body: 'Los componentes que modificaste nunca se sobrescriben, y los que no tocaste se actualizan solos al volver a ejecutar ng g mimi. La actualización es de todo o nada: --dry-run te muestra el plan antes de escribir.',
-    },
-    {
-      icon: 'layers',
-      title: 'Un solo prefijo, cero capas',
-      body: 'Todo se llama mimi: mimiBtn, mimiInput, mimiCard. Sin wrappers ni dependencias ocultas: el código que ves es el que corre.',
-    },
-    {
-      icon: 'arrow-left-right',
-      title: '¿Vienes de PrimeNG o NG-ZORRO? Te sentirás en casa',
-      body: 'Los mismos conceptos, presets de tema tipados y una tabla de equivalencias para migrar componente por componente.',
-      badge: 'Próximamente',
-    },
-    {
-      icon: 'list-checks',
-      title: 'Formularios listos: errores automáticos',
-      body: 'mimi-form-field lee el estado del FormControl y muestra el mensaje correcto sin escribir un solo @if.',
-    },
-  ];
+  protected readonly t = injectHomeText();
 }

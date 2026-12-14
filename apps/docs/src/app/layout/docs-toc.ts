@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { injectSiteText } from '../i18n/site-text';
 import type { PageResource } from './page-resources';
 
 export interface TocItem {
@@ -44,6 +45,7 @@ export class DocsToc {
   readonly content = input.required<HTMLElement>();
   /** «Recursos», debajo del índice (solo en las páginas nuevas, 1.0-20). */
   readonly resources = input<readonly PageResource[]>([]);
+  protected readonly t = injectSiteText().toc;
 
   protected readonly items = signal<TocItem[]>([]);
   protected readonly activeId = signal<string | null>(null);

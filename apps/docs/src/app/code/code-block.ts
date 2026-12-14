@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import type { SafeHtml } from '@angular/platform-browser';
+import { injectUiText } from '../i18n/ui-text';
 import { CopyButton } from './copy-button';
 import { type CodeLang, HighlighterService } from './highlighter.service';
 
@@ -42,8 +43,9 @@ export class CodeBlock {
   readonly copyable = input(true);
   /** Variante holgada del panel Código de CodePreview (diseño: 260px de alto, 20/24px). */
   readonly roomy = input(false);
-  /** aria-label del <pre>, para lectores de pantalla. */
-  readonly label = input('Código');
+  protected readonly ui = injectUiText();
+  /** aria-label del <pre>, para lectores de pantalla (por defecto, «Código» en su idioma). */
+  readonly label = input(this.ui.code);
 
   private readonly highlighter = inject(HighlighterService);
   protected readonly highlighted = signal<SafeHtml | null>(null);

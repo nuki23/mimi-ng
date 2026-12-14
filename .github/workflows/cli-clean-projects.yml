@@ -11,12 +11,25 @@
 # Sin secretos ni permisos de escritura, como ci.yml: solo lee el repo. No cambia ci.yml.
 # Corre en los PR, en main, en las ramas auto/… (para verla antes del PR) y una vez por semana
 # (una versión de parche de Angular o de Tailwind también puede romper un proyecto limpio).
+# En los PR y los push, solo si cambia la CLI o lo que instala (decidido por el usuario el
+# 14/12/2026): packages/**, el lockfile, package.json o este workflow. No es un check obligatorio
+# de main, así que un PR sin esos cambios no queda esperándolo. El cron y el manual, siempre.
 name: CLI en proyectos limpios
 
 on:
   pull_request:
+    paths:
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - 'package.json'
+      - '.github/workflows/cli-clean-projects.yml'
   push:
     branches: [main, 'auto/**']
+    paths:
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - 'package.json'
+      - '.github/workflows/cli-clean-projects.yml'
   schedule:
     - cron: '17 6 * * 1'
   workflow_dispatch:

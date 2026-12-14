@@ -2,7 +2,7 @@
   <div class="mx-auto flex h-15 max-w-[1320px] items-center gap-2 px-3.5 sm:px-6 lg:gap-3">
     <a
       routerLink="/"
-      aria-label="Mimi, inicio"
+      [attr.aria-label]="t.home"
       class="flex shrink-0 items-center gap-2.5 rounded-lg p-1 mimi-transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-(--mimi-press-scale)"
     >
       <!-- El símbolo de la marca (docs/brand/mimi-symbol.svg, copiado como favicon.svg). -->
@@ -16,7 +16,7 @@
 
     <!-- Navegación principal (5.10, D11). La sección actual en el color del texto. -->
     <nav
-      aria-label="Principal"
+      [attr.aria-label]="t.main"
       class="hidden items-center gap-0.5 text-[0.8125rem] font-medium text-muted-foreground lg:flex"
     >
       @for (link of links; track link.section) {
@@ -25,7 +25,7 @@
           [attr.aria-current]="section() === link.section ? 'true' : null"
           class="rounded-md px-2.5 py-1.5 mimi-transition hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=true]:font-semibold aria-[current=true]:text-foreground"
         >
-          {{ link.label }}
+          {{ t.sections[link.section] }}
         </a>
       }
     </nav>
@@ -58,7 +58,7 @@
             <path d="m21 21-4.34-4.34" />
             <circle cx="11" cy="11" r="8" />
           </svg>
-          <span class="min-w-0 flex-1 truncate text-start">Buscar componentes…</span>
+          <span class="min-w-0 flex-1 truncate text-start">{{ t.search }}</span>
           <kbd class="rounded-md border px-1.5 py-px font-mono text-[0.6875rem]">{{
             shortcut
           }}</kbd>
@@ -67,7 +67,7 @@
           type="button"
           appIconBtn="touch"
           aria-haspopup="dialog"
-          aria-label="Buscar componentes"
+          [attr.aria-label]="t.searchLabel"
           class="lg:hidden"
         >
           <svg
@@ -97,7 +97,7 @@
           aria-haspopup="menu"
           class="font-mono max-lg:hidden"
         >
-          ES<span class="sr-only">, idioma: Español</span
+          {{ t.languageCode }}<span class="sr-only">{{ t.languageName }}</span
           ><svg
             viewBox="0 0 24 24"
             fill="none"
@@ -113,7 +113,7 @@
         <button
           type="button"
           appIconBtn="text"
-          aria-label="Tema: Mimi"
+          [attr.aria-label]="t.themeName"
           aria-haspopup="menu"
           class="max-lg:size-11 max-lg:px-0"
         >
@@ -121,7 +121,7 @@
             aria-hidden="true"
             class="size-4 rounded-full border border-input bg-primary lg:size-2.5"
           ></span>
-          <span aria-hidden="true" class="max-lg:hidden">Tema: Mimi</span>
+          <span aria-hidden="true" class="max-lg:hidden">{{ t.themeName }}</span>
           <svg
             class="max-lg:hidden"
             viewBox="0 0 24 24"
@@ -142,7 +142,7 @@
       type="button"
       appIconBtn="header"
       class="max-lg:size-11 max-lg:[&_svg]:size-5"
-      [attr.aria-label]="theme.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+      [attr.aria-label]="theme.isDark() ? t.toLight : t.toDark"
       (click)="theme.toggle()"
     >
       @if (theme.isDark()) {
@@ -188,7 +188,7 @@
       [href]="site.githubUrl"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Repositorio de Mimi en GitHub"
+      [attr.aria-label]="t.github"
       appIconBtn="header"
       class="max-lg:hidden"
     >
@@ -204,7 +204,7 @@
       type="button"
       appIconBtn="touch"
       class="-mr-1.5 lg:hidden"
-      aria-label="Abrir menú"
+      [attr.aria-label]="t.openMenu"
       aria-controls="docs-mobile-nav"
       [attr.aria-expanded]="mobileNav.isOpen()"
       (click)="mobileNav.open()"
