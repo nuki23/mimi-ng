@@ -100,26 +100,32 @@ describe('Plantilla de las guías (guide-page)', () => {
         expect(guideLinks(page).filter((href) => !ready.has(href))).toEqual([]);
       });
 
-      it('se pinta: h1, la frase y un h2 por sección, con su id y en orden', async () => {
-        const el = await render(component);
-        expect(el.querySelector('h1')!.textContent!.trim()).toBe(page.name);
-        expect(el.querySelector('[data-slot="lead"]')!.textContent!.trim().length).toBeGreaterThan(
-          0,
-        );
-        expect(Array.from(el.querySelectorAll('h2')).map((h) => h.id)).toEqual(
-          page.sections.map((s) => s.id),
-        );
-        // Las tablas: encabezados de columna y de fila, y una región con nombre que se desplaza,
-        // con el anillo de foco del tema (revisión de accesibilidad de la puerta, M1).
-        for (const region of Array.from(el.querySelectorAll<HTMLElement>('[role="region"]'))) {
-          expect(region.getAttribute('aria-label')).toBeTruthy();
-          expect(region.className).toContain('focus-visible:outline-ring');
-          expect(region.querySelectorAll('thead th[scope="col"]').length).toBeGreaterThan(0);
-          expect(region.querySelectorAll('tbody tr').length).toBe(
-            region.querySelectorAll('tbody th[scope="row"]').length,
+      // 20 s, como los Blocks: con `pnpm test` entero, la máquina cargada llevó el render de
+      // /docs/states a 8.1 y 8.5 s (dos de tres vueltas, 10 y 13/12/2026) y superó los 5 s de serie.
+      it(
+        'se pinta: h1, la frase y un h2 por sección, con su id y en orden',
+        { timeout: 20_000 },
+        async () => {
+          const el = await render(component);
+          expect(el.querySelector('h1')!.textContent!.trim()).toBe(page.name);
+          expect(
+            el.querySelector('[data-slot="lead"]')!.textContent!.trim().length,
+          ).toBeGreaterThan(0);
+          expect(Array.from(el.querySelectorAll('h2')).map((h) => h.id)).toEqual(
+            page.sections.map((s) => s.id),
           );
-        }
-      });
+          // Las tablas: encabezados de columna y de fila, y una región con nombre que se desplaza,
+          // con el anillo de foco del tema (revisión de accesibilidad de la puerta, M1).
+          for (const region of Array.from(el.querySelectorAll<HTMLElement>('[role="region"]'))) {
+            expect(region.getAttribute('aria-label')).toBeTruthy();
+            expect(region.className).toContain('focus-visible:outline-ring');
+            expect(region.querySelectorAll('thead th[scope="col"]').length).toBeGreaterThan(0);
+            expect(region.querySelectorAll('tbody tr').length).toBe(
+              region.querySelectorAll('tbody th[scope="row"]').length,
+            );
+          }
+        },
+      );
     });
   }
 
