@@ -607,6 +607,15 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
     expect(css).toContain('--mimi-stepper-font-size: 0.875rem;');
   });
 
+  it('empty (G5.9): el preset genera --mimi-empty-*', () => {
+    const css = mimiThemeToCss({
+      components: { empty: { padding: '3rem', iconSize: '56px', radius: '4px' } },
+    });
+    expect(css).toContain('--mimi-empty-padding: 3rem;');
+    expect(css).toContain('--mimi-empty-icon-size: 56px;');
+    expect(css).toContain('--mimi-empty-radius: 4px;');
+  });
+
   it('los nombres de la 0.1.0 ya no están en el tipo del preset (M.28, 0.8.0)', () => {
     const removed = {
       // @ts-expect-error radii.badge se quitó: components.badge.radius.

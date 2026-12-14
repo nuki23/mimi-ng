@@ -18,6 +18,7 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   progress: [],
   separator: [],
   skeleton: [],
+  empty: [],
   input: ['forms'],
   textarea: ['forms'],
   switch: ['forms'],
@@ -318,7 +319,7 @@ export class FoundationData {
   static readonly packageRows = [
     {
       packages: 'Solo Angular y Tailwind',
-      components: 'Avatar, Badge, Button, Card, Separator y Skeleton',
+      components: 'Avatar, Badge, Button, Card, Empty, Separator y Skeleton',
     },
     {
       packages: '@angular/forms (ya está en tu proyecto)',

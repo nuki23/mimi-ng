@@ -10,6 +10,7 @@ export * from './lib/components/badge';
 export * from './lib/components/card';
 export * from './lib/components/separator';
 export * from './lib/components/skeleton';
+export * from './lib/components/empty';
 export * from './lib/components/avatar';
 export * from './lib/components/switch';
 export * from './lib/components/checkbox';

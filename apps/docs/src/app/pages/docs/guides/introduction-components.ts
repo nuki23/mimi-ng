@@ -20,6 +20,7 @@ export const INTRODUCTION_COMPONENTS: readonly { id: string; name: string; page:
   { id: 'date-range', name: 'Date Range', page: true },
   { id: 'dialog', name: 'Dialog', page: true },
   { id: 'dropdown-menu', name: 'Dropdown Menu', page: true },
+  { id: 'empty', name: 'Empty', page: true },
   { id: 'file-upload', name: 'File Upload', page: true },
   { id: 'form-field', name: 'FormField', page: true },
   { id: 'input', name: 'Input', page: true },

@@ -57,7 +57,8 @@ export type TokenComponent =
   | 'loading'
   | 'sheet'
   | 'accordion'
-  | 'stepper';
+  | 'stepper'
+  | 'empty';
 
 /**
  * Prefijo de cada componente, el mismo que COMPONENT_PREFIX de ui-core (desde P5, el nombre
@@ -106,6 +107,7 @@ export const TOKEN_PREFIX: Record<TokenComponent, string> = {
   sheet: 'sheet',
   accordion: 'accordion',
   stepper: 'stepper',
+  empty: 'empty',
 };
 
 export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
@@ -2365,6 +2367,48 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       default: '6px 0 10px -6px oklch(0 0 0 / .25)',
       preset: false,
       description: 'Sombra de la columna fija al desplazar.',
+    },
+  ],
+  empty: [
+    {
+      name: '--mimi-empty-padding',
+      default: '2rem',
+      preset: true,
+      description: 'Relleno en md (sm 1.5rem, lg 3rem).',
+    },
+    {
+      name: '--mimi-empty-icon-size',
+      default: '44px',
+      preset: true,
+      description: 'Diámetro del círculo del ícono en md (sm 36px, lg 52px).',
+    },
+    {
+      name: '--mimi-empty-radius',
+      default: 'radius-card',
+      inherits: '--mimi-radius-card',
+      preset: true,
+      description: 'Radio del borde punteado.',
+    },
+    {
+      name: '--mimi-empty-border',
+      default: 'border',
+      inherits: '--mimi-border',
+      preset: false,
+      description: 'Color del borde punteado.',
+    },
+    {
+      name: '--mimi-empty-icon-bg',
+      default: 'muted',
+      inherits: '--mimi-muted',
+      preset: false,
+      description: 'Fondo del círculo del ícono.',
+    },
+    {
+      name: '--mimi-empty-icon-fg',
+      default: 'muted-foreground',
+      inherits: '--mimi-muted-foreground',
+      preset: false,
+      description: 'Color del ícono.',
     },
   ],
 };

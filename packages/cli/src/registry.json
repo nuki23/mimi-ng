@@ -655,6 +655,11 @@
       "files": ["components/skeleton/skeleton.ts", "components/skeleton/index.ts"],
       "registryDependencies": ["utils/cn"]
     },
+    "empty": {
+      "type": "component",
+      "files": ["components/empty/empty.ts", "components/empty/index.ts"],
+      "registryDependencies": ["utils/cn", "utils/size"]
+    },
     "switch": {
       "type": "component",
       "files": ["components/switch/switch.ts", "components/switch/index.ts"],

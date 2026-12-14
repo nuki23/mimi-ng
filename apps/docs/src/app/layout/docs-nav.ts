@@ -159,6 +159,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       component('Progress', 'progress'),
       component('Skeleton', 'skeleton'),
       component('Loading', 'loading'),
+      component('Empty', 'empty'),
     ],
   },
   // Pantallas enteras (B.1): no cuentan como componentes. En sus páginas, el menú muestra solo

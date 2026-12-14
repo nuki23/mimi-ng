@@ -32,7 +32,7 @@ Prioridad según lo que pidan los usuarios. Sin orden fijo. Revisado en la G2.P:
 - [ ] G5.8 Rating (tanda A).
   - Depende de: — (spec 4: `FormValueControl`)
   - El patrón de la APG que corresponda (un grupo de radios); solo lectura y editable; `sm`, `md` y `lg`.
-- [ ] G5.9 Empty (tanda A). `mimi-empty`: estado vacío general.
+- [x] G5.9 Empty (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`). `mimi-empty`: estado vacío general.
   - Ícono o imagen (`[mimiEmptyIcon]` o contenido), título, descripción y acciones, como ranuras; variante normal y con borde punteado; `size` (`MimiSized`).
   - Ejemplos: tabla vacía, sin resultados de búsqueda, error al cargar y sin permisos.
   - Sin cambiar Data Table, Table ni Tree (usarlo dentro de ellos sería otra tarea, sin ruptura).

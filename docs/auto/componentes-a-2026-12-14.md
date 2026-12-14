@@ -37,3 +37,30 @@ Las decisiones del 14/12/2026, como **D14**:
 - **El resultado:** con eso, las tres comprobaciones en 0 (894, 1304 y 232).
 
 **Bundle antes de la tanda** (`main` en `b861da3`): JS inicial 312.55 kB crudo / 100.02 kB gzip; CSS global 178.83 kB crudo / 25.45 kB gzip.
+
+## 1. G5.9 Empty (`mimi-empty`)
+
+**Plan breve.** Un contenedor (`mimi-empty`, con `<ng-content />`) y cuatro directivas sobre los elementos del usuario (`[mimiEmptyIcon]`, `[mimiEmptyTitle]`, `[mimiEmptyDescription]`, `[mimiEmptyActions]`), como Card. `variant` `plain | dashed`, `size` con `MimiSized`. El aspecto parte de la zona de soltar de File Upload (el precedente más cercano: un círculo `muted` con el ícono, un título y un texto). Sin texto propio, así que sin `MIMI_EMPTY_TEXT`. Sin cambiar Data Table, Table ni Tree.
+
+**Criterios de hecho:**
+
+| Criterio                                                               | Evidencia                                                                                                                                                                                                                               |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Componente con ranuras (ícono o imagen, título, descripción, acciones) | `packages/ui-core/src/lib/components/empty/empty.ts`; `empty.spec.ts`, 5 pruebas. **Rojo:** «Could not resolve "./empty"». **Verde:** 5 de 5.                                                                                           |
+| `plain` y `dashed`; `sm`, `md` y `lg`                                  | `empty.spec.ts` («plain / dashed», «size y herencia del contenedor»); las variables de escala en `theme-base.css` (`--mimi-empty-p`, `-icon-s`, `-svg`, `-title`, `-text`, `-gap-s`).                                                   |
+| Tokens del componente con respaldo a tokens existentes (A3)            | 6 variables `--mimi-empty-*` (tabla en spec 13), `MimiEmptyTokens` (`padding`, `iconSize`, `radius`). `provider.spec.ts`: **rojo** TS2353 («'empty' does not exist»), **verde** después. Fila en `docs/auto/decisiones-por-defecto.md`. |
+| `class` del usuario con `cn()` en cada pieza                           | `empty.spec.ts` («class gana»).                                                                                                                                                                                                         |
+| Ejemplos: tabla vacía, sin resultados, error al cargar, sin permisos   | `apps/docs/src/app/pages/docs/components/empty/examples/` (demo, tamaños, variantes, tabla, búsqueda, permisos, error), todos de menos de 80 líneas; `empty-page.spec.ts`.                                                              |
+| Accesibilidad                                                          | El círculo es `aria-hidden`; sin rol propio. El ejemplo de búsqueda usa una región `role="status"` que ya existe antes del cambio; el de error, `role="alert"`. Puntos en la página.                                                    |
+| Página con la plantilla, en español e inglés                           | `empty.page.ts`, `empty.page.en.ts`; `doc-pages.spec.ts` (límites y orden, los dos idiomas).                                                                                                                                            |
+| axe en claro y oscuro                                                  | `pnpm e2e --project=chromium -g components.empty`: 7 de 7 (axe en claro y oscuro, en español y en inglés; sin español en la plantilla en `/en`; abre sin errores ni scroll lateral).                                                    |
+| Registro de la CLI, README, schema, mapa de instalación, menú, `llms`  | `registry.json`, `ui/schema.json`, `packages/cli/README.md`, `install-map.json`, `docs-nav.ts`, `docs.routes.ts`, `llms/content.ts`, `foundations.data.ts` / `.en.ts`, `introduction-components.ts`.                                    |
+| Spec                                                                   | Catálogo («Grupo 5»), archivos por componente, tabla de tamaños, sección 13 «Empty». `api-1.0.md`: sección `### empty` y `MimiEmptyTokens` en los exports del tema.                                                                     |
+
+**Bundle:** JS inicial sin cambios (312.55 / 100.02 kB). CSS global 178.83 → 179.34 kB crudo (+0.51), 25.45 → 25.55 kB gzip (+0.10): son las variables de escala de `theme-base.css`; las clases del componente no entran en el CSS global (`@source not` en `styles.css`, como los demás).
+
+**Para el CHANGELOG (Added):** componente **Empty** (`ng g mimi empty`): `MimiEmpty`, `MimiEmptyIcon`, `MimiEmptyTitle`, `MimiEmptyDescription`, `MimiEmptyActions`, `MimiEmptyImports`, `MimiEmptyVariant`. En el tema: las variables `--mimi-empty-*` de la escala en `theme-base.css` y el tipo `MimiEmptyTokens` (`components.empty` en el preset). Para quien actualiza: volver a correr `ng g mimi` con la CLI nueva actualiza el tema si no lo modificó; con un tema modificado, sin las variables nuevas, Empty usa sus valores de respaldo de `md` en los tres tamaños.
+
+**Comprobaciones antes del commit:** `pnpm format:check` 0; `pnpm build` 0; `pnpm test` 0 (906, 1310 y 232). Un primer `pnpm test` salió en rojo en `sizes-page.spec.ts`: la fila nueva de la tabla de tamaños de la spec no estaba en la página «Tamaños»; la agregué en `sizes.data.ts` y `sizes.en.ts`.
+
+**Alertas:** el doc comment citaba la tarea («G5.9»); lo quité de `empty.ts` y `types.ts` antes del commit (lo exige `internal-refs.spec.ts`).

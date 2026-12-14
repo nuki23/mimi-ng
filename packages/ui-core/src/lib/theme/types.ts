@@ -698,6 +698,20 @@ export interface MimiComponentTokens {
   sheet?: MimiSheetTokens;
   accordion?: MimiAccordionTokens;
   stepper?: MimiStepperTokens;
+  empty?: MimiEmptyTokens;
+}
+
+/**
+ * Empty. El borde punteado y los colores del círculo van en el CSS (`--mimi-empty-border`,
+ * `-icon-bg`, `-icon-fg`). Los de tamaño valen para `md`; `sm` y `lg` usan los de la escala.
+ */
+export interface MimiEmptyTokens {
+  /** Relleno (2rem; sm 1.5rem, lg 3rem). */
+  padding?: string;
+  /** Diámetro del círculo del ícono (44px; sm 36px, lg 52px). */
+  iconSize?: string;
+  /** Radio del borde punteado (el de las tarjetas, `--mimi-radius-card`). */
+  radius?: string;
 }
 
 /**

@@ -203,7 +203,10 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
             label: 'Technical base',
             columns: ['Uses', 'Components'],
             rows: [
-              ['Only Angular and Tailwind', 'Avatar, Badge, Button, Card, Separator and Skeleton'],
+              [
+                'Only Angular and Tailwind',
+                'Avatar, Badge, Button, Card, Empty, Separator and Skeleton',
+              ],
               [
                 '@angular/forms (already in your project)',
                 'Input, Textarea, Switch, Checkbox and FormField',

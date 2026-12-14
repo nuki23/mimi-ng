@@ -88,6 +88,10 @@
             "label": "dropdown-menu"
           },
           {
+            "value": "empty",
+            "label": "empty"
+          },
+          {
             "value": "file-upload",
             "label": "file-upload"
           },

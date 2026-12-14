@@ -287,6 +287,22 @@ Por componente (la carpeta de `packages/ui-core/src/lib/components/`, más `util
 
 - **Exports** (`index.ts`): `MimiDropdownMenu`, `MimiDropdownMenuAlign`, `MimiDropdownMenuContent`, `MimiDropdownMenuImports`, `MimiDropdownMenuSide`, `MimiDropdownMenuTrigger`, `MimiMenuCheckboxItem`, `MimiMenuItem`, `MimiMenuItemTone`, `MimiMenuLabel`, `MimiMenuRadioGroup`, `MimiMenuRadioItem`, `MimiMenuSeparator`, `MimiMenuSub`, `MimiMenuSubContent`, `MimiMenuSubTrigger`.
 
+### empty
+
+Agregado en la 0.9.4 (G5.9, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza                  | Selector                 | Entradas                          | Salidas |
+| ---------------------- | ------------------------ | --------------------------------- | ------- |
+| `MimiEmpty`            | `mimi-empty`             | `size`, `variant`, comunes: class | —       |
+| `MimiEmptyIcon`        | `[mimiEmptyIcon]`        | comunes: class                    | —       |
+| `MimiEmptyTitle`       | `[mimiEmptyTitle]`       | comunes: class                    | —       |
+| `MimiEmptyDescription` | `[mimiEmptyDescription]` | comunes: class                    | —       |
+| `MimiEmptyActions`     | `[mimiEmptyActions]`     | comunes: class                    | —       |
+
+- Sin texto propio: no pinta ni anuncia nada que no ponga el usuario.
+- **Variables propias** (`--mimi-…`): empty-border, empty-gap-s, empty-icon-bg, empty-icon-fg, empty-icon-s, empty-icon-size, empty-p, empty-padding, empty-radius, empty-svg, empty-text, empty-title.
+- **Exports** (`index.ts`): `MimiEmpty`, `MimiEmptyActions`, `MimiEmptyDescription`, `MimiEmptyIcon`, `MimiEmptyImports`, `MimiEmptyTitle`, `MimiEmptyVariant`.
+
 ### file-upload
 
 | Pieza            | Selector           | Entradas                                                                                                                                                                                    | Salidas                 |
@@ -636,4 +652,4 @@ Por componente (la carpeta de `packages/ui-core/src/lib/components/`, más `util
 
 ### theme
 
-- **Exports** (`index.ts`): `MIMI_THEME`, `MIMI_THEME_NEUTRAL`, `MIMI_THEME_STYLE_ID`, `MimiAccordionTokens`, `MimiAvatarTokens`, `MimiBadgeTokens`, `MimiButtonTokens`, `MimiCardTokens`, `MimiCheckboxTokens`, `MimiChipTokens`, `MimiColorPickerTokens`, `MimiColorTokens`, `MimiComboboxTokens`, `MimiCommandTokens`, `MimiComponentTokens`, `MimiConfirmTokens`, `MimiControlSizeTokens`, `MimiControlTokens`, `MimiDateTokens`, `MimiDialogTokens`, `MimiEffectTokens`, `MimiFieldTokens`, `MimiFileUploadTokens`, `MimiFontTokens`, `MimiInputMaskTokens`, `MimiInputOtpTokens`, `MimiInputTokens`, `MimiLoadingTokens`, `MimiMenuTokens`, `MimiMotionTokens`, `MimiNumberInputTokens`, `MimiPaginationTokens`, `MimiPasswordTokens`, `MimiPopoverTokens`, `MimiProgressTokens`, `MimiRadiusTokens`, `MimiSelectTokens`, `MimiSeparatorTokens`, `MimiShadowTokens`, `MimiSharedTokens`, `MimiSheetTokens`, `MimiSkeletonTokens`, `MimiSliderTokens`, `MimiSortableTokens`, `MimiStepperTokens`, `MimiSwitchTokens`, `MimiTableTokens`, `MimiTabsTokens`, `MimiTagsInputTokens`, `MimiTextareaTokens`, `MimiThemePreset`, `MimiToastTokens`, `MimiToggleGroupTokens`, `MimiToolbarTokens`, `MimiTooltipTokens`, `MimiTreeTokens`, `applyMimiTheme`, `mimiThemeToCss`, `provideMimiTheme`.
+- **Exports** (`index.ts`): `MIMI_THEME`, `MIMI_THEME_NEUTRAL`, `MIMI_THEME_STYLE_ID`, `MimiAccordionTokens`, `MimiAvatarTokens`, `MimiBadgeTokens`, `MimiButtonTokens`, `MimiCardTokens`, `MimiCheckboxTokens`, `MimiChipTokens`, `MimiColorPickerTokens`, `MimiColorTokens`, `MimiComboboxTokens`, `MimiCommandTokens`, `MimiComponentTokens`, `MimiConfirmTokens`, `MimiControlSizeTokens`, `MimiControlTokens`, `MimiDateTokens`, `MimiDialogTokens`, `MimiEffectTokens`, `MimiEmptyTokens`, `MimiFieldTokens`, `MimiFileUploadTokens`, `MimiFontTokens`, `MimiInputMaskTokens`, `MimiInputOtpTokens`, `MimiInputTokens`, `MimiLoadingTokens`, `MimiMenuTokens`, `MimiMotionTokens`, `MimiNumberInputTokens`, `MimiPaginationTokens`, `MimiPasswordTokens`, `MimiPopoverTokens`, `MimiProgressTokens`, `MimiRadiusTokens`, `MimiSelectTokens`, `MimiSeparatorTokens`, `MimiShadowTokens`, `MimiSharedTokens`, `MimiSheetTokens`, `MimiSkeletonTokens`, `MimiSliderTokens`, `MimiSortableTokens`, `MimiStepperTokens`, `MimiSwitchTokens`, `MimiTableTokens`, `MimiTabsTokens`, `MimiTagsInputTokens`, `MimiTextareaTokens`, `MimiThemePreset`, `MimiToastTokens`, `MimiToggleGroupTokens`, `MimiToolbarTokens`, `MimiTooltipTokens`, `MimiTreeTokens`, `applyMimiTheme`, `mimiThemeToCss`, `provideMimiTheme`.

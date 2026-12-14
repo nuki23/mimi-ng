@@ -288,6 +288,11 @@ export const DOCS_ROUTES: Routes = [
     loadComponent: () => import('./components/skeleton/skeleton-page').then((m) => m.SkeletonPage),
   },
   {
+    path: 'components/empty',
+    title: 'Empty · Mimi',
+    loadComponent: () => import('./components/empty/empty-page').then((m) => m.EmptyPage),
+  },
+  {
     path: 'components/avatar',
     title: 'Avatar · Mimi',
     loadComponent: () => import('./components/avatar/avatar-page').then((m) => m.AvatarPage),

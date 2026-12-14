@@ -116,6 +116,7 @@
     "packages": ["@angular/aria", "@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
+  "empty": { "items": ["utils/size"], "packages": [], "css": [] },
   "file-upload": {
     "items": ["button", "progress", "utils/field-state", "utils/size"],
     "packages": ["@angular/cdk", "@angular/forms"],

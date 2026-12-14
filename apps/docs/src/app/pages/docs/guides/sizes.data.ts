@@ -145,6 +145,11 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
     changes:
       'Círculo 28 / 32 / 40 px, número 12 / 13 / 15 px, título 12,5 / 13 / 15 px y texto de debajo 11 / 11,5 / 13 px.',
   },
+  {
+    component: 'Empty',
+    changes:
+      'Relleno 24 / 32 / 48 px, círculo del ícono 36 / 44 / 52 px, título 15 / 16 / 18 px y texto 13 / 14 / 15 px.',
+  },
 ];
 
 /** Cómo se pide un tamaño (los tres modos). */
