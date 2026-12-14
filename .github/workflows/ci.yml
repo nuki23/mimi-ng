@@ -11,6 +11,12 @@
 # los que se saltan no se confundan con los checks que exige main, que son los del PR (y los de
 # main): «Formato y build», «Pruebas (docs, ui-core y CLI)» y «Playwright (<proyecto>)».
 #
+# Tampoco corre un push a auto/… que, desde la última CI en verde de la rama, solo cambia
+# documentos que nada lee (decidido por el usuario el 14/12/2026; .github/scripts/
+# solo-documentos.mjs y su prueba, apps/docs/src/app/ci-filters.spec.ts). En los PR y en main,
+# sin filtros: los checks obligatorios siempre salen. No se usa `paths-ignore` porque valdría
+# también para main (un mismo evento push no puede filtrar por rama).
+#
 # Playwright corre en el contenedor oficial (mcr.microsoft.com/playwright), que ya trae los cinco
 # navegadores y sus dependencias del sistema: sin apt ni descargas de navegadores (en el PR #32,
 # `playwright install --with-deps webkit` se quedó 20 min en un espejo de Ubuntu lento). La
@@ -41,10 +47,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      contents: read
+      actions: read
       pull-requests: read
     outputs:
       run: ${{ steps.check.outputs.run }}
     steps:
+      # Solo el script del filtro de documentos (abajo); el resto del repo no hace falta aquí.
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
       - id: check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,11 +68,24 @@ jobs:
             exit 0
           fi
           open=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq length)
-          if [ "$open" = "0" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
+          if [ "$open" != "0" ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
             echo "::notice::La rama $BRANCH tiene un PR abierto: la CI corre en el evento del PR."
+            exit 0
+          fi
+          # Solo documentos (decidido por el usuario el 14/12/2026): si desde la última CI en verde
+          # de esta rama (o, si no hay, desde main) solo cambiaron documentos que nada lee, no corre.
+          # Se compara con la última en verde, no con el push anterior: así un push de documentos
+          # que cancela una corrida a medias (concurrency) no deja código sin probar.
+          base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=$BRANCH&status=success&per_page=1" \
+            --jq '.workflow_runs[0].head_sha // empty' 2>/dev/null || true)
+          files=$(gh api "repos/$GITHUB_REPOSITORY/compare/${base:-main}...$GITHUB_SHA" \
+            --jq 'if (.files | length) >= 300 then "" else .files[].filename end' 2>/dev/null || true)
+          if [ "$(printf '%s\n' "$files" | node .github/scripts/solo-documentos.mjs)" = "true" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Desde ${base:-main}, solo cambiaron documentos: la CI no corre."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
   build:
