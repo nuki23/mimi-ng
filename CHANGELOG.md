@@ -2,6 +2,47 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
+## 0.9.3 (13/12/2026): variables de movimiento, `sheetClass` en los menús y `sm` coherente
+
+Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita. Se añaden entradas y variables nuevas (Command, Dropdown Menu, Context Menu y los temas); cambian el aspecto de `sm` en algunos campos y dónde queda la opción elegida en la hoja de Select.
+
+### Cómo actualizar desde la 0.9.2
+
+Instala la 0.9.3 (`npm i -D @mimi-ng/cli@0.9.3`, o con tu gestor) y ejecuta `ng g mimi` con tus componentes (por ejemplo, `ng g mimi select dropdown-menu command input badge`); con `--dry-run` ves antes lo que haría. Cambia el tema (`theme-base.css`, tres variables internas de la escala, y `theme/types.ts`) y la utilidad de los campos (`utils/field-styles.ts`):
+
+- **No modificaste nada:** se actualiza todo solo, también el tema, y la CLI lo dice («theme actualizado de 0.9.2 a 0.9.3», «select actualizado de 0.9.2 a 0.9.3»).
+- **Modificaste un componente o el tema:** `ng g mimi` no cambia nada y muestra el aviso de siempre, con sus tres salidas (`--overwrite`, adaptar a mano o `--partial`; ver «Cómo actualizar desde la 0.9.0», en la 0.9.1). Con `--partial` y el tema de la 0.9.2, los componentes compilan y se ven como en la 0.9.2: las variables nuevas tienen su valor de respaldo en cada componente, así que solo falta el cambio de `sm` de abajo.
+
+### Componentes
+
+**Añadido:**
+
+- **Command:** `current` en cada comando (`MimiCommandItem.current`: `true`, `'page'`, `'step'` o `'location'`) pone `aria-current` y una marca visible en ese comando. La salida nueva `(escape)` de `mimi-command` avisa de Escape con el buscador vacío, para cerrar la hoja o el panel que lo contenga. Cambian `command/command.ts` y `option-list/option-list.ts` (el campo opcional `current` en `MimiListOption`).
+- **Dropdown Menu y Context Menu:** entrada nueva `sheetClass`, las clases de la hoja del teléfono, mezcladas con `cn()`. Con ella vuelve la hoja flotante de antes de la 0.9.2: `sheetClass="[--mimi-sheet-inset:0.5rem] rounded-b-[var(--mimi-radius-card)] border-x border-b pb-0"`. Cambian `dropdown-menu/dropdown-menu.ts` y `context-menu/context-menu.ts`.
+- **Variables de movimiento para temas**, neutras por defecto: sin definirlas, nada cambia.
+  - En todos los campos: `--mimi-input-focus-line` y `--mimi-input-focus-line-color` (una línea abajo con el foco: una sombra interior que aparece sin animación), `--mimi-input-focus-lift` (cuánto sube) y `--mimi-input-focus-shadow` (una sombra).
+  - En Button: `--mimi-button-hover-lift`.
+  - En el preset: `components.input.focusLine`, `focusLineColor`, `focusLift`, `focusShadow` y `components.button.hoverLift`.
+  - Con movimiento reducido, nada sube.
+  - Los campos no llevan ninguna clase de fondo salvo el color, así que un fondo propio (por ejemplo, una lupa con `bg-[url(…)] bg-no-repeat`) se ve como en la 0.9.2. `--mimi-transition` no cambia.
+  - Cambian `utils/field-styles.ts`, `button/button.variants.ts` y `theme/types.ts`.
+
+**Cambiado** (comportamiento y aspecto, sin cambio de API):
+
+- **Select en la hoja del teléfono:** al abrir, la opción elegida queda en el centro de la lista (antes, en el borde de abajo). Cambia `select/select.ts`.
+- **Tamaño `sm` coherente:** en `sm`, Textarea, Select, Combobox, Number Input, Input Mask, Tags Input, Date Picker, Date Range y Color Picker usan la letra de Input en `sm` (13 px en vez de 14); Badge baja a 11 px y Toggle Group a 12,5 px. `md` y `lg` no cambian, tampoco el alto de línea (20 px). Si tu tema define `--mimi-input-font-size` (Textarea), `--mimi-badge-font-size` o `--mimi-toggle-group-font-size`, se sigue usando en los tres tamaños, como en la 0.9.2. Cambian `theme-base.css` y los archivos de esos componentes.
+
+**Aviso:** una sombra interior propia en un campo (`inset-shadow-*`) se sustituye mientras el campo tiene el foco: sin tema, por ninguna; con `--mimi-input-focus-line`, por la línea. En la 0.9.2 se mantenía. Si la usas, ponla en un elemento que envuelva el campo.
+
+### Documentación
+
+Solo el sitio; sin efecto en lo que copia la CLI:
+
+- **Tema:** en el teléfono, una sombra en el borde de los colores avisa de que hay más (más marcada en oscuro).
+- **Instalación:** con pnpm, `ng add` se ejecuta en tu máquina y el lockfile se sube; en CI, `frozen-lockfile` falla con `ERR_PNPM_OUTDATED_LOCKFILE` si no se hizo así.
+- **«Uso»:** la frase de «Auto» solo con «Auto» elegido; en Password, `disabled` con Signal Forms explicado y la etiqueta «Medidor».
+- **CI:** la CLI se prueba en proyectos limpios con cada versión de Angular soportada.
+
 ## 0.9.2 (09/12/2026): hojas del teléfono en Select y menús, y el sitio nuevo
 
 Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia. Cambia el aspecto de la hoja inferior de Select, Dropdown Menu y Context Menu en el teléfono, y se arregla `align="end"` de Dropdown Menu escrito como atributo. El sitio de documentación estrena diseño.

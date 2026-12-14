@@ -58,6 +58,17 @@ describe('buscador Ctrl K del sitio (5.8, D11)', () => {
     expect(input.getAttribute('placeholder')).toBe('Buscar componentes, Blocks y guías…');
   });
 
+  // CI de la 0.9.3 (13/12/2026), iPhone: el buscador diferido ya estaba en la página, pero su
+  // campo aún sin las clases de `[class]` (llegan con la detección de cambios siguiente): visible
+  // en el teléfono, con la lupa a todo el ancho, y la portada se desplazaba 50 px de lado.
+  it('el campo de la cabecera está oculto en el teléfono desde que se crea, antes de sus enlaces', () => {
+    const fixture = TestBed.createComponent(SiteSearch); // sin detectChanges: solo la creación
+    const field = (fixture.nativeElement as HTMLElement).querySelector(
+      '[data-slot="search-field"]',
+    )!;
+    expect(field.classList).toContain('max-lg:hidden');
+  });
+
   it('agrupa en Componentes, Blocks, Guías y Acciones', async () => {
     await openSearch();
     const text = document.querySelector('[role="dialog"]')!.textContent!;

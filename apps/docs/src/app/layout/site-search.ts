@@ -75,11 +75,14 @@ function pages(items: readonly DocsNavItem[], ids = false): MimiCommandItem<Site
     }),
   ],
   template: `
-    <!-- El campo de la cabecera (desde lg): abre el buscador. -->
+    <!-- El campo de la cabecera (desde lg): abre el buscador. «max-lg:hidden» también fijo: el
+         bloque diferido se crea antes de aplicar [class], y sin él, en el teléfono, se veía el
+         campo sin estilos y la página se desplazaba de lado (CI de la 0.9.3, iPhone). -->
     <button
       type="button"
       data-slot="search-field"
       aria-haspopup="dialog"
+      class="max-lg:hidden"
       [class]="fieldClasses"
       (click)="open.set(true)"
     >
