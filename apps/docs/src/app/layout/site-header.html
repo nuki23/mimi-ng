@@ -38,7 +38,14 @@
       <app-site-search />
     } @placeholder {
       <span class="contents">
-        <button type="button" data-slot="search-field" aria-haspopup="dialog" [class]="searchField">
+        <!-- «max-lg:hidden» también fijo, como en site-search.ts: oculto desde que se crea. -->
+        <button
+          type="button"
+          data-slot="search-field"
+          aria-haspopup="dialog"
+          class="max-lg:hidden"
+          [class]="searchField"
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
