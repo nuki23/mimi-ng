@@ -164,28 +164,24 @@ test('un tema que las define: el campo sube, tiene línea y sombra; el botón su
   await page.addStyleTag({ content: THEME });
   const input = page.locator(CASES[0][1]).first();
   await input.focus();
-  await page.waitForTimeout(400);
-  const s = await input.evaluate((n) => {
-    const cs = getComputedStyle(n);
-    return {
-      translate: cs.translate,
-      image: cs.backgroundImage,
-      shadow: cs.boxShadow,
-    };
-  });
-  expect(s.translate).toBe('0px -2px');
+  // Hasta el valor final, no un tiempo fijo: en la CI de la 0.9.3, WebKit leyó -1.949895px a los
+  // 400 ms (la transición dura 0.15 s, pero con el equipo cargado aún no había terminado).
+  const style = (prop: 'translate' | 'boxShadow' | 'backgroundImage') =>
+    input.evaluate((n, p) => getComputedStyle(n)[p], prop);
+  await expect.poll(() => style('translate')).toBe('0px -2px');
   // La línea: una sombra interior de 2 px abajo (y la de foco del tema, con su -6px).
-  expect(s.shadow).toMatch(/inset 0px -2px 0px 0px|0px -2px 0px 0px inset/);
-  expect(s.shadow).toContain('-6px');
+  await expect
+    .poll(() => style('boxShadow'))
+    .toMatch(/inset 0px -2px 0px 0px|0px -2px 0px 0px inset/);
+  await expect.poll(() => style('boxShadow')).toContain('-6px');
   // Sin nada de fondo: la línea no es una imagen.
-  expect(s.image).toBe('none');
+  expect(await style('backgroundImage')).toBe('none');
 
   await openDoc(page, '/docs/components/button');
   await page.addStyleTag({ content: THEME });
   const button = page.locator(CASES[5][1]).first();
   await button.hover();
-  await page.waitForTimeout(400);
-  expect(await button.evaluate((n) => getComputedStyle(n).translate)).toBe('0px -3px');
+  await expect.poll(() => button.evaluate((n) => getComputedStyle(n).translate)).toBe('0px -3px');
 });
 
 test('con movimiento reducido no sube nada (la línea y la sombra, sí: no se mueven)', async ({
