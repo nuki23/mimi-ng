@@ -206,7 +206,7 @@ function packagesFor(
   items: string[],
   installed: Record<string, string>,
 ): Record<string, string> {
-  const angularRange = installed['@angular/core'];
+  const angularRange = angularVersion(tree, installed);
   const newPackages: Record<string, string> = {};
   for (const item of items) {
     for (const [name, version] of Object.entries(registry.items[item].dependencies ?? {})) {
@@ -218,7 +218,7 @@ function packagesFor(
       if (installed[name]) continue;
       newPackages[name] =
         name === '@angular/aria'
-          ? ariaVersion(tree, installed, version)
+          ? ariaVersion(tree, installed, angularRange ?? version)
           : name.startsWith('@angular/') && angularRange
             ? angularRange
             : version;
@@ -599,7 +599,20 @@ function ariaVersion(tree: Tree, installed: Record<string, string>, fallback: st
     const { version } = JSON.parse(cdk.toString('utf-8')) as { version?: string };
     if (version) return version;
   }
-  return installed['@angular/cdk'] ?? installed['@angular/core'] ?? fallback;
+  return installed['@angular/cdk'] ?? fallback;
+}
+
+/**
+ * El rango de `@angular/core` del proyecto, para los paquetes de Angular que se agregan. Con una
+ * versión de prueba (lleva «-», por ejemplo `^22.4.0-next.0`), la versión exacta: la de
+ * `node_modules` si está instalado o, si no, la del rango sin `^` ni `~`. Con `^`, npm puede
+ * elegir para aria y para el cdk dos `next` distintas, y aria `next.N` exige el cdk en su misma
+ * versión exacta (ERESOLVE). Con una versión estable, el rango tal cual.
+ */
+function angularVersion(tree: Tree, installed: Record<string, string>): string | undefined {
+  const range = installed['@angular/core'];
+  if (!range?.includes('-')) return range;
+  return installedVersion(tree, '@angular/core') ?? range.replace(/^\s*[\^~]\s*/, '');
 }
 
 /** El componente más parecido (distancia de edición ≤ 2, o que empiece igual). */

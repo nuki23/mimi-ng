@@ -439,7 +439,7 @@ El pegamento del CDK es todo API pública y documentada: el `tabindex` itinerant
 **Costos y riesgos:**
 
 - Dos dependencias más en el proyecto del usuario.
-- aria exige **la misma versión exacta** de cdk. La CLI ya alinea toda peerDependency `@angular/*` al rango de `@angular/core` del proyecto (sección 5, «Qué hace `mimi`», punto 7). Como aria y cdk salen juntas, el gestor de paquetes resuelve las dos a la misma versión.
+- aria exige **la misma versión exacta** de cdk. La CLI ya alinea toda peerDependency `@angular/*` al rango de `@angular/core` del proyecto (sección 5, «Qué hace `mimi`», punto 7). Como aria y cdk salen juntas, el gestor de paquetes resuelve las dos a la misma versión. **Con un Angular de prueba** (un `@angular/core` cuyo rango lleva «-», por ejemplo `^22.4.0-next.0`; tanda 3C, 14/12/2026), los paquetes `@angular/*` que se agregan van en la **versión exacta**: la de `node_modules/@angular/core` si está instalado o, si no, la del rango sin `^` ni `~`. Con `^`, npm elegía para aria y para el cdk dos `next` distintas y daba ERESOLVE. Con una versión estable, el rango tal cual. Lo comprueba `ui.spec.ts`, y en la CI el trabajo «ng next · npm» de `cli-clean-projects.yml`.
 - aria figura como «New» en la documentación. Si cambia, se revisa con la rutina de la sección 12.
 
 #### Rodeos de aria

@@ -483,6 +483,53 @@ describe('mimi (alias ui)', () => {
     expect(deps['@angular/cdk']).toBe('~22.1.0');
   });
 
+  // Tanda 3C (14/12/2026): con un Angular de prueba («ng next · npm» de cli-clean-projects.yml),
+  // `^22.4.0-next.0` dejaba que npm eligiera un aria y un cdk de otra next.N, y aria next.N exige
+  // el cdk en su misma versión exacta: ERESOLVE. Con una versión de prueba, la versión exacta.
+  describe('con un @angular/core de prueba (lleva «-»), aria y cdk en su versión exacta', () => {
+    it('la de node_modules, si @angular/core está instalado', async () => {
+      const { run, tree } = await initialized();
+      const pkg = json(tree, '/package.json');
+      pkg.dependencies['@angular/core'] = '^22.4.0-next.0';
+      tree.overwrite('/package.json', JSON.stringify(pkg, null, 2));
+      tree.create(
+        '/node_modules/@angular/core/package.json',
+        JSON.stringify({ version: '22.4.0-next.2' }),
+      );
+      const result = await run('mimi', { components: ['dropdown-menu'] }, tree);
+      const deps = json(result, '/package.json').dependencies;
+      expect(deps['@angular/aria']).toBe('22.4.0-next.2');
+      expect(deps['@angular/cdk']).toBe('22.4.0-next.2');
+      expect(deps['@angular/core']).toBe('^22.4.0-next.0');
+    });
+
+    it('la del rango sin ^ ni ~, si aún no está instalado', async () => {
+      const { run, tree } = await initialized();
+      const pkg = json(tree, '/package.json');
+      pkg.dependencies['@angular/core'] = '^22.4.0-next.0';
+      tree.overwrite('/package.json', JSON.stringify(pkg, null, 2));
+      const result = await run('mimi', { components: ['dropdown-menu'] }, tree);
+      const deps = json(result, '/package.json').dependencies;
+      expect(deps['@angular/aria']).toBe('22.4.0-next.0');
+      expect(deps['@angular/cdk']).toBe('22.4.0-next.0');
+    });
+
+    it('con una versión estable, nada cambia: el rango de @angular/core, con su ^', async () => {
+      const { run, tree } = await initialized();
+      const pkg = json(tree, '/package.json');
+      pkg.dependencies['@angular/core'] = '^22.1.0';
+      tree.overwrite('/package.json', JSON.stringify(pkg, null, 2));
+      tree.create(
+        '/node_modules/@angular/core/package.json',
+        JSON.stringify({ version: '22.1.7' }),
+      );
+      const result = await run('mimi', { components: ['dropdown-menu'] }, tree);
+      const deps = json(result, '/package.json').dependencies;
+      expect(deps['@angular/aria']).toBe('^22.1.0');
+      expect(deps['@angular/cdk']).toBe('^22.1.0');
+    });
+  });
+
   describe('M.4: aviso con cdk o aria anteriores a 22.2.4', () => {
     const outdatedWarning = (warnings: string[]) =>
       warnings.find((w) => w.startsWith('Mimi necesita @angular/cdk y @angular/aria'));
