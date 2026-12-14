@@ -20,7 +20,8 @@ Ninguna entrada, salida, selector, exportación pública ni valor por defecto ca
 | `ab94fab` | 1. Versión 0.9.3 y su CHANGELOG.                                                         |
 | `c0c73d1` | 2 y 3. Este informe, con la prueba del paquete.                                          |
 | `54ec303` | Aparte: el campo del buscador, oculto en el teléfono desde que se crea (ver «CI»).       |
-| (este)    | La CI en el informe.                                                                     |
+| `a5abe74` | La primera CI (iPhone en rojo) y su arreglo, en el informe.                              |
+| (este)    | La segunda CI, en verde, en el informe.                                                  |
 
 ## 1. Versión y CHANGELOG
 
@@ -181,7 +182,13 @@ Presupuestos sin cambio: JS, aviso 345 y error 360 kB; CSS, aviso 180 y error 19
   - Con el build nuevo, `pages.spec.ts` en `/` y en `/docs/installation`, `--repeat-each=5` en android, chromium y firefox: **30 de 30**. iPhone (WebKit) no está instalado aquí: lo comprueba la CI siguiente.
 - **Puertas antes de `54ec303`:** `pnpm format:check` 0, `pnpm build` 0 y `pnpm test` 0 (806, 1304 y 229).
 
-**Segunda vuelta:** ver abajo.
+**Segunda vuelta, sobre `a5abe74`** (con el arreglo; `gh run watch 49207088731`, tope de 40 minutos): salida 0 y **los 8 trabajos en verde** en unos 12 minutos:
+
+- «¿Corre la CI?», formato y build, y pruebas (docs, ui-core y CLI);
+- Playwright en chromium, firefox, webkit, android e **iphone**;
+- «CLI en proyectos limpios» (`49207088855`), también en verde.
+
+El commit de esta línea (solo el informe) lanza otra CI.
 
 ## Alertas
 
