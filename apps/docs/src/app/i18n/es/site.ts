@@ -3,6 +3,8 @@
  * las páginas). El inglés irá en `i18n/en/site.ts` con la misma forma (1.0-22).
  */
 export const SITE_TEXT_ES = {
+  /** El idioma de estos textos. */
+  lang: 'es',
   copyMarkdown: 'Copiar como Markdown',
   copiedMarkdown: 'Copiado',
   copiedMarkdownStatus: 'Página copiada como Markdown',
@@ -80,6 +82,7 @@ export const SITE_TEXT_ES = {
     related: 'Componentes relacionados',
     preview: 'Vista previa',
     components: 'Componentes que usa',
+    code: 'Código',
   },
   /** La frase de «Personalización», encima de las tablas de variables. */
   customization: (name: string) =>
@@ -87,6 +90,9 @@ export const SITE_TEXT_ES = {
   /** Las de las piezas que usa por dentro (Tags Input usa las del chip). */
   tokensOf: (name: string) => `También las de \`${name}\`, que usa por dentro:`,
   forms: {
+    labels: { signal: 'Signal Forms', reactive: 'Reactive Forms', template: 'Plantilla (ngModel)' },
+    kind: 'Tipo de formulario',
+    code: 'Código del formulario',
     title: 'Formularios',
     sentence:
       'El mismo campo con Signal Forms, Reactive Forms y una plantilla con `ngModel`, sin adaptadores.',
@@ -114,10 +120,64 @@ export const SITE_TEXT_ES = {
     texts: 'Textos',
     tokens: 'Variables CSS',
   },
+  /** Instalación: las pestañas del comando y «Qué instala». */
+  install: {
+    how: 'Forma de instalar',
+    command: 'Comando de instalación',
+    long: 'Forma larga',
+    what: 'Qué instala',
+    onlyFiles: 'Solo sus archivos: lo demás ya lo trajo ',
+    besides: 'Además de sus archivos, si tu proyecto no los tiene:',
+    copies: 'Copia',
+    installs: 'Instala',
+    versions: 'Las versiones, en Fundamentos.',
+    css: 'Agrega a tu CSS global, después del tema:',
+  },
+  /** La tabla de variables CSS (`code/css-variables.ts`). */
+  tokens: {
+    before: 'Se definen en tu styles.css o con el preset (',
+    after:
+      '), salvo las de «Solo en CSS». Si no las defines, se usa la de «Hereda de» y, al final, el valor por defecto.',
+    cssOnly: 'Solo en CSS.',
+    colors:
+      'Los colores cambian entre claro y oscuro, así que no van en el preset: defínelos en tu styles.css.',
+  },
+  /** «Textos» de la API: la frase, «y» de la lista y el comentario del código. */
+  texts: {
+    sentence: (list: string, many: boolean) =>
+      `Los textos propios están en inglés por defecto. ${list} ${many ? 'traen' : 'trae'} el español; lo que no definas sigue en inglés.`,
+    and: 'y',
+    some: 'o solo algunos',
+  },
+  /** El número de un paso de una guía, para los lectores de pantalla. */
+  step: (n: number | undefined) => `Paso ${n}`,
+  usageCode: 'Cómo se usa',
+  textsCode: 'Textos en español',
   dataAttributes: 'Atributos de estado',
   accessibilityMore: 'Más detalles de teclado y accesibilidad',
+  /** La vista previa de un Block: ancho, modo, estado y «Abrir en una pestaña». */
+  blockFrame: {
+    width: 'Ancho de la vista previa',
+    desktop: 'Escritorio',
+    mobile: 'Móvil',
+    mode: 'Modo de la vista previa',
+    light: 'Claro',
+    dark: 'Oscuro',
+    state: 'Estado del Block',
+    normal: 'Normal',
+    open: 'Abrir en una pestaña',
+  },
+  /** El índice de la página (`docs-toc`) y el menú lateral. */
+  toc: {
+    onThisPage: 'En esta página',
+    resources: 'Recursos',
+    links: { source: 'Código fuente', changelog: 'Cambios (CHANGELOG)' },
+  },
+  nav: { docs: 'Documentación', soon: 'Pronto' },
   /** Solo en el `.md` (1.0-18). */
   markdown: {
+    /** La dirección de las páginas en este idioma, para los enlaces absolutos. */
+    base: 'https://ng.mimiworks.dev',
     more: 'En el sitio',
     files: 'Archivos',
     /** Lo que solo se ve en el sitio (el editor del tema, la tabla de estados). */
@@ -125,4 +185,13 @@ export const SITE_TEXT_ES = {
   },
 } as const;
 
-export type SiteText = typeof SITE_TEXT_ES;
+/** La forma de los textos, sin los literales (`'Copiar como Markdown'` → `string`). */
+type Widen<T> = T extends string
+  ? string
+  : T extends (...args: infer A) => infer R
+    ? (...args: A) => R
+    : T extends object
+      ? { readonly [K in keyof T]: Widen<T[K]> }
+      : T;
+
+export type SiteText = Widen<typeof SITE_TEXT_ES>;

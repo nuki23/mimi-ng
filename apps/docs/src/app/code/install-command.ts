@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { MimiTabsImports } from '@/components/ui/tabs';
+import { injectSiteText } from '../i18n/site-text';
 import { CodeBlock } from './code-block';
 
 interface InstallTab {
@@ -22,9 +23,10 @@ export class InstallCommand {
   /** Nombre del componente, p. ej. `button`. */
   readonly name = input.required<string>();
 
+  protected readonly t = injectSiteText();
   protected readonly tabs = computed<InstallTab[]>(() => [
     { id: 'short', label: 'Angular CLI', command: `ng g mimi ${this.name()}` },
-    { id: 'long', label: 'Forma larga', command: `ng g @mimi-ng/cli:ui ${this.name()}` },
+    { id: 'long', label: this.t.install.long, command: `ng g @mimi-ng/cli:ui ${this.name()}` },
   ]);
 
   /** La línea de la barra es el borde superior del panel (a todo el ancho de la tarjeta). */

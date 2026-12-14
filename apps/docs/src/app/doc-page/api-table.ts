@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { ScrollRegion } from '../core/scroll-region';
+import type { SiteText } from '../i18n/es/site';
+import { injectSiteText } from '../i18n/site-text';
 import { DocText } from './doc-text';
 import type { ApiRow, OutputRow, PartRow, ServiceRow } from './doc-page.types';
 
@@ -15,38 +17,32 @@ interface Column {
   muted?: boolean;
 }
 
-/** Nombre de la región con scroll de cada tabla (los títulos de la plantilla). */
-const REGION_LABELS: Record<Kind, string> = {
-  inputs: 'Entradas',
-  outputs: 'Salidas',
-  parts: 'Piezas',
-  service: 'Servicio',
-};
-
-/** Las columnas fijas de cada tabla (regla 10 de la plantilla). */
-const COLUMNS: Record<Kind, Column[]> = {
-  inputs: [
-    { label: 'Entrada', key: 'name', mono: true },
-    { label: 'Tipo', key: 'type', mono: true, muted: true },
-    { label: 'Por defecto', key: 'default', mono: true },
-    { label: 'Descripción', key: 'description', mono: false },
-  ],
-  outputs: [
-    { label: 'Salida', key: 'name', mono: true },
-    { label: 'Tipo', key: 'type', mono: true, muted: true },
-    { label: 'Descripción', key: 'description', mono: false },
-  ],
-  parts: [
-    { label: 'Pieza', key: 'name', mono: true },
-    { label: 'Selector', key: 'selector', mono: true, muted: true },
-    { label: 'Para qué', key: 'description', mono: false },
-  ],
-  service: [
-    { label: 'Miembro', key: 'name', mono: true },
-    { label: 'Tipo', key: 'type', mono: true, muted: true },
-    { label: 'Descripción', key: 'description', mono: false },
-  ],
-};
+/** Las columnas fijas de cada tabla (regla 10 de la plantilla), con los textos del idioma. */
+function columnsFor(c: SiteText['columns']): Record<Kind, Column[]> {
+  return {
+    inputs: [
+      { label: c.input, key: 'name', mono: true },
+      { label: c.type, key: 'type', mono: true, muted: true },
+      { label: c.default, key: 'default', mono: true },
+      { label: c.description, key: 'description', mono: false },
+    ],
+    outputs: [
+      { label: c.output, key: 'name', mono: true },
+      { label: c.type, key: 'type', mono: true, muted: true },
+      { label: c.description, key: 'description', mono: false },
+    ],
+    parts: [
+      { label: c.part, key: 'name', mono: true },
+      { label: c.selector, key: 'selector', mono: true, muted: true },
+      { label: c.purpose, key: 'description', mono: false },
+    ],
+    service: [
+      { label: c.member, key: 'name', mono: true },
+      { label: c.type, key: 'type', mono: true, muted: true },
+      { label: c.description, key: 'description', mono: false },
+    ],
+  };
+}
 
 /** Tabla de la API (Entradas, Salidas o Piezas) con las columnas fijas de la plantilla. */
 @Component({
@@ -99,8 +95,11 @@ export class ApiTable {
   readonly kind = input.required<Kind>();
   readonly rows = input.required<readonly Row[]>();
 
-  protected readonly columns = computed(() => COLUMNS[this.kind()]);
-  protected readonly regionLabel = computed(() => REGION_LABELS[this.kind()]);
+  private readonly t = injectSiteText();
+  private readonly all = columnsFor(this.t.columns);
+  protected readonly columns = computed(() => this.all[this.kind()]);
+  /** Nombre de la región con scroll: el título de la tabla. */
+  protected readonly regionLabel = computed(() => this.t.api[this.kind()]);
 
   protected cell(row: Row, key: Key): string {
     return (row as Partial<Record<Key, string>>)[key] ?? '';

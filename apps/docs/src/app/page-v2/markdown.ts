@@ -1,6 +1,7 @@
 import { trimCode } from '../code/code-block';
-import { COMPONENT_TOKENS, type TokenComponent } from '../code/component-tokens';
-import { FORMS_KINDS, FORMS_LABELS, FORMS_SPECS, formsSnippet } from '../code/forms-snippets';
+import type { TokenComponent } from '../code/component-tokens';
+import { componentTokens } from '../code/css-variables';
+import { FORMS_KINDS, FORMS_SPECS, formsSnippet } from '../code/forms-snippets';
 import { plainText } from '../doc-page/doc-text';
 import {
   DOC_EXAMPLE_CATEGORIES,
@@ -16,62 +17,63 @@ import { SITE_TEXT_ES, type SiteText } from '../i18n/es/site';
  * El Markdown de cada página: lo copia «Copiar como Markdown» y es el `.md` que genera el build
  * con `llms.txt` (1.0-18). La página entera, desde su configuración: el código de los ejemplos,
  * la API, las variables CSS y la accesibilidad; lo que solo es visual (la demo, los controles de
- * «Uso») no entra. Las rutas internas de los enlaces se escriben con el dominio del sitio, para
- * que sirvan fuera de él. `t`: los textos de la plantilla en el idioma de la página.
+ * «Uso») no entra. Las rutas internas de los enlaces se escriben con el dominio del sitio (y el
+ * prefijo del idioma: `t.markdown.base`), para que sirvan fuera de él. `t`: los textos de la
+ * plantilla en el idioma de la página.
  */
 export const SITE_ORIGIN = 'https://ng.mimiworks.dev';
 
 /** `[Textarea](/docs/components/textarea)` → enlace absoluto; el código queda igual. */
-export function mdText(text: string): string {
-  return text.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, `[$1](${SITE_ORIGIN}$2)`);
+export function mdText(text: string, base = SITE_ORIGIN): string {
+  return text.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, `[$1](${base}$2)`);
 }
 
 const fence = (code: string, lang: string) => ['```' + lang, trimCode(code), '```'].join('\n');
-const cell = (text: string) => mdText(text).replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const mono = (text: string) => `\`${text}\``;
-const bullets = (items: readonly string[]) => items.map((item) => `- ${mdText(item)}`).join('\n');
 
-function table(columns: readonly string[], rows: readonly (readonly string[])[]): string {
-  return [
-    `| ${columns.map(cell).join(' | ')} |`,
-    `| ${columns.map(() => '---').join(' | ')} |`,
-    ...rows.map((row) => `| ${row.map(cell).join(' | ')} |`),
-  ].join('\n');
+/** Las piezas que arman los enlaces con la dirección del idioma de la página. */
+function writer(t: SiteText) {
+  const base = t.markdown.base;
+  const md = (text: string) => mdText(text, base);
+  const cell = (text: string) => md(text).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+  return {
+    base,
+    md,
+    bullets: (items: readonly string[]) => items.map((item) => `- ${md(item)}`).join('\n'),
+    table: (columns: readonly string[], rows: readonly (readonly string[])[]) =>
+      [
+        `| ${columns.map(cell).join(' | ')} |`,
+        `| ${columns.map(() => '---').join(' | ')} |`,
+        ...rows.map((row) => `| ${row.map(cell).join(' | ')} |`),
+      ].join('\n'),
+  };
 }
 
 /** Un ejemplo: su título, su frase y su código (o sus archivos). */
-function exampleMarkdown(example: Omit<DocExample, 'more'>, level = '###'): string[] {
+function exampleMarkdown(
+  example: Omit<DocExample, 'more'>,
+  md: (text: string) => string,
+  level = '###',
+): string[] {
   const code = example.files?.length
     ? example.files.map((file) => `${mono(file.name)}\n\n${fence(file.code, 'ts')}`)
     : [fence(example.source, 'ts')];
-  return [`${level} ${example.title}`, mdText(example.sentence), ...code];
-}
-
-function tokensTable(component: TokenComponent, t: SiteText): string {
-  const c = t.columns;
-  return table(
-    [c.variable, c.default, c.inherits, c.description],
-    COMPONENT_TOKENS[component].map((v) => [
-      mono(v.name),
-      mono(v.default),
-      v.inherits ? mono(v.inherits) : '',
-      v.description,
-    ]),
-  );
+  return [`${level} ${example.title}`, md(example.sentence), ...code];
 }
 
 /** La página de un componente, entera, en el orden de la plantilla. */
 export function docPageMarkdown(page: DocPage, t: SiteText = SITE_TEXT_ES): string {
+  const { base, md, bullets, table } = writer(t);
   const c = t.columns;
-  const parts = [`# ${page.name}`, mdText(page.lead)];
+  const parts = [`# ${page.name}`, md(page.lead)];
 
   parts.push(`## ${t.sections.usage}`, fence(page.usage.code, 'ts'));
-  if (page.usage.note) parts.push(mdText(page.usage.note));
+  if (page.usage.note) parts.push(md(page.usage.note));
   if (page.usage.more) {
     const { summary, items, ordered } = page.usage.more;
     parts.push(
       `### ${summary}`,
-      items.map((item, i) => `${ordered ? `${i + 1}.` : '-'} ${mdText(item)}`).join('\n'),
+      items.map((item, i) => `${ordered ? `${i + 1}.` : '-'} ${md(item)}`).join('\n'),
     );
   }
   parts.push(`## ${t.sections.installation}`, fence(`ng g mimi ${page.install}`, 'bash'));
@@ -80,24 +82,35 @@ export function docPageMarkdown(page: DocPage, t: SiteText = SITE_TEXT_ES): stri
   for (const category of DOC_EXAMPLE_CATEGORIES) {
     if (category === 'forms' && page.forms) {
       const spec = FORMS_SPECS[page.forms];
-      examples.push(`### ${t.forms.title}`, mdText(t.forms.sentence));
+      examples.push(`### ${t.forms.title}`, md(t.forms.sentence));
       for (const kind of FORMS_KINDS) {
-        examples.push(`**${FORMS_LABELS[kind]}**`, fence(formsSnippet(spec, kind), 'ts'));
+        examples.push(`**${t.forms.labels[kind]}**`, fence(formsSnippet(spec, kind), 'ts'));
       }
     }
     for (const example of page.examples[category] ?? []) {
-      examples.push(...exampleMarkdown(example));
-      if (example.more) examples.push(...exampleMarkdown(example.more, '####'));
+      examples.push(...exampleMarkdown(example, md));
+      if (example.more) examples.push(...exampleMarkdown(example.more, md, '####'));
     }
   }
   if (examples.length) parts.push(`## ${t.sections.examples}`, ...examples);
 
   const tables = tokenTables(page);
   if (tables.length) {
-    parts.push(`## ${t.sections.customization}`, mdText(t.customization(page.name)));
-    tables.forEach((component, i) => {
-      if (i > 0) parts.push(mdText(t.tokensOf(component)));
-      parts.push(tokensTable(component, t));
+    const tokens = componentTokens(t.lang === 'en' ? 'en' : 'es');
+    parts.push(`## ${t.sections.customization}`, md(t.customization(page.name)));
+    tables.forEach((component: TokenComponent, i) => {
+      if (i > 0) parts.push(md(t.tokensOf(component)));
+      parts.push(
+        table(
+          [c.variable, c.default, c.inherits, c.description],
+          tokens[component].map((v) => [
+            mono(v.name),
+            mono(v.default),
+            v.inherits ? mono(v.inherits) : '',
+            v.preset ? v.description : `${v.description} ${t.tokens.cssOnly}`,
+          ]),
+        ),
+      );
     });
   }
 
@@ -143,8 +156,8 @@ export function docPageMarkdown(page: DocPage, t: SiteText = SITE_TEXT_ES): stri
   if (page.texts?.length) {
     parts.push(
       `### ${t.api.texts}`,
-      mdText(docTextsSentence(page.texts)),
-      fence(docTextsCode(page.texts), 'ts'),
+      md(docTextsSentence(page.texts, t)),
+      fence(docTextsCode(page.texts, t), 'ts'),
     );
   }
 
@@ -155,12 +168,10 @@ export function docPageMarkdown(page: DocPage, t: SiteText = SITE_TEXT_ES): stri
   if (page.related?.length) {
     parts.push(
       `## ${t.sections.related}`,
-      page.related
-        .map((r) => `- [${r.name}](${SITE_ORIGIN}${r.path}): ${plainText(r.text)}`)
-        .join('\n'),
+      page.related.map((r) => `- [${r.name}](${base}${r.path}): ${plainText(r.text)}`).join('\n'),
     );
   }
-  parts.push(`${t.markdown.more}: ${SITE_ORIGIN}/docs/components/${page.install}`);
+  parts.push(`${t.markdown.more}: ${base}/docs/components/${page.install}`);
   return parts.join('\n\n') + '\n';
 }
 
@@ -192,6 +203,7 @@ export function blockMarkdown(
   },
   t: SiteText = SITE_TEXT_ES,
 ): string {
+  const { base, md, bullets, table } = writer(t);
   const c = t.columns;
   const rows = (list: readonly BlockRow[]) =>
     list.map((row) => [mono(row.name), mono(row.type), row.default, row.description]);
@@ -201,11 +213,11 @@ export function blockMarkdown(
   return (
     [
       `# ${title}`,
-      mdText(block.description),
+      md(block.description),
       `## ${t.sections.installation}`,
       fence(`ng g mimi ${block.name}`, 'bash'),
       ...(block.usage
-        ? [`## ${t.sections.usage}`, mdText(block.usage.note), fence(block.usage.code, 'ts')]
+        ? [`## ${t.sections.usage}`, md(block.usage.note), fence(block.usage.code, 'ts')]
         : []),
       ...(block.accessibility?.length
         ? [`## ${t.sections.accessibility}`, bullets(block.accessibility)]
@@ -233,20 +245,21 @@ export function blockMarkdown(
             ),
           ]
         : []),
-      `${t.markdown.more}: ${SITE_ORIGIN}/docs/blocks/${block.name}`,
+      `${t.markdown.more}: ${base}/docs/blocks/${block.name}`,
     ].join('\n\n') + '\n'
   );
 }
 
 function guideBlockMarkdown(block: GuideBlock, t: SiteText): string {
+  const { base, md, table } = writer(t);
   switch (block.kind) {
     case 'text':
-      return mdText(block.text);
+      return md(block.text);
     case 'note':
-      return `> ${mdText(block.text)}`;
+      return `> ${md(block.text)}`;
     case 'list':
       return block.items
-        .map((item, i) => `${block.ordered ? `${i + 1}.` : '-'} ${mdText(item)}`)
+        .map((item, i) => `${block.ordered ? `${i + 1}.` : '-'} ${md(item)}`)
         .join('\n');
     case 'code':
       return fence(block.code, block.lang === 'angular-ts' ? 'ts' : block.lang);
@@ -262,14 +275,14 @@ function guideBlockMarkdown(block: GuideBlock, t: SiteText): string {
       return block.cards
         .map(
           (card) =>
-            `- ${card.path ? `[${card.title}](${SITE_ORIGIN}${card.path})` : `**${card.title}**`}: ${plainText(card.text)}`,
+            `- ${card.path ? `[${card.title}](${base}${card.path})` : `**${card.title}**`}: ${plainText(card.text)}`,
         )
         .join('\n');
     case 'steps':
-      return block.steps.map((s, i) => `${i + 1}. **${s.title}:** ${mdText(s.text)}`).join('\n');
+      return block.steps.map((s, i) => `${i + 1}. **${s.title}:** ${md(s.text)}`).join('\n');
     case 'links':
       return block.links
-        .map((l) => (l.path ? `[${l.label}](${SITE_ORIGIN}${l.path})` : l.label))
+        .map((l) => (l.path ? `[${l.label}](${base}${l.path})` : l.label))
         .join(' · ');
     case 'live':
       return t.markdown.live(block.label);
@@ -280,7 +293,7 @@ function guideBlockMarkdown(block: GuideBlock, t: SiteText): string {
 export function guideMarkdown(page: GuidePage, t: SiteText = SITE_TEXT_ES): string {
   const parts = [
     `# ${page.name}`,
-    mdText(page.lead),
+    mdText(page.lead, t.markdown.base),
     ...(page.intro ?? []).map((b) => guideBlockMarkdown(b, t)),
   ];
   for (const section of page.sections) {

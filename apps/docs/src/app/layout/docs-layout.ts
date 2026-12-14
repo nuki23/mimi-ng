@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { injectSiteText } from '../i18n/site-text';
 import { docsNavFor } from './docs-nav';
 import { pageResources } from './page-resources';
 import { DocsSidebar } from './docs-sidebar';
@@ -31,5 +32,6 @@ export class DocsLayout {
 
   /** El menú de la página: el de los Blocks en sus páginas; el de la documentación en el resto. */
   protected readonly nav = computed(() => docsNavFor(this.url()));
-  protected readonly resources = computed(() => pageResources(this.url()));
+  private readonly links = injectSiteText().toc.links;
+  protected readonly resources = computed(() => pageResources(this.url(), this.links));
 }

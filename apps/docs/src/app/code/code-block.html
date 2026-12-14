@@ -17,6 +17,6 @@
     [class]="preClass()"
   ><code class="shiki-code" [attr.data-highlighted]="highlighted() ? '' : null">@if (highlighted(); as html) {<span [innerHTML]="html"></span>} @else {<span>{{ trimmed() }}</span>}</code></pre>
   @if (copyable()) {
-    <app-copy-button class="mt-2 mr-2" [text]="trimmed()" label="Copiar código" />
+    <app-copy-button class="mt-2 mr-2" [text]="trimmed()" [label]="ui.copyCode" />
   }
 </div>

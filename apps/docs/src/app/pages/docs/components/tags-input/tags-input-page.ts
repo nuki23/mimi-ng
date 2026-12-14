@@ -2,7 +2,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MIMI_CHIP_TEXT_ES, provideMimiChipText } from '@/components/ui/chip';
 import { MIMI_TAGS_INPUT_TEXT_ES, provideMimiTagsInputText } from '@/components/ui/tags-input';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { TAGS_INPUT_PAGE } from './tags-input.page';
+import { TAGS_INPUT_PAGE_EN } from './tags-input.page.en';
 
 /** Documentación de Tags Input: la configuración está en tags-input.page.ts (plantilla de página). */
 @Component({
@@ -18,5 +20,5 @@ import { TAGS_INPUT_PAGE } from './tags-input.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TagsInputPage {
-  protected readonly page = TAGS_INPUT_PAGE;
+  protected readonly page = injectLocalized(TAGS_INPUT_PAGE, TAGS_INPUT_PAGE_EN);
 }

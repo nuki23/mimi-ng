@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MIMI_SELECT_TEXT_ES, provideMimiSelectText } from '@/components/ui/select';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { SELECT_PAGE } from './select.page';
+import { SELECT_PAGE_EN } from './select.page.en';
 
 /** Documentación de Select: la configuración está en select.page.ts (plantilla de página). */
 @Component({
@@ -14,5 +16,5 @@ import { SELECT_PAGE } from './select.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectPage {
-  protected readonly page = SELECT_PAGE;
+  protected readonly page = injectLocalized(SELECT_PAGE, SELECT_PAGE_EN);
 }

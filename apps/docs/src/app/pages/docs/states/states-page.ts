@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { GuidePageView } from '../../../guide-page/guide-page';
+import { injectLocalized } from '../../../i18n/localized';
+import { STATES_EN } from './states.en';
 import { STATES_ES } from './states.es';
 
 export { ROWS, STATES } from './states-grid';
@@ -12,5 +14,5 @@ export { ROWS, STATES } from './states-grid';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatesPage {
-  protected readonly page = STATES_ES;
+  protected readonly page = injectLocalized(STATES_ES, STATES_EN);
 }

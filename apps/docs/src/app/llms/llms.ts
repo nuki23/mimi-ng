@@ -1,6 +1,7 @@
 import { plainText } from '../doc-page/doc-text';
 import { blockTitle, DOCS_NAV, type DocsNavSection } from '../layout/docs-nav';
 import { blockMarkdown, docPageMarkdown, guideMarkdown, SITE_ORIGIN } from '../page-v2/markdown';
+import { type SiteText, SITE_TEXT_ES } from '../i18n/es/site';
 import type { ContentEntry } from './content';
 
 /**
@@ -16,14 +17,18 @@ export function markdownPath(path: string): string {
 }
 
 /** El Markdown de una página, el mismo que copia «Copiar como Markdown». */
-export function pageMarkdown(entry: ContentEntry, nav: DocsNavSection[] = DOCS_NAV): string {
+export function pageMarkdown(
+  entry: ContentEntry,
+  nav: DocsNavSection[] = DOCS_NAV,
+  t: SiteText = SITE_TEXT_ES,
+): string {
   switch (entry.kind) {
     case 'component':
-      return docPageMarkdown(entry.page);
+      return docPageMarkdown(entry.page, t);
     case 'guide':
-      return guideMarkdown(entry.page);
+      return guideMarkdown(entry.page, t);
     case 'block':
-      return blockMarkdown({ ...entry.page, title: blockTitle(entry.page.name, nav) });
+      return blockMarkdown({ ...entry.page, title: blockTitle(entry.page.name, nav) }, t);
   }
 }
 
@@ -51,6 +56,15 @@ export const LLMS_TEXT_ES: LlmsText = {
   full: 'Toda la documentación de Mimi en un solo archivo: cada página, en Markdown, separada por una línea.',
 };
 
+export const LLMS_TEXT_EN: LlmsText = {
+  title: 'Mimi',
+  summary:
+    'UI components for Angular 22 and Tailwind CSS 4 that a CLI copies into your project (like shadcn/ui), with a single prefix, `mimi`, and an optional, typed theme.',
+  details:
+    'Install it with `ng add @mimi-ng/cli` and add each component with `ng g mimi <name>`. The code stays in your project; when you update, the CLI keeps what you modified. Each link goes to the Markdown version of the page.',
+  full: 'All of the Mimi documentation in a single file: each page, in Markdown, separated by a line.',
+};
+
 export interface LlmsOutput {
   /** `llms.txt`: el índice. */
   index: string;
@@ -68,7 +82,7 @@ export interface LlmsOutput {
 export function buildLlms(
   entries: readonly ContentEntry[],
   text: LlmsText,
-  { nav = DOCS_NAV, origin = SITE_ORIGIN, prefix = '' } = {},
+  { nav = DOCS_NAV, origin = SITE_ORIGIN, prefix = '', t = SITE_TEXT_ES as SiteText } = {},
 ): LlmsOutput {
   const byPath = new Map(entries.map((entry) => [entry.path, entry]));
   const index = [`# ${text.title}`, `> ${text.summary}`, text.details];
@@ -87,7 +101,7 @@ export function buildLlms(
   }
   const files = ordered.map((entry) => ({
     path: markdownPath(entry.path),
-    content: pageMarkdown(entry, nav),
+    content: pageMarkdown(entry, nav, t),
   }));
   const full = [
     `# ${text.title}`,

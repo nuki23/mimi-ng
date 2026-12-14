@@ -81,8 +81,8 @@ Module._extensions['.ts'] = (module, filename) => {
 // y piden el compilador JIT; viene con Angular (no es una dependencia nueva). No se pinta nada.
 require('@angular/compiler');
 
-const { CONTENT_ES } = require(join(APP, 'llms', 'content.ts'));
-const { buildLlms, LLMS_TEXT_ES } = require(join(APP, 'llms', 'llms.ts'));
+const { CONTENT_EN, CONTENT_ES } = require(join(APP, 'llms', 'content.ts'));
+const { buildLlms, LLMS_TEXT_EN, LLMS_TEXT_ES } = require(join(APP, 'llms', 'llms.ts'));
 
 if (!existsSync(OUT)) {
   console.error(`llms: no existe ${OUT} (¿corrió ng build?)`);
@@ -109,10 +109,25 @@ for (const entry of CONTENT_ES) {
   }
 }
 
-const output = buildLlms(CONTENT_ES, LLMS_TEXT_ES);
-write('llms.txt', output.index);
-write('llms-full.txt', output.full);
-for (const file of output.files) write(file.path, file.content);
-console.log(
-  `llms: llms.txt, llms-full.txt (${(Buffer.byteLength(output.full) / 1000).toFixed(1)} kB) y ${output.files.length} .md en ${OUT}`,
-);
+// Español en la raíz; inglés bajo /en (1.0-22), con su menú, sus textos y sus enlaces.
+const { DOCS_NAV_EN } = require(join(APP, 'layout', 'docs-nav.ts'));
+const { SITE_TEXT_EN } = require(join(APP, 'i18n', 'en', 'site.ts'));
+const languages = [
+  { dir: '', output: buildLlms(CONTENT_ES, LLMS_TEXT_ES) },
+  {
+    dir: 'en/',
+    output: buildLlms(CONTENT_EN, LLMS_TEXT_EN, {
+      nav: DOCS_NAV_EN,
+      prefix: '/en',
+      t: SITE_TEXT_EN,
+    }),
+  },
+];
+for (const { dir, output } of languages) {
+  write(`${dir}llms.txt`, output.index);
+  write(`${dir}llms-full.txt`, output.full);
+  for (const file of output.files) write(`${dir}${file.path.replace(/^\//, '')}`, file.content);
+  console.log(
+    `llms: /${dir}llms.txt, /${dir}llms-full.txt (${(Buffer.byteLength(output.full) / 1000).toFixed(1)} kB) y ${output.files.length} .md en ${OUT}`,
+  );
+}

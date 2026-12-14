@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MIMI_SLIDER_TEXT_ES, provideMimiSliderText } from '@/components/ui/slider';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { SLIDER_PAGE } from './slider.page';
+import { SLIDER_PAGE_EN } from './slider.page.en';
 
 /** Documentación de Slider: la configuración está en slider.page.ts (plantilla de página). */
 @Component({
@@ -14,5 +16,5 @@ import { SLIDER_PAGE } from './slider.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SliderPage {
-  protected readonly page = SLIDER_PAGE;
+  protected readonly page = injectLocalized(SLIDER_PAGE, SLIDER_PAGE_EN);
 }

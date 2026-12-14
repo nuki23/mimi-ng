@@ -1,6 +1,6 @@
 <!-- Menú nuevo (diseño del 08/12/2026, «Plantilla de componente»): grupos en gris, sin mayúsculas;
      el actual en fondo muted, sin barra de color. -->
-<nav aria-label="Documentación" class="flex flex-col gap-5.5">
+<nav [attr.aria-label]="t.docs" class="flex flex-col gap-5.5">
   @for (section of sections(); track section.title; let i = $index) {
     <div class="flex flex-col gap-px" [attr.data-section]="section.title">
       <!-- No es un encabezado: iban antes del h1 de la página (M5). Nombra su lista. -->
@@ -38,7 +38,7 @@
                   <span
                     class="text-[0.625rem] font-semibold tracking-[.04em] text-muted-foreground uppercase"
                   >
-                    Pronto
+                    {{ t.soon }}
                   </span>
                 </span>
               }

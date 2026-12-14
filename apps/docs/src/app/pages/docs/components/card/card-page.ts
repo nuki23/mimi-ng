@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { CARD_PAGE } from './card.page';
+import { CARD_PAGE_EN } from './card.page.en';
 
 /** Documentación de Card: la configuración está en card.page.ts (plantilla de página). */
 @Component({
@@ -10,5 +12,5 @@ import { CARD_PAGE } from './card.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardPage {
-  protected readonly page = CARD_PAGE;
+  protected readonly page = injectLocalized(CARD_PAGE, CARD_PAGE_EN);
 }

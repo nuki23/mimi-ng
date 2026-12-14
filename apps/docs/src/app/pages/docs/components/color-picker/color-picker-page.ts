@@ -4,7 +4,9 @@ import {
   provideMimiColorPickerText,
 } from '@/components/ui/color-picker';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { COLOR_PICKER_PAGE } from './color-picker.page';
+import { COLOR_PICKER_PAGE_EN } from './color-picker.page.en';
 
 /** Documentación del Color Picker: la configuración está en color-picker.page.ts (plantilla de página). */
 @Component({
@@ -17,5 +19,5 @@ import { COLOR_PICKER_PAGE } from './color-picker.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ColorPickerPage {
-  protected readonly page = COLOR_PICKER_PAGE;
+  protected readonly page = injectLocalized(COLOR_PICKER_PAGE, COLOR_PICKER_PAGE_EN);
 }

@@ -2,6 +2,8 @@ import { Component, DOCUMENT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { SiteSizeService } from '../core/site-size.service';
+import { SITE_LOCALE } from '../i18n/locale';
+import { SiteLocaleService } from '../i18n/site-locale.service';
 import { MobileNav } from './mobile-nav';
 import { SiteHeader } from './site-header';
 import { SiteHeaderMenus } from './site-header-menus';
@@ -65,7 +67,9 @@ describe('cabecera del sitio (diseño nuevo, 08/12/2026; D11)', () => {
     html.classList.remove('dark');
   });
 
-  it('menú Idioma: Español marcado, English desactivado con «Pronto»', async () => {
+  it('menú Idioma (1.0-22): Español marcado y English activo, que abre la página en inglés', async () => {
+    const switchTo = vi.fn();
+    TestBed.overrideProvider(SiteLocaleService, { useValue: { switchTo } });
     const fixture = TestBed.createComponent(SiteHeaderMenus);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
@@ -77,9 +81,32 @@ describe('cabecera del sitio (diseño nuevo, 08/12/2026; D11)', () => {
     const items = () => [...document.querySelectorAll<HTMLElement>('[role="menuitemradio"]')];
     expect(items().map((i) => [i.textContent!.trim(), i.getAttribute('aria-checked')])).toEqual([
       ['Español', 'true'],
-      ['English Pronto', 'false'],
+      ['English', 'false'],
     ]);
-    expect(items()[1].getAttribute('aria-disabled')).toBe('true');
+    expect(items()[1].getAttribute('aria-disabled')).not.toBe('true');
+    expect(items()[1].querySelector('[lang="en"]')).not.toBeNull();
+    items()[1].click();
+    await fixture.whenStable();
+    expect(switchTo).toHaveBeenCalledWith('en');
+  });
+
+  it('en inglés, la cabecera y su menú Idioma están en inglés', async () => {
+    TestBed.overrideProvider(SITE_LOCALE, { useValue: 'en' });
+    const header = TestBed.createComponent(SiteHeader);
+    await header.whenStable();
+    const el = header.nativeElement as HTMLElement;
+    expect([...el.querySelectorAll('nav a')].map((a) => a.textContent!.trim())).toEqual([
+      'Docs',
+      'Components',
+      'Blocks',
+    ]);
+    expect(el.querySelector('[aria-label="Open menu"]')).not.toBeNull();
+    const menus = TestBed.createComponent(SiteHeaderMenus);
+    await menus.whenStable();
+    const lang = [...(menus.nativeElement as HTMLElement).querySelectorAll('button')].find(
+      (b) => b.textContent!.trim() === 'EN, language: English',
+    );
+    expect(lang).toBeDefined();
   });
 
   it('menú Tema: Mimi, el tamaño (sm por defecto) que cambia todo el sitio y «Crea el tuyo»', async () => {
@@ -117,6 +144,20 @@ describe('cabecera del sitio (diseño nuevo, 08/12/2026; D11)', () => {
     ]);
     const lang = el.querySelector('[role="group"][aria-labelledby="mobile-nav-lang"]')!;
     expect(lang.textContent).toContain('Español');
-    expect(lang.textContent).toContain('Pronto');
+    // English es un botón (1.0-22), ya no «Pronto».
+    expect(lang.textContent).not.toContain('Pronto');
+    const english = lang.querySelector<HTMLButtonElement>('button[lang="en"]')!;
+    expect(english.textContent!.trim()).toBe('English');
+  });
+
+  it('el English del menú del teléfono abre la página en inglés', async () => {
+    const switchTo = vi.fn();
+    TestBed.overrideProvider(SiteLocaleService, { useValue: { switchTo } });
+    const fixture = TestBed.createComponent(MobileNav);
+    await fixture.whenStable();
+    (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('button[lang="en"]')!
+      .click();
+    expect(switchTo).toHaveBeenCalledWith('en');
   });
 });

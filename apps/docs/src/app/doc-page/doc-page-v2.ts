@@ -4,7 +4,7 @@ import { CodeBlock } from '../code/code-block';
 import { CssVariables } from '../code/css-variables';
 import { FormsTabs } from '../code/forms-tabs';
 import { InstallCommand } from '../code/install-command';
-import { siteText } from '../i18n/locale';
+import { injectSiteText } from '../i18n/site-text';
 import { ExampleCard } from '../page-v2/example-card';
 import { docPageMarkdown } from '../page-v2/markdown';
 import { PageHead } from '../page-v2/page-head';
@@ -12,7 +12,6 @@ import { PagePager } from '../page-v2/page-pager';
 import { ApiTable } from './api-table';
 import { DocText } from './doc-text';
 import {
-  DOC_API_TITLES,
   DOC_EXAMPLE_CATEGORIES,
   DOC_FORMS_ID,
   type DocExample,
@@ -55,15 +54,17 @@ type ExampleBlock = { kind: 'example'; example: DocExample } | { kind: 'forms'; 
 export class DocPageV2View {
   readonly page = input.required<DocPage>();
 
-  protected readonly text = siteText();
-  protected readonly apiTitles = DOC_API_TITLES;
+  protected readonly text = injectSiteText();
+  protected readonly apiTitles = this.text.api;
   protected readonly formsId = DOC_FORMS_ID;
   protected readonly h2 = 'text-[1.25rem] font-semibold tracking-[-0.015em]';
   protected readonly h3 = 'text-[0.9375rem] font-semibold';
 
   /** «Textos» (el proveedor de textos), dentro de API, después de Servicio: el orden de la spec. */
-  protected readonly textsSentence = computed(() => docTextsSentence(this.page().texts ?? []));
-  protected readonly textsCode = computed(() => docTextsCode(this.page().texts ?? []));
+  protected readonly textsSentence = computed(() =>
+    docTextsSentence(this.page().texts ?? [], this.text),
+  );
+  protected readonly textsCode = computed(() => docTextsCode(this.page().texts ?? [], this.text));
 
   protected readonly markdown = computed(() => docPageMarkdown(this.page(), this.text));
   protected readonly tables = computed(() => tokenTables(this.page()));

@@ -20,6 +20,7 @@ import { CodeBlock } from '../../../code/code-block';
 import { CopyButton } from '../../../code/copy-button';
 import { ThemeService } from '../../../core/theme.service';
 import { THEME_EDITOR } from './theme-editor';
+import { injectIsEnglish, injectThemeText } from './theme-text';
 
 /** «Personalizar»: el color principal, el radio y la densidad. */
 @Component({
@@ -28,7 +29,7 @@ import { THEME_EDITOR } from './theme-editor';
   template: `
     @let t = editor;
     <div class="flex flex-col gap-2">
-      <span id="theme-primary" class="text-[0.875rem] font-medium">Color principal</span>
+      <span id="theme-primary" class="text-[0.875rem] font-medium">{{ tx.primary }}</span>
       <div class="flex flex-wrap items-center gap-3">
         <!-- A su ancho natural, con scroll lateral si no cabe (a 390 px las cinco columnas iguales
              del Toggle Group se pisaban). -->
@@ -91,13 +92,13 @@ import { THEME_EDITOR } from './theme-editor';
             [value]="t.custom()"
             (input)="t.pickCustom($event)"
           />
-          Otro color
+          {{ tx.custom }}
         </label>
       </div>
     </div>
     <div class="flex flex-wrap gap-6">
       <div class="flex flex-col gap-2">
-        <span id="theme-radius" class="text-[0.875rem] font-medium">Radio</span>
+        <span id="theme-radius" class="text-[0.875rem] font-medium">{{ tx.radius }}</span>
         <mimi-toggle-group aria-labelledby="theme-radius" [(value)]="t.radius">
           @for (r of t.radii; track r.value) {
             <button [mimiToggleGroupItem]="r.value">{{ r.label }}</button>
@@ -105,7 +106,7 @@ import { THEME_EDITOR } from './theme-editor';
         </mimi-toggle-group>
       </div>
       <div class="flex flex-col gap-2">
-        <span id="theme-density" class="text-[0.875rem] font-medium">Densidad</span>
+        <span id="theme-density" class="text-[0.875rem] font-medium">{{ tx.density }}</span>
         <mimi-toggle-group aria-labelledby="theme-density" [(value)]="t.density">
           @for (d of t.densities; track d.value) {
             <button [mimiToggleGroupItem]="d.value">{{ d.label }}</button>
@@ -119,6 +120,7 @@ import { THEME_EDITOR } from './theme-editor';
 })
 export class ThemeCustomize {
   protected readonly editor = inject(THEME_EDITOR);
+  protected readonly tx = injectThemeText();
   private readonly site = inject(ThemeService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly scroller = viewChild.required<ElementRef<HTMLElement>>('scroller');
@@ -165,13 +167,12 @@ export class ThemeCustomize {
     @let t = editor;
     @if (t.siteDark()) {
       <p class="text-[0.875rem] text-pretty text-muted-foreground">
-        El sitio está en modo oscuro, así que la vista previa también. Para verla en claro, cambia
-        el modo del sitio con el botón del encabezado.
+        {{ tx.siteDark }}
       </p>
     } @else {
-      <mimi-toggle-group aria-label="Modo de la vista previa" [(value)]="t.previewMode">
-        <button mimiToggleGroupItem="light">Claro</button>
-        <button mimiToggleGroupItem="dark">Oscuro</button>
+      <mimi-toggle-group [aria-label]="tx.previewMode" [(value)]="t.previewMode">
+        <button mimiToggleGroupItem="light">{{ tx.light }}</button>
+        <button mimiToggleGroupItem="dark">{{ tx.dark }}</button>
       </mimi-toggle-group>
     }
     <div
@@ -181,33 +182,33 @@ export class ThemeCustomize {
     >
       <div mimiCard class="flex max-w-md flex-col">
         <div mimiCardHeader>
-          <h3 mimiCardTitle>Crear proyecto</h3>
-          <p mimiCardDescription>Así se ven los componentes con tu tema.</p>
+          <h3 mimiCardTitle>{{ tx.card.title }}</h3>
+          <p mimiCardDescription>{{ tx.card.description }}</p>
         </div>
         <div mimiCardContent class="flex flex-col gap-4">
-          <input mimiInput aria-label="Nombre del proyecto" placeholder="Nombre del proyecto" />
+          <input mimiInput [attr.aria-label]="tx.card.name" [placeholder]="tx.card.name" />
           <div class="flex flex-wrap items-center gap-2">
-            <span mimiBadge>Nuevo</span>
+            <span mimiBadge>{{ tx.card.new }}</span>
             <span mimiBadge variant="soft">Beta</span>
             <span mimiBadge variant="outline">v0.3</span>
           </div>
           <div class="flex flex-wrap items-center gap-4 text-[0.875rem]">
             <label class="inline-flex items-center gap-2"
-              ><mimi-switch [checked]="true" />Público</label
+              ><mimi-switch [checked]="true" />{{ tx.card.public }}</label
             >
             <label class="inline-flex items-center gap-2"
-              ><mimi-checkbox [checked]="true" />Avisos</label
+              ><mimi-checkbox [checked]="true" />{{ tx.card.notices }}</label
             >
           </div>
-          <mimi-toggle-group aria-label="Visibilidad de ejemplo" value="team">
-            <button mimiToggleGroupItem="me">Solo yo</button>
-            <button mimiToggleGroupItem="team">Equipo</button>
-            <button mimiToggleGroupItem="all">Todos</button>
+          <mimi-toggle-group [aria-label]="tx.card.visibility" value="team">
+            <button mimiToggleGroupItem="me">{{ tx.card.me }}</button>
+            <button mimiToggleGroupItem="team">{{ tx.card.team }}</button>
+            <button mimiToggleGroupItem="all">{{ tx.card.all }}</button>
           </mimi-toggle-group>
         </div>
         <div mimiCardFooter class="flex justify-end gap-2">
-          <button mimiBtn variant="outline">Cancelar</button>
-          <button mimiBtn>Crear</button>
+          <button mimiBtn variant="outline">{{ tx.card.cancel }}</button>
+          <button mimiBtn>{{ tx.card.create }}</button>
         </div>
       </div>
     </div>
@@ -217,6 +218,7 @@ export class ThemeCustomize {
 })
 export class ThemePreview {
   protected readonly editor = inject(THEME_EDITOR);
+  protected readonly tx = injectThemeText();
 }
 
 /** «Exportar»: el aviso de contraste, el preset y el CSS, para copiar. */
@@ -232,44 +234,56 @@ export class ThemePreview {
           role="status"
           class="rounded-lg border border-warning-border bg-warning-soft px-4 py-3 text-[0.875rem] text-pretty text-warning-soft-foreground"
         >
-          El texto sobre este color llega a {{ t.ratioText() }}:1, por debajo de 4,5:1 (WCAG AA).
-          Los botones con este color se leerán mal: elige un color más claro o más oscuro antes de
-          exportar.
+          {{ tx.lowContrast(t.ratioText()) }}
         </p>
       } @else {
         <p class="text-[0.875rem] text-muted-foreground">
-          Texto sobre el color principal: {{ t.ratioText() }}:1 (AA desde 4,5:1).
+          {{ tx.contrast(t.ratioText()) }}
         </p>
       }
     }
     <p data-slot="primary-text-note" class="text-[0.875rem] text-pretty text-muted-foreground">
-      El principal también es <strong class="font-semibold text-foreground">color de texto</strong>
-      en algunos componentes: el elemento elegido del Tree, el contador de Tabs, la fila «Crear» del
-      Combobox, el filtro de Data Table y Button
-      <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem]">link</code>. Con
-      el violeta de fábrica pasan AA (4,70:1 lo más bajo); con un principal claro (amarillo, lima)
-      pueden quedarse por debajo de 4,5:1 sobre el fondo. En modo claro, elige un tono más oscuro de
-      tu color.
+      @if (en) {
+        The primary is also a
+        <strong class="font-semibold text-foreground">text color</strong> in some components: the
+        selected Tree item, the Tabs counter, the Combobox "Create" row, the Data Table filter and
+        Button
+        <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem]">link</code>.
+        With the default violet they pass AA (4.70:1 at the lowest); with a light primary (yellow,
+        lime) they can fall below 4.5:1 on the background. In light mode, pick a darker shade of
+        your color.
+      } @else {
+        El principal también es
+        <strong class="font-semibold text-foreground">color de texto</strong> en algunos
+        componentes: el elemento elegido del Tree, el contador de Tabs, la fila «Crear» del
+        Combobox, el filtro de Data Table y Button
+        <code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem]">link</code>.
+        Con el violeta de fábrica pasan AA (4,70:1 lo más bajo); con un principal claro (amarillo,
+        lima) pueden quedarse por debajo de 4,5:1 sobre el fondo. En modo claro, elige un tono más
+        oscuro de tu color.
+      }
     </p>
     <div class="mt-2 flex items-center justify-between gap-2">
       <h3 id="export-preset" data-toc="Preset" class="text-[1rem] font-semibold">Preset</h3>
-      <app-copy-button [text]="t.code()" label="Copiar preset" />
+      <app-copy-button [text]="t.code()" [label]="tx.copyPreset" />
     </div>
     <app-code-block
       [code]="t.code()"
       lang="angular-ts"
       [copyable]="false"
-      label="Preset del tema"
+      [label]="tx.presetCode"
     />
     <div class="mt-2 flex items-center justify-between gap-2">
       <h3 id="export-css" data-toc="CSS" class="text-[1rem] font-semibold">CSS</h3>
-      <app-copy-button [text]="t.css()" label="Copiar CSS" />
+      <app-copy-button [text]="t.css()" [label]="tx.copyCss" />
     </div>
-    <app-code-block [code]="t.css()" lang="css" [copyable]="false" label="CSS del tema" />
+    <app-code-block [code]="t.css()" lang="css" [copyable]="false" [label]="tx.cssCode" />
   `,
   host: { class: 'flex flex-col gap-3.5' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeExport {
   protected readonly editor = inject(THEME_EDITOR);
+  protected readonly tx = injectThemeText();
+  protected readonly en = injectIsEnglish();
 }

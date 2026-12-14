@@ -107,20 +107,46 @@ test('menú Tema como el diseño: texto a la izquierda, sm · md · lg en una fi
   await expect(page.getByRole('button', { name: 'Tema: Mimi' })).toBeFocused();
 });
 
-test('menú Idioma: Español marcado y English desactivado', async ({ page }, info) => {
+test('menú Idioma con el teclado (1.0-22): English abre la misma página en inglés y se recuerda', async ({
+  page,
+}, info) => {
   test.skip(isPhone(info.project.name), 'en el teléfono el idioma va en el menú');
-  await open(page, '/docs/introduction');
+  await open(page, '/docs/components/button');
   // El nombre empieza por lo visible («ES»); los navegadores ponen o no un espacio antes de la coma.
-  await page.getByRole('button', { name: /^ES ?, idioma: Español$/ }).click();
+  const trigger = page.getByRole('button', { name: /^ES ?, idioma: Español$/ });
+  await trigger.focus();
+  await page.keyboard.press('Enter');
   const menu = page.getByRole('menu');
   await expect(menu.getByRole('menuitemradio', { name: 'Español' })).toHaveAttribute(
     'aria-checked',
     'true',
   );
-  await expect(menu.getByRole('menuitemradio', { name: /English/ })).toHaveAttribute(
-    'aria-disabled',
-    'true',
-  );
+  const english = menu.getByRole('menuitemradio', { name: 'English' });
+  await expect(english).not.toHaveAttribute('aria-disabled', 'true');
+  // ↓ hasta English y Enter: la misma página, en /en, con <html lang="en">.
+  await page.keyboard.press('ArrowDown');
+  await expect(english).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/en\/docs\/components\/button$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('h1').first()).toHaveText('Button');
+  await expect(page.getByRole('heading', { name: 'Installation' }).first()).toBeVisible();
+  // Recordado como el tema: la dirección sin /en lleva a la página en inglés.
+  // El script de index.html cambia de página antes de que cargue la primera: se espera la URL.
+  await page.goto('/docs/introduction', { waitUntil: 'commit' });
+  await expect(page).toHaveURL(/\/en\/docs\/introduction$/, { timeout: 15_000 });
+  await expect(page.locator('h1').first()).toHaveText('Introduction', { timeout: 20_000 });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  // Y de vuelta al español, también con el teclado.
+  await page.locator('app-site-header-menus').waitFor({ state: 'attached', timeout: 15_000 });
+  await page.getByRole('button', { name: /^EN ?, language: English$/ }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('menuitemradio', { name: 'Español' })).toBeVisible();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/docs\/introduction$/);
+  await expect(page).not.toHaveURL(/\/en\//);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
 });
 
 test('modo: el botón pasa a claro y se recuerda', async ({ page }) => {
@@ -148,7 +174,11 @@ test('teléfono: Tema (hoja), modo y menú de 44 px; el menú trae la navegació
   await page.getByRole('button', { name: 'Abrir menú' }).click();
   const dialog = page.getByRole('dialog', { name: 'Navegación' });
   await expect(dialog.getByRole('navigation', { name: 'Principal' })).toBeVisible();
-  await expect(dialog.getByRole('group', { name: 'Idioma' })).toContainText('Pronto');
+  const languages = dialog.getByRole('group', { name: 'Idioma' });
+  await expect(languages).toContainText('Español');
+  await languages.getByRole('button', { name: 'English' }).click();
+  await expect(page).toHaveURL(/\/en\/docs\/introduction$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
 /**

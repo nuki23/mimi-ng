@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MIMI_CALENDAR_TEXT_ES, provideMimiCalendarText } from '@/components/ui/calendar';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { DATE_PICKER_PAGE } from './date-picker.page';
+import { DATE_PICKER_PAGE_EN } from './date-picker.page.en';
 
 /** Documentación del Date Picker: la configuración está en date-picker.page.ts (plantilla de página). */
 @Component({
@@ -14,5 +16,5 @@ import { DATE_PICKER_PAGE } from './date-picker.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DatePickerPage {
-  protected readonly page = DATE_PICKER_PAGE;
+  protected readonly page = injectLocalized(DATE_PICKER_PAGE, DATE_PICKER_PAGE_EN);
 }

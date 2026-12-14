@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MIMI_COMMAND_TEXT_ES, provideMimiCommandText } from '@/components/ui/command';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { COMMAND_PAGE } from './command.page';
+import { COMMAND_PAGE_EN } from './command.page.en';
 
 /** Documentación de Command: la configuración está en command.page.ts (plantilla de página). */
 @Component({
@@ -14,5 +16,5 @@ import { COMMAND_PAGE } from './command.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CommandPage {
-  protected readonly page = COMMAND_PAGE;
+  protected readonly page = injectLocalized(COMMAND_PAGE, COMMAND_PAGE_EN);
 }

@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { GuidePageView } from '../../guide-page/guide-page';
+import { injectLocalized } from '../../i18n/localized';
+import { INSTALLATION_EN } from './guides/installation.en';
 import { INSTALLATION_ES } from './guides/installation.es';
 
 /**
@@ -13,5 +15,5 @@ import { INSTALLATION_ES } from './guides/installation.es';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InstallationPage {
-  protected readonly page = INSTALLATION_ES;
+  protected readonly page = injectLocalized(INSTALLATION_ES, INSTALLATION_EN);
 }

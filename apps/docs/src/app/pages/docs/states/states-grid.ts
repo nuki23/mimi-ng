@@ -7,6 +7,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { SITE_LOCALE } from '../../../i18n/locale';
 import { MimiButton } from '@/components/ui/button';
 import { MimiCheckbox } from '@/components/ui/checkbox';
 import { MimiColorInput } from '@/components/ui/color-picker';
@@ -38,6 +39,46 @@ export const STATES: { id: ForcedState; label: string }[] = [
   { id: 'readonly', label: 'Solo lectura' },
   { id: 'error', label: 'Error' },
 ];
+
+/** Las columnas en inglés (1.0-22). */
+const STATE_LABELS_EN: Record<ForcedState, string> = {
+  normal: 'Normal',
+  hover: 'Hover',
+  focus: 'Focus (keyboard)',
+  active: 'Click',
+  disabled: 'Disabled',
+  readonly: 'Read-only',
+  error: 'Error',
+};
+
+/** Lo que cambia de una fila en inglés: su nombre o su nota. */
+const ROWS_EN: Readonly<Record<string, { name?: string; note?: string }>> = {
+  'password-show': {
+    name: 'Password (shown)',
+    note: 'the "shown" row presses the eye on load; disabled does not let you show it.',
+  },
+  otp: { note: 'The focus of the boxes comes from the focus event: it cannot be forced here.' },
+  slider: { note: 'The value bubble appears on the focus event: it cannot be forced here.' },
+};
+
+const STATES_GRID_TEXT = {
+  es: {
+    radio: 'Radio no está en la lista: Mimi no lo tiene (lo más parecido es Toggle Group).',
+    control: 'Control',
+    na: 'No aplica',
+    tree: 'El Tree elige con el fondo suave de la marca y su texto; el anillo sale solo con el foco de teclado.',
+    missing:
+      'No se pudieron copiar los estilos de hover y foco: la cuadrícula muestra solo los estados fijos.',
+  },
+  en: {
+    radio: 'Radio is not in the list: Mimi does not have it (the closest is Toggle Group).',
+    control: 'Control',
+    na: 'N/A',
+    tree: 'Tree selects with the soft brand background and its text; the ring appears only with keyboard focus.',
+    missing:
+      'The hover and focus styles could not be copied: the grid shows only the fixed states.',
+  },
+};
 
 interface ControlRow {
   id: string;
@@ -168,9 +209,14 @@ const TREE: MimiTreeNode[] = [
 })
 export class StatesGrid {
   private readonly document = inject(DOCUMENT);
+  private readonly locale = inject(SITE_LOCALE);
+  /** Los textos de la cuadrícula; los controles de dentro son la demostración y no cambian. */
+  protected readonly tx = STATES_GRID_TEXT[this.locale];
 
-  protected readonly states = STATES;
-  protected readonly rows = ROWS;
+  protected readonly states =
+    this.locale === 'en' ? STATES.map((s) => ({ ...s, label: STATE_LABELS_EN[s.id] })) : STATES;
+  protected readonly rows =
+    this.locale === 'en' ? ROWS.map((row) => ({ ...row, ...ROWS_EN[row.id] })) : ROWS;
   protected readonly tree = TREE;
   protected readonly tags = ['ui', 'angular'];
 

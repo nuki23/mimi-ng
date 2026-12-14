@@ -15,7 +15,7 @@ import { LucideSlidersHorizontal } from '@lucide/angular';
 import { MimiButton } from '@/components/ui/button';
 import { trimCode } from '../code/code-block';
 import type { ApiRow, DocExample, DocPlayground } from '../doc-page/doc-page.types';
-import { siteText } from '../i18n/locale';
+import { injectSiteText } from '../i18n/site-text';
 import { FoldedCode } from './folded-code';
 import {
   demoValue,
@@ -99,10 +99,12 @@ export class ExampleCard {
   readonly playground = input<DocPlayground>();
   readonly api = input<readonly ApiRow[]>([]);
 
-  protected readonly text = siteText().playground;
+  protected readonly text = injectSiteText().playground;
   protected readonly panelId = `playground-${nextId++}`;
   protected readonly open = signal(false);
-  protected readonly controls = computed(() => playgroundControls(this.playground(), this.api()));
+  protected readonly controls = computed(() =>
+    playgroundControls(this.playground(), this.api(), this.text.labels),
+  );
   protected readonly values = linkedSignal(() =>
     playgroundInitial(this.controls(), this.playground()),
   );

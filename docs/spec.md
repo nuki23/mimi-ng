@@ -1553,7 +1553,14 @@ apps/docs/src/app/
 | `/dev/tokens`, `/dev/theme`, `/dev/code`                        | Páginas internas, sin sidebar y fuera del menú. **Solo en desarrollo:** sus rutas están en `app/dev/dev.routes.ts`, que la configuración `production` reemplaza por una lista vacía (`fileReplacements` en `angular.json`), y el build de producción usa `styles.prod.css` (importa `styles.css` y agrega `@source not './app/dev'`), así que sus clases no llegan al CSS del sitio (tarea 4.4) |
 | `**`                                                            | 404                                                                                                                                                                                                                                                                                                                                                                                             |
 
-Las rutas y los archivos están en inglés; los títulos visibles, en español. El idioma se separará con un prefijo en la ruta (tarea 5.9).
+Las rutas y los archivos están en inglés; los títulos visibles, en español o en inglés.
+
+**Idiomas** (1.0-22, 14/12/2026; diseño, «Idioma»): el español va en las rutas sin prefijo y el inglés en `/en/…`, con las mismas rutas (`APP_BASE_HREF` es `/en/` en inglés). El idioma sale de la URL al cargar la página (`SITE_LOCALE`) y cambiarlo la vuelve a cargar (`switchLocale`), así que nada reacciona al cambio en vivo.
+
+- El selector de la cabecera y el del menú del teléfono guardan la elección en `localStorage` (`mimi-docs-locale`), como el tema. El script de `index.html` pone `<html lang>` según la URL y, si se eligió inglés, lleva una URL sin `/en` a la misma página en inglés (salvo `/preview/…`).
+- Cada página tiene `<link rel="alternate" hreflang>` hacia sus dos versiones y `x-default` hacia el español (`SiteLocaleService`).
+- `llms.txt`, `llms-full.txt` y los `.md` también están en inglés, en `/en/` (el mismo script de la 1.0-18).
+- Cómo se escriben las traducciones: `docs/spec/plantilla-pagina.md`, «Dos idiomas». Los textos de los componentes de las demos siguen en español también en `/en` (los proveedores `MIMI_*_TEXT_ES` de las páginas).
 
 El router usa `withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' })` y `ViewportScroller.setOffset([0, 76])` (60px del header + 16px), para que los anclas no queden debajo del header.
 

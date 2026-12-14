@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { GuidePageView } from '../../guide-page/guide-page';
+import { injectLocalized } from '../../i18n/localized';
+import { INTRODUCTION_EN } from './guides/introduction.en';
 import { INTRODUCTION_ES } from './guides/introduction.es';
 
 export { INTRODUCTION_COMPONENTS } from './guides/introduction-components';
@@ -12,5 +14,5 @@ export { INTRODUCTION_COMPONENTS } from './guides/introduction-components';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IntroductionPage {
-  protected readonly page = INTRODUCTION_ES;
+  protected readonly page = injectLocalized(INTRODUCTION_ES, INTRODUCTION_EN);
 }

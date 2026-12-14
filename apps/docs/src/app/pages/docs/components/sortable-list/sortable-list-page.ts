@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MIMI_SORTABLE_TEXT_ES, provideMimiSortableText } from '@/components/ui/sortable-list';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { SORTABLE_LIST_PAGE } from './sortable-list.page';
+import { SORTABLE_LIST_PAGE_EN } from './sortable-list.page.en';
 
 /** Documentación de Sortable List: la configuración está en sortable-list.page.ts (plantilla). */
 @Component({
@@ -14,5 +16,5 @@ import { SORTABLE_LIST_PAGE } from './sortable-list.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SortableListPage {
-  protected readonly page = SORTABLE_LIST_PAGE;
+  protected readonly page = injectLocalized(SORTABLE_LIST_PAGE, SORTABLE_LIST_PAGE_EN);
 }

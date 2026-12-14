@@ -3,7 +3,7 @@ import { MimiSelect } from '@/components/ui/select';
 import { MimiSwitch } from '@/components/ui/switch';
 import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
 import type { ApiRow, DocPlayground } from '../doc-page/doc-page.types';
-import { siteText } from '../i18n/locale';
+import { injectSiteText, siteText } from '../i18n/site-text';
 
 /** Un control del panel de «Uso»: opciones (un grupo de botones) o un booleano (un interruptor). */
 export type PlaygroundControl =
@@ -43,9 +43,9 @@ export function demoValue(
 export function playgroundControls(
   playground: DocPlayground | undefined,
   api: readonly ApiRow[],
+  labels: Readonly<Record<string, string>> = siteText().playground.labels,
 ): PlaygroundControl[] {
   if (!playground) return [];
-  const labels = siteText().playground.labels;
   return playground.inputs.flatMap((entry): PlaygroundControl[] => {
     const row = typeof entry === 'string' ? api.find((r) => r.name === entry) : entry;
     if (!row) return [];
@@ -240,7 +240,7 @@ export class Playground {
   /** Prefijo de los `id` de las etiquetas. */
   readonly id = input.required<string>();
 
-  protected readonly text = siteText().playground;
+  protected readonly text = injectSiteText().playground;
   protected readonly auto = AUTO;
 
   protected choices(): readonly PlaygroundControl[] {

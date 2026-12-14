@@ -8,13 +8,16 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import {
+  MIMI_COMMAND_TEXT,
+  MIMI_COMMAND_TEXT_EN,
   MIMI_COMMAND_TEXT_ES,
   MimiCommandImports,
   type MimiCommandGroup,
   type MimiCommandItem,
-  provideMimiCommandText,
 } from '@/components/ui/command';
 import { ThemeService } from '../core/theme.service';
+import { SITE_LOCALE } from '../i18n/locale';
+import { SHELL_TEXT, injectShellText } from './shell-text';
 import { DOCS_NAV, type DocsNavItem, type DocsNavSection } from './docs-nav';
 import { SiteIconButton } from './icon-button';
 import { SEARCH_FIELD_CLASSES, shortcutLabel } from './site-search-trigger';
@@ -29,14 +32,21 @@ export const INSTALL_COMMAND = 'ng add @mimi-ng/cli';
  * Componentes, Blocks y Guías, a partir del menú y por la ruta de cada página (no por los títulos
  * de las secciones, que cambian con el menú nuevo de la 1.0-20).
  */
-export function searchGroups(nav: readonly DocsNavSection[]): MimiCommandGroup<SiteSearchData>[] {
+export function searchGroups(
+  nav: readonly DocsNavSection[],
+  labels: { components: string; blocks: string; guides: string } = {
+    components: 'Componentes',
+    blocks: 'Blocks',
+    guides: 'Guías',
+  },
+): MimiCommandGroup<SiteSearchData>[] {
   const all = nav.flatMap((s) => s.items).filter((item) => item.status === 'ready');
   const isComponent = (item: DocsNavItem) => item.path.startsWith('/docs/components/');
   const isBlock = (item: DocsNavItem) => item.path.startsWith('/docs/blocks/');
   return [
-    { label: 'Componentes', items: pages(all.filter(isComponent)) },
-    { label: 'Blocks', items: pages(all.filter(isBlock), true) },
-    { label: 'Guías', items: pages(all.filter((i) => !isComponent(i) && !isBlock(i))) },
+    { label: labels.components, items: pages(all.filter(isComponent)) },
+    { label: labels.blocks, items: pages(all.filter(isBlock), true) },
+    { label: labels.guides, items: pages(all.filter((i) => !isComponent(i) && !isBlock(i))) },
   ];
 }
 
@@ -66,13 +76,20 @@ function pages(items: readonly DocsNavItem[], ids = false): MimiCommandItem<Site
   selector: 'app-site-search',
   imports: [MimiCommandImports, SiteIconButton],
   providers: [
-    provideMimiCommandText({
-      ...MIMI_COMMAND_TEXT_ES,
-      placeholder: 'Buscar componentes, Blocks y guías…',
-      label: 'Buscar en la documentación',
-      noResultsHint:
-        'Los componentes tienen nombre en inglés: prueba, por ejemplo, «Dialog» en vez de «diálogo».',
-    }),
+    // Los textos de Command en el idioma de la página, con los del buscador del sitio.
+    {
+      provide: MIMI_COMMAND_TEXT,
+      useFactory: () => {
+        const locale = inject(SITE_LOCALE);
+        const t = SHELL_TEXT[locale].searchDialog;
+        return {
+          ...(locale === 'en' ? MIMI_COMMAND_TEXT_EN : MIMI_COMMAND_TEXT_ES),
+          placeholder: t.placeholder,
+          label: t.label,
+          noResultsHint: t.noResultsHint,
+        };
+      },
+    },
   ],
   template: `
     <!-- El campo de la cabecera (desde lg): abre el buscador. «max-lg:hidden» también fijo: el
@@ -98,7 +115,7 @@ function pages(items: readonly DocsNavItem[], ids = false): MimiCommandItem<Site
         <path d="m21 21-4.34-4.34" />
         <circle cx="11" cy="11" r="8" />
       </svg>
-      <span class="min-w-0 flex-1 truncate text-start">Buscar componentes…</span>
+      <span class="min-w-0 flex-1 truncate text-start">{{ t.search }}</span>
       <kbd class="rounded-md border px-1.5 py-px font-mono text-[0.6875rem]">{{
         shortcutLabel
       }}</kbd>
@@ -108,7 +125,7 @@ function pages(items: readonly DocsNavItem[], ids = false): MimiCommandItem<Site
       type="button"
       appIconBtn="touch"
       aria-haspopup="dialog"
-      aria-label="Buscar componentes"
+      [attr.aria-label]="t.searchLabel"
       class="lg:hidden"
       (click)="open.set(true)"
     >
@@ -144,22 +161,26 @@ export class SiteSearch {
   protected readonly fieldClasses = SEARCH_FIELD_CLASSES;
   protected readonly shortcutLabel = shortcutLabel(this.window?.navigator.platform);
 
-  private readonly pageGroups: MimiCommandGroup<SiteSearchData>[] = searchGroups(DOCS_NAV);
+  protected readonly t = injectShellText();
+  private readonly pageGroups: MimiCommandGroup<SiteSearchData>[] = searchGroups(
+    DOCS_NAV,
+    this.t.searchDialog.groups,
+  );
 
   protected readonly items = computed<MimiCommandGroup<SiteSearchData>[]>(() => [
     ...this.pageGroups,
     {
-      label: 'Acciones',
+      label: this.t.searchDialog.groups.actions,
       items: [
         {
           id: 'toggle-theme',
-          label: this.theme.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro',
-          keywords: ['tema', 'modo', 'oscuro', 'claro', 'dark', 'light'],
+          label: this.theme.isDark() ? this.t.toLight : this.t.toDark,
+          keywords: ['tema', 'modo', 'oscuro', 'claro', 'theme', 'mode', 'dark', 'light'],
           data: { action: 'toggle-theme' },
         },
         {
           id: 'copy-install',
-          label: `Copiar ${INSTALL_COMMAND}`,
+          label: `${this.t.searchDialog.copy} ${INSTALL_COMMAND}`,
           keywords: ['instalar', 'cli', 'install'],
           data: { action: 'copy-install' },
         },
@@ -182,9 +203,9 @@ export class SiteSearch {
   private async copy(text: string): Promise<void> {
     try {
       await this.window?.navigator.clipboard.writeText(text);
-      this.status.set(`Copiado: ${text}`);
+      this.status.set(`${this.t.searchDialog.copied}: ${text}`);
     } catch {
-      this.status.set('No se pudo copiar');
+      this.status.set(this.t.searchDialog.copyFailed);
     }
   }
 }

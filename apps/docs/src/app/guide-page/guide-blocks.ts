@@ -4,6 +4,7 @@ import { GuideLive } from './guide-live';
 import { CodeBlock } from '../code/code-block';
 import { ScrollRegion } from '../core/scroll-region';
 import { DocText } from '../doc-page/doc-text';
+import { injectUiText } from '../i18n/ui-text';
 import type { GuideBlock } from './guide-page.types';
 
 type DetailsBlock = Extract<GuideBlock, { kind: 'details' }>;
@@ -95,7 +96,7 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
               [code]="block.code"
               [lang]="block.lang"
               [prompt]="block.lang === 'bash' && isCommand(block.code) ? '$' : null"
-              [label]="block.label ?? 'Código'"
+              [label]="block.label ?? ui.code"
             />
           }
           @case ('subtitle') {
@@ -218,6 +219,7 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
 export class GuideBlocks {
   readonly blocks = input.required<readonly GuideBlock[]>();
 
+  protected readonly ui = injectUiText();
   protected readonly items = computed(() => groupDetails(this.blocks()));
   protected readonly paragraph =
     'text-[0.90625rem] leading-[1.7] text-pretty text-muted-foreground';

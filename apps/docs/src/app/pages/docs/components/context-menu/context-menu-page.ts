@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { CONTEXT_MENU_PAGE } from './context-menu.page';
+import { CONTEXT_MENU_PAGE_EN } from './context-menu.page.en';
 
 /** Documentación de Context Menu: la configuración está en context-menu.page.ts. */
 @Component({
@@ -10,5 +12,5 @@ import { CONTEXT_MENU_PAGE } from './context-menu.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContextMenuPage {
-  protected readonly page = CONTEXT_MENU_PAGE;
+  protected readonly page = injectLocalized(CONTEXT_MENU_PAGE, CONTEXT_MENU_PAGE_EN);
 }

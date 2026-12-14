@@ -1,7 +1,7 @@
 <dialog
   #dialog
   id="docs-mobile-nav"
-  aria-label="Navegación"
+  [attr.aria-label]="t.navigation"
   class="m-0 mr-auto h-dvh max-h-dvh w-[280px] max-w-[85vw] border-r bg-background p-0 text-foreground shadow-card backdrop:bg-overlay lg:hidden"
   (close)="nav.close()"
   (click)="onDialogClick($event)"
@@ -22,7 +22,13 @@
         height="36"
         class="hidden h-9 w-auto dark:block"
       />
-      <button type="button" appIconBtn class="-mr-2" aria-label="Cerrar menú" (click)="nav.close()">
+      <button
+        type="button"
+        appIconBtn
+        class="-mr-2"
+        [attr.aria-label]="t.closeMenu"
+        (click)="nav.close()"
+      >
         <!-- Lucide x (ISC), en línea para que @lucide/angular no entre en el bundle inicial -->
         <svg
           width="18"
@@ -42,7 +48,7 @@
     </div>
     <div class="flex flex-1 flex-col gap-6 overflow-y-auto px-5 py-6">
       <!-- La navegación principal y el idioma de la cabecera (diseño nuevo, 08/12/2026). -->
-      <nav aria-label="Principal">
+      <nav [attr.aria-label]="t.main">
         <ul class="flex flex-col gap-0.5">
           @for (link of links; track link.section) {
             <li>
@@ -50,7 +56,7 @@
                 [routerLink]="link.path"
                 class="flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-medium mimi-transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                {{ link.label }}
+                {{ t.sections[link.section] }}
               </a>
             </li>
           }
@@ -71,20 +77,30 @@
           id="mobile-nav-lang"
           class="px-3 pb-1 text-xs font-semibold tracking-[.06em] text-muted-foreground uppercase"
         >
-          Idioma
+          {{ t.language }}
         </div>
-        <p class="flex min-h-11 items-center justify-between rounded-lg bg-muted px-3 text-sm">
-          Español <span class="sr-only">(actual)</span>
-          <span aria-hidden="true" class="font-bold text-brand-text">✓</span>
-        </p>
-        <p class="flex min-h-11 items-center justify-between px-3 text-sm text-muted-foreground">
-          English
-          <span
-            class="inline-flex h-[18px] items-center rounded-badge bg-muted px-2 text-[0.6875rem] font-semibold"
-          >
-            Pronto
-          </span>
-        </p>
+        <!-- El actual, marcado; el otro abre la misma página en ese idioma (recarga). -->
+        @for (option of languages; track option.locale) {
+          @if (option.locale === locale) {
+            <p
+              class="flex min-h-11 items-center justify-between rounded-lg bg-muted px-3 text-sm"
+              [attr.lang]="option.locale"
+            >
+              {{ option.name }} <span class="sr-only">{{ t.current }}</span>
+              <span aria-hidden="true" class="font-bold text-brand-text">✓</span>
+            </p>
+          } @else {
+            <button
+              type="button"
+              data-slot="switch-locale"
+              class="flex min-h-11 w-full items-center rounded-lg px-3 text-start text-sm mimi-transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              [attr.lang]="option.locale"
+              (click)="switchTo(option.locale)"
+            >
+              {{ option.name }}
+            </button>
+          }
+        }
       </div>
       <!-- DOCS_NAV se carga al abrir el panel por primera vez y se queda (M.13). -->
       @if (sections(); as sections) {

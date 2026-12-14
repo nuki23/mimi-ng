@@ -2,7 +2,9 @@ import type { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { HighlighterService } from '../code/highlighter.service';
-import { DOCS_NAV } from '../layout/docs-nav';
+import { type Translation, missingTranslations, translate } from '../i18n/translate';
+import { DOCS_NAV, DOCS_NAV_EN } from '../layout/docs-nav';
+import { CONTENT_ES } from '../llms/content';
 import { AccessibilityPage } from '../pages/docs/guides/accessibility-page';
 import { ACCESSIBILITY_ES } from '../pages/docs/guides/accessibility.es';
 import { CompatibilityPage } from '../pages/docs/guides/compatibility-page';
@@ -98,6 +100,17 @@ describe('Plantilla de las guías (guide-page)', () => {
       it('cumple la plantilla, y sus enlaces van a páginas que existen', () => {
         expect(validateGuidePage(page)).toEqual([]);
         expect(guideLinks(page).filter((href) => !ready.has(href))).toEqual([]);
+      });
+
+      it('en inglés: traducción completa, los mismos límites y el h1 del menú en inglés (1.0-22)', () => {
+        const entry = CONTENT_ES.find((e) => e.kind === 'guide' && e.path === path);
+        expect(entry?.en, `falta la traducción de ${path}`).toBeDefined();
+        expect(missingTranslations(page, entry!.en, { root: ['name', 'group'] })).toEqual([]);
+        const english = translate(page, entry!.en as Translation<GuidePage>);
+        expect(validateGuidePage(english)).toEqual([]);
+        const item = DOCS_NAV_EN.flatMap((s) => s.items).find((i) => i.path === path);
+        expect(english.name).toBe(item?.title);
+        expect(guideLinks(english).filter((href) => !ready.has(href))).toEqual([]);
       });
 
       // 20 s, como los Blocks: con `pnpm test` entero, la máquina cargada llevó el render de

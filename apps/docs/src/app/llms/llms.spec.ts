@@ -4,10 +4,11 @@ import { provideRouter } from '@angular/router';
 import { HighlighterService } from '../code/highlighter.service';
 import { DocPageV2View } from '../doc-page/doc-page-v2';
 import { GuidePageView } from '../guide-page/guide-page';
-import { DOCS_NAV } from '../layout/docs-nav';
+import { SITE_TEXT_EN } from '../i18n/en/site';
+import { DOCS_NAV, DOCS_NAV_EN } from '../layout/docs-nav';
 import { BlockDoc } from '../pages/docs/blocks/block-doc';
-import { CONTENT_ES, type ContentEntry } from './content';
-import { buildLlms, LLMS_TEXT_ES, markdownPath, pageMarkdown } from './llms';
+import { CONTENT_EN, CONTENT_ES, type ContentEntry } from './content';
+import { buildLlms, LLMS_TEXT_EN, LLMS_TEXT_ES, markdownPath, pageMarkdown } from './llms';
 
 /**
  * 1.0-18: `llms.txt`, `llms-full.txt` y un `.md` por página, generados al compilar desde las
@@ -29,6 +30,27 @@ describe('llms.txt (1.0-18)', () => {
       );
     }
     expect(output.files).toHaveLength(menu.length);
+  });
+
+  it('en inglés (1.0-22): /en/llms.txt con el menú en inglés, enlaces /en y páginas en inglés', () => {
+    const en = buildLlms(CONTENT_EN, LLMS_TEXT_EN, {
+      nav: DOCS_NAV_EN,
+      prefix: '/en',
+      t: SITE_TEXT_EN,
+    });
+    const menuEn = DOCS_NAV_EN.flatMap((s) => s.items).filter((i) => i.status === 'ready');
+    for (const item of menuEn) {
+      expect(en.index, `${item.path}: su línea`).toContain(
+        `- [${item.title}](https://ng.mimiworks.dev/en${item.path}.md): `,
+      );
+    }
+    expect(en.files).toHaveLength(menuEn.length);
+    expect(en.index).toContain('## Get started');
+    const button = en.files.find((f) => f.path === '/docs/components/button.md')!;
+    expect(button.content).toContain('## Installation');
+    expect(button.content).not.toContain('## Instalación');
+    // Los enlaces de dentro también van al sitio en inglés.
+    expect(en.full).not.toMatch(/\]\(https:\/\/ng\.mimiworks\.dev\/docs\//);
   });
 
   it('llms-full.txt trae todas las páginas, en el orden del menú', () => {

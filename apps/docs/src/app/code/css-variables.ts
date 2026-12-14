@@ -1,7 +1,28 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { ScrollRegion } from '../core/scroll-region';
+import { SITE_LOCALE } from '../i18n/locale';
+import { injectSiteText } from '../i18n/site-text';
 import { CodeBlock } from './code-block';
-import { COMPONENT_TOKENS, type TokenComponent } from './component-tokens';
+import { COMPONENT_TOKENS, type CssVariable, type TokenComponent } from './component-tokens';
+import { TOKEN_DEFAULTS_EN, TOKEN_DESCRIPTIONS_EN } from './component-tokens.en';
+
+/**
+ * Las variables de todos los componentes en un idioma: en inglés, la descripción (y el valor por
+ * defecto, si es una frase) por el nombre de la variable; lo que falte queda en español
+ * (`component-tokens.spec.ts` comprueba que no falte nada).
+ */
+export function componentTokens(locale: 'es' | 'en'): typeof COMPONENT_TOKENS {
+  if (locale !== 'en') return COMPONENT_TOKENS;
+  const en = (v: CssVariable): CssVariable => ({
+    ...v,
+    description: TOKEN_DESCRIPTIONS_EN[v.name] ?? v.description,
+    default: TOKEN_DEFAULTS_EN[v.default] ?? v.default,
+    ...(v.inherits ? { inherits: TOKEN_DEFAULTS_EN[v.inherits] ?? v.inherits } : {}),
+  });
+  return Object.fromEntries(
+    Object.entries(COMPONENT_TOKENS).map(([key, list]) => [key, list.map(en)]),
+  ) as typeof COMPONENT_TOKENS;
+}
 
 /**
  * Tabla «Variables CSS» de un componente, desde component-tokens.ts. Si el componente tiene
@@ -12,25 +33,24 @@ import { COMPONENT_TOKENS, type TokenComponent } from './component-tokens';
   imports: [CodeBlock, ScrollRegion],
   template: `
     <p class="text-pretty">
-      Se definen en tu styles.css o con el preset (<code
-        class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem]"
+      {{ t.tokens.before
+      }}<code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem]"
         >components.{{ component() }}</code
-      >), salvo las de «Solo en CSS». Si no las defines, se usa la de «Hereda de» y, al final, el
-      valor por defecto.
+      >{{ t.tokens.after }}
     </p>
     <div
       class="overflow-x-auto rounded-card border"
       appScrollRegion
       role="region"
-      aria-label="Variables CSS"
+      [attr.aria-label]="t.api.tokens"
     >
       <table class="w-full text-left text-sm">
         <thead class="bg-muted text-muted-foreground">
           <tr>
-            <th scope="col" class="px-4 py-2.5 font-medium">Variable</th>
-            <th scope="col" class="px-4 py-2.5 font-medium">Por defecto</th>
-            <th scope="col" class="px-4 py-2.5 font-medium">Hereda de</th>
-            <th scope="col" class="px-4 py-2.5 font-medium">Descripción</th>
+            <th scope="col" class="px-4 py-2.5 font-medium">{{ t.columns.variable }}</th>
+            <th scope="col" class="px-4 py-2.5 font-medium">{{ t.columns.default }}</th>
+            <th scope="col" class="px-4 py-2.5 font-medium">{{ t.columns.inherits }}</th>
+            <th scope="col" class="px-4 py-2.5 font-medium">{{ t.columns.description }}</th>
           </tr>
         </thead>
         <tbody>
@@ -46,7 +66,7 @@ import { COMPONENT_TOKENS, type TokenComponent } from './component-tokens';
               <td class="px-4 py-2.5 text-pretty">
                 {{ token.description }}
                 @if (!token.preset) {
-                  Solo en CSS.
+                  {{ t.tokens.cssOnly }}
                 }
               </td>
             </tr>
@@ -55,10 +75,7 @@ import { COMPONENT_TOKENS, type TokenComponent } from './component-tokens';
       </table>
     </div>
     @if (colorExample(); as example) {
-      <p class="text-sm text-pretty text-muted-foreground">
-        Los colores cambian entre claro y oscuro, así que no van en el preset: defínelos en tu
-        styles.css.
-      </p>
+      <p class="text-sm text-pretty text-muted-foreground">{{ t.tokens.colors }}</p>
       <app-code-block [code]="example" lang="css" />
     }
   `,
@@ -68,7 +85,9 @@ import { COMPONENT_TOKENS, type TokenComponent } from './component-tokens';
 export class CssVariables {
   readonly component = input.required<TokenComponent>();
 
-  protected readonly tokens = computed(() => COMPONENT_TOKENS[this.component()]);
+  protected readonly t = injectSiteText();
+  private readonly all = componentTokens(inject(SITE_LOCALE));
+  protected readonly tokens = computed(() => this.all[this.component()]);
 
   /** Ejemplo con el primer color del componente (solo CSS), en claro y en oscuro. */
   protected readonly colorExample = computed(() => {

@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { SKELETON_PAGE } from './skeleton.page';
+import { SKELETON_PAGE_EN } from './skeleton.page.en';
 
 /** Documentación de Skeleton: la configuración está en skeleton.page.ts (plantilla de página). */
 @Component({
@@ -10,5 +12,5 @@ import { SKELETON_PAGE } from './skeleton.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkeletonPage {
-  protected readonly page = SKELETON_PAGE;
+  protected readonly page = injectLocalized(SKELETON_PAGE, SKELETON_PAGE_EN);
 }

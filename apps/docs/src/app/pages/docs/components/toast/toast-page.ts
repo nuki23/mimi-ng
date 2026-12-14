@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MIMI_DIALOG_TEXT_ES, provideMimiDialogText } from '@/components/ui/dialog';
 import { DocPageView } from '../../../../doc-page/doc-page';
+import { injectLocalized } from '../../../../i18n/localized';
 import { TOAST_PAGE } from './toast.page';
+import { TOAST_PAGE_EN } from './toast.page.en';
 
 /**
  * Documentación de Toast: la configuración está en toast.page.ts (plantilla de página). Los
@@ -16,5 +18,5 @@ import { TOAST_PAGE } from './toast.page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ToastPage {
-  protected readonly page = TOAST_PAGE;
+  protected readonly page = injectLocalized(TOAST_PAGE, TOAST_PAGE_EN);
 }

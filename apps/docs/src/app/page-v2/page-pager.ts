@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { siteText } from '../i18n/locale';
+import { injectSiteText } from '../i18n/site-text';
 import { docsNavNeighbors } from '../layout/docs-nav';
 
 /** Anterior y siguiente al final de una página nueva (1.0-20), en el orden del menú. */
@@ -33,7 +33,7 @@ import { docsNavNeighbors } from '../layout/docs-nav';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PagePager {
-  protected readonly text = siteText();
+  protected readonly text = injectSiteText();
   protected readonly link =
     'flex min-w-0 flex-col gap-0.5 rounded-md p-1 mimi-transition hover:text-brand-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
   private readonly url = inject(Router).url;

@@ -4,6 +4,7 @@ import { MimiAvatarImports } from '@/components/ui/avatar';
 import { MimiBadge } from '@/components/ui/badge';
 import { MimiButton } from '@/components/ui/button';
 import { MimiCardImports } from '@/components/ui/card';
+import { injectShowcaseText } from './showcase-text';
 
 interface Member {
   initials: string;
@@ -27,8 +28,8 @@ const INVITED: Member = {
   template: `
     <div mimiCard class="flex flex-col">
       <div mimiCardHeader>
-        <h3 mimiCardTitle class="font-bold">Equipo</h3>
-        <p mimiCardDescription>{{ members().length }} personas con acceso.</p>
+        <h3 mimiCardTitle class="font-bold">{{ t.title }}</h3>
+        <p mimiCardDescription>{{ t.description(members().length) }}</p>
       </div>
       <div mimiCardContent>
         <ul class="flex flex-col">
@@ -51,7 +52,7 @@ const INVITED: Member = {
       <div mimiCardFooter>
         <button mimiBtn variant="ghost" class="w-full" [disabled]="invited()" (click)="invite()">
           <svg lucideUserPlus aria-hidden="true"></svg>
-          Invitar persona
+          {{ t.invite }}
         </button>
       </div>
     </div>
@@ -59,16 +60,17 @@ const INVITED: Member = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShowcaseTeam {
+  protected readonly t = injectShowcaseText().team;
   protected readonly members = signal<Member[]>([
     { initials: 'AT', name: 'Ana Torres', mail: 'ana@empresa.com', role: 'Admin' },
     { initials: 'JR', name: 'Julián Ríos', mail: 'julian@empresa.com', role: 'Editor' },
-    { initials: 'MG', name: 'Marta Gil', mail: 'marta@empresa.com', role: 'Lectura' },
+    { initials: 'MG', name: 'Marta Gil', mail: 'marta@empresa.com', role: this.t.read },
   ]);
   /** Solo se puede invitar una vez: es una demostración. */
   protected readonly invited = signal(false);
 
   protected invite(): void {
-    this.members.update((members) => [...members, INVITED]);
+    this.members.update((members) => [...members, { ...INVITED, role: this.t.read }]);
     this.invited.set(true);
   }
 }

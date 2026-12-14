@@ -13,6 +13,7 @@ import {
 import { DomSanitizer } from '@angular/platform-browser';
 import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
 import { ThemeService } from '../../../core/theme.service';
+import { injectSiteText } from '../../../i18n/site-text';
 
 export interface BlockState {
   id: string;
@@ -33,20 +34,20 @@ export const MOBILE_WIDTH = 375;
   imports: [MimiToggleGroupImports],
   template: `
     <div class="flex flex-wrap items-center gap-3">
-      <mimi-toggle-group aria-label="Ancho de la vista previa" [(value)]="width">
-        <button mimiToggleGroupItem="desktop">Escritorio</button>
-        <button mimiToggleGroupItem="mobile">Móvil ({{ mobileWidth }} px)</button>
+      <mimi-toggle-group [aria-label]="t.width" [(value)]="width">
+        <button mimiToggleGroupItem="desktop">{{ t.desktop }}</button>
+        <button mimiToggleGroupItem="mobile">{{ t.mobile }} ({{ mobileWidth }} px)</button>
       </mimi-toggle-group>
-      <mimi-toggle-group aria-label="Modo de la vista previa" [(value)]="mode">
-        <button mimiToggleGroupItem="light">Claro</button>
-        <button mimiToggleGroupItem="dark">Oscuro</button>
+      <mimi-toggle-group [aria-label]="t.mode" [(value)]="mode">
+        <button mimiToggleGroupItem="light">{{ t.light }}</button>
+        <button mimiToggleGroupItem="dark">{{ t.dark }}</button>
       </mimi-toggle-group>
       @if (states().length > 0) {
         <!-- Con su ancho propio (w-max) y, si no cabe, con scroll horizontal: en 360 px, un
              estado largo se salía de su botón (revisor de la puerta de la 0.8.0, H1). -->
         <div data-slot="states" class="max-w-full overflow-x-auto">
-          <mimi-toggle-group aria-label="Estado del Block" class="w-max" [(value)]="state">
-            <button mimiToggleGroupItem="">Normal</button>
+          <mimi-toggle-group [aria-label]="t.state" class="w-max" [(value)]="state">
+            <button mimiToggleGroupItem="">{{ t.normal }}</button>
             @for (option of states(); track option.id) {
               <button [mimiToggleGroupItem]="option.id">{{ option.label }}</button>
             }
@@ -58,7 +59,7 @@ export const MOBILE_WIDTH = 375;
         [href]="path()"
         target="_blank"
         rel="noopener"
-        >Abrir en una pestaña</a
+        >{{ t.open }}</a
       >
     </div>
     <div class="mt-3 overflow-hidden rounded-card border bg-muted" [attr.data-width]="width()">
@@ -78,6 +79,7 @@ export const MOBILE_WIDTH = 375;
 export class BlockFrame {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly theme = inject(ThemeService);
+  protected readonly t = injectSiteText().blockFrame;
 
   /** Nombre del Block en el registro, p. ej. `login-01`. */
   readonly name = input.required<string>();

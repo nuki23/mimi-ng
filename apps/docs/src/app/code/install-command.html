@@ -1,7 +1,7 @@
 <div class="overflow-hidden rounded-card border bg-card">
   <mimi-tabs
     preserveContent
-    aria-label="Forma de instalar"
+    [aria-label]="t.install.how"
     class="ms-3 w-64 border-b-0"
     [panelClass]="panelClass"
     style="gap: 0"
@@ -13,7 +13,7 @@
           lang="bash"
           prompt="$"
           [bordered]="false"
-          label="Comando de instalación"
+          [label]="t.install.command"
         />
       </ng-template>
     }
