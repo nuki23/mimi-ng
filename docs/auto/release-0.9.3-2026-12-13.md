@@ -18,7 +18,9 @@ Ninguna entrada, salida, selector, exportación pública ni valor por defecto ca
 | --------- | ---------------------------------------------------------------------------------------- |
 | `8baaf0f` | Aparte: el render de las guías con 20 s en `guide-pages.spec.ts` (ver «Puertas», abajo). |
 | `ab94fab` | 1. Versión 0.9.3 y su CHANGELOG.                                                         |
-| (este)    | 2 y 3. Este informe, con la prueba del paquete.                                          |
+| `c0c73d1` | 2 y 3. Este informe, con la prueba del paquete.                                          |
+| `54ec303` | Aparte: el campo del buscador, oculto en el teléfono desde que se crea (ver «CI»).       |
+| (este)    | La CI en el informe.                                                                     |
 
 ## 1. Versión y CHANGELOG
 
@@ -148,18 +150,38 @@ Antes del commit de la tarea 1, la primera vuelta dio `pnpm format:check` 0 y `p
 - **Arreglo, en un commit aparte (`8baaf0f`):** esa prueba con `{ timeout: 20_000 }`, como `block-pages.spec.ts` (`describe(…, { timeout: 20_000 })`), con un comentario del porqué. No cambia lo que comprueba.
 - **Segunda vuelta:** `pnpm format:check` 0, `pnpm build` 0 y `pnpm test` 0 (docs 805, ui-core 1304, CLI 229). Con las tres terminadas, los dos commits.
 
-Antes del commit de este informe: ver el final del informe.
+Antes del commit `c0c73d1` (este informe): `pnpm format:check` 0, `pnpm build` 0 y `pnpm test` 0 (805, 1304 y 229).
 
 ## Bundle
 
-`apps/docs/scripts/check-initial-js.mjs` (crudo / gzip). Esta rama no cambia código del sitio ni de los componentes: solo el número de versión, textos y una prueba.
+`apps/docs/scripts/check-initial-js.mjs` (crudo / gzip). Esta rama no cambia código de los componentes. Del sitio, solo el arreglo del buscador (una clase fija en la cabecera: +0,02 kB de JS inicial crudo), además del número de versión, textos y pruebas.
 
 |            | 0.9.2             | `main` (antes)    | 0.9.3 (después)   |
 | ---------- | ----------------- | ----------------- | ----------------- |
-| JS inicial | 306,54 / 97,50 kB | 306,66 / 97,54 kB | 306,66 / 97,54 kB |
+| JS inicial | 306,54 / 97,50 kB | 306,66 / 97,54 kB | 306,68 / 97,54 kB |
 | CSS global | 174,15 / 24,91 kB | 178,83 / 25,45 kB | 178,83 / 25,45 kB |
 
 Presupuestos sin cambio: JS, aviso 345 y error 360 kB; CSS, aviso 180 y error 195 kB. Frente a la 0.9.2, el crecimiento es de la tanda de calidad, informado en su rama.
+
+## CI
+
+**Primera vuelta, sobre `c0c73d1`** (`gh run watch 49204573283`, tope de 40 minutos): **falló**. 7 de 8 trabajos en verde; «CLI en proyectos limpios» también en verde.
+
+- **Qué falló:** Playwright (iphone), `pages.spec.ts › abre sin errores ni scroll lateral: /`: «la página no se desplaza de lado», recibido **50** (se esperaba ≤ 0). Los otros 263 pasaron.
+- **Por qué** (el artefacto `playwright-iphone`, bajado a `C:\t\capturas\2026-12-13\release-0.9.3\ci-iphone\`):
+  - en la captura, el campo del buscador de la cabecera se ve **sin estilos**, con la lupa a todo el ancho y el texto «Buscar componentes…»;
+  - el buscador va en `@defer (on idle)`, y ya estaba en la página (su `role="status"` sale en el árbol);
+  - un bloque diferido se crea antes de aplicar sus enlaces, y el campo lleva todas sus clases en `[class]`, incluida `max-lg:hidden`;
+  - si la medida cae entre la creación y la detección de cambios siguiente, el campo está visible y sin estilos.
+  - No viene de esta rama: la portada solo cambia «v0.9.2» por «v0.9.3», del mismo ancho. La CI de `main` sobre el mismo código pasó. Es intermitente.
+- **Arreglo** (`54ec303`, solo el sitio): `class="max-lg:hidden"` fijo en el campo, además de `[class]`, en `site-search.ts` y en su marcador de `site-header.html`. Angular junta la clase fija con la del enlace, así que el campo está oculto en el teléfono desde que se crea.
+- **Rojo → verde** (`site-search.spec.ts`, prueba nueva): crea `SiteSearch` sin detección de cambios y exige `max-lg:hidden` en el campo.
+  - **Rojo:** «expected "" to contain "max-lg:hidden"».
+  - **Verde:** 37 de 37 en `layout/`.
+  - Con el build nuevo, `pages.spec.ts` en `/` y en `/docs/installation`, `--repeat-each=5` en android, chromium y firefox: **30 de 30**. iPhone (WebKit) no está instalado aquí: lo comprueba la CI siguiente.
+- **Puertas antes de `54ec303`:** `pnpm format:check` 0, `pnpm build` 0 y `pnpm test` 0 (806, 1304 y 229).
+
+**Segunda vuelta:** ver abajo.
 
 ## Alertas
 
