@@ -96,6 +96,7 @@ Detalle: [docs/plan/mantenimiento.md](plan/mantenimiento.md), solo las abiertas.
 - [~] M.33 axe intermitente en Data Table (oscuro) (anotada el 07/12/2026; 09/12/2026: no se reproduce en 504 corridas, sin arreglo) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.34 Coherencia del tamaño `sm` (Textarea, los campos con disparador, Badge y Toggle Group; cambio visual, no de API; anotada el 07/12/2026; hecha el 09/12/2026, a falta de que el usuario apruebe las capturas) · v0.9.x · M · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.35 Select, Dropdown Menu y Context Menu en la hoja del teléfono (de borde a borde, ítems como las opciones de Select, desplazamiento) y `align` como atributo en Dropdown Menu (hecha el 08/12/2026, sin rupturas) · v0.9.x · M · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
+- [ ] M.38 CLI en proyectos limpios: «ng next · npm» solo con el cron semanal y a mano, no en los PR ni en los push (decidido por el usuario el 14/12/2026; tanda A de componentes) · v0.9.4 · S · depende: 5.12 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [ ] M.37 Tres hallazgos menores de accesibilidad del sitio: «Saltar al contenido», la sección actual en el menú del teléfono y «Idioma» leído dos veces (para la próxima tanda de calidad; anotada el 14/12/2026) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.36 Command: `aria-current` en el ítem actual y una salida `escape` con el campo vacío (decisiones 5 y 6 (b) del usuario, 09/12/2026; sin rupturas; hecha el 09/12/2026) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 
@@ -161,14 +162,19 @@ Detalle: [docs/plan/mimi-effects.md](plan/mimi-effects.md). **Decidido por el us
 
 Detalle: [docs/plan/grupo-5.md](plan/grupo-5.md). Decidido por el usuario el 23/11/2026: después de la 1.0.0. **Cambiado por el usuario el 07/12/2026 (D9):** cada uno puede entrar en **cualquier 0.9.x**, sin orden fijo y sin rupturas.
 
-- [ ] G5.1 Sidebar de dashboard · v0.9.x (D9) · — · depende: G4.2, G1.2 · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.2 Time Picker · v0.9.x (D9) · — · depende: G1.1 · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.3 Carousel · v0.9.x (D9) · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.4 Image Preview · v0.9.x (D9) · — · depende: G1.6 · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.5 Timeline · v0.9.x (D9) · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.6 Resizable · v0.9.x (D9) · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.7 Hover Card · v0.9.x (D9) · — · depende: G1.1 · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.8 Rating · v0.9.x (D9) · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
+**Decidido por el usuario el 14/12/2026 (D14):** tanda A (formularios: G5.9 a G5.13, G5.2, G5.8 y la M.38) y tanda B (G5.1, G5.5 y G5.4); al terminar las dos se publica la 0.9.4. Se quitan la G5.3 y la G5.7 (en «Terminado»); la G5.6 pasa a después de la 1.0.
+
+- [ ] G5.9 Empty · v0.9.4 (D14, tanda A) · S · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.10 Button Group · v0.9.4 (D14, tanda A) · S · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.11 Radio Group · v0.9.4 (D14, tanda A) · M · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.12 Scroll Area · v0.9.4 (D14, tanda A) · S · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.2 Time Picker · v0.9.4 (D14, tanda A) · M · depende: G1.1 · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.8 Rating · v0.9.4 (D14, tanda A) · M · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.13 Guía «Formularios» · v0.9.4 (D14, tanda A) · M · depende: G5.11 · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.1 Sidebar de dashboard · v0.9.4 (D14, tanda B) · — · depende: G4.2, G1.2 · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.5 Timeline · v0.9.4 (D14, tanda B) · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.4 Image Preview · v0.9.4 (D14, tanda B) · — · depende: G1.6 · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [ ] G5.6 Resizable · después de la 1.0.0 (D14) · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
 
 ## Ideas con IA (sin versión)
 
@@ -397,6 +403,11 @@ Una línea por tarea. La fecha es la del «Hecho» del plan cuando la tenía y, 
 - [x] G4.3 Stepper (22/11/2026; las líneas de borde a borde, 23/11/2026).
 - [x] B.8 `dashboard-01` (con Table y Sheet; 22/11/2026).
 - [x] G4.P Puerta de la 0.8.0 (recorrida el 23/11/2026; revisada por el usuario con la fusión del PR #25 y cerrada el 23/11/2026; Mimi Effects y el Grupo 5, después de la 1.0.0; pendiente de comprobación manual en la M.20, puntos 22 a 26).
+
+**Grupo 5, quitadas** (`docs/plan/grupo-5.md`)
+
+- [x] G5.3 Carousel: **quitada el 14/12/2026** (D14), sin hacer; se reconsidera después de la 1.0.
+- [x] G5.7 Hover Card: **quitada el 14/12/2026** (D14), sin hacer; Popover y Tooltip lo cubren.
 
 **Tandas de diseño** (texto completo en la línea; los archivos que citan estaban en `docs/design/`, quitado el 02/12/2026, D8)
 

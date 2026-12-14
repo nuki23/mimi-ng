@@ -593,16 +593,22 @@ Cada grupo es una versión menor. Hasta el Grupo 3 iba precedido por su tarea de
 
 **Grupo 5: según lo que pidan los usuarios** (sin orden fijo; revisado en la G2.P: **sigue sin versión** hasta la G4.P, decidido por el usuario el 05/11/2026; desde el 07/12/2026, D9 en `docs/plan/version-1.0.md`: **puede entrar en cualquier 0.9.x**, sin rupturas)
 
-| Componente           | Inspiración              | Depende de                |
-| -------------------- | ------------------------ | ------------------------- |
-| Sidebar de dashboard | shadcn                   | Sheet (en móvil), Tooltip |
-| Time Picker          | PrimeNG y HeroUI         | Popover                   |
-| Carousel             | shadcn                   | —                         |
-| Image Preview        | PrimeNG (Image) y Vuesax | Dialog                    |
-| Timeline             | PrimeNG                  | —                         |
-| Resizable            | shadcn                   | —                         |
-| Hover Card           | shadcn                   | Popover                   |
-| Rating               | PrimeNG y HeroUI         | `FormValueControl`        |
+**D14 (decidido por el usuario el 14/12/2026):** la 0.9.4 trae, en la tanda A, Empty, Button Group, Radio Group, Scroll Area, Time Picker y Rating (y la guía «Formularios»), y en la tanda B Sidebar, Timeline e Image Preview. Carousel y Hover Card se quitan (Hover Card solo se abre con el puntero; Popover y Tooltip lo cubren). Resizable, después de la 1.0.
+
+| Componente           | Inspiración              | Depende de                | Cuándo            |
+| -------------------- | ------------------------ | ------------------------- | ----------------- |
+| Empty                | shadcn                   | —                         | 0.9.4, tanda A    |
+| Button Group         | shadcn                   | Button                    | 0.9.4, tanda A    |
+| Radio Group          | shadcn y HeroUI          | `FormValueControl`        | 0.9.4, tanda A    |
+| Scroll Area          | shadcn (barra nativa)    | —                         | 0.9.4, tanda A    |
+| Time Picker          | PrimeNG y HeroUI         | Popover                   | 0.9.4, tanda A    |
+| Rating               | PrimeNG y HeroUI         | `FormValueControl`        | 0.9.4, tanda A    |
+| Sidebar de dashboard | shadcn                   | Sheet (en móvil), Tooltip | 0.9.4, tanda B    |
+| Timeline             | PrimeNG                  | —                         | 0.9.4, tanda B    |
+| Image Preview        | PrimeNG (Image) y Vuesax | Dialog                    | 0.9.4, tanda B    |
+| Resizable            | shadcn                   | —                         | después de la 1.0 |
+| ~~Carousel~~         | shadcn                   | —                         | quitado (D14)     |
+| ~~Hover Card~~       | shadcn                   | Popover                   | quitado (D14)     |
 
 ### Tema
 
