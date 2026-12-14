@@ -81,6 +81,48 @@ export const SITE_TEXT_ES = {
     preview: 'Vista previa',
     components: 'Componentes que usa',
   },
+  /** La frase de «Personalización», encima de las tablas de variables. */
+  customization: (name: string) =>
+    `Cambia estas variables en tu CSS para ajustar todos los ${name} sin tocar su código. También puedes editar sus archivos: son tuyos.`,
+  /** Las de las piezas que usa por dentro (Tags Input usa las del chip). */
+  tokensOf: (name: string) => `También las de \`${name}\`, que usa por dentro:`,
+  forms: {
+    title: 'Formularios',
+    sentence:
+      'El mismo campo con Signal Forms, Reactive Forms y una plantilla con `ngModel`, sin adaptadores.',
+  },
+  /** Las columnas de las tablas de la API y de las variables CSS. */
+  columns: {
+    input: 'Entrada',
+    output: 'Salida',
+    part: 'Pieza',
+    member: 'Miembro',
+    type: 'Tipo',
+    default: 'Por defecto',
+    description: 'Descripción',
+    purpose: 'Para qué',
+    selector: 'Selector',
+    variable: 'Variable',
+    inherits: 'Hereda de',
+  },
+  /** Los h3 de la API, en el orden de `DOC_API_SECTIONS`. */
+  api: {
+    inputs: 'Entradas',
+    outputs: 'Salidas',
+    parts: 'Piezas',
+    service: 'Servicio',
+    texts: 'Textos',
+    tokens: 'Variables CSS',
+  },
+  dataAttributes: 'Atributos de estado',
+  accessibilityMore: 'Más detalles de teclado y accesibilidad',
+  /** Solo en el `.md` (1.0-18). */
+  markdown: {
+    more: 'En el sitio',
+    files: 'Archivos',
+    /** Lo que solo se ve en el sitio (el editor del tema, la tabla de estados). */
+    live: (label: string) => `_(${label}: interactivo, en el sitio.)_`,
+  },
 } as const;
 
 export type SiteText = typeof SITE_TEXT_ES;

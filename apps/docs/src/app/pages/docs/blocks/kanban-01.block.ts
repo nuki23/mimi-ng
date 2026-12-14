@@ -49,7 +49,12 @@ export const KANBAN_01_BLOCK: BlockPage = {
       default: 'la del ejemplo',
       description: 'Bajo el título.',
     },
-    { name: 'loading', type: 'boolean', default: 'false', description: 'Todo inerte (R.11).' },
+    {
+      name: 'loading',
+      type: 'boolean',
+      default: 'false',
+      description: 'Mientras cargan los datos: todo inerte.',
+    },
     { name: 'class', type: 'string', default: "''", description: 'Se mezcla con cn().' },
   ],
   outputs: [

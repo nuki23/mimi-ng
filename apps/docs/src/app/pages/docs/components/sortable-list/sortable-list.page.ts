@@ -198,7 +198,7 @@ export const SORTABLE_LIST_PAGE: DocPage = {
         name: 'MimiSortableGroup',
         selector: 'mimi-sortable-group, [mimiSortableGroup]',
         description:
-          'Conecta las listas de dentro (R.21): emite `moved`. El reparto en columnas es tuyo, con `class`.',
+          'Conecta las listas de dentro: emite `moved`. El reparto en columnas es tuyo, con `class`.',
       },
       {
         name: 'MimiSortableHeader / MimiSortableFooter',

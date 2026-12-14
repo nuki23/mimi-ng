@@ -120,6 +120,18 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
       expect(button.textContent!.trim()).toBe('Copiado');
     });
 
+    // 1.0-18: cada página enlaza su .md, el que genera el build (apps/docs/scripts/llms.mjs).
+    it('enlaza su .md con <link rel="alternate" type="text/markdown"> y rel="describedby"', async () => {
+      await render();
+      const alternate = document.head.querySelector('link[rel="alternate"][type="text/markdown"]');
+      expect(alternate?.getAttribute('href')).toBe('/docs/installation.md');
+      const described = document.head.querySelector('link[rel="describedby"]');
+      expect(described?.getAttribute('href')).toBe('/docs/installation.md');
+      // Al salir de la página, se quitan (la siguiente pone los suyos).
+      TestBed.resetTestingModule();
+      expect(document.head.querySelector('link[rel="describedby"]')).toBeNull();
+    });
+
     it('si el portapapeles falla, lo dice', async () => {
       writeText.mockImplementation(() => Promise.reject(new Error('no')));
       const el = await render();
@@ -174,7 +186,30 @@ describe('Plantilla nueva (1.0-20): piezas', () => {
     });
   });
 
-  describe('Markdown (resumen; el .md completo es la 1.0-18)', () => {
+  describe('Markdown: la página entera (1.0-18)', () => {
+    it('componente: el código de cada ejemplo, los formularios, las variables CSS y las piezas', () => {
+      const md = docPageMarkdown(SELECT_PAGE);
+      for (const example of Object.values(SELECT_PAGE.examples).flat()) {
+        expect(md, example.title).toContain(`### ${example.title}`);
+        const code = example.files?.[0]?.code ?? example.source;
+        expect(md, example.title).toContain(code.trim().split('\n')[0]);
+      }
+      expect(md).toContain('### Formularios');
+      expect(md).toContain('**Reactive Forms**');
+      expect(md).toContain('## Personalización');
+      expect(md).toContain('| `--mimi-select-');
+      expect(md).toContain('### Piezas');
+      expect(docPageMarkdown(BUTTON_PAGE)).toContain('## Componentes relacionados');
+    });
+
+    it('Block: los archivos como los deja la CLI', () => {
+      const md = blockMarkdown({ ...LOGIN_01_BLOCK, title: 'Inicio de sesión' });
+      expect(md).toContain('## Archivos');
+      for (const file of LOGIN_01_BLOCK.files) expect(md).toContain(`\`${file.name}\``);
+    });
+  });
+
+  describe('Markdown (resumen)', () => {
     it('componente: título, frase, instalación, ejemplos y API', () => {
       const md = docPageMarkdown(BUTTON_PAGE);
       expect(md.startsWith('# Button\n')).toBe(true);

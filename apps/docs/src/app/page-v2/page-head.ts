@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DOCUMENT,
+  DestroyRef,
   computed,
   inject,
   input,
@@ -139,10 +140,24 @@ export class PageHead {
   protected readonly arrow =
     'rounded-full border-transparent bg-muted shadow-none size-[var(--mimi-button-h,2rem)]';
 
-  private readonly window = inject(DOCUMENT).defaultView;
+  private readonly document = inject(DOCUMENT);
+  private readonly window = this.document.defaultView;
   private readonly url = inject(Router).url;
   protected readonly path = this.url.split(/[?#]/)[0];
   protected readonly neighbors = computed(() => docsNavNeighbors(this.url));
+
+  constructor() {
+    // El .md de la página (1.0-18; lo genera el build): `alternate` para quien busque otra versión
+    // y `describedby` para los agentes. Se quitan al salir; la página siguiente pone los suyos.
+    const links = (['alternate', 'describedby'] as const).map((rel) => {
+      const link = this.document.createElement('link');
+      link.rel = rel;
+      link.type = 'text/markdown';
+      link.href = `${this.path}.md`;
+      return this.document.head.appendChild(link);
+    });
+    inject(DestroyRef).onDestroy(() => links.forEach((link) => link.remove()));
+  }
 
   protected readonly copied = signal(false);
   protected readonly status = signal('');

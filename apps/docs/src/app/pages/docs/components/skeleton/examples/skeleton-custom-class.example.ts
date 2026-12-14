@@ -6,7 +6,7 @@ import { MimiSkeleton } from '@/components/ui/skeleton';
   imports: [MimiSkeleton],
   template: `
     <!-- Ancho definido: con w-full el contenedor de la vista previa se ajusta al contenido y los
-         porcentajes de los skeletons dan 0 (R.10). -->
+         porcentajes de los skeletons dan 0. -->
     <div aria-busy="true" class="flex w-80 max-w-full flex-col gap-3">
       <span class="sr-only">Cargando…</span>
       <mimi-skeleton class="h-32 w-full rounded-card" />

@@ -75,7 +75,12 @@ export const DASHBOARD_01_BLOCK: BlockPage = {
     },
     { name: 'appName', type: 'string', default: "'Mimi Sales'", description: 'Nombre del menú.' },
     { name: 'currency', type: 'string', default: "'USD'", description: 'Moneda del MRR.' },
-    { name: 'loading', type: 'boolean', default: 'false', description: 'Todo inerte (R.11).' },
+    {
+      name: 'loading',
+      type: 'boolean',
+      default: 'false',
+      description: 'Mientras cargan los datos: todo inerte.',
+    },
     { name: 'class', type: 'string', default: "''", description: 'Se mezcla con cn().' },
   ],
   outputs: [

@@ -1,0 +1,103 @@
+import { plainText } from '../doc-page/doc-text';
+import { blockTitle, DOCS_NAV, type DocsNavSection } from '../layout/docs-nav';
+import { blockMarkdown, docPageMarkdown, guideMarkdown, SITE_ORIGIN } from '../page-v2/markdown';
+import type { ContentEntry } from './content';
+
+/**
+ * `llms.txt`, `llms-full.txt` y el `.md` de cada página (1.0-18), con el formato de
+ * https://llmstxt.org: un título, una cita con qué es, y una lista de enlaces por sección. El
+ * `.md` de una página es el mismo texto que copia su «Copiar como Markdown» (las dos cosas salen
+ * de `pageMarkdown`). Lo escribe `apps/docs/scripts/llms.mjs` al compilar.
+ */
+
+/** La ruta del `.md` de una página: `/docs/components/button` → `/docs/components/button.md`. */
+export function markdownPath(path: string): string {
+  return `${path}.md`;
+}
+
+/** El Markdown de una página, el mismo que copia «Copiar como Markdown». */
+export function pageMarkdown(entry: ContentEntry, nav: DocsNavSection[] = DOCS_NAV): string {
+  switch (entry.kind) {
+    case 'component':
+      return docPageMarkdown(entry.page);
+    case 'guide':
+      return guideMarkdown(entry.page);
+    case 'block':
+      return blockMarkdown({ ...entry.page, title: blockTitle(entry.page.name, nav) });
+  }
+}
+
+/** La línea de una página en `llms.txt`: su frase de cabecera, en texto plano. */
+function summary(entry: ContentEntry): string {
+  const text = entry.kind === 'block' ? entry.page.description : entry.page.lead;
+  return plainText(text).replace(/\s+/g, ' ').trim();
+}
+
+/** Los textos de la cabecera de `llms.txt`, por idioma. */
+export interface LlmsText {
+  title: string;
+  summary: string;
+  details: string;
+  /** El título de la sección de los Blocks y de los componentes sin sección propia. */
+  full: string;
+}
+
+export const LLMS_TEXT_ES: LlmsText = {
+  title: 'Mimi',
+  summary:
+    'Componentes de UI para Angular 22 y Tailwind CSS 4 que una CLI copia a tu proyecto (como shadcn/ui), con un solo prefijo, `mimi`, y un tema opcional y tipado.',
+  details:
+    'Se instala con `ng add @mimi-ng/cli` y cada componente se agrega con `ng g mimi <nombre>`. El código queda en tu proyecto; al actualizar, la CLI respeta lo que modificaste. Cada enlace lleva a la versión en Markdown de la página.',
+  full: 'Toda la documentación de Mimi en un solo archivo: cada página, en Markdown, separada por una línea.',
+};
+
+export interface LlmsOutput {
+  /** `llms.txt`: el índice. */
+  index: string;
+  /** `llms-full.txt`: todas las páginas. */
+  full: string;
+  /** Un `.md` por página, con su ruta (sin el prefijo del idioma, que pone quien escribe). */
+  files: readonly { path: string; content: string }[];
+}
+
+/**
+ * Los tres tipos de archivo. El índice sigue el orden del menú (`DOCS_NAV`): una sección por
+ * grupo, con las páginas publicadas que tienen contenido. `origin` y `prefix` arman los enlaces
+ * (`https://ng.mimiworks.dev` y `''` o `/en`).
+ */
+export function buildLlms(
+  entries: readonly ContentEntry[],
+  text: LlmsText,
+  { nav = DOCS_NAV, origin = SITE_ORIGIN, prefix = '' } = {},
+): LlmsOutput {
+  const byPath = new Map(entries.map((entry) => [entry.path, entry]));
+  const index = [`# ${text.title}`, `> ${text.summary}`, text.details];
+  const ordered: ContentEntry[] = [];
+  for (const section of nav) {
+    const lines: string[] = [];
+    for (const item of section.items) {
+      const entry = byPath.get(item.path);
+      if (item.status !== 'ready' || !entry) continue;
+      ordered.push(entry);
+      lines.push(
+        `- [${item.title}](${origin}${prefix}${markdownPath(item.path)}): ${summary(entry)}`,
+      );
+    }
+    if (lines.length) index.push(`## ${section.title}`, lines.join('\n'));
+  }
+  const files = ordered.map((entry) => ({
+    path: markdownPath(entry.path),
+    content: pageMarkdown(entry, nav),
+  }));
+  const full = [
+    `# ${text.title}`,
+    `> ${text.summary}`,
+    text.full,
+    ...files.map((f) => f.content.trim()),
+  ];
+  return {
+    index: index.join('\n\n') + '\n',
+    full: full.join('\n\n---\n\n') + '\n',
+    files,
+  };
+}

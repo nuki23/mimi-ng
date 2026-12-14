@@ -65,12 +65,11 @@ export class DocPageV2View {
   protected readonly textsSentence = computed(() => docTextsSentence(this.page().texts ?? []));
   protected readonly textsCode = computed(() => docTextsCode(this.page().texts ?? []));
 
-  protected readonly markdown = computed(() => docPageMarkdown(this.page()));
+  protected readonly markdown = computed(() => docPageMarkdown(this.page(), this.text));
   protected readonly tables = computed(() => tokenTables(this.page()));
 
-  protected readonly customizationSentence = computed(
-    () =>
-      `Cambia estas variables en tu CSS para ajustar todos los ${this.page().name} sin tocar su código. También puedes editar sus archivos: son tuyos.`,
+  protected readonly customizationSentence = computed(() =>
+    this.text.customization(this.page().name),
   );
 
   protected readonly blocks = computed<ExampleBlock[]>(() => {

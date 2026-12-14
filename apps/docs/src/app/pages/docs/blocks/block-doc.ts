@@ -208,7 +208,7 @@ export class BlockDoc {
   /** El nombre del Block en el menú del sitio («Inicio de sesión»; D-4). */
   protected readonly title = computed(() => blockTitle(this.block().name));
 
-  /** «Copiar como Markdown»: un resumen (el .md completo es la 1.0-18). */
+  /** «Copiar como Markdown»: la página entera, el mismo texto que su `.md` (1.0-18). */
   protected readonly markdown = computed(() => {
     const b = this.block();
     return blockMarkdown({ ...b, title: this.title() });
