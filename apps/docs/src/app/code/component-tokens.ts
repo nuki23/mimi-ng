@@ -2552,9 +2552,21 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-time-picker-column-width',
-      default: '3.5rem',
+      default: '4.5rem',
       preset: true,
       description: 'Ancho mínimo de cada columna.',
+    },
+    {
+      name: '--mimi-time-picker-column-max-width',
+      default: '7rem',
+      preset: true,
+      description: 'Ancho máximo de cada columna: hasta él reparten el ancho de la hoja.',
+    },
+    {
+      name: '--mimi-time-picker-gap',
+      default: '0.5rem',
+      preset: true,
+      description: 'Espacio entre las columnas.',
     },
     {
       name: '--mimi-time-picker-option-height',

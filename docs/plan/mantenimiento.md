@@ -62,7 +62,7 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
   - `::-webkit-scrollbar` primero (fina, sin botones, pulgar redondeado); `scrollbar-width` y `scrollbar-color` solo dentro de `@supports not selector(::-webkit-scrollbar)`.
   - Criterios de hecho: una prueba que falle antes; Playwright en Chromium comprueba que no hay botones.
   - v0.9.4 · S · Depende de: G5.12 · Bloquea: —
-- [~] M.41 Time Picker: columnas más anchas en la hoja del teléfono y sin la barra gris (captura del usuario, hoja «Alarma (lg)», 14/12/2026; rama `auto/componentes-b-2026-12-15`).
+- [x] M.41 Time Picker: columnas más anchas en la hoja del teléfono y sin la barra gris (captura del usuario, hoja «Alarma (lg)», 14/12/2026; **hecha el 15/12/2026**, rama `auto/componentes-b-2026-12-15`, informe `docs/auto/componentes-b-2026-12-15.md`; pendiente de comprobación en un teléfono real).
   - Las columnas reparten el ancho de la hoja, con un máximo razonable (también a. m. / p. m.); la opción elegida ocupa el ancho de su columna; sin barra visible; el panel de escritorio, revisado. `hourCycle` no cambia (ni su API ni su valor por defecto); en la página, el ejemplo de 12 horas en su propia categoría («12 o 24 horas»).
   - v0.9.4 · S · Depende de: G5.2 · Bloquea: —
 - [~] M.42 Guía «Formularios»: el ejemplo «Fechas» (Date Picker con `minDate` y `maxDate` y la misma regla en el formulario; un rango con dos Date Picker y un validador entre campos; la recomendación de Date Range para un solo periodo), con Signal Forms y Reactive Forms, en español e inglés (pedido del usuario el 14/12/2026; rama `auto/componentes-b-2026-12-15`).

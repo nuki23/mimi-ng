@@ -82,7 +82,7 @@ Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
 - 1.0-16 · `auto/diseno-3a-2026-12-08` · modo autónomo · 08/12/2026 · hecha la cabecera y la base (oscuro y `sm`); falta la página de inicio
-- M.39, M.40, M.41, M.42, G5.1, G5.5, G5.4 y la preparación de la 0.9.4 · `auto/componentes-b-2026-12-15` · modo autónomo · 15/12/2026
+- M.42, G5.1, G5.5, G5.4 y la preparación de la 0.9.4 · `auto/componentes-b-2026-12-15` · modo autónomo · 15/12/2026
   (La 0.9.0 se publicó el 02/12/2026; registro en `docs/historial/plan-0.9.0.md`. **Lo siguiente** (al día el 07/12/2026) es la 0.9.x: la M.20 con `docs/plan/m20-lista.md`; la 5.12 en la próxima rama; el diseño «Mimi · Landing nueva», aprobado por el usuario el 08/12/2026 ([docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md)), que desbloquea la 1.0-16 (con 5.8 y 5.10, D11) y la 1.0-20 (con DP.P como su puerta), y detrás la 1.0-17, 1.0-18, 1.0-21, 1.0-22 (5.6 y 5.9, D12) y 1.0-23; la M.33 y la M.34. Hechas el 07/12/2026, sin publicar: la 1.0-15 (D1), la M.22 y los menores M2, M3 y M5 de la puerta; la M4, a medias (el resto, en la 1.0-20). Ver `docs/plan/version-1.0.md`.)
 
 (DP.2 a DP.5, hechas el 14/11/2026; DP.6 la absorbió la 1.0-20 el 07/12/2026, y DP.P es la puerta de esa tarea.)
@@ -101,7 +101,7 @@ Detalle: [docs/plan/mantenimiento.md](plan/mantenimiento.md), solo las abiertas.
 - [ ] M.37 Tres hallazgos menores de accesibilidad del sitio: «Saltar al contenido», la sección actual en el menú del teléfono y «Idioma» leído dos veces (para la próxima tanda de calidad; anotada el 14/12/2026) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.39 Button Group y Radio Group animan al tocarlos como los demás (revisión del usuario, 14/12/2026; hecha el 15/12/2026 en `auto/componentes-b-2026-12-15`) · v0.9.4 · S · depende: G5.10, G5.11 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.40 Scroll Area sin las flechas de la barra en Chrome de Windows (revisión del usuario, 14/12/2026; hecha el 15/12/2026 en `auto/componentes-b-2026-12-15`, pendiente de comprobación manual en Chrome de Windows) · v0.9.4 · S · depende: G5.12 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [~] M.41 Time Picker: columnas más anchas en la hoja del teléfono y sin la barra gris (revisión del usuario, 14/12/2026) · v0.9.4 · S · depende: G5.2 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
+- [x] M.41 Time Picker: columnas más anchas en la hoja del teléfono y sin la barra gris (revisión del usuario, 14/12/2026; hecha el 15/12/2026 en `auto/componentes-b-2026-12-15`, pendiente de comprobación en un teléfono real) · v0.9.4 · S · depende: G5.2 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [~] M.42 Guía «Formularios»: el ejemplo «Fechas» (pedido del usuario, 14/12/2026) · v0.9.4 · S · depende: G5.13 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.36 Command: `aria-current` en el ítem actual y una salida `escape` con el campo vacío (decisiones 5 y 6 (b) del usuario, 09/12/2026; sin rupturas; hecha el 09/12/2026) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 

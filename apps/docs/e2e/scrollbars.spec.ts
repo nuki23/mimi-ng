@@ -55,6 +55,31 @@ async function webkitRules(area: Locator, pseudo: string, property: string): Pro
   );
 }
 
+test('Time Picker en la hoja del teléfono (M.41): columnas anchas, la elegida a lo ancho y sin barra', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium', 'medidas a 390 px, en Chromium');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openDoc(page, '/docs/components/time-picker');
+  await page.getByRole('button', { name: /Alarma \(lg\)/ }).click();
+  const columns = page.locator('[role="listbox"][data-part]');
+  await expect(columns).toHaveCount(2);
+  for (const column of await columns.all()) {
+    const m = await column.evaluate((el) => ({
+      width: el.getBoundingClientRect().width,
+      bar: getComputedStyle(el).getPropertyValue('scrollbar-width'),
+      selected: el.querySelector('[aria-selected="true"]')!.getBoundingClientRect().width,
+      inner: el.clientWidth,
+    }));
+    // Antes, 56 px y apretadas en el centro; ahora reparten la hoja hasta 7rem (112 px).
+    expect(m.width).toBeGreaterThanOrEqual(100);
+    expect(m.width).toBeLessThanOrEqual(112);
+    expect(m.bar).toBe('none');
+    // La elegida ocupa el ancho de su columna (menos el relleno de 2 px a cada lado).
+    expect(m.selected).toBeGreaterThanOrEqual(m.inner - 4);
+  }
+});
+
 for (const scheme of ['light', 'dark'] as const) {
   test(`Scroll Area: sin flechas en Chromium, la barra fina en Firefox (${scheme})`, async ({
     page,

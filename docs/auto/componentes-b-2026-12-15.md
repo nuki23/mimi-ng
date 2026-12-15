@@ -66,3 +66,35 @@ Rama `auto/componentes-b-2026-12-15`, desde `main` en `1799be1` (la fusión del 
 **Para el CHANGELOG:** Scroll Area usa `::-webkit-scrollbar` en Chrome, Edge y Safari (sin flechas) y la barra estándar solo en Firefox; variable nueva `--mimi-scrollbar-thumb-hover`.
 
 **Archivos:** `scroll-area.ts` y su prueba, `theme/types.ts`, `apps/docs/e2e/scrollbars.spec.ts`, `component-tokens.ts` y `.en.ts`, la página de Scroll Area (es y en), `docs/spec.md`, el plan y este informe.
+
+## 3. M.41 Time Picker: columnas anchas en la hoja del teléfono
+
+**Causa** (captura del usuario, hoja «Alarma (lg)»): las columnas medían 3.5rem (56 px) y se apretaban en el centro de la hoja; la de minutos mostraba la barra estándar (`scrollbar-width: thin`), que además le quitaba ancho.
+
+**Cambio** (`time-picker.ts`):
+
+- La fila de columnas (`data-slot="columns"`) ocupa el ancho del panel y las centra juntas; cada columna crece (`flex-1`) de 4.5rem a 7rem (`--mimi-time-picker-column-width` y la nueva `--mimi-time-picker-column-max-width`), separadas por `--mimi-time-picker-gap` (nueva, 0.5rem). También la de a. m. / p. m.
+- La opción elegida (y todas) ocupa el ancho de su columna (`w-full`).
+- Sin barra visible (`scrollbar-width: none` y `::-webkit-scrollbar` oculto): se desplazan con la rueda, el dedo o las flechas, como antes. No se usó la barra de Scroll Area: en una columna de 7rem, 10 px de barra le quitaban sitio a la opción, que es justo lo que se quería arreglar.
+- `hourCycle` no cambia (ni su API ni su valor por defecto).
+- **Página:** el ejemplo «12 o 24 horas» pasa de «Avanzado» a su propia categoría, «Variantes», antes de los estados (es y en). La plantilla tiene categorías fijas y no admite una nueva con ese nombre, así que va en «Variantes» con su título de siempre.
+- En el preset, `MimiTimePickerTokens` gana `columnMaxWidth` y `gap`; spec y tabla de tokens del sitio (es y en) al día.
+
+**Medidas** (mismo script, antes → después, claro y oscuro iguales):
+
+| Dónde                                     | Columna     | Opción elegida | Barra   |
+| ----------------------------------------- | ----------- | -------------- | ------- |
+| Hoja del teléfono (390 px), 24 y 12 horas | 56 → 112 px | 52 → 108 px    | ninguna |
+| Panel de escritorio, 24 y 12 horas        | 56 → 72 px  | 52 → 68 px     | ninguna |
+
+**Pruebas (rojo → verde).**
+
+- `time-picker.spec.ts`, «columnas (M.41)…»: rojo (`TypeError: Cannot read properties of null (reading 'classList')`, no había `data-slot="columns"`); verde, 51 de 51 con `provider.spec.ts`.
+- `time-picker-page.spec.ts`, «el ejemplo de 12 o 24 horas va en su propia categoría…»: rojo con la página anterior (1 fallida de 3); verde, 406 de 406 con `doc-pages.spec.ts`.
+- e2e en `scrollbars.spec.ts` (Chromium, 390 px, hoja «Alarma (lg)»): rojo con el build anterior (`Expected: >= 100`, `Received: 56`); verde con el nuevo (3 de 3 en Chromium).
+
+**Capturas:** `C:\t\capturas\2026-12-15\componentes-b\antes-time-*.png` y `despues-time-*.png` (teléfono 24 h lg y 12 h, escritorio 24 h y 12 h, claro y oscuro).
+
+**Para el CHANGELOG:** Time Picker reparte el ancho entre sus columnas (de 4.5rem a 7rem) y no muestra barra en ellas; variables nuevas `--mimi-time-picker-column-max-width` y `--mimi-time-picker-gap` (`columnMaxWidth` y `gap` en el preset). El mínimo de `--mimi-time-picker-column-width` pasa de 3.5rem a 4.5rem (componente sin publicar).
+
+**Archivos:** `time-picker.ts` y su prueba, `theme/types.ts`, la página de Time Picker (es, en y su prueba), `apps/docs/e2e/scrollbars.spec.ts`, `component-tokens.ts` y `.en.ts`, `docs/spec.md`, el plan y este informe.

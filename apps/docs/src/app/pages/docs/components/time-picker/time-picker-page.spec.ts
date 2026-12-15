@@ -10,6 +10,12 @@ import { TIME_PICKER_PAGE } from './time-picker.page';
 describe('TimePickerPage', () => {
   it('cumple la plantilla', () => expect(validateDocPage(TIME_PICKER_PAGE)).toEqual([]));
 
+  it('el ejemplo de 12 o 24 horas va en su propia categoría, antes de los estados (M.41)', () => {
+    expect(TIME_PICKER_PAGE.examples.variants?.map((e) => e.id)).toEqual(['locale']);
+    expect(TIME_PICKER_PAGE.examples.variants?.[0].title).toBe('12 o 24 horas');
+    expect(TIME_PICKER_PAGE.examples.advanced?.map((e) => e.id)).toEqual(['phone']);
+  });
+
   it(
     'cada ejemplo corre en Preview, cada botón tiene nombre y la pestaña Código muestra el archivo real',
     async () => {

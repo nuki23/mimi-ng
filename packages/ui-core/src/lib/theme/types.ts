@@ -723,8 +723,12 @@ export interface MimiTimePickerTokens {
   padding?: string;
   /** Alto máximo de cada columna (14rem). */
   columnHeight?: string;
-  /** Ancho mínimo de cada columna (3.5rem). */
+  /** Ancho mínimo de cada columna (4.5rem). */
   columnWidth?: string;
+  /** Ancho máximo de cada columna: hasta él reparten el ancho de la hoja del teléfono (7rem). */
+  columnMaxWidth?: string;
+  /** Espacio entre las columnas (0.5rem). */
+  gap?: string;
   /** Alto de cada opción (2rem). */
   optionHeight?: string;
 }

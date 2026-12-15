@@ -54,6 +54,17 @@ export const TIME_PICKER_PAGE: DocPage = {
         source: sizesSource as string,
       },
     ],
+    // El formato de 12 o 24 horas, en su propia categoría (M.41): antes iba en «Avanzado».
+    variants: [
+      {
+        id: 'locale',
+        title: '12 o 24 horas',
+        sentence:
+          'El idioma decide el formato; `hourCycle` lo fija. En 12 horas aparece la columna a. m. / p. m.',
+        component: TimePickerLocaleExample,
+        source: localeSource as string,
+      },
+    ],
     states: [
       {
         id: 'states',
@@ -65,14 +76,6 @@ export const TIME_PICKER_PAGE: DocPage = {
       },
     ],
     advanced: [
-      {
-        id: 'locale',
-        title: '12 o 24 horas',
-        sentence:
-          'El idioma decide el formato; `hourCycle` lo fija. En 12 horas aparece la columna a. m. / p. m.',
-        component: TimePickerLocaleExample,
-        source: localeSource as string,
-      },
       {
         id: 'phone',
         title: 'En el teléfono',

@@ -349,6 +349,9 @@ export const TOKEN_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
   '--mimi-time-picker-menu-shadow': 'Panel shadow.',
   '--mimi-time-picker-column-height': 'Maximum height of each column (it scrolls).',
   '--mimi-time-picker-column-width': 'Minimum width of each column.',
+  '--mimi-time-picker-column-max-width':
+    'Maximum width of each column: up to it, the columns share the sheet’s width.',
+  '--mimi-time-picker-gap': 'Space between the columns.',
   '--mimi-time-picker-option-height': 'Height of each option.',
   '--mimi-time-picker-selected': 'Background of the selected option.',
   '--mimi-time-picker-selected-foreground': 'Text of the selected option.',
