@@ -704,6 +704,15 @@ export interface MimiComponentTokens {
   timePicker?: MimiTimePickerTokens;
   rating?: MimiRatingTokens;
   timeline?: MimiTimelineTokens;
+  imagePreview?: MimiImagePreviewTokens;
+}
+
+/** Image Preview: las esquinas de las miniaturas y el tamaño de los botones del visor. */
+export interface MimiImagePreviewTokens {
+  /** Radio de las miniaturas de la galería (`--mimi-radius-md`). */
+  radius?: string;
+  /** Diámetro de los botones redondos del visor (36px). */
+  tool?: string;
 }
 
 /**

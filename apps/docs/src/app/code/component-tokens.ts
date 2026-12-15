@@ -63,7 +63,8 @@ export type TokenComponent =
   | 'scrollArea'
   | 'timePicker'
   | 'rating'
-  | 'timeline';
+  | 'timeline'
+  | 'imagePreview';
 
 /**
  * Prefijo de cada componente, el mismo que COMPONENT_PREFIX de ui-core (desde P5, el nombre
@@ -118,6 +119,7 @@ export const TOKEN_PREFIX: Record<TokenComponent, string> = {
   timePicker: 'time-picker',
   rating: 'rating',
   timeline: 'timeline',
+  imagePreview: 'image-preview',
 };
 
 export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
@@ -2685,6 +2687,21 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       inherits: '--mimi-input',
       preset: false,
       description: 'La línea, salvo después de un paso hecho.',
+    },
+  ],
+  imagePreview: [
+    {
+      name: '--mimi-image-preview-radius',
+      default: 'radius-md',
+      inherits: '--mimi-radius-md',
+      preset: true,
+      description: 'Radio de las miniaturas de la galería.',
+    },
+    {
+      name: '--mimi-image-preview-tool',
+      default: '36px',
+      preset: true,
+      description: 'Diámetro de los botones redondos del visor.',
     },
   ],
 };

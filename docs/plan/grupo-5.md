@@ -28,7 +28,7 @@ Prioridad según lo que pidan los usuarios. Sin orden fijo. Revisado en la G2.P:
   - Depende de: G1.1 (Popover, hecha)
   - Coherente con Date Picker: el mismo disparador y el mismo panel, el mismo `size`. `FormValueControl`.
 - [x] G5.3 Carousel: **quitada el 14/12/2026** (D14), sin hacer. Hay librerías; se reconsidera después de la 1.0.
-- [~] G5.4 Image Preview (lightbox con zoom) (tanda B, rama `auto/componentes-b-2026-12-15`).
+- [x] G5.4 Image Preview (lightbox con zoom) (tanda B, rama `auto/componentes-b-2026-12-15`; **hecha el 15/12/2026**, informe `docs/auto/componentes-b-2026-12-15.md`).
   - Depende de: G1.6 (Dialog, hecha)
   - Diseño: [`docs/diseno/componentes-nuevos.md`](../diseno/componentes-nuevos.md), «Image Preview» (aprobado por el usuario el 14/12/2026).
   - Galería de miniaturas y visor con anterior / siguiente, contador, Esc para cerrar, foco atrapado y devuelto, flechas del teclado y fondo con `--mimi-overlay-blur`; las animaciones de Dialog. Sin dependencias nuevas.

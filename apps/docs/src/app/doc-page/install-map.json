@@ -124,6 +124,11 @@
     "css": []
   },
   "form-field": { "items": ["utils/field-state"], "packages": ["@angular/forms"], "css": [] },
+  "image-preview": {
+    "items": ["dialog", "utils/overlay", "utils/size"],
+    "packages": ["@angular/cdk"],
+    "css": ["@angular/cdk/overlay-prebuilt.css"]
+  },
   "input": {
     "items": ["utils/field-state", "utils/field-styles", "utils/size"],
     "packages": ["@angular/forms"],

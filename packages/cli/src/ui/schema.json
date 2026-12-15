@@ -104,6 +104,10 @@
             "label": "form-field"
           },
           {
+            "value": "image-preview",
+            "label": "image-preview"
+          },
+          {
             "value": "input",
             "label": "input"
           },

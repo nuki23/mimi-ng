@@ -370,6 +370,8 @@ export const TOKEN_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
   '--mimi-timeline-halo-color': 'Color of the current step halo.',
   '--mimi-timeline-upcoming': 'Dot border of an upcoming step.',
   '--mimi-timeline-line-color': 'The line, except after a done step.',
+  '--mimi-image-preview-radius': 'Corner radius of the gallery thumbnails.',
+  '--mimi-image-preview-tool': 'Diameter of the round viewer buttons.',
   '--mimi-loading-z': 'z-index of the layer.',
   '--mimi-loading-blur': 'Background blur.',
   '--mimi-loading-shadow': 'Panel shadow.',

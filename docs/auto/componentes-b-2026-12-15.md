@@ -151,3 +151,33 @@ Rama `auto/componentes-b-2026-12-15`, desde `main` en `1799be1` (la fusión del 
 **Bundle:** JS inicial 312.57 kB crudo / 100.03 kB gzip (antes 312.57 / 100.02); CSS global 179.44 / 25.57 kB, sin cambios (Timeline está fuera del CSS global, en `components.css`, como los demás componentes de las páginas).
 
 **Para el CHANGELOG:** componente nuevo **Timeline** (`ng g mimi timeline`), con los textos `MIMI_TIMELINE_TEXT` y el preset `components.timeline`.
+
+## 6. G5.4 Image Preview
+
+**Plan breve:** un componente (`mimi-image-preview`) con la galería y el visor en una plantilla que abre `MimiDialogService` sin marco (`chrome: 'none'`): así el fondo con desenfoque, Escape, el foco atrapado y las animaciones son los de Dialog, sin código nuevo para eso. Lo propio: la galería, la barra de herramientas, anterior/siguiente con ← y →, la tira de miniaturas, el anuncio y el foco devuelto a la miniatura actual.
+
+**Qué hay:**
+
+- `components/image-preview/`: `image-preview.ts` (`MimiImagePreview`, tipo `MimiImage`, `MimiImagePreviewImports`), `image-preview-texts.ts` (`MIMI_IMAGE_PREVIEW_TEXT`, `_EN`, `_ES`, `provideMimiImagePreviewText`) e `index.ts`.
+- **Aspecto (del diseño):** cuadrícula de 3 columnas, miniaturas 4:3 con el radio del tema y cursor `zoom-in`; visor con la píldora del nombre y el contador, cinco herramientas redondas de 36 px en `popover`, anterior y siguiente a los lados, y la tira de 40 × 28 px con la actual marcada.
+- **Movimiento:** la miniatura se hunde al presionar (`--mimi-press-scale`) y su imagen crece un 5 % al pasar el ratón (no con `motion-reduce`); las herramientas se hunden con `--mimi-press-scale-sm`; el zoom y el giro, con `mimi-transition`; la entrada y la salida, las de Dialog.
+- **Accesibilidad:** cada miniatura es un botón «Ver <nombre>» con la imagen decorativa; el visor es un diálogo modal con nombre («Visor de imágenes»); el foco empieza en «Cerrar»; ← y → (al revés en RTL, no con Alt, Ctrl o Meta); en los extremos `aria-disabled` en vez de `disabled`, para no perder el foco; `aria-current` en la tira; `role="status"` anuncia «2 de 6, Montañas»; al cerrar, el foco vuelve a la miniatura de la imagen que se veía.
+- **Tokens:** `--mimi-image-preview-radius` (hereda `--mimi-radius-md`) y `--mimi-image-preview-tool` (36px). **Nada nuevo en `theme-base.css`.** En el preset, `components.imagePreview` (`radius`, `tool`).
+- **Página** (es y en): demo (seis imágenes), «Abrir desde el código» (avanzado) y «Otra cuadrícula» (a medida). Seis ilustraciones SVG propias en `apps/docs/public/gallery/` (MIT, como los avatares; ~0,4 kB cada una), sin fotos de terceros. Menú (Datos), rutas, Introducción, Fundamentos (paquetes, textos y la fila de `@angular/cdk`), `llms` y `.md`, `install-map.json`, tabla de tokens (es y en).
+- **CLI:** ítem `image-preview` en `registry.json` (`dialog`, `utils/cn`, `utils/control-styles`), `ui/schema.json` y `packages/cli/README.md`.
+- **Spec:** fila de componentes, párrafo de aspecto, fila de archivos y tabla de tokens; `api-1.0.md`, sección `image-preview` y `MimiImagePreviewTokens` en `theme`.
+
+**Pruebas:**
+
+- `image-preview.spec.ts`: rojo antes del componente (`Could not resolve "./image-preview"`); verde, 10 de 10 (galería y nombres, `class` y `galleryClass`, el visor como diálogo con su nombre y el foco en «Cerrar», extremos con `aria-disabled`, ← y → y los modificadores, zoom y giro que vuelven a cero, la tira con `aria-current`, Escape y el foco devuelto a la miniatura actual, textos en inglés por defecto, `open(i)` y sin imágenes).
+- Dos cosas que corregí del borrador antes de la primera corrida: `aria-current:` no es una variante de Tailwind (ahora `aria-[current=true]:`) y «Siguiente» en el último reiniciaba el zoom (ahora no hace nada).
+- Captura a 390 px: el contador se partía en dos líneas («2 /» y «6»). Prueba nueva en rojo (`expected "font-mono …" to contain "whitespace-nowrap"`), arreglo (`shrink-0 whitespace-nowrap`; se acorta el nombre), verde 10 de 10.
+- `image-preview-page.spec.ts`: plantilla, los tres ejemplos con nombres e imágenes del sitio, y «Abrir desde el código» abre el visor en español.
+- `provider.spec.ts`: el preset genera `--mimi-image-preview-*`.
+- Primera corrida completa: dos fallos míos, corregidos: Image Preview fuera del orden alfabético en Introducción, y `peerDependencies` de más en `registry.json` (`registry.spec.ts`: Image Preview no importa `@angular/cdk`; lo trae Dialog). CLI, 232 de 232.
+- e2e nuevo `apps/docs/e2e/image-preview.spec.ts` (Chromium), 4 de 4: el fondo con `backdrop-filter: blur(…)`, la imagen a la vista, el foco en «Cerrar», el contador y los botones de 36 px; ← y →, Tab que no sale del visor y Escape con el foco en la miniatura actual; axe con el visor abierto en claro y oscuro. La primera corrida falló por mi prueba (buscaba la demo por un `h3#demo` que no existe). Además, `axe.spec.ts`, `english.spec.ts` y `pages.spec.ts` filtrados a Image Preview: 7 de 7.
+- Capturas: `C:\t\capturas\2026-12-15\componentes-b\image-preview-*.png` (galería y visor, 1280 y 390 px, claro y oscuro).
+
+**Bundle:** JS inicial 312.57 kB crudo / 100.02 kB gzip; CSS global 179.44 / 25.57 kB, sin cambios (Image Preview va en `components.css`).
+
+**Para el CHANGELOG:** componente nuevo **Image Preview** (`ng g mimi image-preview`, instala también Dialog), con los textos `MIMI_IMAGE_PREVIEW_TEXT` y el preset `components.imagePreview`.

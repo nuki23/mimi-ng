@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="1200" height="900">
+  <!-- Ilustración original de Mimi (MIT): un lago entre colinas. -->
+  <rect width="160" height="120" fill="#e0f2fe"/>
+  <path d="M0 70 Q40 40 80 64 T160 58 V120 H0 Z" fill="#86efac"/>
+  <ellipse cx="80" cy="92" rx="56" ry="16" fill="#38bdf8"/>
+  <path d="M60 90 h14 M86 96 h18" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>
+</svg>

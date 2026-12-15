@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="1200" height="900">
+  <!-- Ilustración original de Mimi (MIT): dunas en el desierto. -->
+  <rect width="160" height="120" fill="#fef9c3"/>
+  <circle cx="40" cy="32" r="14" fill="#fb923c"/>
+  <path d="M0 84 Q50 56 96 80 T160 72 V120 H0 Z" fill="#fbbf24"/>
+  <path d="M0 104 Q60 80 112 100 T160 96 V120 H0 Z" fill="#d97706"/>
+  <path d="M118 74 V56 M118 64 H110 V58 M118 62 H126 V56" stroke="#15803d" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

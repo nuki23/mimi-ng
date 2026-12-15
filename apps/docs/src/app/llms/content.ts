@@ -88,6 +88,8 @@ import { RATING_PAGE } from '../pages/docs/components/rating/rating.page';
 import { RATING_PAGE_EN } from '../pages/docs/components/rating/rating.page.en';
 import { TIMELINE_PAGE } from '../pages/docs/components/timeline/timeline.page';
 import { TIMELINE_PAGE_EN } from '../pages/docs/components/timeline/timeline.page.en';
+import { IMAGE_PREVIEW_PAGE } from '../pages/docs/components/image-preview/image-preview.page';
+import { IMAGE_PREVIEW_PAGE_EN } from '../pages/docs/components/image-preview/image-preview.page.en';
 import { TIME_PICKER_PAGE } from '../pages/docs/components/time-picker/time-picker.page';
 import { TIME_PICKER_PAGE_EN } from '../pages/docs/components/time-picker/time-picker.page.en';
 import { SCROLL_AREA_PAGE } from '../pages/docs/components/scroll-area/scroll-area.page';
@@ -231,6 +233,7 @@ export const CONTENT_ES: readonly ContentEntry[] = [
       [TIME_PICKER_PAGE, TIME_PICKER_PAGE_EN],
       [RATING_PAGE, RATING_PAGE_EN],
       [TIMELINE_PAGE, TIMELINE_PAGE_EN],
+      [IMAGE_PREVIEW_PAGE, IMAGE_PREVIEW_PAGE_EN],
       [SLIDER_PAGE, SLIDER_PAGE_EN],
       [SORTABLE_LIST_PAGE, SORTABLE_LIST_PAGE_EN],
       [STEPPER_PAGE, STEPPER_PAGE_EN],

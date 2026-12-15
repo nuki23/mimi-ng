@@ -119,6 +119,7 @@ const COMPONENT_PREFIX: Record<keyof MimiComponentTokens, string> = {
   timePicker: 'time-picker',
   rating: 'rating',
   timeline: 'timeline',
+  imagePreview: 'image-preview',
 };
 
 /** `components.date`: el día es de Calendar; el relleno, de Date Picker; los atajos, de Date Range. */

@@ -20,6 +20,7 @@ export * from './lib/components/scroll-area';
 export * from './lib/components/time-picker';
 export * from './lib/components/rating';
 export * from './lib/components/timeline';
+export * from './lib/components/image-preview';
 export * from './lib/components/form-field';
 export * from './lib/components/popover';
 export * from './lib/components/command';

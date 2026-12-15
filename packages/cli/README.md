@@ -179,6 +179,7 @@ export class App {}
 - **Empty**: `ng g mimi empty` · [documentación](https://ng.mimiworks.dev/docs/components/empty)
 - **File Upload**: `ng g mimi file-upload` · [documentación](https://ng.mimiworks.dev/docs/components/file-upload)
 - **FormField**: `ng g mimi form-field` · [documentación](https://ng.mimiworks.dev/docs/components/form-field)
+- **Image Preview**: `ng g mimi image-preview` · [documentación](https://ng.mimiworks.dev/docs/components/image-preview)
 - **Input**: `ng g mimi input` · [documentación](https://ng.mimiworks.dev/docs/components/input)
 - **Input Mask**: `ng g mimi input-mask` · [documentación](https://ng.mimiworks.dev/docs/components/input-mask)
 - **Input OTP**: `ng g mimi input-otp` · [documentación](https://ng.mimiworks.dev/docs/components/input-otp)

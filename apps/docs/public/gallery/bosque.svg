@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="1200" height="900">
+  <!-- Ilustración original de Mimi (MIT): un bosque de pinos. -->
+  <rect width="160" height="120" fill="#ecfccb"/>
+  <rect y="96" width="160" height="24" fill="#65a30d"/>
+  <path d="M20 100 L36 40 L52 100 Z M58 104 L78 28 L98 104 Z M104 100 L122 46 L140 100 Z" fill="#166534"/>
+  <path d="M0 104 L12 70 L24 104 Z M136 104 L150 64 L164 104 Z" fill="#15803d"/>
+</svg>

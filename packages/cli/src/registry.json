@@ -727,6 +727,15 @@
       ],
       "registryDependencies": ["utils/cn"]
     },
+    "image-preview": {
+      "type": "component",
+      "files": [
+        "components/image-preview/image-preview.ts",
+        "components/image-preview/image-preview-texts.ts",
+        "components/image-preview/index.ts"
+      ],
+      "registryDependencies": ["dialog", "utils/cn", "utils/control-styles"]
+    },
     "switch": {
       "type": "component",
       "files": ["components/switch/switch.ts", "components/switch/index.ts"],

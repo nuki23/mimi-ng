@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="1200" height="900">
+  <!-- Ilustración original de Mimi (MIT): una ciudad de noche. -->
+  <rect width="160" height="120" fill="#1e1b4b"/>
+  <circle cx="126" cy="26" r="10" fill="#fef3c7"/>
+  <path d="M8 120 V64 H32 V120 Z M38 120 V44 H62 V120 Z M68 120 V74 H90 V120 Z M96 120 V54 H122 V120 Z M128 120 V82 H152 V120 Z" fill="#4338ca"/>
+  <path d="M14 72 h4 M24 72 h4 M44 52 h4 M54 52 h4 M44 64 h4 M102 62 h4 M112 62 h4 M102 76 h4 M74 82 h4" stroke="#fde68a" stroke-width="4"/>
+</svg>

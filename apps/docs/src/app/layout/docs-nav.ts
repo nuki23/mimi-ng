@@ -144,6 +144,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       component('Pagination', 'pagination'),
       component('Avatar', 'avatar'),
       component('Badge', 'badge'),
+      component('Image Preview', 'image-preview'),
     ],
   },
   {

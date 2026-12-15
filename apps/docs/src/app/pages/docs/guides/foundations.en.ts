@@ -213,7 +213,7 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
               ],
               [
                 '@angular/cdk',
-                'Popover and Tooltip (positioning), Dialog and Confirm (dialog), Toast (announcements) and Toolbar (FocusKeyManager)',
+                'Popover and Tooltip (positioning), Dialog, Confirm and Image Preview (dialog), Toast (announcements) and Toolbar (FocusKeyManager)',
               ],
               ['@angular/aria and @angular/cdk', 'Select, Dropdown Menu, Context Menu and Tabs'],
               [
