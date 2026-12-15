@@ -177,6 +177,7 @@
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   },
+  "scroll-area": { "items": [], "packages": [], "css": [] },
   "select": {
     "items": [
       "option-list",

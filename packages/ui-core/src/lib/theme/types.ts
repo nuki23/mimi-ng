@@ -700,6 +700,18 @@ export interface MimiComponentTokens {
   stepper?: MimiStepperTokens;
   empty?: MimiEmptyTokens;
   radioGroup?: MimiRadioGroupTokens;
+  scrollArea?: MimiScrollAreaTokens;
+}
+
+/**
+ * Scroll Area: la barra nativa. Prefijo `scrollbar` (`--mimi-scrollbar-*`). Los colores van en el
+ * CSS (`--mimi-scrollbar-thumb`, `-track`; y `-fade` y `-shadow` para las sombras de `edges`).
+ */
+export interface MimiScrollAreaTokens {
+  /** `scrollbar-width`: `thin` (por defecto), `auto` o `none`. */
+  width?: string;
+  /** Grosor de la barra en un Safari anterior a la 26.2 (`::-webkit-scrollbar`; 10px). */
+  size?: string;
 }
 
 /**

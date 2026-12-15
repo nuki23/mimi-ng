@@ -45,7 +45,7 @@ Prioridad según lo que pidan los usuarios. Sin orden fijo. Revisado en la G2.P:
   - Dos variantes: `list` (círculo, etiqueta y descripción opcional) y `card` (cada opción es una tarjeta seleccionable con ícono, título y texto; la elegida con borde primary y su marca).
   - Orientación vertical y horizontal; deshabilitado por grupo y por ítem; error con `data-invalid`. `FormValueControl`.
   - Ejemplos: plan de suscripción (`card`), método de envío (`list`) y en un formulario con validación.
-- [ ] G5.12 Scroll Area (tanda A). `[mimiScrollArea]`, directiva.
+- [x] G5.12 Scroll Area (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`). `[mimiScrollArea]`, directiva.
   - La barra de desplazamiento **nativa** con el estilo de Mimi, con variables nuevas del tema (`--mimi-scrollbar-thumb`, `--mimi-scrollbar-track`, `--mimi-scrollbar-size`, con respaldo a tokens existentes): `scrollbar-color` y `scrollbar-width`, y `::-webkit-scrollbar` donde haga falta (documentar qué soporta Safari).
   - Opcional: sombras en los bordes cuando hay más contenido (sin JavaScript si se puede; si no, lo mínimo).
   - Accesibilidad: se enfoca solo si desborda (como el arreglo M2) y lleva nombre si es una región. Sin barra falsa en JavaScript.

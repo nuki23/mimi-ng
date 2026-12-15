@@ -536,6 +536,11 @@
         "utils/size"
       ]
     },
+    "scroll-area": {
+      "type": "component",
+      "files": ["components/scroll-area/scroll-area.ts", "components/scroll-area/index.ts"],
+      "registryDependencies": ["utils/cn"]
+    },
     "radio-group": {
       "type": "component",
       "files": ["components/radio-group/radio-group.ts", "components/radio-group/index.ts"],

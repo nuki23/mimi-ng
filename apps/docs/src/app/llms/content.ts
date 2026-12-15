@@ -84,6 +84,8 @@ import { SKELETON_PAGE } from '../pages/docs/components/skeleton/skeleton.page';
 import { SKELETON_PAGE_EN } from '../pages/docs/components/skeleton/skeleton.page.en';
 import { BUTTON_GROUP_PAGE } from '../pages/docs/components/button-group/button-group.page';
 import { BUTTON_GROUP_PAGE_EN } from '../pages/docs/components/button-group/button-group.page.en';
+import { SCROLL_AREA_PAGE } from '../pages/docs/components/scroll-area/scroll-area.page';
+import { SCROLL_AREA_PAGE_EN } from '../pages/docs/components/scroll-area/scroll-area.page.en';
 import { RADIO_GROUP_PAGE } from '../pages/docs/components/radio-group/radio-group.page';
 import { RADIO_GROUP_PAGE_EN } from '../pages/docs/components/radio-group/radio-group.page.en';
 import { EMPTY_PAGE } from '../pages/docs/components/empty/empty.page';
@@ -216,6 +218,7 @@ export const CONTENT_ES: readonly ContentEntry[] = [
       [EMPTY_PAGE, EMPTY_PAGE_EN],
       [BUTTON_GROUP_PAGE, BUTTON_GROUP_PAGE_EN],
       [RADIO_GROUP_PAGE, RADIO_GROUP_PAGE_EN],
+      [SCROLL_AREA_PAGE, SCROLL_AREA_PAGE_EN],
       [SLIDER_PAGE, SLIDER_PAGE_EN],
       [SORTABLE_LIST_PAGE, SORTABLE_LIST_PAGE_EN],
       [STEPPER_PAGE, STEPPER_PAGE_EN],

@@ -144,6 +144,10 @@
             "label": "radio-group"
           },
           {
+            "value": "scroll-area",
+            "label": "scroll-area"
+          },
+          {
             "value": "select",
             "label": "select"
           },

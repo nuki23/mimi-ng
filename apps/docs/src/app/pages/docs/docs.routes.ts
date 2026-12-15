@@ -305,6 +305,12 @@ export const DOCS_ROUTES: Routes = [
       import('./components/radio-group/radio-group-page').then((m) => m.RadioGroupPage),
   },
   {
+    path: 'components/scroll-area',
+    title: 'Scroll Area · Mimi',
+    loadComponent: () =>
+      import('./components/scroll-area/scroll-area-page').then((m) => m.ScrollAreaPage),
+  },
+  {
     path: 'components/avatar',
     title: 'Avatar · Mimi',
     loadComponent: () => import('./components/avatar/avatar-page').then((m) => m.AvatarPage),

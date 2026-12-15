@@ -60,6 +60,7 @@ const FOLDER: Record<TokenComponent, string | readonly string[]> = {
   stepper: 'stepper',
   empty: 'empty',
   radioGroup: 'radio-group',
+  scrollArea: 'scroll-area',
 };
 
 /**

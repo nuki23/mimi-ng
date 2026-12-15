@@ -64,6 +64,7 @@ export const SITE_TEXT_ES = {
       indicator: 'Indicador',
       shape: 'Forma',
       interactive: 'Interactiva',
+      edges: 'Sombras en los bordes',
       showValue: 'Mostrar el valor',
       range: 'Rango',
       meter: 'Medidor',

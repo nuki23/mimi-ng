@@ -59,7 +59,8 @@ export type TokenComponent =
   | 'accordion'
   | 'stepper'
   | 'empty'
-  | 'radioGroup';
+  | 'radioGroup'
+  | 'scrollArea';
 
 /**
  * Prefijo de cada componente, el mismo que COMPONENT_PREFIX de ui-core (desde P5, el nombre
@@ -110,6 +111,7 @@ export const TOKEN_PREFIX: Record<TokenComponent, string> = {
   stepper: 'stepper',
   empty: 'empty',
   radioGroup: 'radio-group',
+  scrollArea: 'scrollbar',
 };
 
 export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
@@ -2467,6 +2469,47 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       default: '1rem',
       preset: true,
       description: 'Relleno de las tarjetas.',
+    },
+  ],
+  scrollArea: [
+    {
+      name: '--mimi-scrollbar-width',
+      default: 'thin',
+      preset: true,
+      description: 'El grosor de la barra: `thin`, `auto` o `none`.',
+    },
+    {
+      name: '--mimi-scrollbar-thumb',
+      default: 'muted-foreground al 45 %',
+      inherits: '--mimi-muted-foreground',
+      preset: false,
+      description: 'El pulgar de la barra.',
+    },
+    {
+      name: '--mimi-scrollbar-track',
+      default: 'transparent',
+      preset: false,
+      description: 'La pista de la barra.',
+    },
+    {
+      name: '--mimi-scrollbar-size',
+      default: '10px',
+      preset: true,
+      description: 'Grosor de la barra en un Safari anterior a la 26.2.',
+    },
+    {
+      name: '--mimi-scrollbar-fade',
+      default: 'background',
+      inherits: '--mimi-background',
+      preset: false,
+      description: 'Con `edges`: el fondo de la zona, que tapa las sombras en los extremos.',
+    },
+    {
+      name: '--mimi-scrollbar-shadow',
+      default: 'foreground al 16 %',
+      inherits: '--mimi-foreground',
+      preset: false,
+      description: 'Con `edges`: el color de las sombras.',
     },
   ],
 };

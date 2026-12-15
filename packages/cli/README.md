@@ -189,6 +189,7 @@ export class App {}
 - **Popover**: `ng g mimi popover` · [documentación](https://ng.mimiworks.dev/docs/components/popover)
 - **Progress**: `ng g mimi progress` · [documentación](https://ng.mimiworks.dev/docs/components/progress)
 - **Radio Group**: `ng g mimi radio-group` · [documentación](https://ng.mimiworks.dev/docs/components/radio-group)
+- **Scroll Area**: `ng g mimi scroll-area` · [documentación](https://ng.mimiworks.dev/docs/components/scroll-area)
 - **Select**: `ng g mimi select` · [documentación](https://ng.mimiworks.dev/docs/components/select)
 - **Separator**: `ng g mimi separator` · [documentación](https://ng.mimiworks.dev/docs/components/separator)
 - **Sheet**: `ng g mimi sheet` · [documentación](https://ng.mimiworks.dev/docs/components/sheet)

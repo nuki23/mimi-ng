@@ -336,6 +336,13 @@ export const TOKEN_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
   '--mimi-radio-group-card-border': 'Border of unselected cards.',
   '--mimi-radio-group-card-radius': 'Card radius.',
   '--mimi-radio-group-card-padding': 'Card padding.',
+  '--mimi-scrollbar-width': 'The scrollbar thickness: `thin`, `auto` or `none`.',
+  '--mimi-scrollbar-thumb': 'The scrollbar thumb.',
+  '--mimi-scrollbar-track': 'The scrollbar track.',
+  '--mimi-scrollbar-size': 'Scrollbar thickness in Safari before 26.2.',
+  '--mimi-scrollbar-fade':
+    'With `edges`: the area’s background, which covers the shadows at the ends.',
+  '--mimi-scrollbar-shadow': 'With `edges`: the shadow color.',
   '--mimi-loading-z': 'z-index of the layer.',
   '--mimi-loading-blur': 'Background blur.',
   '--mimi-loading-shadow': 'Panel shadow.',
@@ -380,4 +387,6 @@ export const TOKEN_DEFAULTS_EN: Readonly<Record<string, string>> = {
   'la del campo': 'the field’s',
   '— (sin línea)': '— (no line)',
   '--mimi-focus-ring-width (un píxel menos)': '--mimi-focus-ring-width (one pixel less)',
+  'muted-foreground al 45 %': 'muted-foreground at 45%',
+  'foreground al 16 %': 'foreground at 16%',
 };

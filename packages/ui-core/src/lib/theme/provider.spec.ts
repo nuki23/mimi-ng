@@ -616,6 +616,14 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
     expect(css).toContain('--mimi-empty-radius: 4px;');
   });
 
+  it('scrollArea (G5.12): el preset genera --mimi-scrollbar-*', () => {
+    const css = mimiThemeToCss({
+      components: { scrollArea: { width: 'auto', size: '12px' } },
+    });
+    expect(css).toContain('--mimi-scrollbar-width: auto;');
+    expect(css).toContain('--mimi-scrollbar-size: 12px;');
+  });
+
   it('radioGroup (G5.11): el preset genera --mimi-radio-group-*', () => {
     const css = mimiThemeToCss({
       components: { radioGroup: { gap: '1rem', cardRadius: '4px', cardPadding: '1.5rem' } },

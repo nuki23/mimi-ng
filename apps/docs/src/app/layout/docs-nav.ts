@@ -151,6 +151,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       component('Accordion', 'accordion'),
       component('Tabs', 'tabs'),
       component('Separator', 'separator'),
+      component('Scroll Area', 'scroll-area'),
       component('Stepper', 'stepper'),
     ],
   },

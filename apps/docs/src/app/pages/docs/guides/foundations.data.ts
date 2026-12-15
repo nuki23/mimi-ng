@@ -40,6 +40,7 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   toolbar: ['cdk'],
   'toggle-group': ['forms', 'cdk'],
   'radio-group': ['forms', 'cdk'],
+  'scroll-area': [],
   select: ['forms', 'cdk', 'aria'],
   combobox: ['forms', 'cdk', 'aria'],
   command: ['cdk', 'aria'],
@@ -321,7 +322,8 @@ export class FoundationData {
   static readonly packageRows = [
     {
       packages: 'Solo Angular y Tailwind',
-      components: 'Avatar, Badge, Button, Button Group, Card, Empty, Separator y Skeleton',
+      components:
+        'Avatar, Badge, Button, Button Group, Card, Empty, Scroll Area, Separator y Skeleton',
     },
     {
       packages: '@angular/forms (ya está en tu proyecto)',
