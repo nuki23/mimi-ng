@@ -6,7 +6,8 @@
 #
 # Versiones de Angular: la política de la 5.13 (aceptada el 02/12/2026) es probar la mayor actual
 # (hoy, 22). `next` corre solo para avisar: no bloquea (continue-on-error) y sirve para ver venir
-# la mayor siguiente. Al adoptar una mayor nueva, se agrega a la matriz.
+# la mayor siguiente; desde la M.38 (14/12/2026), solo con el cron semanal y a mano. Al adoptar una
+# mayor nueva, se agrega a la matriz.
 #
 # Sin secretos ni permisos de escritura, como ci.yml: solo lee el repo. No cambia ci.yml.
 # Corre en los PR, en main, en las ramas auto/… (para verla antes del PR) y una vez por semana
@@ -56,9 +57,9 @@ jobs:
       matrix:
         angular: ['22']
         pm: [npm, pnpm, yarn]
-        include:
-          - angular: next
-            pm: npm
+        # `next` (la versión de prueba de Angular) solo con el cron semanal y a mano, no en los PR
+        # ni en los push (M.38, decidido por el usuario el 14/12/2026): avisa, no bloquea.
+        include: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '[{"angular":"next","pm":"npm"}]' || '[]') }}
     steps:
       # Sin dejar el token en .git/config: después corren paquetes de terceros (`npx @angular/cli`).
       - uses: actions/checkout@v6

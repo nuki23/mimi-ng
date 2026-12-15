@@ -229,3 +229,14 @@ Después: `pnpm format:check` 0; `pnpm build` 0 (JS inicial 312.55 → 312.57 kB
 **Para el CHANGELOG:** nada (solo el sitio).
 
 **Decidido por defecto (A3):** fila en `decisiones-por-defecto.md` (el bloque `example`, con 80 líneas por pestaña y la vista previa viva).
+
+## 8. M.38 «ng next · npm» solo con el cron y a mano
+
+**Plan breve.** En `cli-clean-projects.yml`, la fila `next` de la matriz deja de estar fija: entra con un `include` calculado (`fromJSON(...)`) solo si el evento es `schedule` o `workflow_dispatch`; en los PR y los push, `include` es `[]`. Una condición `if:` del trabajo no sirve (no puede leer `matrix`), y un trabajo aparte repetiría todos los pasos. Los tres de Angular 22 no cambian.
+
+| Criterio                                                                        | Evidencia                                                                                                                                                                        |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Una prueba que falle antes y compruebe la condición                             | `ci-filters.spec.ts`, «"ng next · npm" corre solo con el cron y a mano…». **Rojo:** «expected ' fail-fast: false\n matrix:…' not to match /- angular: next/». **Verde:** 4 de 4. |
+| En la CI de la rama, «ng next · npm» no corre en el push y los de Angular 22 sí | Ver «CI de la rama», al final.                                                                                                                                                   |
+
+**Para el CHANGELOG:** nada (solo la CI).
