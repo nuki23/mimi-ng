@@ -2,7 +2,7 @@
 
 Lo ejecuta **el usuario** (el dueño del proyecto). Claude prepara la versión, comprueba lo que puede (`/cerrar-grupo`) y da estos comandos, pero no publica nada (`CLAUDE.md`, «Forma de trabajar», «Commit y push»). Aquí no hay tokens ni claves: cada servicio usa su propio inicio de sesión.
 
-En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.9.3`) y `X.Y.W` la anterior (por ejemplo, `0.9.2`).
+En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.9.4`) y `X.Y.W` la anterior (por ejemplo, `0.9.3`).
 
 ## Antes de publicar
 
@@ -60,24 +60,12 @@ En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.9.3`) y `X.Y.W` la ante
 
 ## Desplegar el sitio de documentación
 
-Datos de `wrangler.jsonc` (raíz del repositorio): el Worker se llama `mimi-ng-docs`, sirve solo archivos estáticos de `./dist/docs/browser` (la salida de `pnpm build:docs`), en modo SPA (`not_found_handling: "single-page-application"`), y solo en el dominio propio, ng.mimiworks.dev (`workers_dev: false`, `preview_urls: false`). Wrangler 4 se usa con `npx`, sin instalarlo como dependencia (spec 2).
+**El despliegue es automático.** El Worker `mimi-ng-docs` está conectado a `nuki23/mimi-ng` con Cloudflare Workers Builds (confirmado por el usuario el 09/12/2026): **cada push a `main` compila y despliega el sitio solo**, también la fusión del PR de la versión. No se ejecuta nada a mano (tampoco `wrangler`: lo corre Workers Builds en Cloudflare, con el comando de su panel).
 
-El Worker `mimi-ng-docs` está conectado a `nuki23/mimi-ng` con Workers Builds (confirmado por el usuario el 09/12/2026): **cada push a `main` despliega el sitio solo**, también la fusión del PR de la versión. No hay que ejecutar nada.
+Datos de `wrangler.jsonc` (raíz del repositorio), que lee Workers Builds: el Worker sirve solo archivos estáticos de `./dist/docs/browser` (la salida de `pnpm build:docs`), en modo SPA (`not_found_handling: "single-page-application"`), y solo en el dominio propio, ng.mimiworks.dev (`workers_dev: false`, `preview_urls: false`).
 
-1. Después de fusionar, comprobar en Cloudflare (Workers & Pages → `mimi-ng-docs`) que el último despliegue es el del commit de la versión y que terminó bien.
-2. **Solo como respaldo, si Workers Builds falla:** compilar y desplegar a mano.
-
-   ```sh
-   pnpm build:docs
-   npx wrangler@4 deploy
-   ```
-
-   En una computadora nueva, antes:
-
-   ```sh
-   npx wrangler@4 login
-   ```
-
+1. Después de fusionar, comprobar en Cloudflare (Workers & Pages → `mimi-ng-docs` → «Deployments») que el último despliegue es el del commit de la versión y que terminó bien.
+2. Si el build falló, abrir su registro en el mismo panel, arreglar la causa en una rama (con su PR) o, si fue algo pasajero de Cloudflare, usar «Retry build».
 3. Comprobar el sitio en el navegador con **Ctrl+F5** (recarga sin caché): la versión nueva en la landing y en la página de Instalación, y una página de un componente nuevo. `index.html` no tiene caché larga, pero el navegador puede mostrar la versión anterior hasta recargar.
 
 ## Probar desde npm

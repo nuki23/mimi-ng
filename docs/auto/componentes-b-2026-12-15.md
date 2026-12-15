@@ -209,3 +209,17 @@ Rama `auto/componentes-b-2026-12-15`, desde `main` en `1799be1` (la fusión del 
 - `provider.spec.ts`: el preset genera `--mimi-sidebar-*`.
 
 **Para el CHANGELOG:** componente nuevo **Sidebar** (`ng g mimi sidebar`, instala también Button, Sheet y Tooltip), con los textos `MIMI_SIDEBAR_TEXT` y el preset `components.sidebar`.
+
+## 8. Preparación de la 0.9.4: versión y CHANGELOG
+
+**Plan breve:** como la 0.9.3 (`docs/auto/release-0.9.3-2026-12-13.md`): la versión en `packages/cli/package.json`, los textos escritos a mano (Instalación, en español e inglés, y los ejemplos `X.Y.Z`/`X.Y.W` de `docs/proceso/release.md`) y la sección del CHANGELOG, armada con los «Para el CHANGELOG» de las tandas A (`docs/auto/componentes-a-2026-12-14.md`), 3C (`docs/auto/ingles-2026-12-14.md`, posterior a la 0.9.3) y B (este informe).
+
+**Subtítulo propuesto:** «nueve componentes nuevos y la guía «Formularios»». Fecha: 15/12/2026; si se publica otro día, se cambia en el título.
+
+**Qué cambió:**
+
+- `packages/cli/package.json`: `0.9.4`.
+- `installation.es.ts` y `installation.en.ts`: «de 0.9.3 a 0.9.4» y `"version": "0.9.4"` en el ejemplo de `mimi.json`.
+- `docs/proceso/release.md`: ejemplos `0.9.4` y `0.9.3`, y «Desplegar el sitio» sin `npx wrangler` (pedido del usuario): el despliegue es automático con Workers Builds; si un build falla, su registro en el panel y el arreglo en una rama, o «Retry build». La spec (secciones 2 y 10) dice lo mismo.
+- `CHANGELOG.md`: «## 0.9.4 (15/12/2026): nueve componentes nuevos y la guía «Formularios»», con «Cómo actualizar desde la 0.9.3» (las líneas nuevas de `theme-base.css` para quien lo modificó, comprobadas contra `git diff v0.9.3 -- theme-base.css`: las escalas de Empty y Rating en los tres bloques de tamaño, con su respaldo en cada componente), los nueve componentes, el arreglo de la CLI y el README bilingüe (de la 3C), el comentario de dashboard-01 y la documentación.
+- Lo que cambió desde la 0.9.3 en lo que copia la CLI, fuera de los componentes nuevos (`git diff --stat v0.9.3 HEAD -- packages/ui-core/src/lib packages/cli/src`): `theme-base.css`, `theme/types.ts`, `theme/provider.ts`, `blocks/dashboard-01/dashboard-01.ts` (un comentario), `cli/src/ui/index.ts` (el arreglo de las versiones de prueba), `registry.json` y `ui/schema.json`. Nada en `utils/`.
