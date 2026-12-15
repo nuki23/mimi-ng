@@ -168,6 +168,10 @@
             "label": "sheet"
           },
           {
+            "value": "sidebar",
+            "label": "sidebar"
+          },
+          {
             "value": "skeleton",
             "label": "skeleton"
           },

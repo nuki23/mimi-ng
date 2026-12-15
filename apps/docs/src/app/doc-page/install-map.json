@@ -207,6 +207,19 @@
     "packages": ["@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
+  "sidebar": {
+    "items": [
+      "button",
+      "sheet",
+      "tooltip",
+      "utils/overlay",
+      "utils/overlay-config",
+      "utils/sheet",
+      "utils/size"
+    ],
+    "packages": ["@angular/cdk"],
+    "css": ["@angular/cdk/overlay-prebuilt.css"]
+  },
   "skeleton": { "items": [], "packages": [], "css": [] },
   "slider": {
     "items": ["utils/field-state", "utils/size"],

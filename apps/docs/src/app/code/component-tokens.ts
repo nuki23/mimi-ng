@@ -64,7 +64,8 @@ export type TokenComponent =
   | 'timePicker'
   | 'rating'
   | 'timeline'
-  | 'imagePreview';
+  | 'imagePreview'
+  | 'sidebar';
 
 /**
  * Prefijo de cada componente, el mismo que COMPONENT_PREFIX de ui-core (desde P5, el nombre
@@ -120,6 +121,7 @@ export const TOKEN_PREFIX: Record<TokenComponent, string> = {
   rating: 'rating',
   timeline: 'timeline',
   imagePreview: 'image-preview',
+  sidebar: 'sidebar',
 };
 
 export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
@@ -2702,6 +2704,92 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       default: '36px',
       preset: true,
       description: 'Diámetro de los botones redondos del visor.',
+    },
+  ],
+  sidebar: [
+    {
+      name: '--mimi-sidebar-width',
+      default: '14.5rem',
+      preset: true,
+      description: 'Ancho abierta.',
+    },
+    {
+      name: '--mimi-sidebar-width-collapsed',
+      default: '3.75rem',
+      preset: true,
+      description: 'Ancho plegada, solo con los íconos.',
+    },
+    {
+      name: '--mimi-sidebar-sheet-width',
+      default: '18rem',
+      preset: true,
+      description: 'Ancho de la hoja en el teléfono.',
+    },
+    {
+      name: '--mimi-sidebar-padding',
+      default: '0.5rem',
+      preset: true,
+      description: 'Relleno de la barra.',
+    },
+    {
+      name: '--mimi-sidebar-item-height',
+      default: '2.125rem',
+      preset: true,
+      description: 'Alto de cada ítem.',
+    },
+    {
+      name: '--mimi-sidebar-text',
+      default: '0.8125rem',
+      preset: true,
+      description: 'Tamaño del texto de los ítems.',
+    },
+    {
+      name: '--mimi-sidebar-button',
+      default: '1.875rem',
+      preset: true,
+      description: 'Tamaño de los botones de plegar y de abrir.',
+    },
+    {
+      name: '--mimi-sidebar-bg',
+      default: 'card',
+      inherits: '--mimi-card',
+      preset: false,
+      description: 'Fondo de la barra.',
+    },
+    {
+      name: '--mimi-sidebar-border',
+      default: 'border',
+      inherits: '--mimi-border',
+      preset: false,
+      description: 'Borde de la barra y línea del pie.',
+    },
+    {
+      name: '--mimi-sidebar-item-hover',
+      default: 'accent',
+      inherits: '--mimi-accent',
+      preset: false,
+      description: 'Fondo de un ítem con el ratón encima.',
+    },
+    {
+      name: '--mimi-sidebar-item-current',
+      default: 'accent',
+      inherits: '--mimi-accent',
+      preset: false,
+      description: 'Fondo del ítem actual.',
+    },
+    {
+      name: '--mimi-sidebar-badge-bg',
+      default: 'primary-subtle',
+      inherits: '--mimi-primary-subtle',
+      preset: false,
+      description: 'Fondo de las insignias.',
+    },
+    {
+      name: '--mimi-sidebar-badge-fg',
+      default: 'primary',
+      inherits: '--mimi-primary',
+      preset: false,
+      description: 'Texto de las insignias.',
     },
   ],
 };

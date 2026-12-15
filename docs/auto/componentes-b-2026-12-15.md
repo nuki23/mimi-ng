@@ -181,3 +181,31 @@ Rama `auto/componentes-b-2026-12-15`, desde `main` en `1799be1` (la fusión del 
 **Bundle:** JS inicial 312.57 kB crudo / 100.02 kB gzip; CSS global 179.44 / 25.57 kB, sin cambios (Image Preview va en `components.css`).
 
 **Para el CHANGELOG:** componente nuevo **Image Preview** (`ng g mimi image-preview`, instala también Dialog), con los textos `MIMI_IMAGE_PREVIEW_TEXT` y el preset `components.imagePreview`.
+
+## 7. G5.1 Sidebar
+
+**Plan breve:** `mimi-sidebar` como componente y las demás piezas como directivas sobre los elementos del usuario; los ítems son sus enlaces o botones (patrón de navegación de la APG: lista de enlaces en el orden de Tab, sin flechas). Pantalla ancha: columna plegable con tooltip en cada ítem al plegar. Debajo de `breakpoint` (768 px): el mismo contenido dentro de Sheet, abierto por `mimiSidebarTrigger`. Reutiliza Button (el botón de ícono), Sheet y Tooltip; sin dependencias nuevas.
+
+**Qué hay:**
+
+- `components/sidebar/`: `sidebar.ts` (11 piezas y `MimiSidebarImports`), `sidebar-texts.ts` (`MIMI_SIDEBAR_TEXT`, `_EN`, `_ES`, `provideMimiSidebarText`) e `index.ts`.
+- **Aspecto (del diseño):** 232 px abierta y 60 px plegada, fondo `card`, borde a la derecha; botón de plegar de 30 px con `panel-left`; títulos de grupo de 11 px en mayúsculas; ítems de 34 px, 13 px, ícono de 16 px, el actual con `accent` y semibold; insignias de 10,5 px en `primary-subtle`; pie con una línea arriba.
+- **Movimiento:** el ancho pasa en 0,2 s (la duración de `--mimi-transition`), sin animación con `prefers-reduced-motion`; los ítems, `mimi-transition` y se hunden al presionar; la hoja, las animaciones de Sheet.
+- **Accesibilidad:** `role="navigation"` con el `aria-label` del usuario (aviso en desarrollo si falta); grupos `role="group"` nombrados por su título; `aria-current="page"`; plegar con `aria-expanded`, `aria-controls` y nombre que cambia; plegada, los textos quedan `sr-only` y el nombre sale en un tooltip con el ratón o con el foco del teclado; en el teléfono, el diálogo modal de Sheet (foco atrapado, Escape, foco devuelto al disparador) y un enlace la cierra.
+- **Tokens:** trece `--mimi-sidebar-*` (siete medidas en el preset `components.sidebar`, seis colores con respaldo). **Nada nuevo en `theme-base.css`.**
+- **Página** (es y en): demo (dos grupos con insignias, el actual cambia al pulsar, y el disparador del teléfono), «Plegada» (estados), «Usuario al pie» con Dropdown Menu (avanzado) y «Como hoja» (alternativas), con el menú compartido `app-menu.ts` como segundo archivo de los tres ejemplos. Sin correos en los ejemplos (el usuario lleva su rol). Menú (Estructura), rutas, Introducción, Fundamentos, `llms` y `.md`, `install-map.json`, tabla de tokens.
+- **CLI:** ítem `sidebar` (`button`, `sheet`, `tooltip`, `utils/cn`, `utils/sheet`), `ui/schema.json` y `packages/cli/README.md`.
+- **Spec:** fila, párrafo de aspecto, fila de archivos y tabla de tokens; `api-1.0.md`, sección `sidebar` y `MimiSidebarTokens`.
+
+**Decidido por defecto (15/12/2026), pendiente de revisión del usuario:** el diseño pide `primary-text` para el texto de las insignias y no existe: `--mimi-primary` sobre `primary-subtle` (axe sin fallos de contraste). Fila en `docs/auto/decisiones-por-defecto.md`.
+
+**Pruebas:**
+
+- `sidebar.spec.ts`: rojo antes del componente (`Could not resolve "./sidebar"`); verde, 7 de 7 (navegación y grupos nombrados, ítem actual y orden de Tab; plegar con `aria-expanded`, `aria-controls`, nombre y textos `sr-only`; anchos y `motion-reduce`; tooltip con el foco del teclado; se hunden al presionar; teléfono: sin columna, la hoja con la navegación y un enlace que la cierra; textos en español). Dos correcciones de mis pruebas: el retraso de Tooltip (300 ms) y que en el teléfono el contenido vive en la hoja. Mutación: sin abrir el tooltip en `onFocus`, la prueba falla (1 de 7).
+- `sidebar-page.spec.ts`: plantilla, cuatro ejemplos con navegación y sin correos, la demo (ítem actual y plegar en español) y «Como hoja» con `matchMedia` simulado. La primera corrida falló en la plantilla: la demo con `app-menu.ts` sumaba 91 líneas (máximo 60); la demo pasó a tener su propio menú (59 líneas).
+- `api-1.0.spec.ts`: faltaba la sección `sidebar`; agregada.
+- **JS inicial:** la primera corrida completa dio 313.84 kB (+1.27 kB). Lo busqué compilando la versión anterior: `NgTemplateOutlet` (de `@angular/common`) pasó al trozo compartido que carga el inicio, porque Sidebar era el segundo componente diferido en usarlo (con Data Table). Prueba nueva en `imports.spec.ts` (solo Data Table importa `@angular/common`): rojo con `components/sidebar/sidebar.ts`; arreglo: `mimiSheetOutlet` (la salida de plantillas de Mimi, sin `@angular/common`), verde.
+- e2e nuevo `apps/docs/e2e/sidebar.spec.ts` (Chromium): medidas (232, 60, 34 y 30 px), tooltip con Tab al plegar, y a 390 px la hoja con la navegación, axe abierta, Escape y el foco devuelto al disparador.
+- `provider.spec.ts`: el preset genera `--mimi-sidebar-*`.
+
+**Para el CHANGELOG:** componente nuevo **Sidebar** (`ng g mimi sidebar`, instala también Button, Sheet y Tooltip), con los textos `MIMI_SIDEBAR_TEXT` y el preset `components.sidebar`.

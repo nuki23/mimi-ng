@@ -152,6 +152,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
     kind: 'components',
     items: [
       component('Card', 'card'),
+      component('Sidebar', 'sidebar'),
       component('Accordion', 'accordion'),
       component('Tabs', 'tabs'),
       component('Separator', 'separator'),

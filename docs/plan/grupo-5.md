@@ -20,7 +20,7 @@ Prioridad según lo que pidan los usuarios. Sin orden fijo. Revisado en la G2.P:
 
 **Reglas comunes de las tandas A y B (D14):** el protocolo de `/componente` (spec primero, registro de la CLI, página con la plantilla y su traducción `.page.en.ts`, ejemplos de 80 líneas como máximo, pruebas, axe en claro y oscuro); los controles, con `FormValueControl` y una prueba con Signal Forms, Reactive Forms y `ngModel`; accesibilidad según la APG, con pruebas de teclado y ARIA; los textos visibles, con `MIMI_<NOMBRE>_TEXT` y su `_ES`; sin dependencias nuevas y sin rupturas; los presupuestos no se suben (si el CSS global pasa el aviso de 180 kB pero no el error, se sigue y se informa cuánto suma cada componente).
 
-- [~] G5.1 Sidebar de dashboard (tanda B, rama `auto/componentes-b-2026-12-15`).
+- [x] G5.1 Sidebar de dashboard (tanda B, rama `auto/componentes-b-2026-12-15`; **hecha el 15/12/2026**, informe `docs/auto/componentes-b-2026-12-15.md`; decidido por defecto (15/12/2026), pendiente de revisión del usuario: su fila en `docs/auto/decisiones-por-defecto.md`).
   - Depende de: G4.2 (Sheet, en móvil), G1.2 (Tooltip, hecha)
   - Diseño: [`docs/diseno/componentes-nuevos.md`](../diseno/componentes-nuevos.md), «Sidebar de dashboard» (aprobado por el usuario el 14/12/2026).
   - Plegable (solo íconos al plegar, con tooltip), grupos con título, insignias, el elemento activo (`aria-current`) y el usuario al pie con menú; en el teléfono, como Sheet. Teclado y foco según la APG.

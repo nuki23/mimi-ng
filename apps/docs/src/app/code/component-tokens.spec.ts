@@ -65,6 +65,7 @@ const FOLDER: Record<TokenComponent, string | readonly string[]> = {
   rating: 'rating',
   timeline: 'timeline',
   imagePreview: 'image-preview',
+  sidebar: 'sidebar',
 };
 
 /**

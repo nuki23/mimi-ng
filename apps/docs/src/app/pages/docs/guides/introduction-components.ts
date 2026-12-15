@@ -40,6 +40,7 @@ export const INTRODUCTION_COMPONENTS: readonly { id: string; name: string; page:
   { id: 'select', name: 'Select', page: true },
   { id: 'separator', name: 'Separator', page: true },
   { id: 'sheet', name: 'Sheet', page: true },
+  { id: 'sidebar', name: 'Sidebar', page: true },
   { id: 'skeleton', name: 'Skeleton', page: true },
   { id: 'slider', name: 'Slider', page: true },
   { id: 'sortable-list', name: 'Sortable List', page: true },

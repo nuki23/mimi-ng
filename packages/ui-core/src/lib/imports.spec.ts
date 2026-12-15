@@ -62,6 +62,16 @@ describe('importaciones de ui-core', () => {
     expect(offenders).toEqual([]);
   });
 
+  it('solo Data Table importa @angular/common: las salidas de plantillas usan mimiSheetOutlet', () => {
+    // Si dos componentes de carga diferida usan NgTemplateOutlet, el empaquetador lo sube al
+    // trozo compartido de @angular/common, que carga el JS inicial del sitio (+1,3 kB, G5.1).
+    const common = new RegExp(String.raw`from\s+['"]@angular/` + String.raw`common['"]`);
+    const offenders = files
+      .filter((file) => !file.endsWith('.spec.ts') && common.test(fs.readFileSync(file, 'utf8')))
+      .map((file) => path.relative(ROOT, file).replaceAll('\\', '/'));
+    expect(offenders).toEqual(['components/data-table/data-table.ts']);
+  });
+
   it('el índice de utils no reexporta archivos que dependan de cdk, aria ni forms', () => {
     const index = fs.readFileSync(path.join(ROOT, 'utils', 'index.ts'), 'utf8');
     const heavy = /from\s+['"]@angular\/(cdk|aria|forms)(\/[^'"]*)?['"]/;

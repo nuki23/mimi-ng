@@ -627,6 +627,15 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
     expect(css).toContain('--mimi-time-picker-option-height: 2.25rem;');
   });
 
+  it('sidebar (G5.1): el preset genera --mimi-sidebar-*', () => {
+    const css = mimiThemeToCss({
+      components: { sidebar: { width: '16rem', widthCollapsed: '4rem', itemHeight: '2.5rem' } },
+    });
+    expect(css).toContain('--mimi-sidebar-width: 16rem;');
+    expect(css).toContain('--mimi-sidebar-width-collapsed: 4rem;');
+    expect(css).toContain('--mimi-sidebar-item-height: 2.5rem;');
+  });
+
   it('imagePreview (G5.4): el preset genera --mimi-image-preview-*', () => {
     const css = mimiThemeToCss({
       components: { imagePreview: { radius: '1rem', tool: '40px' } },

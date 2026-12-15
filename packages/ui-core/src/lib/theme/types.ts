@@ -705,6 +705,28 @@ export interface MimiComponentTokens {
   rating?: MimiRatingTokens;
   timeline?: MimiTimelineTokens;
   imagePreview?: MimiImagePreviewTokens;
+  sidebar?: MimiSidebarTokens;
+}
+
+/**
+ * Sidebar: las medidas de la barra y de sus ítems. Los colores van en el CSS
+ * (`--mimi-sidebar-bg`, `-border`, `-item-hover`, `-item-current`, `-badge-bg`, `-badge-fg`).
+ */
+export interface MimiSidebarTokens {
+  /** Ancho abierta (14.5rem, 232 px). */
+  width?: string;
+  /** Ancho plegada (3.75rem, 60 px). */
+  widthCollapsed?: string;
+  /** Ancho de la hoja en el teléfono (18rem). */
+  sheetWidth?: string;
+  /** Relleno de la barra (0.5rem). */
+  padding?: string;
+  /** Alto de cada ítem (2.125rem, 34 px). */
+  itemHeight?: string;
+  /** Tamaño del texto de los ítems (0.8125rem). */
+  text?: string;
+  /** Tamaño de los botones de plegar y de abrir (1.875rem, 30 px). */
+  button?: string;
 }
 
 /** Image Preview: las esquinas de las miniaturas y el tamaño de los botones del visor. */

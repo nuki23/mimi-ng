@@ -22,6 +22,7 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   empty: [],
   timeline: [],
   'image-preview': ['cdk'],
+  sidebar: ['cdk'],
   input: ['forms'],
   textarea: ['forms'],
   switch: ['forms'],
@@ -165,6 +166,12 @@ export const FOUNDATION_TEXTS = [
     provider: 'provideMimiImagePreviewText',
     spanish: 'MIMI_IMAGE_PREVIEW_TEXT_ES',
     file: 'image-preview/image-preview-texts',
+  },
+  {
+    component: 'Sidebar',
+    provider: 'provideMimiSidebarText',
+    spanish: 'MIMI_SIDEBAR_TEXT_ES',
+    file: 'sidebar/sidebar-texts',
   },
   {
     component: 'Color Picker',
@@ -360,7 +367,7 @@ export class FoundationData {
     {
       packages: '@angular/cdk',
       components:
-        'Popover y Tooltip (posición), Dialog, Confirm e Image Preview (diálogo), Toast (anuncios) y Toolbar (FocusKeyManager)',
+        'Popover y Tooltip (posición), Dialog, Confirm e Image Preview (diálogo), Sheet y Sidebar (hoja), Toast (anuncios) y Toolbar (FocusKeyManager)',
     },
     {
       packages: '@angular/aria y @angular/cdk',

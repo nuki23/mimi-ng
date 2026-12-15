@@ -727,6 +727,15 @@
       ],
       "registryDependencies": ["utils/cn"]
     },
+    "sidebar": {
+      "type": "component",
+      "files": [
+        "components/sidebar/sidebar.ts",
+        "components/sidebar/sidebar-texts.ts",
+        "components/sidebar/index.ts"
+      ],
+      "registryDependencies": ["button", "sheet", "tooltip", "utils/cn", "utils/sheet"]
+    },
     "image-preview": {
       "type": "component",
       "files": [
