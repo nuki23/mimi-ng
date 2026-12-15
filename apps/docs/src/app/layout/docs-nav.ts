@@ -99,6 +99,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       component('Slider', 'slider'),
       component('Date Picker', 'date-picker'),
       component('Date Range', 'date-range'),
+      component('Time Picker', 'time-picker'),
       component('Color Picker', 'color-picker'),
       component('File Upload', 'file-upload'),
       component('Tags Input', 'tags-input'),

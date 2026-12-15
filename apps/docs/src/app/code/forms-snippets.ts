@@ -243,6 +243,16 @@ export const FORMS_SPECS: Record<string, FormsSpec> = {
     markup: '<mimi-date-picker locale="es" placeholder="Elige un día" {{attrs}} />',
     message: 'Elige una fecha.',
   },
+  'time-picker': {
+    label: 'Hora',
+    field: 'time',
+    init: 'null',
+    type: 'string | null',
+    imports: ['MimiTimePicker'],
+    path: 'time-picker',
+    markup: '<mimi-time-picker locale="es" placeholder="Elige una hora" {{attrs}} />',
+    message: 'Elige una hora.',
+  },
   'date-range': {
     label: 'Vacaciones',
     field: 'dates',

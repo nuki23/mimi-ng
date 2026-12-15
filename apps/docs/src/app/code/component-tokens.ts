@@ -60,7 +60,8 @@ export type TokenComponent =
   | 'stepper'
   | 'empty'
   | 'radioGroup'
-  | 'scrollArea';
+  | 'scrollArea'
+  | 'timePicker';
 
 /**
  * Prefijo de cada componente, el mismo que COMPONENT_PREFIX de ui-core (desde P5, el nombre
@@ -112,6 +113,7 @@ export const TOKEN_PREFIX: Record<TokenComponent, string> = {
   empty: 'empty',
   radioGroup: 'radio-group',
   scrollArea: 'scrollbar',
+  timePicker: 'time-picker',
 };
 
 export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
@@ -2510,6 +2512,60 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       inherits: '--mimi-foreground',
       preset: false,
       description: 'Con `edges`: el color de las sombras.',
+    },
+  ],
+  timePicker: [
+    {
+      name: '--mimi-time-picker-padding',
+      default: '8px',
+      preset: true,
+      description: 'Relleno del panel.',
+    },
+    {
+      name: '--mimi-time-picker-menu-bg',
+      default: 'popover',
+      inherits: '--mimi-popover',
+      preset: false,
+      description: 'Fondo del panel.',
+    },
+    {
+      name: '--mimi-time-picker-menu-shadow',
+      default: 'shadow-popover',
+      inherits: '--mimi-shadow-popover',
+      preset: false,
+      description: 'Sombra del panel.',
+    },
+    {
+      name: '--mimi-time-picker-column-height',
+      default: '14rem',
+      preset: true,
+      description: 'Alto máximo de cada columna (con scroll).',
+    },
+    {
+      name: '--mimi-time-picker-column-width',
+      default: '3.5rem',
+      preset: true,
+      description: 'Ancho mínimo de cada columna.',
+    },
+    {
+      name: '--mimi-time-picker-option-height',
+      default: '2rem',
+      preset: true,
+      description: 'Alto de cada opción.',
+    },
+    {
+      name: '--mimi-time-picker-selected',
+      default: 'primary',
+      inherits: '--mimi-primary',
+      preset: false,
+      description: 'Fondo de la opción elegida.',
+    },
+    {
+      name: '--mimi-time-picker-selected-foreground',
+      default: 'primary-foreground',
+      inherits: '--mimi-primary-foreground',
+      preset: false,
+      description: 'Texto de la opción elegida.',
     },
   ],
 };

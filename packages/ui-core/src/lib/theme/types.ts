@@ -701,6 +701,22 @@ export interface MimiComponentTokens {
   empty?: MimiEmptyTokens;
   radioGroup?: MimiRadioGroupTokens;
   scrollArea?: MimiScrollAreaTokens;
+  timePicker?: MimiTimePickerTokens;
+}
+
+/**
+ * Time Picker: el panel. El disparador es el de Date Picker (los tokens de Input). Los colores van
+ * en el CSS (`--mimi-time-picker-menu-bg`, `-menu-shadow`, `-selected`, `-selected-foreground`).
+ */
+export interface MimiTimePickerTokens {
+  /** Relleno del panel (8px). */
+  padding?: string;
+  /** Alto máximo de cada columna (14rem). */
+  columnHeight?: string;
+  /** Ancho mínimo de cada columna (3.5rem). */
+  columnWidth?: string;
+  /** Alto de cada opción (2rem). */
+  optionHeight?: string;
 }
 
 /**

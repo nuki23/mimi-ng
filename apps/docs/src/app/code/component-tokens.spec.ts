@@ -61,6 +61,7 @@ const FOLDER: Record<TokenComponent, string | readonly string[]> = {
   empty: 'empty',
   radioGroup: 'radio-group',
   scrollArea: 'scroll-area',
+  timePicker: 'time-picker',
 };
 
 /**

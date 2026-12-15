@@ -5,8 +5,9 @@ import { HighlighterService } from './highlighter.service';
 
 describe('Con formularios (R.13)', () => {
   it('hay un fragmento por componente y por tipo de formulario, cada uno con lo suyo', () => {
-    // 18: Textarea con su página propia desde el 13/11/2026. 19: Radio Group (14/12/2026).
-    expect(Object.keys(FORMS_SPECS).length).toBe(19);
+    // 18: Textarea con su página propia desde el 13/11/2026. 19 y 20: Radio Group y Time Picker
+    // (14/12/2026).
+    expect(Object.keys(FORMS_SPECS).length).toBe(20);
     for (const [key, spec] of Object.entries(FORMS_SPECS)) {
       const signal = formsSnippet(spec, 'signal');
       const reactive = formsSnippet(spec, 'reactive');

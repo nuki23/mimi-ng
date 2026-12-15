@@ -172,6 +172,15 @@ Hola</textarea>
                       [touched]="e"
                     />
                   }
+                  @case ('time') {
+                    <mimi-time-picker
+                      aria-label="Hora"
+                      [disabled]="d"
+                      [readonly]="r"
+                      [invalid]="e"
+                      [touched]="e"
+                    />
+                  }
                   @case ('range') {
                     <mimi-date-range-picker
                       aria-label="Fechas"

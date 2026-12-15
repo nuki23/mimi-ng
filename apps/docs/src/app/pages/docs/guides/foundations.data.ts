@@ -48,6 +48,7 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   calendar: ['cdk'],
   'date-picker': ['forms', 'cdk'],
   'date-range': ['forms', 'cdk'],
+  'time-picker': ['forms', 'cdk'],
   'file-upload': ['forms', 'cdk'],
   'color-picker': ['forms', 'cdk'],
   tree: ['forms', 'cdk'],
@@ -137,6 +138,12 @@ export const FOUNDATION_TEXTS = [
     provider: 'provideMimiCalendarText',
     spanish: 'MIMI_CALENDAR_TEXT_ES',
     file: 'calendar/calendar-texts',
+  },
+  {
+    component: 'Time Picker',
+    provider: 'provideMimiTimePickerText',
+    spanish: 'MIMI_TIME_PICKER_TEXT_ES',
+    file: 'time-picker/time-picker-texts',
   },
   {
     component: 'Color Picker',

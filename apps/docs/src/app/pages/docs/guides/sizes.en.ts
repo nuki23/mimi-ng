@@ -13,7 +13,7 @@ const SCALE_WHAT_EN: Readonly<Record<string, string>> = {
 
 /** «Qué cambia» de cada componente, en inglés, por componente (`sizes.data.ts`). */
 const COMPONENT_CHANGES_EN: Readonly<Record<string, string>> = {
-  'Button, Input, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Color Picker':
+  'Button, Input, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Time Picker, Color Picker':
     'Height 32 / 40 / 48 px (Textarea, its minimum height): they line up to the pixel. Button also changes the padding and the text; Input and Password, the text (13 / 14 / 15 px). The rest, 13 px text in sm and 14 px in md and lg.',
   Avatar: 'Diameter 32 / 40 / 56 px and the initials’ text.',
   Switch: 'Track 32×18 / 36×20 / 44×24 px.',

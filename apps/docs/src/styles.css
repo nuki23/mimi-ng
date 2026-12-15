@@ -21,7 +21,7 @@
 @source not './app/pages/docs/components';
 /* La plantilla de las páginas de componentes (app-doc-page, DP.0) solo la usan esas páginas. */
 @source not './app/doc-page';
-@source not '../../../packages/ui-core/src/lib/components/{button-group,calendar,chip,color-picker,combobox,context-menu,data-table,date-picker,date-range,empty,file-upload,input-mask,input-otp,number-input,pagination,password,progress,radio-group,scroll-area,separator,skeleton,slider,sortable-list,tags-input,textarea,toolbar,tooltip,tree}';
+@source not '../../../packages/ui-core/src/lib/components/{button-group,calendar,chip,color-picker,combobox,context-menu,data-table,date-picker,date-range,empty,file-upload,input-mask,input-otp,number-input,pagination,password,progress,radio-group,scroll-area,separator,skeleton,slider,sortable-list,tags-input,textarea,time-picker,toolbar,tooltip,tree}';
 
 /* Shiki en modo dual: los colores del código vienen de los temas github-light / github-dark
    (variables --shiki-*); el fondo es bg-muted. Cambiar a .dark no vuelve a resaltar. */

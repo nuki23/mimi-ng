@@ -89,6 +89,8 @@ import { SKELETON_PAGE } from '../pages/docs/components/skeleton/skeleton.page';
 import { SkeletonPage } from '../pages/docs/components/skeleton/skeleton-page';
 import { BUTTON_GROUP_PAGE } from '../pages/docs/components/button-group/button-group.page';
 import { ButtonGroupPage } from '../pages/docs/components/button-group/button-group-page';
+import { TIME_PICKER_PAGE } from '../pages/docs/components/time-picker/time-picker.page';
+import { TimePickerPage } from '../pages/docs/components/time-picker/time-picker-page';
 import { SCROLL_AREA_PAGE } from '../pages/docs/components/scroll-area/scroll-area.page';
 import { ScrollAreaPage } from '../pages/docs/components/scroll-area/scroll-area-page';
 import { RADIO_GROUP_PAGE } from '../pages/docs/components/radio-group/radio-group.page';
@@ -135,6 +137,7 @@ const PAGES: Record<string, { page: DocPage; component: Type<unknown> }> = {
   'button-group': { page: BUTTON_GROUP_PAGE, component: ButtonGroupPage },
   'radio-group': { page: RADIO_GROUP_PAGE, component: RadioGroupPage },
   'scroll-area': { page: SCROLL_AREA_PAGE, component: ScrollAreaPage },
+  'time-picker': { page: TIME_PICKER_PAGE, component: TimePickerPage },
   separator: { page: SEPARATOR_PAGE, component: SeparatorPage },
   card: { page: CARD_PAGE, component: CardPage },
   avatar: { page: AVATAR_PAGE, component: AvatarPage },

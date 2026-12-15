@@ -616,6 +616,17 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
     expect(css).toContain('--mimi-empty-radius: 4px;');
   });
 
+  it('timePicker (G5.2): el preset genera --mimi-time-picker-*', () => {
+    const css = mimiThemeToCss({
+      components: {
+        timePicker: { padding: '12px', columnHeight: '16rem', optionHeight: '2.25rem' },
+      },
+    });
+    expect(css).toContain('--mimi-time-picker-padding: 12px;');
+    expect(css).toContain('--mimi-time-picker-column-height: 16rem;');
+    expect(css).toContain('--mimi-time-picker-option-height: 2.25rem;');
+  });
+
   it('scrollArea (G5.12): el preset genera --mimi-scrollbar-*', () => {
     const css = mimiThemeToCss({
       components: { scrollArea: { width: 'auto', size: '12px' } },

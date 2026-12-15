@@ -4,7 +4,7 @@ import { settle } from '../../../code/code-preview.testing';
 import { forcedSelector } from './state-forcer';
 import { ROWS, STATES, StatesPage } from './states-page';
 
-/** La página pinta 147 celdas (21 × 7): con toda la suite, unos 25 s. */
+/** La página pinta 154 celdas (22 × 7): con toda la suite, unos 25 s. */
 const STATES_PAGE_TIMEOUT = 60_000;
 
 const statesNode = (
@@ -74,14 +74,14 @@ describe('Página «Estados»', () => {
   });
 
   it(
-    'pinta las 21 filas (20 controles y Password a la vista) en los 7 estados, solo con lo elegido',
+    'pinta las 22 filas (21 controles y Password a la vista) en los 7 estados, solo con lo elegido',
     async () => {
       TestBed.configureTestingModule({ providers: [provideRouter([])] });
       const fixture = TestBed.createComponent(StatesPage);
       document.body.appendChild(fixture.nativeElement);
       await settle(fixture);
       const el = fixture.nativeElement as HTMLElement;
-      expect(ROWS.length).toBe(21);
+      expect(ROWS.length).toBe(22);
       expect(STATES.map((s) => s.id)).toEqual([
         'normal',
         'hover',
@@ -95,8 +95,8 @@ describe('Página «Estados»', () => {
       // Posicionado: los `sr-only` (absolutos) de dentro no se escapan y no desbordan la página a
       // 360 px (932 px de ancho antes; visto por el revisor de la tanda 2).
       expect(grid.classList).toContain('relative');
-      expect(grid.querySelectorAll('tbody tr').length).toBe(21);
-      expect(grid.querySelectorAll('[data-cell]').length).toBe(21 * 7);
+      expect(grid.querySelectorAll('tbody tr').length).toBe(22);
+      expect(grid.querySelectorAll('[data-cell]').length).toBe(22 * 7);
       // Estados forzados: el elemento interactivo de cada celda lleva su data-force.
       const cell = (row: string, state: string) =>
         grid.querySelector<HTMLElement>(`tr[data-row="${row}"] [data-cell="${state}"]`)!;
@@ -128,6 +128,11 @@ describe('Página «Estados»', () => {
       expect(tree.querySelector('[data-force="hover"]')!.textContent).toContain('README.md');
       expect(cell('tree', 'readonly').querySelector('mimi-tree')).toBeNull();
       expect(el.querySelectorAll('mimi-tree').length).toBe(5);
+      // Time Picker: el disparador de Date Picker, con sus estados.
+      expect(cell('time', 'disabled').querySelector('button')!.disabled).toBe(true);
+      expect(cell('time', 'error').querySelector('button')!.getAttribute('aria-invalid')).toBe(
+        'true',
+      );
       // Radio Group: el estado forzado va en la opción sin elegir; error y deshabilitado, de verdad.
       expect(
         cell('radio', 'hover').querySelector('[role="radio"][data-force="hover"]')!.textContent,

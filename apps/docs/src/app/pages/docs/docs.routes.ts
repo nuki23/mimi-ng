@@ -311,6 +311,12 @@ export const DOCS_ROUTES: Routes = [
       import('./components/scroll-area/scroll-area-page').then((m) => m.ScrollAreaPage),
   },
   {
+    path: 'components/time-picker',
+    title: 'Time Picker · Mimi',
+    loadComponent: () =>
+      import('./components/time-picker/time-picker-page').then((m) => m.TimePickerPage),
+  },
+  {
     path: 'components/avatar',
     title: 'Avatar · Mimi',
     loadComponent: () => import('./components/avatar/avatar-page').then((m) => m.AvatarPage),

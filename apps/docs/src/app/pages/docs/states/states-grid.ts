@@ -26,6 +26,7 @@ import { MimiSlider } from '@/components/ui/slider';
 import { MimiSwitch } from '@/components/ui/switch';
 import { MimiTagsInput } from '@/components/ui/tags-input';
 import { MimiTextarea } from '@/components/ui/textarea';
+import { MimiTimePicker } from '@/components/ui/time-picker';
 import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
 import { MimiTree, type MimiTreeNode } from '@/components/ui/tree';
 import { ForceState, type ForcedState, installForcedCss } from './state-forcer';
@@ -132,6 +133,7 @@ export const ROWS: ControlRow[] = [
     note: 'El foco de las casillas sale del evento focus: aquí no se puede forzar.',
   },
   { id: 'date', name: 'Date Picker', source: 'date-picker', kind: 'button', target: 'button' },
+  { id: 'time', name: 'Time Picker', source: 'time-picker', kind: 'button', target: 'button' },
   { id: 'range', name: 'Date Range', source: 'date-range', kind: 'button', target: 'button' },
   { id: 'color', name: 'Color Picker', source: 'color-picker', kind: 'button', target: 'button' },
   { id: 'upload', name: 'File Upload', source: 'file-upload', kind: 'button', target: 'button' },
@@ -210,6 +212,7 @@ const TREE: MimiTreeNode[] = [
     MimiSwitch,
     MimiTagsInput,
     MimiTextarea,
+    MimiTimePicker,
     MimiToggleGroupImports,
     MimiTree,
   ],

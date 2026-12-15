@@ -44,7 +44,7 @@ export interface SizeComponentRow {
 export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   {
     component:
-      'Button, Input, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Color Picker',
+      'Button, Input, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Time Picker, Color Picker',
     changes:
       'Alto 32 / 40 / 48 px (Textarea, su alto mínimo): quedan alineados al píxel. Button cambia además el relleno y el texto; Input y Password, el texto (13 / 14 / 15 px). Los demás, texto de 13 px en sm y de 14 px en md y lg.',
   },

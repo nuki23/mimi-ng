@@ -466,6 +466,27 @@
         "utils/size"
       ]
     },
+    "time-picker": {
+      "type": "component",
+      "files": [
+        "components/time-picker/time-picker.ts",
+        "components/time-picker/time-picker-texts.ts",
+        "components/time-picker/times.ts",
+        "components/time-picker/index.ts"
+      ],
+      "peerDependencies": {
+        "@angular/forms": "^22.0.0"
+      },
+      "registryDependencies": [
+        "popover",
+        "utils/cn",
+        "utils/control-styles",
+        "utils/field-state",
+        "utils/field-styles",
+        "utils/overlay-config",
+        "utils/size"
+      ]
+    },
     "date-range": {
       "type": "component",
       "files": ["components/date-range/date-range.ts", "components/date-range/index.ts"],

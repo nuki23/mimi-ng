@@ -20,7 +20,7 @@ Prioridad según lo que pidan los usuarios. Sin orden fijo. Revisado en la G2.P:
 
 - [ ] G5.1 Sidebar de dashboard (tanda B).
   - Depende de: G4.2 (Sheet, en móvil), G1.2 (Tooltip, hecha)
-- [ ] G5.2 Time Picker (tanda A).
+- [x] G5.2 Time Picker (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`).
   - Depende de: G1.1 (Popover, hecha)
   - Coherente con Date Picker: el mismo disparador y el mismo panel, el mismo `size`. `FormValueControl`.
 - [x] G5.3 Carousel: **quitada el 14/12/2026** (D14), sin hacer. Hay librerías; se reconsidera después de la 1.0.
