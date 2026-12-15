@@ -105,11 +105,17 @@ describe('MimiButtonGroup (G5.10)', () => {
     expect(group.hasAttribute('aria-orientation')).toBe(false);
   });
 
-  it('sin escala al pulsar ni subida con el ratón (los botones pegados se moverían por separado)', async () => {
+  it('movimiento (M.39): cada botón se hunde al presionar como Button; el presionado, encima', async () => {
     const { q } = await setup();
     const group = q('#group');
-    expect(group.classList).toContain('[--mimi-button-press-scale:1]');
-    expect(group.classList).toContain('[--mimi-button-hover-lift:0px]');
+    // El grupo no apaga la escala ni la subida de los botones (antes las ponía en 1 y 0px).
+    expect(group.className).not.toContain('--mimi-button-press-scale');
+    expect(group.className).not.toContain('--mimi-button-hover-lift');
+    expect(q('#save').classList).toContain(
+      'active:not-aria-busy:scale-[var(--mimi-button-press-scale,var(--mimi-press-scale))]',
+    );
+    // El que se presiona queda por encima de sus vecinos: su halo no queda tapado.
+    expect(group.classList).toContain('[&>:active]:z-10');
   });
 
   it('size: data-size en el grupo, que heredan los botones; el de un botón gana', async () => {

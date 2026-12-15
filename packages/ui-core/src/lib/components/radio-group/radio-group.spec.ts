@@ -286,6 +286,39 @@ describe('MimiRadioGroup (G5.11)', () => {
     expect(item(0).querySelector('[data-slot="indicator"]')!.classList).toContain('order-last');
   });
 
+  it('movimiento (M.39): el punto entra con escala y el círculo se hunde al presionar, como Checkbox', async () => {
+    const { item, update, host } = await setup();
+    const dot = (i: number) => item(i).querySelector<HTMLElement>('[data-slot="dot"]')!;
+    const circle = (i: number) => item(i).querySelector<HTMLElement>('[data-slot="indicator"]')!;
+    // El punto está siempre: sin elegir, en escala 0; al elegir, crece con mimi-transition.
+    expect(dot(1).classList).toContain('mimi-transition');
+    expect(dot(1).classList).toContain('scale-0');
+    await update(() => host.value.set('express'));
+    expect(dot(1).classList).toContain('scale-100');
+    expect(dot(1).classList).not.toContain('scale-0');
+    // Presionar la opción hunde el círculo (--mimi-press-scale-sm) y le crece el halo.
+    const pressed = 'group-active/radio:scale-(--mimi-press-scale-sm)';
+    expect(circle(0).classList).toContain(pressed);
+    expect(circle(0).classList).toContain('group-active/radio:ring-ring-soft');
+    // Ni deshabilitada ni en solo lectura.
+    expect(circle(2).classList).not.toContain(pressed);
+    await update(() => host.locked.set(true));
+    expect(circle(0).classList).not.toContain(pressed);
+  });
+
+  it('movimiento (M.39): la tarjeta se hunde al presionar y pasa a elegida con transición', async () => {
+    const { item, update, host } = await setup();
+    await update(() => host.variant.set('card'));
+    const pressed = 'active:scale-(--mimi-press-scale)';
+    expect(item(0).classList).toContain('mimi-transition');
+    expect(item(0).classList).toContain(pressed);
+    // La marca de la tarjeta también hace entrar su punto.
+    expect(item(0).querySelector('[data-slot="dot"]')!.classList).toContain('scale-0');
+    expect(item(2).classList).not.toContain(pressed);
+    await update(() => host.off.set(true));
+    expect(item(0).classList).not.toContain(pressed);
+  });
+
   it('class del usuario: gana en el grupo y en la opción', async () => {
     const { group, item, update, host } = await setup();
     await update(() => {
