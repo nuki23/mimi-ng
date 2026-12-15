@@ -39,3 +39,30 @@ Rama `auto/componentes-b-2026-12-15`, desde `main` en `1799be1` (la fusión del 
 **Para el CHANGELOG** (componentes de la 0.9.4, sin publicar: no es una ruptura): Button Group y Radio Group se hunden al presionar como Button y Checkbox.
 
 **Archivos:** `button-group.ts` y su prueba, `radio-group.ts` y su prueba, `docs/spec.md`, el plan y este informe.
+
+## 2. M.40 Scroll Area sin las flechas de la barra
+
+**Causa.** Desde Chrome 121, si un elemento tiene `scrollbar-width` o `scrollbar-color`, Chrome ignora `::-webkit-scrollbar` y dibuja la barra estándar, que en Windows trae flechas. La tanda A ponía las dos propiedades estándar en todos los navegadores y `::-webkit-scrollbar` solo bajo `@supports not (scrollbar-color: auto)` (un Safari anterior a la 26.2), así que Chrome nunca lo usaba.
+
+**Cambio** (`scroll-area.ts`, como las barras del lienzo aprobado):
+
+- `::-webkit-scrollbar` **primero**, sin condición: 10 px (`--mimi-scrollbar-size`), `::-webkit-scrollbar-button` con `display: none` (sin flechas), pista y esquina transparentes, y el pulgar redondeado, del color del texto al 18 % (32 % con el ratón encima, variable nueva `--mimi-scrollbar-thumb-hover`), con un borde transparente de 3 px y `background-clip: padding-box`.
+- `scrollbar-width` y `scrollbar-color` (el pulgar al 22 %), **solo** bajo `@supports not selector(::-webkit-scrollbar)`: en la práctica, Firefox. Tailwind lo compila tal cual (`@supports not selector(::-webkit-scrollbar){scrollbar-width:…}`, comprobado en `components.css`).
+- **Safari (comprobado el 15/12/2026 en las fuentes de la spec):** Safari 26.2 tiene `scrollbar-color`, pero también `::-webkit-scrollbar`, así que usa este último, como Chrome y Edge.
+- El color por defecto pasa de `muted-foreground` al 45 % a `foreground` al 18 %, el del lienzo. Componente sin publicar: no es una ruptura.
+- Spec (párrafo de Scroll Area y su tabla de variables), la tabla de tokens del sitio (es y en), el comentario de `MimiScrollAreaTokens` y la frase de cabecera de la página («fina, sin flechas»).
+
+**Pruebas (rojo → verde).**
+
+- `scroll-area.spec.ts` («la barra nativa (M.40)…»): rojo con el código de la tanda A (`expected [ …(15) ] to include '[&::-webkit-scrollbar]:size-[var(--mi…'`); verde, 44 de 44 con `provider.spec.ts`.
+- e2e nuevo `apps/docs/e2e/scrollbars.spec.ts` (Chromium y Firefox, claro y oscuro). Las flechas no se pueden medir sin pantalla (Playwright oculta las barras), así que comprueba lo que las decide. En Chromium: `scrollbar-width` y `scrollbar-color` calculados en `auto` (Chrome usa `::-webkit-scrollbar`) y la regla `::-webkit-scrollbar-button { display: none }` aplicada al elemento. En Firefox: sin `::-webkit-scrollbar` y `scrollbar-color` con el pulgar al 22 %. Rojo con el build anterior (Chromium: `Expected: "auto"`, `Received: "thin"`); verde, 4 de 4.
+- **Hallazgo:** el Firefox sin pantalla de Playwright calcula `scrollbar-width: none` en todos los elementos, también en uno con `thin` en línea; por eso esa propiedad no se comprueba en Firefox.
+- La primera corrida completa falló en `doc-pages.spec.ts` y `scroll-area-page.spec.ts`: la frase de cabecera tenía 26 palabras (máximo 25). Se acortó el texto («…con los colores del tema.»), no la prueba.
+
+**Bundle:** sin cambios en el CSS global ni en el JS inicial (las clases van a `components.css`).
+
+**Pendiente del usuario:** ver la barra en Chrome de Windows (sin flechas). Time Picker tenía también `[scrollbar-width:thin]` en sus columnas: se arregla en la M.41.
+
+**Para el CHANGELOG:** Scroll Area usa `::-webkit-scrollbar` en Chrome, Edge y Safari (sin flechas) y la barra estándar solo en Firefox; variable nueva `--mimi-scrollbar-thumb-hover`.
+
+**Archivos:** `scroll-area.ts` y su prueba, `theme/types.ts`, `apps/docs/e2e/scrollbars.spec.ts`, `component-tokens.ts` y `.en.ts`, la página de Scroll Area (es y en), `docs/spec.md`, el plan y este informe.

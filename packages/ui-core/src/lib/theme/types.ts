@@ -731,12 +731,13 @@ export interface MimiTimePickerTokens {
 
 /**
  * Scroll Area: la barra nativa. Prefijo `scrollbar` (`--mimi-scrollbar-*`). Los colores van en el
- * CSS (`--mimi-scrollbar-thumb`, `-track`; y `-fade` y `-shadow` para las sombras de `edges`).
+ * CSS (`--mimi-scrollbar-thumb`, `-thumb-hover`, `-track`; y `-fade` y `-shadow` para las sombras
+ * de `edges`).
  */
 export interface MimiScrollAreaTokens {
-  /** `scrollbar-width`: `thin` (por defecto), `auto` o `none`. */
+  /** `scrollbar-width` donde no hay `::-webkit-scrollbar` (Firefox): `thin` (por defecto), `auto` o `none`. */
   width?: string;
-  /** Grosor de la barra en un Safari anterior a la 26.2 (`::-webkit-scrollbar`; 10px). */
+  /** Grosor de la barra en Chrome, Edge y Safari (`::-webkit-scrollbar`; 10px; `0` la oculta). */
   size?: string;
 }
 

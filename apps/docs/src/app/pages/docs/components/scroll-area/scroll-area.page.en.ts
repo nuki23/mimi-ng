@@ -3,7 +3,7 @@ import type { SCROLL_AREA_PAGE } from './scroll-area.page';
 
 /** La página de Scroll Area en inglés: solo los textos, con la forma de `scroll-area.page.ts`. */
 export const SCROLL_AREA_PAGE_EN: Translation<typeof SCROLL_AREA_PAGE> = {
-  lead: 'A scrolling area with the browser’s native scrollbar styled like Mimi: thin, with the theme colors and no JavaScript.',
+  lead: 'A scrolling area with the browser’s native scrollbar styled like Mimi: thin, without arrows, with the theme colors.',
   demo: {
     sentence: 'A list of versions taller than its box, with its thin scrollbar.',
   },

@@ -2480,14 +2480,21 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       name: '--mimi-scrollbar-width',
       default: 'thin',
       preset: true,
-      description: 'El grosor de la barra: `thin`, `auto` o `none`.',
+      description: 'En Firefox, el grosor de la barra: `thin`, `auto` o `none`.',
     },
     {
       name: '--mimi-scrollbar-thumb',
-      default: 'muted-foreground al 45 %',
-      inherits: '--mimi-muted-foreground',
+      default: 'foreground al 18 %',
+      inherits: '--mimi-foreground',
       preset: false,
       description: 'El pulgar de la barra.',
+    },
+    {
+      name: '--mimi-scrollbar-thumb-hover',
+      default: 'foreground al 32 %',
+      inherits: '--mimi-foreground',
+      preset: false,
+      description: 'El pulgar con el ratón encima (Chrome, Edge y Safari).',
     },
     {
       name: '--mimi-scrollbar-track',
@@ -2499,7 +2506,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       name: '--mimi-scrollbar-size',
       default: '10px',
       preset: true,
-      description: 'Grosor de la barra en un Safari anterior a la 26.2.',
+      description: 'El grosor de la barra en Chrome, Edge y Safari (`0` la oculta).',
     },
     {
       name: '--mimi-scrollbar-fade',

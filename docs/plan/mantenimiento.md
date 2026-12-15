@@ -58,7 +58,7 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
   - Button Group: cada botón, igual que Button (la escala al presionar y la subida del tema). Radio Group: en la lista, el punto entra como el indicador de Checkbox y el círculo se hunde al presionar; en las tarjetas, hover, presión y paso a elegida con transición. Con los tokens que ya existen (`mimi-transition`, `--mimi-press-scale`, `--mimi-press-scale-sm`) y `prefers-reduced-motion`.
   - Criterios de hecho: pruebas que fallen antes; capturas antes y después (`C:\t\capturas\2026-12-15\componentes-b\`).
   - v0.9.4 · S · Depende de: G5.10, G5.11 · Bloquea: —
-- [~] M.40 Scroll Area sin las flechas de la barra en Chrome de Windows (comprobado por el usuario el 14/12/2026; rama `auto/componentes-b-2026-12-15`). Diseño: «Las barras del lienzo».
+- [x] M.40 Scroll Area sin las flechas de la barra en Chrome de Windows (comprobado por el usuario el 14/12/2026; **hecha el 15/12/2026**, rama `auto/componentes-b-2026-12-15`, informe `docs/auto/componentes-b-2026-12-15.md`; pendiente de comprobación manual en Chrome de Windows). Diseño: «Las barras del lienzo».
   - `::-webkit-scrollbar` primero (fina, sin botones, pulgar redondeado); `scrollbar-width` y `scrollbar-color` solo dentro de `@supports not selector(::-webkit-scrollbar)`.
   - Criterios de hecho: una prueba que falle antes; Playwright en Chromium comprueba que no hay botones.
   - v0.9.4 · S · Depende de: G5.12 · Bloquea: —
