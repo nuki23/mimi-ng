@@ -55,6 +55,7 @@ const COMPONENT_CHANGES_EN: Readonly<Record<string, string>> = {
     'Circle 28 / 32 / 40 px, number 12 / 13 / 15 px, title 12.5 / 13 / 15 px and text below 11 / 11.5 / 13 px.',
   Empty:
     'Padding 24 / 32 / 48 px, icon circle 36 / 44 / 52 px, title 15 / 16 / 18 px and text 13 / 14 / 15 px.',
+  'Radio Group': 'Circle 14 / 16 / 20 px (the Checkbox one) and text 13 / 14 / 15 px.',
 };
 
 /** Tamaños en inglés (1.0-22): solo los textos, con la forma de `sizes.es.ts`. */

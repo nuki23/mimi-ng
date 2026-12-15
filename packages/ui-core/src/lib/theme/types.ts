@@ -699,6 +699,21 @@ export interface MimiComponentTokens {
   accordion?: MimiAccordionTokens;
   stepper?: MimiStepperTokens;
   empty?: MimiEmptyTokens;
+  radioGroup?: MimiRadioGroupTokens;
+}
+
+/**
+ * Radio Group. Los colores (el círculo, el elegido, las tarjetas) van en el CSS
+ * (`--mimi-radio-group-border`, `-checked`, `-dot`, `-card-bg`, `-card-border`). El círculo toma
+ * el tamaño de la casilla de Checkbox en cada tamaño.
+ */
+export interface MimiRadioGroupTokens {
+  /** Separación entre opciones (0.75rem). */
+  gap?: string;
+  /** Radio de las tarjetas (el de las tarjetas, `--mimi-radius-card`). */
+  cardRadius?: string;
+  /** Relleno de las tarjetas (1rem). */
+  cardPadding?: string;
 }
 
 /**

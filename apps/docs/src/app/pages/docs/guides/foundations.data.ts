@@ -39,6 +39,7 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   toast: ['cdk'],
   toolbar: ['cdk'],
   'toggle-group': ['forms', 'cdk'],
+  'radio-group': ['forms', 'cdk'],
   select: ['forms', 'cdk', 'aria'],
   combobox: ['forms', 'cdk', 'aria'],
   command: ['cdk', 'aria'],

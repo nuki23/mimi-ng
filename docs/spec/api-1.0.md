@@ -174,6 +174,21 @@ Agregado en la 0.9.4 (G5.10, D14), después de congelar la API: es una adición,
 - **Exports** (`index.ts`): `MimiCheckbox`.
 - Fuera del índice (✔C8, en `checkbox.ts`): MIMI_CHECKBOX_BOX_STYLES.
 
+### radio-group
+
+Agregado en la 0.9.4 (G5.11, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza                       | Selector                      | Entradas                                                                                                                                                            | Salidas |
+| --------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `MimiRadioGroup`            | `mimi-radio-group`            | `size`, `[(value)]`, `variant`, `orientation`, comunes: disabled, readonly, invalid, touched, dirty, required, aria-label, aria-labelledby, aria-describedby, class | `touch` |
+| `MimiRadioGroupItem`        | `mimi-radio-group-item`       | `value`, comunes: disabled, aria-label, class                                                                                                                       | —       |
+| `MimiRadioGroupIcon`        | `[mimiRadioGroupIcon]`        | comunes: class                                                                                                                                                      | —       |
+| `MimiRadioGroupDescription` | `[mimiRadioGroupDescription]` | comunes: class                                                                                                                                                      | —       |
+
+- Sin texto propio.
+- **Variables propias** (`--mimi-…`): radio-group-border, radio-group-card-bg, radio-group-card-border, radio-group-card-padding, radio-group-card-radius, radio-group-checked, radio-group-dot, radio-group-gap.
+- **Exports** (`index.ts`): `MimiRadioGroup`, `MimiRadioGroupDescription`, `MimiRadioGroupIcon`, `MimiRadioGroupImports`, `MimiRadioGroupItem`, `MimiRadioGroupOrientation`, `MimiRadioGroupVariant`.
+
 ### chip
 
 | Pieza      | Selector    | Entradas                                              | Salidas  |
@@ -663,4 +678,4 @@ Agregado en la 0.9.4 (G5.9, D14), después de congelar la API: es una adición, 
 
 ### theme
 
-- **Exports** (`index.ts`): `MIMI_THEME`, `MIMI_THEME_NEUTRAL`, `MIMI_THEME_STYLE_ID`, `MimiAccordionTokens`, `MimiAvatarTokens`, `MimiBadgeTokens`, `MimiButtonTokens`, `MimiCardTokens`, `MimiCheckboxTokens`, `MimiChipTokens`, `MimiColorPickerTokens`, `MimiColorTokens`, `MimiComboboxTokens`, `MimiCommandTokens`, `MimiComponentTokens`, `MimiConfirmTokens`, `MimiControlSizeTokens`, `MimiControlTokens`, `MimiDateTokens`, `MimiDialogTokens`, `MimiEffectTokens`, `MimiEmptyTokens`, `MimiFieldTokens`, `MimiFileUploadTokens`, `MimiFontTokens`, `MimiInputMaskTokens`, `MimiInputOtpTokens`, `MimiInputTokens`, `MimiLoadingTokens`, `MimiMenuTokens`, `MimiMotionTokens`, `MimiNumberInputTokens`, `MimiPaginationTokens`, `MimiPasswordTokens`, `MimiPopoverTokens`, `MimiProgressTokens`, `MimiRadiusTokens`, `MimiSelectTokens`, `MimiSeparatorTokens`, `MimiShadowTokens`, `MimiSharedTokens`, `MimiSheetTokens`, `MimiSkeletonTokens`, `MimiSliderTokens`, `MimiSortableTokens`, `MimiStepperTokens`, `MimiSwitchTokens`, `MimiTableTokens`, `MimiTabsTokens`, `MimiTagsInputTokens`, `MimiTextareaTokens`, `MimiThemePreset`, `MimiToastTokens`, `MimiToggleGroupTokens`, `MimiToolbarTokens`, `MimiTooltipTokens`, `MimiTreeTokens`, `applyMimiTheme`, `mimiThemeToCss`, `provideMimiTheme`.
+- **Exports** (`index.ts`): `MIMI_THEME`, `MIMI_THEME_NEUTRAL`, `MIMI_THEME_STYLE_ID`, `MimiAccordionTokens`, `MimiAvatarTokens`, `MimiBadgeTokens`, `MimiButtonTokens`, `MimiCardTokens`, `MimiCheckboxTokens`, `MimiChipTokens`, `MimiColorPickerTokens`, `MimiColorTokens`, `MimiComboboxTokens`, `MimiCommandTokens`, `MimiComponentTokens`, `MimiConfirmTokens`, `MimiControlSizeTokens`, `MimiControlTokens`, `MimiDateTokens`, `MimiDialogTokens`, `MimiEffectTokens`, `MimiEmptyTokens`, `MimiFieldTokens`, `MimiFileUploadTokens`, `MimiFontTokens`, `MimiInputMaskTokens`, `MimiInputOtpTokens`, `MimiInputTokens`, `MimiLoadingTokens`, `MimiMenuTokens`, `MimiMotionTokens`, `MimiNumberInputTokens`, `MimiPaginationTokens`, `MimiPasswordTokens`, `MimiPopoverTokens`, `MimiProgressTokens`, `MimiRadioGroupTokens`, `MimiRadiusTokens`, `MimiSelectTokens`, `MimiSeparatorTokens`, `MimiShadowTokens`, `MimiSharedTokens`, `MimiSheetTokens`, `MimiSkeletonTokens`, `MimiSliderTokens`, `MimiSortableTokens`, `MimiStepperTokens`, `MimiSwitchTokens`, `MimiTableTokens`, `MimiTabsTokens`, `MimiTagsInputTokens`, `MimiTextareaTokens`, `MimiThemePreset`, `MimiToastTokens`, `MimiToggleGroupTokens`, `MimiToolbarTokens`, `MimiTooltipTokens`, `MimiTreeTokens`, `applyMimiTheme`, `mimiThemeToCss`, `provideMimiTheme`.

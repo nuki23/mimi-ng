@@ -40,7 +40,7 @@ Prioridad según lo que pidan los usuarios. Sin orden fijo. Revisado en la G2.P:
   - Junta Buttons de Mimi en una fila o una columna (`orientation`), con los bordes y las esquinas pegados, `role="group"` y su nombre.
   - Funciona con el disparador de un Dropdown Menu al lado (el botón con flecha).
   - La página explica la diferencia con Toggle Group (acciones frente a elegir).
-- [ ] G5.11 Radio Group (tanda A). `mimi-radio-group` y sus ítems.
+- [x] G5.11 Radio Group (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`). `mimi-radio-group` y sus ítems.
   - El patrón Radio Group de la APG: una sola parada de Tab; las flechas mueven y eligen.
   - Dos variantes: `list` (círculo, etiqueta y descripción opcional) y `card` (cada opción es una tarjeta seleccionable con ícono, título y texto; la elegida con borde primary y su marca).
   - Orientación vertical y horizontal; deshabilitado por grupo y por ítem; error con `data-invalid`. `FormValueControl`.

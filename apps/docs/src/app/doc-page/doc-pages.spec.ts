@@ -89,6 +89,8 @@ import { SKELETON_PAGE } from '../pages/docs/components/skeleton/skeleton.page';
 import { SkeletonPage } from '../pages/docs/components/skeleton/skeleton-page';
 import { BUTTON_GROUP_PAGE } from '../pages/docs/components/button-group/button-group.page';
 import { ButtonGroupPage } from '../pages/docs/components/button-group/button-group-page';
+import { RADIO_GROUP_PAGE } from '../pages/docs/components/radio-group/radio-group.page';
+import { RadioGroupPage } from '../pages/docs/components/radio-group/radio-group-page';
 import { EMPTY_PAGE } from '../pages/docs/components/empty/empty.page';
 import { EmptyPage } from '../pages/docs/components/empty/empty-page';
 import { PROGRESS_PAGE } from '../pages/docs/components/progress/progress.page';
@@ -129,6 +131,7 @@ const PAGES: Record<string, { page: DocPage; component: Type<unknown> }> = {
   skeleton: { page: SKELETON_PAGE, component: SkeletonPage },
   empty: { page: EMPTY_PAGE, component: EmptyPage },
   'button-group': { page: BUTTON_GROUP_PAGE, component: ButtonGroupPage },
+  'radio-group': { page: RADIO_GROUP_PAGE, component: RadioGroupPage },
   separator: { page: SEPARATOR_PAGE, component: SeparatorPage },
   card: { page: CARD_PAGE, component: CardPage },
   avatar: { page: AVATAR_PAGE, component: AvatarPage },

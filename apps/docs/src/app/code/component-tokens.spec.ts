@@ -59,6 +59,7 @@ const FOLDER: Record<TokenComponent, string | readonly string[]> = {
   accordion: 'accordion',
   stepper: 'stepper',
   empty: 'empty',
+  radioGroup: 'radio-group',
 };
 
 /**

@@ -58,7 +58,8 @@ export type TokenComponent =
   | 'sheet'
   | 'accordion'
   | 'stepper'
-  | 'empty';
+  | 'empty'
+  | 'radioGroup';
 
 /**
  * Prefijo de cada componente, el mismo que COMPONENT_PREFIX de ui-core (desde P5, el nombre
@@ -108,6 +109,7 @@ export const TOKEN_PREFIX: Record<TokenComponent, string> = {
   accordion: 'accordion',
   stepper: 'stepper',
   empty: 'empty',
+  radioGroup: 'radio-group',
 };
 
 export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
@@ -2409,6 +2411,62 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       inherits: '--mimi-muted-foreground',
       preset: false,
       description: 'Color del ícono.',
+    },
+  ],
+  radioGroup: [
+    {
+      name: '--mimi-radio-group-gap',
+      default: '0.75rem',
+      preset: true,
+      description: 'Separación entre opciones.',
+    },
+    {
+      name: '--mimi-radio-group-border',
+      default: 'input',
+      inherits: '--mimi-input',
+      preset: false,
+      description: 'Borde del círculo sin elegir.',
+    },
+    {
+      name: '--mimi-radio-group-checked',
+      default: 'primary',
+      inherits: '--mimi-primary',
+      preset: false,
+      description: 'El círculo elegido, el borde de la tarjeta elegida y su ícono.',
+    },
+    {
+      name: '--mimi-radio-group-dot',
+      default: 'primary-foreground',
+      inherits: '--mimi-primary-foreground',
+      preset: false,
+      description: 'El punto del círculo elegido.',
+    },
+    {
+      name: '--mimi-radio-group-card-bg',
+      default: 'card',
+      inherits: '--mimi-card',
+      preset: false,
+      description: 'Fondo de las tarjetas.',
+    },
+    {
+      name: '--mimi-radio-group-card-border',
+      default: 'border',
+      inherits: '--mimi-border',
+      preset: false,
+      description: 'Borde de las tarjetas sin elegir.',
+    },
+    {
+      name: '--mimi-radio-group-card-radius',
+      default: 'radius-card',
+      inherits: '--mimi-radius-card',
+      preset: true,
+      description: 'Radio de las tarjetas.',
+    },
+    {
+      name: '--mimi-radio-group-card-padding',
+      default: '1rem',
+      preset: true,
+      description: 'Relleno de las tarjetas.',
     },
   ],
 };

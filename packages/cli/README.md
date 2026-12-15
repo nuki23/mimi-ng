@@ -188,6 +188,7 @@ export class App {}
 - **Password**: `ng g mimi password` · [documentación](https://ng.mimiworks.dev/docs/components/password)
 - **Popover**: `ng g mimi popover` · [documentación](https://ng.mimiworks.dev/docs/components/popover)
 - **Progress**: `ng g mimi progress` · [documentación](https://ng.mimiworks.dev/docs/components/progress)
+- **Radio Group**: `ng g mimi radio-group` · [documentación](https://ng.mimiworks.dev/docs/components/radio-group)
 - **Select**: `ng g mimi select` · [documentación](https://ng.mimiworks.dev/docs/components/select)
 - **Separator**: `ng g mimi separator` · [documentación](https://ng.mimiworks.dev/docs/components/separator)
 - **Sheet**: `ng g mimi sheet` · [documentación](https://ng.mimiworks.dev/docs/components/sheet)

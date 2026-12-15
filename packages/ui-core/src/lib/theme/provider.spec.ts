@@ -616,6 +616,15 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
     expect(css).toContain('--mimi-empty-radius: 4px;');
   });
 
+  it('radioGroup (G5.11): el preset genera --mimi-radio-group-*', () => {
+    const css = mimiThemeToCss({
+      components: { radioGroup: { gap: '1rem', cardRadius: '4px', cardPadding: '1.5rem' } },
+    });
+    expect(css).toContain('--mimi-radio-group-gap: 1rem;');
+    expect(css).toContain('--mimi-radio-group-card-radius: 4px;');
+    expect(css).toContain('--mimi-radio-group-card-padding: 1.5rem;');
+  });
+
   it('los nombres de la 0.1.0 ya no están en el tipo del preset (M.28, 0.8.0)', () => {
     const removed = {
       // @ts-expect-error radii.badge se quitó: components.badge.radius.

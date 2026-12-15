@@ -304,6 +304,17 @@ export const FORMS_SPECS: Record<string, FormsSpec> = {
       '<mimi-toggle-group aria-label="Periodo" {{attrs}}>\n    <button mimiToggleGroupItem="dia">Día</button>\n    <button mimiToggleGroupItem="mes">Mes</button>\n  </mimi-toggle-group>',
     message: 'Elige un periodo.',
   },
+  'radio-group': {
+    label: 'Envío',
+    field: 'shipping',
+    init: 'null',
+    type: 'string | null',
+    imports: ['MimiRadioGroup', 'MimiRadioGroupItem'],
+    path: 'radio-group',
+    markup:
+      '<mimi-radio-group {{attrs}}>\n    <mimi-radio-group-item value="standard">Estándar</mimi-radio-group-item>\n    <mimi-radio-group-item value="express">Exprés</mimi-radio-group-item>\n  </mimi-radio-group>',
+    message: 'Elige un envío.',
+  },
   slider: {
     label: 'Volumen',
     field: 'volume',

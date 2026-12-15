@@ -33,6 +33,7 @@ export const INTRODUCTION_COMPONENTS: readonly { id: string; name: string; page:
   { id: 'password', name: 'Password', page: true },
   { id: 'popover', name: 'Popover', page: true },
   { id: 'progress', name: 'Progress', page: true },
+  { id: 'radio-group', name: 'Radio Group', page: true },
   { id: 'select', name: 'Select', page: true },
   { id: 'separator', name: 'Separator', page: true },
   { id: 'sheet', name: 'Sheet', page: true },

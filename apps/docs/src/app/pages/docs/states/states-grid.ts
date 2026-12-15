@@ -20,6 +20,7 @@ import { MimiInputMask } from '@/components/ui/input-mask';
 import { MimiInputOtp } from '@/components/ui/input-otp';
 import { MimiNumberInput } from '@/components/ui/number-input';
 import { MimiPassword } from '@/components/ui/password';
+import { MimiRadioGroupImports } from '@/components/ui/radio-group';
 import { MimiSelectImports } from '@/components/ui/select';
 import { MimiSlider } from '@/components/ui/slider';
 import { MimiSwitch } from '@/components/ui/switch';
@@ -158,6 +159,13 @@ export const ROWS: ControlRow[] = [
   },
   { id: 'toggle', name: 'Toggle Group', source: 'toggle-group', kind: 'button', target: 'button' },
   {
+    id: 'radio',
+    name: 'Radio Group',
+    source: 'radio-group',
+    kind: 'button',
+    target: '[role="radio"]:not([aria-checked="true"])',
+  },
+  {
     id: 'tree',
     name: 'Tree',
     source: 'tree',
@@ -197,6 +205,7 @@ const TREE: MimiTreeNode[] = [
     MimiNumberInput,
     MimiPassword,
     MimiSelectImports,
+    MimiRadioGroupImports,
     MimiSlider,
     MimiSwitch,
     MimiTagsInput,

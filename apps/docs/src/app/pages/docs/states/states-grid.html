@@ -245,6 +245,20 @@ Hola</textarea>
                       <button mimiToggleGroupItem="table">Tabla</button>
                     </mimi-toggle-group>
                   }
+                  @case ('radio') {
+                    <mimi-radio-group
+                      aria-label="Envío"
+                      orientation="horizontal"
+                      value="standard"
+                      [disabled]="d"
+                      [readonly]="r"
+                      [invalid]="e"
+                      [touched]="e"
+                    >
+                      <mimi-radio-group-item value="standard">Normal</mimi-radio-group-item>
+                      <mimi-radio-group-item value="express">Exprés</mimi-radio-group-item>
+                    </mimi-radio-group>
+                  }
                   @case ('tree') {
                     @if (r || e) {
                       <span class="text-xs text-muted-foreground">{{ tx.na }}</span>

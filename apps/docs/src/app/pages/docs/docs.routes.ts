@@ -299,6 +299,12 @@ export const DOCS_ROUTES: Routes = [
       import('./components/button-group/button-group-page').then((m) => m.ButtonGroupPage),
   },
   {
+    path: 'components/radio-group',
+    title: 'Radio Group · Mimi',
+    loadComponent: () =>
+      import('./components/radio-group/radio-group-page').then((m) => m.RadioGroupPage),
+  },
+  {
     path: 'components/avatar',
     title: 'Avatar · Mimi',
     loadComponent: () => import('./components/avatar/avatar-page').then((m) => m.AvatarPage),

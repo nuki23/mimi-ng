@@ -140,6 +140,10 @@
             "label": "progress"
           },
           {
+            "value": "radio-group",
+            "label": "radio-group"
+          },
+          {
             "value": "select",
             "label": "select"
           },

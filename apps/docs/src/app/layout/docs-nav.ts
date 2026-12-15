@@ -94,6 +94,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       component('Select', 'select'),
       component('Combobox', 'combobox'),
       component('Checkbox', 'checkbox'),
+      component('Radio Group', 'radio-group'),
       component('Switch', 'switch'),
       component('Slider', 'slider'),
       component('Date Picker', 'date-picker'),

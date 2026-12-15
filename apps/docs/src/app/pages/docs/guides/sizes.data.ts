@@ -150,6 +150,10 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
     changes:
       'Relleno 24 / 32 / 48 px, círculo del ícono 36 / 44 / 52 px, título 15 / 16 / 18 px y texto 13 / 14 / 15 px.',
   },
+  {
+    component: 'Radio Group',
+    changes: 'Círculo 14 / 16 / 20 px (el de Checkbox) y texto 13 / 14 / 15 px.',
+  },
 ];
 
 /** Cómo se pide un tamaño (los tres modos). */

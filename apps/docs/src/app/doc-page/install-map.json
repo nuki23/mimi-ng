@@ -172,6 +172,11 @@
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "progress": { "items": ["utils/size"], "packages": [], "css": [] },
+  "radio-group": {
+    "items": ["utils/field-state", "utils/size"],
+    "packages": ["@angular/cdk", "@angular/forms"],
+    "css": []
+  },
   "select": {
     "items": [
       "option-list",
