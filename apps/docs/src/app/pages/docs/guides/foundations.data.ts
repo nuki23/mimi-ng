@@ -20,6 +20,7 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   separator: [],
   skeleton: [],
   empty: [],
+  timeline: [],
   input: ['forms'],
   textarea: ['forms'],
   switch: ['forms'],
@@ -151,6 +152,12 @@ export const FOUNDATION_TEXTS = [
     provider: 'provideMimiRatingText',
     spanish: 'MIMI_RATING_TEXT_ES',
     file: 'rating/rating-texts',
+  },
+  {
+    component: 'Timeline',
+    provider: 'provideMimiTimelineText',
+    spanish: 'MIMI_TIMELINE_TEXT_ES',
+    file: 'timeline/timeline-texts',
   },
   {
     component: 'Color Picker',
@@ -337,7 +344,7 @@ export class FoundationData {
     {
       packages: 'Solo Angular y Tailwind',
       components:
-        'Avatar, Badge, Button, Button Group, Card, Empty, Scroll Area, Separator y Skeleton',
+        'Avatar, Badge, Button, Button Group, Card, Empty, Scroll Area, Separator, Skeleton y Timeline',
     },
     {
       packages: '@angular/forms (ya está en tu proyecto)',

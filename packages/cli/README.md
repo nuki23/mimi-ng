@@ -204,6 +204,7 @@ export class App {}
 - **Tags Input**: `ng g mimi tags-input` · [documentación](https://ng.mimiworks.dev/docs/components/tags-input)
 - **Textarea**: `ng g mimi textarea` · [documentación](https://ng.mimiworks.dev/docs/components/input)
 - **Time Picker**: `ng g mimi time-picker` · [documentación](https://ng.mimiworks.dev/docs/components/time-picker)
+- **Timeline**: `ng g mimi timeline` · [documentación](https://ng.mimiworks.dev/docs/components/timeline)
 - **Toast**: `ng g mimi toast` · [documentación](https://ng.mimiworks.dev/docs/components/toast)
 - **Toggle Group**: `ng g mimi toggle-group` · [documentación](https://ng.mimiworks.dev/docs/components/toggle-group)
 - **Toolbar**: `ng g mimi toolbar` · [documentación](https://ng.mimiworks.dev/docs/components/toolbar)

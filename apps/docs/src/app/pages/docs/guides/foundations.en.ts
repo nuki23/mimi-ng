@@ -205,7 +205,7 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
             rows: [
               [
                 'Only Angular and Tailwind',
-                'Avatar, Badge, Button, Button Group, Card, Empty, Scroll Area, Separator and Skeleton',
+                'Avatar, Badge, Button, Button Group, Card, Empty, Scroll Area, Separator, Skeleton and Timeline',
               ],
               [
                 '@angular/forms (already in your project)',

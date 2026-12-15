@@ -204,6 +204,10 @@
             "label": "time-picker"
           },
           {
+            "value": "timeline",
+            "label": "timeline"
+          },
+          {
             "value": "toast",
             "label": "toast"
           },

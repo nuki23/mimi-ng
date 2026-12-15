@@ -62,7 +62,8 @@ export type TokenComponent =
   | 'radioGroup'
   | 'scrollArea'
   | 'timePicker'
-  | 'rating';
+  | 'rating'
+  | 'timeline';
 
 /**
  * Prefijo de cada componente, el mismo que COMPONENT_PREFIX de ui-core (desde P5, el nombre
@@ -116,6 +117,7 @@ export const TOKEN_PREFIX: Record<TokenComponent, string> = {
   scrollArea: 'scrollbar',
   timePicker: 'time-picker',
   rating: 'rating',
+  timeline: 'timeline',
 };
 
 export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
@@ -2616,6 +2618,73 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       inherits: '--mimi-muted-foreground',
       preset: false,
       description: 'Borde de las estrellas vacías.',
+    },
+  ],
+  timeline: [
+    {
+      name: '--mimi-timeline-marker',
+      default: '1.75rem',
+      preset: true,
+      description: 'Diámetro del punto de un paso, o de tu marca.',
+    },
+    {
+      name: '--mimi-timeline-dot',
+      default: '0.75rem',
+      preset: true,
+      description: 'Diámetro del punto pequeño de un evento de actividad.',
+    },
+    {
+      name: '--mimi-timeline-line',
+      default: '2px',
+      preset: true,
+      description: 'Grosor de la línea que une los eventos.',
+    },
+    {
+      name: '--mimi-timeline-gap',
+      default: '1.25rem',
+      preset: true,
+      description: 'Espacio debajo de cada evento.',
+    },
+    {
+      name: '--mimi-timeline-halo',
+      default: '4px',
+      preset: true,
+      description: 'Grosor del halo del paso actual.',
+    },
+    {
+      name: '--mimi-timeline-done',
+      default: 'primary',
+      inherits: '--mimi-primary',
+      preset: false,
+      description: 'Punto de un paso hecho, borde del actual y línea tras un paso hecho.',
+    },
+    {
+      name: '--mimi-timeline-done-foreground',
+      default: 'primary-foreground',
+      inherits: '--mimi-primary-foreground',
+      preset: false,
+      description: 'El check de un paso hecho.',
+    },
+    {
+      name: '--mimi-timeline-halo-color',
+      default: 'ring-soft',
+      inherits: '--mimi-ring-soft',
+      preset: false,
+      description: 'Color del halo del paso actual.',
+    },
+    {
+      name: '--mimi-timeline-upcoming',
+      default: 'input',
+      inherits: '--mimi-input',
+      preset: false,
+      description: 'Borde del punto de un paso por venir.',
+    },
+    {
+      name: '--mimi-timeline-line-color',
+      default: 'input',
+      inherits: '--mimi-input',
+      preset: false,
+      description: 'La línea, salvo después de un paso hecho.',
     },
   ],
 };

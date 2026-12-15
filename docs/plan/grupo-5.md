@@ -32,7 +32,7 @@ Prioridad según lo que pidan los usuarios. Sin orden fijo. Revisado en la G2.P:
   - Depende de: G1.6 (Dialog, hecha)
   - Diseño: [`docs/diseno/componentes-nuevos.md`](../diseno/componentes-nuevos.md), «Image Preview» (aprobado por el usuario el 14/12/2026).
   - Galería de miniaturas y visor con anterior / siguiente, contador, Esc para cerrar, foco atrapado y devuelto, flechas del teclado y fondo con `--mimi-overlay-blur`; las animaciones de Dialog. Sin dependencias nuevas.
-- [~] G5.5 Timeline (tanda B, rama `auto/componentes-b-2026-12-15`).
+- [x] G5.5 Timeline (tanda B, rama `auto/componentes-b-2026-12-15`; **hecha el 15/12/2026**, informe `docs/auto/componentes-b-2026-12-15.md`; decidido por defecto (15/12/2026), pendiente de revisión del usuario: `border-strong` del diseño → `--mimi-input`, su fila en `docs/auto/decisiones-por-defecto.md`).
   - Diseño: [`docs/diseno/componentes-nuevos.md`](../diseno/componentes-nuevos.md), «Timeline» (aprobado por el usuario el 14/12/2026).
   - Los dos usos del diseño: seguimiento de un pedido (hecho, actual y por venir, con fecha) y actividad (avatar o ícono, texto y hora). Lista semántica (`ol` / `li`).
 - [ ] G5.6 Resizable · **después de la 1.0** (D14).

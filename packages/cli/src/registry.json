@@ -718,6 +718,15 @@
       "files": ["components/empty/empty.ts", "components/empty/index.ts"],
       "registryDependencies": ["utils/cn", "utils/size"]
     },
+    "timeline": {
+      "type": "component",
+      "files": [
+        "components/timeline/timeline.ts",
+        "components/timeline/timeline-texts.ts",
+        "components/timeline/index.ts"
+      ],
+      "registryDependencies": ["utils/cn"]
+    },
     "switch": {
       "type": "component",
       "files": ["components/switch/switch.ts", "components/switch/index.ts"],

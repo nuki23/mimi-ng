@@ -49,6 +49,7 @@ export const INTRODUCTION_COMPONENTS: readonly { id: string; name: string; page:
   { id: 'tags-input', name: 'Tags Input', page: true },
   { id: 'textarea', name: 'Textarea', page: true },
   { id: 'time-picker', name: 'Time Picker', page: true },
+  { id: 'timeline', name: 'Timeline', page: true },
   { id: 'toast', name: 'Toast', page: true },
   { id: 'toggle-group', name: 'Toggle Group', page: true },
   { id: 'toolbar', name: 'Toolbar', page: true },

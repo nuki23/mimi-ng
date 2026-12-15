@@ -240,6 +240,7 @@
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
+  "timeline": { "items": [], "packages": [], "css": [] },
   "toast": {
     "items": ["button", "utils/overlay", "utils/size"],
     "packages": ["@angular/cdk"],

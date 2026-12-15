@@ -327,6 +327,11 @@ export const DOCS_ROUTES: Routes = [
     loadComponent: () => import('./components/rating/rating-page').then((m) => m.RatingPage),
   },
   {
+    path: 'components/timeline',
+    title: 'Timeline · Mimi',
+    loadComponent: () => import('./components/timeline/timeline-page').then((m) => m.TimelinePage),
+  },
+  {
     path: 'components/avatar',
     title: 'Avatar · Mimi',
     loadComponent: () => import('./components/avatar/avatar-page').then((m) => m.AvatarPage),

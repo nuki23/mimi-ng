@@ -120,3 +120,34 @@ Rama `auto/componentes-b-2026-12-15`, desde `main` en `1799be1` (la fusión del 
 **Para el CHANGELOG:** solo el sitio (la guía «Formularios» gana el ejemplo «Fechas»).
 
 **Archivos:** los dos ejemplos nuevos, `forms.es.ts`, `forms.en.ts`, `forms-examples.spec.ts`, `guide-pages.spec.ts`, el plan y este informe.
+
+## 5. G5.5 Timeline
+
+**Plan breve:** las piezas como directivas sobre la lista del usuario (`ol`/`ul` y `li`, como Card y Empty), el ítem como componente con selector de atributo para pintar la marca y la línea; los dos usos del diseño (seguimiento con `status` y actividad con `mimiTimelineMarker`); textos solo para lectores de pantalla; sin tamaños ni foco propios.
+
+**Qué hay:**
+
+- `components/timeline/`: `timeline.ts` (`MimiTimeline`, `MimiTimelineItem`, `MimiTimelineMarker`, `MimiTimelineHeader`, `MimiTimelineTitle`, `MimiTimelineTime`, `MimiTimelineDescription`, `MimiTimelineImports`, tipo `MimiTimelineStatus`), `timeline-texts.ts` (`MIMI_TIMELINE_TEXT`, `_EN`, `_ES`, `provideMimiTimelineText`) e `index.ts`.
+- **Aspecto (del diseño):** punto de 28 px; hecho, relleno `primary` con el check de Lucide; actual, borde `primary`, fondo `card`, punto interior y halo de 4 px `ring-soft`; por venir, borde `input` y título apagado. Línea de 2 px, `primary` tras un paso hecho. Actividad: avatar o ícono de 28 px, o un punto de 12 px. Título 14 px semibold, hora monoespaciada 12 px, texto 13 px.
+- **Accesibilidad:** lista de verdad con su `aria-label`; el actual con `aria-current="step"`; cada paso dice su estado en texto oculto antes del contenido; la marca y la línea son `aria-hidden`; sin foco ni teclado propios.
+- **Movimiento:** al cambiar de estado, el punto y la línea pasan con `mimi-transition` (el ejemplo «Un paso que avanza» lo muestra).
+- **Tokens:** diez `--mimi-timeline-*`, todos con respaldo a tokens existentes; **nada nuevo en `theme-base.css`**. En el preset, `components.timeline` (`marker`, `dot`, `line`, `gap`, `halo`).
+- **Página** (es y en): demo (seguimiento de un pedido), «Actividad» (variantes), «Un paso que avanza» (estados) y «Otro color» (a medida), con textos en español en las demos (`provideMimiTimelineText(MIMI_TIMELINE_TEXT_ES)`, como Rating). Menú (Estructura), rutas, Introducción, Fundamentos (paquetes y textos), `llms` y `.md`, `install-map.json`, tabla de tokens (es y en).
+- **CLI:** ítem `timeline` en `registry.json` (`utils/cn`), en `ui/schema.json` y en `packages/cli/README.md`.
+- **Spec:** fila de componentes, párrafo de aspecto, fila de archivos y tabla de tokens; `docs/spec/api-1.0.md`, sección `timeline`.
+
+**Decidido por defecto (15/12/2026), pendiente de revisión del usuario:** el diseño pide `border-strong` para el paso por venir y la línea, y ese token no existe: se usa `--mimi-input` (sin token nuevo, para no sumar al CSS global). Fila en `docs/auto/decisiones-por-defecto.md`.
+
+**Pruebas:**
+
+- `timeline.spec.ts`: rojo antes del componente (`Could not resolve "./timeline"`); verde, 9 de 9 (lista y nombre, `aria-current`, textos y su cambio, marcas decorativas, puntos y línea por estado, avance de un paso, actividad con marca y sin ella, `class`, título apagado). La primera corrida falló en mi prueba (`listStyleType` sin Tailwind en las unitarias): se comprueba la clase.
+- `timeline-page.spec.ts`: plantilla, cada ejemplo con su lista nombrada y su código, y los botones de «Un paso que avanza».
+- `provider.spec.ts`: el preset genera `--mimi-timeline-*`.
+- Primera corrida completa: `introduction-page.spec.ts` falló porque puse Timeline fuera del orden alfabético; corregido (3 de 3).
+- Segunda corrida: dos reglas del repo en rojo, las dos mías: `api-1.0.spec.ts` (faltaba `MimiTimelineTokens` en `docs/spec/api-1.0.md`) y `theme-widths.spec.ts` (un `border-2` fijo; ahora `border-[length:calc(var(--mimi-border-width,1px)*2)]`, como Stepper). Corregidas: 21 de 21.
+- e2e (Chromium): `axe.spec.ts`, `english.spec.ts` y `pages.spec.ts` filtrados a Timeline, 7 de 7 (axe en claro y oscuro, en español e inglés).
+- Capturas: `C:\t\capturas\2026-12-15\componentes-b\timeline-*.png` (los cuatro ejemplos, claro y oscuro).
+
+**Bundle:** JS inicial 312.57 kB crudo / 100.03 kB gzip (antes 312.57 / 100.02); CSS global 179.44 / 25.57 kB, sin cambios (Timeline está fuera del CSS global, en `components.css`, como los demás componentes de las páginas).
+
+**Para el CHANGELOG:** componente nuevo **Timeline** (`ng g mimi timeline`), con los textos `MIMI_TIMELINE_TEXT` y el preset `components.timeline`.

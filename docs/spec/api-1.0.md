@@ -653,6 +653,24 @@ Agregado en la 0.9.4 (G5.8, D14), después de congelar la API: es una adición, 
 - **Variables propias** (`--mimi-…`): rating-empty, rating-fill, rating-s (escala por tamaño, en `theme-base.css`), rating-size, rating-stroke.
 - **Exports** (`index.ts`): `MimiRating`, `MimiRatingText`, `MIMI_RATING_TEXT`, `MIMI_RATING_TEXT_EN`, `MIMI_RATING_TEXT_ES`, `provideMimiRatingText`.
 
+### timeline
+
+Agregado en la 0.9.4 (G5.5, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza                     | Selector                    | Entradas                 | Salidas |
+| ------------------------- | --------------------------- | ------------------------ | ------- |
+| `MimiTimeline`            | `[mimiTimeline]`            | comunes: class           | —       |
+| `MimiTimelineItem`        | `[mimiTimelineItem]`        | `status`, comunes: class | —       |
+| `MimiTimelineMarker`      | `[mimiTimelineMarker]`      | comunes: class           | —       |
+| `MimiTimelineHeader`      | `[mimiTimelineHeader]`      | comunes: class           | —       |
+| `MimiTimelineTitle`       | `[mimiTimelineTitle]`       | comunes: class           | —       |
+| `MimiTimelineTime`        | `[mimiTimelineTime]`        | comunes: class           | —       |
+| `MimiTimelineDescription` | `[mimiTimelineDescription]` | comunes: class           | —       |
+
+- Textos: `MIMI_TIMELINE_TEXT` (`done`, `current`, `upcoming`), `MIMI_TIMELINE_TEXT_EN`, `MIMI_TIMELINE_TEXT_ES`, `provideMimiTimelineText`.
+- **Variables propias** (`--mimi-…`): timeline-done, timeline-done-foreground, timeline-dot, timeline-gap, timeline-halo, timeline-halo-color, timeline-line, timeline-line-color, timeline-marker, timeline-upcoming.
+- **Exports** (`index.ts`): `MimiTimeline`, `MimiTimelineDescription`, `MimiTimelineHeader`, `MimiTimelineImports`, `MimiTimelineItem`, `MimiTimelineMarker`, `MimiTimelineStatus`, `MimiTimelineText`, `MimiTimelineTime`, `MimiTimelineTitle`, `MIMI_TIMELINE_TEXT`, `MIMI_TIMELINE_TEXT_EN`, `MIMI_TIMELINE_TEXT_ES`, `provideMimiTimelineText`.
+
 ### toast
 
 - **Textos** `MimiToastText`: region, close.
@@ -714,4 +732,4 @@ Agregado en la 0.9.4 (G5.8, D14), después de congelar la API: es una adición, 
 
 ### theme
 
-- **Exports** (`index.ts`): `MIMI_THEME`, `MIMI_THEME_NEUTRAL`, `MIMI_THEME_STYLE_ID`, `MimiAccordionTokens`, `MimiAvatarTokens`, `MimiBadgeTokens`, `MimiButtonTokens`, `MimiCardTokens`, `MimiCheckboxTokens`, `MimiChipTokens`, `MimiColorPickerTokens`, `MimiColorTokens`, `MimiComboboxTokens`, `MimiCommandTokens`, `MimiComponentTokens`, `MimiConfirmTokens`, `MimiControlSizeTokens`, `MimiControlTokens`, `MimiDateTokens`, `MimiDialogTokens`, `MimiEffectTokens`, `MimiEmptyTokens`, `MimiFieldTokens`, `MimiFileUploadTokens`, `MimiFontTokens`, `MimiInputMaskTokens`, `MimiInputOtpTokens`, `MimiInputTokens`, `MimiLoadingTokens`, `MimiMenuTokens`, `MimiMotionTokens`, `MimiNumberInputTokens`, `MimiPaginationTokens`, `MimiPasswordTokens`, `MimiPopoverTokens`, `MimiProgressTokens`, `MimiRadioGroupTokens`, `MimiRadiusTokens`, `MimiRatingTokens`, `MimiScrollAreaTokens`, `MimiSelectTokens`, `MimiSeparatorTokens`, `MimiShadowTokens`, `MimiSharedTokens`, `MimiSheetTokens`, `MimiSkeletonTokens`, `MimiSliderTokens`, `MimiSortableTokens`, `MimiStepperTokens`, `MimiSwitchTokens`, `MimiTableTokens`, `MimiTabsTokens`, `MimiTagsInputTokens`, `MimiTextareaTokens`, `MimiThemePreset`, `MimiTimePickerTokens`, `MimiToastTokens`, `MimiToggleGroupTokens`, `MimiToolbarTokens`, `MimiTooltipTokens`, `MimiTreeTokens`, `applyMimiTheme`, `mimiThemeToCss`, `provideMimiTheme`.
+- **Exports** (`index.ts`): `MIMI_THEME`, `MIMI_THEME_NEUTRAL`, `MIMI_THEME_STYLE_ID`, `MimiAccordionTokens`, `MimiAvatarTokens`, `MimiBadgeTokens`, `MimiButtonTokens`, `MimiCardTokens`, `MimiCheckboxTokens`, `MimiChipTokens`, `MimiColorPickerTokens`, `MimiColorTokens`, `MimiComboboxTokens`, `MimiCommandTokens`, `MimiComponentTokens`, `MimiConfirmTokens`, `MimiControlSizeTokens`, `MimiControlTokens`, `MimiDateTokens`, `MimiDialogTokens`, `MimiEffectTokens`, `MimiEmptyTokens`, `MimiFieldTokens`, `MimiFileUploadTokens`, `MimiFontTokens`, `MimiInputMaskTokens`, `MimiInputOtpTokens`, `MimiInputTokens`, `MimiLoadingTokens`, `MimiMenuTokens`, `MimiMotionTokens`, `MimiNumberInputTokens`, `MimiPaginationTokens`, `MimiPasswordTokens`, `MimiPopoverTokens`, `MimiProgressTokens`, `MimiRadioGroupTokens`, `MimiRadiusTokens`, `MimiRatingTokens`, `MimiScrollAreaTokens`, `MimiSelectTokens`, `MimiSeparatorTokens`, `MimiShadowTokens`, `MimiSharedTokens`, `MimiSheetTokens`, `MimiSkeletonTokens`, `MimiSliderTokens`, `MimiSortableTokens`, `MimiStepperTokens`, `MimiSwitchTokens`, `MimiTableTokens`, `MimiTabsTokens`, `MimiTagsInputTokens`, `MimiTextareaTokens`, `MimiThemePreset`, `MimiTimePickerTokens`, `MimiTimelineTokens`, `MimiToastTokens`, `MimiToggleGroupTokens`, `MimiToolbarTokens`, `MimiTooltipTokens`, `MimiTreeTokens`, `applyMimiTheme`, `mimiThemeToCss`, `provideMimiTheme`.

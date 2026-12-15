@@ -703,6 +703,24 @@ export interface MimiComponentTokens {
   scrollArea?: MimiScrollAreaTokens;
   timePicker?: MimiTimePickerTokens;
   rating?: MimiRatingTokens;
+  timeline?: MimiTimelineTokens;
+}
+
+/**
+ * Timeline: las medidas de la marca y de la línea. Los colores van en el CSS
+ * (`--mimi-timeline-done`, `-done-foreground`, `-halo-color`, `-upcoming`, `-line-color`).
+ */
+export interface MimiTimelineTokens {
+  /** Diámetro del punto de un paso, o de tu marca (1.75rem). */
+  marker?: string;
+  /** Diámetro del punto pequeño de un evento de actividad (0.75rem). */
+  dot?: string;
+  /** Grosor de la línea que une los eventos (2px). */
+  line?: string;
+  /** Espacio debajo de cada evento (1.25rem). */
+  gap?: string;
+  /** Grosor del halo del paso actual (4px). */
+  halo?: string;
 }
 
 /**

@@ -156,6 +156,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       component('Separator', 'separator'),
       component('Scroll Area', 'scroll-area'),
       component('Stepper', 'stepper'),
+      component('Timeline', 'timeline'),
     ],
   },
   {

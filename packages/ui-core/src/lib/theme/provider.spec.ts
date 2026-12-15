@@ -627,6 +627,16 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
     expect(css).toContain('--mimi-time-picker-option-height: 2.25rem;');
   });
 
+  it('timeline (G5.5): el preset genera --mimi-timeline-*', () => {
+    const css = mimiThemeToCss({
+      components: { timeline: { marker: '2rem', line: '3px', gap: '1rem', halo: '6px' } },
+    });
+    expect(css).toContain('--mimi-timeline-marker: 2rem;');
+    expect(css).toContain('--mimi-timeline-line: 3px;');
+    expect(css).toContain('--mimi-timeline-gap: 1rem;');
+    expect(css).toContain('--mimi-timeline-halo: 6px;');
+  });
+
   it('rating (G5.8): el preset genera --mimi-rating-*', () => {
     const css = mimiThemeToCss({ components: { rating: { size: '1.75rem' } } });
     expect(css).toContain('--mimi-rating-size: 1.75rem;');
