@@ -18,6 +18,7 @@ export * from './lib/components/checkbox';
 export * from './lib/components/radio-group';
 export * from './lib/components/scroll-area';
 export * from './lib/components/time-picker';
+export * from './lib/components/rating';
 export * from './lib/components/form-field';
 export * from './lib/components/popover';
 export * from './lib/components/command';

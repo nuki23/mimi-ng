@@ -317,6 +317,11 @@ export const DOCS_ROUTES: Routes = [
       import('./components/time-picker/time-picker-page').then((m) => m.TimePickerPage),
   },
   {
+    path: 'components/rating',
+    title: 'Rating · Mimi',
+    loadComponent: () => import('./components/rating/rating-page').then((m) => m.RatingPage),
+  },
+  {
     path: 'components/avatar',
     title: 'Avatar · Mimi',
     loadComponent: () => import('./components/avatar/avatar-page').then((m) => m.AvatarPage),

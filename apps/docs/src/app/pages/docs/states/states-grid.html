@@ -1,5 +1,4 @@
 <p class="text-pretty text-[0.875rem] text-muted-foreground">
-  {{ tx.radio }}
   @for (row of notes; track row.id) {
     {{ row.name }}: {{ row.note }}
   }
@@ -267,6 +266,17 @@ Hola</textarea>
                       <mimi-radio-group-item value="standard">Normal</mimi-radio-group-item>
                       <mimi-radio-group-item value="express">Exprés</mimi-radio-group-item>
                     </mimi-radio-group>
+                  }
+                  @case ('rating') {
+                    <mimi-rating
+                      aria-label="Valoración"
+                      size="sm"
+                      [value]="3"
+                      [disabled]="d"
+                      [readonly]="r"
+                      [invalid]="e"
+                      [touched]="e"
+                    />
                   }
                   @case ('tree') {
                     @if (r || e) {

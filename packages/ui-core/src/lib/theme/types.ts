@@ -702,6 +702,16 @@ export interface MimiComponentTokens {
   radioGroup?: MimiRadioGroupTokens;
   scrollArea?: MimiScrollAreaTokens;
   timePicker?: MimiTimePickerTokens;
+  rating?: MimiRatingTokens;
+}
+
+/**
+ * Rating: el tamaño de las estrellas. Los colores van en el CSS (`--mimi-rating-fill`,
+ * `-stroke`, `-empty`).
+ */
+export interface MimiRatingTokens {
+  /** Lado de cada estrella en md (1.25rem; sm 1rem, lg 1.5rem). */
+  size?: string;
 }
 
 /**

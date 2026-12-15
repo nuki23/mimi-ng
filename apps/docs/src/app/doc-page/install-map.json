@@ -177,6 +177,11 @@
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   },
+  "rating": {
+    "items": ["utils/field-state", "utils/size"],
+    "packages": ["@angular/cdk", "@angular/forms"],
+    "css": []
+  },
   "scroll-area": { "items": [], "packages": [], "css": [] },
   "select": {
     "items": [

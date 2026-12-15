@@ -117,6 +117,7 @@ const COMPONENT_PREFIX: Record<keyof MimiComponentTokens, string> = {
   radioGroup: 'radio-group',
   scrollArea: 'scrollbar',
   timePicker: 'time-picker',
+  rating: 'rating',
 };
 
 /** `components.date`: el día es de Calendar; el relleno, de Date Picker; los atajos, de Date Range. */

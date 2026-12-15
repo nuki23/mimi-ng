@@ -97,6 +97,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       component('Radio Group', 'radio-group'),
       component('Switch', 'switch'),
       component('Slider', 'slider'),
+      component('Rating', 'rating'),
       component('Date Picker', 'date-picker'),
       component('Date Range', 'date-range'),
       component('Time Picker', 'time-picker'),

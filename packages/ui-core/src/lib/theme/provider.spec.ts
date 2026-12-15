@@ -627,6 +627,11 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
     expect(css).toContain('--mimi-time-picker-option-height: 2.25rem;');
   });
 
+  it('rating (G5.8): el preset genera --mimi-rating-*', () => {
+    const css = mimiThemeToCss({ components: { rating: { size: '1.75rem' } } });
+    expect(css).toContain('--mimi-rating-size: 1.75rem;');
+  });
+
   it('scrollArea (G5.12): el preset genera --mimi-scrollbar-*', () => {
     const css = mimiThemeToCss({
       components: { scrollArea: { width: 'auto', size: '12px' } },

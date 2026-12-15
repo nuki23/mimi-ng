@@ -34,6 +34,7 @@ export const INTRODUCTION_COMPONENTS: readonly { id: string; name: string; page:
   { id: 'popover', name: 'Popover', page: true },
   { id: 'progress', name: 'Progress', page: true },
   { id: 'radio-group', name: 'Radio Group', page: true },
+  { id: 'rating', name: 'Rating', page: true },
   { id: 'scroll-area', name: 'Scroll Area', page: true },
   { id: 'select', name: 'Select', page: true },
   { id: 'separator', name: 'Separator', page: true },

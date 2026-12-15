@@ -487,6 +487,19 @@
         "utils/size"
       ]
     },
+    "rating": {
+      "type": "component",
+      "files": [
+        "components/rating/rating.ts",
+        "components/rating/rating-texts.ts",
+        "components/rating/index.ts"
+      ],
+      "peerDependencies": {
+        "@angular/cdk": "^22.2.4",
+        "@angular/forms": "^22.0.0"
+      },
+      "registryDependencies": ["utils/cn", "utils/field-state", "utils/size"]
+    },
     "date-range": {
       "type": "component",
       "files": ["components/date-range/date-range.ts", "components/date-range/index.ts"],

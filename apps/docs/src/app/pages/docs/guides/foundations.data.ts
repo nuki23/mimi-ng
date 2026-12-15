@@ -49,6 +49,7 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   'date-picker': ['forms', 'cdk'],
   'date-range': ['forms', 'cdk'],
   'time-picker': ['forms', 'cdk'],
+  rating: ['forms', 'cdk'],
   'file-upload': ['forms', 'cdk'],
   'color-picker': ['forms', 'cdk'],
   tree: ['forms', 'cdk'],
@@ -144,6 +145,12 @@ export const FOUNDATION_TEXTS = [
     provider: 'provideMimiTimePickerText',
     spanish: 'MIMI_TIME_PICKER_TEXT_ES',
     file: 'time-picker/time-picker-texts',
+  },
+  {
+    component: 'Rating',
+    provider: 'provideMimiRatingText',
+    spanish: 'MIMI_RATING_TEXT_ES',
+    file: 'rating/rating-texts',
   },
   {
     component: 'Color Picker',

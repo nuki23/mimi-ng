@@ -62,6 +62,7 @@ const FOLDER: Record<TokenComponent, string | readonly string[]> = {
   radioGroup: 'radio-group',
   scrollArea: 'scroll-area',
   timePicker: 'time-picker',
+  rating: 'rating',
 };
 
 /**
@@ -167,6 +168,8 @@ const GLOBALS = new Set([
   '--mimi-empty-title',
   '--mimi-empty-text',
   '--mimi-empty-gap-s',
+  // Rating (G5.8): la escala por tamaño.
+  '--mimi-rating-s',
   // Input OTP y File Upload (M.27).
   '--mimi-otp-w',
   '--mimi-otp-h',

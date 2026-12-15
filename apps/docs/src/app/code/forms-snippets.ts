@@ -325,6 +325,16 @@ export const FORMS_SPECS: Record<string, FormsSpec> = {
       '<mimi-radio-group {{attrs}}>\n    <mimi-radio-group-item value="standard">Estándar</mimi-radio-group-item>\n    <mimi-radio-group-item value="express">Exprés</mimi-radio-group-item>\n  </mimi-radio-group>',
     message: 'Elige un envío.',
   },
+  rating: {
+    label: 'Valoración',
+    field: 'stars',
+    init: 'null',
+    type: 'number | null',
+    imports: ['MimiRating'],
+    path: 'rating',
+    markup: '<mimi-rating {{attrs}} />',
+    message: 'Califica de 1 a 5.',
+  },
   slider: {
     label: 'Volumen',
     field: 'volume',

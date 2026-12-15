@@ -384,6 +384,7 @@
   --mimi-empty-title: 1rem;
   --mimi-empty-text: 0.875rem;
   --mimi-empty-gap-s: 0.5rem;
+  --mimi-rating-s: var(--mimi-rating-size, 1.25rem);
 }
 
 [data-size='sm'] {
@@ -470,6 +471,7 @@
   --mimi-empty-title: 0.9375rem;
   --mimi-empty-text: 0.8125rem;
   --mimi-empty-gap-s: 0.375rem;
+  --mimi-rating-s: 1rem;
 }
 
 [data-size='lg'] {
@@ -556,6 +558,7 @@
   --mimi-empty-title: 1.125rem;
   --mimi-empty-text: 0.9375rem;
   --mimi-empty-gap-s: 0.75rem;
+  --mimi-rating-s: 1.5rem;
 }
 
 .dark {

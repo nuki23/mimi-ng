@@ -29,7 +29,7 @@ Prioridad según lo que pidan los usuarios. Sin orden fijo. Revisado en la G2.P:
 - [ ] G5.5 Timeline (tanda B).
 - [ ] G5.6 Resizable · **después de la 1.0** (D14).
 - [x] G5.7 Hover Card: **quitada el 14/12/2026** (D14), sin hacer. Solo se abre con el puntero; Popover y Tooltip lo cubren.
-- [ ] G5.8 Rating (tanda A).
+- [x] G5.8 Rating (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`).
   - Depende de: — (spec 4: `FormValueControl`)
   - El patrón de la APG que corresponda (un grupo de radios); solo lectura y editable; `sm`, `md` y `lg`.
 - [x] G5.9 Empty (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`). `mimi-empty`: estado vacío general.

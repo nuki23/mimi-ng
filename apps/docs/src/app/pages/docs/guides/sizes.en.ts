@@ -34,6 +34,7 @@ const COMPONENT_CHANGES_EN: Readonly<Record<string, string>> = {
   'File Upload':
     'Zone: minimum height 136 / 176 / 216 px, padding 12 / 16 / 24 px, icon 36 / 44 / 52 px and texts (title 13 / 14 / 15 px, help 12 / 12.5 / 13.5 px). The file list does not change.',
   Slider: 'Track 4 / 6 / 8 px and thumb 16 / 20 / 24 px.',
+  Rating: 'Star 16 / 20 / 24 px.',
   Toolbar: 'Button 32 / 40 / 48 px and icon 16 / 18 / 20 px.',
   'Calendar, Date Picker, Date Range':
     'Day cell 32 / 36 / 40 px and navigation buttons 28 / 30 / 34 px.',

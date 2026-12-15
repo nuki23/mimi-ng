@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { MIMI_TIME_PICKER_TEXT } from '@/components/ui/time-picker';
 import { examples, PAGE_EXAMPLES_TIMEOUT, settle } from '../../../../code/code-preview.testing';
 import { HighlighterService } from '../../../../code/highlighter.service';
 import { validateDocPage } from '../../../../doc-page/doc-page.rules';
@@ -27,6 +28,8 @@ describe('TimePickerPage', () => {
       const previews = examples(fixture);
       // La demo y cuatro ejemplos.
       expect(previews.length).toBe(5);
+      // Los textos del panel en español, como Date Picker con los del calendario.
+      expect(fixture.debugElement.injector.get(MIMI_TIME_PICKER_TEXT).pickTime).toBe('Elegir hora');
       for (const { example, code } of previews) {
         expect(example?.querySelector('mimi-time-picker')).not.toBeNull();
         expect(code).toContain("from '@/components/ui/time-picker';");

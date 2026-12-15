@@ -26,6 +26,7 @@ import { MimiSlider } from '@/components/ui/slider';
 import { MimiSwitch } from '@/components/ui/switch';
 import { MimiTagsInput } from '@/components/ui/tags-input';
 import { MimiTextarea } from '@/components/ui/textarea';
+import { MimiRating } from '@/components/ui/rating';
 import { MimiTimePicker } from '@/components/ui/time-picker';
 import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
 import { MimiTree, type MimiTreeNode } from '@/components/ui/tree';
@@ -61,11 +62,11 @@ const ROWS_EN: Readonly<Record<string, { name?: string; note?: string }>> = {
   },
   otp: { note: 'The focus of the boxes comes from the focus event: it cannot be forced here.' },
   slider: { note: 'The value bubble appears on the focus event: it cannot be forced here.' },
+  rating: { note: 'Read-only, it is an image with the value, without focus.' },
 };
 
 const STATES_GRID_TEXT = {
   es: {
-    radio: 'Radio no está en la lista: Mimi no lo tiene (lo más parecido es Toggle Group).',
     control: 'Control',
     na: 'No aplica',
     tree: 'El Tree elige con el fondo suave de la marca y su texto; el anillo sale solo con el foco de teclado.',
@@ -73,7 +74,6 @@ const STATES_GRID_TEXT = {
       'No se pudieron copiar los estilos de hover y foco: la cuadrícula muestra solo los estados fijos.',
   },
   en: {
-    radio: 'Radio is not in the list: Mimi does not have it (the closest is Toggle Group).',
     control: 'Control',
     na: 'N/A',
     tree: 'Tree selects with the soft brand background and its text; the ring appears only with keyboard focus.',
@@ -168,6 +168,14 @@ export const ROWS: ControlRow[] = [
     target: '[role="radio"]:not([aria-checked="true"])',
   },
   {
+    id: 'rating',
+    name: 'Rating',
+    source: 'rating',
+    kind: 'button',
+    target: '[role="radio"]:not([aria-checked="true"])',
+    note: 'Solo lectura es una imagen con el valor, sin foco.',
+  },
+  {
     id: 'tree',
     name: 'Tree',
     source: 'tree',
@@ -213,6 +221,7 @@ const TREE: MimiTreeNode[] = [
     MimiTagsInput,
     MimiTextarea,
     MimiTimePicker,
+    MimiRating,
     MimiToggleGroupImports,
     MimiTree,
   ],

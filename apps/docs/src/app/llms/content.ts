@@ -84,6 +84,8 @@ import { SKELETON_PAGE } from '../pages/docs/components/skeleton/skeleton.page';
 import { SKELETON_PAGE_EN } from '../pages/docs/components/skeleton/skeleton.page.en';
 import { BUTTON_GROUP_PAGE } from '../pages/docs/components/button-group/button-group.page';
 import { BUTTON_GROUP_PAGE_EN } from '../pages/docs/components/button-group/button-group.page.en';
+import { RATING_PAGE } from '../pages/docs/components/rating/rating.page';
+import { RATING_PAGE_EN } from '../pages/docs/components/rating/rating.page.en';
 import { TIME_PICKER_PAGE } from '../pages/docs/components/time-picker/time-picker.page';
 import { TIME_PICKER_PAGE_EN } from '../pages/docs/components/time-picker/time-picker.page.en';
 import { SCROLL_AREA_PAGE } from '../pages/docs/components/scroll-area/scroll-area.page';
@@ -222,6 +224,7 @@ export const CONTENT_ES: readonly ContentEntry[] = [
       [RADIO_GROUP_PAGE, RADIO_GROUP_PAGE_EN],
       [SCROLL_AREA_PAGE, SCROLL_AREA_PAGE_EN],
       [TIME_PICKER_PAGE, TIME_PICKER_PAGE_EN],
+      [RATING_PAGE, RATING_PAGE_EN],
       [SLIDER_PAGE, SLIDER_PAGE_EN],
       [SORTABLE_LIST_PAGE, SORTABLE_LIST_PAGE_EN],
       [STEPPER_PAGE, STEPPER_PAGE_EN],

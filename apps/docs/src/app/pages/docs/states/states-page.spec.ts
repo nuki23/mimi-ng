@@ -81,7 +81,9 @@ describe('Página «Estados»', () => {
       document.body.appendChild(fixture.nativeElement);
       await settle(fixture);
       const el = fixture.nativeElement as HTMLElement;
-      expect(ROWS.length).toBe(22);
+      expect(ROWS.length).toBe(23);
+      // Radio Group existe desde el 14/12/2026: la nota que decía que Mimi no lo tiene ya no vale.
+      expect(el.textContent).not.toContain('Radio no está en la lista');
       expect(STATES.map((s) => s.id)).toEqual([
         'normal',
         'hover',
@@ -95,8 +97,8 @@ describe('Página «Estados»', () => {
       // Posicionado: los `sr-only` (absolutos) de dentro no se escapan y no desbordan la página a
       // 360 px (932 px de ancho antes; visto por el revisor de la tanda 2).
       expect(grid.classList).toContain('relative');
-      expect(grid.querySelectorAll('tbody tr').length).toBe(22);
-      expect(grid.querySelectorAll('[data-cell]').length).toBe(22 * 7);
+      expect(grid.querySelectorAll('tbody tr').length).toBe(23);
+      expect(grid.querySelectorAll('[data-cell]').length).toBe(23 * 7);
       // Estados forzados: el elemento interactivo de cada celda lleva su data-force.
       const cell = (row: string, state: string) =>
         grid.querySelector<HTMLElement>(`tr[data-row="${row}"] [data-cell="${state}"]`)!;
@@ -142,6 +144,16 @@ describe('Página «Estados»', () => {
       ).toBe('true');
       expect(
         cell('radio', 'disabled').querySelector('mimi-radio-group')!.getAttribute('aria-disabled'),
+      ).toBe('true');
+      // Rating: el hover forzado en una estrella sin elegir; solo lectura, una imagen.
+      expect(
+        cell('rating', 'hover').querySelector('[role="radio"][data-force="hover"]'),
+      ).not.toBeNull();
+      expect(cell('rating', 'readonly').querySelector('mimi-rating')!.getAttribute('role')).toBe(
+        'img',
+      );
+      expect(
+        cell('rating', 'error').querySelector('mimi-rating')!.getAttribute('aria-invalid'),
       ).toBe('true');
       fixture.destroy();
     },

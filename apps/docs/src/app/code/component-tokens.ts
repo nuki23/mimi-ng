@@ -61,7 +61,8 @@ export type TokenComponent =
   | 'empty'
   | 'radioGroup'
   | 'scrollArea'
-  | 'timePicker';
+  | 'timePicker'
+  | 'rating';
 
 /**
  * Prefijo de cada componente, el mismo que COMPONENT_PREFIX de ui-core (desde P5, el nombre
@@ -114,6 +115,7 @@ export const TOKEN_PREFIX: Record<TokenComponent, string> = {
   radioGroup: 'radio-group',
   scrollArea: 'scrollbar',
   timePicker: 'time-picker',
+  rating: 'rating',
 };
 
 export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
@@ -2566,6 +2568,35 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       inherits: '--mimi-primary-foreground',
       preset: false,
       description: 'Texto de la opción elegida.',
+    },
+  ],
+  rating: [
+    {
+      name: '--mimi-rating-size',
+      default: '1.25rem',
+      preset: true,
+      description: 'Lado de cada estrella en md (sm 1rem, lg 1.5rem).',
+    },
+    {
+      name: '--mimi-rating-fill',
+      default: 'warning',
+      inherits: '--mimi-warning',
+      preset: false,
+      description: 'Relleno de las estrellas llenas.',
+    },
+    {
+      name: '--mimi-rating-stroke',
+      default: 'warning-soft-foreground',
+      inherits: '--mimi-warning-soft-foreground',
+      preset: false,
+      description: 'Borde de las estrellas llenas.',
+    },
+    {
+      name: '--mimi-rating-empty',
+      default: 'muted-foreground',
+      inherits: '--mimi-muted-foreground',
+      preset: false,
+      description: 'Borde de las estrellas vacías.',
     },
   ],
 };
