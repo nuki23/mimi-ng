@@ -17,7 +17,7 @@ import horizontalSource from './examples/scroll-area-horizontal.example' with { 
 /** La página de Scroll Area, con la plantilla de página. */
 export const SCROLL_AREA_PAGE: DocPage = {
   name: 'Scroll Area',
-  lead: 'Una zona con scroll y la barra nativa del navegador con el aspecto de Mimi: fina, con los colores del tema y sin JavaScript.',
+  lead: 'Una zona con scroll y la barra nativa del navegador con el aspecto de Mimi: fina, sin flechas, con los colores del tema.',
   demo: {
     id: 'demo',
     title: '',

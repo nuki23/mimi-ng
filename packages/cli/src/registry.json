@@ -718,6 +718,33 @@
       "files": ["components/empty/empty.ts", "components/empty/index.ts"],
       "registryDependencies": ["utils/cn", "utils/size"]
     },
+    "timeline": {
+      "type": "component",
+      "files": [
+        "components/timeline/timeline.ts",
+        "components/timeline/timeline-texts.ts",
+        "components/timeline/index.ts"
+      ],
+      "registryDependencies": ["utils/cn"]
+    },
+    "sidebar": {
+      "type": "component",
+      "files": [
+        "components/sidebar/sidebar.ts",
+        "components/sidebar/sidebar-texts.ts",
+        "components/sidebar/index.ts"
+      ],
+      "registryDependencies": ["button", "sheet", "tooltip", "utils/cn", "utils/sheet"]
+    },
+    "image-preview": {
+      "type": "component",
+      "files": [
+        "components/image-preview/image-preview.ts",
+        "components/image-preview/image-preview-texts.ts",
+        "components/image-preview/index.ts"
+      ],
+      "registryDependencies": ["dialog", "utils/cn", "utils/control-styles"]
+    },
     "switch": {
       "type": "component",
       "files": ["components/switch/switch.ts", "components/switch/index.ts"],

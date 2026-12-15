@@ -1,5 +1,6 @@
 import type { GuidePage } from '../../../guide-page/guide-page.types';
 import { FormsAddressSignalExample } from './forms/forms-address-signal.example';
+import { FormsDatesSignalExample } from './forms/forms-dates-signal.example';
 import { FormsLoginSignalExample } from './forms/forms-login-signal.example';
 import { FormsPlanSignalExample } from './forms/forms-plan-signal.example';
 import { FormsSignupSignalExample } from './forms/forms-signup-signal.example';
@@ -10,6 +11,10 @@ import { FormsTeamSignalExample } from './forms/forms-team-signal.example';
 import addressReactive from './forms/forms-address-reactive.example' with { loader: 'text' };
 // @ts-expect-error
 import addressSignal from './forms/forms-address-signal.example' with { loader: 'text' };
+// @ts-expect-error
+import datesReactive from './forms/forms-dates-reactive.example' with { loader: 'text' };
+// @ts-expect-error
+import datesSignal from './forms/forms-dates-signal.example' with { loader: 'text' };
 // @ts-expect-error
 import loginReactive from './forms/forms-login-reactive.example' with { loader: 'text' };
 // @ts-expect-error
@@ -37,7 +42,7 @@ const tabs = (signal: unknown, reactive: unknown) => [
 export const FORMS_ES: GuidePage = {
   group: 'Guías',
   name: 'Formularios',
-  lead: 'Formularios completos con Mimi: inicio de sesión, registro, una dirección, una lista que crece y un plan, cada uno con Signal Forms y con Reactive Forms.',
+  lead: 'Formularios completos con Mimi: inicio de sesión, registro, una dirección, fechas, una lista que crece y un plan, cada uno con Signal Forms y con Reactive Forms.',
   sections: [
     {
       id: 'basics',
@@ -98,6 +103,26 @@ export const FORMS_ES: GuidePage = {
           label: 'Dirección',
           component: FormsAddressSignalExample,
           tabs: tabs(addressSignal, addressReactive),
+        },
+      ],
+    },
+    {
+      id: 'dates',
+      title: 'Fechas',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'Una fecha entre el 10/12/2025 y hoy, y un periodo con dos [Date Picker](/docs/components/date-picker). `minDate` y `maxDate` solo bloquean el calendario: un valor puesto por código no pasa por ellos, así que la misma regla va también en el formulario, con su mensaje. «Hoy» sale de `MIMI_TODAY`, el día del navegador (nunca de `toISOString()`, que da el día en UTC).',
+        },
+        {
+          kind: 'text',
+          text: 'En el periodo, cada fecha limita el calendario de la otra, y un validador en «Fecha final» la marca si queda antes de la inicial. Si es un solo periodo, [Date Range](/docs/components/date-range) es más simple: ya garantiza que el inicio no pase del fin.',
+        },
+        {
+          kind: 'example',
+          label: 'Fechas',
+          component: FormsDatesSignalExample,
+          tabs: tabs(datesSignal, datesReactive),
         },
       ],
     },

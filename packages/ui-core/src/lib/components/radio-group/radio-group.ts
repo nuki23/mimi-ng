@@ -76,6 +76,8 @@ const CARD_OFF = 'border-[color:var(--mimi-radio-group-card-border,var(--mimi-bo
 const CARD_ON =
   'border-[color:var(--mimi-radio-group-checked,var(--mimi-primary))] ring-[length:var(--mimi-border-width,1px)] ring-[color:var(--mimi-radio-group-checked,var(--mimi-primary))]';
 const CARD_HOVER = 'hover:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]';
+/** La tarjeta se hunde al presionar, como Button. */
+const CARD_PRESS = 'active:scale-(--mimi-press-scale)';
 const CARD_INVALID =
   'border-[color:var(--mimi-input-error,var(--mimi-destructive))] ring-[color:var(--mimi-input-error,var(--mimi-destructive))]';
 const ITEM_DISABLED = 'cursor-not-allowed opacity-[var(--mimi-disabled-opacity,0.5)]';
@@ -90,6 +92,12 @@ const CIRCLE_ON =
 const CIRCLE_HOVER =
   'group-hover/radio:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]';
 const CIRCLE_INVALID = 'border-[color:var(--mimi-input-error,var(--mimi-destructive))]';
+/** Presionar la opción hunde el círculo y le crece el halo, como la casilla de Checkbox. */
+const CIRCLE_PRESS =
+  'group-active/radio:scale-(--mimi-press-scale-sm) group-active/radio:ring-[length:var(--mimi-focus-ring-width,3px)] group-active/radio:ring-ring-soft';
+/** El punto: siempre está y entra con escala (`mimi-transition` anima `scale`). */
+const DOT =
+  'size-[40%] rounded-full bg-[color:var(--mimi-radio-group-dot,var(--mimi-primary-foreground))] mimi-transition';
 const CIRCLE_FOCUS =
   'group-focus-visible/radio:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] group-focus-visible/radio:outline-offset-2 group-focus-visible/radio:outline-ring';
 
@@ -149,11 +157,7 @@ export class MimiRadioGroupDescription {
   selector: 'mimi-radio-group-item',
   template: `
     <span aria-hidden="true" data-slot="indicator" [class]="circleClasses()">
-      @if (on()) {
-        <span
-          class="size-[40%] rounded-full bg-[color:var(--mimi-radio-group-dot,var(--mimi-primary-foreground))]"
-        ></span>
-      }
+      <span data-slot="dot" [class]="dotClasses()"></span>
     </span>
     <ng-content select="[mimiRadioGroupIcon]" />
     <span class="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -209,6 +213,8 @@ export class MimiRadioGroupItem implements FocusableOption {
   private readonly editable = computed(
     () => !this.isDisabled() && !this.group.readonly() && !this.on(),
   );
+  /** Se hunde al presionar: habilitada y editable (también la elegida, como Checkbox). */
+  private readonly pressable = computed(() => !this.isDisabled() && !this.group.readonly());
   protected readonly tabIndex = computed(() => (this.group.isTabStop(this) ? 0 : -1));
 
   protected readonly classes = computed(() => {
@@ -220,6 +226,7 @@ export class MimiRadioGroupItem implements FocusableOption {
       ITEM_VARIANT[variant],
       card && (this.on() ? CARD_ON : CARD_OFF),
       card && this.editable() && CARD_HOVER,
+      card && this.pressable() && CARD_PRESS,
       card && invalid && CARD_INVALID,
       card && this.group.orientation() === 'horizontal' && 'flex-1',
       this.group.readonly() && 'cursor-default',
@@ -233,11 +240,13 @@ export class MimiRadioGroupItem implements FocusableOption {
       CIRCLE,
       this.on() ? CIRCLE_ON : CIRCLE_OFF,
       this.editable() && CIRCLE_HOVER,
+      !card && this.pressable() && CIRCLE_PRESS,
       this.group.showInvalid() && CIRCLE_INVALID,
       // En la tarjeta, el círculo es la marca, al final; el foco lo dibuja la tarjeta.
       card ? 'order-last ms-auto' : CIRCLE_FOCUS,
     );
   });
+  protected readonly dotClasses = computed(() => cn(DOT, this.on() ? 'scale-100' : 'scale-0'));
   protected readonly labelClasses = computed(() => LABEL[this.group.variant()]);
 
   focus(): void {

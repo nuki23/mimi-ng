@@ -124,6 +124,11 @@
     "css": []
   },
   "form-field": { "items": ["utils/field-state"], "packages": ["@angular/forms"], "css": [] },
+  "image-preview": {
+    "items": ["dialog", "utils/overlay", "utils/size"],
+    "packages": ["@angular/cdk"],
+    "css": ["@angular/cdk/overlay-prebuilt.css"]
+  },
   "input": {
     "items": ["utils/field-state", "utils/field-styles", "utils/size"],
     "packages": ["@angular/forms"],
@@ -202,6 +207,19 @@
     "packages": ["@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
+  "sidebar": {
+    "items": [
+      "button",
+      "sheet",
+      "tooltip",
+      "utils/overlay",
+      "utils/overlay-config",
+      "utils/sheet",
+      "utils/size"
+    ],
+    "packages": ["@angular/cdk"],
+    "css": ["@angular/cdk/overlay-prebuilt.css"]
+  },
   "skeleton": { "items": [], "packages": [], "css": [] },
   "slider": {
     "items": ["utils/field-state", "utils/size"],
@@ -240,6 +258,7 @@
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
+  "timeline": { "items": [], "packages": [], "css": [] },
   "toast": {
     "items": ["button", "utils/overlay", "utils/size"],
     "packages": ["@angular/cdk"],

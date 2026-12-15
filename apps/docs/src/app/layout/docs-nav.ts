@@ -144,6 +144,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       component('Pagination', 'pagination'),
       component('Avatar', 'avatar'),
       component('Badge', 'badge'),
+      component('Image Preview', 'image-preview'),
     ],
   },
   {
@@ -151,11 +152,13 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
     kind: 'components',
     items: [
       component('Card', 'card'),
+      component('Sidebar', 'sidebar'),
       component('Accordion', 'accordion'),
       component('Tabs', 'tabs'),
       component('Separator', 'separator'),
       component('Scroll Area', 'scroll-area'),
       component('Stepper', 'stepper'),
+      component('Timeline', 'timeline'),
     ],
   },
   {

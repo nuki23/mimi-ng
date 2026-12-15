@@ -21,9 +21,9 @@ import { cn } from '@/components/ui/utils/cn';
  * <div mimiScrollArea aria-label="Historial" class="h-72">…</div>
  * ```
  *
- * - La barra: `scrollbar-color` y `scrollbar-width` (Chrome, Edge, Firefox y Safari 26.2 o
- *   posterior); en un Safari anterior, `::-webkit-scrollbar`, solo donde no hay
- *   `scrollbar-color` (`@supports`). En el teléfono, la barra flotante del sistema.
+ * - La barra: `::-webkit-scrollbar` en Chrome, Edge y Safari (fina, sin flechas, pulgar
+ *   redondeado); `scrollbar-width` y `scrollbar-color` solo donde no existe (Firefox). En el
+ *   teléfono, la barra flotante del sistema.
  * - Con foco solo si el contenido no cabe (`tabindex="0"`), para recorrerla con el teclado; si
  *   cabe, no es una parada de Tab vacía. Con `aria-label` (o `aria-labelledby`) es una región
  *   con nombre (`role="region"`).
@@ -39,20 +39,30 @@ const OVERFLOW: Record<MimiScrollAreaOrientation, string> = {
   both: 'overflow-auto',
 };
 
-/** La barra estándar: fina, el pulgar en `muted-foreground` suave y la pista transparente. */
-const BAR = cn(
-  '[scrollbar-width:var(--mimi-scrollbar-width,thin)]',
-  '[scrollbar-color:var(--mimi-scrollbar-thumb,color-mix(in_oklab,var(--mimi-muted-foreground)_45%,transparent))_var(--mimi-scrollbar-track,transparent)]',
-  // Foco visible del contenedor, como los botones.
-  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
+/** Foco visible del contenedor, como los botones. */
+const FOCUS =
+  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring';
+
+/*
+ * La barra en Chrome, Edge y Safari: `::-webkit-scrollbar` **primero**. En Chrome 121 o
+ * posterior, `scrollbar-width` o `scrollbar-color` apagan `::-webkit-scrollbar`, y en Windows la
+ * barra estándar trae flechas: por eso van solo donde no hay `::-webkit-scrollbar` (STANDARD).
+ * Fina (10 px), sin flechas, la pista transparente y el pulgar redondeado: el color del texto al
+ * 18 % (al 32 % con el ratón encima), con 3 px de borde transparente que lo dejan en 4 px.
+ */
+const WEBKIT = cn(
+  '[&::-webkit-scrollbar]:size-[var(--mimi-scrollbar-size,10px)]',
+  '[&::-webkit-scrollbar-button]:hidden [&::-webkit-scrollbar-corner]:bg-transparent',
+  '[&::-webkit-scrollbar-track]:bg-[color:var(--mimi-scrollbar-track,transparent)]',
+  '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-[length:calc(var(--mimi-scrollbar-size,10px)*0.3)] [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-transparent [&::-webkit-scrollbar-thumb]:bg-clip-padding',
+  '[&::-webkit-scrollbar-thumb]:bg-[color:var(--mimi-scrollbar-thumb,color-mix(in_oklab,var(--mimi-foreground)_18%,transparent))]',
+  '[&::-webkit-scrollbar-thumb:hover]:bg-[color:var(--mimi-scrollbar-thumb-hover,color-mix(in_oklab,var(--mimi-foreground)_32%,transparent))]',
 );
 
-/** Safari anterior a la 26.2: solo donde no hay `scrollbar-color`. */
-const WEBKIT = cn(
-  'not-supports-[scrollbar-color:auto]:[&::-webkit-scrollbar]:size-[var(--mimi-scrollbar-size,10px)]',
-  'not-supports-[scrollbar-color:auto]:[&::-webkit-scrollbar-track]:bg-[color:var(--mimi-scrollbar-track,transparent)]',
-  'not-supports-[scrollbar-color:auto]:[&::-webkit-scrollbar-thumb]:rounded-full not-supports-[scrollbar-color:auto]:[&::-webkit-scrollbar-thumb]:border-[length:calc(var(--mimi-scrollbar-size,10px)/5)] not-supports-[scrollbar-color:auto]:[&::-webkit-scrollbar-thumb]:border-solid not-supports-[scrollbar-color:auto]:[&::-webkit-scrollbar-thumb]:border-transparent not-supports-[scrollbar-color:auto]:[&::-webkit-scrollbar-thumb]:bg-clip-padding',
-  'not-supports-[scrollbar-color:auto]:[&::-webkit-scrollbar-thumb]:bg-[color:var(--mimi-scrollbar-thumb,color-mix(in_oklab,var(--mimi-muted-foreground)_45%,transparent))]',
+/** Donde no hay `::-webkit-scrollbar` (Firefox): la barra estándar, fina. */
+const STANDARD = cn(
+  'not-supports-[selector(::-webkit-scrollbar)]:[scrollbar-width:var(--mimi-scrollbar-width,thin)]',
+  'not-supports-[selector(::-webkit-scrollbar)]:[scrollbar-color:var(--mimi-scrollbar-thumb,color-mix(in_oklab,var(--mimi-foreground)_22%,transparent))_var(--mimi-scrollbar-track,transparent)]',
 );
 
 /*
@@ -102,8 +112,9 @@ export class MimiScrollArea {
     const orientation = this.orientation();
     return cn(
       OVERFLOW[orientation],
-      BAR,
+      FOCUS,
       WEBKIT,
+      STANDARD,
       this.edges() && EDGES[orientation],
       this.userClass(),
     );

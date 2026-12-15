@@ -21,11 +21,13 @@ import { MimiSized } from '@/components/ui/utils/size';
  */
 export type MimiButtonGroupOrientation = 'horizontal' | 'vertical';
 
-/** Sin escala al pulsar ni subida con el ratón: los botones pegados se moverían por separado. */
-const STILL = '[--mimi-button-press-scale:1] [--mimi-button-hover-lift:0px]';
+/*
+ * Movimiento: cada botón se hunde al presionar y
+ * sube con el ratón (si el tema lo pide) igual que Button; el grupo no los apaga.
+ */
 
-/** El botón con foco, por encima de sus vecinos (el contorno no queda tapado). */
-const FOCUS = '[&_:focus-visible]:z-10';
+/** El botón con foco o presionado, por encima de sus vecinos (el contorno y el halo no quedan tapados). */
+const FOCUS = '[&_:focus-visible]:z-10 [&>:active]:z-10';
 
 const ORIENTATION = {
   horizontal: cn(
@@ -64,6 +66,6 @@ export class MimiButtonGroup {
   readonly userClass = input('', { alias: 'class' });
 
   protected readonly classes = computed(() =>
-    cn('w-fit', STILL, FOCUS, ORIENTATION[this.orientation()], this.userClass()),
+    cn('w-fit', FOCUS, ORIENTATION[this.orientation()], this.userClass()),
   );
 }

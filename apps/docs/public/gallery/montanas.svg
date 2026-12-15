@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="1200" height="900">
+  <!-- Ilustración original de Mimi (MIT): montañas con nieve. -->
+  <rect width="160" height="120" fill="#dbeafe"/>
+  <path d="M0 110 L46 40 L72 76 L100 30 L160 108 V120 H0 Z" fill="#64748b"/>
+  <path d="M46 40 L56 55 L50 52 L42 58 Z M100 30 L113 48 L104 45 L94 52 L92 41 Z" fill="#f8fafc"/>
+  <path d="M0 120 L30 96 L64 112 L104 92 L160 116 V120 Z" fill="#334155"/>
+</svg>

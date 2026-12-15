@@ -353,6 +353,19 @@ Agregado en la 0.9.4 (G5.9, D14), después de congelar la API: es una adición, 
 - **Exports** (`index.ts`): `MIMI_ERROR_MESSAGES`, `MIMI_ERROR_MESSAGES_EN`, `MIMI_ERROR_MESSAGES_ES`, `MimiErrorMessage`, `MimiErrorMessages`, `MimiFormError`, `MimiFormField`, `MimiFormFieldImports`, `mimiErrorText`, `provideMimiErrorMessages`, `withMessage`.
 - Fuera del índice (✔C8, en `form-error.ts`): MIMI_FORM_FIELD_CONTEXT, MimiFormFieldContext.
 
+### image-preview
+
+Agregado en la 0.9.4 (G5.4, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza              | Selector             | Entradas                                               | Salidas |
+| ------------------ | -------------------- | ------------------------------------------------------ | ------- |
+| `MimiImagePreview` | `mimi-image-preview` | `images` (obligatoria), `galleryClass`, comunes: class | —       |
+
+- Métodos: `open(index?)`, `close()`; señal `index`. `exportAs`: `mimiImagePreview`.
+- Textos: `MIMI_IMAGE_PREVIEW_TEXT` (`view`, `viewer`, `counter`, `previous`, `next`, `zoomIn`, `zoomOut`, `rotate`, `download`, `close`, `thumbnails`), `MIMI_IMAGE_PREVIEW_TEXT_EN`, `MIMI_IMAGE_PREVIEW_TEXT_ES`, `provideMimiImagePreviewText`.
+- **Variables propias** (`--mimi-…`): image-preview-radius, image-preview-tool.
+- **Exports** (`index.ts`): `MimiImage`, `MimiImagePreview`, `MimiImagePreviewImports`, `MimiImagePreviewText`, `MIMI_IMAGE_PREVIEW_TEXT`, `MIMI_IMAGE_PREVIEW_TEXT_EN`, `MIMI_IMAGE_PREVIEW_TEXT_ES`, `provideMimiImagePreviewText`.
+
 ### input
 
 | Pieza       | Selector           | Entradas                            | Salidas |
@@ -526,6 +539,29 @@ Agregado en la 0.9.4 (G5.12, D14), después de congelar la API: es una adición,
 
 - **Exports** (`index.ts`): `MimiSheet`, `MimiSheetBody`, `MimiSheetClose`, `MimiSheetContent`, `MimiSheetDescription`, `MimiSheetFooter`, `MimiSheetHeader`, `MimiSheetImports`, `MimiSheetSide`, `MimiSheetTitle`, `MimiSheetTrigger`.
 
+### sidebar
+
+Agregado en la 0.9.4 (G5.1, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza                   | Selector                                      | Entradas                                                                        | Salidas                         |
+| ----------------------- | --------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------- |
+| `MimiSidebar`           | `mimi-sidebar`                                | `collapsed` (model), `open` (model), `breakpoint`, `aria-label`, comunes: class | `collapsedChange`, `openChange` |
+| `MimiSidebarCollapse`   | `button[mimiSidebarCollapse]`                 | `aria-label`, comunes: class                                                    | —                               |
+| `MimiSidebarTrigger`    | `button[mimiSidebarTrigger]`                  | `mimiSidebarTrigger` (obligatoria), `aria-label`, comunes: class                | —                               |
+| `MimiSidebarHeader`     | `[mimiSidebarHeader]`                         | comunes: class                                                                  | —                               |
+| `MimiSidebarContent`    | `[mimiSidebarContent]`                        | comunes: class                                                                  | —                               |
+| `MimiSidebarFooter`     | `[mimiSidebarFooter]`                         | comunes: class                                                                  | —                               |
+| `MimiSidebarGroup`      | `[mimiSidebarGroup]`                          | comunes: class                                                                  | —                               |
+| `MimiSidebarGroupLabel` | `[mimiSidebarGroupLabel]`                     | comunes: class                                                                  | —                               |
+| `MimiSidebarItem`       | `a[mimiSidebarItem], button[mimiSidebarItem]` | `current`, `tooltip`, comunes: class                                            | —                               |
+| `MimiSidebarLabel`      | `[mimiSidebarLabel]`                          | comunes: class                                                                  | —                               |
+| `MimiSidebarBadge`      | `[mimiSidebarBadge]`                          | comunes: class                                                                  | —                               |
+
+- Métodos de `MimiSidebar`: `toggle()`, `close()`; señales `mobile` e `isCollapsed`. `exportAs`: `mimiSidebar`.
+- Textos: `MIMI_SIDEBAR_TEXT` (`collapse`, `expand`, `open`), `MIMI_SIDEBAR_TEXT_EN`, `MIMI_SIDEBAR_TEXT_ES`, `provideMimiSidebarText`.
+- **Variables propias** (`--mimi-…`): sidebar-badge-bg, sidebar-badge-fg, sidebar-bg, sidebar-border, sidebar-button, sidebar-item-current, sidebar-item-height, sidebar-item-hover, sidebar-padding, sidebar-sheet-width, sidebar-text, sidebar-width, sidebar-width-collapsed.
+- **Exports** (`index.ts`): `MimiSidebar`, `MimiSidebarBadge`, `MimiSidebarCollapse`, `MimiSidebarContent`, `MimiSidebarFooter`, `MimiSidebarGroup`, `MimiSidebarGroupLabel`, `MimiSidebarHeader`, `MimiSidebarImports`, `MimiSidebarItem`, `MimiSidebarLabel`, `MimiSidebarText`, `MimiSidebarTrigger`, `MIMI_SIDEBAR_TEXT`, `MIMI_SIDEBAR_TEXT_EN`, `MIMI_SIDEBAR_TEXT_ES`, `provideMimiSidebarText`.
+
 ### skeleton
 
 | Pieza          | Selector        | Entradas       | Salidas |
@@ -653,6 +689,24 @@ Agregado en la 0.9.4 (G5.8, D14), después de congelar la API: es una adición, 
 - **Variables propias** (`--mimi-…`): rating-empty, rating-fill, rating-s (escala por tamaño, en `theme-base.css`), rating-size, rating-stroke.
 - **Exports** (`index.ts`): `MimiRating`, `MimiRatingText`, `MIMI_RATING_TEXT`, `MIMI_RATING_TEXT_EN`, `MIMI_RATING_TEXT_ES`, `provideMimiRatingText`.
 
+### timeline
+
+Agregado en la 0.9.4 (G5.5, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza                     | Selector                    | Entradas                 | Salidas |
+| ------------------------- | --------------------------- | ------------------------ | ------- |
+| `MimiTimeline`            | `[mimiTimeline]`            | comunes: class           | —       |
+| `MimiTimelineItem`        | `[mimiTimelineItem]`        | `status`, comunes: class | —       |
+| `MimiTimelineMarker`      | `[mimiTimelineMarker]`      | comunes: class           | —       |
+| `MimiTimelineHeader`      | `[mimiTimelineHeader]`      | comunes: class           | —       |
+| `MimiTimelineTitle`       | `[mimiTimelineTitle]`       | comunes: class           | —       |
+| `MimiTimelineTime`        | `[mimiTimelineTime]`        | comunes: class           | —       |
+| `MimiTimelineDescription` | `[mimiTimelineDescription]` | comunes: class           | —       |
+
+- Textos: `MIMI_TIMELINE_TEXT` (`done`, `current`, `upcoming`), `MIMI_TIMELINE_TEXT_EN`, `MIMI_TIMELINE_TEXT_ES`, `provideMimiTimelineText`.
+- **Variables propias** (`--mimi-…`): timeline-done, timeline-done-foreground, timeline-dot, timeline-gap, timeline-halo, timeline-halo-color, timeline-line, timeline-line-color, timeline-marker, timeline-upcoming.
+- **Exports** (`index.ts`): `MimiTimeline`, `MimiTimelineDescription`, `MimiTimelineHeader`, `MimiTimelineImports`, `MimiTimelineItem`, `MimiTimelineMarker`, `MimiTimelineStatus`, `MimiTimelineText`, `MimiTimelineTime`, `MimiTimelineTitle`, `MIMI_TIMELINE_TEXT`, `MIMI_TIMELINE_TEXT_EN`, `MIMI_TIMELINE_TEXT_ES`, `provideMimiTimelineText`.
+
 ### toast
 
 - **Textos** `MimiToastText`: region, close.
@@ -714,4 +768,4 @@ Agregado en la 0.9.4 (G5.8, D14), después de congelar la API: es una adición, 
 
 ### theme
 
-- **Exports** (`index.ts`): `MIMI_THEME`, `MIMI_THEME_NEUTRAL`, `MIMI_THEME_STYLE_ID`, `MimiAccordionTokens`, `MimiAvatarTokens`, `MimiBadgeTokens`, `MimiButtonTokens`, `MimiCardTokens`, `MimiCheckboxTokens`, `MimiChipTokens`, `MimiColorPickerTokens`, `MimiColorTokens`, `MimiComboboxTokens`, `MimiCommandTokens`, `MimiComponentTokens`, `MimiConfirmTokens`, `MimiControlSizeTokens`, `MimiControlTokens`, `MimiDateTokens`, `MimiDialogTokens`, `MimiEffectTokens`, `MimiEmptyTokens`, `MimiFieldTokens`, `MimiFileUploadTokens`, `MimiFontTokens`, `MimiInputMaskTokens`, `MimiInputOtpTokens`, `MimiInputTokens`, `MimiLoadingTokens`, `MimiMenuTokens`, `MimiMotionTokens`, `MimiNumberInputTokens`, `MimiPaginationTokens`, `MimiPasswordTokens`, `MimiPopoverTokens`, `MimiProgressTokens`, `MimiRadioGroupTokens`, `MimiRadiusTokens`, `MimiRatingTokens`, `MimiScrollAreaTokens`, `MimiSelectTokens`, `MimiSeparatorTokens`, `MimiShadowTokens`, `MimiSharedTokens`, `MimiSheetTokens`, `MimiSkeletonTokens`, `MimiSliderTokens`, `MimiSortableTokens`, `MimiStepperTokens`, `MimiSwitchTokens`, `MimiTableTokens`, `MimiTabsTokens`, `MimiTagsInputTokens`, `MimiTextareaTokens`, `MimiThemePreset`, `MimiTimePickerTokens`, `MimiToastTokens`, `MimiToggleGroupTokens`, `MimiToolbarTokens`, `MimiTooltipTokens`, `MimiTreeTokens`, `applyMimiTheme`, `mimiThemeToCss`, `provideMimiTheme`.
+- **Exports** (`index.ts`): `MIMI_THEME`, `MIMI_THEME_NEUTRAL`, `MIMI_THEME_STYLE_ID`, `MimiAccordionTokens`, `MimiAvatarTokens`, `MimiBadgeTokens`, `MimiButtonTokens`, `MimiCardTokens`, `MimiCheckboxTokens`, `MimiChipTokens`, `MimiColorPickerTokens`, `MimiColorTokens`, `MimiComboboxTokens`, `MimiCommandTokens`, `MimiComponentTokens`, `MimiConfirmTokens`, `MimiControlSizeTokens`, `MimiControlTokens`, `MimiDateTokens`, `MimiDialogTokens`, `MimiEffectTokens`, `MimiEmptyTokens`, `MimiFieldTokens`, `MimiFileUploadTokens`, `MimiFontTokens`, `MimiImagePreviewTokens`, `MimiInputMaskTokens`, `MimiInputOtpTokens`, `MimiInputTokens`, `MimiLoadingTokens`, `MimiMenuTokens`, `MimiMotionTokens`, `MimiNumberInputTokens`, `MimiPaginationTokens`, `MimiPasswordTokens`, `MimiPopoverTokens`, `MimiProgressTokens`, `MimiRadioGroupTokens`, `MimiRadiusTokens`, `MimiRatingTokens`, `MimiScrollAreaTokens`, `MimiSelectTokens`, `MimiSeparatorTokens`, `MimiShadowTokens`, `MimiSharedTokens`, `MimiSheetTokens`, `MimiSidebarTokens`, `MimiSkeletonTokens`, `MimiSliderTokens`, `MimiSortableTokens`, `MimiStepperTokens`, `MimiSwitchTokens`, `MimiTableTokens`, `MimiTabsTokens`, `MimiTagsInputTokens`, `MimiTextareaTokens`, `MimiThemePreset`, `MimiTimePickerTokens`, `MimiTimelineTokens`, `MimiToastTokens`, `MimiToggleGroupTokens`, `MimiToolbarTokens`, `MimiTooltipTokens`, `MimiTreeTokens`, `applyMimiTheme`, `mimiThemeToCss`, `provideMimiTheme`.

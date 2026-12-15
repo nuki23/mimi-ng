@@ -62,7 +62,10 @@ export type TokenComponent =
   | 'radioGroup'
   | 'scrollArea'
   | 'timePicker'
-  | 'rating';
+  | 'rating'
+  | 'timeline'
+  | 'imagePreview'
+  | 'sidebar';
 
 /**
  * Prefijo de cada componente, el mismo que COMPONENT_PREFIX de ui-core (desde P5, el nombre
@@ -116,6 +119,9 @@ export const TOKEN_PREFIX: Record<TokenComponent, string> = {
   scrollArea: 'scrollbar',
   timePicker: 'time-picker',
   rating: 'rating',
+  timeline: 'timeline',
+  imagePreview: 'image-preview',
+  sidebar: 'sidebar',
 };
 
 export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
@@ -2480,14 +2486,21 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       name: '--mimi-scrollbar-width',
       default: 'thin',
       preset: true,
-      description: 'El grosor de la barra: `thin`, `auto` o `none`.',
+      description: 'En Firefox, el grosor de la barra: `thin`, `auto` o `none`.',
     },
     {
       name: '--mimi-scrollbar-thumb',
-      default: 'muted-foreground al 45 %',
-      inherits: '--mimi-muted-foreground',
+      default: 'foreground al 18 %',
+      inherits: '--mimi-foreground',
       preset: false,
       description: 'El pulgar de la barra.',
+    },
+    {
+      name: '--mimi-scrollbar-thumb-hover',
+      default: 'foreground al 32 %',
+      inherits: '--mimi-foreground',
+      preset: false,
+      description: 'El pulgar con el ratón encima (Chrome, Edge y Safari).',
     },
     {
       name: '--mimi-scrollbar-track',
@@ -2499,7 +2512,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       name: '--mimi-scrollbar-size',
       default: '10px',
       preset: true,
-      description: 'Grosor de la barra en un Safari anterior a la 26.2.',
+      description: 'El grosor de la barra en Chrome, Edge y Safari (`0` la oculta).',
     },
     {
       name: '--mimi-scrollbar-fade',
@@ -2545,9 +2558,21 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-time-picker-column-width',
-      default: '3.5rem',
+      default: '4.5rem',
       preset: true,
       description: 'Ancho mínimo de cada columna.',
+    },
+    {
+      name: '--mimi-time-picker-column-max-width',
+      default: '7rem',
+      preset: true,
+      description: 'Ancho máximo de cada columna: hasta él reparten el ancho de la hoja.',
+    },
+    {
+      name: '--mimi-time-picker-gap',
+      default: '0.5rem',
+      preset: true,
+      description: 'Espacio entre las columnas.',
     },
     {
       name: '--mimi-time-picker-option-height',
@@ -2597,6 +2622,174 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       inherits: '--mimi-muted-foreground',
       preset: false,
       description: 'Borde de las estrellas vacías.',
+    },
+  ],
+  timeline: [
+    {
+      name: '--mimi-timeline-marker',
+      default: '1.75rem',
+      preset: true,
+      description: 'Diámetro del punto de un paso, o de tu marca.',
+    },
+    {
+      name: '--mimi-timeline-dot',
+      default: '0.75rem',
+      preset: true,
+      description: 'Diámetro del punto pequeño de un evento de actividad.',
+    },
+    {
+      name: '--mimi-timeline-line',
+      default: '2px',
+      preset: true,
+      description: 'Grosor de la línea que une los eventos.',
+    },
+    {
+      name: '--mimi-timeline-gap',
+      default: '1.25rem',
+      preset: true,
+      description: 'Espacio debajo de cada evento.',
+    },
+    {
+      name: '--mimi-timeline-halo',
+      default: '4px',
+      preset: true,
+      description: 'Grosor del halo del paso actual.',
+    },
+    {
+      name: '--mimi-timeline-done',
+      default: 'primary',
+      inherits: '--mimi-primary',
+      preset: false,
+      description: 'Punto de un paso hecho, borde del actual y línea tras un paso hecho.',
+    },
+    {
+      name: '--mimi-timeline-done-foreground',
+      default: 'primary-foreground',
+      inherits: '--mimi-primary-foreground',
+      preset: false,
+      description: 'El check de un paso hecho.',
+    },
+    {
+      name: '--mimi-timeline-halo-color',
+      default: 'ring-soft',
+      inherits: '--mimi-ring-soft',
+      preset: false,
+      description: 'Color del halo del paso actual.',
+    },
+    {
+      name: '--mimi-timeline-upcoming',
+      default: 'input',
+      inherits: '--mimi-input',
+      preset: false,
+      description: 'Borde del punto de un paso por venir.',
+    },
+    {
+      name: '--mimi-timeline-line-color',
+      default: 'input',
+      inherits: '--mimi-input',
+      preset: false,
+      description: 'La línea, salvo después de un paso hecho.',
+    },
+  ],
+  imagePreview: [
+    {
+      name: '--mimi-image-preview-radius',
+      default: 'radius-md',
+      inherits: '--mimi-radius-md',
+      preset: true,
+      description: 'Radio de las miniaturas de la galería.',
+    },
+    {
+      name: '--mimi-image-preview-tool',
+      default: '36px',
+      preset: true,
+      description: 'Diámetro de los botones redondos del visor.',
+    },
+  ],
+  sidebar: [
+    {
+      name: '--mimi-sidebar-width',
+      default: '14.5rem',
+      preset: true,
+      description: 'Ancho abierta.',
+    },
+    {
+      name: '--mimi-sidebar-width-collapsed',
+      default: '3.75rem',
+      preset: true,
+      description: 'Ancho plegada, solo con los íconos.',
+    },
+    {
+      name: '--mimi-sidebar-sheet-width',
+      default: '18rem',
+      preset: true,
+      description: 'Ancho de la hoja en el teléfono.',
+    },
+    {
+      name: '--mimi-sidebar-padding',
+      default: '0.5rem',
+      preset: true,
+      description: 'Relleno de la barra.',
+    },
+    {
+      name: '--mimi-sidebar-item-height',
+      default: '2.125rem',
+      preset: true,
+      description: 'Alto de cada ítem.',
+    },
+    {
+      name: '--mimi-sidebar-text',
+      default: '0.8125rem',
+      preset: true,
+      description: 'Tamaño del texto de los ítems.',
+    },
+    {
+      name: '--mimi-sidebar-button',
+      default: '1.875rem',
+      preset: true,
+      description: 'Tamaño de los botones de plegar y de abrir.',
+    },
+    {
+      name: '--mimi-sidebar-bg',
+      default: 'card',
+      inherits: '--mimi-card',
+      preset: false,
+      description: 'Fondo de la barra.',
+    },
+    {
+      name: '--mimi-sidebar-border',
+      default: 'border',
+      inherits: '--mimi-border',
+      preset: false,
+      description: 'Borde de la barra y línea del pie.',
+    },
+    {
+      name: '--mimi-sidebar-item-hover',
+      default: 'accent',
+      inherits: '--mimi-accent',
+      preset: false,
+      description: 'Fondo de un ítem con el ratón encima.',
+    },
+    {
+      name: '--mimi-sidebar-item-current',
+      default: 'accent',
+      inherits: '--mimi-accent',
+      preset: false,
+      description: 'Fondo del ítem actual.',
+    },
+    {
+      name: '--mimi-sidebar-badge-bg',
+      default: 'primary-subtle',
+      inherits: '--mimi-primary-subtle',
+      preset: false,
+      description: 'Fondo de las insignias.',
+    },
+    {
+      name: '--mimi-sidebar-badge-fg',
+      default: 'primary',
+      inherits: '--mimi-primary',
+      preset: false,
+      description: 'Texto de las insignias.',
     },
   ],
 };

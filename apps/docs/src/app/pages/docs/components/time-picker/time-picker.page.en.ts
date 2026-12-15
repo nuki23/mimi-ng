@@ -25,12 +25,14 @@ export const TIME_PICKER_PAGE_EN: Translation<typeof TIME_PICKER_PAGE> = {
           'Disabled, read-only (it takes focus but does not open the panel) and with an error, as a form leaves it.',
       },
     ],
-    advanced: [
+    variants: [
       {
         title: '12 or 24 hours',
         sentence:
           'The locale decides the format; `hourCycle` sets it. In 12-hour time, the AM / PM column appears.',
       },
+    ],
+    advanced: [
       {
         title: 'On the phone',
         sentence:

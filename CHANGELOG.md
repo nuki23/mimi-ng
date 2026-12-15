@@ -2,6 +2,77 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
+## 0.9.4 (15/12/2026): nueve componentes nuevos y la guía «Formularios»
+
+Sin rupturas (spec 12): solo se agregan componentes, tipos y variables; ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.
+
+### Cómo actualizar desde la 0.9.3
+
+Instala la 0.9.4 (`npm i -D @mimi-ng/cli@0.9.4`, o con tu gestor) y ejecuta `ng g mimi` con tus componentes; con `--dry-run` ves antes lo que haría. Cambia el tema: `theme-base.css` agrega variables (la escala de Empty y la de Rating, abajo) y `theme/types.ts` los tipos de los componentes nuevos; nada de lo que ya estaba cambia.
+
+- **No modificaste el tema:** se actualiza solo y la CLI lo dice («theme actualizado de 0.9.3 a 0.9.4»). Los componentes que no tocaste, igual.
+- **Modificaste el tema o un componente:** `ng g mimi` no cambia nada y muestra el aviso de siempre, con sus tres salidas (`--overwrite`, adaptar a mano o `--partial`; ver «Cómo actualizar desde la 0.9.0», en la 0.9.1). Para adaptar a mano el tema, copia estas líneas en `theme-base.css`, al final de los bloques de la escala (`:root, [data-size='md']`, `[data-size='sm']` y `[data-size='lg']`), como las de los demás componentes:
+
+  ```css
+  /* :root, [data-size='md'] */
+  --mimi-empty-p: var(--mimi-empty-padding, 2rem);
+  --mimi-empty-icon-s: var(--mimi-empty-icon-size, 44px);
+  --mimi-empty-svg: 22px;
+  --mimi-empty-title: 1rem;
+  --mimi-empty-text: 0.875rem;
+  --mimi-empty-gap-s: 0.5rem;
+  --mimi-rating-s: var(--mimi-rating-size, 1.25rem);
+  /* [data-size='sm'] */
+  --mimi-empty-p: 1.5rem;
+  --mimi-empty-icon-s: 36px;
+  --mimi-empty-svg: 18px;
+  --mimi-empty-title: 0.9375rem;
+  --mimi-empty-text: 0.8125rem;
+  --mimi-empty-gap-s: 0.375rem;
+  --mimi-rating-s: 1rem;
+  /* [data-size='lg'] */
+  --mimi-empty-p: 3rem;
+  --mimi-empty-icon-s: 52px;
+  --mimi-empty-svg: 26px;
+  --mimi-empty-title: 1.125rem;
+  --mimi-empty-text: 0.9375rem;
+  --mimi-empty-gap-s: 0.75rem;
+  --mimi-rating-s: 1.5rem;
+  ```
+
+  Sin ellas, Empty y Rating usan sus valores de respaldo de `md` en los tres tamaños. Los demás componentes nuevos no necesitan nada en `theme-base.css`: sus variables tienen respaldo a tokens que ya existían.
+
+### Componentes
+
+**Añadido** (cada uno con `ng g mimi <nombre>`, su página en el sitio, en español e inglés, y sus variables `--mimi-<nombre>-*` en la tabla de tokens):
+
+- **Empty** (`empty`): el estado vacío. `MimiEmpty` (variantes normal y con borde punteado, tamaños `sm`, `md`, `lg`), `MimiEmptyIcon`, `MimiEmptyTitle`, `MimiEmptyDescription`, `MimiEmptyActions`, `MimiEmptyImports`, `MimiEmptyVariant`; en el preset, `components.empty`.
+- **Button Group** (`button-group`): `[mimiButtonGroup]` junta Buttons en una fila o columna (`orientation`), con los bordes pegados, `role="group"` y su `aria-label`; cada botón anima como Button. `MimiButtonGroup`, `MimiButtonGroupOrientation`. No cambia Button.
+- **Radio Group** (`radio-group`): patrón Radio Group de la APG (una parada de Tab, flechas que mueven y eligen), variantes `list` y `card`, vertical u horizontal, deshabilitado por grupo o por ítem y error con `data-invalid`; `FormValueControl` (Signal Forms, Reactive Forms y `ngModel`). El punto entra con una escala y las tarjetas se hunden al presionar. `MimiRadioGroup`, `MimiRadioGroupItem`, `MimiRadioGroupIcon`, `MimiRadioGroupDescription`, `MimiRadioGroupImports`, `MimiRadioGroupVariant`, `MimiRadioGroupOrientation`; en el preset, `components.radioGroup`.
+- **Scroll Area** (`scroll-area`): `[mimiScrollArea]`, la barra nativa con el aspecto de Mimi: fina, sin flechas (también en Chrome de Windows), pulgar redondeado; sombras en los bordes con `edges`; se enfoca solo si desborda. `MimiScrollArea`, `MimiScrollAreaOrientation`; variables `--mimi-scrollbar-*` y, en el preset, `components.scrollArea`.
+- **Time Picker** (`time-picker`): de la familia de Date Picker (mismo disparador y panel, mismo `size`), 12 o 24 horas según `hourCycle` o el idioma, columnas anchas en la hoja del teléfono; `FormValueControl`. `MimiTimePicker`, `MimiTime`, `mimiIsTime`, `mimiTimeToMinutes`, `mimiTime`, `mimiFormatTime`, `mimiUses12Hours`, `mimiDayPeriods`; textos `MIMI_TIME_PICKER_TEXT`; en el preset, `components.timePicker`.
+- **Rating** (`rating`): estrellas de solo lectura o editables (grupo de radios), medias estrellas, `sm`, `md`, `lg`; `FormValueControl`. `MimiRating`; textos `MIMI_RATING_TEXT`; en el preset, `components.rating`.
+- **Timeline** (`timeline`): directivas sobre tu `ol`/`ul` y `li`, para el seguimiento de un pedido (`status`: hecho, actual, por venir; el actual con `aria-current="step"`) o la actividad (con un avatar o un ícono). `MimiTimeline`, `MimiTimelineItem`, `MimiTimelineMarker`, `MimiTimelineHeader`, `MimiTimelineTitle`, `MimiTimelineTime`, `MimiTimelineDescription`, `MimiTimelineImports`, `MimiTimelineStatus`; textos `MIMI_TIMELINE_TEXT`; en el preset, `components.timeline`.
+- **Image Preview** (`image-preview`, instala también Dialog): una galería de miniaturas que abre un visor sobre Dialog, con acercar, girar, descargar, anterior y siguiente (también ← y →), la tira de miniaturas y el foco devuelto a la miniatura. `MimiImagePreview` (`open(i)`, `close()`), `MimiImage`, `MimiImagePreviewImports`; textos `MIMI_IMAGE_PREVIEW_TEXT`; en el preset, `components.imagePreview`.
+- **Sidebar** (`sidebar`, instala también Button, Sheet y Tooltip): el menú lateral de una aplicación, con grupos con título, insignias y el ítem actual; se pliega a íconos con el nombre en un tooltip, y en el teléfono es una hoja. `MimiSidebar` (`[(collapsed)]`, `[(open)]`, `breakpoint`), `MimiSidebarCollapse`, `MimiSidebarTrigger`, `MimiSidebarHeader`, `MimiSidebarContent`, `MimiSidebarFooter`, `MimiSidebarGroup`, `MimiSidebarGroupLabel`, `MimiSidebarItem`, `MimiSidebarLabel`, `MimiSidebarBadge`, `MimiSidebarImports`; textos `MIMI_SIDEBAR_TEXT`; en el preset, `components.sidebar`.
+- **Tema:** los tipos `MimiEmptyTokens`, `MimiRadioGroupTokens`, `MimiScrollAreaTokens`, `MimiTimePickerTokens`, `MimiRatingTokens`, `MimiTimelineTokens`, `MimiImagePreviewTokens` y `MimiSidebarTokens`, y las variables de la escala de Empty y Rating en `theme-base.css` (arriba). Cambian `theme/theme-base.css`, `theme/types.ts` y `theme/provider.ts`.
+
+**Cambiado** (sin cambio de API):
+
+- **dashboard-01:** solo un comentario (ya no cita una decisión interna). Al actualizar, el archivo cuenta como cambiado en la versión nueva.
+
+### CLI
+
+- **Arreglo:** con un Angular de prueba (`next`, `rc`), `ng g mimi` agrega `@angular/aria` y `@angular/cdk` en la versión exacta de `@angular/core`, en vez de con su rango, para que npm no elija versiones distintas de los dos. Con versiones estables, nada cambia.
+- El README del paquete, en inglés y en español.
+
+### Documentación
+
+Solo el sitio; sin efecto en lo que copia la CLI:
+
+- **Guía «Formularios»** (Signal Forms y Reactive Forms en cada ejemplo): inicio de sesión, registro con contraseña que coincide, dirección con campos que dependen de otros, una lista de ítems, Radio Group en tarjetas y **Fechas** (Date Picker entre una fecha fija y hoy, con la misma regla en el formulario, y un periodo con dos Date Picker y su validador entre campos).
+- **El sitio en inglés** (`/en`), con el idioma en la cabecera, y **`llms.txt`**, `llms-full.txt` y un `.md` por página, en los dos idiomas.
+
 ## 0.9.3 (14/12/2026): variables de movimiento, `sheetClass` en los menús y `sm` coherente
 
 Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita. Se añaden entradas y variables nuevas (Command, Dropdown Menu, Context Menu y los temas); cambian el aspecto de `sm` en algunos campos y dónde queda la opción elegida en la hoja de Select.

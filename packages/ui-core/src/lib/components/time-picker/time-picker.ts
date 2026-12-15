@@ -53,11 +53,18 @@ const TRIGGER = cn(
 const PANEL =
   'w-auto p-[var(--mimi-time-picker-padding,8px)] bg-[color:var(--mimi-time-picker-menu-bg,var(--mimi-popover))] shadow-[shadow:var(--mimi-time-picker-menu-shadow,var(--mimi-shadow-popover))]';
 
+/*
+ * Las columnas reparten el ancho del panel (en la hoja del teléfono, el de la hoja) hasta un
+ * máximo, y se centran juntas; la opción elegida ocupa el ancho de su columna. Sin barra
+ * visible: se desplazan con la rueda, el dedo o las flechas (una barra gris dentro de cada
+ * columna las estrechaba).
+ */
+const COLUMNS = 'flex w-full justify-center gap-[var(--mimi-time-picker-gap,0.5rem)]';
 const COLUMN =
-  'relative flex max-h-[var(--mimi-time-picker-column-height,14rem)] min-w-[var(--mimi-time-picker-column-width,3.5rem)] flex-col gap-0.5 overflow-y-auto overscroll-contain px-0.5 py-0.5 [scrollbar-width:thin]';
+  'relative flex max-h-[var(--mimi-time-picker-column-height,14rem)] min-w-[var(--mimi-time-picker-column-width,4.5rem)] max-w-[var(--mimi-time-picker-column-max-width,7rem)] flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-0.5 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
 const OPTION = cn(
-  'flex h-[var(--mimi-time-picker-option-height,2rem)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] px-2 text-[length:var(--mimi-field-text,0.875rem)] tabular-nums select-none mimi-transition',
+  'flex h-[var(--mimi-time-picker-option-height,2rem)] w-full shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] px-2 text-[length:var(--mimi-field-text,0.875rem)] tabular-nums select-none mimi-transition',
   buttonFocusStyles,
   'focus-visible:outline-offset-[-2px]',
 );
@@ -146,7 +153,12 @@ const toTime = (value: unknown): number | null => mimiTimeToMinutes(value);
         }}</span>
       </button>
       <ng-template mimiPopoverContent>
-        <div #columnList class="flex justify-center gap-1" [attr.data-size]="sized.effective()">
+        <div
+          #columnList
+          data-slot="columns"
+          [class]="columnsClasses"
+          [attr.data-size]="sized.effective()"
+        >
           @for (column of columns(); track column.part) {
             <div
               role="listbox"
@@ -265,6 +277,7 @@ export class MimiTimePicker implements FormValueControl<MimiTime | null>, MimiFi
   });
   protected readonly classes = computed(() => cn(TRIGGER, this.userClass()));
   protected readonly panelClasses = computed(() => cn(PANEL, this.panelClass()));
+  protected readonly columnsClasses = COLUMNS;
   protected readonly columnClasses = COLUMN;
 
   /** Minutos desde las 00:00 del valor (solo si es una hora válida). */

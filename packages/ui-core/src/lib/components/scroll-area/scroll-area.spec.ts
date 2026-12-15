@@ -91,19 +91,27 @@ describe('MimiScrollArea', () => {
     expect(area.hasAttribute('aria-label')).toBe(false);
   });
 
-  it('la barra nativa: scrollbar-color y scrollbar-width con los tokens, y ::-webkit-scrollbar solo sin ellos', async () => {
+  it('la barra nativa (M.40): ::-webkit-scrollbar primero, sin flechas; scrollbar-width y scrollbar-color solo sin ::-webkit-scrollbar', async () => {
     const { area } = await setup();
-    expect(area.classList).toContain('[scrollbar-width:var(--mimi-scrollbar-width,thin)]');
-    expect(
-      [...area.classList].some((c) => c.startsWith('[scrollbar-color:var(--mimi-scrollbar-thumb,')),
-    ).toBe(true);
-    expect(
-      [...area.classList].every(
-        (c) =>
-          !c.includes('::-webkit-scrollbar') ||
-          c.startsWith('not-supports-[scrollbar-color:auto]:'),
-      ),
-    ).toBe(true);
+    const classes = [...area.classList];
+    // En Chrome, Edge y Safari: fina, sin botones de flecha, pulgar redondeado.
+    expect(classes).toContain('[&::-webkit-scrollbar]:size-[var(--mimi-scrollbar-size,10px)]');
+    expect(classes).toContain('[&::-webkit-scrollbar-button]:hidden');
+    expect(classes).toContain('[&::-webkit-scrollbar-thumb]:rounded-full');
+    expect(classes.some((c) => c.startsWith('[&::-webkit-scrollbar-thumb:hover]:bg-'))).toBe(true);
+    // Nada de ::-webkit-scrollbar queda detrás de un @supports: va primero.
+    const webkit = classes.filter(
+      (c) => c.includes(':[&::-webkit-scrollbar') || c.startsWith('[&::-webkit'),
+    );
+    expect(webkit.length).toBeGreaterThan(0);
+    expect(webkit.filter((c) => !c.startsWith('[&::-webkit-scrollbar'))).toEqual([]);
+    // scrollbar-width y scrollbar-color, solo donde no hay ::-webkit-scrollbar (Firefox): en
+    // Chrome 121 o posterior apagarían ::-webkit-scrollbar y volverían las flechas.
+    const standard = classes.filter((c) => /\[scrollbar-(width|color):/.test(c));
+    expect(standard.length).toBe(2);
+    for (const c of standard) {
+      expect(c.startsWith('not-supports-[selector(::-webkit-scrollbar)]:'), c).toBe(true);
+    }
     // Sin barra falsa: nada dibujado dentro.
     expect(area.querySelector('[data-slot="scrollbar"]')).toBeNull();
   });

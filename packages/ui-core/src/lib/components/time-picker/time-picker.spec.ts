@@ -177,6 +177,28 @@ describe('MimiTimePicker', { timeout: 20_000 }, () => {
     expect(document.activeElement?.closest('[data-part]')?.getAttribute('data-part')).toBe('hours');
   });
 
+  it('columnas (M.41): reparten el ancho con un máximo, la elegida a lo ancho y sin barra visible', async () => {
+    const { panel, column, open } = await setup();
+    await open('plain');
+    const list = panel()!.querySelector<HTMLElement>('[data-slot="columns"]')!;
+    // La fila ocupa el ancho del panel (en la hoja del teléfono, el de la hoja).
+    expect(list.classList).toContain('w-full');
+    for (const part of ['hours', 'minutes']) {
+      const classes = [...column(part).classList];
+      // Cada columna crece hasta un máximo (sin apretarse en el centro de la hoja).
+      expect(classes).toContain('flex-1');
+      expect(classes).toContain('max-w-[var(--mimi-time-picker-column-max-width,7rem)]');
+      expect(classes).toContain('min-w-[var(--mimi-time-picker-column-width,4.5rem)]');
+      // Sin barra visible: ni la estándar ni la de ::-webkit-scrollbar.
+      expect(classes).toContain('[scrollbar-width:none]');
+      expect(classes).toContain('[&::-webkit-scrollbar]:hidden');
+      expect(classes).not.toContain('[scrollbar-width:thin]');
+      // La opción elegida ocupa el ancho de su columna.
+      const selected = column(part).querySelector<HTMLElement>('[aria-selected="true"]');
+      if (selected) expect(selected.classList).toContain('w-full');
+    }
+  });
+
   it('en 12 horas, una tercera columna a. m. / p. m. que cambia de mitad del día', async () => {
     const { h, fixture, column, option, open } = await setup();
     await open('english');

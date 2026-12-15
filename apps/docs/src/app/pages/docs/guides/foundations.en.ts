@@ -205,7 +205,7 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
             rows: [
               [
                 'Only Angular and Tailwind',
-                'Avatar, Badge, Button, Button Group, Card, Empty, Scroll Area, Separator and Skeleton',
+                'Avatar, Badge, Button, Button Group, Card, Empty, Scroll Area, Separator, Skeleton and Timeline',
               ],
               [
                 '@angular/forms (already in your project)',
@@ -213,7 +213,7 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
               ],
               [
                 '@angular/cdk',
-                'Popover and Tooltip (positioning), Dialog and Confirm (dialog), Toast (announcements) and Toolbar (FocusKeyManager)',
+                'Popover and Tooltip (positioning), Dialog, Confirm and Image Preview (dialog), Sheet and Sidebar (sheet), Toast (announcements) and Toolbar (FocusKeyManager)',
               ],
               ['@angular/aria and @angular/cdk', 'Select, Dropdown Menu, Context Menu and Tabs'],
               [

@@ -627,6 +627,33 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
     expect(css).toContain('--mimi-time-picker-option-height: 2.25rem;');
   });
 
+  it('sidebar (G5.1): el preset genera --mimi-sidebar-*', () => {
+    const css = mimiThemeToCss({
+      components: { sidebar: { width: '16rem', widthCollapsed: '4rem', itemHeight: '2.5rem' } },
+    });
+    expect(css).toContain('--mimi-sidebar-width: 16rem;');
+    expect(css).toContain('--mimi-sidebar-width-collapsed: 4rem;');
+    expect(css).toContain('--mimi-sidebar-item-height: 2.5rem;');
+  });
+
+  it('imagePreview (G5.4): el preset genera --mimi-image-preview-*', () => {
+    const css = mimiThemeToCss({
+      components: { imagePreview: { radius: '1rem', tool: '40px' } },
+    });
+    expect(css).toContain('--mimi-image-preview-radius: 1rem;');
+    expect(css).toContain('--mimi-image-preview-tool: 40px;');
+  });
+
+  it('timeline (G5.5): el preset genera --mimi-timeline-*', () => {
+    const css = mimiThemeToCss({
+      components: { timeline: { marker: '2rem', line: '3px', gap: '1rem', halo: '6px' } },
+    });
+    expect(css).toContain('--mimi-timeline-marker: 2rem;');
+    expect(css).toContain('--mimi-timeline-line: 3px;');
+    expect(css).toContain('--mimi-timeline-gap: 1rem;');
+    expect(css).toContain('--mimi-timeline-halo: 6px;');
+  });
+
   it('rating (G5.8): el preset genera --mimi-rating-*', () => {
     const css = mimiThemeToCss({ components: { rating: { size: '1.75rem' } } });
     expect(css).toContain('--mimi-rating-size: 1.75rem;');

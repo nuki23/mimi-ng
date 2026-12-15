@@ -63,6 +63,9 @@ const FOLDER: Record<TokenComponent, string | readonly string[]> = {
   scrollArea: 'scroll-area',
   timePicker: 'time-picker',
   rating: 'rating',
+  timeline: 'timeline',
+  imagePreview: 'image-preview',
+  sidebar: 'sidebar',
 };
 
 /**

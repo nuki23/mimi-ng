@@ -703,6 +703,55 @@ export interface MimiComponentTokens {
   scrollArea?: MimiScrollAreaTokens;
   timePicker?: MimiTimePickerTokens;
   rating?: MimiRatingTokens;
+  timeline?: MimiTimelineTokens;
+  imagePreview?: MimiImagePreviewTokens;
+  sidebar?: MimiSidebarTokens;
+}
+
+/**
+ * Sidebar: las medidas de la barra y de sus ítems. Los colores van en el CSS
+ * (`--mimi-sidebar-bg`, `-border`, `-item-hover`, `-item-current`, `-badge-bg`, `-badge-fg`).
+ */
+export interface MimiSidebarTokens {
+  /** Ancho abierta (14.5rem, 232 px). */
+  width?: string;
+  /** Ancho plegada (3.75rem, 60 px). */
+  widthCollapsed?: string;
+  /** Ancho de la hoja en el teléfono (18rem). */
+  sheetWidth?: string;
+  /** Relleno de la barra (0.5rem). */
+  padding?: string;
+  /** Alto de cada ítem (2.125rem, 34 px). */
+  itemHeight?: string;
+  /** Tamaño del texto de los ítems (0.8125rem). */
+  text?: string;
+  /** Tamaño de los botones de plegar y de abrir (1.875rem, 30 px). */
+  button?: string;
+}
+
+/** Image Preview: las esquinas de las miniaturas y el tamaño de los botones del visor. */
+export interface MimiImagePreviewTokens {
+  /** Radio de las miniaturas de la galería (`--mimi-radius-md`). */
+  radius?: string;
+  /** Diámetro de los botones redondos del visor (36px). */
+  tool?: string;
+}
+
+/**
+ * Timeline: las medidas de la marca y de la línea. Los colores van en el CSS
+ * (`--mimi-timeline-done`, `-done-foreground`, `-halo-color`, `-upcoming`, `-line-color`).
+ */
+export interface MimiTimelineTokens {
+  /** Diámetro del punto de un paso, o de tu marca (1.75rem). */
+  marker?: string;
+  /** Diámetro del punto pequeño de un evento de actividad (0.75rem). */
+  dot?: string;
+  /** Grosor de la línea que une los eventos (2px). */
+  line?: string;
+  /** Espacio debajo de cada evento (1.25rem). */
+  gap?: string;
+  /** Grosor del halo del paso actual (4px). */
+  halo?: string;
 }
 
 /**
@@ -723,20 +772,25 @@ export interface MimiTimePickerTokens {
   padding?: string;
   /** Alto máximo de cada columna (14rem). */
   columnHeight?: string;
-  /** Ancho mínimo de cada columna (3.5rem). */
+  /** Ancho mínimo de cada columna (4.5rem). */
   columnWidth?: string;
+  /** Ancho máximo de cada columna: hasta él reparten el ancho de la hoja del teléfono (7rem). */
+  columnMaxWidth?: string;
+  /** Espacio entre las columnas (0.5rem). */
+  gap?: string;
   /** Alto de cada opción (2rem). */
   optionHeight?: string;
 }
 
 /**
  * Scroll Area: la barra nativa. Prefijo `scrollbar` (`--mimi-scrollbar-*`). Los colores van en el
- * CSS (`--mimi-scrollbar-thumb`, `-track`; y `-fade` y `-shadow` para las sombras de `edges`).
+ * CSS (`--mimi-scrollbar-thumb`, `-thumb-hover`, `-track`; y `-fade` y `-shadow` para las sombras
+ * de `edges`).
  */
 export interface MimiScrollAreaTokens {
-  /** `scrollbar-width`: `thin` (por defecto), `auto` o `none`. */
+  /** `scrollbar-width` donde no hay `::-webkit-scrollbar` (Firefox): `thin` (por defecto), `auto` o `none`. */
   width?: string;
-  /** Grosor de la barra en un Safari anterior a la 26.2 (`::-webkit-scrollbar`; 10px). */
+  /** Grosor de la barra en Chrome, Edge y Safari (`::-webkit-scrollbar`; 10px; `0` la oculta). */
   size?: string;
 }
 

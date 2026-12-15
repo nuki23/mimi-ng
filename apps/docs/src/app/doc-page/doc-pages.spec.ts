@@ -91,6 +91,12 @@ import { BUTTON_GROUP_PAGE } from '../pages/docs/components/button-group/button-
 import { ButtonGroupPage } from '../pages/docs/components/button-group/button-group-page';
 import { RATING_PAGE } from '../pages/docs/components/rating/rating.page';
 import { RatingPage } from '../pages/docs/components/rating/rating-page';
+import { TIMELINE_PAGE } from '../pages/docs/components/timeline/timeline.page';
+import { TimelinePage } from '../pages/docs/components/timeline/timeline-page';
+import { IMAGE_PREVIEW_PAGE } from '../pages/docs/components/image-preview/image-preview.page';
+import { ImagePreviewPage } from '../pages/docs/components/image-preview/image-preview-page';
+import { SIDEBAR_PAGE } from '../pages/docs/components/sidebar/sidebar.page';
+import { SidebarPage } from '../pages/docs/components/sidebar/sidebar-page';
 import { TIME_PICKER_PAGE } from '../pages/docs/components/time-picker/time-picker.page';
 import { TimePickerPage } from '../pages/docs/components/time-picker/time-picker-page';
 import { SCROLL_AREA_PAGE } from '../pages/docs/components/scroll-area/scroll-area.page';
@@ -141,6 +147,9 @@ const PAGES: Record<string, { page: DocPage; component: Type<unknown> }> = {
   'scroll-area': { page: SCROLL_AREA_PAGE, component: ScrollAreaPage },
   'time-picker': { page: TIME_PICKER_PAGE, component: TimePickerPage },
   rating: { page: RATING_PAGE, component: RatingPage },
+  timeline: { page: TIMELINE_PAGE, component: TimelinePage },
+  'image-preview': { page: IMAGE_PREVIEW_PAGE, component: ImagePreviewPage },
+  sidebar: { page: SIDEBAR_PAGE, component: SidebarPage },
   separator: { page: SEPARATOR_PAGE, component: SeparatorPage },
   card: { page: CARD_PAGE, component: CardPage },
   avatar: { page: AVATAR_PAGE, component: AvatarPage },

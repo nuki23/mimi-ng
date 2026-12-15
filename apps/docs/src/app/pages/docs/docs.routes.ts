@@ -327,6 +327,22 @@ export const DOCS_ROUTES: Routes = [
     loadComponent: () => import('./components/rating/rating-page').then((m) => m.RatingPage),
   },
   {
+    path: 'components/timeline',
+    title: 'Timeline · Mimi',
+    loadComponent: () => import('./components/timeline/timeline-page').then((m) => m.TimelinePage),
+  },
+  {
+    path: 'components/image-preview',
+    title: 'Image Preview · Mimi',
+    loadComponent: () =>
+      import('./components/image-preview/image-preview-page').then((m) => m.ImagePreviewPage),
+  },
+  {
+    path: 'components/sidebar',
+    title: 'Sidebar · Mimi',
+    loadComponent: () => import('./components/sidebar/sidebar-page').then((m) => m.SidebarPage),
+  },
+  {
     path: 'components/avatar',
     title: 'Avatar · Mimi',
     loadComponent: () => import('./components/avatar/avatar-page').then((m) => m.AvatarPage),
