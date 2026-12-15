@@ -82,6 +82,8 @@ import { SHEET_PAGE } from '../pages/docs/components/sheet/sheet.page';
 import { SHEET_PAGE_EN } from '../pages/docs/components/sheet/sheet.page.en';
 import { SKELETON_PAGE } from '../pages/docs/components/skeleton/skeleton.page';
 import { SKELETON_PAGE_EN } from '../pages/docs/components/skeleton/skeleton.page.en';
+import { BUTTON_GROUP_PAGE } from '../pages/docs/components/button-group/button-group.page';
+import { BUTTON_GROUP_PAGE_EN } from '../pages/docs/components/button-group/button-group.page.en';
 import { EMPTY_PAGE } from '../pages/docs/components/empty/empty.page';
 import { EMPTY_PAGE_EN } from '../pages/docs/components/empty/empty.page.en';
 import { SLIDER_PAGE } from '../pages/docs/components/slider/slider.page';
@@ -210,6 +212,7 @@ export const CONTENT_ES: readonly ContentEntry[] = [
       [SHEET_PAGE, SHEET_PAGE_EN],
       [SKELETON_PAGE, SKELETON_PAGE_EN],
       [EMPTY_PAGE, EMPTY_PAGE_EN],
+      [BUTTON_GROUP_PAGE, BUTTON_GROUP_PAGE_EN],
       [SLIDER_PAGE, SLIDER_PAGE_EN],
       [SORTABLE_LIST_PAGE, SORTABLE_LIST_PAGE_EN],
       [STEPPER_PAGE, STEPPER_PAGE_EN],

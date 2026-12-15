@@ -36,7 +36,7 @@ Prioridad según lo que pidan los usuarios. Sin orden fijo. Revisado en la G2.P:
   - Ícono o imagen (`[mimiEmptyIcon]` o contenido), título, descripción y acciones, como ranuras; variante normal y con borde punteado; `size` (`MimiSized`).
   - Ejemplos: tabla vacía, sin resultados de búsqueda, error al cargar y sin permisos.
   - Sin cambiar Data Table, Table ni Tree (usarlo dentro de ellos sería otra tarea, sin ruptura).
-- [ ] G5.10 Button Group (tanda A). `[mimiButtonGroup]`, directiva sobre el elemento del usuario.
+- [x] G5.10 Button Group (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`). `[mimiButtonGroup]`, directiva sobre el elemento del usuario.
   - Junta Buttons de Mimi en una fila o una columna (`orientation`), con los bordes y las esquinas pegados, `role="group"` y su nombre.
   - Funciona con el disparador de un Dropdown Menu al lado (el botón con flecha).
   - La página explica la diferencia con Toggle Group (acciones frente a elegir).

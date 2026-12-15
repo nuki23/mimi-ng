@@ -110,6 +110,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
     kind: 'components',
     items: [
       component('Button', 'button'),
+      component('Button Group', 'button-group'),
       component('Toolbar', 'toolbar'),
       component('Dropdown Menu', 'dropdown-menu'),
       component('Context Menu', 'context-menu'),

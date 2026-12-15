@@ -146,6 +146,11 @@
       },
       "registryDependencies": ["utils/cn", "utils/control-styles", "utils/size"]
     },
+    "button-group": {
+      "type": "component",
+      "files": ["components/button-group/button-group.ts", "components/button-group/index.ts"],
+      "registryDependencies": ["utils/cn", "utils/size"]
+    },
     "card": {
       "type": "component",
       "files": ["components/card/card.ts", "components/card/index.ts"],

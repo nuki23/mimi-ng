@@ -3,6 +3,7 @@
   "avatar": { "items": ["utils/size"], "packages": [], "css": [] },
   "badge": { "items": ["utils/size"], "packages": [], "css": [] },
   "button": { "items": ["utils/size"], "packages": [], "css": [] },
+  "button-group": { "items": ["utils/size"], "packages": [], "css": [] },
   "calendar": { "items": ["utils/size"], "packages": ["@angular/cdk"], "css": [] },
   "card": { "items": ["utils/size"], "packages": [], "css": [] },
   "checkbox": {

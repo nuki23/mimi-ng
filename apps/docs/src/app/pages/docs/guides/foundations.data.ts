@@ -12,6 +12,7 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   avatar: [],
   badge: [],
   button: [],
+  'button-group': [],
   card: [],
   table: [],
   loading: ['cdk'],
@@ -319,7 +320,7 @@ export class FoundationData {
   static readonly packageRows = [
     {
       packages: 'Solo Angular y Tailwind',
-      components: 'Avatar, Badge, Button, Card, Empty, Separator y Skeleton',
+      components: 'Avatar, Badge, Button, Button Group, Card, Empty, Separator y Skeleton',
     },
     {
       packages: '@angular/forms (ya está en tu proyecto)',

@@ -293,6 +293,12 @@ export const DOCS_ROUTES: Routes = [
     loadComponent: () => import('./components/empty/empty-page').then((m) => m.EmptyPage),
   },
   {
+    path: 'components/button-group',
+    title: 'Button Group · Mimi',
+    loadComponent: () =>
+      import('./components/button-group/button-group-page').then((m) => m.ButtonGroupPage),
+  },
+  {
     path: 'components/avatar',
     title: 'Avatar · Mimi',
     loadComponent: () => import('./components/avatar/avatar-page').then((m) => m.AvatarPage),

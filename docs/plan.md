@@ -166,7 +166,7 @@ Detalle: [docs/plan/grupo-5.md](plan/grupo-5.md). Decidido por el usuario el 23/
 **Decidido por el usuario el 14/12/2026 (D14):** tanda A (formularios: G5.9 a G5.13, G5.2, G5.8 y la M.38) y tanda B (G5.1, G5.5 y G5.4); al terminar las dos se publica la 0.9.4. Se quitan la G5.3 y la G5.7 (en «Terminado»); la G5.6 pasa a después de la 1.0.
 
 - [x] G5.9 Empty (hecha el 14/12/2026 en `auto/componentes-a-2026-12-14`) · v0.9.4 (D14, tanda A) · S · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.10 Button Group · v0.9.4 (D14, tanda A) · S · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [x] G5.10 Button Group (hecha el 14/12/2026 en `auto/componentes-a-2026-12-14`) · v0.9.4 (D14, tanda A) · S · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
 - [ ] G5.11 Radio Group · v0.9.4 (D14, tanda A) · M · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
 - [ ] G5.12 Scroll Area · v0.9.4 (D14, tanda A) · S · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
 - [ ] G5.2 Time Picker · v0.9.4 (D14, tanda A) · M · depende: G1.1 · [docs/plan/grupo-5.md](plan/grupo-5.md)

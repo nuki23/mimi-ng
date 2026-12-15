@@ -64,3 +64,32 @@ Las decisiones del 14/12/2026, como **D14**:
 **Comprobaciones antes del commit:** `pnpm format:check` 0; `pnpm build` 0; `pnpm test` 0 (906, 1310 y 232). Un primer `pnpm test` salió en rojo en `sizes-page.spec.ts`: la fila nueva de la tabla de tamaños de la spec no estaba en la página «Tamaños»; la agregué en `sizes.data.ts` y `sizes.en.ts`.
 
 **Alertas:** el doc comment citaba la tarea («G5.9»); lo quité de `empty.ts` y `types.ts` antes del commit (lo exige `internal-refs.spec.ts`).
+
+## 2. G5.10 Button Group (`[mimiButtonGroup]`)
+
+**Plan breve.** Una directiva sobre el elemento del usuario, sin plantilla: `role="group"`, `orientation` y `size` (`MimiSized`, que los Buttons de dentro heredan por la cascada de `[data-size]`). Los bordes y las esquinas se pegan con clases sobre los hijos directos (`[&>…]`) y sobre el disparador de un Dropdown Menu, que vive dentro de `mimi-dropdown-menu` (`display: contents`). Sin variables nuevas: dentro del grupo, `--mimi-button-press-scale: 1` y `--mimi-button-hover-lift: 0px`. Sin teclado propio (para flechas, Toolbar).
+
+**Criterios de hecho:**
+
+| Criterio                                                            | Evidencia                                                                                                                                                                    |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fila o columna, bordes y esquinas pegados                           | `button-group.spec.ts` («horizontal…», «vertical…»). **Rojo:** «Could not resolve "./button-group"». **Verde:** 6 de 6.                                                      |
+| `role="group"` y su nombre                                          | `button-group.spec.ts` («role="group" con tu aria-label»); `button-group-page.spec.ts` comprueba que cada grupo de los ejemplos tenga `aria-label`.                          |
+| Con el disparador de un Dropdown Menu al lado                       | `button-group.spec.ts` (las clases `>:not(:first-child)>[aria-haspopup]` y el disparador dentro de `MIMI-DROPDOWN-MENU`); el ejemplo «Botón con menú» y su prueba de página. |
+| Diferencia con Toggle Group                                         | El ejemplo «Acciones o elegir» (alternativas) y el punto de accesibilidad que remite a Toolbar.                                                                              |
+| `size` heredado y `class` con `cn()`                                | `button-group.spec.ts` («size…», «class…»).                                                                                                                                  |
+| Página con la plantilla, en español e inglés; axe en claro y oscuro | `button-group.page.ts`, `.page.en.ts`; `doc-pages.spec.ts`; e2e abajo.                                                                                                       |
+| Registro de la CLI y del sitio                                      | `registry.json`, `ui/schema.json`, `packages/cli/README.md`, `install-map.json` (47 componentes), menú «Acciones y menús», rutas, `llms`, Fundamentos, Introducción.         |
+| Spec                                                                | Catálogo, «Button Group (G5.10…)» con lo nuevo de aspecto, archivos por componente, «Sin tamaño propio»; `api-1.0.md`, `### button-group`.                                   |
+
+**Comprobaciones:** la primera vuelta salió con dos fallos, los dos arreglados antes del commit:
+
+- **CSS global 179.34 → 183.40 kB** (aviso de 180 kB): faltaba `button-group` en la lista `@source not` de `styles.css`, y sus clases entraban en el CSS global. Con la carpeta excluida, van a `components.css`, como las de los demás componentes que solo usan sus páginas.
+- `docs-sidebar.spec.ts` fija los vecinos de cada página en el menú: la de Button ahora tiene a Button Group después. Actualicé esa línea y agregué la de Button Group.
+- `packages/cli/src/ui.spec.ts` comprueba el principio de la lista de componentes disponibles: ahora lleva `button-group` después de `button`. En esa misma vuelta, 5 pruebas de la CLI pasaron de los 20 s con la máquina cargada; solas pasaron 232 de 232.
+
+Después: `pnpm format:check` 0; `pnpm build` 0 (JS inicial 312.55 / 100.02 kB, sin cambios; CSS global 179.34 / 25.55 kB, sin cambios); `pnpm test` 0 (917, 1316 y 232); `pnpm e2e --project=chromium -g components.button-group`: 7 de 7 (axe en claro y oscuro, en los dos idiomas).
+
+**Para el CHANGELOG (Added):** **Button Group** (`ng g mimi button-group`): `MimiButtonGroup` (`[mimiButtonGroup]`, `orientation`, `size`) y `MimiButtonGroupOrientation`. No cambia Button.
+
+**Decidido por defecto (A3):** sin aviso en desarrollo por un grupo sin `aria-label` (`role="group"` sin nombre es válido; la página lo pide y la prueba de la página lo comprueba). Sin tokens propios.

@@ -7,6 +7,7 @@ export const INTRODUCTION_COMPONENTS: readonly { id: string; name: string; page:
   { id: 'avatar', name: 'Avatar', page: true },
   { id: 'badge', name: 'Badge', page: true },
   { id: 'button', name: 'Button', page: true },
+  { id: 'button-group', name: 'Button Group', page: true },
   { id: 'calendar', name: 'Calendar', page: false },
   { id: 'card', name: 'Card', page: true },
   { id: 'checkbox', name: 'Checkbox', page: true },

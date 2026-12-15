@@ -36,6 +36,10 @@
             "label": "button"
           },
           {
+            "value": "button-group",
+            "label": "button-group"
+          },
+          {
             "value": "calendar",
             "label": "calendar"
           },

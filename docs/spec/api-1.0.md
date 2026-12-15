@@ -129,6 +129,17 @@ Por componente (la carpeta de `packages/ui-core/src/lib/components/`, más `util
 - **Variables propias** (`--mimi-…`) ✔P5: button-border-width, button-focus-ring-width, button-font-size, button-font-weight, button-gap, button-gap-s, button-h, button-height, button-letter-spacing, button-press-scale, button-px, button-px-s, button-radius, button-text.
 - **Exports** (`index.ts`): `MimiButton`, `MimiButtonSize` ✔C4, `MimiButtonTone` ✔C4, `MimiButtonVariant` ✔C4, `mimiButtonVariants` ✔C5, `mimiResolveButtonTone` ✔C5.
 
+### button-group
+
+Agregado en la 0.9.4 (G5.10, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza             | Selector            | Entradas                              | Salidas |
+| ----------------- | ------------------- | ------------------------------------- | ------- |
+| `MimiButtonGroup` | `[mimiButtonGroup]` | `size`, `orientation`, comunes: class | —       |
+
+- Sin texto propio; el nombre del grupo es el `aria-label` del usuario. Sin variables propias: usa las de Button (`button-press-scale`, `button-hover-lift`) y `--mimi-border-width`.
+- **Exports** (`index.ts`): `MimiButtonGroup`, `MimiButtonGroupOrientation`.
+
 ### calendar
 
 | Pieza          | Selector        | Entradas                                                                                                                                             | Salidas        |
