@@ -54,3 +54,17 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
   - **«Idioma» podría leerse dos veces** en el menú del teléfono (plausible, sin comprobar): el grupo se nombra con `aria-labelledby` hacia un texto que también se ve dentro del grupo. Primero se comprueba con NVDA (y VoiceOver); si se repite, el texto visible va con `aria-hidden="true"` y el grupo con `aria-label`, o se acepta la repetición.
   - Criterios de hecho: una prueba que falle antes para cada arreglo; axe sin violaciones en claro y oscuro; el tercero, con la comprobación del lector de pantalla anotada (si no se puede hacer, «NO COMPROBADO (manual, usuario)»).
   - v0.9.x · S · Depende de: — · Bloquea: —
+- [~] M.39 Button Group y Radio Group animan al tocarlos como los demás componentes (revisión del usuario en el sitio, 14/12/2026; rama `auto/componentes-b-2026-12-15`). Diseño: [`docs/diseno/componentes-nuevos.md`](../diseno/componentes-nuevos.md), «Movimiento».
+  - Button Group: cada botón, igual que Button (la escala al presionar y la subida del tema). Radio Group: en la lista, el punto entra como el indicador de Checkbox y el círculo se hunde al presionar; en las tarjetas, hover, presión y paso a elegida con transición. Con los tokens que ya existen (`mimi-transition`, `--mimi-press-scale`, `--mimi-press-scale-sm`) y `prefers-reduced-motion`.
+  - Criterios de hecho: pruebas que fallen antes; capturas antes y después (`C:\t\capturas\2026-12-15\componentes-b\`).
+  - v0.9.4 · S · Depende de: G5.10, G5.11 · Bloquea: —
+- [~] M.40 Scroll Area sin las flechas de la barra en Chrome de Windows (comprobado por el usuario el 14/12/2026; rama `auto/componentes-b-2026-12-15`). Diseño: «Las barras del lienzo».
+  - `::-webkit-scrollbar` primero (fina, sin botones, pulgar redondeado); `scrollbar-width` y `scrollbar-color` solo dentro de `@supports not selector(::-webkit-scrollbar)`.
+  - Criterios de hecho: una prueba que falle antes; Playwright en Chromium comprueba que no hay botones.
+  - v0.9.4 · S · Depende de: G5.12 · Bloquea: —
+- [~] M.41 Time Picker: columnas más anchas en la hoja del teléfono y sin la barra gris (captura del usuario, hoja «Alarma (lg)», 14/12/2026; rama `auto/componentes-b-2026-12-15`).
+  - Las columnas reparten el ancho de la hoja, con un máximo razonable (también a. m. / p. m.); la opción elegida ocupa el ancho de su columna; sin barra visible; el panel de escritorio, revisado. `hourCycle` no cambia (ni su API ni su valor por defecto); en la página, el ejemplo de 12 horas en su propia categoría («12 o 24 horas»).
+  - v0.9.4 · S · Depende de: G5.2 · Bloquea: —
+- [~] M.42 Guía «Formularios»: el ejemplo «Fechas» (Date Picker con `minDate` y `maxDate` y la misma regla en el formulario; un rango con dos Date Picker y un validador entre campos; la recomendación de Date Range para un solo periodo), con Signal Forms y Reactive Forms, en español e inglés (pedido del usuario el 14/12/2026; rama `auto/componentes-b-2026-12-15`).
+  - Criterios de hecho: pruebas de los límites, de un valor puesto por código fuera de rango y del error entre campos; `guide-pages.spec.ts` en verde.
+  - v0.9.4 · S · Depende de: G5.13 · Bloquea: —
