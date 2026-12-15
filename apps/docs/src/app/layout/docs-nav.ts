@@ -65,6 +65,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       ready('Personalización', '/docs/customization'),
       ready('Tamaños', '/docs/sizes'),
       ready('Estados', '/docs/states'),
+      ready('Formularios', '/docs/forms'),
       ready('Iconos', '/docs/icons'),
       ready('Accesibilidad', '/docs/accessibility'),
       ready('Compatibilidad', '/docs/compatibility'),

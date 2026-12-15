@@ -286,6 +286,8 @@ function guideBlockMarkdown(block: GuideBlock, t: SiteText): string {
         .join(' · ');
     case 'live':
       return t.markdown.live(block.label);
+    case 'example':
+      return block.tabs.map((tab) => `**${tab.name}**\n\n${fence(tab.code, 'ts')}`).join('\n\n');
   }
 }
 

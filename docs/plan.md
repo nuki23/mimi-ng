@@ -171,7 +171,7 @@ Detalle: [docs/plan/grupo-5.md](plan/grupo-5.md). Decidido por el usuario el 23/
 - [x] G5.12 Scroll Area · v0.9.4 (D14, tanda A) · S · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
 - [x] G5.2 Time Picker · v0.9.4 (D14, tanda A) · M · depende: G1.1 · [docs/plan/grupo-5.md](plan/grupo-5.md)
 - [x] G5.8 Rating · v0.9.4 (D14, tanda A) · M · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
-- [ ] G5.13 Guía «Formularios» · v0.9.4 (D14, tanda A) · M · depende: G5.11 · [docs/plan/grupo-5.md](plan/grupo-5.md)
+- [x] G5.13 Guía «Formularios» · v0.9.4 (D14, tanda A) · M · depende: G5.11 · [docs/plan/grupo-5.md](plan/grupo-5.md)
 - [ ] G5.1 Sidebar de dashboard · v0.9.4 (D14, tanda B) · — · depende: G4.2, G1.2 · [docs/plan/grupo-5.md](plan/grupo-5.md)
 - [ ] G5.5 Timeline · v0.9.4 (D14, tanda B) · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
 - [ ] G5.4 Image Preview · v0.9.4 (D14, tanda B) · — · depende: G1.6 · [docs/plan/grupo-5.md](plan/grupo-5.md)

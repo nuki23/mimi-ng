@@ -101,6 +101,11 @@ export const INTRODUCTION_ES: GuidePage = {
               path: '/docs/customization',
             },
             {
+              title: 'Formularios',
+              text: 'Formularios completos con Signal Forms y con Reactive Forms.',
+              path: '/docs/forms',
+            },
+            {
               title: 'Iconos',
               text: 'Tus íconos dentro de los componentes.',
               path: '/docs/icons',

@@ -120,6 +120,8 @@ import { TOOLTIP_PAGE } from '../pages/docs/components/tooltip/tooltip.page';
 import { TOOLTIP_PAGE_EN } from '../pages/docs/components/tooltip/tooltip.page.en';
 import { TREE_PAGE } from '../pages/docs/components/tree/tree.page';
 import { TREE_PAGE_EN } from '../pages/docs/components/tree/tree.page.en';
+import { FORMS_EN } from '../pages/docs/guides/forms.en';
+import { FORMS_ES } from '../pages/docs/guides/forms.es';
 import { ACCESSIBILITY_EN } from '../pages/docs/guides/accessibility.en';
 import { ACCESSIBILITY_ES } from '../pages/docs/guides/accessibility.es';
 import { COMPATIBILITY_EN } from '../pages/docs/guides/compatibility.en';
@@ -182,6 +184,7 @@ export const CONTENT_ES: readonly ContentEntry[] = [
   guide('/docs/customization', CUSTOMIZATION_ES, CUSTOMIZATION_EN),
   guide('/docs/sizes', SIZES_ES, SIZES_EN),
   guide('/docs/states', STATES_ES, STATES_EN),
+  guide('/docs/forms', FORMS_ES, FORMS_EN),
   guide('/docs/icons', ICONS_ES, ICONS_EN),
   guide('/docs/accessibility', ACCESSIBILITY_ES, ACCESSIBILITY_EN),
   guide('/docs/compatibility', COMPATIBILITY_ES, COMPATIBILITY_EN),

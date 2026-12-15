@@ -1,0 +1,137 @@
+import type { GuidePage } from '../../../guide-page/guide-page.types';
+import { FormsAddressSignalExample } from './forms/forms-address-signal.example';
+import { FormsLoginSignalExample } from './forms/forms-login-signal.example';
+import { FormsPlanSignalExample } from './forms/forms-plan-signal.example';
+import { FormsSignupSignalExample } from './forms/forms-signup-signal.example';
+import { FormsTeamSignalExample } from './forms/forms-team-signal.example';
+// El código de cada ejemplo se importa también como texto: la pestaña muestra el archivo real.
+// TypeScript todavía no tipa los import attributes (spec, sección 10).
+// @ts-expect-error
+import addressReactive from './forms/forms-address-reactive.example' with { loader: 'text' };
+// @ts-expect-error
+import addressSignal from './forms/forms-address-signal.example' with { loader: 'text' };
+// @ts-expect-error
+import loginReactive from './forms/forms-login-reactive.example' with { loader: 'text' };
+// @ts-expect-error
+import loginSignal from './forms/forms-login-signal.example' with { loader: 'text' };
+// @ts-expect-error
+import planReactive from './forms/forms-plan-reactive.example' with { loader: 'text' };
+// @ts-expect-error
+import planSignal from './forms/forms-plan-signal.example' with { loader: 'text' };
+// @ts-expect-error
+import signupReactive from './forms/forms-signup-reactive.example' with { loader: 'text' };
+// @ts-expect-error
+import signupSignal from './forms/forms-signup-signal.example' with { loader: 'text' };
+// @ts-expect-error
+import teamReactive from './forms/forms-team-reactive.example' with { loader: 'text' };
+// @ts-expect-error
+import teamSignal from './forms/forms-team-signal.example' with { loader: 'text' };
+
+/** Las dos pestañas de un ejemplo: Signal Forms primero (la vista previa) y Reactive Forms. */
+const tabs = (signal: unknown, reactive: unknown) => [
+  { name: 'Signal Forms', code: signal as string },
+  { name: 'Reactive Forms', code: reactive as string },
+];
+
+/** La guía «Formularios» (G5.13): formularios completos, cada uno con Signal y Reactive Forms. */
+export const FORMS_ES: GuidePage = {
+  group: 'Guías',
+  name: 'Formularios',
+  lead: 'Formularios completos con Mimi: inicio de sesión, registro, una dirección, una lista que crece y un plan, cada uno con Signal Forms y con Reactive Forms.',
+  sections: [
+    {
+      id: 'basics',
+      title: 'Lo que tienen en común',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'Cada campo va dentro de [Form Field](/docs/components/form-field), que pone la etiqueta, la ayuda y el primer error, y los anuncia. El error se ve cuando el campo es inválido y ya se tocó, o al enviar. Con Signal Forms, el mensaje sale del esquema (`required(p.email, { message })`); con Reactive Forms, de `provideMimiErrorMessages`, o del propio error si trae `message`.',
+        },
+        {
+          kind: 'text',
+          text: 'Los ejemplos son archivos completos: cópialos tal cual. La vista previa es la versión con Signal Forms; la de Reactive Forms hace lo mismo. Cómo conectan los controles con los tres sistemas, en [Fundamentos](/docs/foundations).',
+        },
+      ],
+    },
+    {
+      id: 'login',
+      title: 'Inicio de sesión',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'Correo y contraseña obligatorios, con `autocomplete` para que el navegador los rellene. Al enviar con errores, `submit()` (o `markAllAsTouched()` en Reactive Forms) marca los campos como tocados y se ven todos los mensajes.',
+        },
+        {
+          kind: 'example',
+          label: 'Inicio de sesión',
+          component: FormsLoginSignalExample,
+          tabs: tabs(loginSignal, loginReactive),
+        },
+      ],
+    },
+    {
+      id: 'signup',
+      title: 'Registro con validación',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'La contraseña repetida tiene que coincidir. En Signal Forms, `validate()` lee el otro campo con `valueOf()` y se vuelve a evaluar solo cuando cambia. En Reactive Forms, el validador va en el campo que repite (así Form Field muestra su error) y se vuelve a validar cuando cambia la contraseña.',
+        },
+        {
+          kind: 'example',
+          label: 'Registro con validación',
+          component: FormsSignupSignalExample,
+          tabs: tabs(signupSignal, signupReactive),
+        },
+      ],
+    },
+    {
+      id: 'address',
+      title: 'Campos que dependen de otros',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'La ciudad depende del país: sin país está deshabilitada, sus opciones son las del país elegido y, al cambiar de país, se borra. En Signal Forms, `disabled()` en el esquema y el evento `valueChange` de [Select](/docs/components/select); en Reactive Forms, `valueChanges` del país. La ciudad es un [Combobox](/docs/components/combobox), con búsqueda.',
+        },
+        {
+          kind: 'example',
+          label: 'Dirección',
+          component: FormsAddressSignalExample,
+          tabs: tabs(addressSignal, addressReactive),
+        },
+      ],
+    },
+    {
+      id: 'list',
+      title: 'Una lista que crece',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'Correos que se agregan y se quitan, cada uno con sus reglas. En Signal Forms, la lista es un arreglo del modelo y `applyEach()` aplica las reglas a cada ítem, también a los nuevos. En Reactive Forms, un `FormArray`. El botón de quitar tiene su nombre («Quitar el correo 2») y no deja la lista vacía.',
+        },
+        {
+          kind: 'example',
+          label: 'Lista de correos',
+          component: FormsTeamSignalExample,
+          tabs: tabs(teamSignal, teamReactive),
+        },
+      ],
+    },
+    {
+      id: 'plan',
+      title: 'Opciones en tarjetas',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'Un [Radio Group](/docs/components/radio-group) con `variant="card"` para elegir el plan, y un [Checkbox](/docs/components/checkbox) para los términos. Dentro de Form Field, la etiqueta nombra el grupo y el error lo describe. En Signal Forms, los términos se validan con `validate()`; en Reactive Forms, con `Validators.requiredTrue`.',
+        },
+        {
+          kind: 'example',
+          label: 'Plan con Radio Group en tarjetas',
+          component: FormsPlanSignalExample,
+          tabs: tabs(planSignal, planReactive),
+        },
+      ],
+    },
+  ],
+};

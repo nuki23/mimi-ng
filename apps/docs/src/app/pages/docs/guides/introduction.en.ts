@@ -84,6 +84,10 @@ export const INTRODUCTION_EN: Translation<typeof INTRODUCTION_ES> = {
               text: 'The preset, CSS variables, sizes, dark mode and `class`.',
             },
             {
+              title: 'Forms',
+              text: 'Complete forms with Signal Forms and with Reactive Forms.',
+            },
+            {
               title: 'Icons',
               text: 'Your icons inside the components.',
             },

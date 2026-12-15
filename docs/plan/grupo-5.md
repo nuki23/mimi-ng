@@ -49,7 +49,7 @@ Prioridad según lo que pidan los usuarios. Sin orden fijo. Revisado en la G2.P:
   - La barra de desplazamiento **nativa** con el estilo de Mimi, con variables nuevas del tema (`--mimi-scrollbar-thumb`, `--mimi-scrollbar-track`, `--mimi-scrollbar-size`, con respaldo a tokens existentes): `scrollbar-color` y `scrollbar-width`, y `::-webkit-scrollbar` donde haga falta (documentar qué soporta Safari).
   - Opcional: sombras en los bordes cuando hay más contenido (sin JavaScript si se puede; si no, lo mínimo).
   - Accesibilidad: se enfoca solo si desborda (como el arreglo M2) y lleva nombre si es una región. Sin barra falsa en JavaScript.
-- [ ] G5.13 Guía «Formularios» (tanda A; solo el sitio, `app-guide-page`, en español e inglés).
+- [x] G5.13 Guía «Formularios» (tanda A; solo el sitio, `app-guide-page`, en español e inglés; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`).
   - Ejemplos completos: inicio de sesión; registro con validación (la contraseña que coincide); dirección (campos que dependen de otros, con Select y Combobox); una lista de ítems que se agregan y se quitan; y uno con Radio Group en tarjetas.
   - Cada ejemplo en dos versiones, Signal Forms y Reactive Forms, con lo que ya ofrece la plantilla (por ejemplo, `files`). Si hace falta una pieza nueva en la plantilla (pestañas Signal/Reactive), pequeña, con su prueba y documentada en `docs/spec/plantilla-pagina.md`.
   - Enlazada desde «Formularios» de Fundamentos.

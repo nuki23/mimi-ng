@@ -57,6 +57,11 @@ export const DOCS_ROUTES: Routes = [
     loadComponent: () => import('./guides/icons-page').then((m) => m.IconsPage),
   },
   {
+    path: 'forms',
+    title: guideTitle('Formularios'),
+    loadComponent: () => import('./guides/forms-page').then((m) => m.FormsPage),
+  },
+  {
     path: 'accessibility',
     title: guideTitle('Accesibilidad'),
     loadComponent: () => import('./guides/accessibility-page').then((m) => m.AccessibilityPage),
