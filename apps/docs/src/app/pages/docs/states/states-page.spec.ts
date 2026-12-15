@@ -2,9 +2,9 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { settle } from '../../../code/code-preview.testing';
 import { forcedSelector } from './state-forcer';
-import { ROWS, STATES, StatesPage } from './states-page';
+import { ROWS, ROWS_EN, STATES, StatesPage } from './states-page';
 
-/** La página pinta 140 celdas (20 × 7): con toda la suite, unos 25 s. */
+/** La página pinta 154 celdas (22 × 7): con toda la suite, unos 25 s. */
 const STATES_PAGE_TIMEOUT = 60_000;
 
 const statesNode = (
@@ -74,14 +74,16 @@ describe('Página «Estados»', () => {
   });
 
   it(
-    'pinta las 20 filas (19 controles y Password a la vista) en los 7 estados, solo con lo elegido',
+    'pinta las 22 filas (21 controles y Password a la vista) en los 7 estados, solo con lo elegido',
     async () => {
       TestBed.configureTestingModule({ providers: [provideRouter([])] });
       const fixture = TestBed.createComponent(StatesPage);
       document.body.appendChild(fixture.nativeElement);
       await settle(fixture);
       const el = fixture.nativeElement as HTMLElement;
-      expect(ROWS.length).toBe(20);
+      expect(ROWS.length).toBe(23);
+      // Radio Group existe desde el 14/12/2026: la nota que decía que Mimi no lo tiene ya no vale.
+      expect(el.textContent).not.toContain('Radio no está en la lista');
       expect(STATES.map((s) => s.id)).toEqual([
         'normal',
         'hover',
@@ -95,8 +97,8 @@ describe('Página «Estados»', () => {
       // Posicionado: los `sr-only` (absolutos) de dentro no se escapan y no desbordan la página a
       // 360 px (932 px de ancho antes; visto por el revisor de la tanda 2).
       expect(grid.classList).toContain('relative');
-      expect(grid.querySelectorAll('tbody tr').length).toBe(20);
-      expect(grid.querySelectorAll('[data-cell]').length).toBe(20 * 7);
+      expect(grid.querySelectorAll('tbody tr').length).toBe(23);
+      expect(grid.querySelectorAll('[data-cell]').length).toBe(23 * 7);
       // Estados forzados: el elemento interactivo de cada celda lleva su data-force.
       const cell = (row: string, state: string) =>
         grid.querySelector<HTMLElement>(`tr[data-row="${row}"] [data-cell="${state}"]`)!;
@@ -128,6 +130,35 @@ describe('Página «Estados»', () => {
       expect(tree.querySelector('[data-force="hover"]')!.textContent).toContain('README.md');
       expect(cell('tree', 'readonly').querySelector('mimi-tree')).toBeNull();
       expect(el.querySelectorAll('mimi-tree').length).toBe(5);
+      // Time Picker: el disparador de Date Picker, con sus estados.
+      expect(cell('time', 'disabled').querySelector('button')!.disabled).toBe(true);
+      expect(cell('time', 'error').querySelector('button')!.getAttribute('aria-invalid')).toBe(
+        'true',
+      );
+      // Radio Group: el estado forzado va en la opción sin elegir; error y deshabilitado, de verdad.
+      expect(
+        cell('radio', 'hover').querySelector('[role="radio"][data-force="hover"]')!.textContent,
+      ).toContain('Exprés');
+      expect(
+        cell('radio', 'error').querySelector('mimi-radio-group')!.getAttribute('aria-invalid'),
+      ).toBe('true');
+      expect(
+        cell('radio', 'disabled').querySelector('mimi-radio-group')!.getAttribute('aria-disabled'),
+      ).toBe('true');
+      // Rating: su hover sale del puntero (JS), así que la nota lo dice, en los dos idiomas
+      // (revisión de la rama, H5).
+      expect(ROWS.find((r) => r.id === 'rating')!.note).toContain('hover');
+      expect(ROWS_EN['rating'].note).toContain('hover');
+      // Rating: el hover forzado en una estrella sin elegir; solo lectura, una imagen.
+      expect(
+        cell('rating', 'hover').querySelector('[role="radio"][data-force="hover"]'),
+      ).not.toBeNull();
+      expect(cell('rating', 'readonly').querySelector('mimi-rating')!.getAttribute('role')).toBe(
+        'img',
+      );
+      expect(
+        cell('rating', 'error').querySelector('mimi-rating')!.getAttribute('aria-invalid'),
+      ).toBe('true');
       fixture.destroy();
     },
     STATES_PAGE_TIMEOUT,

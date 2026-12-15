@@ -162,7 +162,7 @@ export const FOUNDATIONS_ES: GuidePage = {
       blocks: [
         {
           kind: 'text',
-          text: 'Funcionan con los tres sistemas de Angular, sin adaptadores: Signal Forms (`[formField]`), Reactive Forms (`formControlName`) y `ngModel`. Input y Textarea son directivas sobre el elemento nativo; Switch y Checkbox implementan `FormCheckboxControl` y Select `FormValueControl`. `mimi-form-field` muestra la etiqueta y el primer error sin que escribas nada.',
+          text: 'Funcionan con los tres sistemas de Angular, sin adaptadores: Signal Forms (`[formField]`), Reactive Forms (`formControlName`) y `ngModel`. Input y Textarea son directivas sobre el elemento nativo; Switch y Checkbox implementan `FormCheckboxControl` y Select `FormValueControl`. `mimi-form-field` muestra la etiqueta y el primer error sin que escribas nada. Formularios completos, con los dos sistemas, en la guía [Formularios](/docs/forms).',
         },
         { kind: 'code', code: D.formsExample, lang: 'angular-html' },
         {

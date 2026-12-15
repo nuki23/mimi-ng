@@ -698,6 +698,73 @@ export interface MimiComponentTokens {
   sheet?: MimiSheetTokens;
   accordion?: MimiAccordionTokens;
   stepper?: MimiStepperTokens;
+  empty?: MimiEmptyTokens;
+  radioGroup?: MimiRadioGroupTokens;
+  scrollArea?: MimiScrollAreaTokens;
+  timePicker?: MimiTimePickerTokens;
+  rating?: MimiRatingTokens;
+}
+
+/**
+ * Rating: el tamaño de las estrellas. Los colores van en el CSS (`--mimi-rating-fill`,
+ * `-stroke`, `-empty`).
+ */
+export interface MimiRatingTokens {
+  /** Lado de cada estrella en md (1.25rem; sm 1rem, lg 1.5rem). */
+  size?: string;
+}
+
+/**
+ * Time Picker: el panel. El disparador es el de Date Picker (los tokens de Input). Los colores van
+ * en el CSS (`--mimi-time-picker-menu-bg`, `-menu-shadow`, `-selected`, `-selected-foreground`).
+ */
+export interface MimiTimePickerTokens {
+  /** Relleno del panel (8px). */
+  padding?: string;
+  /** Alto máximo de cada columna (14rem). */
+  columnHeight?: string;
+  /** Ancho mínimo de cada columna (3.5rem). */
+  columnWidth?: string;
+  /** Alto de cada opción (2rem). */
+  optionHeight?: string;
+}
+
+/**
+ * Scroll Area: la barra nativa. Prefijo `scrollbar` (`--mimi-scrollbar-*`). Los colores van en el
+ * CSS (`--mimi-scrollbar-thumb`, `-track`; y `-fade` y `-shadow` para las sombras de `edges`).
+ */
+export interface MimiScrollAreaTokens {
+  /** `scrollbar-width`: `thin` (por defecto), `auto` o `none`. */
+  width?: string;
+  /** Grosor de la barra en un Safari anterior a la 26.2 (`::-webkit-scrollbar`; 10px). */
+  size?: string;
+}
+
+/**
+ * Radio Group. Los colores (el círculo, el elegido, las tarjetas) van en el CSS
+ * (`--mimi-radio-group-border`, `-checked`, `-dot`, `-card-bg`, `-card-border`). El círculo toma
+ * el tamaño de la casilla de Checkbox en cada tamaño.
+ */
+export interface MimiRadioGroupTokens {
+  /** Separación entre opciones (0.75rem). */
+  gap?: string;
+  /** Radio de las tarjetas (el de las tarjetas, `--mimi-radius-card`). */
+  cardRadius?: string;
+  /** Relleno de las tarjetas (1rem). */
+  cardPadding?: string;
+}
+
+/**
+ * Empty. El borde punteado y los colores del círculo van en el CSS (`--mimi-empty-border`,
+ * `-icon-bg`, `-icon-fg`). Los de tamaño valen para `md`; `sm` y `lg` usan los de la escala.
+ */
+export interface MimiEmptyTokens {
+  /** Relleno (2rem; sm 1.5rem, lg 3rem). */
+  padding?: string;
+  /** Diámetro del círculo del ícono (44px; sm 36px, lg 52px). */
+  iconSize?: string;
+  /** Radio del borde punteado (el de las tarjetas, `--mimi-radius-card`). */
+  radius?: string;
 }
 
 /**

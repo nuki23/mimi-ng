@@ -607,6 +607,48 @@ describe('mimiThemeToCss: tokens de componente (T.0b)', () => {
     expect(css).toContain('--mimi-stepper-font-size: 0.875rem;');
   });
 
+  it('empty (G5.9): el preset genera --mimi-empty-*', () => {
+    const css = mimiThemeToCss({
+      components: { empty: { padding: '3rem', iconSize: '56px', radius: '4px' } },
+    });
+    expect(css).toContain('--mimi-empty-padding: 3rem;');
+    expect(css).toContain('--mimi-empty-icon-size: 56px;');
+    expect(css).toContain('--mimi-empty-radius: 4px;');
+  });
+
+  it('timePicker (G5.2): el preset genera --mimi-time-picker-*', () => {
+    const css = mimiThemeToCss({
+      components: {
+        timePicker: { padding: '12px', columnHeight: '16rem', optionHeight: '2.25rem' },
+      },
+    });
+    expect(css).toContain('--mimi-time-picker-padding: 12px;');
+    expect(css).toContain('--mimi-time-picker-column-height: 16rem;');
+    expect(css).toContain('--mimi-time-picker-option-height: 2.25rem;');
+  });
+
+  it('rating (G5.8): el preset genera --mimi-rating-*', () => {
+    const css = mimiThemeToCss({ components: { rating: { size: '1.75rem' } } });
+    expect(css).toContain('--mimi-rating-size: 1.75rem;');
+  });
+
+  it('scrollArea (G5.12): el preset genera --mimi-scrollbar-*', () => {
+    const css = mimiThemeToCss({
+      components: { scrollArea: { width: 'auto', size: '12px' } },
+    });
+    expect(css).toContain('--mimi-scrollbar-width: auto;');
+    expect(css).toContain('--mimi-scrollbar-size: 12px;');
+  });
+
+  it('radioGroup (G5.11): el preset genera --mimi-radio-group-*', () => {
+    const css = mimiThemeToCss({
+      components: { radioGroup: { gap: '1rem', cardRadius: '4px', cardPadding: '1.5rem' } },
+    });
+    expect(css).toContain('--mimi-radio-group-gap: 1rem;');
+    expect(css).toContain('--mimi-radio-group-card-radius: 4px;');
+    expect(css).toContain('--mimi-radio-group-card-padding: 1.5rem;');
+  });
+
   it('los nombres de la 0.1.0 ya no están en el tipo del preset (M.28, 0.8.0)', () => {
     const removed = {
       // @ts-expect-error radii.badge se quitó: components.badge.radius.

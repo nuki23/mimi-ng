@@ -57,6 +57,11 @@ export const DOCS_ROUTES: Routes = [
     loadComponent: () => import('./guides/icons-page').then((m) => m.IconsPage),
   },
   {
+    path: 'forms',
+    title: guideTitle('Formularios'),
+    loadComponent: () => import('./guides/forms-page').then((m) => m.FormsPage),
+  },
+  {
     path: 'accessibility',
     title: guideTitle('Accesibilidad'),
     loadComponent: () => import('./guides/accessibility-page').then((m) => m.AccessibilityPage),
@@ -286,6 +291,40 @@ export const DOCS_ROUTES: Routes = [
     path: 'components/skeleton',
     title: 'Skeleton · Mimi',
     loadComponent: () => import('./components/skeleton/skeleton-page').then((m) => m.SkeletonPage),
+  },
+  {
+    path: 'components/empty',
+    title: 'Empty · Mimi',
+    loadComponent: () => import('./components/empty/empty-page').then((m) => m.EmptyPage),
+  },
+  {
+    path: 'components/button-group',
+    title: 'Button Group · Mimi',
+    loadComponent: () =>
+      import('./components/button-group/button-group-page').then((m) => m.ButtonGroupPage),
+  },
+  {
+    path: 'components/radio-group',
+    title: 'Radio Group · Mimi',
+    loadComponent: () =>
+      import('./components/radio-group/radio-group-page').then((m) => m.RadioGroupPage),
+  },
+  {
+    path: 'components/scroll-area',
+    title: 'Scroll Area · Mimi',
+    loadComponent: () =>
+      import('./components/scroll-area/scroll-area-page').then((m) => m.ScrollAreaPage),
+  },
+  {
+    path: 'components/time-picker',
+    title: 'Time Picker · Mimi',
+    loadComponent: () =>
+      import('./components/time-picker/time-picker-page').then((m) => m.TimePickerPage),
+  },
+  {
+    path: 'components/rating',
+    title: 'Rating · Mimi',
+    loadComponent: () => import('./components/rating/rating-page').then((m) => m.RatingPage),
   },
   {
     path: 'components/avatar',

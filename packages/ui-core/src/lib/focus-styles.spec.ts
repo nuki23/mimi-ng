@@ -54,6 +54,10 @@ const ALLOWED: Record<string, { count: number; why: string }> = {
     count: 2,
     why: 'Panel (el foco va a las opciones) y opción: la activa se marca con el fondo.',
   },
+  'components/radio-group/radio-group.ts': {
+    count: 1,
+    why: 'Opción de la lista: el foco es el contorno de los botones en el círculo (group-focus-visible), como Checkbox. Las tarjetas llevan el contorno en la tarjeta.',
+  },
   'components/select/select.ts': {
     count: 3,
     why: 'Botón: el anillo lo pinta la caja con data-[focus-visible] (origen del foco, FocusMonitor). Panel: la opción activa lleva fondo (la lista es la de option-list desde la M.9). Buscador: tiene el cursor de texto y la opción activa.',

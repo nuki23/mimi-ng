@@ -55,6 +55,7 @@ export const SITE_TEXT_EN: SiteText = {
       indicator: 'Indicator',
       shape: 'Shape',
       interactive: 'Interactive',
+      edges: 'Edge shadows',
       showValue: 'Show the value',
       range: 'Range',
       meter: 'Meter',

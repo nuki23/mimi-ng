@@ -58,6 +58,11 @@ const FOLDER: Record<TokenComponent, string | readonly string[]> = {
   sheet: 'sheet',
   accordion: 'accordion',
   stepper: 'stepper',
+  empty: 'empty',
+  radioGroup: 'radio-group',
+  scrollArea: 'scroll-area',
+  timePicker: 'time-picker',
+  rating: 'rating',
 };
 
 /**
@@ -156,6 +161,15 @@ const GLOBALS = new Set([
   '--mimi-stepper-number',
   '--mimi-stepper-text',
   '--mimi-stepper-hint',
+  // Empty (G5.9): la escala por tamaño.
+  '--mimi-empty-p',
+  '--mimi-empty-icon-s',
+  '--mimi-empty-svg',
+  '--mimi-empty-title',
+  '--mimi-empty-text',
+  '--mimi-empty-gap-s',
+  // Rating (G5.8): la escala por tamaño.
+  '--mimi-rating-s',
   // Input OTP y File Upload (M.27).
   '--mimi-otp-w',
   '--mimi-otp-h',

@@ -36,6 +36,10 @@
             "label": "button"
           },
           {
+            "value": "button-group",
+            "label": "button-group"
+          },
+          {
             "value": "calendar",
             "label": "calendar"
           },
@@ -88,6 +92,10 @@
             "label": "dropdown-menu"
           },
           {
+            "value": "empty",
+            "label": "empty"
+          },
+          {
             "value": "file-upload",
             "label": "file-upload"
           },
@@ -130,6 +138,18 @@
           {
             "value": "progress",
             "label": "progress"
+          },
+          {
+            "value": "radio-group",
+            "label": "radio-group"
+          },
+          {
+            "value": "rating",
+            "label": "rating"
+          },
+          {
+            "value": "scroll-area",
+            "label": "scroll-area"
           },
           {
             "value": "select",
@@ -178,6 +198,10 @@
           {
             "value": "textarea",
             "label": "textarea"
+          },
+          {
+            "value": "time-picker",
+            "label": "time-picker"
           },
           {
             "value": "toast",

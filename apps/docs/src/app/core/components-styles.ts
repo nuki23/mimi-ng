@@ -14,8 +14,11 @@ export const COMPONENTS_STYLES_WAIT_MS = new InjectionToken<number>('COMPONENTS_
   factory: () => 3000,
 });
 
-/** Páginas que necesitan la hoja: las de componentes y «Estados» (todos los controles juntos). */
-const COMPONENTS_PREFIXES = ['/docs/components', '/docs/states'];
+/**
+ * Páginas que necesitan la hoja: las de componentes, «Estados» (todos los controles juntos) y
+ * «Formularios» (ejemplos vivos con Combobox, Radio Group…).
+ */
+const COMPONENTS_PREFIXES = ['/docs/components', '/docs/states', '/docs/forms'];
 
 /**
  * Pide `components.css` la primera vez que se entra en una página de componentes y espera a que

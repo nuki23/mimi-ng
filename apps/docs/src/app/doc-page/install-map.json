@@ -3,6 +3,7 @@
   "avatar": { "items": ["utils/size"], "packages": [], "css": [] },
   "badge": { "items": ["utils/size"], "packages": [], "css": [] },
   "button": { "items": ["utils/size"], "packages": [], "css": [] },
+  "button-group": { "items": ["utils/size"], "packages": [], "css": [] },
   "calendar": { "items": ["utils/size"], "packages": ["@angular/cdk"], "css": [] },
   "card": { "items": ["utils/size"], "packages": [], "css": [] },
   "checkbox": {
@@ -116,6 +117,7 @@
     "packages": ["@angular/aria", "@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
+  "empty": { "items": ["utils/size"], "packages": [], "css": [] },
   "file-upload": {
     "items": ["button", "progress", "utils/field-state", "utils/size"],
     "packages": ["@angular/cdk", "@angular/forms"],
@@ -170,6 +172,17 @@
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "progress": { "items": ["utils/size"], "packages": [], "css": [] },
+  "radio-group": {
+    "items": ["utils/field-state", "utils/size"],
+    "packages": ["@angular/cdk", "@angular/forms"],
+    "css": []
+  },
+  "rating": {
+    "items": ["utils/field-state", "utils/size"],
+    "packages": ["@angular/cdk", "@angular/forms"],
+    "css": []
+  },
+  "scroll-area": { "items": [], "packages": [], "css": [] },
   "select": {
     "items": [
       "option-list",
@@ -213,6 +226,19 @@
     "items": ["utils/field-state", "utils/field-styles", "utils/size"],
     "packages": ["@angular/forms"],
     "css": []
+  },
+  "time-picker": {
+    "items": [
+      "popover",
+      "utils/field-state",
+      "utils/field-styles",
+      "utils/overlay",
+      "utils/overlay-config",
+      "utils/sheet",
+      "utils/size"
+    ],
+    "packages": ["@angular/cdk", "@angular/forms"],
+    "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "toast": {
     "items": ["button", "utils/overlay", "utils/size"],

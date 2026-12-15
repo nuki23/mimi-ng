@@ -1,9 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MimiTabsImports } from '@/components/ui/tabs';
 import { GuideLive } from './guide-live';
 import { CodeBlock } from '../code/code-block';
 import { ScrollRegion } from '../core/scroll-region';
 import { DocText } from '../doc-page/doc-text';
+import { SITE_LOCALE } from '../i18n/locale';
+import { injectSiteText } from '../i18n/site-text';
 import { injectUiText } from '../i18n/ui-text';
 import type { GuideBlock } from './guide-page.types';
 
@@ -34,7 +37,7 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
  */
 @Component({
   selector: 'app-guide-blocks',
-  imports: [CodeBlock, DocText, GuideLive, RouterLink, ScrollRegion],
+  imports: [CodeBlock, DocText, GuideLive, MimiTabsImports, RouterLink, ScrollRegion],
   template: `
     @for (item of items(); track $index) {
       @if (item.kind === 'details') {
@@ -209,6 +212,37 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
               <ng-container [appGuideLive]="block.component" />
             </div>
           }
+          @case ('example') {
+            <div data-slot="guide-example" class="overflow-hidden rounded-card border bg-card">
+              <!-- Las demos están en español (su código no separa los textos): en /en lo declaran. -->
+              <div
+                data-slot="guide-example-preview"
+                class="flex justify-center bg-card px-6 py-9"
+                [attr.lang]="demoLang"
+              >
+                <ng-container [appGuideLive]="block.component" />
+              </div>
+              <div class="border-t">
+                <mimi-tabs
+                  preserveContent
+                  [aria-label]="site.forms.kind"
+                  class="ms-3 w-full max-w-md border-b-0"
+                  style="gap: 0"
+                >
+                  @for (tab of block.tabs; track tab.name) {
+                    <mimi-tab [value]="tab.name" [label]="tab.name">
+                      <app-code-block
+                        [code]="tab.code"
+                        lang="angular-ts"
+                        [bordered]="false"
+                        [label]="site.forms.code"
+                      />
+                    </mimi-tab>
+                  }
+                </mimi-tabs>
+              </div>
+            </div>
+          }
         }
       }
     }
@@ -220,6 +254,8 @@ export class GuideBlocks {
   readonly blocks = input.required<readonly GuideBlock[]>();
 
   protected readonly ui = injectUiText();
+  protected readonly site = injectSiteText();
+  protected readonly demoLang = inject(SITE_LOCALE) === 'es' ? null : 'es';
   protected readonly items = computed(() => groupDetails(this.blocks()));
   protected readonly paragraph =
     'text-[0.90625rem] leading-[1.7] text-pretty text-muted-foreground';

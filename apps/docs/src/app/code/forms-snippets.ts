@@ -243,6 +243,16 @@ export const FORMS_SPECS: Record<string, FormsSpec> = {
     markup: '<mimi-date-picker locale="es" placeholder="Elige un día" {{attrs}} />',
     message: 'Elige una fecha.',
   },
+  'time-picker': {
+    label: 'Hora',
+    field: 'time',
+    init: 'null',
+    type: 'string | null',
+    imports: ['MimiTimePicker'],
+    path: 'time-picker',
+    markup: '<mimi-time-picker locale="es" placeholder="Elige una hora" {{attrs}} />',
+    message: 'Elige una hora.',
+  },
   'date-range': {
     label: 'Vacaciones',
     field: 'dates',
@@ -303,6 +313,27 @@ export const FORMS_SPECS: Record<string, FormsSpec> = {
     markup:
       '<mimi-toggle-group aria-label="Periodo" {{attrs}}>\n    <button mimiToggleGroupItem="dia">Día</button>\n    <button mimiToggleGroupItem="mes">Mes</button>\n  </mimi-toggle-group>',
     message: 'Elige un periodo.',
+  },
+  'radio-group': {
+    label: 'Envío',
+    field: 'shipping',
+    init: 'null',
+    type: 'string | null',
+    imports: ['MimiRadioGroup', 'MimiRadioGroupItem'],
+    path: 'radio-group',
+    markup:
+      '<mimi-radio-group {{attrs}}>\n    <mimi-radio-group-item value="standard">Estándar</mimi-radio-group-item>\n    <mimi-radio-group-item value="express">Exprés</mimi-radio-group-item>\n  </mimi-radio-group>',
+    message: 'Elige un envío.',
+  },
+  rating: {
+    label: 'Valoración',
+    field: 'stars',
+    init: 'null',
+    type: 'number | null',
+    imports: ['MimiRating'],
+    path: 'rating',
+    markup: '<mimi-rating {{attrs}} />',
+    message: 'Califica de 1 a 5.',
   },
   slider: {
     label: 'Volumen',

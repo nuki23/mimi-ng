@@ -9,6 +9,9 @@ import { AccessibilityPage } from '../pages/docs/guides/accessibility-page';
 import { ACCESSIBILITY_ES } from '../pages/docs/guides/accessibility.es';
 import { CompatibilityPage } from '../pages/docs/guides/compatibility-page';
 import { COMPATIBILITY_ES } from '../pages/docs/guides/compatibility.es';
+import { guideMarkdown } from '../page-v2/markdown';
+import { FormsPage } from '../pages/docs/guides/forms-page';
+import { FORMS_ES } from '../pages/docs/guides/forms.es';
 import { CustomizationPage } from '../pages/docs/guides/customization-page';
 import { CUSTOMIZATION_ES } from '../pages/docs/guides/customization.es';
 import { IconsPage } from '../pages/docs/guides/icons-page';
@@ -38,6 +41,8 @@ const GUIDES: Record<string, { page: GuidePage; component: Type<unknown> }> = {
   '/docs/accessibility': { page: ACCESSIBILITY_ES, component: AccessibilityPage },
   '/docs/compatibility': { page: COMPATIBILITY_ES, component: CompatibilityPage },
   '/docs/migration': { page: MIGRATION_ES, component: MigrationPage },
+  // G5.13 (14/12/2026): ejemplos vivos con el bloque `example` (Signal Forms y Reactive Forms).
+  '/docs/forms': { page: FORMS_ES, component: FormsPage },
   // Plantilla nueva (1.0-20, primera parte): sus textos en `*.es.ts` (D12).
   '/docs/introduction': { page: INTRODUCTION_ES, component: IntroductionPage },
   '/docs/installation': { page: INSTALLATION_ES, component: InstallationPage },
@@ -173,8 +178,76 @@ describe('Plantilla de las guías (guide-page)', () => {
     const links = Array.from(
       el.querySelectorAll<HTMLAnchorElement>('section:has(#guides) [data-slot="cards"] a'),
     ).map((a) => a.getAttribute('href'));
-    expect(GUIDE_PATHS.length).toBe(5);
+    expect(GUIDE_PATHS.length).toBe(6);
     expect([...new Set(links)].sort()).toEqual([...GUIDE_PATHS].sort());
+  });
+
+  describe('bloque «example» y la guía «Formularios» (G5.13)', () => {
+    const lines = (n: number) => Array.from({ length: n }, (_, i) => `// ${i}`).join('\n');
+    const guide = (tabs: { name: string; code: string }[]): GuidePage => ({
+      name: 'Prueba',
+      lead: 'Una guía de prueba con un ejemplo vivo y su código en pestañas, para comprobar los límites.',
+      sections: [
+        {
+          id: 'case',
+          title: 'Caso',
+          blocks: [{ kind: 'example', label: 'Un caso', component: IconsPage, tabs }],
+        },
+      ],
+    });
+
+    it('pide al menos dos pestañas y 80 líneas como máximo en cada código', () => {
+      expect(validateGuidePage(guide([{ name: 'Signal Forms', code: 'x' }]))).toEqual([
+        '«case»: un ejemplo tiene 1 pestaña (2 como mínimo)',
+      ]);
+      expect(
+        validateGuidePage(
+          guide([
+            { name: 'Signal Forms', code: lines(80) },
+            { name: 'Reactive Forms', code: lines(81) },
+          ]),
+        ),
+      ).toEqual(['«case»: el código «Reactive Forms» tiene 81 líneas (80)']);
+    });
+
+    it(
+      'se pinta: la vista previa viva y el código en pestañas Signal Forms / Reactive Forms',
+      { timeout: 20_000 },
+      async () => {
+        const el = await render(FormsPage);
+        const examples = Array.from(el.querySelectorAll('[data-slot="guide-example"]'));
+        expect(examples.length).toBe(5);
+        for (const example of examples) {
+          expect(example.querySelector('[data-slot="guide-example-preview"] form')).not.toBeNull();
+          const tabs = Array.from(example.querySelectorAll('[role="tab"]'));
+          expect(tabs.map((t) => t.textContent!.trim())).toEqual([
+            'Signal Forms',
+            'Reactive Forms',
+          ]);
+          expect(
+            example.querySelector('[role="tablist"]')!.getAttribute('aria-label'),
+          ).toBeTruthy();
+        }
+        const codes = FORMS_ES.sections.flatMap((s) =>
+          s.blocks.flatMap((b) => (b.kind === 'example' ? b.tabs.map((t) => t.code) : [])),
+        );
+        expect(codes.length).toBe(10);
+        expect(codes.filter((c) => c.includes("from '@angular/forms/signals'")).length).toBe(5);
+        expect(codes.filter((c) => c.includes('ReactiveFormsModule')).length).toBe(5);
+      },
+    );
+
+    it('«Copiar como Markdown» lleva el código de las dos pestañas', () => {
+      const md = guideMarkdown(FORMS_ES);
+      expect(md.match(/\*\*Signal Forms\*\*/g)?.length).toBe(5);
+      expect(md.match(/\*\*Reactive Forms\*\*/g)?.length).toBe(5);
+      expect(md).toContain('export class FormsSignupReactiveExample');
+    });
+
+    it('Fundamentos («Formularios») enlaza la guía', () => {
+      const forms = FOUNDATIONS_ES.sections.find((s) => s.id === 'forms')!;
+      expect(JSON.stringify(forms.blocks)).toContain('](/docs/forms)');
+    });
   });
 
   it('las guías nuevas (1.0-20): pasos numerados, «Copiar como Markdown» y las flechas', async () => {

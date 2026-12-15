@@ -129,6 +129,17 @@ Por componente (la carpeta de `packages/ui-core/src/lib/components/`, más `util
 - **Variables propias** (`--mimi-…`) ✔P5: button-border-width, button-focus-ring-width, button-font-size, button-font-weight, button-gap, button-gap-s, button-h, button-height, button-letter-spacing, button-press-scale, button-px, button-px-s, button-radius, button-text.
 - **Exports** (`index.ts`): `MimiButton`, `MimiButtonSize` ✔C4, `MimiButtonTone` ✔C4, `MimiButtonVariant` ✔C4, `mimiButtonVariants` ✔C5, `mimiResolveButtonTone` ✔C5.
 
+### button-group
+
+Agregado en la 0.9.4 (G5.10, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza             | Selector            | Entradas                              | Salidas |
+| ----------------- | ------------------- | ------------------------------------- | ------- |
+| `MimiButtonGroup` | `[mimiButtonGroup]` | `size`, `orientation`, comunes: class | —       |
+
+- Sin texto propio; el nombre del grupo es el `aria-label` del usuario. Sin variables propias: usa las de Button (`button-press-scale`, `button-hover-lift`) y `--mimi-border-width`.
+- **Exports** (`index.ts`): `MimiButtonGroup`, `MimiButtonGroupOrientation`.
+
 ### calendar
 
 | Pieza          | Selector        | Entradas                                                                                                                                             | Salidas        |
@@ -162,6 +173,21 @@ Por componente (la carpeta de `packages/ui-core/src/lib/components/`, más `util
 - **Variables propias** (`--mimi-…`): checkbox-border, checkbox-check, checkbox-checked-bg, checkbox-radius, checkbox-s, checkbox-size.
 - **Exports** (`index.ts`): `MimiCheckbox`.
 - Fuera del índice (✔C8, en `checkbox.ts`): MIMI_CHECKBOX_BOX_STYLES.
+
+### radio-group
+
+Agregado en la 0.9.4 (G5.11, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza                       | Selector                      | Entradas                                                                                                                                                            | Salidas |
+| --------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `MimiRadioGroup`            | `mimi-radio-group`            | `size`, `[(value)]`, `variant`, `orientation`, comunes: disabled, readonly, invalid, touched, dirty, required, aria-label, aria-labelledby, aria-describedby, class | `touch` |
+| `MimiRadioGroupItem`        | `mimi-radio-group-item`       | `value`, comunes: disabled, aria-label, class                                                                                                                       | —       |
+| `MimiRadioGroupIcon`        | `[mimiRadioGroupIcon]`        | comunes: class                                                                                                                                                      | —       |
+| `MimiRadioGroupDescription` | `[mimiRadioGroupDescription]` | comunes: class                                                                                                                                                      | —       |
+
+- Sin texto propio.
+- **Variables propias** (`--mimi-…`): radio-group-border, radio-group-card-bg, radio-group-card-border, radio-group-card-padding, radio-group-card-radius, radio-group-checked, radio-group-dot, radio-group-gap.
+- **Exports** (`index.ts`): `MimiRadioGroup`, `MimiRadioGroupDescription`, `MimiRadioGroupIcon`, `MimiRadioGroupImports`, `MimiRadioGroupItem`, `MimiRadioGroupOrientation`, `MimiRadioGroupVariant`.
 
 ### chip
 
@@ -286,6 +312,22 @@ Por componente (la carpeta de `packages/ui-core/src/lib/components/`, más `util
 | `MimiDropdownMenuContent` | `ng-template[mimiDropdownMenuContent]` | —                                                                                             | —       |
 
 - **Exports** (`index.ts`): `MimiDropdownMenu`, `MimiDropdownMenuAlign`, `MimiDropdownMenuContent`, `MimiDropdownMenuImports`, `MimiDropdownMenuSide`, `MimiDropdownMenuTrigger`, `MimiMenuCheckboxItem`, `MimiMenuItem`, `MimiMenuItemTone`, `MimiMenuLabel`, `MimiMenuRadioGroup`, `MimiMenuRadioItem`, `MimiMenuSeparator`, `MimiMenuSub`, `MimiMenuSubContent`, `MimiMenuSubTrigger`.
+
+### empty
+
+Agregado en la 0.9.4 (G5.9, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza                  | Selector                 | Entradas                          | Salidas |
+| ---------------------- | ------------------------ | --------------------------------- | ------- |
+| `MimiEmpty`            | `mimi-empty`             | `size`, `variant`, comunes: class | —       |
+| `MimiEmptyIcon`        | `[mimiEmptyIcon]`        | comunes: class                    | —       |
+| `MimiEmptyTitle`       | `[mimiEmptyTitle]`       | comunes: class                    | —       |
+| `MimiEmptyDescription` | `[mimiEmptyDescription]` | comunes: class                    | —       |
+| `MimiEmptyActions`     | `[mimiEmptyActions]`     | comunes: class                    | —       |
+
+- Sin texto propio: no pinta ni anuncia nada que no ponga el usuario.
+- **Variables propias** (`--mimi-…`): empty-border, empty-gap-s, empty-icon-bg, empty-icon-fg, empty-icon-s, empty-icon-size, empty-p, empty-padding, empty-radius, empty-svg, empty-text, empty-title.
+- **Exports** (`index.ts`): `MimiEmpty`, `MimiEmptyActions`, `MimiEmptyDescription`, `MimiEmptyIcon`, `MimiEmptyImports`, `MimiEmptyTitle`, `MimiEmptyVariant`.
 
 ### file-upload
 
@@ -435,6 +477,18 @@ Por componente (la carpeta de `packages/ui-core/src/lib/components/`, más `util
 - **Variables propias** (`--mimi-…`): progress-circle-size, progress-circle-width, progress-fill, progress-height, progress-track.
 - **Exports** (`index.ts`): `MimiProgress`, `MimiProgressShape`, `MimiProgressTone`.
 
+### scroll-area
+
+Agregado en la 0.9.4 (G5.12, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza            | Selector           | Entradas                                                            | Salidas |
+| ---------------- | ------------------ | ------------------------------------------------------------------- | ------- |
+| `MimiScrollArea` | `[mimiScrollArea]` | `orientation`, `edges`, comunes: aria-label, aria-labelledby, class | —       |
+
+- Sin texto propio. `exportAs: 'mimiScrollArea'`; `overflows` (signal de solo lectura) dice si el contenido no cabe.
+- **Variables propias** (`--mimi-…`): scrollbar-fade, scrollbar-shadow, scrollbar-size, scrollbar-thumb, scrollbar-track, scrollbar-width.
+- **Exports** (`index.ts`): `MimiScrollArea`, `MimiScrollAreaOrientation`.
+
 ### select
 
 | Pieza                 | Selector                        | Entradas                                                                                                                                                                                                                                                                                                                           | Salidas                 |
@@ -575,6 +629,30 @@ Por componente (la carpeta de `packages/ui-core/src/lib/components/`, más `util
 - **Variables propias** (`--mimi-…`): textarea-bg, textarea-border, textarea-line-height, textarea-min-height, textarea-py, textarea-radius.
 - **Exports** (`index.ts`): `MimiTextarea`, `mimiTextareaVariants` ✔C5.
 
+### time-picker
+
+Agregado en la 0.9.4 (G5.2, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza            | Selector           | Entradas                                                                                                                                                                                                                                                            | Salidas |
+| ---------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `MimiTimePicker` | `mimi-time-picker` | `size`, `[(value)]`, `minTime`, `maxTime`, `minuteStep`, `hourCycle`, `locale`, `placeholder`, `presentation`, `sheetTitle`, `panelClass`, comunes: disabled, readonly, invalid, touched, dirty, required, id, aria-label, aria-labelledby, aria-describedby, class | `touch` |
+
+- Textos: `MIMI_TIME_PICKER_TEXT` (`pickTime`, `hours`, `minutes`, `period`, `required`), `MIMI_TIME_PICKER_TEXT_EN`, `MIMI_TIME_PICKER_TEXT_ES`, `provideMimiTimePickerText`.
+- **Variables propias** (`--mimi-…`): time-picker-column-height, time-picker-column-width, time-picker-menu-bg, time-picker-menu-shadow, time-picker-option-height, time-picker-padding, time-picker-selected, time-picker-selected-foreground.
+- **Exports** (`index.ts`): `MimiTimePicker`, `MimiTime`, `MimiTimePickerText`, `MIMI_TIME_PICKER_TEXT`, `MIMI_TIME_PICKER_TEXT_EN`, `MIMI_TIME_PICKER_TEXT_ES`, `provideMimiTimePickerText`, `mimiDayPeriods`, `mimiFormatTime`, `mimiIsTime`, `mimiTime`, `mimiTimeToMinutes`, `mimiUses12Hours`.
+
+### rating
+
+Agregado en la 0.9.4 (G5.8, D14), después de congelar la API: es una adición, no una ruptura.
+
+| Pieza        | Selector      | Entradas                                                                                                                                         | Salidas |
+| ------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| `MimiRating` | `mimi-rating` | `size`, `[(value)]`, `max`, comunes: disabled, readonly, invalid, touched, dirty, required, aria-label, aria-labelledby, aria-describedby, class | `touch` |
+
+- Textos: `MIMI_RATING_TEXT` (`star`, `value`, `none`), `MIMI_RATING_TEXT_EN`, `MIMI_RATING_TEXT_ES`, `provideMimiRatingText`.
+- **Variables propias** (`--mimi-…`): rating-empty, rating-fill, rating-s (escala por tamaño, en `theme-base.css`), rating-size, rating-stroke.
+- **Exports** (`index.ts`): `MimiRating`, `MimiRatingText`, `MIMI_RATING_TEXT`, `MIMI_RATING_TEXT_EN`, `MIMI_RATING_TEXT_ES`, `provideMimiRatingText`.
+
 ### toast
 
 - **Textos** `MimiToastText`: region, close.
@@ -636,4 +714,4 @@ Por componente (la carpeta de `packages/ui-core/src/lib/components/`, más `util
 
 ### theme
 
-- **Exports** (`index.ts`): `MIMI_THEME`, `MIMI_THEME_NEUTRAL`, `MIMI_THEME_STYLE_ID`, `MimiAccordionTokens`, `MimiAvatarTokens`, `MimiBadgeTokens`, `MimiButtonTokens`, `MimiCardTokens`, `MimiCheckboxTokens`, `MimiChipTokens`, `MimiColorPickerTokens`, `MimiColorTokens`, `MimiComboboxTokens`, `MimiCommandTokens`, `MimiComponentTokens`, `MimiConfirmTokens`, `MimiControlSizeTokens`, `MimiControlTokens`, `MimiDateTokens`, `MimiDialogTokens`, `MimiEffectTokens`, `MimiFieldTokens`, `MimiFileUploadTokens`, `MimiFontTokens`, `MimiInputMaskTokens`, `MimiInputOtpTokens`, `MimiInputTokens`, `MimiLoadingTokens`, `MimiMenuTokens`, `MimiMotionTokens`, `MimiNumberInputTokens`, `MimiPaginationTokens`, `MimiPasswordTokens`, `MimiPopoverTokens`, `MimiProgressTokens`, `MimiRadiusTokens`, `MimiSelectTokens`, `MimiSeparatorTokens`, `MimiShadowTokens`, `MimiSharedTokens`, `MimiSheetTokens`, `MimiSkeletonTokens`, `MimiSliderTokens`, `MimiSortableTokens`, `MimiStepperTokens`, `MimiSwitchTokens`, `MimiTableTokens`, `MimiTabsTokens`, `MimiTagsInputTokens`, `MimiTextareaTokens`, `MimiThemePreset`, `MimiToastTokens`, `MimiToggleGroupTokens`, `MimiToolbarTokens`, `MimiTooltipTokens`, `MimiTreeTokens`, `applyMimiTheme`, `mimiThemeToCss`, `provideMimiTheme`.
+- **Exports** (`index.ts`): `MIMI_THEME`, `MIMI_THEME_NEUTRAL`, `MIMI_THEME_STYLE_ID`, `MimiAccordionTokens`, `MimiAvatarTokens`, `MimiBadgeTokens`, `MimiButtonTokens`, `MimiCardTokens`, `MimiCheckboxTokens`, `MimiChipTokens`, `MimiColorPickerTokens`, `MimiColorTokens`, `MimiComboboxTokens`, `MimiCommandTokens`, `MimiComponentTokens`, `MimiConfirmTokens`, `MimiControlSizeTokens`, `MimiControlTokens`, `MimiDateTokens`, `MimiDialogTokens`, `MimiEffectTokens`, `MimiEmptyTokens`, `MimiFieldTokens`, `MimiFileUploadTokens`, `MimiFontTokens`, `MimiInputMaskTokens`, `MimiInputOtpTokens`, `MimiInputTokens`, `MimiLoadingTokens`, `MimiMenuTokens`, `MimiMotionTokens`, `MimiNumberInputTokens`, `MimiPaginationTokens`, `MimiPasswordTokens`, `MimiPopoverTokens`, `MimiProgressTokens`, `MimiRadioGroupTokens`, `MimiRadiusTokens`, `MimiRatingTokens`, `MimiScrollAreaTokens`, `MimiSelectTokens`, `MimiSeparatorTokens`, `MimiShadowTokens`, `MimiSharedTokens`, `MimiSheetTokens`, `MimiSkeletonTokens`, `MimiSliderTokens`, `MimiSortableTokens`, `MimiStepperTokens`, `MimiSwitchTokens`, `MimiTableTokens`, `MimiTabsTokens`, `MimiTagsInputTokens`, `MimiTextareaTokens`, `MimiThemePreset`, `MimiTimePickerTokens`, `MimiToastTokens`, `MimiToggleGroupTokens`, `MimiToolbarTokens`, `MimiTooltipTokens`, `MimiTreeTokens`, `applyMimiTheme`, `mimiThemeToCss`, `provideMimiTheme`.

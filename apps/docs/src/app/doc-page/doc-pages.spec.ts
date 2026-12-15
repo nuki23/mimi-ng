@@ -87,6 +87,18 @@ import { SEPARATOR_PAGE } from '../pages/docs/components/separator/separator.pag
 import { SeparatorPage } from '../pages/docs/components/separator/separator-page';
 import { SKELETON_PAGE } from '../pages/docs/components/skeleton/skeleton.page';
 import { SkeletonPage } from '../pages/docs/components/skeleton/skeleton-page';
+import { BUTTON_GROUP_PAGE } from '../pages/docs/components/button-group/button-group.page';
+import { ButtonGroupPage } from '../pages/docs/components/button-group/button-group-page';
+import { RATING_PAGE } from '../pages/docs/components/rating/rating.page';
+import { RatingPage } from '../pages/docs/components/rating/rating-page';
+import { TIME_PICKER_PAGE } from '../pages/docs/components/time-picker/time-picker.page';
+import { TimePickerPage } from '../pages/docs/components/time-picker/time-picker-page';
+import { SCROLL_AREA_PAGE } from '../pages/docs/components/scroll-area/scroll-area.page';
+import { ScrollAreaPage } from '../pages/docs/components/scroll-area/scroll-area-page';
+import { RADIO_GROUP_PAGE } from '../pages/docs/components/radio-group/radio-group.page';
+import { RadioGroupPage } from '../pages/docs/components/radio-group/radio-group-page';
+import { EMPTY_PAGE } from '../pages/docs/components/empty/empty.page';
+import { EmptyPage } from '../pages/docs/components/empty/empty-page';
 import { PROGRESS_PAGE } from '../pages/docs/components/progress/progress.page';
 import { ProgressPage } from '../pages/docs/components/progress/progress-page';
 import { TABS_PAGE } from '../pages/docs/components/tabs/tabs.page';
@@ -123,6 +135,12 @@ const PAGES: Record<string, { page: DocPage; component: Type<unknown> }> = {
   tabs: { page: TABS_PAGE, component: TabsPage },
   progress: { page: PROGRESS_PAGE, component: ProgressPage },
   skeleton: { page: SKELETON_PAGE, component: SkeletonPage },
+  empty: { page: EMPTY_PAGE, component: EmptyPage },
+  'button-group': { page: BUTTON_GROUP_PAGE, component: ButtonGroupPage },
+  'radio-group': { page: RADIO_GROUP_PAGE, component: RadioGroupPage },
+  'scroll-area': { page: SCROLL_AREA_PAGE, component: ScrollAreaPage },
+  'time-picker': { page: TIME_PICKER_PAGE, component: TimePickerPage },
+  rating: { page: RATING_PAGE, component: RatingPage },
   separator: { page: SEPARATOR_PAGE, component: SeparatorPage },
   card: { page: CARD_PAGE, component: CardPage },
   avatar: { page: AVATAR_PAGE, component: AvatarPage },

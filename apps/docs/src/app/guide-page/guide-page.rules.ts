@@ -28,6 +28,8 @@ export function blockTexts(block: GuideBlock): string[] {
       return block.steps.flatMap((s) => [s.title, s.text]);
     case 'links':
       return block.links.flatMap((l) => (l.path ? [`[${l.label}](${l.path})`] : [l.label]));
+    case 'example':
+      return [block.label];
     default:
       return [];
   }
@@ -74,6 +76,19 @@ export function validateGuidePage(page: GuidePage): string[] {
         const lines = block.code.trimEnd().split('\n').length;
         if (lines > GUIDE_LIMITS.codeLines) {
           errors.push(`«${section.id}»: un código tiene ${lines} líneas (40)`);
+        }
+      }
+      if (block.kind === 'example') {
+        if (block.tabs.length < 2) {
+          errors.push(
+            `«${section.id}»: un ejemplo tiene ${block.tabs.length} pestaña${block.tabs.length === 1 ? '' : 's'} (2 como mínimo)`,
+          );
+        }
+        for (const tab of block.tabs) {
+          const lines = tab.code.trimEnd().split('\n').length;
+          if (lines > GUIDE_LIMITS.exampleLines) {
+            errors.push(`«${section.id}»: el código «${tab.name}» tiene ${lines} líneas (80)`);
+          }
         }
       }
       if (block.kind === 'table') {

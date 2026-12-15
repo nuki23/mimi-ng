@@ -44,7 +44,7 @@ export interface SizeComponentRow {
 export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   {
     component:
-      'Button, Input, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Color Picker',
+      'Button, Input, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Time Picker, Color Picker',
     changes:
       'Alto 32 / 40 / 48 px (Textarea, su alto mínimo): quedan alineados al píxel. Button cambia además el relleno y el texto; Input y Password, el texto (13 / 14 / 15 px). Los demás, texto de 13 px en sm y de 14 px en md y lg.',
   },
@@ -96,6 +96,7 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
       'Zona: alto mínimo 136 / 176 / 216 px, relleno 12 / 16 / 24 px, ícono 36 / 44 / 52 px y textos (título 13 / 14 / 15 px, ayuda 12 / 12,5 / 13,5 px). La lista de archivos no cambia.',
   },
   { component: 'Slider', changes: 'Pista 4 / 6 / 8 px y pulgar 16 / 20 / 24 px.' },
+  { component: 'Rating', changes: 'Estrella 16 / 20 / 24 px.' },
   { component: 'Toolbar', changes: 'Botón 32 / 40 / 48 px e ícono 16 / 18 / 20 px.' },
   {
     component: 'Calendar, Date Picker, Date Range',
@@ -144,6 +145,15 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
     component: 'Stepper',
     changes:
       'Círculo 28 / 32 / 40 px, número 12 / 13 / 15 px, título 12,5 / 13 / 15 px y texto de debajo 11 / 11,5 / 13 px.',
+  },
+  {
+    component: 'Empty',
+    changes:
+      'Relleno 24 / 32 / 48 px, círculo del ícono 36 / 44 / 52 px, título 15 / 16 / 18 px y texto 13 / 14 / 15 px.',
+  },
+  {
+    component: 'Radio Group',
+    changes: 'Círculo 14 / 16 / 20 px (el de Checkbox) y texto 13 / 14 / 15 px.',
   },
 ];
 

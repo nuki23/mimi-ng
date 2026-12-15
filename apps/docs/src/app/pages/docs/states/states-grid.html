@@ -1,5 +1,4 @@
 <p class="text-pretty text-[0.875rem] text-muted-foreground">
-  {{ tx.radio }}
   @for (row of notes; track row.id) {
     {{ row.name }}: {{ row.note }}
   }
@@ -172,6 +171,15 @@ Hola</textarea>
                       [touched]="e"
                     />
                   }
+                  @case ('time') {
+                    <mimi-time-picker
+                      aria-label="Hora"
+                      [disabled]="d"
+                      [readonly]="r"
+                      [invalid]="e"
+                      [touched]="e"
+                    />
+                  }
                   @case ('range') {
                     <mimi-date-range-picker
                       aria-label="Fechas"
@@ -244,6 +252,31 @@ Hola</textarea>
                       <button mimiToggleGroupItem="list">Lista</button>
                       <button mimiToggleGroupItem="table">Tabla</button>
                     </mimi-toggle-group>
+                  }
+                  @case ('radio') {
+                    <mimi-radio-group
+                      aria-label="Envío"
+                      orientation="horizontal"
+                      value="standard"
+                      [disabled]="d"
+                      [readonly]="r"
+                      [invalid]="e"
+                      [touched]="e"
+                    >
+                      <mimi-radio-group-item value="standard">Normal</mimi-radio-group-item>
+                      <mimi-radio-group-item value="express">Exprés</mimi-radio-group-item>
+                    </mimi-radio-group>
+                  }
+                  @case ('rating') {
+                    <mimi-rating
+                      aria-label="Valoración"
+                      size="sm"
+                      [value]="3"
+                      [disabled]="d"
+                      [readonly]="r"
+                      [invalid]="e"
+                      [touched]="e"
+                    />
                   }
                   @case ('tree') {
                     @if (r || e) {

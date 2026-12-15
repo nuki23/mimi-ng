@@ -22,6 +22,8 @@ const NOT_TEMPLATE = [
   'app-showcase-team',
   'app-showcase-toasts',
   '[data-slot="example-preview"]',
+  // La vista previa de los ejemplos de las guías (bloque `example`, «Formularios»).
+  '[data-slot="guide-example-preview"]',
   '[data-slot="playground"]',
   '[data-slot="live"]',
   '[data-slot="states"]',

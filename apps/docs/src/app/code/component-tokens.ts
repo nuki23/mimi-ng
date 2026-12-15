@@ -57,7 +57,12 @@ export type TokenComponent =
   | 'loading'
   | 'sheet'
   | 'accordion'
-  | 'stepper';
+  | 'stepper'
+  | 'empty'
+  | 'radioGroup'
+  | 'scrollArea'
+  | 'timePicker'
+  | 'rating';
 
 /**
  * Prefijo de cada componente, el mismo que COMPONENT_PREFIX de ui-core (desde P5, el nombre
@@ -106,6 +111,11 @@ export const TOKEN_PREFIX: Record<TokenComponent, string> = {
   sheet: 'sheet',
   accordion: 'accordion',
   stepper: 'stepper',
+  empty: 'empty',
+  radioGroup: 'radio-group',
+  scrollArea: 'scrollbar',
+  timePicker: 'time-picker',
+  rating: 'rating',
 };
 
 export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
@@ -2365,6 +2375,228 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       default: '6px 0 10px -6px oklch(0 0 0 / .25)',
       preset: false,
       description: 'Sombra de la columna fija al desplazar.',
+    },
+  ],
+  empty: [
+    {
+      name: '--mimi-empty-padding',
+      default: '2rem',
+      preset: true,
+      description: 'Relleno en md (sm 1.5rem, lg 3rem).',
+    },
+    {
+      name: '--mimi-empty-icon-size',
+      default: '44px',
+      preset: true,
+      description: 'Diámetro del círculo del ícono en md (sm 36px, lg 52px).',
+    },
+    {
+      name: '--mimi-empty-radius',
+      default: 'radius-card',
+      inherits: '--mimi-radius-card',
+      preset: true,
+      description: 'Radio del borde punteado.',
+    },
+    {
+      name: '--mimi-empty-border',
+      default: 'border',
+      inherits: '--mimi-border',
+      preset: false,
+      description: 'Color del borde punteado.',
+    },
+    {
+      name: '--mimi-empty-icon-bg',
+      default: 'muted',
+      inherits: '--mimi-muted',
+      preset: false,
+      description: 'Fondo del círculo del ícono.',
+    },
+    {
+      name: '--mimi-empty-icon-fg',
+      default: 'muted-foreground',
+      inherits: '--mimi-muted-foreground',
+      preset: false,
+      description: 'Color del ícono.',
+    },
+  ],
+  radioGroup: [
+    {
+      name: '--mimi-radio-group-gap',
+      default: '0.75rem',
+      preset: true,
+      description: 'Separación entre opciones.',
+    },
+    {
+      name: '--mimi-radio-group-border',
+      default: 'input',
+      inherits: '--mimi-input',
+      preset: false,
+      description: 'Borde del círculo sin elegir.',
+    },
+    {
+      name: '--mimi-radio-group-checked',
+      default: 'primary',
+      inherits: '--mimi-primary',
+      preset: false,
+      description: 'El círculo elegido, el borde de la tarjeta elegida y su ícono.',
+    },
+    {
+      name: '--mimi-radio-group-dot',
+      default: 'primary-foreground',
+      inherits: '--mimi-primary-foreground',
+      preset: false,
+      description: 'El punto del círculo elegido.',
+    },
+    {
+      name: '--mimi-radio-group-card-bg',
+      default: 'card',
+      inherits: '--mimi-card',
+      preset: false,
+      description: 'Fondo de las tarjetas.',
+    },
+    {
+      name: '--mimi-radio-group-card-border',
+      default: 'border',
+      inherits: '--mimi-border',
+      preset: false,
+      description: 'Borde de las tarjetas sin elegir.',
+    },
+    {
+      name: '--mimi-radio-group-card-radius',
+      default: 'radius-card',
+      inherits: '--mimi-radius-card',
+      preset: true,
+      description: 'Radio de las tarjetas.',
+    },
+    {
+      name: '--mimi-radio-group-card-padding',
+      default: '1rem',
+      preset: true,
+      description: 'Relleno de las tarjetas.',
+    },
+  ],
+  scrollArea: [
+    {
+      name: '--mimi-scrollbar-width',
+      default: 'thin',
+      preset: true,
+      description: 'El grosor de la barra: `thin`, `auto` o `none`.',
+    },
+    {
+      name: '--mimi-scrollbar-thumb',
+      default: 'muted-foreground al 45 %',
+      inherits: '--mimi-muted-foreground',
+      preset: false,
+      description: 'El pulgar de la barra.',
+    },
+    {
+      name: '--mimi-scrollbar-track',
+      default: 'transparent',
+      preset: false,
+      description: 'La pista de la barra.',
+    },
+    {
+      name: '--mimi-scrollbar-size',
+      default: '10px',
+      preset: true,
+      description: 'Grosor de la barra en un Safari anterior a la 26.2.',
+    },
+    {
+      name: '--mimi-scrollbar-fade',
+      default: 'background',
+      inherits: '--mimi-background',
+      preset: false,
+      description: 'Con `edges`: el fondo de la zona, que tapa las sombras en los extremos.',
+    },
+    {
+      name: '--mimi-scrollbar-shadow',
+      default: 'foreground al 16 %',
+      inherits: '--mimi-foreground',
+      preset: false,
+      description: 'Con `edges`: el color de las sombras.',
+    },
+  ],
+  timePicker: [
+    {
+      name: '--mimi-time-picker-padding',
+      default: '8px',
+      preset: true,
+      description: 'Relleno del panel.',
+    },
+    {
+      name: '--mimi-time-picker-menu-bg',
+      default: 'popover',
+      inherits: '--mimi-popover',
+      preset: false,
+      description: 'Fondo del panel.',
+    },
+    {
+      name: '--mimi-time-picker-menu-shadow',
+      default: 'shadow-popover',
+      inherits: '--mimi-shadow-popover',
+      preset: false,
+      description: 'Sombra del panel.',
+    },
+    {
+      name: '--mimi-time-picker-column-height',
+      default: '14rem',
+      preset: true,
+      description: 'Alto máximo de cada columna (con scroll).',
+    },
+    {
+      name: '--mimi-time-picker-column-width',
+      default: '3.5rem',
+      preset: true,
+      description: 'Ancho mínimo de cada columna.',
+    },
+    {
+      name: '--mimi-time-picker-option-height',
+      default: '2rem',
+      preset: true,
+      description: 'Alto de cada opción.',
+    },
+    {
+      name: '--mimi-time-picker-selected',
+      default: 'primary',
+      inherits: '--mimi-primary',
+      preset: false,
+      description: 'Fondo de la opción elegida.',
+    },
+    {
+      name: '--mimi-time-picker-selected-foreground',
+      default: 'primary-foreground',
+      inherits: '--mimi-primary-foreground',
+      preset: false,
+      description: 'Texto de la opción elegida.',
+    },
+  ],
+  rating: [
+    {
+      name: '--mimi-rating-size',
+      default: '1.25rem',
+      preset: true,
+      description: 'Lado de cada estrella en md (sm 1rem, lg 1.5rem).',
+    },
+    {
+      name: '--mimi-rating-fill',
+      default: 'warning',
+      inherits: '--mimi-warning',
+      preset: false,
+      description: 'Relleno de las estrellas llenas.',
+    },
+    {
+      name: '--mimi-rating-stroke',
+      default: 'warning-soft-foreground',
+      inherits: '--mimi-warning-soft-foreground',
+      preset: false,
+      description: 'Borde de las estrellas llenas.',
+    },
+    {
+      name: '--mimi-rating-empty',
+      default: 'muted-foreground',
+      inherits: '--mimi-muted-foreground',
+      preset: false,
+      description: 'Borde de las estrellas vacías.',
     },
   ],
 };

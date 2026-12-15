@@ -154,7 +154,7 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
       title: 'Forms',
       blocks: [
         {
-          text: 'They work with Angular’s three systems, without adapters: Signal Forms (`[formField]`), Reactive Forms (`formControlName`) and `ngModel`. Input and Textarea are directives on the native element; Switch and Checkbox implement `FormCheckboxControl` and Select `FormValueControl`. `mimi-form-field` shows the label and the first error without you writing anything.',
+          text: 'They work with Angular’s three systems, without adapters: Signal Forms (`[formField]`), Reactive Forms (`formControlName`) and `ngModel`. Input and Textarea are directives on the native element; Switch and Checkbox implement `FormCheckboxControl` and Select `FormValueControl`. `mimi-form-field` shows the label and the first error without you writing anything. Complete forms, with both systems, in the [Forms](/docs/forms) guide.',
         },
         {},
         {
@@ -203,7 +203,10 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
             label: 'Technical base',
             columns: ['Uses', 'Components'],
             rows: [
-              ['Only Angular and Tailwind', 'Avatar, Badge, Button, Card, Separator and Skeleton'],
+              [
+                'Only Angular and Tailwind',
+                'Avatar, Badge, Button, Button Group, Card, Empty, Scroll Area, Separator and Skeleton',
+              ],
               [
                 '@angular/forms (already in your project)',
                 'Input, Textarea, Switch, Checkbox and FormField',

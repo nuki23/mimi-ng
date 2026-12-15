@@ -13,7 +13,7 @@ const SCALE_WHAT_EN: Readonly<Record<string, string>> = {
 
 /** «Qué cambia» de cada componente, en inglés, por componente (`sizes.data.ts`). */
 const COMPONENT_CHANGES_EN: Readonly<Record<string, string>> = {
-  'Button, Input, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Color Picker':
+  'Button, Input, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Time Picker, Color Picker':
     'Height 32 / 40 / 48 px (Textarea, its minimum height): they line up to the pixel. Button also changes the padding and the text; Input and Password, the text (13 / 14 / 15 px). The rest, 13 px text in sm and 14 px in md and lg.',
   Avatar: 'Diameter 32 / 40 / 56 px and the initials’ text.',
   Switch: 'Track 32×18 / 36×20 / 44×24 px.',
@@ -34,6 +34,7 @@ const COMPONENT_CHANGES_EN: Readonly<Record<string, string>> = {
   'File Upload':
     'Zone: minimum height 136 / 176 / 216 px, padding 12 / 16 / 24 px, icon 36 / 44 / 52 px and texts (title 13 / 14 / 15 px, help 12 / 12.5 / 13.5 px). The file list does not change.',
   Slider: 'Track 4 / 6 / 8 px and thumb 16 / 20 / 24 px.',
+  Rating: 'Star 16 / 20 / 24 px.',
   Toolbar: 'Button 32 / 40 / 48 px and icon 16 / 18 / 20 px.',
   'Calendar, Date Picker, Date Range':
     'Day cell 32 / 36 / 40 px and navigation buttons 28 / 30 / 34 px.',
@@ -53,6 +54,9 @@ const COMPONENT_CHANGES_EN: Readonly<Record<string, string>> = {
     'Header 44 / 52 / 60 px, padding 12 / 16 / 20 px, title 13.5 / 14.5 / 16 px and content 13 / 13.5 / 15 px.',
   Stepper:
     'Circle 28 / 32 / 40 px, number 12 / 13 / 15 px, title 12.5 / 13 / 15 px and text below 11 / 11.5 / 13 px.',
+  Empty:
+    'Padding 24 / 32 / 48 px, icon circle 36 / 44 / 52 px, title 15 / 16 / 18 px and text 13 / 14 / 15 px.',
+  'Radio Group': 'Circle 14 / 16 / 20 px (the Checkbox one) and text 13 / 14 / 15 px.',
 };
 
 /** Tamaños en inglés (1.0-22): solo los textos, con la forma de `sizes.es.ts`. */

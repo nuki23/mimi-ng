@@ -212,7 +212,8 @@ describe('DOCS_NAV', () => {
     // Instalación → Tema: se salta CLI, Versiones y Buenas prácticas («Pronto») y Para IA.
     expect(at('/docs/introduction')).toEqual(['Inicio', 'Instalación']);
     expect(at('/docs/installation')).toEqual(['Introducción', 'Tema']);
-    expect(at('/docs/components/button')).toEqual(['FormField', 'Toolbar']);
+    expect(at('/docs/components/button')).toEqual(['FormField', 'Button Group']);
+    expect(at('/docs/components/button-group')).toEqual(['Button', 'Toolbar']);
     expect(at('/docs/blocks/login-01')).toEqual(['Inicio', 'Inicio dividido']);
     expect(at('/docs/blocks/pricing-01')).toEqual(['Kanban', null]);
     expect(at('/dev/tokens')).toEqual([null, null]);

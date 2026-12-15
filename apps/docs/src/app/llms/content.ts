@@ -82,6 +82,18 @@ import { SHEET_PAGE } from '../pages/docs/components/sheet/sheet.page';
 import { SHEET_PAGE_EN } from '../pages/docs/components/sheet/sheet.page.en';
 import { SKELETON_PAGE } from '../pages/docs/components/skeleton/skeleton.page';
 import { SKELETON_PAGE_EN } from '../pages/docs/components/skeleton/skeleton.page.en';
+import { BUTTON_GROUP_PAGE } from '../pages/docs/components/button-group/button-group.page';
+import { BUTTON_GROUP_PAGE_EN } from '../pages/docs/components/button-group/button-group.page.en';
+import { RATING_PAGE } from '../pages/docs/components/rating/rating.page';
+import { RATING_PAGE_EN } from '../pages/docs/components/rating/rating.page.en';
+import { TIME_PICKER_PAGE } from '../pages/docs/components/time-picker/time-picker.page';
+import { TIME_PICKER_PAGE_EN } from '../pages/docs/components/time-picker/time-picker.page.en';
+import { SCROLL_AREA_PAGE } from '../pages/docs/components/scroll-area/scroll-area.page';
+import { SCROLL_AREA_PAGE_EN } from '../pages/docs/components/scroll-area/scroll-area.page.en';
+import { RADIO_GROUP_PAGE } from '../pages/docs/components/radio-group/radio-group.page';
+import { RADIO_GROUP_PAGE_EN } from '../pages/docs/components/radio-group/radio-group.page.en';
+import { EMPTY_PAGE } from '../pages/docs/components/empty/empty.page';
+import { EMPTY_PAGE_EN } from '../pages/docs/components/empty/empty.page.en';
 import { SLIDER_PAGE } from '../pages/docs/components/slider/slider.page';
 import { SLIDER_PAGE_EN } from '../pages/docs/components/slider/slider.page.en';
 import { SORTABLE_LIST_PAGE } from '../pages/docs/components/sortable-list/sortable-list.page';
@@ -108,6 +120,8 @@ import { TOOLTIP_PAGE } from '../pages/docs/components/tooltip/tooltip.page';
 import { TOOLTIP_PAGE_EN } from '../pages/docs/components/tooltip/tooltip.page.en';
 import { TREE_PAGE } from '../pages/docs/components/tree/tree.page';
 import { TREE_PAGE_EN } from '../pages/docs/components/tree/tree.page.en';
+import { FORMS_EN } from '../pages/docs/guides/forms.en';
+import { FORMS_ES } from '../pages/docs/guides/forms.es';
 import { ACCESSIBILITY_EN } from '../pages/docs/guides/accessibility.en';
 import { ACCESSIBILITY_ES } from '../pages/docs/guides/accessibility.es';
 import { COMPATIBILITY_EN } from '../pages/docs/guides/compatibility.en';
@@ -170,6 +184,7 @@ export const CONTENT_ES: readonly ContentEntry[] = [
   guide('/docs/customization', CUSTOMIZATION_ES, CUSTOMIZATION_EN),
   guide('/docs/sizes', SIZES_ES, SIZES_EN),
   guide('/docs/states', STATES_ES, STATES_EN),
+  guide('/docs/forms', FORMS_ES, FORMS_EN),
   guide('/docs/icons', ICONS_ES, ICONS_EN),
   guide('/docs/accessibility', ACCESSIBILITY_ES, ACCESSIBILITY_EN),
   guide('/docs/compatibility', COMPATIBILITY_ES, COMPATIBILITY_EN),
@@ -207,6 +222,12 @@ export const CONTENT_ES: readonly ContentEntry[] = [
       [SEPARATOR_PAGE, SEPARATOR_PAGE_EN],
       [SHEET_PAGE, SHEET_PAGE_EN],
       [SKELETON_PAGE, SKELETON_PAGE_EN],
+      [EMPTY_PAGE, EMPTY_PAGE_EN],
+      [BUTTON_GROUP_PAGE, BUTTON_GROUP_PAGE_EN],
+      [RADIO_GROUP_PAGE, RADIO_GROUP_PAGE_EN],
+      [SCROLL_AREA_PAGE, SCROLL_AREA_PAGE_EN],
+      [TIME_PICKER_PAGE, TIME_PICKER_PAGE_EN],
+      [RATING_PAGE, RATING_PAGE_EN],
       [SLIDER_PAGE, SLIDER_PAGE_EN],
       [SORTABLE_LIST_PAGE, SORTABLE_LIST_PAGE_EN],
       [STEPPER_PAGE, STEPPER_PAGE_EN],

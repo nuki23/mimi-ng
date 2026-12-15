@@ -12,12 +12,14 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   avatar: [],
   badge: [],
   button: [],
+  'button-group': [],
   card: [],
   table: [],
   loading: ['cdk'],
   progress: [],
   separator: [],
   skeleton: [],
+  empty: [],
   input: ['forms'],
   textarea: ['forms'],
   switch: ['forms'],
@@ -37,6 +39,8 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   toast: ['cdk'],
   toolbar: ['cdk'],
   'toggle-group': ['forms', 'cdk'],
+  'radio-group': ['forms', 'cdk'],
+  'scroll-area': [],
   select: ['forms', 'cdk', 'aria'],
   combobox: ['forms', 'cdk', 'aria'],
   command: ['cdk', 'aria'],
@@ -44,6 +48,8 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   calendar: ['cdk'],
   'date-picker': ['forms', 'cdk'],
   'date-range': ['forms', 'cdk'],
+  'time-picker': ['forms', 'cdk'],
+  rating: ['forms', 'cdk'],
   'file-upload': ['forms', 'cdk'],
   'color-picker': ['forms', 'cdk'],
   tree: ['forms', 'cdk'],
@@ -133,6 +139,18 @@ export const FOUNDATION_TEXTS = [
     provider: 'provideMimiCalendarText',
     spanish: 'MIMI_CALENDAR_TEXT_ES',
     file: 'calendar/calendar-texts',
+  },
+  {
+    component: 'Time Picker',
+    provider: 'provideMimiTimePickerText',
+    spanish: 'MIMI_TIME_PICKER_TEXT_ES',
+    file: 'time-picker/time-picker-texts',
+  },
+  {
+    component: 'Rating',
+    provider: 'provideMimiRatingText',
+    spanish: 'MIMI_RATING_TEXT_ES',
+    file: 'rating/rating-texts',
   },
   {
     component: 'Color Picker',
@@ -318,7 +336,8 @@ export class FoundationData {
   static readonly packageRows = [
     {
       packages: 'Solo Angular y Tailwind',
-      components: 'Avatar, Badge, Button, Card, Separator y Skeleton',
+      components:
+        'Avatar, Badge, Button, Button Group, Card, Empty, Scroll Area, Separator y Skeleton',
     },
     {
       packages: '@angular/forms (ya está en tu proyecto)',

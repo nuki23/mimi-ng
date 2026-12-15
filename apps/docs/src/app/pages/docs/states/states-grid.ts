@@ -20,11 +20,14 @@ import { MimiInputMask } from '@/components/ui/input-mask';
 import { MimiInputOtp } from '@/components/ui/input-otp';
 import { MimiNumberInput } from '@/components/ui/number-input';
 import { MimiPassword } from '@/components/ui/password';
+import { MimiRadioGroupImports } from '@/components/ui/radio-group';
 import { MimiSelectImports } from '@/components/ui/select';
 import { MimiSlider } from '@/components/ui/slider';
 import { MimiSwitch } from '@/components/ui/switch';
 import { MimiTagsInput } from '@/components/ui/tags-input';
 import { MimiTextarea } from '@/components/ui/textarea';
+import { MimiRating } from '@/components/ui/rating';
+import { MimiTimePicker } from '@/components/ui/time-picker';
 import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
 import { MimiTree, type MimiTreeNode } from '@/components/ui/tree';
 import { ForceState, type ForcedState, installForcedCss } from './state-forcer';
@@ -52,18 +55,20 @@ const STATE_LABELS_EN: Record<ForcedState, string> = {
 };
 
 /** Lo que cambia de una fila en inglés: su nombre o su nota. */
-const ROWS_EN: Readonly<Record<string, { name?: string; note?: string }>> = {
+export const ROWS_EN: Readonly<Record<string, { name?: string; note?: string }>> = {
   'password-show': {
     name: 'Password (shown)',
     note: 'the "shown" row presses the eye on load; disabled does not let you show it.',
   },
   otp: { note: 'The focus of the boxes comes from the focus event: it cannot be forced here.' },
   slider: { note: 'The value bubble appears on the focus event: it cannot be forced here.' },
+  rating: {
+    note: 'The hover of the stars comes from the pointer: it cannot be forced here. Read-only, it is an image with the value, without focus.',
+  },
 };
 
 const STATES_GRID_TEXT = {
   es: {
-    radio: 'Radio no está en la lista: Mimi no lo tiene (lo más parecido es Toggle Group).',
     control: 'Control',
     na: 'No aplica',
     tree: 'El Tree elige con el fondo suave de la marca y su texto; el anillo sale solo con el foco de teclado.',
@@ -71,7 +76,6 @@ const STATES_GRID_TEXT = {
       'No se pudieron copiar los estilos de hover y foco: la cuadrícula muestra solo los estados fijos.',
   },
   en: {
-    radio: 'Radio is not in the list: Mimi does not have it (the closest is Toggle Group).',
     control: 'Control',
     na: 'N/A',
     tree: 'Tree selects with the soft brand background and its text; the ring appears only with keyboard focus.',
@@ -131,6 +135,7 @@ export const ROWS: ControlRow[] = [
     note: 'El foco de las casillas sale del evento focus: aquí no se puede forzar.',
   },
   { id: 'date', name: 'Date Picker', source: 'date-picker', kind: 'button', target: 'button' },
+  { id: 'time', name: 'Time Picker', source: 'time-picker', kind: 'button', target: 'button' },
   { id: 'range', name: 'Date Range', source: 'date-range', kind: 'button', target: 'button' },
   { id: 'color', name: 'Color Picker', source: 'color-picker', kind: 'button', target: 'button' },
   { id: 'upload', name: 'File Upload', source: 'file-upload', kind: 'button', target: 'button' },
@@ -157,6 +162,21 @@ export const ROWS: ControlRow[] = [
     target: 'button[role="switch"]',
   },
   { id: 'toggle', name: 'Toggle Group', source: 'toggle-group', kind: 'button', target: 'button' },
+  {
+    id: 'radio',
+    name: 'Radio Group',
+    source: 'radio-group',
+    kind: 'button',
+    target: '[role="radio"]:not([aria-checked="true"])',
+  },
+  {
+    id: 'rating',
+    name: 'Rating',
+    source: 'rating',
+    kind: 'button',
+    target: '[role="radio"]:not([aria-checked="true"])',
+    note: 'El hover de las estrellas sale del puntero: aquí no se puede forzar. Solo lectura es una imagen con el valor, sin foco.',
+  },
   {
     id: 'tree',
     name: 'Tree',
@@ -197,10 +217,13 @@ const TREE: MimiTreeNode[] = [
     MimiNumberInput,
     MimiPassword,
     MimiSelectImports,
+    MimiRadioGroupImports,
     MimiSlider,
     MimiSwitch,
     MimiTagsInput,
     MimiTextarea,
+    MimiTimePicker,
+    MimiRating,
     MimiToggleGroupImports,
     MimiTree,
   ],

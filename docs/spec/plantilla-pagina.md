@@ -103,7 +103,7 @@ Ninguna.
 
 ## Guías (plantilla de guías)
 
-Tanda 3 de la 0.9.0 (02/12/2026, modo autónomo); todas las guías desde el 08/12/2026 (1.0-20, segunda parte). Las páginas que no son de un componente usan la **plantilla de guías**, la misma idea que la de componentes: una configuración, no HTML. Son once: Introducción, Instalación, Tema, Fundamentos, Personalización, Tamaños, Estados, Iconos, Accesibilidad, Compatibilidad y Migrar desde PrimeNG / NG-ZORRO.
+Tanda 3 de la 0.9.0 (02/12/2026, modo autónomo); todas las guías desde el 08/12/2026 (1.0-20, segunda parte). Las páginas que no son de un componente usan la **plantilla de guías**, la misma idea que la de componentes: una configuración, no HTML. Son doce: Introducción, Instalación, Tema, Fundamentos, Personalización, Tamaños, Estados, Formularios (G5.13, 14/12/2026), Iconos, Accesibilidad, Compatibilidad y Migrar desde PrimeNG / NG-ZORRO.
 
 - **Piezas** (`apps/docs/src/app/guide-page/`):
   - `guide-page.types.ts`: `GuidePage`, `GuideSection`, `GuideBlock`, `GUIDE_LIMITS`;
@@ -118,8 +118,12 @@ Tanda 3 de la 0.9.0 (02/12/2026, modo autónomo); todas las guías desde el 08/1
   - Los textos usan la marca de `<app-doc-text>` (código y enlaces internos); no hay negrita.
 - **Partes en vivo (`live`; 08/12/2026):** `{ kind: 'live', component, label }` pinta un componente del sitio dentro de la sección. Lo crea `GuideLive` con `ViewContainerRef.createComponent`, no con `NgComponentOutlet`, por lo mismo que los ejemplos. En «Copiar como Markdown» sale como «_(label: interactivo, en el sitio.)_».
   - Lo usan Tamaños (`SizesDemo`), Estados (`StatesGrid`, `StatesScroll`) y Tema (`ThemeCustomize`, `ThemePreview`, `ThemeExport`). Las tres de Tema comparten el estado del editor con la página por el token `THEME_EDITOR`.
-  - Solo Estados carga `components.css` (M.23). Las demás guías no lo cargan, y sus ejemplos de código enlazan la página del componente.
-- **Límites:** la frase de cabecera, de 12 a 30 palabras; un párrafo o una nota, 90 palabras; un bloque de código, 40 líneas; los `id`, en kebab-case y únicos; los títulos, sin comillas invertidas; nada de «rodeo» ni «decidido por defecto».
+  - Solo Estados y Formularios cargan `components.css` (M.23; `COMPONENTS_PREFIXES` de `core/components-styles.ts`). Las demás guías no lo cargan, y sus ejemplos de código enlazan la página del componente.
+- **Ejemplo con pestañas (`example`; G5.13, 14/12/2026):** `{ kind: 'example', component, label, tabs: [{ name, code }] }` pinta la vista previa viva de `component` en una tarjeta (como los ejemplos de los componentes; en `/en`, con `lang="es"`, porque las demos están en español) y, debajo, el código en pestañas de Tabs (`[aria-label]` «Tipo de formulario», como «Con formularios» de las páginas de componentes). Lo usa Formularios: una pestaña Signal Forms (la vista previa) y otra Reactive Forms.
+  - Cada código es el archivo entero del ejemplo, importado como texto: **80 líneas como máximo por pestaña** (como los ejemplos de los componentes) y **dos pestañas como mínimo**. Los archivos van en `pages/docs/guides/<guía>/`, que `styles.css` excluye y `components.css` incluye (sus clases van a la hoja de componentes), y la guía va en `COMPONENTS_PREFIXES`.
+  - En «Copiar como Markdown», cada pestaña sale como su nombre en negrita y su código.
+  - Lo comprueban `guide-pages.spec.ts` (límites, pestañas, Markdown) y una prueba de los ejemplos (`guides/forms/forms-examples.spec.ts`: que validan y envían).
+- **Límites:** la frase de cabecera, de 12 a 30 palabras; un párrafo o una nota, 90 palabras; un bloque de código, 40 líneas (el de un `example`, 80 por pestaña); los `id`, en kebab-case y únicos; los títulos, sin comillas invertidas; nada de «rodeo» ni «decidido por defecto».
 - **Una guía nueva:**
   - los archivos: `pages/docs/guides/<nombre>.es.ts` (la configuración con sus textos, D12) y `<nombre>-page.ts` (pinta `<app-guide-page>`); los datos que no son texto, en `<nombre>.data.ts`;
   - el registro: su ruta en `docs.routes.ts`, su ítem `ready` en `docs-nav.ts`, su enlace en «Guías» de Introducción y su entrada en `GUIDES` de `guide-page/guide-pages.spec.ts`;

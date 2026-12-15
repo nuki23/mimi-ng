@@ -55,6 +55,19 @@ describe('filtros de la CI (14/12/2026)', () => {
     expect(on).toContain('  workflow_dispatch:');
   });
 
+  it('«ng next · npm» corre solo con el cron y a mano, no en PR ni en push (M.38)', () => {
+    const yml = ciRead('.github/workflows/cli-clean-projects.yml');
+    const strategy = /\n {4}strategy:\n([\s\S]*?)\n {4}steps:/.exec(yml)![1];
+    // La versión de prueba de Angular no está fija en la matriz: entra solo con esos eventos.
+    expect(strategy).not.toMatch(/- angular: next/);
+    expect(strategy).toContain(
+      'include: ${{ fromJSON((github.event_name == \'schedule\' || github.event_name == \'workflow_dispatch\') && \'[{"angular":"next","pm":"npm"}]\' || \'[]\') }}',
+    );
+    // Angular 22, igual: los tres gestores en todos los eventos.
+    expect(strategy).toContain("angular: ['22']");
+    expect(strategy).toContain('pm: [npm, pnpm, yarn]');
+  });
+
   it('«CI»: en los PR y en main, sin filtros de rutas (los checks obligatorios siempre salen)', () => {
     const on = ciOnBlock(ciRead('.github/workflows/ci.yml'));
     expect(on).not.toMatch(/paths/);
@@ -64,26 +77,31 @@ describe('filtros de la CI (14/12/2026)', () => {
     expect(ci).toContain('.github/scripts/solo-documentos.mjs');
   });
 
-  it('solo documentos: docs/ y los .md, salvo los que leen las pruebas o el build', () => {
-    expect(ciOnlyDocs(['docs/auto/ingles-2026-12-14.md'])).toBe('true');
-    expect(ciOnlyDocs(['docs/plan.md', 'docs/plan/version-1.0.md', 'CHANGELOG.md'])).toBe('true');
-    expect(ciOnlyDocs(['docs/diseno/sitio-nuevo.md', 'docs/proceso/e2e.md'])).toBe('true');
-    // Los que lee una prueba: la CI corre.
-    for (const file of [
-      'CLAUDE.md',
-      '.claude/agents/revisor.md',
-      'README.md',
-      'packages/cli/README.md',
-      'docs/spec.md',
-      'docs/spec/api-1.0.md',
-      'docs/brand/mimi-symbol.svg',
-    ]) {
-      expect(ciOnlyDocs(['docs/plan.md', file]), file).toBe('false');
-    }
-    // El código, siempre; y sin lista (rama nueva, error), también.
-    expect(ciOnlyDocs(['docs/plan.md', 'apps/docs/src/app/app.ts'])).toBe('false');
-    expect(ciOnlyDocs(['packages/ui-core/src/lib/x.md'])).toBe('false');
-    expect(ciOnlyDocs(['.github/workflows/ci.yml'])).toBe('false');
-    expect(ciOnlyDocs([])).toBe('false');
-  });
+  // Lanza Node 15 veces: con la máquina cargada pasó de los 5 s por defecto (14/12/2026).
+  it(
+    'solo documentos: docs/ y los .md, salvo los que leen las pruebas o el build',
+    { timeout: 20_000 },
+    () => {
+      expect(ciOnlyDocs(['docs/auto/ingles-2026-12-14.md'])).toBe('true');
+      expect(ciOnlyDocs(['docs/plan.md', 'docs/plan/version-1.0.md', 'CHANGELOG.md'])).toBe('true');
+      expect(ciOnlyDocs(['docs/diseno/sitio-nuevo.md', 'docs/proceso/e2e.md'])).toBe('true');
+      // Los que lee una prueba: la CI corre.
+      for (const file of [
+        'CLAUDE.md',
+        '.claude/agents/revisor.md',
+        'README.md',
+        'packages/cli/README.md',
+        'docs/spec.md',
+        'docs/spec/api-1.0.md',
+        'docs/brand/mimi-symbol.svg',
+      ]) {
+        expect(ciOnlyDocs(['docs/plan.md', file]), file).toBe('false');
+      }
+      // El código, siempre; y sin lista (rama nueva, error), también.
+      expect(ciOnlyDocs(['docs/plan.md', 'apps/docs/src/app/app.ts'])).toBe('false');
+      expect(ciOnlyDocs(['packages/ui-core/src/lib/x.md'])).toBe('false');
+      expect(ciOnlyDocs(['.github/workflows/ci.yml'])).toBe('false');
+      expect(ciOnlyDocs([])).toBe('false');
+    },
+  );
 });

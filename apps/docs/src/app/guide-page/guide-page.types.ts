@@ -78,7 +78,20 @@ export type GuideBlock =
    * tiene, van en su componente; las piezas de una misma página comparten su estado con un
    * servicio que provee la página.
    */
-  | { kind: 'live'; component: Type<unknown>; label: string };
+  | { kind: 'live'; component: Type<unknown>; label: string }
+  /**
+   * Un ejemplo vivo con su código en pestañas (G5.13, «Formularios»): la vista previa en una
+   * tarjeta, como en las páginas de componentes, y debajo una pestaña por versión (Signal Forms y
+   * Reactive Forms). `component` es la primera versión; cada código es su archivo entero (80
+   * líneas como máximo, como los ejemplos). `label` dice qué es (lo usa «Copiar como Markdown»).
+   * La página que lo use necesita la hoja de componentes (`core/components-styles.ts`).
+   */
+  | {
+      kind: 'example';
+      component: Type<unknown>;
+      label: string;
+      tabs: readonly { name: string; code: string }[];
+    };
 
 /** Límites de la plantilla de guías (los comprueba `guide-pages.spec.ts`). */
 export const GUIDE_LIMITS = {
@@ -88,4 +101,6 @@ export const GUIDE_LIMITS = {
   paragraph: 90,
   /** Líneas de un bloque de código. */
   codeLines: 40,
+  /** Líneas del código de cada pestaña de un ejemplo (`example`): un archivo de ejemplo entero. */
+  exampleLines: 80,
 } as const;
