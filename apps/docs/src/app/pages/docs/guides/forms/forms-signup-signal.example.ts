@@ -16,7 +16,7 @@ import { MimiInput } from '@/components/ui/input';
   selector: 'app-forms-signup-signal-example',
   imports: [FormField, MimiButton, MimiFormField, MimiInput],
   template: `
-    <form class="flex w-full max-w-sm flex-col gap-4" (submit)="create($event)">
+    <form novalidate class="flex w-full max-w-sm flex-col gap-4" (submit)="create($event)">
       <mimi-form-field label="Correo">
         <input mimiInput type="email" autocomplete="email" [formField]="signup.email" />
       </mimi-form-field>
@@ -32,9 +32,7 @@ import { MimiInput } from '@/components/ui/input';
         <input mimiInput type="password" autocomplete="new-password" [formField]="signup.confirm" />
       </mimi-form-field>
       <button mimiBtn type="submit">Crear cuenta</button>
-      @if (sent()) {
-        <p role="status" class="text-sm text-muted-foreground">Cuenta creada.</p>
-      }
+      <p role="status" class="text-sm text-muted-foreground">{{ status() }}</p>
     </form>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,12 +51,13 @@ export class FormsSignupSignalExample {
         : { kind: 'mismatch', message: 'Las contraseñas no coinciden.' },
     );
   });
-  protected readonly sent = signal(false);
+  protected readonly status = signal('');
 
   protected create(event: Event): void {
     event.preventDefault();
-    submit(this.signup, async () => {
-      this.sent.set(true);
+    submit(this.signup, {
+      action: async () => this.status.set('Cuenta creada.'),
+      onInvalid: () => this.status.set('Revisa los campos marcados.'),
     });
   }
 }

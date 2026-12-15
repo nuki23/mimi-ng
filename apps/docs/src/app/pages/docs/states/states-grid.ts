@@ -55,14 +55,16 @@ const STATE_LABELS_EN: Record<ForcedState, string> = {
 };
 
 /** Lo que cambia de una fila en inglés: su nombre o su nota. */
-const ROWS_EN: Readonly<Record<string, { name?: string; note?: string }>> = {
+export const ROWS_EN: Readonly<Record<string, { name?: string; note?: string }>> = {
   'password-show': {
     name: 'Password (shown)',
     note: 'the "shown" row presses the eye on load; disabled does not let you show it.',
   },
   otp: { note: 'The focus of the boxes comes from the focus event: it cannot be forced here.' },
   slider: { note: 'The value bubble appears on the focus event: it cannot be forced here.' },
-  rating: { note: 'Read-only, it is an image with the value, without focus.' },
+  rating: {
+    note: 'The hover of the stars comes from the pointer: it cannot be forced here. Read-only, it is an image with the value, without focus.',
+  },
 };
 
 const STATES_GRID_TEXT = {
@@ -173,7 +175,7 @@ export const ROWS: ControlRow[] = [
     source: 'rating',
     kind: 'button',
     target: '[role="radio"]:not([aria-checked="true"])',
-    note: 'Solo lectura es una imagen con el valor, sin foco.',
+    note: 'El hover de las estrellas sale del puntero: aquí no se puede forzar. Solo lectura es una imagen con el valor, sin foco.',
   },
   {
     id: 'tree',

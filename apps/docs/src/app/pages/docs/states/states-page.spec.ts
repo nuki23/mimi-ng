@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { settle } from '../../../code/code-preview.testing';
 import { forcedSelector } from './state-forcer';
-import { ROWS, STATES, StatesPage } from './states-page';
+import { ROWS, ROWS_EN, STATES, StatesPage } from './states-page';
 
 /** La página pinta 154 celdas (22 × 7): con toda la suite, unos 25 s. */
 const STATES_PAGE_TIMEOUT = 60_000;
@@ -145,6 +145,10 @@ describe('Página «Estados»', () => {
       expect(
         cell('radio', 'disabled').querySelector('mimi-radio-group')!.getAttribute('aria-disabled'),
       ).toBe('true');
+      // Rating: su hover sale del puntero (JS), así que la nota lo dice, en los dos idiomas
+      // (revisión de la rama, H5).
+      expect(ROWS.find((r) => r.id === 'rating')!.note).toContain('hover');
+      expect(ROWS_EN['rating'].note).toContain('hover');
       // Rating: el hover forzado en una estrella sin elegir; solo lectura, una imagen.
       expect(
         cell('rating', 'hover').querySelector('[role="radio"][data-force="hover"]'),

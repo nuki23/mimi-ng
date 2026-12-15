@@ -62,8 +62,10 @@ const OPTION = cn(
   'focus-visible:outline-offset-[-2px]',
 );
 const OPTION_OFF = 'text-foreground hover:bg-accent hover:text-accent-foreground';
+// El anillo de la elegida va por dentro, sobre su fondo: del color de su texto, no del anillo de
+// siempre (que en oscuro es el mismo color que primary).
 const OPTION_ON =
-  'bg-[color:var(--mimi-time-picker-selected,var(--mimi-primary))] text-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-primary-foreground))] shadow-primary';
+  'bg-[color:var(--mimi-time-picker-selected,var(--mimi-primary))] text-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-primary-foreground))] shadow-primary focus-visible:outline-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-primary-foreground))]';
 const OPTION_DISABLED = 'cursor-not-allowed opacity-[var(--mimi-disabled-opacity,0.5)]';
 
 interface Option {
@@ -356,8 +358,11 @@ export class MimiTimePicker implements FormValueControl<MimiTime | null>, MimiFi
     if (part === 'hours') hour = option.value;
     if (part === 'minutes') minute = option.value;
     if (part === 'period') {
-      const base = hour ?? 0;
-      hour = (base % 12) + (option.value === 1 ? 12 : 0);
+      // La misma hora en la otra mitad del día; si queda fuera del rango, la primera posible.
+      const half = option.value === 1 ? 12 : 0;
+      const fits = (h: number) => this.minuteValues().some((m) => this.allowed(h * 60 + m));
+      hour = ((hour ?? 0) % 12) + half;
+      if (!fits(hour)) hour = Array.from({ length: 12 }, (_, i) => half + i).find(fits) ?? hour;
     }
     hour ??= this.firstHour(option.value);
     minute ??= this.minuteValues().find((m) => this.allowed(hour! * 60 + m)) ?? 0;

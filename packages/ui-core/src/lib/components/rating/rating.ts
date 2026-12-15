@@ -116,7 +116,7 @@ class MimiRatingStar implements FocusableOption {
     } @else {
       @for (star of stars(); track star) {
         <button
-          #starButton
+          #starEl
           type="button"
           role="radio"
           [class]="starButton"
@@ -241,7 +241,7 @@ export class MimiRating implements FormValueControl<number | null>, MimiFieldCon
     ),
   );
 
-  private readonly buttons = viewChildren<ElementRef<HTMLButtonElement>>('starButton');
+  private readonly buttons = viewChildren<ElementRef<HTMLButtonElement>>('starEl');
   private readonly items = computed(() =>
     this.buttons().map(
       (ref, i) => new MimiRatingStar(i + 1, ref.nativeElement, () => this.disabled()),

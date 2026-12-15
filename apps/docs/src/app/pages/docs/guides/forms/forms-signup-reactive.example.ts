@@ -32,9 +32,7 @@ const matchesPassword: ValidatorFn = (control) =>
         <input mimiInput type="password" autocomplete="new-password" formControlName="confirm" />
       </mimi-form-field>
       <button mimiBtn type="submit">Crear cuenta</button>
-      @if (sent()) {
-        <p role="status" class="text-sm text-muted-foreground">Cuenta creada.</p>
-      }
+      <p role="status" class="text-sm text-muted-foreground">{{ status() }}</p>
     </form>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -51,7 +49,7 @@ export class FormsSignupReactiveExample {
     }),
     confirm: new FormControl('', { nonNullable: true, validators: matchesPassword }),
   });
-  protected readonly sent = signal(false);
+  protected readonly status = signal('');
 
   constructor() {
     // Si cambia la contraseña, el campo que la repite se vuelve a validar.
@@ -61,7 +59,10 @@ export class FormsSignupReactiveExample {
   }
 
   protected create(): void {
-    if (this.signup.invalid) return this.signup.markAllAsTouched();
-    this.sent.set(true);
+    if (this.signup.invalid) {
+      this.signup.markAllAsTouched();
+      return this.status.set('Revisa los campos marcados.');
+    }
+    this.status.set('Cuenta creada.');
   }
 }

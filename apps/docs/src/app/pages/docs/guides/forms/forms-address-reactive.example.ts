@@ -43,9 +43,7 @@ const CITIES: Record<string, readonly string[]> = {
         <input mimiInput autocomplete="street-address" formControlName="street" />
       </mimi-form-field>
       <button mimiBtn type="submit">Guardar</button>
-      @if (sent()) {
-        <p role="status" class="text-sm text-muted-foreground">Dirección guardada.</p>
-      }
+      <p role="status" class="text-sm text-muted-foreground">{{ status() }}</p>
     </form>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -59,7 +57,7 @@ export class FormsAddressReactiveExample {
   });
   private readonly country = toSignal(this.address.controls.country.valueChanges);
   protected readonly cities = computed(() => CITIES[this.country() ?? ''] ?? []);
-  protected readonly sent = signal(false);
+  protected readonly status = signal('');
 
   constructor() {
     // Al cambiar de país, la ciudad se borra y se habilita (o se deshabilita sin país).
@@ -72,7 +70,10 @@ export class FormsAddressReactiveExample {
   }
 
   protected save(): void {
-    if (this.address.invalid) return this.address.markAllAsTouched();
-    this.sent.set(true);
+    if (this.address.invalid) {
+      this.address.markAllAsTouched();
+      return this.status.set('Revisa los campos marcados.');
+    }
+    this.status.set('Dirección guardada.');
   }
 }

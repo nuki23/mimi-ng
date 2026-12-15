@@ -52,8 +52,36 @@ const inputs = (fixture: ComponentFixture<unknown>) =>
 const status = (fixture: ComponentFixture<unknown>) =>
   (fixture.nativeElement as HTMLElement).querySelector('[role="status"]')?.textContent?.trim();
 
+/** Lo que anuncia la región de estado cuando el envío falla. */
+const INVALID = 'Revisa los campos marcados.';
+
 describe('guía «Formularios»: los ejemplos', () => {
   afterEach(() => document.body.querySelectorAll('[ng-version]').forEach((el) => el.remove()));
+
+  // Revisiones de la tanda (accesibilidad H3, revisor H6): la región de estado existe desde el
+  // principio (una que aparece con su texto no siempre se anuncia), el envío fallido se anuncia, y
+  // el formulario no usa la validación del navegador (con Signal Forms, su burbuja frenaba el envío).
+  for (const component of [
+    FormsLoginSignalExample,
+    FormsLoginReactiveExample,
+    FormsSignupSignalExample,
+    FormsSignupReactiveExample,
+    FormsAddressSignalExample,
+    FormsAddressReactiveExample,
+    FormsTeamSignalExample,
+    FormsTeamReactiveExample,
+    FormsPlanSignalExample,
+    FormsPlanReactiveExample,
+  ]) {
+    it(`${component.name}: novalidate, región de estado desde el principio y el error anunciado`, async () => {
+      const fixture = await mount<unknown>(component);
+      const form = (fixture.nativeElement as HTMLElement).querySelector('form')!;
+      expect(form.hasAttribute('novalidate')).toBe(true);
+      expect(status(fixture)).toBe('');
+      await submit(fixture);
+      expect(status(fixture)).toBe(INVALID);
+    });
+  }
 
   for (const [name, component, required] of [
     ['inicio de sesión, Signal Forms', FormsLoginSignalExample, 'Escribe tu correo.'],
@@ -63,7 +91,7 @@ describe('guía «Formularios»: los ejemplos', () => {
       const fixture = await mount<unknown>(component);
       await submit(fixture);
       expect(text(fixture)).toContain(required);
-      expect(status(fixture)).toBeUndefined();
+      expect(status(fixture)).toBe(INVALID);
       const [email, password] = inputs(fixture);
       await type(fixture, email, 'ana@example.com');
       await type(fixture, password, 'secreta');
@@ -84,7 +112,7 @@ describe('guía «Formularios»: los ejemplos', () => {
       await type(fixture, confirm, 'abcdefgx');
       await submit(fixture);
       expect(text(fixture)).toContain('Las contraseñas no coinciden.');
-      expect(status(fixture)).toBeUndefined();
+      expect(status(fixture)).toBe(INVALID);
       await type(fixture, confirm, 'abcdefgh');
       expect(text(fixture)).not.toContain('Las contraseñas no coinciden.');
       // Cambia la contraseña: el campo que la repite vuelve a dar error.
@@ -122,7 +150,7 @@ describe('guía «Formularios»: los ejemplos', () => {
       expect(options()).toEqual(expect.arrayContaining(['Barcelona', 'Madrid', 'Sevilla']));
       expect(options()).not.toContain('Cali');
       await submit(fixture);
-      expect(status(fixture)).toBeUndefined();
+      expect(status(fixture)).toBe(INVALID);
       city.value.set('Madrid');
       await type(fixture, inputs(fixture).at(-1)!, 'Calle Mayor 1');
       await submit(fixture);

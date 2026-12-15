@@ -210,6 +210,14 @@ describe('MimiRating', () => {
     expect(stars('plain').length).toBe(10);
     expect(host('plain').dataset['size']).toBe('lg');
     expect(host('plain').classList).toContain('gap-2');
+    // Cada estrella lleva sus clases: el anillo del tema, el área táctil y el relleno
+    // (revisión de accesibilidad, H1: una referencia de plantilla con el mismo nombre las tapaba).
+    for (const star of stars('plain')) {
+      expect(star.className).not.toContain('__ngContext__');
+      expect(star.classList).toContain('focus-visible:outline-ring');
+      expect(star.classList).toContain('mimi-touch');
+      expect(star.classList).toContain('p-0.5');
+    }
   });
 
   it('touch al salir del control entero, no al moverse dentro', async () => {

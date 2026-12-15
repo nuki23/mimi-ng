@@ -4,7 +4,7 @@ import { injectLocalized } from '../../../i18n/localized';
 import { STATES_EN } from './states.en';
 import { STATES_ES } from './states.es';
 
-export { ROWS, STATES } from './states-grid';
+export { ROWS, ROWS_EN, STATES } from './states-grid';
 
 /** Estados, con la plantilla nueva de guía (1.0-20). Los textos, en `states.es.ts`. */
 @Component({

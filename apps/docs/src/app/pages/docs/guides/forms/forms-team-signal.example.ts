@@ -8,7 +8,7 @@ import { MimiInput } from '@/components/ui/input';
   selector: 'app-forms-team-signal-example',
   imports: [FormField, MimiButton, MimiFormField, MimiInput],
   template: `
-    <form class="flex w-full max-w-sm flex-col gap-4" (submit)="invite($event)">
+    <form novalidate class="flex w-full max-w-sm flex-col gap-4" (submit)="invite($event)">
       @for (person of team.people; track person; let i = $index) {
         <div class="flex items-end gap-2">
           <mimi-form-field class="flex-1" [label]="'Correo ' + (i + 1)">
@@ -33,9 +33,7 @@ import { MimiInput } from '@/components/ui/input';
         <button mimiBtn variant="outline" type="button" (click)="add()">Agregar persona</button>
         <button mimiBtn type="submit">Invitar</button>
       </div>
-      @if (sent()) {
-        <p role="status" class="text-sm text-muted-foreground">Invitaciones enviadas.</p>
-      }
+      <p role="status" class="text-sm text-muted-foreground">{{ status() }}</p>
     </form>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -49,7 +47,7 @@ export class FormsTeamSignalExample {
       email(person.email, { message: 'Ese correo no es válido.' });
     });
   });
-  protected readonly sent = signal(false);
+  protected readonly status = signal('');
 
   protected add(): void {
     this.data.update(({ people }) => ({ people: [...people, { email: '' }] }));
@@ -59,8 +57,9 @@ export class FormsTeamSignalExample {
   }
   protected invite(event: Event): void {
     event.preventDefault();
-    submit(this.team, async () => {
-      this.sent.set(true);
+    submit(this.team, {
+      action: async () => this.status.set('Invitaciones enviadas.'),
+      onInvalid: () => this.status.set('Revisa los campos marcados.'),
     });
   }
 }

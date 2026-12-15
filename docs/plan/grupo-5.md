@@ -20,7 +20,7 @@ Prioridad según lo que pidan los usuarios. Sin orden fijo. Revisado en la G2.P:
 
 - [ ] G5.1 Sidebar de dashboard (tanda B).
   - Depende de: G4.2 (Sheet, en móvil), G1.2 (Tooltip, hecha)
-- [x] G5.2 Time Picker (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`).
+- [x] G5.2 Time Picker (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`; decidido por defecto (14/12/2026), pendiente de revisión del usuario: su fila en `docs/auto/decisiones-por-defecto.md`).
   - Depende de: G1.1 (Popover, hecha)
   - Coherente con Date Picker: el mismo disparador y el mismo panel, el mismo `size`. `FormValueControl`.
 - [x] G5.3 Carousel: **quitada el 14/12/2026** (D14), sin hacer. Hay librerías; se reconsidera después de la 1.0.
@@ -29,27 +29,27 @@ Prioridad según lo que pidan los usuarios. Sin orden fijo. Revisado en la G2.P:
 - [ ] G5.5 Timeline (tanda B).
 - [ ] G5.6 Resizable · **después de la 1.0** (D14).
 - [x] G5.7 Hover Card: **quitada el 14/12/2026** (D14), sin hacer. Solo se abre con el puntero; Popover y Tooltip lo cubren.
-- [x] G5.8 Rating (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`).
+- [x] G5.8 Rating (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`; decidido por defecto (14/12/2026), pendiente de revisión del usuario: su fila en `docs/auto/decisiones-por-defecto.md`).
   - Depende de: — (spec 4: `FormValueControl`)
   - El patrón de la APG que corresponda (un grupo de radios); solo lectura y editable; `sm`, `md` y `lg`.
-- [x] G5.9 Empty (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`). `mimi-empty`: estado vacío general.
+- [x] G5.9 Empty (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`; decidido por defecto (14/12/2026), pendiente de revisión del usuario: su fila en `docs/auto/decisiones-por-defecto.md`). `mimi-empty`: estado vacío general.
   - Ícono o imagen (`[mimiEmptyIcon]` o contenido), título, descripción y acciones, como ranuras; variante normal y con borde punteado; `size` (`MimiSized`).
   - Ejemplos: tabla vacía, sin resultados de búsqueda, error al cargar y sin permisos.
   - Sin cambiar Data Table, Table ni Tree (usarlo dentro de ellos sería otra tarea, sin ruptura).
-- [x] G5.10 Button Group (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`). `[mimiButtonGroup]`, directiva sobre el elemento del usuario.
+- [x] G5.10 Button Group (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`; decidido por defecto (14/12/2026), pendiente de revisión del usuario: su fila en `docs/auto/decisiones-por-defecto.md`). `[mimiButtonGroup]`, directiva sobre el elemento del usuario.
   - Junta Buttons de Mimi en una fila o una columna (`orientation`), con los bordes y las esquinas pegados, `role="group"` y su nombre.
   - Funciona con el disparador de un Dropdown Menu al lado (el botón con flecha).
   - La página explica la diferencia con Toggle Group (acciones frente a elegir).
-- [x] G5.11 Radio Group (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`). `mimi-radio-group` y sus ítems.
+- [x] G5.11 Radio Group (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`; decidido por defecto (14/12/2026), pendiente de revisión del usuario: su fila en `docs/auto/decisiones-por-defecto.md`). `mimi-radio-group` y sus ítems.
   - El patrón Radio Group de la APG: una sola parada de Tab; las flechas mueven y eligen.
   - Dos variantes: `list` (círculo, etiqueta y descripción opcional) y `card` (cada opción es una tarjeta seleccionable con ícono, título y texto; la elegida con borde primary y su marca).
   - Orientación vertical y horizontal; deshabilitado por grupo y por ítem; error con `data-invalid`. `FormValueControl`.
   - Ejemplos: plan de suscripción (`card`), método de envío (`list`) y en un formulario con validación.
-- [x] G5.12 Scroll Area (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`). `[mimiScrollArea]`, directiva.
+- [x] G5.12 Scroll Area (tanda A; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`; decidido por defecto (14/12/2026), pendiente de revisión del usuario: su fila en `docs/auto/decisiones-por-defecto.md`). `[mimiScrollArea]`, directiva.
   - La barra de desplazamiento **nativa** con el estilo de Mimi, con variables nuevas del tema (`--mimi-scrollbar-thumb`, `--mimi-scrollbar-track`, `--mimi-scrollbar-size`, con respaldo a tokens existentes): `scrollbar-color` y `scrollbar-width`, y `::-webkit-scrollbar` donde haga falta (documentar qué soporta Safari).
   - Opcional: sombras en los bordes cuando hay más contenido (sin JavaScript si se puede; si no, lo mínimo).
   - Accesibilidad: se enfoca solo si desborda (como el arreglo M2) y lleva nombre si es una región. Sin barra falsa en JavaScript.
-- [x] G5.13 Guía «Formularios» (tanda A; solo el sitio, `app-guide-page`, en español e inglés; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`).
+- [x] G5.13 Guía «Formularios» (tanda A; solo el sitio, `app-guide-page`, en español e inglés; **hecha el 14/12/2026**, informe `docs/auto/componentes-a-2026-12-14.md`; decidido por defecto (14/12/2026), pendiente de revisión del usuario: su fila en `docs/auto/decisiones-por-defecto.md`).
   - Ejemplos completos: inicio de sesión; registro con validación (la contraseña que coincide); dirección (campos que dependen de otros, con Select y Combobox); una lista de ítems que se agregan y se quitan; y uno con Radio Group en tarjetas.
   - Cada ejemplo en dos versiones, Signal Forms y Reactive Forms, con lo que ya ofrece la plantilla (por ejemplo, `files`). Si hace falta una pieza nueva en la plantilla (pestañas Signal/Reactive), pequeña, con su prueba y documentada en `docs/spec/plantilla-pagina.md`.
   - Enlazada desde «Formularios» de Fundamentos.

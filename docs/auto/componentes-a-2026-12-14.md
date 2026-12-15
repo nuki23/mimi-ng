@@ -4,7 +4,31 @@ Rama `auto/componentes-a-2026-12-14`, desde `main` en `b861da3` (la fusión del 
 
 ## Resumen
 
-_(Se completa al terminar la tanda.)_
+**Quedaron `[x]`** (un commit cada una, con `pnpm format:check`, `pnpm test` y `pnpm build` en 0 antes de cada uno): G5.9 Empty, G5.10 Button Group, G5.11 Radio Group, G5.12 Scroll Area, G5.2 Time Picker, G5.8 Rating, G5.13 la guía «Formularios» y la M.38. **Ninguna en `[~]`.** Sin rupturas (solo se agrega) y sin dependencias nuevas.
+
+**Lo que cambia en lo que copia la CLI** (para el CHANGELOG de la 0.9.4, «Added»; el detalle, en cada sección): seis componentes nuevos (`empty`, `button-group`, `radio-group`, `scroll-area`, `time-picker`, `rating`), sus textos (`MIMI_TIME_PICKER_TEXT`, `MIMI_RATING_TEXT`, con `_ES`), sus tokens en el preset (`MimiEmptyTokens`, `MimiRadioGroupTokens`, `MimiScrollAreaTokens`, `MimiTimePickerTokens`, `MimiRatingTokens`) y **`theme-base.css`**: las escalas por tamaño de Empty (`--mimi-empty-*`) y de Rating (`--mimi-rating-s`). Quien actualice el tema con la CLI recibe esas líneas; nada de lo que ya existía cambia.
+
+**Bundle, antes → después de la tanda:**
+
+|            | Crudo                      | gzip                     |
+| ---------- | -------------------------- | ------------------------ |
+| JS inicial | 312.55 → 312.57 kB         | 100.02 → 100.02 kB       |
+| CSS global | 178.83 → 179.44 kB (+0.61) | 25.45 → 25.57 kB (+0.12) |
+
+Por componente, en el CSS global: Empty +0.51 kB (sus escalas en `theme-base.css`), Rating +0.10 kB (`--mimi-rating-s`); Button Group, Radio Group, Scroll Area, Time Picker y la guía, 0 (sus clases van a `components.css`, que la página pide al entrar: hoy 192.0 kB crudo, 26.5 kB gzip). El CSS global queda **0.56 kB bajo el aviso de 180 kB**. Para recortar, si hiciera falta: las escalas de Empty y Rating podrían ir como respaldo en cada `var()` (como Scroll Area) en lugar de en `theme-base.css`. Ningún presupuesto se subió.
+
+**Paquete de la CLI:** `pnpm build:cli` y `pnpm pack` (salida 0): **210 archivos** (la 0.9.3 tenía 195: +15, los de los seis componentes), 413 153 bytes; ninguno `.spec.`, `testing/` ni `.modificado`; sin correos ni rutas personales.
+
+**Decisiones por defecto** (A3, filas en `decisiones-por-defecto.md`, pendientes de tu revisión): el aspecto de los seis componentes sin diseño (desde el código existente), los tokens nuevos de cada uno, el formato «08:05» de Time Picker en 24 horas, las fracciones de Rating solo en solo lectura, y el bloque `example` de la guía (80 líneas por pestaña y vista previa viva).
+
+**Para que mires tú:**
+
+- El aspecto de los seis componentes y de la guía en un navegador (no hay diseño aprobado; las capturas de la guía no se pudieron hacer: ver G5.13).
+- Las decisiones por defecto de arriba.
+- `theme-base.css` cambia (escalas de Empty y Rating): va en el CHANGELOG de la 0.9.4.
+- La CI de «ng next · npm» ya no corre en los push: la verás en el cron del lunes o a mano.
+
+_(Las revisiones y la CI, al final.)_
 
 ## 0. Decisiones del usuario en el plan (solo documentos)
 
@@ -240,3 +264,31 @@ Después: `pnpm format:check` 0; `pnpm build` 0 (JS inicial 312.55 → 312.57 kB
 | En la CI de la rama, «ng next · npm» no corre en el push y los de Angular 22 sí | Ver «CI de la rama», al final.                                                                                                                                                   |
 
 **Para el CHANGELOG:** nada (solo la CI).
+
+## 9. Revisiones (subagentes `revisor` y `accesibilidad`)
+
+Las dos, en paralelo, con un tope de 45 minutos cada una (usaron unos 15 y 13), solo informando. Capturas en `C:\t\capturas\2026-12-14\revisor\` y `C:\t\capturas\2026-12-14\accesibilidad\`. Cada hallazgo aceptado se arregló con una prueba que falló antes, en un solo commit («fix: revisiones de la tanda A»).
+
+**Arreglados:**
+
+| Hallazgo                                           | Qué pasaba                                                                                                                                                                                                                                                                                   | Arreglo                                                                                                                                                                                                                                            | Rojo → verde                                                                                                                              |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Accesibilidad H1 (Rating)                          | Las estrellas no recibían ninguna clase: la referencia de plantilla `#starButton` tapaba la propiedad `starButton`, y `[class]` recibía el elemento (`className` = `__ngContext__`). Sin anillo del tema, sin área táctil ni relleno. El error entró al renombrar la referencia (sección 6). | La referencia pasa a `#starEl`.                                                                                                                                                                                                                    | `rating.spec.ts`, «max, size y class»: «expected '**ngContext**' not to contain '**ngContext**'» → 15 de 15 en `rating`.                  |
+| Accesibilidad H2 (Time Picker)                     | El anillo de foco de la opción elegida (por dentro, color de anillo) no se veía sobre su fondo `primary` (en oscuro, el mismo color).                                                                                                                                                        | En la elegida, el anillo toma el color de su texto (`--mimi-time-picker-selected-foreground`, respaldo `primary-foreground`). Spec actualizada.                                                                                                    | `time-picker.spec.ts`: «expected "… focus-visible:outline-ring …" to contain …» → verde.                                                  |
+| Revisor H1 (Time Picker)                           | En 12 horas con `minTime`/`maxTime`, cambiar a. m./p. m. podía dejar una hora fuera del rango (`15:00` → «a. m.» daba `03:00`; sin valor y `minTime` 13:00, «p. m.» daba `12:00`).                                                                                                           | Si la misma hora en la otra mitad no tiene ningún minuto posible, pasa a la primera hora posible de esa mitad. Spec actualizada.                                                                                                                   | Prueba nueva: «expected '03:00' to be '09:00'» → 13 de 13.                                                                                |
+| Accesibilidad H3 y revisor H6 (guía «Formularios») | Con Signal Forms, el `<form>` no llevaba `novalidate` (Reactive Forms lo pone solo): la burbuja del navegador frenaba el envío y no se veían los mensajes de Mimi. Al fallar el envío nada se anunciaba, y la región `role="status"` aparecía con su texto (no siempre se anuncia).          | `novalidate` en los cinco formularios de Signal Forms; la región de estado existe siempre y anuncia «Revisa los campos marcados.» al fallar (`onInvalid` de `submit()` en Signal Forms; la rama `invalid` en Reactive Forms) y el éxito al enviar. | Prueba nueva por ejemplo (10): «expected false to be true» (`novalidate`) y «expected undefined to be ''» → 77 de 77 (con `guide-pages`). |
+| Revisor H5 (`/docs/states`)                        | La columna «hover» de Rating era igual a reposo (el hover sale del puntero) sin explicarlo.                                                                                                                                                                                                  | Nota de la fila, en español e inglés, como en OTP y Slider.                                                                                                                                                                                        | `states-page.spec.ts`: «expected 'Solo lectura es una imagen…' to contain 'hover'» → 5 de 5.                                              |
+| Revisor H2, H3, H4 y H7 (documentos)               | Faltaba la fila de G5.10 en `decisiones-por-defecto.md`; las tareas no llevaban la nota de A3; el índice era desparejo y seguía la fila de «En curso»; «Time Picker» fuera de orden en el README de la CLI.                                                                                  | Fila agregada; la nota en las siete tareas de `grupo-5.md`; «(hecha el 14/12/2026 en …)» en todas y la fila de «En curso» quitada; el README en orden.                                                                                             | Solo documentos.                                                                                                                          |
+
+**Elegido distinto de lo propuesto:** para la guía, la accesibilidad proponía además llevar el foco al primer campo con error. Signal Forms lo permite (`focusBoundControl()`), pero Reactive Forms no tiene un equivalente sin código extra en cada ejemplo; para que los dos ejemplos de cada caso sigan siendo iguales, el envío fallido se **anuncia** en la región de estado en los dos, sin mover el foco.
+
+**Anotados, sin arreglar** (menores; para la próxima tanda de calidad, si los aceptas):
+
+- Time Picker: el panel de escritorio queda abierto cuando el foco sale con Tab (Date Picker hace lo mismo: es el comportamiento de Popover); sin búsqueda por tecleo ni RePág/AvPág en las columnas; en solo lectura se anuncia «no disponible» (`aria-disabled`, como Date Picker).
+- Rating: con `aria-labelledby` en solo lectura, el nombre pierde el valor; no hay forma de quitar la calificación con el teclado (la APG no lo pide).
+- Radio Group: el borde de una tarjeta sin elegir mide 1,2:1 (la distingue el círculo, 3,09:1, justo en el límite).
+- Scroll Area: si deja de desbordar con el foco dentro, el foco cae a `body`.
+- Página de Empty (ejemplo de búsqueda): el foco se pierde al borrar, el estado se anuncia en cada tecla, y los `h3` de los ejemplos quedan al nivel de las secciones.
+- Sitio: varios `<pre>` con el mismo nombre («Código del ejemplo») en una página (`landmark-unique` de axe, ya estaba en `main`).
+
+**Lo que vieron bien** (resumen): axe sin violaciones en los seis componentes y la guía, en claro y oscuro; el patrón Radio Group de la APG en Radio Group y Rating; Button Group con su menú; Scroll Area enfocable solo si desborda; el diálogo y los `listbox` de Time Picker; sin rupturas, privacidad, A1/A5/A8/A10, conteos, presupuestos y la plantilla de páginas.

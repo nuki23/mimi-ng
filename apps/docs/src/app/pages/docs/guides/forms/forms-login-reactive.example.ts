@@ -25,9 +25,7 @@ import { MimiPassword } from '@/components/ui/password';
         </mimi-password>
       </mimi-form-field>
       <button mimiBtn type="submit">Entrar</button>
-      @if (sent()) {
-        <p role="status" class="text-sm text-muted-foreground">Sesión iniciada.</p>
-      }
+      <p role="status" class="text-sm text-muted-foreground">{{ status() }}</p>
     </form>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -40,11 +38,14 @@ export class FormsLoginReactiveExample {
     }),
     password: new FormControl('', { nonNullable: true, validators: Validators.required }),
   });
-  protected readonly sent = signal(false);
+  protected readonly status = signal('');
 
   protected signIn(): void {
     // Con errores, se marcan los campos como tocados para que se vean los mensajes.
-    if (this.login.invalid) return this.login.markAllAsTouched();
-    this.sent.set(true); // Aquí, tu llamada al servidor con this.login.getRawValue().
+    if (this.login.invalid) {
+      this.login.markAllAsTouched();
+      return this.status.set('Revisa los campos marcados.');
+    }
+    this.status.set('Sesión iniciada.'); // Aquí, tu llamada al servidor con getRawValue().
   }
 }

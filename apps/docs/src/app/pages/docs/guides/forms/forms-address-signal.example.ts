@@ -23,7 +23,7 @@ const CITIES: Record<string, readonly string[]> = {
     MimiSelectImports,
   ],
   template: `
-    <form class="flex w-full max-w-sm flex-col gap-4" (submit)="save($event)">
+    <form novalidate class="flex w-full max-w-sm flex-col gap-4" (submit)="save($event)">
       <mimi-form-field label="País">
         <!-- Al cambiar de país, la ciudad elegida ya no vale: se borra. -->
         <mimi-select
@@ -47,9 +47,7 @@ const CITIES: Record<string, readonly string[]> = {
         <input mimiInput autocomplete="street-address" [formField]="address.street" />
       </mimi-form-field>
       <button mimiBtn type="submit">Guardar</button>
-      @if (sent()) {
-        <p role="status" class="text-sm text-muted-foreground">Dirección guardada.</p>
-      }
+      <p role="status" class="text-sm text-muted-foreground">{{ status() }}</p>
     </form>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -68,12 +66,13 @@ export class FormsAddressSignalExample {
     required(p.street, { message: 'Escribe la dirección.' });
   });
   protected readonly cities = computed(() => CITIES[this.data().country ?? ''] ?? []);
-  protected readonly sent = signal(false);
+  protected readonly status = signal('');
 
   protected save(event: Event): void {
     event.preventDefault();
-    submit(this.address, async () => {
-      this.sent.set(true);
+    submit(this.address, {
+      action: async () => this.status.set('Dirección guardada.'),
+      onInvalid: () => this.status.set('Revisa los campos marcados.'),
     });
   }
 }

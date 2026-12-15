@@ -26,7 +26,14 @@ import { type MimiTime, mimiFormatTime, mimiIsTime, mimiUses12Hours } from './ti
       [panelClass]="panelExtra()"
       (touch)="touches = touches + 1"
     />
-    <mimi-time-picker data-test="english" aria-label="Time" locale="en-US" [(value)]="english" />
+    <mimi-time-picker
+      data-test="english"
+      aria-label="Time"
+      locale="en-US"
+      [(value)]="english"
+      [minTime]="englishMin()"
+      [maxTime]="englishMax()"
+    />
     <mimi-form-field label="Reactive">
       <mimi-time-picker data-test="reactive" locale="es" [formControl]="control" />
     </mimi-form-field>
@@ -48,6 +55,8 @@ import { type MimiTime, mimiFormatTime, mimiIsTime, mimiUses12Hours } from './ti
 class Host {
   readonly time = signal<MimiTime | null>(null);
   readonly english = signal<MimiTime | null>('21:30');
+  readonly englishMin = signal<MimiTime | null>(null);
+  readonly englishMax = signal<MimiTime | null>(null);
   readonly min = signal<MimiTime | null>(null);
   readonly max = signal<MimiTime | null>(null);
   readonly off = signal(false);
@@ -180,6 +189,26 @@ describe('MimiTimePicker', { timeout: 20_000 }, () => {
     expect(h.english()).toBe('09:30');
   });
 
+  it('en 12 horas con rango, cambiar de mitad del día lleva a la primera hora posible', async () => {
+    // Revisión de la rama, H1: antes daba 03:00 y 12:00, fuera del rango.
+    const { h, fixture, option, open } = await setup();
+    h.englishMin.set('09:00');
+    h.englishMax.set('17:00');
+    h.english.set('15:00');
+    await settle(fixture);
+    await open('english');
+    option('period', 0).click();
+    await settle(fixture);
+    expect(h.english()).toBe('09:00');
+    h.english.set(null);
+    h.englishMin.set('13:00');
+    h.englishMax.set(null);
+    await settle(fixture);
+    option('period', 1).click();
+    await settle(fixture);
+    expect(h.english()).toBe('13:00');
+  });
+
   it('el clic en una hora la elige (con el primer minuto posible); en un minuto, elige y cierra', async () => {
     const { h, fixture, option, open, panel, trigger } = await setup();
     await open('plain');
@@ -187,6 +216,13 @@ describe('MimiTimePicker', { timeout: 20_000 }, () => {
     await settle(fixture);
     expect(h.time()).toBe('09:00');
     expect(option('hours', 9).getAttribute('aria-selected')).toBe('true');
+    // El anillo de foco de la elegida contrasta con su fondo primary (revisión de accesibilidad,
+    // H2: con el color de anillo de siempre, en oscuro era del mismo color que el fondo).
+    expect(option('hours', 9).classList).toContain(
+      'focus-visible:outline-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-primary-foreground))]',
+    );
+    expect(option('hours', 9).classList).not.toContain('focus-visible:outline-ring');
+    expect(option('hours', 10).classList).toContain('focus-visible:outline-ring');
     option('minutes', 45).click();
     await settle(fixture);
     expect(h.time()).toBe('09:45');

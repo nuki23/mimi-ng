@@ -31,11 +31,7 @@ import { MimiRadioGroupImports } from '@/components/ui/radio-group';
         <mimi-checkbox formControlName="terms">Acepto los términos del servicio</mimi-checkbox>
       </mimi-form-field>
       <button mimiBtn type="submit" class="self-start">Suscribirme</button>
-      @if (sent()) {
-        <p role="status" class="text-sm text-muted-foreground">
-          Plan {{ order.controls.plan.value }} activo.
-        </p>
-      }
+      <p role="status" class="text-sm text-muted-foreground">{{ status() }}</p>
     </form>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,10 +41,13 @@ export class FormsPlanReactiveExample {
     plan: new FormControl<string | null>(null, Validators.required),
     terms: new FormControl(false, { nonNullable: true, validators: Validators.requiredTrue }),
   });
-  protected readonly sent = signal(false);
+  protected readonly status = signal('');
 
   protected subscribe(): void {
-    if (this.order.invalid) return this.order.markAllAsTouched();
-    this.sent.set(true);
+    if (this.order.invalid) {
+      this.order.markAllAsTouched();
+      return this.status.set('Revisa los campos marcados.');
+    }
+    this.status.set(`Plan ${this.order.controls.plan.value} activo.`);
   }
 }

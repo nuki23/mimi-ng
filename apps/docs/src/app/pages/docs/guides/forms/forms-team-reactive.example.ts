@@ -41,9 +41,7 @@ const person = () =>
         </button>
         <button mimiBtn type="submit">Invitar</button>
       </div>
-      @if (sent()) {
-        <p role="status" class="text-sm text-muted-foreground">Invitaciones enviadas.</p>
-      }
+      <p role="status" class="text-sm text-muted-foreground">{{ status() }}</p>
     </form>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,10 +50,13 @@ export class FormsTeamReactiveExample {
   protected readonly person = person;
   protected readonly team = new FormGroup({ people: new FormArray([person()]) });
   protected readonly people = this.team.controls.people;
-  protected readonly sent = signal(false);
+  protected readonly status = signal('');
 
   protected invite(): void {
-    if (this.team.invalid) return this.team.markAllAsTouched();
-    this.sent.set(true);
+    if (this.team.invalid) {
+      this.team.markAllAsTouched();
+      return this.status.set('Revisa los campos marcados.');
+    }
+    this.status.set('Invitaciones enviadas.');
   }
 }

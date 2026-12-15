@@ -9,7 +9,7 @@ import { MimiRadioGroupImports } from '@/components/ui/radio-group';
   selector: 'app-forms-plan-signal-example',
   imports: [FormField, MimiButton, MimiCheckbox, MimiFormField, MimiRadioGroupImports],
   template: `
-    <form class="flex w-full max-w-xl flex-col gap-4" (submit)="subscribe($event)">
+    <form novalidate class="flex w-full max-w-xl flex-col gap-4" (submit)="subscribe($event)">
       <!-- La etiqueta de Form Field nombra el grupo; el error lo describe. -->
       <mimi-form-field label="Plan">
         <mimi-radio-group variant="card" orientation="horizontal" [formField]="order.plan">
@@ -31,9 +31,7 @@ import { MimiRadioGroupImports } from '@/components/ui/radio-group';
         <mimi-checkbox [formField]="order.terms">Acepto los términos del servicio</mimi-checkbox>
       </mimi-form-field>
       <button mimiBtn type="submit" class="self-start">Suscribirme</button>
-      @if (sent()) {
-        <p role="status" class="text-sm text-muted-foreground">Plan {{ data().plan }} activo.</p>
-      }
+      <p role="status" class="text-sm text-muted-foreground">{{ status() }}</p>
     </form>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -49,12 +47,13 @@ export class FormsPlanSignalExample {
       value() ? undefined : { kind: 'terms', message: 'Acepta los términos para seguir.' },
     );
   });
-  protected readonly sent = signal(false);
+  protected readonly status = signal('');
 
   protected subscribe(event: Event): void {
     event.preventDefault();
-    submit(this.order, async () => {
-      this.sent.set(true);
+    submit(this.order, {
+      action: async () => this.status.set(`Plan ${this.data().plan} activo.`),
+      onInvalid: () => this.status.set('Revisa los campos marcados.'),
     });
   }
 }
