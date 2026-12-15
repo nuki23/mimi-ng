@@ -82,7 +82,7 @@ Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
 - 1.0-16 · `auto/diseno-3a-2026-12-08` · modo autónomo · 08/12/2026 · hecha la cabecera y la base (oscuro y `sm`); falta la página de inicio
-- La preparación de la 0.9.4 · `auto/componentes-b-2026-12-15` · modo autónomo · 15/12/2026
+- La 0.9.4, preparada (versión, CHANGELOG y la prueba con el paquete real); falta que el usuario la publique · `auto/componentes-b-2026-12-15` · modo autónomo · 15/12/2026
   (La 0.9.0 se publicó el 02/12/2026; registro en `docs/historial/plan-0.9.0.md`. **Lo siguiente** (al día el 07/12/2026) es la 0.9.x: la M.20 con `docs/plan/m20-lista.md`; la 5.12 en la próxima rama; el diseño «Mimi · Landing nueva», aprobado por el usuario el 08/12/2026 ([docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md)), que desbloquea la 1.0-16 (con 5.8 y 5.10, D11) y la 1.0-20 (con DP.P como su puerta), y detrás la 1.0-17, 1.0-18, 1.0-21, 1.0-22 (5.6 y 5.9, D12) y 1.0-23; la M.33 y la M.34. Hechas el 07/12/2026, sin publicar: la 1.0-15 (D1), la M.22 y los menores M2, M3 y M5 de la puerta; la M4, a medias (el resto, en la 1.0-20). Ver `docs/plan/version-1.0.md`.)
 
 (DP.2 a DP.5, hechas el 14/11/2026; DP.6 la absorbió la 1.0-20 el 07/12/2026, y DP.P es la puerta de esa tarea.)

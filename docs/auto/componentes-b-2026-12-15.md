@@ -4,7 +4,56 @@ Rama `auto/componentes-b-2026-12-15`, desde `main` en `1799be1` (la fusión del 
 
 ## Resumen
 
-(Se completa al terminar la tanda.)
+**Quedaron `[x]`** (un commit cada una, con `pnpm format:check`, `pnpm test` y `pnpm build` en 0 antes de cada uno):
+
+- **Arreglos de la tanda A:**
+  - **M.39:** Button Group y Radio Group animan como los demás.
+  - **M.40:** Scroll Area sin las flechas; pendiente de comprobar en Chrome de Windows.
+  - **M.41:** columnas anchas en Time Picker; pendiente de comprobar en un teléfono real.
+  - **M.42:** el ejemplo «Fechas» en la guía «Formularios».
+- **Tanda B:** G5.5 Timeline, G5.4 Image Preview y G5.1 Sidebar.
+- **La 0.9.4, preparada:** versión, CHANGELOG, `release.md` y la prueba con el paquete real.
+
+**Ninguna en `[~]`.** Sin rupturas: los seis componentes de la tanda A no estaban publicados, y lo demás solo agrega. Sin dependencias nuevas. **No se publicó, no se etiquetó y no se abrió el PR.**
+
+**Decisiones por defecto** (en `docs/auto/decisiones-por-defecto.md`):
+
+- **G5.5:** el gris del paso «por venir» y de la línea usa `--mimi-input`, porque el diseño pide `border-strong` y ese token no existe.
+- **G5.1:** el texto de las insignias de Sidebar usa `--mimi-primary`, porque el diseño pide `primary-text` y ese token no existe.
+
+**Bundle de la tanda** (`main` en `1799be1` → final):
+
+|            | Crudo              | gzip               |
+| ---------- | ------------------ | ------------------ |
+| JS inicial | 312.57 → 312.57 kB | 100.02 → 100.02 kB |
+| CSS global | 179.44 → 179.47 kB | 25.57 → 25.57 kB   |
+
+- El CSS global sigue debajo del aviso de 180 kB. Los componentes nuevos no suman CSS global: sus clases van a `components.css`, y el CSS global solo creció 0.03 kB (con Sidebar, en la corrida g51).
+- Sidebar llegó a sumar 1.27 kB al JS inicial, por `NgTemplateOutlet`. Se arregló con una prueba (sección 7).
+- No se subió ningún presupuesto.
+
+**Paquete:** `mimi-ng-cli-0.9.4.tgz`, **219 archivos** (195 en la 0.9.3, más los 24 de los nueve componentes), 425 545 bytes. Sin `.spec.`, `testing/`, `.modificado` ni datos personales (sección 9).
+
+**Pendiente del usuario:**
+
+1. **NVDA:**
+   - Sidebar: el nombre al plegar y la hoja;
+   - Image Preview: el contador y el nombre de la imagen al cambiar;
+   - Timeline: «paso actual»;
+   - Radio Group: el punto que entra.
+2. **Un teléfono real:**
+   - las columnas de Time Picker (M.41);
+   - Sidebar como hoja;
+   - el visor de Image Preview, con gestos y el tamaño de los botones.
+3. **Chrome de Windows:** que Scroll Area ya no muestre las flechas (M.40). Chromium en Playwright no tiene botones, pero allí ya no los tenía antes.
+4. **El texto de las insignias** (decisión por defecto de G5.1) y **el subtítulo** de la 0.9.4: «nueve componentes nuevos y la guía «Formularios»».
+5. **Abrir y fusionar el PR, y publicar:** `npm publish`, la etiqueta `v0.9.4` y la release, siguiendo `docs/proceso/release.md`. Si se publica otro día que el 15/12/2026, hay que cambiar la fecha del CHANGELOG. El sitio se despliega solo con la fusión.
+
+**Alerta:** `dist/ui/index.js` y `dist/utils/write-files.js`, el código de la CLI que va en el paquete, citan «M.28» y «M.11» en comentarios.
+
+- Ya estaba así en la 0.9.3, y no son archivos que la CLI copie al proyecto.
+- `internal-refs.spec.ts` solo mira lo que se copia, no esos archivos.
+- Si quieres el paquete sin referencias internas, sería una tarea pequeña de mantenimiento.
 
 ## 0. Diseño y plan (solo documentos)
 
@@ -223,3 +272,79 @@ Rama `auto/componentes-b-2026-12-15`, desde `main` en `1799be1` (la fusión del 
 - `docs/proceso/release.md`: ejemplos `0.9.4` y `0.9.3`, y «Desplegar el sitio» sin `npx wrangler` (pedido del usuario): el despliegue es automático con Workers Builds; si un build falla, su registro en el panel y el arreglo en una rama, o «Retry build». La spec (secciones 2 y 10) dice lo mismo.
 - `CHANGELOG.md`: «## 0.9.4 (15/12/2026): nueve componentes nuevos y la guía «Formularios»», con «Cómo actualizar desde la 0.9.3» (las líneas nuevas de `theme-base.css` para quien lo modificó, comprobadas contra `git diff v0.9.3 -- theme-base.css`: las escalas de Empty y Rating en los tres bloques de tamaño, con su respaldo en cada componente), los nueve componentes, el arreglo de la CLI y el README bilingüe (de la 3C), el comentario de dashboard-01 y la documentación.
 - Lo que cambió desde la 0.9.3 en lo que copia la CLI, fuera de los componentes nuevos (`git diff --stat v0.9.3 HEAD -- packages/ui-core/src/lib packages/cli/src`): `theme-base.css`, `theme/types.ts`, `theme/provider.ts`, `blocks/dashboard-01/dashboard-01.ts` (un comentario), `cli/src/ui/index.ts` (el arreglo de las versiones de prueba), `registry.json` y `ui/schema.json`. Nada en `utils/`.
+
+**Comprobaciones** (antes del commit `6d84e98`): `format:check` 0, `build` 0, `test` 0 (1038, 1402 y 232); JS inicial 312.57 / 100.02 kB; CSS global 179.47 / 25.57 kB.
+
+## 9. Preparación de la 0.9.4: prueba con el paquete real
+
+Todo en `C:\t\prueba-0.9.4\`, fuera del repo, con `timeout` en cada comando y `NG_CLI_ANALYTICS=false`: Angular CLI 22 (`npx -y @angular/cli@22`) y npm.
+
+**El paquete:**
+
+- `pnpm build:cli` (0) y `pnpm pack --pack-destination C:/t/prueba-0.9.4` en `packages/cli` (0) dan `mimi-ng-cli-0.9.4.tgz`.
+- **219 archivos** (195 en la 0.9.3; los 24 nuevos son los de los nueve componentes: timeline 3, image-preview 3, sidebar 3, empty 2, button-group 2, radio-group 2, scroll-area 2, time-picker 4 y rating 3), 425 545 bytes.
+- `tar -tzf`: **0** `.spec.`, `testing/` o `.modificado`.
+- Descomprimido: 0 rutas personales, el nombre de usuario o correos personales; el único texto con forma de correo es el ejemplo `name@example.com` (3, como en la 0.9.3); `author` sin correo.
+- Referencias internas: solo en comentarios del código de la propia CLI (`dist/ui/index.js`, «M.28»; `dist/utils/write-files.js`, «M.11»), ya presentes en la 0.9.3 (alerta del resumen). Ninguna en lo que se copia.
+
+### 9.1 Proyecto nuevo (`nuevo`) con los nueve componentes
+
+```sh
+npx -y @angular/cli@22 new nuevo --style=tailwind --skip-git --defaults --ssr=false --ai-config=none --package-manager=npm --skip-install
+npm install --no-audit --no-fund
+npx ng add "C:/t/prueba-0.9.4/mimi-ng-cli-0.9.4.tgz" --skip-confirmation
+npx ng g mimi empty button-group radio-group scroll-area time-picker rating timeline image-preview sidebar button
+npx ng build
+```
+
+- Todos con salida 0. En `mimi.json`, los nueve y lo que traen (popover, dialog, sheet, tooltip, button).
+- **La página** (`src/app/app.ts`, una sola): Sidebar con su disparador y una insignia; Radio Group en tarjetas y en lista; dos Time Picker (`hourCycle` 24 y 12); Rating; Button Group; Scroll Area; Timeline con los tres estados; Image Preview con tres imágenes; Empty `dashed`.
+- `ng build` **en verde**; solo el aviso del presupuesto por defecto de un proyecto nuevo de Angular (500 kB; 651,87 kB, con los nueve en la misma página), que es del proyecto de prueba.
+- **CSS con las utilidades de Tailwind** (`styles-*.css`, 135 926 bytes): `--mimi-sidebar-width`, `::-webkit-scrollbar-button` (Scroll Area), `--mimi-empty-p` y `--mimi-rating-s` (las escalas nuevas), las clases de `mimi-time-picker`, `mimi-image-preview`, `mimi-timeline` y `mimi-radio-group`, `border-dashed` y los selectores `aria-current=page` y `aria-current=true`.
+
+### 9.2 Actualización desde la 0.9.3 de npm, con el tema sin modificar (`actualiza`)
+
+```sh
+npx ng add @mimi-ng/cli@0.9.3 --skip-confirmation          # de npm
+npx ng g mimi select input badge button
+npx ng build                                               # verde
+# copia de src/, .mimi/ y mimi.json en ..\base-093
+npm i -D "C:/t/prueba-0.9.4/mimi-ng-cli-0.9.4.tgz" --no-audit --no-fund
+npx ng g mimi select input badge button --dry-run
+npx ng g mimi select input badge button rating empty
+npx ng build
+```
+
+- **`--dry-run`** (0): «theme actualizado de 0.9.3 a 0.9.4» y «no changes were made»; `diff -rq` de `src/` y `.mimi/`, y `diff` de `mimi.json`, contra la base: **ningún cambio**. Select, Input, Badge y Button no cambian en la 0.9.4, así que solo se actualiza el tema.
+- **En serio** (0): la misma línea; `UPDATE` de `theme-base.css`, `types.ts` y `provider.ts`; `CREATE` de Rating y Empty; los seis en `0.9.4` en `mimi.json`; `theme-base.css` con las seis líneas nuevas de la escala.
+- `ng build` **en verde** con una página con Input, Button, Rating `sm` y Empty `lg`. Medido en Chromium: la estrella de `sm`, **16 px**, y el relleno de Empty `lg`, **48 px** (las escalas nuevas).
+
+### 9.3 Actualización con el tema modificado
+
+Desde la misma base de la 0.9.3, ya con la 0.9.4 instalada, con dos líneas añadidas al final de `theme-base.css` (copia en `..\base-mod`):
+
+- `ng g mimi select input badge button rating` **sale con 1 y no cambia nada** (`diff -rq` de `src/` y `.mimi/`, y `diff` de `mimi.json`, contra la copia: ningún cambio). El mensaje es el aviso de siempre:
+
+  ```
+  No se cambió nada: actualizar ahora dejaría tu proyecto con piezas de versiones que no encajan, y podría no compilar.
+    - el tema se quedaría en la 0.9.3 (lo modificaste), pero rating pasaría a la 0.9.4.
+  Si sigues, se actualizarían: nada más.
+  Salidas:
+    1. ng g mimi select input badge button rating --overwrite: …
+    2. Adapta tu copia a mano a la 0.9.4 …
+    3. ng g mimi select input badge button rating --partial: …
+  ```
+
+- Sin componentes nuevos (`ng g mimi select input badge button --dry-run`), sale con 0 y avisa «El tema no se actualizó a 0.9.4 porque modificaste …theme-base.css. No se cambió ninguno de sus archivos…», con la ruta de la copia en `.mimi/base/theme/`.
+- **Lo que dice el CHANGELOG de `--partial`, comprobado:** `ng g mimi rating empty --partial` (0) crea los dos y deja el tema como estaba (sin las líneas nuevas, con «mi cambio»). `ng build` en verde, y en Chromium la estrella de `sm` mide **20 px** y el relleno de Empty `lg` **32 px**: los respaldos de `md`, como dice el CHANGELOG.
+
+### 9.4 Capturas a 390 px
+
+En `C:\t\capturas\2026-12-15\release-0.9.4\`, claro y oscuro, del proyecto `nuevo` (Chromium, 390 × 844, táctil):
+
+- `radio-group-tarjetas-*`: «Equipo» elegida, con el borde `primary` y su marca;
+- `time-picker-24h-*` y `time-picker-12h-*`: la hoja abierta, con las columnas anchas y, en 12 horas, la de AM/PM;
+- `sidebar-hoja-*`: la hoja con el grupo, el ítem actual y la insignia;
+- `image-preview-*`: el visor abierto en la segunda imagen, con el contador «2 / 3», las herramientas, anterior, siguiente y la tira, sobre el fondo con desenfoque.
+
+**0 errores de consola.** El servidor de cada medición (`apps/docs/e2e/serve.mjs`, puerto 4394, con `timeout`) se cerró al terminar; `netstat` dejó el puerto libre.
