@@ -98,3 +98,25 @@ Rama `auto/componentes-b-2026-12-15`, desde `main` en `1799be1` (la fusión del 
 **Para el CHANGELOG:** Time Picker reparte el ancho entre sus columnas (de 4.5rem a 7rem) y no muestra barra en ellas; variables nuevas `--mimi-time-picker-column-max-width` y `--mimi-time-picker-gap` (`columnMaxWidth` y `gap` en el preset). El mínimo de `--mimi-time-picker-column-width` pasa de 3.5rem a 4.5rem (componente sin publicar).
 
 **Archivos:** `time-picker.ts` y su prueba, `theme/types.ts`, la página de Time Picker (es, en y su prueba), `apps/docs/e2e/scrollbars.spec.ts`, `component-tokens.ts` y `.en.ts`, `docs/spec.md`, el plan y este informe.
+
+## 4. M.42 Guía «Formularios»: el ejemplo «Fechas»
+
+**Qué hay** (sección «Fechas», entre «Campos que dependen de otros» y «Una lista que crece», es y en):
+
+- **Una fecha entre el 10/12/2025 y hoy:** Date Picker con `[minDate]="'2025-12-10'"` y `[maxDate]="today"`, donde `today` sale de `inject(MIMI_TODAY)()` (el día del navegador; nunca `toISOString()`). La misma regla va en el formulario, con su mensaje («Tiene que ser del 10/12/2025 a hoy.»): `validate()` en Signal Forms y un `ValidatorFn` en Reactive Forms. El texto explica en una frase que `minDate` y `maxDate` solo bloquean el calendario.
+- **Un periodo con dos Date Picker:** la inicial con `[maxDate]` = la final, la final con `[minDate]` = la inicial (en Reactive Forms, con `toSignal(valueChanges)`, regla 7), y un validador en «Fecha final» («No puede ser antes de la fecha inicial.»), que se vuelve a evaluar al cambiar la inicial (`valueOf()` en Signal Forms; `updateValueAndValidity()` en Reactive Forms).
+- **Una frase** que recomienda [Date Range](/docs/components/date-range) para un solo periodo (ya garantiza inicio ≤ fin).
+- Archivos: `forms-dates-signal.example.ts` (73 líneas) y `forms-dates-reactive.example.ts` (80), en las dos pestañas.
+
+**Pruebas** (`forms-examples.spec.ts`, con `MIMI_TODAY` fijo en el 15/12/2026; cada una con Signal y Reactive Forms):
+
+- novalidate, región de estado desde el principio y el error anunciado (las dos versiones, a la lista de siempre);
+- los límites del calendario: `minDate`/`maxDate` de la compra, y cada fecha del periodo limitando la otra;
+- los límites incluidos (10/12/2025 y hoy se guardan) y, fuera de ellos, puestos por código (9/12/2025 y 16/12/2026), el formulario los marca;
+- el error entre campos en «Fecha final» (no en la inicial) y que desaparece al mover solo la inicial.
+- **Rojo:** las pruebas pasaron a la primera, así que se comprobó que detectan fallos con dos mutaciones: sin la regla de la compra en Signal Forms, y sin volver a validar la final en Reactive Forms. La primera la detectó la prueba de límites; la segunda **no** (la prueba cambiaba todo el grupo a la vez): se corrigió la prueba para mover solo la inicial y entonces falló (2 de 28). Sin las mutaciones, verde: 28 de 28.
+- `guide-pages.spec.ts` contaba 5 ejemplos en la guía: pasa a 6 (y 12 archivos, y el Markdown con las dos pestañas de «Fechas»). Es el conteo del contenido, no una regla de la plantilla. Verde, 93 de 93 con las de `llms`.
+
+**Para el CHANGELOG:** solo el sitio (la guía «Formularios» gana el ejemplo «Fechas»).
+
+**Archivos:** los dos ejemplos nuevos, `forms.es.ts`, `forms.en.ts`, `forms-examples.spec.ts`, `guide-pages.spec.ts`, el plan y este informe.

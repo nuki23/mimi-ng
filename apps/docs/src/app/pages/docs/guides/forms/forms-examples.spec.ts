@@ -1,12 +1,16 @@
 import { type Type } from '@angular/core';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { MIMI_TODAY } from '@/components/ui/calendar';
 import { MimiCombobox } from '@/components/ui/combobox';
+import { MimiDatePicker } from '@/components/ui/date-picker';
 import { MIMI_ERROR_MESSAGES_ES, provideMimiErrorMessages } from '@/components/ui/form-field';
 import { MimiSelect } from '@/components/ui/select';
 import { settle } from '../../../../code/code-preview.testing';
 import { FormsAddressReactiveExample } from './forms-address-reactive.example';
 import { FormsAddressSignalExample } from './forms-address-signal.example';
+import { FormsDatesReactiveExample } from './forms-dates-reactive.example';
+import { FormsDatesSignalExample } from './forms-dates-signal.example';
 import { FormsLoginReactiveExample } from './forms-login-reactive.example';
 import { FormsLoginSignalExample } from './forms-login-signal.example';
 import { FormsPlanReactiveExample } from './forms-plan-reactive.example';
@@ -72,6 +76,8 @@ describe('guía «Formularios»: los ejemplos', () => {
     FormsTeamReactiveExample,
     FormsPlanSignalExample,
     FormsPlanReactiveExample,
+    FormsDatesSignalExample,
+    FormsDatesReactiveExample,
   ]) {
     it(`${component.name}: novalidate, región de estado desde el principio y el error anunciado`, async () => {
       const fixture = await mount<unknown>(component);
@@ -205,4 +211,100 @@ describe('guía «Formularios»: los ejemplos', () => {
       expect(status(fixture)).toBe('Plan pro activo.');
     });
   }
+
+  // «Fechas» (M.42): los límites del calendario, la misma regla en el formulario (también para un
+  // valor puesto por código) y el error entre las dos fechas del periodo. Hoy, fijo.
+  describe('fechas', () => {
+    const TODAY = '2026-12-15';
+    type Dates = { purchase: string | null; start: string | null; end: string | null };
+    /** Pone los valores por código, como lo haría la aplicación (sin pasar por el calendario). */
+    const setters = {
+      signal: (c: unknown, v: Dates) =>
+        (c as { dates: { (): { value: { set(v: Dates): void } } } }).dates().value.set(v),
+      reactive: (c: unknown, v: Dates) =>
+        (c as { dates: { setValue(v: Dates): void } }).dates.setValue(v),
+    };
+    /** Cambia solo la fecha inicial, como al elegirla en su calendario. */
+    const startSetters = {
+      signal: (c: unknown, v: string) =>
+        (c as { dates: { start(): { value: { set(v: string): void } } } }).dates
+          .start()
+          .value.set(v),
+      reactive: (c: unknown, v: string) =>
+        (
+          c as { dates: { controls: { start: { setValue(v: string): void } } } }
+        ).dates.controls.start.setValue(v),
+    };
+
+    for (const [kind, component] of [
+      ['signal', FormsDatesSignalExample],
+      ['reactive', FormsDatesReactiveExample],
+    ] as const) {
+      async function mountDates() {
+        TestBed.configureTestingModule({
+          providers: [
+            provideMimiErrorMessages(MIMI_ERROR_MESSAGES_ES),
+            { provide: MIMI_TODAY, useValue: () => TODAY },
+          ],
+        });
+        const fixture = TestBed.createComponent<unknown>(component);
+        document.body.appendChild(fixture.nativeElement);
+        await settle(fixture);
+        const set = async (v: Dates) => {
+          setters[kind](fixture.componentInstance, v);
+          await settle(fixture);
+          await submit(fixture);
+        };
+        const pickers = () =>
+          fixture.debugElement
+            .queryAll(By.directive(MimiDatePicker))
+            .map((d) => d.componentInstance as MimiDatePicker);
+        const setStart = async (v: string) => {
+          startSetters[kind](fixture.componentInstance, v);
+          await settle(fixture);
+        };
+        return { fixture, set, setStart, pickers };
+      }
+
+      it(`${kind}: el calendario va del 10/12/2025 a hoy y cada fecha del periodo limita la otra`, async () => {
+        const { set, pickers } = await mountDates();
+        const [purchase, start, end] = pickers();
+        expect(purchase.minDate()).toBe('2025-12-10');
+        expect(purchase.maxDate()).toBe(TODAY);
+        await set({ purchase: TODAY, start: '2026-03-01', end: '2026-03-31' });
+        expect(start.maxDate()).toBe('2026-03-31');
+        expect(end.minDate()).toBe('2026-03-01');
+      });
+
+      it(`${kind}: los límites están incluidos; fuera de ellos, por código, el formulario lo marca`, async () => {
+        const { fixture, set } = await mountDates();
+        const RANGE = 'Tiene que ser del 10/12/2025 a hoy.';
+        for (const day of ['2025-12-10', TODAY]) {
+          await set({ purchase: day, start: '2026-03-01', end: '2026-03-01' });
+          expect(text(fixture)).not.toContain(RANGE);
+          expect(status(fixture)).toBe('Fechas guardadas.');
+        }
+        for (const day of ['2025-12-09', '2026-12-16']) {
+          await set({ purchase: day, start: '2026-03-01', end: '2026-03-31' });
+          expect(text(fixture)).toContain(RANGE);
+          expect(status(fixture)).toBe(INVALID);
+        }
+      });
+
+      it(`${kind}: «Fecha final» antes de la inicial es un error en ese campo`, async () => {
+        const { fixture, set, setStart } = await mountDates();
+        const ORDER = 'No puede ser antes de la fecha inicial.';
+        await set({ purchase: TODAY, start: '2026-03-10', end: '2026-03-09' });
+        expect(status(fixture)).toBe(INVALID);
+        const fields = (fixture.nativeElement as HTMLElement).querySelectorAll('mimi-form-field');
+        expect(fields[2].textContent).toContain(ORDER);
+        expect(fields[1].textContent).not.toContain(ORDER);
+        // Al mover solo la inicial, la final se vuelve a validar (sin tocarla).
+        await setStart('2026-03-09');
+        expect(text(fixture)).not.toContain(ORDER);
+        await submit(fixture);
+        expect(status(fixture)).toBe('Fechas guardadas.');
+      });
+    }
+  });
 });

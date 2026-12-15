@@ -216,7 +216,8 @@ describe('Plantilla de las guías (guide-page)', () => {
       async () => {
         const el = await render(FormsPage);
         const examples = Array.from(el.querySelectorAll('[data-slot="guide-example"]'));
-        expect(examples.length).toBe(5);
+        // Seis ejemplos: «Fechas» (M.42) es el sexto.
+        expect(examples.length).toBe(6);
         for (const example of examples) {
           expect(example.querySelector('[data-slot="guide-example-preview"] form')).not.toBeNull();
           const tabs = Array.from(example.querySelectorAll('[role="tab"]'));
@@ -231,17 +232,18 @@ describe('Plantilla de las guías (guide-page)', () => {
         const codes = FORMS_ES.sections.flatMap((s) =>
           s.blocks.flatMap((b) => (b.kind === 'example' ? b.tabs.map((t) => t.code) : [])),
         );
-        expect(codes.length).toBe(10);
-        expect(codes.filter((c) => c.includes("from '@angular/forms/signals'")).length).toBe(5);
-        expect(codes.filter((c) => c.includes('ReactiveFormsModule')).length).toBe(5);
+        expect(codes.length).toBe(12);
+        expect(codes.filter((c) => c.includes("from '@angular/forms/signals'")).length).toBe(6);
+        expect(codes.filter((c) => c.includes('ReactiveFormsModule')).length).toBe(6);
       },
     );
 
     it('«Copiar como Markdown» lleva el código de las dos pestañas', () => {
       const md = guideMarkdown(FORMS_ES);
-      expect(md.match(/\*\*Signal Forms\*\*/g)?.length).toBe(5);
-      expect(md.match(/\*\*Reactive Forms\*\*/g)?.length).toBe(5);
+      expect(md.match(/\*\*Signal Forms\*\*/g)?.length).toBe(6);
+      expect(md.match(/\*\*Reactive Forms\*\*/g)?.length).toBe(6);
       expect(md).toContain('export class FormsSignupReactiveExample');
+      expect(md).toContain('export class FormsDatesReactiveExample');
     });
 
     it('Fundamentos («Formularios») enlaza la guía', () => {

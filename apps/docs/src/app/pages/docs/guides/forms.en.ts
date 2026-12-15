@@ -5,7 +5,7 @@ import type { FORMS_ES } from './forms.es';
 export const FORMS_EN: Translation<typeof FORMS_ES> = {
   group: 'Guides',
   name: 'Forms',
-  lead: 'Complete forms with Mimi: sign-in, sign-up, an address, a growing list and a plan, each one with Signal Forms and with Reactive Forms.',
+  lead: 'Complete forms with Mimi: sign-in, sign-up, an address, dates, a growing list and a plan, each one with Signal Forms and with Reactive Forms.',
   sections: [
     {
       title: 'What they have in common',
@@ -43,6 +43,18 @@ export const FORMS_EN: Translation<typeof FORMS_ES> = {
           text: 'The city depends on the country: without a country it is disabled, its options are those of the chosen country and, when the country changes, it is cleared. In Signal Forms, `disabled()` in the schema and the `valueChange` event of [Select](/docs/components/select); in Reactive Forms, the country’s `valueChanges`. The city is a [Combobox](/docs/components/combobox), with search.',
         },
         { label: 'Address' },
+      ],
+    },
+    {
+      title: 'Dates',
+      blocks: [
+        {
+          text: 'A date between December 10, 2025 and today, and a period with two [Date Pickers](/docs/components/date-picker). `minDate` and `maxDate` only block the calendar: a value set from code does not go through them, so the same rule also goes in the form, with its message. “Today” comes from `MIMI_TODAY`, the browser’s day (never from `toISOString()`, which gives the day in UTC).',
+        },
+        {
+          text: 'In the period, each date limits the other’s calendar, and a validator on “Fecha final” (end date) marks it if it falls before the start. For a single period, [Date Range](/docs/components/date-range) is simpler: it already keeps the start from passing the end.',
+        },
+        { label: 'Dates' },
       ],
     },
     {
