@@ -36,7 +36,8 @@ test('pantalla ancha: 232 px abierta, 60 px plegada, ítems de 34 px y el toolti
   await collapse.click();
   await settled(page);
   expect(Math.round((await bar.boundingBox())!.width)).toBe(60);
-  await expect(collapse).toHaveAttribute('aria-label', 'Expandir el menú');
+  await expect(collapse).toHaveAttribute('aria-label', 'Menú lateral');
+  await expect(collapse).toHaveAttribute('aria-expanded', 'false');
   // Con el teclado: del botón de plegar al primer ítem; su nombre sale en un tooltip.
   await collapse.focus();
   await page.keyboard.press('Tab');

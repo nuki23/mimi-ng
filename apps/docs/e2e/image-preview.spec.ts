@@ -4,7 +4,7 @@ import { expect, openDoc, test } from './fixtures';
 
 /**
  * Image Preview en un navegador de verdad (G5.4): el visor con el fondo de Dialog (oscuro y con
- * desenfoque), el teclado (← → y Escape), el foco devuelto a la miniatura y axe con el visor
+ * desenfoque), el teclado (← → y Escape), el foco devuelto a quien lo abrió y axe con el visor
  * abierto, en claro y oscuro. La unitaria cubre la lógica; aquí, lo que solo se ve con CSS.
  */
 const PATH = '/docs/components/image-preview';
@@ -56,7 +56,121 @@ test('el visor: fondo de Dialog con desenfoque, la imagen a la vista y el foco e
   expect(Math.round(tool!.width)).toBe(36);
 });
 
-test('← y → pasan de imagen, Tab no sale del visor y Escape devuelve el foco a la miniatura actual', async ({
+/** El contraste de dos colores de CSS (WCAG), pasados por un canvas para leerlos en sRGB. */
+const contrast = (page: Page, a: string, b: string) =>
+  page.evaluate(
+    ([first, second]) => {
+      const context = document.createElement('canvas').getContext('2d')!;
+      const luminance = (color: string) => {
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        const [r, g, b] = Array.from(context.getImageData(0, 0, 1, 1).data, (v) => {
+          const c = v / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const [x, y] = [luminance(first), luminance(second)];
+      return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    },
+    [a, b],
+  );
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`el foco y la miniatura actual se distinguen, 3:1 o más (M.49, ${scheme})`, async ({
+    page,
+  }) => {
+    await openViewer(page, scheme);
+    // Los botones: el anillo va dentro, sobre el fondo del botón, no sobre el de la página.
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    const close = viewer(page).locator('[data-slot="close"]');
+    await expect(close).toBeFocused();
+    const ring = await close.evaluate((el) => {
+      const { outlineColor, outlineOffset, outlineWidth, backgroundColor } = getComputedStyle(el);
+      return { outlineColor, backgroundColor, inside: outlineOffset, width: outlineWidth };
+    });
+    expect(parseFloat(ring.inside)).toBeLessThanOrEqual(-parseFloat(ring.width));
+    expect(await contrast(page, ring.outlineColor, ring.backgroundColor)).toBeGreaterThan(3);
+
+    // La tira: la actual lleva un borde y, alrededor, una banda del color opuesto. El foco, igual.
+    const colors = (index: number) =>
+      viewer(page)
+        .locator('[data-slot="strip"] button')
+        .nth(index)
+        .evaluate((el) => {
+          const { borderTopColor, boxShadow, outlineColor, opacity } = getComputedStyle(el);
+          const band = boxShadow
+            .split(/,(?![^(]*\))/)
+            .map((s) => s.trim())
+            .find((s) => /0px 0px 0px [1-9]/.test(s));
+          return {
+            borderTopColor,
+            outlineColor,
+            opacity,
+            band: band?.replace(/ 0px 0px 0px .*/, ''),
+          };
+        });
+    const current = await colors(1);
+    expect(current.band).toBeTruthy();
+    expect(await contrast(page, current.borderTopColor, current.band!)).toBeGreaterThan(3);
+    for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
+    const thumbs = viewer(page).locator('[data-slot="strip"] button');
+    await expect(thumbs.nth(0)).toBeFocused();
+    await expect.poll(async () => (await colors(0)).opacity).toBe('1');
+    await expect.poll(async () => (await colors(0)).band).toBeTruthy();
+    const focused = await colors(0);
+    expect(await contrast(page, focused.outlineColor, focused.band!)).toBeGreaterThan(3);
+  });
+}
+
+for (const { name, width, scale, rows } of [
+  { name: 'a 390 px, en una fila', width: 390, scale: 1, rows: 1 },
+  { name: 'a 320 px, en dos filas', width: 320, scale: 1, rows: 2 },
+  { name: 'a 390 px con el texto al 200 %, en dos filas', width: 390, scale: 2, rows: 2 },
+]) {
+  test(`la barra ${name}: el nombre y el contador se ven (M.49)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await openDoc(page, PATH);
+    await page.evaluate((s) => (document.documentElement.style.fontSize = `${16 * s}px`), scale);
+    await demoThumbs(page).nth(1).click();
+    await expect(viewer(page)).toBeVisible();
+    const box = async (slot: string) =>
+      (await viewer(page).locator(`[data-slot="${slot}"]`).boundingBox())!;
+    const title = await box('title');
+    const zoomOut = await box('zoom-out');
+    const counter = await box('counter');
+    expect(zoomOut.y >= title.y + title.height).toBe(rows === 2);
+    // El contador, dentro de la píldora; el nombre, con sitio; y nada se sale del visor.
+    expect(counter.x + counter.width).toBeLessThanOrEqual(title.x + title.width);
+    const name = await viewer(page)
+      .locator('[data-slot="title"] > span')
+      .first()
+      .evaluate((el) => ({ shown: el.clientWidth, full: el.scrollWidth }));
+    if (rows === 2) expect(name.shown).toBe(name.full);
+    else expect(name.shown).toBeGreaterThan(24);
+    const close = await box('close');
+    expect(close.x + close.width).toBeLessThanOrEqual(width - 16);
+    expect(title.x).toBeGreaterThanOrEqual(16);
+  });
+}
+
+test('abierto con un botón propio, al cerrar el foco vuelve a ese botón (M.49)', async ({
+  page,
+}) => {
+  await openDoc(page, PATH);
+  const button = page.getByRole('button', { name: 'Ver las 3 fotos' });
+  await button.scrollIntoViewIfNeeded();
+  await button.click();
+  await expect(viewer(page)).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Escape');
+  await expect(viewer(page)).toHaveCount(0);
+  await expect(button).toBeFocused();
+});
+
+test('← y → pasan de imagen, Tab no sale del visor y Escape devuelve el foco a quien lo abrió', async ({
   page,
 }) => {
   await openViewer(page);
@@ -70,8 +184,7 @@ test('← y → pasan de imagen, Tab no sale del visor y Escape devuelve el foco
   ).toBe(true);
   await page.keyboard.press('Escape');
   await expect(viewer(page)).toHaveCount(0);
-  const current = demoThumbs(page).nth(3);
-  await expect(current).toBeFocused();
+  await expect(demoThumbs(page).nth(1)).toBeFocused();
 });
 
 /** El rectángulo de la imagen (con el zoom) y el de su marco, ya quietos. */

@@ -38,7 +38,7 @@ export const SIDEBAR_PAGE_EN: Translation<typeof SIDEBAR_PAGE> = {
     points: [
       'The bar is a navigation (`role="navigation"`) with your `aria-label`; each group, a `role="group"` named by its title.',
       'Items are your links or buttons, in the usual Tab order; the current one has `aria-current="page"`.',
-      'The collapse button says “Collapse menu” or “Expand menu”, with `aria-expanded` and `aria-controls`.',
+      'The collapse button is always called “Side menu”; `aria-expanded` says whether it is open or collapsed.',
       'Collapsed, the texts stay on the page for screen readers and the name shows in a tooltip on focus.',
       'On phones it is a modal dialog (Sheet): focus stays inside, Escape closes it and focus returns to the trigger.',
       'Collapsing animates the width; with `prefers-reduced-motion`, no animation.',

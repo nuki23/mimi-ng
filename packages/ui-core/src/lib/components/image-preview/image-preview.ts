@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   ElementRef,
   Injector,
   type TemplateRef,
@@ -69,9 +70,15 @@ const THUMB =
 /** Los botones redondos del visor (36 px), sobre la superficie de los menús. */
 const TOOL =
   'inline-flex size-[var(--mimi-image-preview-tool,36px)] shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-popover text-popover-foreground shadow-[shadow:var(--mimi-shadow-popover)] mimi-transition hover:bg-accent active:scale-(--mimi-press-scale-sm) aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:hover:bg-popover aria-disabled:active:scale-100 [&_svg]:size-[18px]';
-/** Las miniaturas del visor (40 × 28 px); la actual, con un borde de la superficie. */
+/** El foco de los botones del visor, dentro: sobre su superficie y no sobre el fondo oscurecido. */
+const TOOL_FOCUS = 'focus-visible:-outline-offset-4';
+/**
+ * Las miniaturas del visor (40 × 28 px). La actual y la del foco llevan alrededor una banda de la
+ * superficie y, junto a ella, una línea que contrasta (su borde o el anillo): se distinguen sobre
+ * cualquier imagen y sobre el fondo oscurecido.
+ */
 const STRIP_THUMB =
-  'h-7 w-10 shrink-0 cursor-pointer overflow-hidden rounded-[var(--mimi-radius-sm)] border-[length:calc(var(--mimi-border-width,1px)*2)] border-transparent p-0 opacity-60 mimi-transition hover:opacity-100 aria-[current=true]:border-[color:var(--mimi-popover)] aria-[current=true]:opacity-100';
+  'h-7 w-10 shrink-0 cursor-pointer overflow-hidden rounded-[var(--mimi-radius-sm)] border-[length:calc(var(--mimi-border-width,1px)*2)] border-transparent p-0 opacity-60 ring-popover mimi-transition hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-[length:calc(var(--mimi-focus-ring-width,3px)_+_1px)] focus-visible:outline-offset-0 aria-[current=true]:border-popover-foreground aria-[current=true]:opacity-100 aria-[current=true]:ring-[length:calc(var(--mimi-focus-ring-width,3px)_+_1px)]';
 
 /**
  * Image Preview: una galería de miniaturas que abre un visor sobre Dialog.
@@ -83,8 +90,8 @@ const STRIP_THUMB =
  * Cada miniatura es un botón («Ver <nombre>»). El visor tiene el nombre y el contador, acercar,
  * alejar, girar, descargar y cerrar, «Anterior» y «Siguiente» (también ← y →) y la tira de
  * miniaturas. Lo demás es de Dialog: Escape cierra, el foco queda atrapado, el fondo se
- * oscurece con desenfoque y las animaciones son las suyas. Al cerrar, el foco vuelve a la
- * miniatura de la imagen que se estaba viendo.
+ * oscurece con desenfoque y las animaciones son las suyas. Al cerrar, el foco vuelve a quien lo
+ * abrió: la miniatura o tu botón.
  *
  * Zoom: los botones, doble toque o doble clic (acerca en ese punto; otra vez, vuelve) o pellizcar.
  * Con zoom, la imagen se arrastra y las flechas la mueven, sin pasarse de sus bordes; «0» vuelve
@@ -125,10 +132,11 @@ const STRIP_THUMB =
         (keydown)="onKeydown($event)"
       >
         @if (current(); as image) {
-          <div data-slot="toolbar" class="flex items-center gap-3">
+          <!-- Si al nombre no le quedan 6rem, las herramientas pasan a otra fila. -->
+          <div data-slot="toolbar" class="flex flex-wrap items-center gap-x-3 gap-y-2">
             <p
               data-slot="title"
-              class="m-0 flex min-w-0 items-center gap-2 rounded-full bg-popover px-3 py-1.5 text-sm shadow-[shadow:var(--mimi-shadow-popover)]"
+              class="m-0 flex max-w-fit min-w-0 flex-[1_1_6rem] items-center gap-2 rounded-full bg-popover px-3 py-1.5 text-sm shadow-[shadow:var(--mimi-shadow-popover)]"
             >
               <span class="truncate font-medium">{{ name(image) }}</span>
               <span
@@ -371,6 +379,7 @@ export class MimiImagePreview {
   protected readonly text = inject(MIMI_IMAGE_PREVIEW_TEXT);
   private readonly dialog = inject(MimiDialogService);
   private readonly injector = inject(Injector);
+  private readonly document = inject(DOCUMENT);
   private readonly viewer = viewChild.required<TemplateRef<unknown>>('viewer');
   private readonly thumbs = viewChildren<ElementRef<HTMLButtonElement>>('thumb');
   private ref: MimiDialogRef | null = null;
@@ -423,8 +432,8 @@ export class MimiImagePreview {
     cn('m-0 grid list-none grid-cols-3 gap-2 p-0', this.galleryClass()),
   );
   protected readonly thumbClasses = cn(THUMB, buttonFocusStyles);
-  protected readonly toolClasses = cn(TOOL, buttonFocusStyles);
-  protected readonly stripClasses = cn(STRIP_THUMB, buttonFocusStyles);
+  protected readonly toolClasses = cn(TOOL, buttonFocusStyles, TOOL_FOCUS);
+  protected readonly stripClasses = cn(buttonFocusStyles, STRIP_THUMB);
 
   private readonly strip = viewChild<ElementRef<HTMLElement>>('strip');
 
@@ -452,6 +461,11 @@ export class MimiImagePreview {
   open(index = 0): void {
     if (this.ref || !this.images().length) return;
     this.show(index);
+    const opened = this.index();
+    // Safari no enfoca un botón al hacer clic: sin nadie con el foco, Dialog no tiene a quién
+    // devolverlo, y va a la miniatura que se abrió.
+    const { activeElement, body } = this.document;
+    const orphan = !activeElement || activeElement === body;
     const ref = this.dialog.open(this.viewer(), {
       chrome: 'none',
       ariaLabel: this.text.viewer,
@@ -463,8 +477,7 @@ export class MimiImagePreview {
     this.ref = ref;
     ref.afterClosed().subscribe(() => {
       this.ref = null;
-      // El Dialog devuelve el foco a la miniatura que lo abrió; si se pasó de imagen, a la actual.
-      this.thumbs()[this.index()]?.nativeElement.focus();
+      if (orphan) this.thumbs()[opened]?.nativeElement.focus();
     });
   }
 

@@ -15,7 +15,7 @@ export const IMAGE_PREVIEW_PAGE_EN: Translation<typeof IMAGE_PREVIEW_PAGE> = {
       {
         title: 'Open from code',
         sentence:
-          'With `#gallery="mimiImagePreview"`, a button calls `gallery.open(0)`; on close, focus returns to the thumbnail.',
+          'With `#gallery="mimiImagePreview"`, a button calls `gallery.open(0)`; on close, focus returns to that button.',
       },
     ],
     custom: [
@@ -33,7 +33,7 @@ export const IMAGE_PREVIEW_PAGE_EN: Translation<typeof IMAGE_PREVIEW_PAGE> = {
       '← and → move between images; the large image has its `alt` and a status region announces “2 of 6, Mountains”.',
       'When zoomed in, the arrow keys move the image and 0 goes back to normal size; the button descriptions say so.',
       'At the ends, “Previous” and “Next” get `aria-disabled`; the strip marks the current one with `aria-current`.',
-      'On close, focus returns to the thumbnail of the image that was showing.',
+      'On close, focus returns to whatever opened it: the thumbnail or your button.',
     ],
   },
   api: {

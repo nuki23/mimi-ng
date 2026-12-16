@@ -386,7 +386,30 @@ describe('MimiImagePreview', { timeout: 20_000 }, () => {
     expect(slot('counter').textContent!.trim()).toBe('2 / 3');
   });
 
-  it('Escape cierra y el foco vuelve a la miniatura de la imagen que se veía', async () => {
+  it('abierto desde otro botón, el foco vuelve a ese botón (M.49)', async () => {
+    const { fixture, container, key } = await setup();
+    const button = document.createElement('button');
+    document.body.appendChild(button);
+    button.focus();
+    fixture.componentInstance.preview().open(1);
+    await settle(fixture);
+    await key('ArrowRight');
+    await key('Escape');
+    expect(container()).toBeNull();
+    expect(document.activeElement).toBe(button);
+    button.remove();
+  });
+
+  it('si nadie tenía el foco (Safari no enfoca al hacer clic), vuelve a la miniatura que se abrió', async () => {
+    const { thumbs, key, click } = await setup();
+    (document.activeElement as HTMLElement | null)?.blur();
+    await click(thumbs()[1]);
+    await key('ArrowRight');
+    await key('Escape');
+    expect(document.activeElement).toBe(thumbs()[1]);
+  });
+
+  it('Escape cierra y el foco vuelve a la miniatura que lo abrió (M.49)', async () => {
     const { thumbs, container, key, click } = await setup();
     thumbs()[0].focus();
     await click(thumbs()[0]);
@@ -394,7 +417,7 @@ describe('MimiImagePreview', { timeout: 20_000 }, () => {
     await key('ArrowRight');
     await key('Escape');
     expect(container()).toBeNull();
-    expect(document.activeElement).toBe(thumbs()[2]);
+    expect(document.activeElement).toBe(thumbs()[0]);
   });
 
   it('Cerrar cierra; sin el texto en español, los nombres van en inglés', async () => {

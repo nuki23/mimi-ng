@@ -90,7 +90,7 @@ export const SIDEBAR_PAGE: DocPage = {
     points: [
       'La barra es una navegación (`role="navigation"`) con tu `aria-label`; cada grupo, un `role="group"` nombrado por su título.',
       'Los ítems son tus enlaces o botones, en el orden de Tab de siempre; el actual lleva `aria-current="page"`.',
-      'El botón de plegar dice «Colapsar el menú» o «Expandir el menú», con `aria-expanded` y `aria-controls`.',
+      'El botón de plegar se llama siempre «Menú lateral»; si está abierto o plegado lo dice `aria-expanded`.',
       'Plegada, los textos siguen en la página para los lectores de pantalla y el nombre sale en un tooltip con el foco.',
       'En el teléfono es un diálogo modal (Sheet): el foco queda dentro, Escape la cierra y el foco vuelve al disparador.',
       'Plegar anima el ancho; con `prefers-reduced-motion`, sin animación.',

@@ -59,7 +59,8 @@ describe('SidebarPage', () => {
     const { fixture } = await setup();
     const demo = examples(fixture)[0].example!;
     const collapse = demo.querySelector<HTMLButtonElement>('button[mimiSidebarCollapse]')!;
-    expect(collapse.getAttribute('aria-label')).toBe('Colapsar el menú');
+    expect(collapse.getAttribute('aria-label')).toBe('Menú lateral');
+    expect(collapse.getAttribute('aria-expanded')).toBe('true');
     const pedidos = Array.from(demo.querySelectorAll<HTMLButtonElement>('[mimiSidebarItem]')).find(
       (b) => b.textContent!.includes('Pedidos'),
     )!;
@@ -69,7 +70,8 @@ describe('SidebarPage', () => {
     expect(demo.textContent).toContain('Página: Pedidos');
     collapse.click();
     await settle(fixture);
-    expect(collapse.getAttribute('aria-label')).toBe('Expandir el menú');
+    expect(collapse.getAttribute('aria-label')).toBe('Menú lateral');
+    expect(collapse.getAttribute('aria-expanded')).toBe('false');
     expect(demo.querySelector('mimi-sidebar')!.getAttribute('data-state')).toBe('collapsed');
   });
 
