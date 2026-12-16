@@ -61,6 +61,8 @@ export interface FileReport {
   blocked: BlockedItem[];
   /** Con `--overwrite`, dónde quedó la versión del usuario de cada archivo reemplazado. */
   saved: string[];
+  /** Del tema: modificado por el usuario y sin cambios en la versión nueva. No se tocó. */
+  kept: string[];
 }
 
 /** Un ítem que quedaría viejo junto a algo suyo actualizado (actualización transaccional). */
@@ -141,6 +143,7 @@ export const emptyReport = (): FileReport => ({
   skipped: [],
   blocked: [],
   saved: [],
+  kept: [],
 });
 
 /** ¿El reporte tiene cambios en archivos del proyecto? */
@@ -215,9 +218,27 @@ function readManifest(tree: Tree): Manifest {
  * - `modifiedOld`: distinto de su base, que es de una versión anterior: el usuario modificó una
  *   versión vieja. Bloquea su ítem;
  * - `modified`: distinto de su base de esta versión, o sin base (un archivo suyo que ya estaba):
- *   se conserva, sin bloquear nada.
+ *   se conserva, sin bloquear nada;
+ * - `kept` (solo el tema): modificado sobre una versión anterior, pero la plantilla es la misma que
+ *   su base: el cambio del usuario ya está sobre la versión nueva. Se conserva, sin bloquear nada.
  */
-type FileState = 'new' | 'same' | 'formatted' | 'old' | 'modifiedOld' | 'modified';
+type FileState = 'new' | 'same' | 'formatted' | 'old' | 'modifiedOld' | 'modified' | 'kept';
+
+/**
+ * El mismo código sin mirar el formato: el Prettier del proyecto pasa también por las bases
+ * (saltos, comillas y comas finales). Un espacio que separa dos palabras o dos selectores sí
+ * cuenta. Ante la duda da `false`, y el tema se trata como cambiado.
+ */
+export const sameCode = (a: string, b: string): boolean => {
+  const plain = (text: string) =>
+    text
+      .replace(/'/g, '"')
+      .replace(/\s+/g, ' ')
+      .replace(/ ?([{}()[\],;=]) ?/g, '$1')
+      .replace(/,(?=[)\]}])/g, '')
+      .trim();
+  return plain(a) === plain(b);
+};
 
 /**
  * Copia los archivos de los ítems del registro desde las plantillas del paquete
@@ -321,7 +342,12 @@ export function writeTemplates(options: {
         if (tree.readText(base) === current) {
           return { state: from === options.version ? 'formatted' : 'old', from };
         }
-        if (from !== null && from !== options.version) return { state: 'modifiedOld', from };
+        if (from !== null && from !== options.version) {
+          const unchanged =
+            registry.items['theme'].files.includes(file) &&
+            sameCode(tree.readText(base), contents.get(file)!);
+          return { state: unchanged ? 'kept' : 'modifiedOld', from };
+        }
       }
       return { state: 'modified', from };
     };
@@ -517,6 +543,12 @@ export function writeTemplates(options: {
             options.report.updated.push({ file, from });
             writeBase(file, content);
             break;
+          case 'kept':
+            // Sobre la versión nueva sin haber cambiado: solo se anota (también con --overwrite:
+            // como un cambio del tema sobre la versión actual, se respeta).
+            options.report.kept.push(file);
+            writeBase(file, content);
+            break;
           case 'modifiedOld':
           case 'modified':
             // Un cambio sobre la versión actual de un ítem implícito se respeta siempre.
@@ -550,6 +582,18 @@ export function writeTemplates(options: {
   };
 
   return chain([read, write]);
+}
+
+/** Los archivos del tema que el usuario modificó y que no cambian en esta versión (`report.kept`). */
+export function keptMessage(report: FileReport, componentsDir: string, version: string): string {
+  const one = report.kept.length === 1;
+  const blocksDir = defaultBlocksDir(componentsDir);
+  const files = report.kept.map((file) => targetPathOf(file, componentsDir, blocksDir)).join(', ');
+  return (
+    `El tema sigue con tus cambios (${files}): ` +
+    (one ? 'ese archivo es el mismo' : 'esos archivos son los mismos') +
+    ` en la ${version}, así que no tienes que hacer nada con ${one ? 'él' : 'ellos'}.`
+  );
 }
 
 /**

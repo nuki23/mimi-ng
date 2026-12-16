@@ -32,6 +32,7 @@ import {
   blockedMessages,
   emptyReport,
   hasFileChanges,
+  keptMessage,
   updatedMessages,
   writeTemplates,
 } from '../utils/write-files';
@@ -408,6 +409,9 @@ function nextSteps(plan: Plan, report: FileReport, icons: boolean): Rule {
       INIT_ITEMS.find((item) => registry.items[item].files.includes(file)) ?? file;
     for (const message of updatedMessages(report, itemOf, registry.version)) {
       context.logger.info(message);
+    }
+    if (report.kept.length > 0) {
+      context.logger.info(keptMessage(report, plan.componentsDir, registry.version));
     }
     for (const message of blockedMessages(report, plan.componentsDir, registry.version)) {
       context.logger.warn(message);

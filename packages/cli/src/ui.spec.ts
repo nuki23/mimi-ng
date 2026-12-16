@@ -12,6 +12,7 @@ import {
   nodeTasks,
   snapshot,
 } from './testing/harness';
+import { sameCode } from './utils/write-files';
 
 /** Pruebas de ui con SchematicTestRunner, sobre un workspace en memoria ya inicializado. */
 
@@ -913,6 +914,82 @@ describe('ng g mimi: el tema y lo que copia init', () => {
     const messages = logs.map((l) => l.message);
     expect(messages).toContain('Reemplazado (--overwrite):');
     expect(messages).toContain(`  ~ ${UI}/theme/theme-base.css`);
+  });
+
+  /**
+   * El tema es de una versión anterior, modificado en `theme-base.css`, y esa hoja no cambió en la
+   * nueva. `format` simula el Prettier del proyecto sobre el archivo y su base.
+   */
+  async function sameThemeEdited(format: (text: string) => string = (text) => text) {
+    const project = await initialized();
+    const { tree } = project;
+    const file = 'theme/theme-base.css';
+    const base = format(templateOf(file));
+    tree.overwrite(`/.mimi/base/${file}`, base);
+    tree.overwrite(`/${UI}/${file}`, `${base}/* mis colores */\n`);
+    const manifest = json(tree, '/.mimi/manifest.json');
+    for (const name of THEME) manifest.files[name] = OLD;
+    tree.overwrite('/.mimi/manifest.json', JSON.stringify(manifest, null, 2));
+    return { ...project, file };
+  }
+  const KEPT =
+    `El tema sigue con tus cambios (${UI}/theme/theme-base.css): ese archivo es el mismo en la ` +
+    `${registry.version}, así que no tienes que hacer nada con él.`;
+
+  it('tema modificado que no cambia en la versión nueva: sigue, lo dice y conserva tus cambios', async () => {
+    const { run, tree, file, warnings, logs } = await sameThemeEdited();
+    const result = await run('mimi', { components: ['card'] }, tree);
+    expect(result.readContent(`/${UI}/card/card.ts`)).toBe(template('components/card/card.ts'));
+    expect(result.readContent(`/${UI}/${file}`)).toContain('/* mis colores */');
+    expect(logs.map((l) => l.message)).toContain(KEPT);
+    expect(warnings()).toEqual([]);
+    // Queda anotado con la versión nueva: la próxima vez no hay nada que decir.
+    expect(json(result, '/.mimi/manifest.json').files[file]).toBe(registry.version);
+    logs.length = 0;
+    await run('mimi', { components: ['badge'] }, result);
+    expect(logs.map((l) => l.message)).not.toContain(KEPT);
+  });
+
+  it('lo mismo si el Prettier del proyecto le dio otro formato a la base', async () => {
+    const { run, tree, file, logs } = await sameThemeEdited((text) =>
+      text.replace(/"/g, "'").replace(/\n {2,}/g, '\n\t'),
+    );
+    expect(tree.readContent(`/.mimi/base/${file}`)).not.toBe(templateOf(file));
+    const result = await run('mimi', { components: ['card'] }, tree);
+    expect(result.readContent(`/${UI}/${file}`)).toContain('/* mis colores */');
+    expect(logs.map((l) => l.message)).toContain(KEPT);
+  });
+
+  it('el formato no cuenta, pero un espacio que cambia el selector o el valor sí', () => {
+    expect(sameCode(".a {\n  font: 'x',\n    b;\n}", '.a { font: "x", b; }')).toBe(true);
+    expect(sameCode('f({\n  a: 1,\n});', 'f({ a: 1 });')).toBe(true);
+    expect(sameCode('.dark .x { a: b }', '.dark.x { a: b }')).toBe(false);
+    expect(sameCode('.x { padding: 0 1px }', '.x { padding: 01px }')).toBe(false);
+  });
+
+  it('con tu hoja igual en la versión nueva, los demás archivos del tema se actualizan', async () => {
+    const { run, tree, file, logs } = await sameThemeEdited();
+    for (const path of [`/${UI}/theme/types.ts`, '/.mimi/base/theme/types.ts'])
+      tree.overwrite(path, oldContent('theme/types.ts'));
+    const result = await run('mimi', { components: ['card'] }, tree);
+    expect(result.readContent(`/${UI}/theme/types.ts`)).toBe(templateOf('theme/types.ts'));
+    expect(result.readContent(`/${UI}/${file}`)).toContain('/* mis colores */');
+    expect(logs.map((l) => l.message)).toContain(KEPT);
+  });
+
+  it('si modificaste otro archivo del tema que sí cambia, se detiene como siempre', async () => {
+    const { run, tree } = await sameThemeEdited();
+    tree.overwrite('/.mimi/base/theme/types.ts', oldContent('theme/types.ts'));
+    tree.overwrite(`/${UI}/theme/types.ts`, `${oldContent('theme/types.ts')}// cambio propio\n`);
+    await expect(run('mimi', { components: ['card'] }, tree)).rejects.toThrow(
+      'el tema se quedaría en la',
+    );
+  });
+
+  it('tema modificado que no cambia, con --overwrite: no hay nada que reemplazar', async () => {
+    const { run, tree, file } = await sameThemeEdited();
+    const result = await run('mimi', { components: ['card'], overwrite: true }, tree);
+    expect(result.readContent(`/${UI}/${file}`)).toContain('/* mis colores */');
   });
 
   it('tema modificado sobre la versión actual: se respeta en silencio, también con --overwrite', async () => {
