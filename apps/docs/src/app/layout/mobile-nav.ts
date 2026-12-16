@@ -21,7 +21,7 @@ import { DocsSidebar } from './docs-sidebar';
 import { SiteIconButton } from './icon-button';
 import { MobileNavService } from './mobile-nav.service';
 import { injectShellText } from './shell-text';
-import { SITE_SECTIONS } from './site-sections';
+import { SITE_SECTIONS, siteSection } from './site-sections';
 
 /**
  * Panel de navegación para pantallas menores a lg. Es un <dialog> modal nativo: el resto de
@@ -89,12 +89,18 @@ export class MobileNav {
     }
   });
 
-  private readonly closeOnNavigation = inject(Router)
+  /** La sección de la página, como en la cabecera. */
+  protected readonly section = signal(siteSection(inject(Router).url));
+
+  private readonly onNavigation = inject(Router)
     .events.pipe(
       filter((event) => event instanceof NavigationEnd),
       takeUntilDestroyed(),
     )
-    .subscribe(() => this.nav.close());
+    .subscribe((event) => {
+      this.nav.close();
+      this.section.set(siteSection(event.urlAfterRedirects));
+    });
 
   /** Desde lg el panel se oculta (lg:hidden): si estaba abierto, se cierra para no dejar la página inerte. */
   private readonly closeOnDesktop = (() => {

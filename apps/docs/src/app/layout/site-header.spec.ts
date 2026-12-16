@@ -144,7 +144,7 @@ describe('cabecera del sitio (diseño nuevo, 08/12/2026; D11)', () => {
       'Blocks',
       'GitHub',
     ]);
-    const lang = el.querySelector('[role="group"][aria-labelledby="mobile-nav-lang"]')!;
+    const lang = el.querySelector('[role="group"][aria-label="Idioma"]')!;
     expect(lang.textContent).toContain('Español');
     // English es un botón (1.0-22), ya no «Pronto».
     expect(lang.textContent).not.toContain('Pronto');

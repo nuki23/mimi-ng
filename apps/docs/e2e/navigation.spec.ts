@@ -67,6 +67,31 @@ test('con la red lenta, la barra aparece mientras llega la página y después se
   await expect(bar(page)).toHaveCount(0);
 });
 
+test('«Saltar al contenido» lleva al contenido de la página, no al menú lateral (M.37)', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/components/button');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Saltar al contenido' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  // El primer elemento del contenido: el menú lateral queda atrás.
+  const where = await page.evaluate(() => {
+    const el = document.activeElement!;
+    return {
+      inMenu: !!el.closest('aside'),
+      inContent: !!el.closest('main [data-slot="doc-page"]'),
+    };
+  });
+  expect(where).toEqual({ inMenu: false, inContent: true });
+  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(400);
+  // Fuera de la documentación no hay menú: el foco va a <main>.
+  await openDoc(page, '/');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main#contenido')).toBeFocused();
+});
+
 test('con movimiento reducido, la barra no se mueve', async ({ page }) => {
   await openDoc(page, '/docs/introduction');
   await settled(page);

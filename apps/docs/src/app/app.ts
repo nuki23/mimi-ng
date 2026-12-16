@@ -62,7 +62,8 @@ export class App {
     event.preventDefault();
     const main = this.main()?.nativeElement;
     if (!main) return;
-    main.focus();
+    // En la documentación, al contenido y no al menú lateral, que también está en <main> (M.37).
+    (main.querySelector<HTMLElement>('[data-page-content]') ?? main).focus();
     main.scrollIntoView();
   }
 }
