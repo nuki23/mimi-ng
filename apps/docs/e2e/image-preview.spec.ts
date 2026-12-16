@@ -117,6 +117,36 @@ test('con zoom se arrastra con límites, y las flechas siguen funcionando despu�
   await expect(viewer(page).locator('[data-slot="counter"]')).toHaveText('3 / 6');
 });
 
+test('un clic en un hueco de la barra no deja sin teclado (M.45)', async ({ page }) => {
+  await openViewer(page);
+  const title = (await viewer(page).locator('[data-slot="title"]').boundingBox())!;
+  // Entre el nombre y los botones: la barra vacía.
+  await page.mouse.click(title.x + title.width + 40, title.y + title.height / 2);
+  await page.keyboard.press('ArrowRight');
+  await expect(viewer(page).locator('[data-slot="counter"]')).toHaveText('3 / 6');
+});
+
+test('si la tira no cabe, la primera miniatura se alcanza y la actual queda a la vista (M.45)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 260, height: 640 });
+  await openDoc(page, PATH);
+  await demoThumbs(page).first().click();
+  await expect(viewer(page)).toBeVisible();
+  const strip = viewer(page).locator('[data-slot="strip"]');
+  const inside = (index: number) =>
+    strip.evaluate((el, i) => {
+      const box = el.getBoundingClientRect();
+      const thumb = el.querySelectorAll('button')[i].getBoundingClientRect();
+      return thumb.left >= box.left - 0.5 && thumb.right <= box.right + 0.5;
+    }, index);
+  expect(await strip.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  await expect.poll(() => inside(0)).toBe(true);
+  for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
+  await expect(viewer(page).locator('[data-slot="counter"]')).toHaveText('6 / 6');
+  await expect.poll(() => inside(5)).toBe(true);
+});
+
 test.describe('en el teléfono', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 

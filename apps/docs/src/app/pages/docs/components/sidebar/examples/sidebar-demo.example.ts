@@ -22,7 +22,7 @@ import { MimiSidebarImports } from '@/components/ui/sidebar';
                 <button
                   mimiSidebarItem
                   [current]="page() === item.label"
-                  (click)="page.set(item.label)"
+                  (click)="page.set(item.label); bar.close()"
                 >
                   <svg [lucideIcon]="item.icon" aria-hidden="true"></svg>
                   <span mimiSidebarLabel>{{ item.label }}</span>

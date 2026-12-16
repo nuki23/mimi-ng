@@ -22,6 +22,13 @@ import { MIMI_RATING_TEXT_ES, provideMimiRatingText } from './rating-texts';
       (touch)="touches = touches + 1"
     />
     <mimi-rating data-test="average" aria-label="Promedio" readonly [value]="3.5" />
+    <p id="rating-title">¿Qué te pareció?</p>
+    <mimi-rating
+      data-test="named"
+      aria-labelledby="rating-title"
+      [readonly]="namedLocked()"
+      [value]="4.5"
+    />
     <mimi-form-field label="Reactive">
       <mimi-rating data-test="reactive" [formControl]="control" />
     </mimi-form-field>
@@ -34,6 +41,7 @@ class Host {
   readonly max = signal(5);
   readonly off = signal(false);
   readonly locked = signal(false);
+  readonly namedLocked = signal(true);
   readonly size = signal<'sm' | 'md' | 'lg' | undefined>(undefined);
   readonly extra = signal('');
   touches = 0;
@@ -201,6 +209,33 @@ describe('MimiRating', () => {
     expect(host('plain').getAttribute('aria-label')).toBe('Tu valoración: Sin calificación');
   });
 
+  it('solo lectura con aria-labelledby: tu etiqueta y, detrás, el valor (M.45)', async () => {
+    const { fixture, host } = await setup();
+    const name = (id: string) =>
+      host(id)
+        .getAttribute('aria-labelledby')!
+        .split(' ')
+        .map((ref) => document.getElementById(ref)!.textContent!.trim())
+        .join(' ');
+    expect(host('named').getAttribute('role')).toBe('img');
+    expect(name('named')).toBe('¿Qué te pareció? 4,5 de 5 estrellas');
+    // Editable, solo tu etiqueta: el valor lo dicen las estrellas.
+    fixture.componentInstance.namedLocked.set(false);
+    await settle(fixture);
+    expect(name('named')).toBe('¿Qué te pareció?');
+  });
+
+  it('con el puntero quieto encima, las flechas muestran el valor nuevo (M.45)', async () => {
+    const { h, stars, key } = await setup();
+    const on = () => stars('plain').filter((s) => s.dataset['state'] === 'on').length;
+    h.stars.set(2);
+    stars('plain')[4].dispatchEvent(new Event('pointerenter'));
+    stars('plain')[1].focus();
+    await key('ArrowRight');
+    expect(h.stars()).toBe(3);
+    expect(on()).toBe(3);
+  });
+
   it('max, size y class', async () => {
     const { h, fixture, stars, host } = await setup();
     h.max.set(10);
@@ -215,7 +250,9 @@ describe('MimiRating', () => {
     for (const star of stars('plain')) {
       expect(star.className).not.toContain('__ngContext__');
       expect(star.classList).toContain('focus-visible:outline-ring');
-      expect(star.classList).toContain('mimi-touch');
+      // Solo crece en alto: con 44 px de ancho, cada estrella taparía a la anterior (M.45).
+      expect(star.classList).toContain('mimi-touch-y');
+      expect(star.classList).not.toContain('mimi-touch');
       expect(star.classList).toContain('p-0.5');
     }
   });

@@ -15,7 +15,8 @@ interface Invoice {
   imports: [MimiCard, MimiTableImports, MimiEmptyImports, MimiButton, LucideFolderOpen],
   template: `
     <div mimiCard class="w-full overflow-x-auto">
-      <table mimiTable>
+      <!-- tabindex -1: al crear la factura, el botón desaparece y el foco pasa a la tabla. -->
+      <table #table mimiTable tabindex="-1" class="outline-none">
         <caption mimiCaption>
           Facturas de diciembre
         </caption>
@@ -39,7 +40,7 @@ interface Invoice {
                   <h3 mimiEmptyTitle>Sin facturas este mes</h3>
                   <p mimiEmptyDescription>Las que emitas aparecerán aquí.</p>
                   <div mimiEmptyActions>
-                    <button mimiBtn size="sm" (click)="add()">Crear factura</button>
+                    <button mimiBtn size="sm" (click)="add(); table.focus()">Crear factura</button>
                   </div>
                 </mimi-empty>
               </td>

@@ -76,7 +76,10 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
   - Medir en el build de producción, con la red limitada y sin limitar, cinco rutas, separando la descarga, `@defer` y el render; según lo medido, precargar rutas, una barra de progreso fina arriba y `withViewTransitions()` solo si mejora.
   - Criterios de hecho: medidas antes y después; el JS inicial no crece más de 1 kB (o se explica); pruebas de la barra; sin subir presupuestos.
   - v0.9.5 · M · Depende de: — · Bloquea: —
-- [~] M.45 Revisión de accesibilidad de los nueve componentes de la 0.9.4 (pedida por el usuario, 16/12/2026), con el subagente `accesibilidad`. Informe: `docs/auto/calidad-2026-12-16.md`.
+- [ ] M.47 Switch en alto contraste: con los colores forzados de Windows, el navegador quita el fondo y encendido y apagado se ven casi igual (hallazgo de la revisión de la M.45, 16/12/2026; fuera de su alcance, que eran los nueve componentes de la 0.9.4). El arreglo puede ser el de Radio Group: un borde transparente que solo se ve en ese modo.
+  - Criterios de hecho: un caso nuevo en `apps/docs/e2e/forced-colors.spec.ts` que falle antes; el aspecto normal no cambia. Conviene revisar ahí mismo los demás componentes que marcan su estado solo con el fondo.
+  - v0.9.x · S · Depende de: — · Bloquea: —
+- [x] M.45 Revisión de accesibilidad de los nueve componentes de la 0.9.4 (pedida por el usuario, 16/12/2026; **hecha el 16/12/2026**), con el subagente `accesibilidad`. Informe: `docs/auto/calidad-2026-12-16.md`.
   - Criterios de hecho: cada hallazgo aceptado, con una prueba que falle antes; los no aceptados, en el informe con el porqué; las decisiones de diseño o de API, en «Para que decidas».
   - v0.9.5 · M · Depende de: M.43 · Bloquea: —
 - [~] M.46 Sin referencias a tareas internas en los comentarios del código de la CLI que va en el paquete (pedida por el usuario, 16/12/2026; alerta de la preparación de la 0.9.4). Informe: `docs/auto/calidad-2026-12-16.md`.

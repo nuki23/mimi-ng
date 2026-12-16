@@ -66,4 +66,9 @@ test('teléfono (390 px): la barra no ocupa sitio y el disparador abre la hoja c
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
+  // Elegir una página (en la demo, un botón) también cierra la hoja (M.45).
+  await trigger.click();
+  await dialog.getByRole('button', { name: /Pedidos/ }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator('main').getByText('Página: Pedidos')).toBeVisible();
 });

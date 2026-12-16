@@ -357,6 +357,35 @@ describe('MimiImagePreview', { timeout: 20_000 }, () => {
     expect(strip().map((b) => b.getAttribute('aria-current'))).toEqual([null, null, 'true']);
   });
 
+  it('la tira lleva a la vista la miniatura actual al pasar de imagen (M.45)', async () => {
+    const { thumbs, slot, click } = await setup();
+    await click(thumbs()[0]);
+    const strip = slot('strip');
+    const buttons = Array.from(strip.querySelectorAll('button'));
+    // jsdom no mide: una tira de 100 px con las miniaturas cada 48.
+    Object.defineProperty(strip, 'clientWidth', { value: 100 });
+    strip.getBoundingClientRect = () => ({ left: 0, right: 100 }) as DOMRect;
+    buttons.forEach((button, i) => {
+      button.getBoundingClientRect = () =>
+        ({ left: i * 48 - strip.scrollLeft, right: i * 48 + 40 - strip.scrollLeft }) as DOMRect;
+    });
+    await click(slot('next'));
+    expect(strip.scrollLeft).toBe(0);
+    await click(slot('next'));
+    const box = buttons[2].getBoundingClientRect();
+    expect(box.right).toBeLessThanOrEqual(100);
+    expect(box.left).toBeGreaterThanOrEqual(0);
+  });
+
+  it('un clic en un hueco del visor no deja sin teclado: el visor toma el foco (M.45)', async () => {
+    const { thumbs, viewer, slot, key, click } = await setup();
+    await click(thumbs()[0]);
+    expect(viewer()!.getAttribute('tabindex')).toBe('-1');
+    viewer()!.focus();
+    await key('ArrowRight');
+    expect(slot('counter').textContent!.trim()).toBe('2 / 3');
+  });
+
   it('Escape cierra y el foco vuelve a la miniatura de la imagen que se veía', async () => {
     const { thumbs, container, key, click } = await setup();
     thumbs()[0].focus();

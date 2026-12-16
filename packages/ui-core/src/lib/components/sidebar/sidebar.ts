@@ -105,7 +105,7 @@ export class MimiSidebar {
   /** Clases de la barra (y de la hoja en el teléfono), mezcladas con `cn()`. */
   readonly userClass = input('', { alias: 'class' });
 
-  /** id de la barra: lo usan `aria-controls` del botón de plegar y del disparador. */
+  /** id de la barra: lo usa `aria-controls` del botón de plegar. */
   readonly id = `mimi-sidebar-${nextId++}`;
   private readonly narrow = signal(false);
   /** `true` debajo de `breakpoint`: la barra es una hoja. */
@@ -239,7 +239,6 @@ export class MimiSidebarCollapse {
     '[hidden]': '!sidebar().mobile()',
     '[attr.aria-label]': 'ariaLabel() || text.open',
     '[attr.aria-expanded]': 'sidebar().open()',
-    '[attr.aria-controls]': 'sidebar().id',
     '(click)': 'sidebar().toggle()',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,

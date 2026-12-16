@@ -50,12 +50,17 @@ const FULL =
 const EMPTY =
   'fill-transparent stroke-[color:var(--mimi-rating-empty,var(--mimi-muted-foreground))]';
 
-/** El botón de cada estrella editable: sin fondo; foco y clic como Checkbox. */
+/**
+ * El botón de cada estrella editable: sin fondo; foco y clic como Checkbox. El área táctil solo
+ * crece en alto: a lo ancho taparía a la estrella de al lado.
+ */
 const STAR_BUTTON = cn(
-  'relative mimi-touch inline-flex cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border-0 bg-transparent p-0.5 mimi-transition',
+  'relative mimi-touch-y inline-flex cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border-0 bg-transparent p-0.5 mimi-transition',
   'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-1 focus-visible:outline-ring',
   'enabled:active:scale-(--mimi-press-scale-sm) disabled:cursor-not-allowed',
 );
+
+let nextId = 0;
 
 class MimiRatingStar implements FocusableOption {
   constructor(
@@ -88,6 +93,8 @@ class MimiRatingStar implements FocusableOption {
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiRating }],
   template: `
     @if (readonly()) {
+      <!-- Con aria-labelledby, el nombre es tu etiqueta y este texto, el valor. -->
+      <span [id]="valueId" hidden>{{ valueText() }}</span>
       @for (star of stars(); track star) {
         <span aria-hidden="true" [class]="starBox">
           <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linejoin="round" [class]="empty">
@@ -147,7 +154,7 @@ class MimiRatingStar implements FocusableOption {
     '[attr.role]': 'readonly() ? "img" : "radiogroup"',
     // Solo lectura: el nombre es el valor («4,5 de 5 estrellas»), detrás de tu etiqueta.
     '[attr.aria-label]': 'readonly() ? readonlyLabel() : ariaLabel() || null',
-    '[attr.aria-labelledby]': 'ariaLabelledby() || null',
+    '[attr.aria-labelledby]': 'labelledBy()',
     '[attr.aria-describedby]': 'ariaDescribedby() || null',
     '[attr.aria-disabled]': '!readonly() && disabled() ? "true" : null',
     '[attr.aria-required]': '!readonly() && required() ? "true" : null',
@@ -220,14 +227,22 @@ export class MimiRating implements FormValueControl<number | null>, MimiFieldCon
     const value = this.value();
     return value !== null && this.stars().includes(value) ? value : 1;
   });
-  protected readonly readonlyLabel = computed(() => {
+  /** El valor en palabras: «4,5 de 5 estrellas». */
+  protected readonly valueText = computed(() => {
     const value = this.value();
+    return value === null || value === undefined || !(value > 0)
+      ? this.texts.none
+      : this.texts.value(Math.min(value, this.count()), this.count());
+  });
+  protected readonly readonlyLabel = computed(() => {
     const own = this.ariaLabel();
-    const text =
-      value === null || value === undefined || !(value > 0)
-        ? this.texts.none
-        : this.texts.value(Math.min(value, this.count()), this.count());
-    return own ? `${own}: ${text}` : text;
+    return own ? `${own}: ${this.valueText()}` : this.valueText();
+  });
+  protected readonly valueId = `mimi-rating-${nextId++}-value`;
+  protected readonly labelledBy = computed(() => {
+    const own = this.ariaLabelledby();
+    if (!own) return null;
+    return this.readonly() ? `${own} ${this.valueId}` : own;
   });
 
   protected readonly classes = computed(() =>
@@ -306,6 +321,8 @@ export class MimiRating implements FormValueControl<number | null>, MimiFieldCon
     if (this.readonly() || this.disabled()) return;
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    // Con el puntero quieto encima, se ve lo que eligen las flechas y no la estrella del puntero.
+    this.hovered.set(null);
     this.manager.onKeydown(event);
     const item = this.manager.activeItem;
     if (item) this.select(item.value);

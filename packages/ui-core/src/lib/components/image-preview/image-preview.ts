@@ -4,6 +4,7 @@ import {
   ElementRef,
   Injector,
   type TemplateRef,
+  afterRenderEffect,
   computed,
   inject,
   input,
@@ -40,6 +41,9 @@ const TAP_TIME = { mouse: 500, touch: 300 };
 const TAP_SLOP = 24;
 /** Desde cuántos píxeles un toque ya es un arrastre. */
 const DRAG_SLOP = 6;
+
+/** El aire entre la miniatura actual y el borde de la tira, para su anillo de foco (px). */
+const STRIP_EDGE = 4;
 
 /** Un punto del visor, en píxeles. */
 interface Point {
@@ -113,9 +117,11 @@ const STRIP_THUMB =
     </ul>
 
     <ng-template #viewer>
+      <!-- tabindex -1: un clic en un hueco deja el foco aquí, y las flechas siguen funcionando. -->
       <div
         data-slot="viewer"
-        class="flex h-full min-h-0 flex-col gap-3 p-3 text-popover-foreground"
+        tabindex="-1"
+        class="flex h-full min-h-0 flex-col gap-3 p-3 text-popover-foreground outline-none"
         (keydown)="onKeydown($event)"
       >
         @if (current(); as image) {
@@ -317,10 +323,12 @@ const STRIP_THUMB =
             </button>
           </div>
 
+          <!-- Centrada con márgenes, no con justify-center: si no cabe, las primeras se alcanzan. -->
           <ul
+            #strip
             data-slot="strip"
             [attr.aria-label]="text.thumbnails"
-            class="m-0 flex list-none justify-center gap-2 overflow-x-auto p-1"
+            class="mx-auto my-0 flex max-w-full list-none gap-2 overflow-x-auto p-1"
           >
             @for (item of images(); track item.src; let i = $index) {
               <li>
@@ -417,6 +425,24 @@ export class MimiImagePreview {
   protected readonly thumbClasses = cn(THUMB, buttonFocusStyles);
   protected readonly toolClasses = cn(TOOL, buttonFocusStyles);
   protected readonly stripClasses = cn(STRIP_THUMB, buttonFocusStyles);
+
+  private readonly strip = viewChild<ElementRef<HTMLElement>>('strip');
+
+  constructor() {
+    // Si la tira no cabe, la miniatura actual queda a la vista (sin mover el foco ni la página).
+    afterRenderEffect({
+      read: () => {
+        const index = this.index();
+        const strip = this.strip()?.nativeElement;
+        const thumb = strip?.querySelectorAll('button')[index];
+        if (!strip || !thumb) return;
+        const box = strip.getBoundingClientRect();
+        const { left, right } = thumb.getBoundingClientRect();
+        if (left < box.left) strip.scrollLeft += left - box.left - STRIP_EDGE;
+        else if (right > box.right) strip.scrollLeft += right - box.right + STRIP_EDGE;
+      },
+    });
+  }
 
   protected name(image: MimiImage): string {
     return image.name ?? image.alt;
