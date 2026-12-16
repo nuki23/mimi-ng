@@ -8,7 +8,7 @@ export const IMAGE_PREVIEW_PAGE_EN: Translation<typeof IMAGE_PREVIEW_PAGE> = {
     sentence: 'Press a thumbnail: the viewer opens on that image, and ← and → move to the others.',
   },
   usage: {
-    note: 'Each image has its `alt`; `thumbnail` is optional and `name` shortens the viewer title.',
+    note: 'Each image needs its `alt`. In the viewer, double tap or pinch zooms in; dragging moves the image.',
   },
   examples: {
     advanced: [
@@ -31,8 +31,8 @@ export const IMAGE_PREVIEW_PAGE_EN: Translation<typeof IMAGE_PREVIEW_PAGE> = {
       'Each thumbnail is a button with a name (“View Sunset”); its image is decorative.',
       'The viewer is a modal dialog: focus stays inside, starts on “Close” and Escape closes it.',
       '← and → move between images; the large image has its `alt` and a status region announces “2 of 6, Mountains”.',
-      'At the ends, “Previous” and “Next” get `aria-disabled`: focus is not lost.',
-      'The thumbnail strip marks the current one with `aria-current`.',
+      'When zoomed in, the arrow keys move the image and 0 goes back to normal size; the button descriptions say so.',
+      'At the ends, “Previous” and “Next” get `aria-disabled`; the strip marks the current one with `aria-current`.',
       'On close, focus returns to the thumbnail of the image that was showing.',
     ],
   },
