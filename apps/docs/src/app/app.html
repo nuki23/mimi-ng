@@ -9,6 +9,14 @@
   >
     {{ skipText }}
   </a>
+  @if (navigation()) {
+    <div
+      role="progressbar"
+      data-slot="nav-progress"
+      class="nav-progress"
+      [attr.aria-label]="loadingText"
+    ></div>
+  }
   <app-site-header />
   <app-mobile-nav />
   <main #main id="contenido" tabindex="-1" class="outline-none">

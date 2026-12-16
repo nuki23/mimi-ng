@@ -72,7 +72,7 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
   - Con zoom, arrastrar (Pointer Events) mueve la imagen con límites; doble toque o doble clic acerca en ese punto y, otra vez, vuelve; pellizcar hace zoom alrededor de los dedos. Teclado: sin zoom, las flechas pasan de imagen; con zoom, la mueven; «0» vuelve al tamaño normal; Escape cierra. La ayuda, en `aria-describedby`, en los dos idiomas. Al pasar de imagen, girar o quitar el zoom, vuelve al centro; sin animación con movimiento reducido.
   - Criterios de hecho: pruebas que fallen antes (arrastre con límites, doble clic en un punto, teclado con y sin zoom); captura a 390 px con zoom y desplazada; sin dependencias ni rupturas.
   - v0.9.5 · M · Depende de: G5.4 · Bloquea: M.45
-- [~] M.44 Navegación lenta del sitio (reportada por el usuario, 16/12/2026: a veces el clic parece no hacer nada). Solo el sitio. Informe: `docs/auto/calidad-2026-12-16.md`.
+- [x] M.44 Navegación lenta del sitio (reportada por el usuario, 16/12/2026: a veces el clic parece no hacer nada; **hecha el 16/12/2026**). Solo el sitio. Informe: `docs/auto/calidad-2026-12-16.md`.
   - Medir en el build de producción, con la red limitada y sin limitar, cinco rutas, separando la descarga, `@defer` y el render; según lo medido, precargar rutas, una barra de progreso fina arriba y `withViewTransitions()` solo si mejora.
   - Criterios de hecho: medidas antes y después; el JS inicial no crece más de 1 kB (o se explica); pruebas de la barra; sin subir presupuestos.
   - v0.9.5 · M · Depende de: — · Bloquea: —

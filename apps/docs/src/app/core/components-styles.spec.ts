@@ -37,6 +37,17 @@ describe('hoja de las páginas de componentes (M.23)', () => {
     expect(document.head.querySelectorAll('link[data-mimi-components]').length).toBe(1);
   });
 
+  it('si ya se pidió y no ha llegado (la precarga, M.44), espera a la misma', async () => {
+    const first = run('/docs/components/button') as Promise<boolean>;
+    const second = run('/docs/components/select');
+    expect(second).not.toBe(true);
+    const links = document.head.querySelectorAll('link[data-mimi-components]');
+    expect(links.length).toBe(1);
+    links[0].dispatchEvent(new Event('load'));
+    await expect(first).resolves.toBe(true);
+    await expect(second as Promise<boolean>).resolves.toBe(true);
+  });
+
   it('la página «Estados» también la pide (tiene todos los controles)', async () => {
     const pending = run('/docs/states') as Promise<boolean>;
     const link = document.head.querySelector<HTMLLinkElement>('link[data-mimi-components]')!;

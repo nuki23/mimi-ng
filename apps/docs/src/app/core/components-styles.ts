@@ -20,26 +20,44 @@ export const COMPONENTS_STYLES_WAIT_MS = new InjectionToken<number>('COMPONENTS_
  */
 const COMPONENTS_PREFIXES = ['/docs/components', '/docs/states', '/docs/forms'];
 
+/** Las hojas pedidas que todavía no llegan. */
+const pending = new WeakMap<HTMLLinkElement, Promise<boolean>>();
+
+/**
+ * Pide la hoja si `url` la necesita, una sola vez. Devuelve `true` si ya está (o no hace falta), o
+ * la espera: la usan la guarda (abajo) y la precarga de rutas (`route-preload.ts`, M.44).
+ */
+export function requestComponentsStyles(document: Document, url: string): true | Promise<boolean> {
+  if (!COMPONENTS_PREFIXES.some((prefix) => url.startsWith(prefix))) return true;
+  const existing = document.head.querySelector<HTMLLinkElement>('link[data-mimi-components]');
+  if (existing) return pending.get(existing) ?? true;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = COMPONENTS_STYLESHEET;
+  link.dataset['mimiComponents'] = '';
+  const arrival = new Promise<boolean>((resolve) => {
+    // Si no llega (error), la página se pinta igual en vez de quedarse en blanco.
+    link.onload = link.onerror = () => {
+      pending.delete(link);
+      resolve(true);
+    };
+  });
+  pending.set(link, arrival);
+  document.head.appendChild(link);
+  return arrival;
+}
+
 /**
  * Pide `components.css` la primera vez que se entra en una página de componentes y espera a que
- * llegue (o falle) antes de pintarla: así no hay un parpadeo sin estilos. Va como
+ * llegue (o falle, o se demore) antes de pintarla: así no hay un parpadeo sin estilos. Va como
  * `canActivateChild` de /docs (app.routes.ts); el resto de /docs no la pide.
  */
 export const loadComponentsStyles: CanActivateChildFn = (_route, state) => {
-  if (!COMPONENTS_PREFIXES.some((prefix) => state.url.startsWith(prefix))) return true;
-  const document = inject(DOCUMENT);
-  const existing = document.head.querySelector<HTMLLinkElement>('link[data-mimi-components]');
-  if (existing) return true;
   const wait = inject(COMPONENTS_STYLES_WAIT_MS);
-  return new Promise<boolean>((resolve) => {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = COMPONENTS_STYLESHEET;
-    link.dataset['mimiComponents'] = '';
-    // Si no llega (error o demora), la página se pinta igual en vez de quedarse en blanco.
-    link.onload = () => resolve(true);
-    link.onerror = () => resolve(true);
-    document.head.appendChild(link);
-    setTimeout(() => resolve(true), wait);
-  });
+  const arrival = requestComponentsStyles(inject(DOCUMENT), state.url);
+  if (arrival === true) return true;
+  return Promise.race([
+    arrival,
+    new Promise<boolean>((resolve) => setTimeout(() => resolve(true), wait)),
+  ]);
 };
