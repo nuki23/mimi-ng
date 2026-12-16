@@ -45,11 +45,20 @@ En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.9.5`) y `X.Y.W` la ante
 
 ## Etiqueta y release de GitHub
 
-1. Etiqueta anotada sobre el commit de la versión, y subirla:
+1. Etiqueta anotada sobre el commit de la versión, y subirla. **El commit es el que da `git log -1 --oneline` justo después del `git pull`** (la fusión del PR de la versión): sin el `pull`, `main` sigue en la versión anterior y la etiqueta cae ahí (pasó con la `v0.9.5`).
 
    ```sh
-   git tag -a vX.Y.Z -m "X.Y.Z"
+   git switch main
+   git pull
+   git log -1 --oneline              # el SHA de la fusión de X.Y.Z
+   git tag -a vX.Y.Z -m "X.Y.Z" <ese SHA>
    git push origin vX.Y.Z
+   ```
+
+   Comprobarlo, con la versión anterior al lado: los dos SHA tienen que ser **distintos**, y el de `vX.Y.Z^{}` (el commit de una etiqueta anotada), el del paso anterior.
+
+   ```sh
+   git ls-remote --tags origin "vX.Y.Z*" "v<anterior>*"
    ```
 
 2. Release en GitHub (en el repositorio, «Releases» → «Draft a new release»):

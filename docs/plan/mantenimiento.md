@@ -76,7 +76,21 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
   - Medir en el build de producción, con la red limitada y sin limitar, cinco rutas, separando la descarga, `@defer` y el render; según lo medido, precargar rutas, una barra de progreso fina arriba y `withViewTransitions()` solo si mejora.
   - Criterios de hecho: medidas antes y después; el JS inicial no crece más de 1 kB (o se explica); pruebas de la barra; sin subir presupuestos.
   - v0.9.5 · M · Depende de: — · Bloquea: —
-- [ ] M.47 Switch en alto contraste: con los colores forzados de Windows, el navegador quita el fondo y encendido y apagado se ven casi igual (hallazgo de la revisión de la M.45, 16/12/2026; fuera de su alcance, que eran los nueve componentes de la 0.9.4). El arreglo puede ser el de Radio Group: un borde transparente que solo se ve en ese modo.
+- [x] M.48 La CLI compara el contenido del tema (decisión 1 del usuario sobre `docs/auto/calidad-2026-12-16.md`; **hecha el 15/12/2026**): si el tema del usuario está modificado, pero el de la versión nueva es igual al de su base, la actualización sigue y lo dice. Informe: `docs/auto/calidad-2-2026-12-16.md`.
+  - Criterios de hecho: con el paquete real, tema modificado y sin cambios en la versión nueva, sigue; tema modificado y con cambios, se detiene como antes.
+  - v0.9.6 · S · Depende de: — · Bloquea: —
+- [~] M.49 Decisiones del usuario sobre la revisión de accesibilidad (decisiones 2, 3, 4, 5, 6 y 10 de `docs/auto/calidad-2026-12-16.md`): Rating `sm` con área de 24 × 24 px; Image Preview con el anillo de foco dentro de los botones y la miniatura actual distinguible (≥ 3:1 en claro y oscuro, con tokens existentes), la barra en dos filas cuando no cabe y el foco a quien lo abrió al cerrar; Sidebar con nombre fijo en el botón de plegar y `aria-expanded`.
+  - Criterios de hecho: cada cambio, con una prueba que falle antes; la spec y las páginas, al día.
+  - v0.9.6 · M · Depende de: M.45 · Bloquea: —
+- [~] M.50 El sitio en el teléfono (pedido del usuario, con capturas): el buscador es una hoja desde abajo como la de Time Picker (rayita, hasta ~90 % del alto, la lista llena el resto y se ajusta al teclado) y el menú lateral es el Sheet de Mimi desde la izquierda. En escritorio no cambia nada.
+  - Criterios de hecho: a 390 px, la hoja del buscador no toca los bordes y su lista llena el alto, también con el teclado simulado; el menú es un Sheet con `role="dialog"`, su foco y su cierre; capturas en claro y oscuro, con y sin teclado.
+  - v0.9.6 · M · Depende de: — · Bloquea: —
+- [~] M.51 Nombres fijos en los trabajos de la CI (pedido del usuario): GitHub no evalúa el `name` de un trabajo que se omite y enseñaba la expresión.
+  - Criterios de hecho: «Formato y build», «Pruebas» y «Playwright (<navegador>)», sin cambiar cuándo corre cada uno; si cambia el nombre del check obligatorio de `main`, se avisa al usuario.
+  - v0.9.6 · S · Depende de: — · Bloquea: —
+- [ ] M.52 Image Preview, **después de la 1.0** (decisión 7 del usuario): mover la imagen con zoom sin arrastrar ni teclado (WCAG 2.5.7; por ejemplo, botones) y anunciar el giro, que necesita un texto opcional nuevo en `MIMI_IMAGE_PREVIEW_TEXT`.
+  - v1.x · S · Depende de: — · Bloquea: —
+- [~] M.47 Switch en alto contraste: con los colores forzados de Windows, el navegador quita el fondo y encendido y apagado se ven casi igual (hallazgo de la revisión de la M.45, 16/12/2026; fuera de su alcance, que eran los nueve componentes de la 0.9.4). El arreglo puede ser el de Radio Group: un borde transparente que solo se ve en ese modo.
   - Criterios de hecho: un caso nuevo en `apps/docs/e2e/forced-colors.spec.ts` que falle antes; el aspecto normal no cambia. Conviene revisar ahí mismo los demás componentes que marcan su estado solo con el fondo.
   - v0.9.x · S · Depende de: — · Bloquea: —
 - [x] M.45 Revisión de accesibilidad de los nueve componentes de la 0.9.4 (pedida por el usuario, 16/12/2026; **hecha el 16/12/2026**), con el subagente `accesibilidad`. Informe: `docs/auto/calidad-2026-12-16.md`.
