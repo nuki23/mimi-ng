@@ -2,7 +2,7 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
-## 0.9.5 (16/12/2026): Image Preview se mueve con zoom, y mejoras de accesibilidad
+## 0.9.5 (15/12/2026): Image Preview se mueve con zoom, y mejoras de accesibilidad
 
 Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.
 
