@@ -29,6 +29,20 @@ test('Radio Group: el punto de la opción elegida se ve', async ({ page }) => {
   expect(await marked(radio.locator('[data-slot="dot"]'))).toBe(true);
 });
 
+test('Switch: se ven la pista y el pulgar, y el pulgar cambia de lado (M.47)', async ({ page }) => {
+  await openDoc(page, '/docs/components/switch');
+  const control = page.locator('[data-slot="example"] [role="switch"]:enabled').first();
+  const thumb = control.locator('span');
+  const side = async () => (await thumb.boundingBox())!.x - (await control.boundingBox())!.x;
+  if ((await control.getAttribute('aria-checked')) === 'true') await control.click();
+  await expect(control).toHaveAttribute('aria-checked', 'false');
+  expect(await marked(control)).toBe(true);
+  expect(await marked(thumb)).toBe(true);
+  await expect.poll(side).toBeCloseTo(2, 0);
+  await control.click();
+  await expect.poll(side).toBeCloseTo(18, 0);
+});
+
 test('Time Picker: la hora elegida se distingue de las demás', async ({ page }) => {
   await openDoc(page, '/docs/components/time-picker');
   await page.locator('[data-slot="example"] mimi-time-picker button').first().click();

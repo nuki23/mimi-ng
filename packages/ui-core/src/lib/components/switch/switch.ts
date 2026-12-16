@@ -122,9 +122,11 @@ export class MimiSwitch implements FormCheckboxControl, MimiFieldControl {
     ),
   );
 
-  // Pista: 36×20 (--mimi-switch-width/-height), 2px de padding. Encendida: primary con su sombra.
+  // Pista: 36×20 (--mimi-switch-width/-height), 2px hasta el pulgar (borde y padding). Encendida:
+  // primary con su sombra. Los bordes transparentes de la pista y del pulgar solo se ven en alto
+  // contraste, donde el navegador quita los fondos.
   protected readonly trackClasses = cn(
-    'peer group relative mimi-touch inline-flex h-[var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))] w-[var(--mimi-switch-w,var(--mimi-switch-width,2.25rem))] shrink-0 items-center rounded-full bg-[color:var(--mimi-switch-track-off,var(--mimi-switch-off))] p-0.5',
+    'peer group relative mimi-touch inline-flex h-[var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))] w-[var(--mimi-switch-w,var(--mimi-switch-width,2.25rem))] shrink-0 items-center rounded-full border-[length:var(--mimi-border-width,1px)] border-transparent bg-[color:var(--mimi-switch-track-off,var(--mimi-switch-off))] p-[calc(0.125rem_-_var(--mimi-border-width,1px))]',
     // Clic: se hunde poco y le crece el halo, como Button (utils/field-styles, profundidad B).
     'mimi-transition',
     choicePressStyles,
@@ -141,7 +143,7 @@ export class MimiSwitch implements FormCheckboxControl, MimiFieldControl {
 
   // Pulgar: alto de la pista menos el padding (16px); al encender se desplaza ancho − alto (16px).
   protected readonly thumbClasses = cn(
-    'pointer-events-none block size-[calc(var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))_-_0.25rem)] rounded-full bg-[color:var(--mimi-switch-thumb,var(--mimi-background))] shadow-thumb mimi-transition',
+    'pointer-events-none block size-[calc(var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))_-_0.25rem)] rounded-full border-[length:var(--mimi-border-width,1px)] border-transparent bg-[color:var(--mimi-switch-thumb,var(--mimi-background))] shadow-thumb mimi-transition',
     'group-data-[state=checked]:translate-x-[calc(var(--mimi-switch-w,var(--mimi-switch-width,2.25rem))_-_var(--mimi-switch-h,var(--mimi-switch-height,1.25rem)))] group-data-[state=checked]:bg-primary-foreground',
     'group-disabled:shadow-none',
   );

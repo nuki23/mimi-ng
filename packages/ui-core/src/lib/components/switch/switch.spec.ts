@@ -73,7 +73,10 @@ describe('MimiSwitch', () => {
     for (const cls of [
       'h-[var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))]',
       'w-[var(--mimi-switch-w,var(--mimi-switch-width,2.25rem))]',
-      'p-0.5',
+      // 2 px hasta el pulgar: el borde (solo se ve en alto contraste) y el resto, de padding.
+      'border-[length:var(--mimi-border-width,1px)]',
+      'border-transparent',
+      'p-[calc(0.125rem_-_var(--mimi-border-width,1px))]',
       'rounded-full',
       'bg-[color:var(--mimi-switch-track-off,var(--mimi-switch-off))]',
     ]) {
