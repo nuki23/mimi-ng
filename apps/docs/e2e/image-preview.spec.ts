@@ -189,6 +189,14 @@ test('← y → pasan de imagen, Tab no sale del visor y Escape devuelve el foco
 
 /** El rectángulo de la imagen (con el zoom) y el de su marco, ya quietos. */
 async function boxes(page: Page) {
+  // Dos fotogramas: el cambio se pinta en el siguiente a la tecla y ahí empieza la animación. Sin
+  // esperarlos, con la máquina cargada se medía la imagen todavía sin mover (CI del 16/12/2026).
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
   await expect
     .poll(() =>
       page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length),
