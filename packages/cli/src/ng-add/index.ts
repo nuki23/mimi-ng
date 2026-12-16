@@ -8,7 +8,7 @@ export interface NgAddOptions extends Omit<InitOptions, 'icons'> {
 
 /**
  * Antes de instalar el paquete, `ng add` no conoce este esquema y pasa `--icons=false` y
- * `--icons=true` como texto (tarea 0.1.1-1). Se convierten aquí, porque init vuelve a validar
+ * `--icons=true` como texto. Se convierten aquí, porque init vuelve a validar
  * con su esquema booleano.
  */
 export function parseIcons(icons: boolean | string | undefined): boolean | undefined {

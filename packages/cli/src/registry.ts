@@ -1,14 +1,14 @@
 import registryJson from './registry.json';
 
 /**
- * Un ítem del registro: un componente, un util, el tema o un Block (una pantalla entera, B.1).
+ * Un ítem del registro: un componente, un util, el tema o un Block (una pantalla entera).
  * Un Block se copia a `aliases.blocks` de mimi.json (no a la carpeta de componentes) y sus
  * `registryDependencies` son los componentes que usa; ningún ítem depende de un Block.
  */
 export interface RegistryItem {
   type: 'component' | 'util' | 'theme' | 'block';
   /**
-   * Solo en los Blocks (B.11): `page`, una pantalla entera que `ng g mimi` genera como página del
+   * Solo en los Blocks: `page`, una pantalla entera que `ng g mimi` genera como página del
    * usuario en `aliases.pages` (`src/app/pages/login/login.ts`, `LoginPage`, con su archivo de
    * rutas); `section`, una parte de una página que se copia tal cual a `aliases.blocks`.
    */
@@ -44,7 +44,7 @@ export interface Registry {
 
 export const registry = registryJson as unknown as Registry;
 
-/** ¿El ítem es un Block que se genera como página (B.11)? */
+/** ¿El ítem es un Block que se genera como página? */
 export const isPageBlock = (name: string, reg: Registry = registry) =>
   reg.items[name]?.type === 'block' && reg.items[name].kind === 'page';
 

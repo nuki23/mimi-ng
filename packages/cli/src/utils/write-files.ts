@@ -24,12 +24,12 @@ import {
 } from './pages';
 import { defaultBlocksDir } from './project';
 
-/** Las páginas de esta ejecución, por su nombre del registro (B.11). */
+/** Las páginas de esta ejecución, por su nombre del registro. */
 export type Pages = Record<string, PageTarget>;
 
 /**
  * Los archivos de un ítem: los del registro o, si se genera como página, sus claves
- * `pages/<ítem>/…` (B.11-f).
+ * `pages/<ítem>/…`.
  */
 export const itemFiles = (item: string, pages: Pages = {}) =>
   pages[item] ? pageKeys(item, registry.items[item].files) : registry.items[item].files;
@@ -84,7 +84,7 @@ export function transactionMessage(
   const label = (item: string) => (item === 'theme' ? 'el tema' : item);
   const modified = [...new Set(conflicts.map((c) => (c.files.length ? c.item : c.dependency!)))];
   // `ng g mimi` solo acepta componentes y Blocks: si lo modificado es el tema o una utilidad, la
-  // salida es el mismo comando con --overwrite, que también los reemplaza (puerta, H1).
+  // salida es el mismo comando con --overwrite, que también los reemplaza.
   const overwrite = modified.every((item) => registry.items[item]?.type === 'component')
     ? `ng g mimi ${modified.join(' ')} --overwrite`
     : `${command} --overwrite`;
@@ -123,7 +123,7 @@ export interface BlockedItem {
   /** El ítem bloqueado del que depende. */
   dependency?: string;
   /**
-   * M.8: un ítem que no estaba y que solo pedía `neededBy` (lo que pidió el usuario), que quedó
+   * Un ítem que no estaba y que solo pedía `neededBy` (lo que pidió el usuario), que quedó
    * bloqueado: no se agrega, para no dejar copiadas a medias las piezas de algo que no se escribe.
    */
   neededBy?: string;
@@ -188,7 +188,7 @@ export function targetPathOf(
  * Copia original en .mimi/base, con la misma estructura (`.mimi/base/button/button.ts`). Los
  * Blocks conservan `blocks/` (`.mimi/base/blocks/login-01/login-01.ts`), y esa es también su
  * clave en el manifiesto. Las páginas van por su nombre del registro, no por el de su carpeta
- * (`.mimi/base/pages/login-01/login-01.ts`, B.11-f).
+ * (`.mimi/base/pages/login-01/login-01.ts`).
  */
 export function basePathOf(file: string): string {
   return `${BASE_DIR}/${projectPathOf(file)}`;
@@ -232,7 +232,7 @@ type FileState = 'new' | 'same' | 'formatted' | 'old' | 'modifiedOld' | 'modifie
  *   sobre esta versión se conservan (`skipped`).
  *
  * Con `overwrite`, todo se reemplaza y nada se bloquea, también un archivo igual a su base de la
- * misma versión (`formatted`; M.11). Los ítems `implicit` (el tema y lo que
+ * misma versión (`formatted`). Los ítems `implicit` (el tema y lo que
  * copia init, que `ng g mimi` revisa aunque no se pidan) solo se escriben si hay que
  * actualizarlos: un cambio del usuario sobre la versión actual se respeta en silencio, también
  * con `overwrite`, y no bloquean a otros ítems.
@@ -247,19 +247,19 @@ export function writeTemplates(options: {
   componentsDir: string;
   /** Carpeta de los Blocks (solo hace falta si se copia alguno). */
   blocksDir?: string;
-  /** Los Blocks que se generan como páginas, con su carpeta y su nombre (B.11). */
+  /** Los Blocks que se generan como páginas, con su carpeta y su nombre. */
   pages?: Pages;
   overwrite: boolean;
   version: string;
   report: FileReport;
   /**
-   * Lo que pidió el usuario (M.8, todo o nada también al agregar). Si todos los que piden un ítem
+   * Lo que pidió el usuario (todo o nada también al agregar). Si todos los que piden un ítem
    * que no estaba en el proyecto quedan bloqueados, ese ítem tampoco se agrega. Sin `roots`, cada
    * ítem se decide solo (init, y las pruebas que lo llaman directo).
    */
   roots?: readonly string[];
   /**
-   * Actualización transaccional (decidido por el usuario el 02/12/2026): si un ítem bloqueado se
+   * Actualización transaccional: si un ítem bloqueado se
    * quedaría en su versión mientras algo que usa se actualiza (piezas de versiones que no
    * encajan), no escribe nada y lanza el plan con las salidas. Sin él (init, y `--partial`),
    * aplica lo posible, como hasta la 0.8.0.
@@ -291,7 +291,7 @@ export function writeTemplates(options: {
 
   // 2. Decide por ítem y escribe.
   const write: Rule = (tree) => {
-    // Las páginas: su código sale del Block, con el nombre que eligió el usuario (B.11).
+    // Las páginas: su código sale del Block, con el nombre que eligió el usuario.
     for (const [item, target] of Object.entries(pages)) {
       for (const file of pageSourceFiles(registry.items[item].files)) {
         const source = contents.get(file);
@@ -379,13 +379,13 @@ export function writeTemplates(options: {
           });
         }
       }
-      // M.8: lo que no estaba y solo pide algo bloqueado no se agrega (un Block bloqueado no deja
+      // Lo que no estaba y solo pide algo bloqueado no se agrega (un Block bloqueado no deja
       // sus componentes, sus utilidades ni sus paquetes copiados a medias). Lo que ya estaba se
       // sigue actualizando: es del proyecto, no solo del Block.
       const roots = options.roots ?? [];
       // Lo que sí se escribe: las raíces no bloqueadas y lo que ya estaba y no está bloqueado (se
       // actualiza). Todo lo que necesite alguno de ellos se agrega, aunque también lo pida algo
-      // bloqueado (revisor, H1: Data Table actualizado necesita Sheet, nuevo en la 0.9.0).
+      // bloqueado (Data Table actualizado necesita Sheet, nuevo en la 0.9.0).
       const kept = [
         ...roots.filter((root) => !blocked.has(root)),
         ...items.filter((item) => !blocked.has(item) && installedItem(item)),
@@ -410,16 +410,16 @@ export function writeTemplates(options: {
       const typeOf = (item: string) => registry.items[item]?.type;
       const conflicts: TransactionConflict[] = [];
       for (const b of blocked.values()) {
-        // Un Block es una pantalla del usuario: modificarlo es lo normal (B.1-b) y sus
+        // Un Block es una pantalla del usuario: modificarlo es lo normal y sus
         // componentes se actualizan igual, con su aviso. Lo que no se agrega, no queda viejo.
         if (!b.installed || b.neededBy || typeOf(b.item) === 'block') continue;
-        // Bloqueado por una dependencia pero ya al día: no se queda viejo (puerta, H5).
+        // Bloqueado por una dependencia pero ya al día: no se queda viejo.
         if (states.get(b.item)!.every((s) => s.state === 'same' || s.state === 'formatted')) {
           continue;
         }
         const uses =
           typeOf(b.item) === 'theme'
-            ? // Con el tema viejo, tampoco un componente nuevo (sus tokens no existirían; H2).
+            ? // Con el tema viejo, tampoco un componente nuevo (sus tokens no existirían).
               items.filter(
                 (i) =>
                   typeOf(i) === 'component' &&
@@ -435,7 +435,7 @@ export function writeTemplates(options: {
         if (uses.length > 0) conflicts.push({ ...b, uses });
       }
       // Un componente que modificaste y no pediste también se queda viejo si el tema cambia
-      // debajo de él (puerta, H2): se mira con el manifiesto y su base, sin la plantilla.
+      // debajo de él: se mira con el manifiesto y su base, sin la plantilla.
       if (items.includes('theme') && willChange('theme')) {
         for (const name of options.transactional.installed ?? []) {
           if (items.includes(name) || typeOf(name) !== 'component') continue;
@@ -481,7 +481,7 @@ export function writeTemplates(options: {
     };
 
     // En el informe, primero lo bloqueado por un cambio o una dependencia y, al final, lo que no
-    // se agregó porque solo lo pedía algo bloqueado (M.8): el aviso principal va primero.
+    // se agregó porque solo lo pedía algo bloqueado: el aviso principal va primero.
     const held = [...blocked.values()].filter((b) => b.neededBy);
     for (const item of items) {
       if (blocked.has(item)) {
@@ -502,7 +502,7 @@ export function writeTemplates(options: {
             writeBase(file, content);
             break;
           case 'formatted':
-            // Con --overwrite se reemplaza siempre, también con la misma versión (M.11): sin él,
+            // Con --overwrite se reemplaza siempre, también con la misma versión: sin él,
             // un archivo distinto de la plantilla con la misma versión no se podía reponer.
             if (options.overwrite && !implicit.has(item)) {
               tree.overwrite(target, content);
@@ -580,7 +580,7 @@ export function blockedMessages(
     const type = registry.items[item]?.type;
     const dir = projectPathOf(files[0]).split('/').slice(0, -1).join('/');
     if (type === 'block') {
-      // Lo normal es editar un Block (es una pantalla del usuario): el aviso no alarma (B.1-b).
+      // Lo normal es editar un Block (es una pantalla del usuario): el aviso no alarma.
       return (
         `${item} no se actualizó a ${version}: es tu pantalla y la modificaste ` +
         `(${files.map(path).join(', ')}), así que no se tocó ninguno de sus archivos. Es lo ` +
@@ -607,7 +607,7 @@ export function blockedMessages(
 /**
  * Una copia vieja que se queda (bloqueada por un cambio propio o por una dependencia bloqueada)
  * junto a una utilidad o el tema que sí se actualizaron en esta ejecución: si la copia usa algo
- * que cambió, deja de compilar (escenario 4 del `.tgz`, R.P7: un Button de la 0.6.0 modificado y
+ * que cambió, deja de compilar (por ejemplo, un Button de la 0.6.0 modificado y
  * `utils/size` nuevo). No se bloquea la utilidad (la usan los demás): se avisa, con el componente,
  * lo que cambió y las dos salidas. `itemOf` dice a qué ítem pertenece cada archivo actualizado.
  */

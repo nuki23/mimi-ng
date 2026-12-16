@@ -108,7 +108,7 @@ Detalle: [docs/plan/mantenimiento.md](plan/mantenimiento.md), solo las abiertas.
 - [x] M.44 Navegación lenta del sitio: medir, precargar y avisar que carga (reportada por el usuario; hecha el 16/12/2026 en `auto/calidad-2026-12-16`) · v0.9.5 · M · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [ ] M.47 Switch en alto contraste (colores forzados): no se ve si está encendido (hallazgo de la revisión de la M.45, 16/12/2026) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.45 Revisión de accesibilidad de los nueve componentes de la 0.9.4 y sus arreglos (pedida por el usuario; hecha el 16/12/2026 en `auto/calidad-2026-12-16`, con decisiones del usuario pendientes en el informe) · v0.9.5 · M · depende: M.43 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
-- [~] M.46 Sin referencias a tareas internas en el código de la CLI que va en el paquete (pedida por el usuario, 16/12/2026) · v0.9.5 · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
+- [x] M.46 Sin referencias a tareas internas en el código de la CLI que va en el paquete (pedida por el usuario; hecha el 16/12/2026 en `auto/calidad-2026-12-16`) · v0.9.5 · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.36 Command: `aria-current` en el ítem actual y una salida `escape` con el campo vacío (decisiones 5 y 6 (b) del usuario, 09/12/2026; sin rupturas; hecha el 09/12/2026) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 
 ## Diseño

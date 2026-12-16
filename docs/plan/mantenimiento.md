@@ -82,6 +82,6 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
 - [x] M.45 Revisión de accesibilidad de los nueve componentes de la 0.9.4 (pedida por el usuario, 16/12/2026; **hecha el 16/12/2026**), con el subagente `accesibilidad`. Informe: `docs/auto/calidad-2026-12-16.md`.
   - Criterios de hecho: cada hallazgo aceptado, con una prueba que falle antes; los no aceptados, en el informe con el porqué; las decisiones de diseño o de API, en «Para que decidas».
   - v0.9.5 · M · Depende de: M.43 · Bloquea: —
-- [~] M.46 Sin referencias a tareas internas en los comentarios del código de la CLI que va en el paquete (pedida por el usuario, 16/12/2026; alerta de la preparación de la 0.9.4). Informe: `docs/auto/calidad-2026-12-16.md`.
+- [x] M.46 Sin referencias a tareas internas en los comentarios del código de la CLI que va en el paquete (pedida por el usuario, 16/12/2026; **hecha el 16/12/2026**; alerta de la preparación de la 0.9.4). Informe: `docs/auto/calidad-2026-12-16.md`.
   - Criterios de hecho: ninguna en el `.tgz`; una prueba que lo vigile.
   - v0.9.5 · S · Depende de: — · Bloquea: —

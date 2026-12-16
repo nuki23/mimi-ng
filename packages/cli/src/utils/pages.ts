@@ -1,12 +1,12 @@
 /**
- * Blocks de tipo página (B.11): `ng g mimi login-01` no copia el Block tal cual (`Login01`,
+ * Blocks de tipo página: `ng g mimi login-01` no copia el Block tal cual (`Login01`,
  * `mimi-login-01`), sino que genera una página del usuario en `aliases.pages`
  * (`src/app/pages/login/login.ts`, clase `LoginPage`) con su archivo de rutas.
  *
  * Solo funciones de texto, sin schematics: lo usa también el sitio para mostrar el código como
  * lo genera la CLI.
  *
- * **Seguimiento por el nombre del registro (B.11-f):** los archivos de una página se identifican
+ * **Seguimiento por el nombre del registro:** los archivos de una página se identifican
  * con claves `pages/<ítem>/…` (`pages/login-01/login-01.ts`), que son también las de sus bases
  * (`.mimi/base/pages/login-01/`) y las del manifiesto. La carpeta y el nombre que eligió el
  * usuario solo deciden dónde se escriben y cómo se llaman.
