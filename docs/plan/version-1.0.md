@@ -245,6 +245,18 @@ La hizo el usuario (`docs/proceso/release.md`). Datos del usuario, anotados el 1
 - Despliegue: Cloudflare Workers Builds al fusionar el PR #40 en `main` (dato del usuario).
 - Escenarios: los de `docs/auto/release-0.9.3-2026-12-13.md` con el `.tgz` real y npm (proyecto nuevo con select, dropdown-menu, command, input y badge; actualización desde la 0.9.2 de npm sin modificar, con el tema; con `select.ts` modificado, que bloquea sin cambiar nada; un campo con fondo propio, igual que en la 0.9.2). **Sin comprobar:** pnpm, yarn, y `--overwrite` y `--partial` con `select.ts` modificado.
 
+## Publicación de la 0.9.4 (registro)
+
+La hizo el usuario (`docs/proceso/release.md`). Datos del usuario, anotados el 16/12/2026; los de npm y de git, comprobados también por Claude ese día:
+
+- `@mimi-ng/cli@0.9.4` publicada en npm el `2026-12-16T00:11:25.027Z` (UTC; las 19:11 del 15/12/2026 en Colombia, UTC−5), según `npm view @mimi-ng/cli time --prefer-online`.
+- `dist-tags`: `{ latest: '0.9.4' }` (`npm view @mimi-ng/cli dist-tags --prefer-online`).
+- Paquete publicado: 219 archivos, 1 599 034 bytes sin empaquetar, shasum `a683ea47bff1a6a2e66d0adbce17457fab3a5f4a` (`npm view @mimi-ng/cli@0.9.4 dist`). Los mismos 219 archivos que el `pnpm pack` de la preparación; el shasum no se compara (`npm publish` vuelve a empaquetar).
+- Etiqueta `v0.9.4` sobre `4c8924b` (`Merge pull request #43 from nuki23/auto/componentes-b-2026-12-15`, la fusión de la tanda B en `main`), según `git rev-list -n 1 v0.9.4`. Es una etiqueta ligera (`git cat-file -t v0.9.4` da `commit`), no anotada como dice `release.md`; apunta al commit correcto y no hace falta cambiarla.
+- Release de GitHub «v0.9.4», creada desde la etiqueta (dato del usuario).
+- Despliegue: Cloudflare Workers Builds al fusionar el PR #43 en `main` (automático; su resultado, sin dato).
+- Escenarios: los de `docs/auto/componentes-b-2026-12-15.md`, sección 9, con el `.tgz` real y npm (proyecto nuevo con los nueve componentes; actualización desde la 0.9.3 de npm con el tema sin modificar y modificado, que avisa sin cambiar nada, y `--partial`). **Sin comprobar:** pnpm y yarn con el `.tgz`, y `--overwrite` con el tema modificado.
+
 ## Antes de la 1.0: revisión final del usuario
 
 (Hasta el 02/12/2026, «0.9.9: revisión final del usuario». Con D2, la 0.9.9 es una 0.9.x más, y esta revisión va en la última 0.9.x antes de la 1.0, cuando el usuario fije la fecha.)
