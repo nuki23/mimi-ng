@@ -234,6 +234,14 @@ describe('MimiRadioGroup (G5.11)', () => {
     expect(host.value()).toBe(null);
   });
 
+  it('una opción deshabilitada no se enfoca ni con el clic: sin tabindex (M.45)', async () => {
+    const { item, update, host } = await setup();
+    expect(item(2).hasAttribute('tabindex')).toBe(false);
+    expect(item(1).getAttribute('tabindex')).toBe('-1');
+    await update(() => host.off.set(true));
+    expect([0, 1, 2, 3].some((i) => item(i).hasAttribute('tabindex'))).toBe(false);
+  });
+
   it('grupo deshabilitado: todas deshabilitadas, sin parada de Tab y las flechas no hacen nada', async () => {
     const { fixture, group, items, item, update, host } = await setup();
     await update(() => host.off.set(true));

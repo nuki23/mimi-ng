@@ -74,6 +74,10 @@ const ALLOWED: Record<string, { count: number; why: string }> = {
     count: 2,
     why: 'Panel y contenedor del cdk: reciben el foco al abrir (autoFocus) para que el lector lea el título.',
   },
+  'components/image-preview/image-preview.ts': {
+    count: 1,
+    why: 'El visor (tabindex -1): recibe el foco solo al hacer clic en un hueco, para que sus flechas sigan funcionando, como el contenedor de Dialog. Con Tab, el foco va a sus botones, con su anillo.',
+  },
   'components/input-mask/input-mask.ts': {
     count: 1,
     why: 'Input de dentro: el anillo lo pinta la caja con focus-within.',

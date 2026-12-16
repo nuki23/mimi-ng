@@ -32,7 +32,7 @@ function atLeast41(version: string): boolean {
 
 /**
  * Con `source(none)`, Tailwind solo escanea lo que dice un `@source`: la carpeta de los Blocks
- * (G1) y la de las páginas (B.11) necesitan el suyo, como la de componentes. Devuelve el CSS con
+ * y la de las páginas necesitan el suyo, como la de componentes. Devuelve el CSS con
  * la línea agregada (después del último `@source` de `afterDirs` que esté, o del tema), o `null`
  * si no hace falta: sin `source(none)`, o si ya está (comillas simples o dobles).
  */

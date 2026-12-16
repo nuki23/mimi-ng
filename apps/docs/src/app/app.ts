@@ -1,8 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   DOCUMENT,
   type ElementRef,
+  Injector,
   inject,
   signal,
   viewChild,
@@ -34,9 +36,24 @@ export class App {
     isPreview(inject(DOCUMENT).defaultView?.location.pathname ?? ''),
   );
 
+  protected readonly loadingText = injectShellText().loading;
+  /** La navegación en curso: la barra de carga (M.44; el retraso y el movimiento, en app.css). */
+  protected readonly navigation = inject(Router).currentNavigation;
+
   constructor() {
+    const injector = inject(Injector);
+    const destroyRef = inject(DestroyRef);
+    let preload = true;
     inject(Router).events.subscribe((event) => {
-      if (event instanceof NavigationEnd) this.preview.set(isPreview(event.urlAfterRedirects));
+      if (!(event instanceof NavigationEnd)) return;
+      this.preview.set(isPreview(event.urlAfterRedirects));
+      if (!preload || this.preview()) return;
+      // Con la primera página ya pintada, la precarga de las demás (M.44), en su propio archivo.
+      preload = false;
+      setTimeout(
+        () => void import('./core/route-preload').then((m) => m.preloadSite(injector, destroyRef)),
+        500,
+      );
     });
   }
 
@@ -45,7 +62,8 @@ export class App {
     event.preventDefault();
     const main = this.main()?.nativeElement;
     if (!main) return;
-    main.focus();
+    // En la documentación, al contenido y no al menú lateral, que también está en <main> (M.37).
+    (main.querySelector<HTMLElement>('[data-page-content]') ?? main).focus();
     main.scrollIntoView();
   }
 }

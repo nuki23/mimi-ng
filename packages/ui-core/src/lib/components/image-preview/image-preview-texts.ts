@@ -12,6 +12,10 @@ export interface MimiImagePreviewText {
   next: string;
   zoomIn: string;
   zoomOut: string;
+  /** La ayuda del teclado, en la descripción de los botones del zoom. */
+  zoomHelp?: string;
+  /** Lo que se anuncia al cambiar el zoom: «150 %». */
+  zoomLevel?: (percent: number) => string;
   rotate: string;
   download: string;
   close: string;
@@ -28,6 +32,8 @@ export const MIMI_IMAGE_PREVIEW_TEXT_EN: MimiImagePreviewText = {
   next: 'Next image',
   zoomIn: 'Zoom in',
   zoomOut: 'Zoom out',
+  zoomHelp: 'When zoomed in, the arrow keys move the image and 0 goes back to normal size.',
+  zoomLevel: (percent) => `${percent}%`,
   rotate: 'Rotate',
   download: 'Download',
   close: 'Close',
@@ -43,6 +49,8 @@ export const MIMI_IMAGE_PREVIEW_TEXT_ES: MimiImagePreviewText = {
   next: 'Imagen siguiente',
   zoomIn: 'Acercar',
   zoomOut: 'Alejar',
+  zoomHelp: 'Con zoom, las flechas mueven la imagen y 0 vuelve al tamaño normal.',
+  zoomLevel: (percent) => `${percent} %`,
   rotate: 'Girar',
   download: 'Descargar',
   close: 'Cerrar',

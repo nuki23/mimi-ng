@@ -1,0 +1,33 @@
+/*
+ * Barra de carga de la navegación (M.44): 2 px arriba, con el color de la marca. Aparece a los
+ * 150 ms, para no parpadear cuando la página ya está precargada. El tramo cruza con `mimi-indet`,
+ * como Progress; con movimiento reducido, la barra entera y quieta.
+ */
+.nav-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  animation: nav-progress-in 0.15s 0.15s both;
+}
+.nav-progress::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: var(--mimi-primary);
+  animation: mimi-indet 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes nav-progress-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress::before {
+    width: 100%;
+    animation: none;
+  }
+}

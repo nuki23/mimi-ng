@@ -4,6 +4,7 @@ import {
   ElementRef,
   Injector,
   type TemplateRef,
+  afterRenderEffect,
   computed,
   inject,
   input,
@@ -31,6 +32,37 @@ export interface MimiImage {
 const ZOOM_MIN = 1;
 const ZOOM_MAX = 3;
 const ZOOM_STEP = 0.5;
+/** El zoom del doble toque y del doble clic. */
+const ZOOM_TAP = 2;
+/** Cuánto mueve cada flecha la imagen con zoom, en píxeles. */
+const PAN_STEP = 60;
+/** Dos toques son un doble toque si van seguidos (ms) y cerca (px). */
+const TAP_TIME = { mouse: 500, touch: 300 };
+const TAP_SLOP = 24;
+/** Desde cuántos píxeles un toque ya es un arrastre. */
+const DRAG_SLOP = 6;
+
+/** El aire entre la miniatura actual y el borde de la tira, para su anillo de foco (px). */
+const STRIP_EDGE = 4;
+
+/** Un punto del visor, en píxeles. */
+interface Point {
+  x: number;
+  y: number;
+}
+
+const CENTER: Point = { x: 0, y: 0 };
+/** Cada flecha enseña lo que hay de ese lado: la imagen va al contrario (también en RTL). */
+const PAN_KEYS: Partial<Record<string, Point>> = {
+  ArrowRight: { x: -PAN_STEP, y: 0 },
+  ArrowLeft: { x: PAN_STEP, y: 0 },
+  ArrowDown: { x: 0, y: -PAN_STEP },
+  ArrowUp: { x: 0, y: PAN_STEP },
+};
+
+const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+
+let nextId = 0;
 
 const THUMB =
   'group/thumb relative block aspect-[4/3] cursor-zoom-in overflow-hidden rounded-[var(--mimi-image-preview-radius,var(--mimi-radius-md))] border-0 bg-muted p-0 mimi-transition active:scale-(--mimi-press-scale)';
@@ -53,6 +85,10 @@ const STRIP_THUMB =
  * miniaturas. Lo demás es de Dialog: Escape cierra, el foco queda atrapado, el fondo se
  * oscurece con desenfoque y las animaciones son las suyas. Al cerrar, el foco vuelve a la
  * miniatura de la imagen que se estaba viendo.
+ *
+ * Zoom: los botones, doble toque o doble clic (acerca en ese punto; otra vez, vuelve) o pellizcar.
+ * Con zoom, la imagen se arrastra y las flechas la mueven, sin pasarse de sus bordes; «0» vuelve
+ * al tamaño normal.
  */
 @Component({
   selector: 'mimi-image-preview',
@@ -81,9 +117,11 @@ const STRIP_THUMB =
     </ul>
 
     <ng-template #viewer>
+      <!-- tabindex -1: un clic en un hueco deja el foco aquí, y las flechas siguen funcionando. -->
       <div
         data-slot="viewer"
-        class="flex h-full min-h-0 flex-col gap-3 p-3 text-popover-foreground"
+        tabindex="-1"
+        class="flex h-full min-h-0 flex-col gap-3 p-3 text-popover-foreground outline-none"
         (keydown)="onKeydown($event)"
       >
         @if (current(); as image) {
@@ -106,6 +144,7 @@ const STRIP_THUMB =
                 data-slot="zoom-out"
                 [class]="toolClasses"
                 [attr.aria-label]="text.zoomOut"
+                [attr.aria-describedby]="text.zoomHelp ? helpId : null"
                 [attr.aria-disabled]="zoom() <= zoomMin || null"
                 (click)="zoomBy(-1)"
               >
@@ -128,6 +167,7 @@ const STRIP_THUMB =
                 data-slot="zoom-in"
                 [class]="toolClasses"
                 [attr.aria-label]="text.zoomIn"
+                [attr.aria-describedby]="text.zoomHelp ? helpId : null"
                 [attr.aria-disabled]="zoom() >= zoomMax || null"
                 (click)="zoomBy(1)"
               >
@@ -235,13 +275,29 @@ const STRIP_THUMB =
                 <path d="m15 18-6-6 6-6" />
               </svg>
             </button>
-            <div class="flex size-full min-w-0 items-center justify-center overflow-hidden">
+            <!-- touch-none: pellizcar y arrastrar son del visor, no del navegador. Sin el mousedown
+                 por defecto, el clic no se lleva el foco y las flechas siguen llegando al visor. -->
+            <div
+              #frame
+              data-slot="frame"
+              [attr.data-zoomed]="zoom() > zoomMin ? '' : null"
+              [attr.data-dragging]="dragging() ? '' : null"
+              class="flex size-full min-w-0 touch-none items-center justify-center overflow-hidden select-none data-zoomed:cursor-grab data-dragging:cursor-grabbing"
+              (mousedown)="$event.preventDefault()"
+              (pointerdown)="onPointerDown($event)"
+              (pointermove)="onPointerMove($event)"
+              (pointerup)="onPointerUp($event)"
+              (pointercancel)="onPointerUp($event)"
+            >
               <img
+                #picture
                 data-slot="image"
+                draggable="false"
                 [src]="image.src"
                 [alt]="image.alt"
                 [style.transform]="transform()"
-                class="max-h-full max-w-full rounded-[var(--mimi-radius-md)] object-contain mimi-transition [transition-property:transform]"
+                [style.translate]="translate()"
+                [class]="imageClasses()"
               />
             </div>
             <button
@@ -267,10 +323,12 @@ const STRIP_THUMB =
             </button>
           </div>
 
+          <!-- Centrada con márgenes, no con justify-center: si no cabe, las primeras se alcanzan. -->
           <ul
+            #strip
             data-slot="strip"
             [attr.aria-label]="text.thumbnails"
-            class="m-0 flex list-none justify-center gap-2 overflow-x-auto p-1"
+            class="mx-auto my-0 flex max-w-full list-none gap-2 overflow-x-auto p-1"
           >
             @for (item of images(); track item.src; let i = $index) {
               <li>
@@ -286,13 +344,21 @@ const STRIP_THUMB =
               </li>
             }
           </ul>
-          <!-- Lo anuncia al pasar de imagen: «2 de 6, Atardecer». -->
+          <!-- Lo anuncia al pasar de imagen, «2 de 6, Atardecer», y al cambiar el zoom, «150 %». -->
           <p data-slot="status" role="status" class="sr-only">{{ announcement() }}</p>
+          @if (text.zoomHelp) {
+            <p [id]="helpId" hidden>{{ text.zoomHelp }}</p>
+          }
         }
       </div>
     </ng-template>
   `,
-  host: { 'data-slot': 'image-preview', '[class]': 'hostClasses()' },
+  host: {
+    'data-slot': 'image-preview',
+    '[class]': 'hostClasses()',
+    // Al girar el teléfono cambian los bordes: la imagen movida se queda dentro.
+    '(window:resize)': 'moveTo(pan())',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MimiImagePreview {
@@ -315,12 +381,37 @@ export class MimiImagePreview {
   protected readonly rotation = signal(0);
   protected readonly zoomMin = ZOOM_MIN;
   protected readonly zoomMax = ZOOM_MAX;
+  protected readonly helpId = `mimi-image-preview-${nextId++}-help`;
+
+  private readonly frame = viewChild<ElementRef<HTMLElement>>('frame');
+  private readonly picture = viewChild<ElementRef<HTMLImageElement>>('picture');
+  /** Cuánto está movida la imagen desde el centro. */
+  protected readonly pan = signal(CENTER);
+  protected readonly dragging = signal(false);
+  /** El zoom por anunciar, en porcentaje; null, se anuncia la imagen. */
+  private readonly zoomSaid = signal<number | null>(null);
+  /** Los dedos (o el ratón) sobre la imagen, por `pointerId`. */
+  private readonly pointers = new Map<number, Point>();
+  private downAt: Point | null = null;
+  private lastTap: (Point & { time: number }) | null = null;
 
   protected readonly current = computed(() => this.images()[this.index()] ?? null);
   protected readonly transform = computed(
     () => `scale(${this.zoom()}) rotate(${this.rotation()}deg)`,
   );
+  protected readonly translate = computed(() => `${this.pan().x}px ${this.pan().y}px`);
+  protected readonly imageClasses = computed(() =>
+    cn(
+      'max-h-full max-w-full rounded-[var(--mimi-radius-md)] object-contain',
+      // Al arrastrar, la imagen va con el dedo: sin transición.
+      this.dragging()
+        ? 'transition-none'
+        : 'transition-[transform,translate] duration-200 ease-[ease] motion-reduce:transition-none',
+    ),
+  );
   protected readonly announcement = computed(() => {
+    const percent = this.zoomSaid();
+    if (percent !== null && this.text.zoomLevel) return this.text.zoomLevel(percent);
     const image = this.current();
     return image
       ? `${this.text.counter(this.index() + 1, this.images().length)}, ${this.name(image)}`
@@ -334,6 +425,24 @@ export class MimiImagePreview {
   protected readonly thumbClasses = cn(THUMB, buttonFocusStyles);
   protected readonly toolClasses = cn(TOOL, buttonFocusStyles);
   protected readonly stripClasses = cn(STRIP_THUMB, buttonFocusStyles);
+
+  private readonly strip = viewChild<ElementRef<HTMLElement>>('strip');
+
+  constructor() {
+    // Si la tira no cabe, la miniatura actual queda a la vista (sin mover el foco ni la página).
+    afterRenderEffect({
+      read: () => {
+        const index = this.index();
+        const strip = this.strip()?.nativeElement;
+        const thumb = strip?.querySelectorAll('button')[index];
+        if (!strip || !thumb) return;
+        const box = strip.getBoundingClientRect();
+        const { left, right } = thumb.getBoundingClientRect();
+        if (left < box.left) strip.scrollLeft += left - box.left - STRIP_EDGE;
+        else if (right > box.right) strip.scrollLeft += right - box.right + STRIP_EDGE;
+      },
+    });
+  }
 
   protected name(image: MimiImage): string {
     return image.name ?? image.alt;
@@ -367,8 +476,13 @@ export class MimiImagePreview {
   protected show(index: number): void {
     const last = this.images().length - 1;
     this.index.set(Math.min(Math.max(index, 0), last));
-    this.zoom.set(1);
+    this.zoom.set(ZOOM_MIN);
     this.rotation.set(0);
+    this.pan.set(CENTER);
+    this.zoomSaid.set(null);
+    this.pointers.clear();
+    this.dragging.set(false);
+    this.lastTap = null;
   }
 
   /** Pasa de imagen; en los extremos no hace nada (ni pierde el zoom). */
@@ -379,15 +493,138 @@ export class MimiImagePreview {
   }
 
   protected zoomBy(direction: 1 | -1): void {
-    this.zoom.update((z) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z + direction * ZOOM_STEP)));
+    this.zoomAt(this.zoom() + direction * ZOOM_STEP, CENTER);
+    this.sayZoom();
   }
 
   protected rotate(): void {
     this.rotation.update((r) => r + 90);
+    this.pan.set(CENTER);
+  }
+
+  /** Cambia el zoom sin mover el punto `at` (desde el centro del marco). */
+  private zoomAt(zoom: number, at: Point): void {
+    const before = this.zoom();
+    const next = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, zoom));
+    const { x, y } = this.pan();
+    this.zoom.set(next);
+    this.moveTo({
+      x: at.x - ((at.x - x) * next) / before,
+      y: at.y - ((at.y - y) * next) / before,
+    });
+  }
+
+  private sayZoom(): void {
+    this.zoomSaid.set(Math.round(this.zoom() * 100));
+  }
+
+  /** Mueve la imagen hasta `to`, sin pasarse de sus bordes; sin zoom, al centro. */
+  protected moveTo(to: Point): void {
+    const frame = this.frame()?.nativeElement;
+    const picture = this.picture()?.nativeElement;
+    if (!frame || !picture || this.zoom() <= ZOOM_MIN) {
+      this.pan.set(CENTER);
+      return;
+    }
+    const sideways = this.rotation() % 180 !== 0;
+    const width = sideways ? picture.offsetHeight : picture.offsetWidth;
+    const height = sideways ? picture.offsetWidth : picture.offsetHeight;
+    const limit = (value: number, size: number, room: number) => {
+      const max = Math.max(0, (size * this.zoom() - room) / 2);
+      // «|| 0»: sin −0 en el estilo.
+      return Math.min(max, Math.max(-max, value)) || 0;
+    };
+    this.pan.set({
+      x: limit(to.x, width, frame.clientWidth),
+      y: limit(to.y, height, frame.clientHeight),
+    });
+  }
+
+  /** El punto del evento, desde el centro del marco. */
+  private pointOf(event: PointerEvent): Point {
+    const box = this.frame()!.nativeElement.getBoundingClientRect();
+    return {
+      x: event.clientX - box.left - box.width / 2,
+      y: event.clientY - box.top - box.height / 2,
+    };
+  }
+
+  protected onPointerDown(event: PointerEvent): void {
+    if (event.button !== 0 || this.pointers.size === 2) return;
+    (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    const point = this.pointOf(event);
+    this.pointers.set(event.pointerId, point);
+    // El segundo dedo es un pellizco: ya no es un toque.
+    this.downAt = this.pointers.size === 1 ? point : null;
+    if (this.pointers.size === 2) {
+      this.lastTap = null;
+      this.dragging.set(true);
+    }
+  }
+
+  protected onPointerMove(event: PointerEvent): void {
+    const from = this.pointers.get(event.pointerId);
+    if (!from) return;
+    const to = this.pointOf(event);
+    if (this.downAt) {
+      if (distance(this.downAt, to) < DRAG_SLOP) return;
+      this.downAt = null;
+      this.lastTap = null;
+    }
+    const other = [...this.pointers].find(([id]) => id !== event.pointerId)?.[1];
+    this.pointers.set(event.pointerId, to);
+    if (other) {
+      const middle = { x: (from.x + other.x) / 2, y: (from.y + other.y) / 2 };
+      const spread = Math.max(1, distance(from, other));
+      this.zoomAt((this.zoom() * distance(to, other)) / spread, middle);
+    } else if (this.zoom() > ZOOM_MIN) {
+      this.dragging.set(true);
+    }
+    // Con dos dedos, la imagen sigue al punto medio: la mitad de lo que se movió este.
+    const share = other ? 0.5 : 1;
+    const { x, y } = this.pan();
+    this.moveTo({ x: x + (to.x - from.x) * share, y: y + (to.y - from.y) * share });
+  }
+
+  protected onPointerUp(event: PointerEvent): void {
+    const pinching = this.pointers.size === 2;
+    if (!this.pointers.delete(event.pointerId)) return;
+    if (pinching) this.sayZoom();
+    // Si queda un dedo, sigue arrastrando desde donde está.
+    if (!this.pointers.size) this.dragging.set(false);
+    if (event.type === 'pointerup' && this.downAt) this.onTap(event);
+    this.downAt = null;
+  }
+
+  /** El doble toque y el doble clic: acerca en ese punto; con zoom, vuelve al tamaño normal. */
+  private onTap(event: PointerEvent): void {
+    const tap = { ...this.pointOf(event), time: event.timeStamp };
+    const last = this.lastTap;
+    const wait = event.pointerType === 'mouse' ? TAP_TIME.mouse : TAP_TIME.touch;
+    if (!last || tap.time - last.time > wait || distance(last, tap) > TAP_SLOP) {
+      this.lastTap = tap;
+      return;
+    }
+    this.lastTap = null;
+    this.zoomAt(this.zoom() > ZOOM_MIN ? ZOOM_MIN : ZOOM_TAP, tap);
+    this.sayZoom();
   }
 
   protected onKeydown(event: KeyboardEvent): void {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (this.zoom() > ZOOM_MIN) {
+      const move = PAN_KEYS[event.key];
+      if (!move && event.key !== '0') return;
+      event.preventDefault();
+      if (move) {
+        const { x, y } = this.pan();
+        this.moveTo({ x: x + move.x, y: y + move.y });
+      } else {
+        this.zoomAt(ZOOM_MIN, CENTER);
+        this.sayZoom();
+      }
+      return;
+    }
     const rtl = getComputedStyle(event.currentTarget as HTMLElement).direction === 'rtl';
     const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
     if (!step) return;

@@ -362,7 +362,7 @@ Agregado en la 0.9.4 (G5.4, D14), después de congelar la API: es una adición, 
 | `MimiImagePreview` | `mimi-image-preview` | `images` (obligatoria), `galleryClass`, comunes: class | —       |
 
 - Métodos: `open(index?)`, `close()`; señal `index`. `exportAs`: `mimiImagePreview`.
-- Textos: `MIMI_IMAGE_PREVIEW_TEXT` (`view`, `viewer`, `counter`, `previous`, `next`, `zoomIn`, `zoomOut`, `rotate`, `download`, `close`, `thumbnails`), `MIMI_IMAGE_PREVIEW_TEXT_EN`, `MIMI_IMAGE_PREVIEW_TEXT_ES`, `provideMimiImagePreviewText`.
+- Textos: `MIMI_IMAGE_PREVIEW_TEXT` (`view`, `viewer`, `counter`, `previous`, `next`, `zoomIn`, `zoomOut`, `rotate`, `download`, `close`, `thumbnails`; opcionales desde la 0.9.5: `zoomHelp`, `zoomLevel`), `MIMI_IMAGE_PREVIEW_TEXT_EN`, `MIMI_IMAGE_PREVIEW_TEXT_ES`, `provideMimiImagePreviewText`.
 - **Variables propias** (`--mimi-…`): image-preview-radius, image-preview-tool.
 - **Exports** (`index.ts`): `MimiImage`, `MimiImagePreview`, `MimiImagePreviewImports`, `MimiImagePreviewText`, `MIMI_IMAGE_PREVIEW_TEXT`, `MIMI_IMAGE_PREVIEW_TEXT_EN`, `MIMI_IMAGE_PREVIEW_TEXT_ES`, `provideMimiImagePreviewText`.
 

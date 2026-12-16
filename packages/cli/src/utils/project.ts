@@ -9,20 +9,20 @@ export interface PackageJson {
   devDependencies?: Record<string, string>;
 }
 
-/** Configuración de Mimi en el workspace (spec, sección 5). */
+/** Configuración de Mimi en el workspace (`mimi.json`). */
 export interface MimiConfig {
   /**
    * Tema: "mimi". La CLI no lo lee ni lo valida: cualquier valor se conserva tal cual, salvo el
-   * nombre que escribía la 0.1.0, que `ng g mimi` cambia por "mimi" (M.28, spec 12).
+   * nombre que escribía la 0.1.0, que `ng g mimi` cambia por "mimi".
    */
   style?: string;
   tailwind?: { css?: string };
   /**
-   * `blocks`: carpeta de los Blocks (B.1). Los proyectos de la 0.3.0 o anteriores no lo tienen:
+   * `blocks`: carpeta de los Blocks. Los proyectos de la 0.3.0 o anteriores no lo tienen:
    * `ng g mimi` usa `defaultBlocksDir` y lo escribe la primera vez que copia un Block.
    */
   /**
-   * `pages`: carpeta de las páginas (B.11), los Blocks de tipo `page`. Si falta, `ng g mimi` usa
+   * `pages`: carpeta de las páginas, los Blocks de tipo `page`. Si falta, `ng g mimi` usa
    * `defaultPagesDir` y lo escribe la primera vez que genera una página.
    */
   aliases?: {
@@ -38,7 +38,7 @@ export interface MimiConfig {
 }
 
 /**
- * Un Block en `mimi.json → blocks`, por su nombre del registro. Una página (B.11) guarda además
+ * Un Block en `mimi.json → blocks`, por su nombre del registro. Una página guarda además
  * dónde está y con qué nombre se generó: así se sigue aunque el usuario elija otro nombre o mueva
  * la carpeta (cambiando `path`). Sin `path`, es una sección o una pantalla de la 0.4.0.
  */
@@ -60,7 +60,7 @@ export function defaultBlocksDir(componentsDir: string): string {
 }
 
 /**
- * Carpeta de las páginas si mimi.json no la dice (B.11-b), con la misma regla que la de los
+ * Carpeta de las páginas si mimi.json no la dice, con la misma regla que la de los
  * Blocks: `src/app/components/ui` → `src/app/pages`.
  */
 export function defaultPagesDir(componentsDir: string): string {
@@ -84,8 +84,8 @@ const ALIAS_EXAMPLES = {
 } as const;
 
 /**
- * M2: falla con un error claro (sin escribir nada) si `aliases.components`, `aliases.blocks` o
- * `aliases.pages` de mimi.json, o la carpeta de una página (`blocks.<ítem>.path`, B.11), es
+ * Falla con un error claro (sin escribir nada) si `aliases.components`, `aliases.blocks` o
+ * `aliases.pages` de mimi.json, o la carpeta de una página (`blocks.<ítem>.path`), es
  * absoluto, tiene `..` o sale del proyecto.
  */
 export function assertAliases(config: MimiConfig): void {

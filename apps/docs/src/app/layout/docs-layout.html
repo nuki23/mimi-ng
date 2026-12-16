@@ -8,7 +8,13 @@
   </aside>
 
   <div class="min-w-0 pt-10 pb-30">
-    <div #content class="flex max-w-[820px] flex-col gap-5">
+    <!-- Aquí lleva «Saltar al contenido» (app.ts): el menú lateral también está en <main>. -->
+    <div
+      #content
+      data-page-content
+      tabindex="-1"
+      class="flex max-w-[820px] flex-col gap-5 outline-none"
+    >
       <router-outlet />
     </div>
   </div>

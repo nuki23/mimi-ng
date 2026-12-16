@@ -65,7 +65,7 @@ interface Plan {
   componentsDir: string;
   /** Carpeta de los Blocks (la de mimi.json o la de por defecto). */
   blocksDir: string;
-  /** Carpeta de las páginas (B.11; la de mimi.json o la de por defecto). */
+  /** Carpeta de las páginas (la de mimi.json o la de por defecto). */
   pagesDir: string;
   buildTsConfig?: string;
   mimiConfig: MimiConfig | null;
@@ -227,13 +227,13 @@ function updateGlobalCss(plan: Plan): Rule {
           `cuenta. Se agregó @source "${sourcePath}"; para que genere las clases de los componentes.`,
       );
     }
-    // G1: y la carpeta de los Blocks (sin él, un Block queda sin estilos). Tailwind no se queja
+    // Y la carpeta de los Blocks (sin él, un Block queda sin estilos). Tailwind no se queja
     // si la carpeta todavía no existe.
     const blocksSourcePath = relativePath(cssDir, plan.blocksDir);
     if (plan.sourceNone && !hasDirective(css, '@source', blocksSourcePath)) {
       lines.push(`@source "${blocksSourcePath}";`);
     }
-    // B.11-i: y la de las páginas (los Blocks de tipo página).
+    // Y la de las páginas (los Blocks de tipo página).
     const pagesSourcePath = relativePath(cssDir, plan.pagesDir);
     if (plan.sourceNone && !hasDirective(css, '@source', pagesSourcePath)) {
       lines.push(`@source "${pagesSourcePath}";`);
@@ -306,7 +306,7 @@ function sameAlias(current: unknown, value: string): boolean {
   );
 }
 
-// ── schematicCollections (tarea 3.6) ─────────────────────────────────────────────────
+// ── schematicCollections ─────────────────────────────────────────────────
 
 /**
  * Registra la colección para que funcione `ng g mimi button`. `cli.schematicCollections`
@@ -347,9 +347,9 @@ function writeMimiConfig(plan: Plan): Rule {
         components: plan.componentsDir,
         utils: `${plan.componentsDir}/utils`,
         theme: `${plan.sourceRoot}/app/mimi.preset.ts`,
-        // Desde la 0.4.0 (B.1-a). Los proyectos anteriores lo reciben con el primer Block.
+        // Desde la 0.4.0. Los proyectos anteriores lo reciben con el primer Block.
         blocks: plan.blocksDir,
-        // Desde la B.11. Los proyectos anteriores lo reciben con la primera página.
+        // Desde que hay páginas. Los proyectos anteriores lo reciben con la primera página.
         pages: plan.pagesDir,
       },
       components: {},

@@ -12,6 +12,7 @@ const PEOPLE = ['Ana Ruiz', 'Bruno Díaz', 'Carla Méndez', 'Diego Soto'];
   template: `
     <div class="flex w-full max-w-sm flex-col gap-3">
       <input
+        #search
         mimiInput
         type="search"
         aria-label="Buscar personas"
@@ -33,7 +34,8 @@ const PEOPLE = ['Ana Ruiz', 'Bruno Díaz', 'Carla Méndez', 'Diego Soto'];
             <h3 mimiEmptyTitle>Nadie coincide con «{{ query() }}»</h3>
             <p mimiEmptyDescription>Revisa cómo está escrito o busca por otro nombre.</p>
             <div mimiEmptyActions>
-              <button mimiBtn variant="outline" size="sm" (click)="query.set('')">
+              <!-- El botón desaparece con el vacío: el foco pasa al buscador. -->
+              <button mimiBtn variant="outline" size="sm" (click)="query.set(''); search.focus()">
                 Borrar la búsqueda
               </button>
             </div>

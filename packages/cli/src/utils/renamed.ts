@@ -1,11 +1,10 @@
 import type { DirEntry, Tree } from '@angular-devkit/schematics';
 
 /**
- * Nombres de Mimi que cambiaron sin dar error en el proyecto del usuario (P5 de
- * `docs/spec/api-1.0.md`, 0.9.0): una variable CSS vieja en su CSS deja de aplicarse sin aviso, y
- * una salida vieja en una plantilla (`(datePick)`) deja de llamarse. Al actualizar, la CLI los
- * busca en el CSS y las plantillas del usuario y avisa con el nombre nuevo, **sin cambiar sus
- * archivos** (son suyos).
+ * Nombres de Mimi que cambiaron en la 0.9.0 sin dar error en el proyecto del usuario: una
+ * variable CSS vieja en su CSS deja de aplicarse sin aviso, y una salida vieja en una plantilla
+ * (`(datePick)`) deja de llamarse. Al actualizar, la CLI los busca en el CSS y las plantillas del
+ * usuario y avisa con el nombre nuevo, **sin cambiar sus archivos** (son suyos).
  *
  * Cada regla solo encuentra nombres viejos: ningún nombre nuevo las cumple (lo comprueba
  * `renamed.spec.ts`).
@@ -73,7 +72,7 @@ export const MIMI_RENAMES: readonly Rename[] = [
       /(?<![\w-])(?:bg|border|ring|outline|text|fill|stroke|from|via|to|shadow|divide|accent|caret|decoration)-dropzone(?:-active(?:-border)?)?(?![\w-])/g,
     to: (old) => old.replace('-dropzone', '-file-upload-dropzone'),
   },
-  // P3: la salida de Calendar (en una plantilla, Angular la toma por un evento del DOM).
+  // La salida de Calendar (en una plantilla, Angular la toma por un evento del DOM).
   { pattern: /\(datePick\)/g, to: () => '(selected)' },
 ];
 

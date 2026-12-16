@@ -116,6 +116,7 @@ export const EMPTY_PAGE: DocPage = {
       'Si aparece tras una acción (una búsqueda, un filtro), ponlo dentro de una región `role="status"` que ya exista antes.',
       'Un error que el usuario tiene que conocer en seguida puede llevar `role="alert"`.',
       'Las acciones son botones o enlaces normales: el foco y el teclado son los suyos.',
+      'Si la acción quita el estado vacío, su botón desaparece: lleva el foco al buscador o al contenido nuevo.',
     ],
   },
   api: {

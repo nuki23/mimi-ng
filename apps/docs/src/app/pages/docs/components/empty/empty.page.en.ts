@@ -56,6 +56,7 @@ export const EMPTY_PAGE_EN: Translation<typeof EMPTY_PAGE> = {
       'If it appears after an action (a search, a filter), put it inside a `role="status"` region that already exists.',
       'An error the user must know about right away can use `role="alert"`.',
       'The actions are regular buttons or links: focus and keyboard are their own.',
+      'If the action removes the empty state, its button goes away: move focus to the search field or the new content.',
     ],
   },
   api: {

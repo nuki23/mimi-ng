@@ -9,6 +9,7 @@ import { SITE_LOCALE } from '../i18n/locale';
 export const SHELL_TEXT = {
   es: {
     skip: 'Saltar al contenido',
+    loading: 'Cargando la página',
     home: 'Mimi, inicio',
     main: 'Principal',
     navigation: 'Navegación',
@@ -46,6 +47,7 @@ export const SHELL_TEXT = {
   },
   en: {
     skip: 'Skip to content',
+    loading: 'Loading page',
     home: 'Mimi, home',
     main: 'Main',
     navigation: 'Navigation',

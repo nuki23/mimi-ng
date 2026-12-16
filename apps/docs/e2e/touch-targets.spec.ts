@@ -40,7 +40,28 @@ const CASES: { page: string; selector: string; axis?: 'y' }[] = [
   { page: 'select', selector: 'mimi-select [class*="group/select"]' },
   { page: 'sortable-list', selector: '[data-slot="handle"]' },
   { page: 'table', selector: 'th [data-slot="sort"]' },
+  { page: 'rating', selector: 'mimi-rating [role="radio"]', axis: 'y' },
 ];
+
+// M.45: con 44 px de ancho, el área de cada estrella tapaba a la anterior y el toque elegía otra.
+test('el área táctil de una estrella no tapa a la anterior: rating', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'solo en los teléfonos');
+  await openDoc(page, '/docs/components/rating');
+  const group = page.locator('[data-slot="example"] mimi-rating[role="radiogroup"]').first();
+  await group.scrollIntoViewIfNeeded();
+  const wrong = await group.evaluate((host) =>
+    Array.from(host.querySelectorAll('[role="radio"]')).flatMap((star, i) => {
+      const r = star.getBoundingClientRect();
+      return [0.1, 0.5, 0.9]
+        .filter((at) => {
+          const hit = document.elementFromPoint(r.left + r.width * at, r.top + r.height / 2);
+          return !hit || !star.contains(hit);
+        })
+        .map((at) => `estrella ${i + 1} al ${at * 100} %`);
+    }),
+  );
+  expect(wrong).toEqual([]);
+});
 
 for (const c of CASES) {
   test(`área táctil de 44 px: ${c.page}`, async ({ page, isMobile }) => {

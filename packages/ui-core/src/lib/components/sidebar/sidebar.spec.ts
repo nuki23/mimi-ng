@@ -156,6 +156,9 @@ describe('MimiSidebar', { timeout: 20_000 }, () => {
     expect(collapse()).toBeNull();
     expect(trigger().getAttribute('aria-label')).toBe('Abrir el menú');
     expect(trigger().getAttribute('aria-expanded')).toBe('false');
+    // Abre un diálogo: no controla la barra, que en el teléfono queda vacía (M.45).
+    expect(trigger().getAttribute('aria-haspopup')).toBe('dialog');
+    expect(trigger().hasAttribute('aria-controls')).toBe(false);
     trigger().click();
     await settle();
     expect(host.open()).toBe(true);

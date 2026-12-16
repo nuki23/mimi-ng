@@ -55,7 +55,7 @@ import {
 export interface UiOptions {
   components?: string[];
   overwrite?: boolean;
-  /** Nombre de la página (B.11-c), solo con un Block de tipo `page`: `--name admin-login`. */
+  /** Nombre de la página, solo con un Block de tipo `page`: `--name admin-login`. */
   name?: string;
   /**
    * Aplica lo posible aunque un bloqueo deje piezas de versiones que no encajan (lo de hasta la
@@ -71,8 +71,8 @@ const namesOf = (type: 'component' | 'block') =>
     .sort();
 
 /**
- * Lo que se puede agregar: los ítems `component` del registro y, después, los `block` (B.1-c;
- * el mismo orden que el x-prompt).
+ * Lo que se puede agregar: los ítems `component` del registro y, después, los `block` (el
+ * mismo orden que el x-prompt).
  */
 export const AVAILABLE = [...namesOf('component'), ...namesOf('block')];
 
@@ -81,16 +81,16 @@ interface Plan {
   componentsDir: string;
   /** Carpeta de los Blocks: `aliases.blocks` de mimi.json o la de por defecto. */
   blocksDir: string;
-  /** Carpeta de las páginas: `aliases.pages` de mimi.json o la de por defecto (B.11-b). */
+  /** Carpeta de las páginas: `aliases.pages` de mimi.json o la de por defecto. */
   pagesDir: string;
   /** Los Blocks de tipo `page` de esta ejecución que se generan como páginas, con su carpeta. */
   pages: Pages;
   /**
    * Blocks de tipo `page` instalados con la 0.4.0 (en `aliases.blocks`, sin `path` en mimi.json):
-   * se quedan y se actualizan donde están, como en la 0.4.0 (B.11-g).
+   * se quedan y se actualizan donde están, como en la 0.4.0.
    */
   legacyPages: string[];
-  /** Lo que pidió el usuario (`ng g mimi a b`), sin repetidos (M.8: las raíces del todo o nada). */
+  /** Lo que pidió el usuario (`ng g mimi a b`), sin repetidos (las raíces del todo o nada). */
   requested: string[];
   /** Lo que ya declara package.json (dependencias de todo tipo). */
   installed: Record<string, string>;
@@ -104,7 +104,7 @@ interface Plan {
   implicit: string[];
   /** Paquetes que se agregan a package.json (los que el proyecto no tiene). */
   newPackages: Record<string, string>;
-  /** cdk o aria que quedan por debajo del mínimo del registro (M.4): solo se avisa. */
+  /** cdk o aria que quedan por debajo del mínimo del registro: solo se avisa. */
   outdated: OutdatedPeer[];
   /** Los de cdk y aria que el proyecto tendrá (declarados o agregados): van en el `ng update`. */
   updatable: string[];
@@ -153,7 +153,7 @@ export function ui(options: UiOptions): Rule {
         transactional: options.partial
           ? undefined
           : {
-              // Con sus opciones, para que «vuelve a ejecutar» dé el mismo comando (puerta, H7).
+              // Con sus opciones, para que «vuelve a ejecutar» dé el mismo comando.
               command:
                 `ng g mimi ${plan.requested.join(' ')}` +
                 (options.name ? ` --name ${options.name}` : ''),
@@ -161,7 +161,7 @@ export function ui(options: UiOptions): Rule {
             },
       }),
       updateMimiConfig(plan, report),
-      // M.8: los @import, los @source y los paquetes, solo de lo que se escribió (antes se
+      // Los @import, los @source y los paquetes, solo de lo que se escribió (antes se
       // calculaban antes de decidir los bloqueos: un Confirm bloqueado agregaba el cdk).
       updateGlobalCss(plan, report),
       addFolderSources(plan, report),
@@ -181,7 +181,7 @@ function keptItems(plan: Plan, report: FileReport): string[] {
 }
 
 /**
- * Agrega a package.json los paquetes de lo que se escribió (M.8). Corre después de
+ * Agrega a package.json los paquetes de lo que se escribió. Corre después de
  * writeTemplates, y deja en `plan.newPackages` lo que agregó, para el resumen.
  */
 function addPackages(plan: Plan, report: FileReport): Rule {
@@ -300,17 +300,17 @@ function inspect(tree: Tree, options: UiOptions): Plan {
   };
 }
 
-// ── Páginas (B.11) ────────────────────────────────────────────────────────────────────
+// ── Páginas ────────────────────────────────────────────────────────────────────
 
 /**
  * Dónde va cada Block de tipo `page` de esta ejecución. Todo se comprueba antes de escribir: si
  * algo no cuadra (un `--name` inválido, una carpeta que ya existe y no es esa página, dos páginas
  * en la misma carpeta), falla sin cambiar nada.
  *
- * - Ya generada (`mimi.json → blocks.<ítem>.path`): se actualiza ahí, con su nombre (B.11-f).
+ * - Ya generada (`mimi.json → blocks.<ítem>.path`): se actualiza ahí, con su nombre.
  * - Instalada con la 0.4.0 (`<aliases.blocks>/<ítem>/<ítem>.ts`, sin `path`): se queda donde está
- *   y se actualiza como antes (B.11-g).
- * - Nueva: `<aliases.pages>/<nombre>/`, con `--name` o el nombre por defecto (B.11-c).
+ *   y se actualiza como antes.
+ * - Nueva: `<aliases.pages>/<nombre>/`, con `--name` o el nombre por defecto.
  */
 function planPages(
   tree: Tree,
@@ -482,13 +482,13 @@ function mimiExclusion(
   return { cssPath, line: mimiSourceNotLine(cssPath) };
 }
 
-// ── Versiones mínimas de cdk y aria (M.4) ─────────────────────────────────────────────
+// ── Versiones mínimas de cdk y aria ─────────────────────────────────────────────
 
 /**
  * Paquetes cuya versión mínima se vigila. La CLI no los cambia si el proyecto ya los tiene (se
  * actualizan con `ng update`, junto con el resto de Angular), pero avisa si quedan por debajo de
- * lo que pide el registro: con aria y cdk 22.2.3, Combobox y Select lanzan NG0950 (spec 4,
- * «#33974»).
+ * lo que pide el registro: con aria y cdk 22.2.3, Combobox y Select lanzan NG0950
+ * (angular/components, «#33974»).
  */
 const PEERS_WITH_MINIMUM = ['@angular/cdk', '@angular/aria'];
 
@@ -662,19 +662,19 @@ function updateMimiConfig(plan: Plan, report: FileReport): Rule {
         components[item] = { version: registry.version };
         continue;
       }
-      // Una página guarda dónde está y con qué nombre se generó (B.11-f).
+      // Una página guarda dónde está y con qué nombre se generó.
       const page = plan.pages[item];
       blocks[item] = page
         ? { version: registry.version, path: page.dir, name: page.name }
         : { version: registry.version };
     }
     const next: MimiConfig = { ...plan.config, components };
-    // La 0.1.0 escribía "vivid": desde la 0.8.0 no es un sinónimo; se corrige al reescribir (M.28).
+    // La 0.1.0 escribía "vivid": desde la 0.8.0 no es un sinónimo; se corrige al reescribir.
     if (next.style === 'vivid') next.style = 'mimi';
     if (Object.keys(blocks).length > 0) {
       next.blocks = blocks;
       // Proyectos anteriores: la carpeta queda escrita la primera vez que se copia un Block
-      // (B.1-a) o se genera una página (B.11-b).
+      // o se genera una página.
       const entries = Object.values(blocks);
       const aliases = { ...plan.config.aliases };
       if (!aliases.blocks && entries.some((entry) => !entry.path)) aliases.blocks = plan.blocksDir;
@@ -722,8 +722,8 @@ function updateGlobalCss(plan: Plan, report: FileReport): Rule {
 }
 
 /**
- * G1: con `@import "tailwindcss" source(none)`, Tailwind no escanea la carpeta de los Blocks ni
- * la de las páginas (B.11-i), y la pantalla queda sin sus estilos. Si se copia un Block o se
+ * Con `@import "tailwindcss" source(none)`, Tailwind no escanea la carpeta de los Blocks ni
+ * la de las páginas, y la pantalla queda sin sus estilos. Si se copia un Block o se
  * genera una página, se agrega el `@source` de su carpeta (una vez).
  */
 function addFolderSources(plan: Plan, report: FileReport): Rule {
@@ -768,7 +768,7 @@ function addFolderSources(plan: Plan, report: FileReport): Rule {
 // ── Mensaje final ─────────────────────────────────────────────────────────────────────
 
 /**
- * M1: un componente que se actualizó y que usa un Block instalado (en `mimi.json → blocks`) que
+ * Un componente que se actualizó y que usa un Block instalado (en `mimi.json → blocks`) que
  * no se actualizó en esta ejecución (porque el usuario lo modificó, o porque no se pidió). Solo
  * avisa: la pantalla es del usuario y puede necesitar cambios con la API nueva.
  */
@@ -811,7 +811,7 @@ function summary(plan: Plan, report: FileReport, options: UiOptions): Rule {
     if (report.overwritten.length > 0) {
       log.info('Reemplazado (--overwrite):');
       for (const file of report.overwritten) log.info(`  ~ ${path(file)}`);
-      // Un Block es una pantalla del usuario: --overwrite la reemplaza entera (B.1, trampas).
+      // Un Block es una pantalla del usuario: --overwrite la reemplaza entera.
       const screens = new Map<string, string>();
       for (const file of report.overwritten) {
         if (isPageFile(file)) {
@@ -862,14 +862,14 @@ function summary(plan: Plan, report: FileReport, options: UiOptions): Rule {
       log.info('Tu versión de lo que reemplazó --overwrite, para comparar:');
       for (const file of report.saved) log.info(`  ${file}`);
     }
-    // P5: al actualizar, los nombres viejos en el CSS y las plantillas del usuario (solo avisa).
+    // Al actualizar, los nombres viejos en el CSS y las plantillas del usuario (solo avisa).
     // También en la carpeta de los componentes: lo que se actualizó ya lleva los nombres nuevos, y
     // una copia que no se pudo actualizar (la modificaste) es justo la que hay que revisar.
     if (report.updated.length > 0 || report.blocked.some((b) => b.installed)) {
       const renamed = renamedMessage(findRenamed(tree, []));
       if (renamed) log.warn(renamed);
     }
-    // Una página nueva se enruta con la línea exacta (B.11-e); la CLI no edita app.routes.ts.
+    // Una página nueva se enruta con la línea exacta; la CLI no edita app.routes.ts.
     // Una sección nueva va dentro de una página.
     const created = new Set(report.created);
     for (const item of plan.items) {
@@ -895,7 +895,7 @@ function summary(plan: Plan, report: FileReport, options: UiOptions): Rule {
           `<mimi-${item} />, importando ${blockClassName(item)} de ${plan.blocksDir}/${item}.`,
       );
     }
-    // Pantallas de la 0.4.0: siguen donde estaban (B.11-g). Una bloqueada ya tiene su aviso.
+    // Pantallas de la 0.4.0: siguen donde estaban. Una bloqueada ya tiene su aviso.
     const blockedItems = new Set(report.blocked.map((b) => b.item));
     for (const item of plan.legacyPages.filter((legacy) => !blockedItems.has(legacy))) {
       log.info(

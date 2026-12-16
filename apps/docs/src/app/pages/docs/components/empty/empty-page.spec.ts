@@ -41,6 +41,25 @@ describe('EmptyPage', () => {
     PAGE_EXAMPLES_TIMEOUT,
   );
 
+  it('si la acción quita el vacío, el foco pasa al contenido nuevo (M.45)', async () => {
+    const { fixture, el } = await setup();
+    document.body.appendChild(el);
+    const act = async (name: string) => {
+      const { example } = examples(fixture).find(({ code }) => code.includes(name))!;
+      const button = example!.querySelector<HTMLButtonElement>('[mimiEmptyActions] button')!;
+      button.focus();
+      button.click();
+      await settle(fixture);
+      expect(button.isConnected).toBe(false);
+      return example!;
+    };
+    const search = await act('EmptySearchExample');
+    expect(document.activeElement).toBe(search.querySelector('input'));
+    const table = await act('EmptyTableExample');
+    expect(document.activeElement).toBe(table.querySelector('table'));
+    el.remove();
+  });
+
   it('la búsqueda sin resultados vive en una región role="status" que siempre existe', async () => {
     const { fixture } = await setup();
     const search = examples(fixture).find(({ code }) => code.includes('EmptySearchExample'))!;

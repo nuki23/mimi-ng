@@ -95,9 +95,12 @@ const CIRCLE_INVALID = 'border-[color:var(--mimi-input-error,var(--mimi-destruct
 /** Presionar la opción hunde el círculo y le crece el halo, como la casilla de Checkbox. */
 const CIRCLE_PRESS =
   'group-active/radio:scale-(--mimi-press-scale-sm) group-active/radio:ring-[length:var(--mimi-focus-ring-width,3px)] group-active/radio:ring-ring-soft';
-/** El punto: siempre está y entra con escala (`mimi-transition` anima `scale`). */
+/**
+ * El punto: siempre está y entra con escala (`mimi-transition` anima `scale`). El borde
+ * transparente solo se ve en alto contraste, donde el navegador quita el fondo.
+ */
 const DOT =
-  'size-[40%] rounded-full bg-[color:var(--mimi-radio-group-dot,var(--mimi-primary-foreground))] mimi-transition';
+  'size-[40%] rounded-full border-[length:var(--mimi-border-width,1px)] border-transparent bg-[color:var(--mimi-radio-group-dot,var(--mimi-primary-foreground))] mimi-transition';
 const CIRCLE_FOCUS =
   'group-focus-visible/radio:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] group-focus-visible/radio:outline-offset-2 group-focus-visible/radio:outline-ring';
 
@@ -215,7 +218,10 @@ export class MimiRadioGroupItem implements FocusableOption {
   );
   /** Se hunde al presionar: habilitada y editable (también la elegida, como Checkbox). */
   private readonly pressable = computed(() => !this.isDisabled() && !this.group.readonly());
-  protected readonly tabIndex = computed(() => (this.group.isTabStop(this) ? 0 : -1));
+  /** Deshabilitada, sin tabindex: tampoco la enfoca el clic, como un radio nativo. */
+  protected readonly tabIndex = computed(() =>
+    this.isDisabled() ? null : this.group.isTabStop(this) ? 0 : -1,
+  );
 
   protected readonly classes = computed(() => {
     const variant = this.group.variant();

@@ -36,7 +36,7 @@ export const IMAGE_PREVIEW_PAGE: DocPage = {
       "  photos: MimiImage[] = [{ src: '/playa.jpg', alt: 'El sol sobre el mar' }];",
       '}',
     ].join('\n'),
-    note: 'Cada imagen lleva su `alt`; `thumbnail` es opcional y `name` acorta el nombre del visor.',
+    note: 'Cada imagen lleva su `alt`. En el visor, doble toque o pellizcar acercan; arrastrar mueve la imagen.',
   },
   examples: {
     advanced: [
@@ -65,8 +65,8 @@ export const IMAGE_PREVIEW_PAGE: DocPage = {
       'Cada miniatura es un botón con nombre («Ver Atardecer»); su imagen es decorativa.',
       'El visor es un diálogo modal: el foco queda dentro, empieza en «Cerrar» y Escape cierra.',
       '← y → pasan de imagen; la imagen grande lleva su `alt` y una región de estado anuncia «2 de 6, Montañas».',
-      'En los extremos, «Anterior» y «Siguiente» quedan con `aria-disabled`: el foco no se pierde.',
-      'La tira de miniaturas marca la actual con `aria-current`.',
+      'Con zoom, las flechas mueven la imagen y 0 vuelve al tamaño normal; lo dice la descripción de los botones.',
+      'En los extremos, «Anterior» y «Siguiente» quedan con `aria-disabled`; la tira marca la actual con `aria-current`.',
       'Al cerrar, el foco vuelve a la miniatura de la imagen que se estaba viendo.',
     ],
   },

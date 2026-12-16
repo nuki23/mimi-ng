@@ -16,7 +16,7 @@ export function normalizePath(path: string): string {
 }
 
 /**
- * M2: un alias de mimi.json (`components`, `blocks`) tiene que ser una ruta relativa a la raíz del
+ * Un alias de mimi.json (`components`, `blocks`) tiene que ser una ruta relativa a la raíz del
  * workspace y quedar dentro de él. Devuelve el motivo si no lo es (o null): absoluta (`/x`,
  * `C:\x`, `\\servidor`, `~/x`), con `..` o vacía. Se comprueba antes de normalizar: normalizePath
  * convertiría `C:\x` en una carpeta «C:» y quitaría el `/` inicial.

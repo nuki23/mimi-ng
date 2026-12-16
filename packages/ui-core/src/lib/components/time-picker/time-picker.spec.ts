@@ -269,6 +269,34 @@ describe('MimiTimePicker', { timeout: 20_000 }, () => {
     expect(panel()).toBeNull();
   });
 
+  it('un minuto fuera del paso: su columna tiene parada de Tab, en la opción más cercana (M.45)', async () => {
+    const { h, open, column, key } = await setup();
+    const stops = (part: string) =>
+      Array.from(column(part).querySelectorAll<HTMLElement>('[tabindex="0"]')).map(
+        (o) => o.dataset['value'],
+      );
+    h.time.set('07:32');
+    await open('plain');
+    expect(stops('hours')).toEqual(['7']);
+    expect(stops('minutes')).toEqual(['30']);
+    // No la marca como elegida ni cambia el valor; las flechas siguen desde ella.
+    expect(column('minutes').querySelector('[aria-selected="true"]')).toBeNull();
+    expect(h.time()).toBe('07:32');
+    column('minutes').querySelector<HTMLElement>('[tabindex="0"]')!.focus();
+    await key('ArrowDown');
+    expect(h.time()).toBe('07:45');
+  });
+
+  it('el minuto más cercano deshabilitado no es la parada de Tab (M.45)', async () => {
+    const { h, open, column } = await setup();
+    h.min.set('07:40');
+    h.time.set('07:32');
+    await open('plain');
+    expect(column('minutes').querySelector<HTMLElement>('[tabindex="0"]')!.dataset['value']).toBe(
+      '45',
+    );
+  });
+
   it('minTime y maxTime: las horas y los minutos fuera del rango, deshabilitados', async () => {
     const { h, fixture, option, open, key } = await setup();
     h.min.set('09:30');

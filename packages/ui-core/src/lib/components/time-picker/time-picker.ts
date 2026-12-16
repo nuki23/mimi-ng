@@ -70,9 +70,10 @@ const OPTION = cn(
 );
 const OPTION_OFF = 'text-foreground hover:bg-accent hover:text-accent-foreground';
 // El anillo de la elegida va por dentro, sobre su fondo: del color de su texto, no del anillo de
-// siempre (que en oscuro es el mismo color que primary).
+// siempre (que en oscuro es el mismo color que primary). El borde transparente solo se ve en alto
+// contraste, donde el navegador quita el fondo.
 const OPTION_ON =
-  'bg-[color:var(--mimi-time-picker-selected,var(--mimi-primary))] text-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-primary-foreground))] shadow-primary focus-visible:outline-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-primary-foreground))]';
+  'border-[length:calc(var(--mimi-border-width,1px)*2)] border-transparent bg-[color:var(--mimi-time-picker-selected,var(--mimi-primary))] text-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-primary-foreground))] shadow-primary focus-visible:outline-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-primary-foreground))]';
 const OPTION_DISABLED = 'cursor-not-allowed opacity-[var(--mimi-disabled-opacity,0.5)]';
 
 interface Option {
@@ -319,7 +320,14 @@ export class MimiTimePicker implements FormValueControl<MimiTime | null>, MimiFi
       label: String(m).padStart(2, '0'),
       disabled: hour !== null && !this.allowed(hour * 60 + m),
     }));
-    const first = (options: Option[]) => options.find((o) => !o.disabled)?.value ?? null;
+    // La parada de Tab de una columna: la elegida. Si no está entre las opciones (un minuto fuera
+    // del paso), la habilitada más cercana; sin hora, la primera habilitada.
+    const stop = (options: Option[], selected: number | null) => {
+      if (options.some((o) => o.value === selected)) return selected;
+      const far = (o: Option) => Math.abs(o.value - (selected ?? 0));
+      const enabled = options.filter((o) => !o.disabled);
+      return enabled.length ? enabled.reduce((a, b) => (far(b) < far(a) ? b : a)).value : null;
+    };
     const columns = [
       { part: 'hours' as Part, label: this.texts.hours, options: hours, selected: hour },
       {
@@ -349,8 +357,7 @@ export class MimiTimePicker implements FormValueControl<MimiTime | null>, MimiFi
     }
     return columns.map((column) => ({
       ...column,
-      // La parada de Tab de la columna: la elegida o la primera habilitada.
-      focus: column.selected ?? first(column.options),
+      focus: stop(column.options, column.selected),
     }));
   });
 

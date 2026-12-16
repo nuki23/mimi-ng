@@ -54,7 +54,8 @@
             <li>
               <a
                 [routerLink]="link.path"
-                class="flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-medium mimi-transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                [attr.aria-current]="section() === link.section ? 'true' : null"
+                class="flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-medium mimi-transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=true]:bg-muted aria-[current=true]:font-semibold"
               >
                 {{ t.sections[link.section] }}
               </a>
@@ -72,9 +73,10 @@
           </li>
         </ul>
       </nav>
-      <div role="group" aria-labelledby="mobile-nav-lang" class="flex flex-col gap-1">
+      <!-- El texto visible no se lee: el nombre del grupo ya lo dice (M.37). -->
+      <div role="group" [attr.aria-label]="t.language" class="flex flex-col gap-1">
         <div
-          id="mobile-nav-lang"
+          aria-hidden="true"
           class="px-3 pb-1 text-xs font-semibold tracking-[.06em] text-muted-foreground uppercase"
         >
           {{ t.language }}
