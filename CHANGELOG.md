@@ -2,6 +2,45 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
+## 0.9.5 (16/12/2026): Image Preview se mueve con zoom, y mejoras de accesibilidad
+
+Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.
+
+### Cómo actualizar desde la 0.9.4
+
+Instala la 0.9.5 (`npm i -D @mimi-ng/cli@0.9.5`, o con tu gestor) y ejecuta `ng g mimi` con tus componentes; con `--dry-run` ves antes lo que haría. Cambian cinco componentes: Image Preview, Time Picker, Rating, Radio Group y Sidebar. El tema y las utilidades son los mismos de la 0.9.4.
+
+- **No modificaste nada:** los cinco se actualizan solos.
+- **Modificaste uno de los cinco:** la CLI te avisa y no lo toca; los demás se actualizan.
+- **Modificaste el tema:** `ng g mimi` no cambia nada y muestra el aviso de siempre. En esta versión, usa `--partial` (`ng g mimi image-preview --partial`): actualiza los componentes y deja tu tema como está. Es seguro, porque el tema no cambió; no hagas caso de la frase del aviso sobre tokens nuevos.
+
+### Componentes
+
+**Añadido:**
+
+- **Image Preview, moverse con zoom:** se arrastra la imagen con el dedo o el ratón, hasta sus bordes; doble toque o doble clic acerca a ese punto, y otra vez vuelve al tamaño normal; pellizcar acerca y aleja. Con el teclado, las flechas mueven la imagen y «0» vuelve al tamaño normal. Con zoom, ← y → ya no pasan de imagen; sin zoom, como antes. Dos textos nuevos y opcionales en `MIMI_IMAGE_PREVIEW_TEXT`: `zoomHelp` (la ayuda del teclado) y `zoomLevel` (el anuncio del nivel de zoom).
+
+**Arreglado:**
+
+- **Image Preview:** el zoom y el giro se animan; un clic en la imagen o en un hueco de la barra ya no deja el visor sin teclado; y si las miniaturas no caben, se llega a todas y la actual queda a la vista.
+- **Time Picker:** con una hora fuera del paso (`07:32`, de 15 en 15), se llega a los minutos con Tab. En alto contraste se ve la opción elegida.
+- **Rating:** en el teléfono, tocar una estrella ya no elige la siguiente; las flechas se ven aunque el ratón esté encima; y en solo lectura con `aria-labelledby`, el lector de pantalla lee también el valor.
+- **Radio Group:** un clic no enfoca una opción deshabilitada. En alto contraste se ve la opción elegida.
+- **Sidebar:** el disparador del teléfono no lleva `aria-controls`, que apuntaba a una barra vacía.
+
+Cambian `image-preview/image-preview.ts`, `image-preview/image-preview-texts.ts`, `time-picker/time-picker.ts`, `rating/rating.ts`, `radio-group/radio-group.ts` y `sidebar/sidebar.ts`.
+
+### CLI
+
+- Los comentarios del código del paquete ya no citan tareas internas de Mimi. El comportamiento no cambia.
+
+### Documentación
+
+Solo el sitio; sin efecto en lo que copia la CLI:
+
+- **Cambiar de página es más rápido:** lo que hace falta se pide antes del clic, y una barra arriba avisa si la página tarda.
+- **Accesibilidad:** «Saltar al contenido» lleva al contenido y no al menú lateral; el menú del teléfono marca la sección actual; y los ejemplos de Empty no pierden el foco.
+
 ## 0.9.4 (15/12/2026): nueve componentes nuevos y la guía «Formularios»
 
 Sin rupturas (spec 12): solo se agregan componentes, tipos y variables; ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.
