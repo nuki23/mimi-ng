@@ -2,6 +2,40 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
+## 0.9.6 (16/12/2026): accesibilidad de Image Preview, Switch y Rating, y actualizar con el tema modificado
+
+Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.
+
+### Cómo actualizar desde la 0.9.5
+
+Instala la 0.9.6 (`npm i -D @mimi-ng/cli@0.9.6`, o con tu gestor) y ejecuta `ng g mimi` con tus componentes; con `--dry-run` ves antes lo que haría. Cambian cinco componentes: Image Preview, Rating, Switch, Sidebar y Command. El tema y las utilidades son los mismos de la 0.9.4 y la 0.9.5.
+
+- **No modificaste nada:** los cinco se actualizan solos.
+- **Modificaste uno de los cinco:** la CLI te avisa y no lo toca; los demás se actualizan.
+- **Modificaste el tema:** ya no hace falta `--partial`. La CLI ve que el tema no cambió en esta versión, lo deja como está y sigue.
+
+### Componentes
+
+**Arreglado:**
+
+- **Image Preview:** el anillo de foco se ve en claro y en oscuro; la miniatura actual se distingue bien; si el nombre no cabe, la barra pasa a dos filas; y al cerrar, el foco vuelve a quien lo abrió (la miniatura o tu botón), aunque hayas pasado a otra imagen.
+- **Rating:** en `sm`, cada estrella tiene un área de 24 × 24 px para el dedo; el dibujo mide lo mismo.
+- **Switch:** en alto contraste se ve si está encendido. El aspecto normal no cambia.
+- **Sidebar:** el botón de plegar se llama siempre igual («Side menu» o «Menú lateral») y el lector de pantalla dice si está abierta o cerrada. Es un texto nuevo y opcional, `toggle`; si cambiaste `collapse`, se usa el tuyo. `expand` ya no se usa, pero sigue en la interfaz.
+- **Command:** a pantalla completa en el teléfono, la lista llena el alto y el pie queda abajo.
+
+Cambian `image-preview/image-preview.ts`, `rating/rating.ts`, `switch/switch.ts`, `sidebar/sidebar.ts`, `sidebar/sidebar-texts.ts` y `command/command.ts`.
+
+### CLI
+
+- **Un tema modificado ya no detiene la actualización si no hace falta:** si el tema de la versión nueva es igual al que tenías de base, la CLI lo conserva con tus cambios, lo dice y sigue. Si el tema sí cambió, se detiene como antes y muestra las tres salidas.
+
+### Documentación
+
+Solo el sitio; sin efecto en lo que copia la CLI:
+
+- **En el teléfono:** el buscador es una hoja que sube desde abajo y se ajusta al teclado, y el menú es el Sheet de Mimi.
+
 ## 0.9.5 (15/12/2026): Image Preview se mueve con zoom, y mejoras de accesibilidad
 
 Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.
