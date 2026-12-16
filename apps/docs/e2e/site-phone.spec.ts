@@ -196,11 +196,15 @@ test('menú: el foco no sale, Escape lo cierra y vuelve al botón', async ({ pag
   const button = page.getByRole('button', { name: 'Abrir menú' });
   await button.click();
   await settled(frame(page));
-  const inside = () => frame(page).evaluate((el) => el.contains(document.activeElement));
+  // El diálogo, y no solo el marco: en iPhone, Safari no enfoca los enlaces con Tab y el foco cae
+  // en el propio role="dialog" (sigue dentro).
+  const inside = () =>
+    page.evaluate(() => !!document.activeElement?.closest('[role="dialog"][aria-modal="true"]'));
   await expect.poll(inside).toBe(true);
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Shift+Tab');
-  await expect.poll(inside).toBe(true);
+  for (const key of ['Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Tab', 'Tab', 'Tab', 'Tab']) {
+    await page.keyboard.press(key);
+    await expect.poll(inside, key).toBe(true);
+  }
   await page.keyboard.press('Escape');
   await expect(frame(page)).toHaveCount(0);
   await expect(button).toBeFocused();
