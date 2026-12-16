@@ -58,6 +58,46 @@ describe('buscador Ctrl K del sitio (5.8, D11)', () => {
     expect(input.getAttribute('placeholder')).toBe('Buscar componentes, Blocks y guías…');
   });
 
+  it('en el teléfono abre una hoja desde abajo, con el mismo buscador (M.50)', async () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query === '(max-width: 639.98px)',
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    })) as unknown as typeof window.matchMedia;
+    try {
+      const { fixture, input } = await openSearch();
+      expect(fixture.componentInstance.sheet()).toBe(true);
+      expect(fixture.componentInstance.open()).toBe(false);
+      expect(document.querySelector('mimi-sheet-frame')!.getAttribute('data-side')).toBe('bottom');
+      expect(document.querySelector('[role="dialog"]')!.getAttribute('aria-label')).toBe(
+        'Buscar en la documentación',
+      );
+      await type(fixture, input, 'instalacion');
+      expect(options()).toEqual(['Instalación']);
+      // Escape cierra también con texto, como el diálogo de escritorio.
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      expect(fixture.componentInstance.sheet()).toBe(false);
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+
+  it('Ctrl K lo abre y lo cierra', async () => {
+    const fixture = TestBed.createComponent(SiteSearch);
+    await fixture.whenStable();
+    const press = async () => {
+      document.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true }),
+      );
+      await fixture.whenStable();
+    };
+    await press();
+    expect(fixture.componentInstance.open()).toBe(true);
+    await press();
+    expect(fixture.componentInstance.open()).toBe(false);
+  });
+
   // CI de la 0.9.3 (13/12/2026), iPhone: el buscador diferido ya estaba en la página, pero su
   // campo aún sin las clases de `[class]` (llegan con la detección de cambios siguiente): visible
   // en el teléfono, con la lupa a todo el ancho, y la portada se desplazaba 50 px de lado.

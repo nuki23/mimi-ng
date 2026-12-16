@@ -18,7 +18,10 @@
     ></div>
   }
   <app-site-header />
-  <app-mobile-nav />
+  <!-- El menú del teléfono, en diferido (M.50): en el primer momento libre o al tocar su botón. -->
+  @defer (on idle; when mobileNav.isOpen()) {
+    <app-mobile-nav />
+  }
   <main #main id="contenido" tabindex="-1" class="outline-none">
     <router-outlet />
   </main>

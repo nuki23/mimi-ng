@@ -4,6 +4,7 @@ import { mimiButtonVariants } from '@/components/ui/button/button.variants';
 import { cn } from '@/components/ui/utils/cn';
 import { SITE_BUTTON_BASE, SITE_ICON_BUTTON_CLASSES, siteButtonClasses } from './icon-button';
 import { MobileNav } from './mobile-nav';
+import { MobileNavService } from './mobile-nav.service';
 import { SiteHeader } from './site-header';
 
 /** Las clases propias de los botones de la cabecera, las que tenían con `mimiBtn` (M.25). */
@@ -70,13 +71,12 @@ describe('SiteIconButton (M.25)', () => {
     expect(siteButtonClasses('touch')).toContain('size-11');
   });
 
-  it('el botón de cerrar del menú móvil también', async () => {
+  it('el botón de cerrar del menú móvil también, de 44 px (M.50)', async () => {
     const fixture = TestBed.createComponent(MobileNav);
+    TestBed.inject(MobileNavService).open();
     await fixture.whenStable();
-    const close = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(
-      '[appIconBtn]',
-    )!;
+    const close = document.querySelector<HTMLElement>('[role="dialog"] [appIconBtn]')!;
     expect(close.getAttribute('aria-label')).toBe('Cerrar menú');
-    expect(sorted(close.className)).toEqual(sorted(`${SITE_ICON_BUTTON_CLASSES} -mr-2`));
+    expect(sorted(close.className)).toEqual(sorted(`${siteButtonClasses('touch')} -mr-3`));
   });
 });

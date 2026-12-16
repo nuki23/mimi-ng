@@ -5,6 +5,7 @@ import { SiteSizeService } from '../core/site-size.service';
 import { SITE_LOCALE } from '../i18n/locale';
 import { SiteLocaleService } from '../i18n/site-locale.service';
 import { MobileNav } from './mobile-nav';
+import { MobileNavService } from './mobile-nav.service';
 import { SiteHeader } from './site-header';
 import { SiteHeaderMenus } from './site-header-menus';
 import { SITE_SECTIONS, siteSection } from './site-sections';
@@ -135,8 +136,9 @@ describe('cabecera del sitio (diseño nuevo, 08/12/2026; D11)', () => {
 
   it('el menú del teléfono lleva la navegación principal, GitHub y el idioma', async () => {
     const fixture = TestBed.createComponent(MobileNav);
+    TestBed.inject(MobileNavService).open();
     await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
+    const el = document.querySelector('[role="dialog"]')!;
     const nav = el.querySelector('nav[aria-label="Principal"]')!;
     expect([...nav.querySelectorAll('a')].map((a) => a.textContent!.trim())).toEqual([
       'Docs',
@@ -156,10 +158,9 @@ describe('cabecera del sitio (diseño nuevo, 08/12/2026; D11)', () => {
     const switchTo = vi.fn();
     TestBed.overrideProvider(SiteLocaleService, { useValue: { switchTo } });
     const fixture = TestBed.createComponent(MobileNav);
+    TestBed.inject(MobileNavService).open();
     await fixture.whenStable();
-    (fixture.nativeElement as HTMLElement)
-      .querySelector<HTMLButtonElement>('button[lang="en"]')!
-      .click();
+    document.querySelector<HTMLButtonElement>('[role="dialog"] button[lang="en"]')!.click();
     expect(switchTo).toHaveBeenCalledWith('en');
   });
 });

@@ -56,6 +56,19 @@ describe('Command a pantalla completa (R.34)', () => {
     expect(document.querySelector('.h-dvh.w-screen')).not.toBeNull();
   });
 
+  it('a pantalla completa, la lista llena el alto (sin el tope de 332 px) y el pie va abajo', async () => {
+    narrow = true;
+    await openWith();
+    const command = document.querySelector('[role="dialog"] mimi-command')!;
+    expect(command.className).toContain('[--mimi-command-list-height:none]');
+    expect(command.className).toContain('[&_[data-slot=footer]]:mt-auto');
+    TestBed.resetTestingModule();
+    document.querySelectorAll('.cdk-overlay-container').forEach((c) => (c.innerHTML = ''));
+    await openWith('popover');
+    const centered = document.querySelector('[role="dialog"] mimi-command')!;
+    expect(centered.className).not.toContain('--mimi-command-list-height');
+  });
+
   it('al cerrar conserva la pantalla completa durante la salida (revisor M3)', async () => {
     narrow = true;
     const fixture = TestBed.createComponent(Host);
