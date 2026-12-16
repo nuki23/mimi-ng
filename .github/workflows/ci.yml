@@ -7,9 +7,10 @@
 #
 # Una sola corrida por commit (tanda 2 de la 0.9.0, pedido del usuario): un push a una rama
 # auto/… que ya tiene un PR abierto no corre nada (lo corre el evento del PR). Antes de abrir el
-# PR, el push sí corre todo. Los trabajos de esos push llevan « · rama» en el nombre, para que
-# los que se saltan no se confundan con los checks que exige main, que son los del PR (y los de
-# main): «Formato y build», «Pruebas (docs, ui-core y CLI)» y «Playwright (<proyecto>)».
+# PR, el push sí corre todo. Los nombres de los trabajos son fijos, sin expresiones: GitHub no
+# evalúa el `name` de un trabajo que se omite y lo enseñaba tal cual (pedido del usuario, M.51).
+# main exige «Formato y build», «Pruebas» y «Playwright (<proyecto>)» (los del PR); el navegador
+# lo añade GitHub a partir de la matriz.
 #
 # Tampoco corre un push a auto/… que, desde la última CI en verde de la rama, solo cambia
 # documentos que nada lee (decidido por el usuario el 14/12/2026; .github/scripts/
@@ -89,7 +90,7 @@ jobs:
           fi
 
   build:
-    name: Formato y build${{ github.event_name == 'push' && github.ref != 'refs/heads/main' && ' · rama' || '' }}
+    name: Formato y build
     needs: gate
     if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
@@ -127,7 +128,7 @@ jobs:
           retention-days: 14
 
   test:
-    name: Pruebas (docs, ui-core y CLI)${{ github.event_name == 'push' && github.ref != 'refs/heads/main' && ' · rama' || '' }}
+    name: Pruebas
     needs: gate
     if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
@@ -149,7 +150,7 @@ jobs:
           MIMI_DIALOG_REPEATS: '29'
 
   e2e:
-    name: Playwright (${{ matrix.project }})${{ github.event_name == 'push' && github.ref != 'refs/heads/main' && ' · rama' || '' }}
+    name: Playwright
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20

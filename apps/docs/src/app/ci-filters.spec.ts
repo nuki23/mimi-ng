@@ -77,6 +77,22 @@ describe('filtros de la CI (14/12/2026)', () => {
     expect(ci).toContain('.github/scripts/solo-documentos.mjs');
   });
 
+  // GitHub no evalúa el `name` de un trabajo que se omite: enseñaba la expresión tal cual (M.51).
+  it('«CI»: nombres fijos, sin expresiones, también cuando un trabajo se omite', () => {
+    const ci = ciRead('.github/workflows/ci.yml');
+    const names = [...ci.matchAll(/\n {2}([a-z\d]+):\n {4}name: (.*)/g)].map((m) => [m[1], m[2]]);
+    expect(names).toEqual([
+      ['gate', '¿Corre la CI?'],
+      ['build', 'Formato y build'],
+      ['test', 'Pruebas'],
+      // GitHub le añade el navegador de la matriz: «Playwright (chromium)».
+      ['e2e', 'Playwright'],
+    ]);
+    // Y cuándo corre cada uno no cambia.
+    expect(ci.match(/if: needs\.gate\.outputs\.run == 'true'/g)).toHaveLength(2);
+    expect(ci).toContain('project: [chromium, firefox, webkit, android, iphone]');
+  });
+
   // Lanza Node 15 veces: con la máquina cargada pasó de los 5 s por defecto (14/12/2026).
   it(
     'solo documentos: docs/ y los .md, salvo los que leen las pruebas o el build',
