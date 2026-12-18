@@ -132,11 +132,13 @@ const STRIP_THUMB =
         (keydown)="onKeydown($event)"
       >
         @if (current(); as image) {
-          <!-- Si al nombre no le quedan 6rem, las herramientas pasan a otra fila. -->
+          <!-- La píldora mide lo que su nombre (como mucho, la barra): si no cabe al lado de las
+               herramientas, estas pasan a otra fila antes de cortarlo. Solo se corta si no cabe
+               ni en una fila propia; el contador no se encoge. -->
           <div data-slot="toolbar" class="flex flex-wrap items-center gap-x-3 gap-y-2">
             <p
               data-slot="title"
-              class="m-0 flex max-w-fit min-w-0 flex-[1_1_6rem] items-center gap-2 rounded-full bg-popover px-3 py-1.5 text-sm shadow-[shadow:var(--mimi-shadow-popover)]"
+              class="m-0 flex max-w-full min-w-0 items-center gap-2 rounded-full bg-popover px-3 py-1.5 text-sm shadow-[shadow:var(--mimi-shadow-popover)]"
             >
               <span class="truncate font-medium">{{ name(image) }}</span>
               <span
