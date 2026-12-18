@@ -97,7 +97,7 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
 - [x] M.54 Slider y Progress en alto contraste (decisión 2; **hecha el 18/12/2026**): con los colores forzados de Windows, Slider pierde la pista y Progress no se ve, como le pasaba a Switch (M.47).
   - Criterios de hecho: casos nuevos en `apps/docs/e2e/forced-colors.spec.ts` que fallen antes; el aspecto normal no cambia; capturas.
   - v0.9.7 · S · Depende de: M.47 · Bloquea: —
-- [ ] M.55 Bajar el CSS global del sitio (decisión 3; a 0,22 kB del aviso de 180 kB): lo que está en el CSS global solo por la cabecera (Command, Sheet, Dropdown Menu…) pasa a la hoja que ya se carga aparte, sin parpadeo al abrir el buscador ni el menú.
+- [x] M.55 Bajar el CSS global del sitio (decisión 3; a 0,22 kB del aviso de 180 kB; **hecha el 18/12/2026**: 162,93 kB, con Command, Accordion, Loading, Stepper y Table fuera): lo que está en el CSS global solo por la cabecera (Command, Sheet, Dropdown Menu…) pasa a la hoja que ya se carga aparte, sin parpadeo al abrir el buscador ni el menú.
   - Criterios de hecho: al menos 3 kB de margen bajo el aviso, sin subir presupuestos; el JS inicial no crece más de 1 kB; el tiempo hasta ver la página antes y después (media de 5); e2e de que el buscador y el menú se abren con estilo a la primera, también con la red lenta.
   - v0.9.7 · M · Depende de: — · Bloquea: —
 - [ ] M.56 Image Preview: la barra pasa a dos filas antes de cortar el nombre (decisión 4; a 390 px se veía «Mont…»). El nombre se lee entero mientras quepa en una línea propia; el contador y los botones nunca se tapan.

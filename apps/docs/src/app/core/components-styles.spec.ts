@@ -3,6 +3,7 @@ import type { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/route
 import {
   COMPONENTS_STYLESHEET,
   COMPONENTS_STYLES_WAIT_MS,
+  afterComponentsStyles,
   loadComponentsStyles,
 } from './components-styles';
 
@@ -69,6 +70,28 @@ describe('hoja de las páginas de componentes (M.23)', () => {
       providers: [{ provide: COMPONENTS_STYLES_WAIT_MS, useValue: 20 }],
     });
     await expect(run('/docs/components/chip') as Promise<boolean>).resolves.toBe(true);
+  });
+
+  // El buscador y el menú de secciones: Command tiene sus clases solo en la hoja (M.55).
+  it('afterComponentsStyles abre cuando llega la hoja, en cualquier página', async () => {
+    const opened = vi.fn();
+    afterComponentsStyles(document, 3000, opened);
+    const link = document.head.querySelector<HTMLLinkElement>('link[data-mimi-components]')!;
+    expect(link.getAttribute('href')).toBe(COMPONENTS_STYLESHEET);
+    await Promise.resolve();
+    expect(opened).not.toHaveBeenCalled();
+    link.dispatchEvent(new Event('load'));
+    await vi.waitFor(() => expect(opened).toHaveBeenCalledTimes(1));
+    // Ya está: la siguiente vez, enseguida.
+    afterComponentsStyles(document, 3000, opened);
+    expect(opened).toHaveBeenCalledTimes(2);
+  });
+
+  it('afterComponentsStyles abre igual si la hoja se demora más que el tope', async () => {
+    const opened = vi.fn();
+    afterComponentsStyles(document, 20, opened);
+    expect(opened).not.toHaveBeenCalled();
+    await vi.waitFor(() => expect(opened).toHaveBeenCalledTimes(1));
   });
 
   it('si la hoja no llega, la página se pinta igual', async () => {

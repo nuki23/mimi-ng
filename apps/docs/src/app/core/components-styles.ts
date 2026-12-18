@@ -29,6 +29,15 @@ const pending = new WeakMap<HTMLLinkElement, Promise<boolean>>();
  */
 export function requestComponentsStyles(document: Document, url: string): true | Promise<boolean> {
   if (!COMPONENTS_PREFIXES.some((prefix) => url.startsWith(prefix))) return true;
+  return requireComponentsStyles(document);
+}
+
+/**
+ * Pide la hoja en cualquier página. Command (el buscador de la cabecera y el menú de secciones del
+ * teléfono) tiene sus clases solo en ella, no en el CSS global (M.55): se abre con
+ * `afterComponentsStyles`.
+ */
+export function requireComponentsStyles(document: Document): true | Promise<boolean> {
   const existing = document.head.querySelector<HTMLLinkElement>('link[data-mimi-components]');
   if (existing) return pending.get(existing) ?? true;
   const link = document.createElement('link');
@@ -45,6 +54,18 @@ export function requestComponentsStyles(document: Document, url: string): true |
   pending.set(link, arrival);
   document.head.appendChild(link);
   return arrival;
+}
+
+/**
+ * Llama a `open` cuando la hoja está, o falla, o pasan `wait` ms (`COMPONENTS_STYLES_WAIT_MS`):
+ * así el buscador no se ve ni un fotograma sin estilos, también con la red lenta. Casi siempre ya
+ * está (la precarga del sitio la pide medio segundo después de la primera página, M.44) y abre
+ * enseguida. Con `wait` 0 (las pruebas unitarias), sin esperar.
+ */
+export function afterComponentsStyles(document: Document, wait: number, open: () => void): void {
+  const arrival = wait > 0 ? requireComponentsStyles(document) : true;
+  if (arrival === true) return open();
+  void Promise.race([arrival, new Promise((resolve) => setTimeout(resolve, wait))]).then(open);
 }
 
 /**
