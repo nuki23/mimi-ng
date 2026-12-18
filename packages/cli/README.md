@@ -76,7 +76,7 @@ The list of components and Blocks, with their commands, is in the Spanish sectio
 - Keep the `.mimi/` folder in git: it has the original copy of each file, and with it Mimi knows what you changed.
 - Components you modified are never overwritten unless you ask: `--overwrite` replaces them, and your version stays in `.mimi/base/<file>.modificado` to compare.
 - The ones you did not touch are updated when you run `ng g mimi` again with a new CLI version.
-- The update is all or nothing: if what you modified would stay on its version next to new pieces that do not fit (and the project might not compile), `ng g mimi` changes nothing and shows you the plan with the ways out: `--overwrite`, adapt it by hand, or `--partial` to apply what it can. `--dry-run` shows the changes without writing.
+- The update is all or nothing: if what you modified would stay on its version next to new pieces that do not fit (and the project might not compile), `ng g mimi` changes nothing and shows you the plan with the ways out: `--overwrite`, adapt it by hand, or `--partial` to apply what it can. A theme you modified does not stop it if the theme did not change in the new version. `--dry-run` shows the changes without writing.
 
 ### If you use pnpm
 
@@ -237,7 +237,7 @@ El Block es tuyo; si lo modificas, `ng g mimi` no lo vuelve a tocar al actualiza
 - Guarda la carpeta `.mimi/` en git: tiene la copia original de cada archivo, y con ella Mimi sabe qué cambiaste tú.
 - Los componentes que modificaste nunca se sobrescriben sin que lo pidas: `--overwrite` los reemplaza, y tu versión queda en `.mimi/base/<archivo>.modificado` para comparar.
 - Los que no tocaste se actualizan al volver a ejecutar `ng g mimi` con una versión nueva de la CLI.
-- La actualización es de todo o nada: si lo que modificaste se quedaría en su versión junto a piezas nuevas que no encajan (y el proyecto podría no compilar), `ng g mimi` no cambia nada y te muestra el plan con las salidas: `--overwrite`, adaptarlo a mano, o `--partial` para aplicar lo posible. `--dry-run` muestra los cambios sin escribir.
+- La actualización es de todo o nada: si lo que modificaste se quedaría en su versión junto a piezas nuevas que no encajan (y el proyecto podría no compilar), `ng g mimi` no cambia nada y te muestra el plan con las salidas: `--overwrite`, adaptarlo a mano, o `--partial` para aplicar lo posible. Un tema que modificaste no la detiene si el tema no cambió en la versión nueva. `--dry-run` muestra los cambios sin escribir.
 
 ### Si usas pnpm
 

@@ -45,6 +45,7 @@ import {
   staleCopyMessages,
   emptyReport,
   hasFileChanges,
+  keptMessage,
   isBlockFile,
   itemFiles,
   targetPathOf,
@@ -835,6 +836,7 @@ function summary(plan: Plan, report: FileReport, options: UiOptions): Rule {
       ) ?? file;
     for (const message of updatedMessages(report, itemOf, registry.version)) log.info(message);
     for (const message of blocksUsingUpdated(plan, report, itemOf)) log.warn(message);
+    if (report.kept.length > 0) log.info(keptMessage(report, plan.componentsDir, registry.version));
     for (const file of report.skipped) {
       log.warn(
         `Omitido: ${path(file)} ya existe con otro contenido (usa --overwrite para reemplazarlo).`,

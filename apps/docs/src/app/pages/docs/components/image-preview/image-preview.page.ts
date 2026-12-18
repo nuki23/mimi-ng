@@ -44,7 +44,7 @@ export const IMAGE_PREVIEW_PAGE: DocPage = {
         id: 'open',
         title: 'Abrir desde el código',
         sentence:
-          'Con `#gallery="mimiImagePreview"`, un botón llama a `gallery.open(0)`; al cerrar, el foco vuelve a la miniatura.',
+          'Con `#gallery="mimiImagePreview"`, un botón llama a `gallery.open(0)`; al cerrar, el foco vuelve a ese botón.',
         component: ImagePreviewOpenExample,
         source: openSource as string,
       },
@@ -67,7 +67,7 @@ export const IMAGE_PREVIEW_PAGE: DocPage = {
       '← y → pasan de imagen; la imagen grande lleva su `alt` y una región de estado anuncia «2 de 6, Montañas».',
       'Con zoom, las flechas mueven la imagen y 0 vuelve al tamaño normal; lo dice la descripción de los botones.',
       'En los extremos, «Anterior» y «Siguiente» quedan con `aria-disabled`; la tira marca la actual con `aria-current`.',
-      'Al cerrar, el foco vuelve a la miniatura de la imagen que se estaba viendo.',
+      'Al cerrar, el foco vuelve a quien lo abrió: la miniatura o tu botón.',
     ],
   },
   api: {

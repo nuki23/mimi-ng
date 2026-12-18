@@ -1,110 +1,95 @@
-import { DOCUMENT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { MobileNav } from './mobile-nav';
 import { MobileNavService } from './mobile-nav.service';
 
+/** El menú del teléfono es el Sheet de Mimi (M.50): su contenido va en un overlay, no en el host. */
 describe('MobileNav', () => {
-  let html: HTMLElement;
-
   beforeEach(() => {
     TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
-    html = TestBed.inject(DOCUMENT).documentElement;
-    html.style.overflow = 'scroll';
   });
 
-  afterEach(() => {
-    html.style.overflow = '';
-  });
+  const dialog = () => document.querySelector<HTMLElement>('[role="dialog"]');
+  const frame = () => document.querySelector<HTMLElement>('mimi-sheet-frame');
 
-  it('bloquea el scroll de la página al abrir y lo restaura al cerrar', async () => {
+  async function openMenu() {
     const fixture = TestBed.createComponent(MobileNav);
     const nav = TestBed.inject(MobileNavService);
-    await fixture.whenStable();
-    const dialog = (fixture.nativeElement as HTMLElement).querySelector('dialog')!;
-
     nav.open();
     await fixture.whenStable();
-    expect(html.style.overflow).toBe('hidden');
-    expect(dialog.open).toBe(true);
+    return { fixture, nav };
+  }
+
+  it('es el Sheet de Mimi: diálogo modal con nombre, desde la izquierda y separado de los bordes', async () => {
+    const { fixture, nav } = await openMenu();
+    expect(dialog()!.getAttribute('aria-label')).toBe('Navegación');
+    expect(dialog()!.getAttribute('aria-modal')).toBe('true');
+    expect(frame()!.getAttribute('data-side')).toBe('left');
+    // Sin cambiar el margen ni el radio de Sheet: el aspecto es el de las demás hojas.
+    expect(frame()!.className).not.toMatch(/rounded-none|--mimi-sheet-inset:0/);
 
     nav.close();
     await fixture.whenStable();
-    expect(html.style.overflow).toBe('scroll');
-    expect(dialog.open).toBe(false);
+    await vi.waitFor(() => expect(dialog()).toBeNull());
   });
 
-  it('restaura el scroll si se destruye estando abierto', async () => {
-    const fixture = TestBed.createComponent(MobileNav);
-    TestBed.inject(MobileNavService).open();
-    await fixture.whenStable();
-    expect(html.style.overflow).toBe('hidden');
-
-    fixture.destroy();
-    expect(html.style.overflow).toBe('scroll');
-  });
-
-  it('carga la barra lateral al abrirlo por primera vez y la conserva al cerrarlo (M.13)', async () => {
-    const fixture = TestBed.createComponent(MobileNav);
-    const nav = TestBed.inject(MobileNavService);
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('app-docs-sidebar')).toBeNull();
-
-    nav.open();
-    await fixture.whenStable();
-    const links = el.querySelectorAll('dialog nav a');
+  it('trae las páginas de la documentación', async () => {
+    await openMenu();
+    const links = dialog()!.querySelectorAll('app-docs-sidebar a');
     expect(links.length).toBeGreaterThan(30);
     expect(links[0].getAttribute('href')).toBe('/docs/introduction');
-
-    nav.close();
-    await fixture.whenStable();
-    expect(el.querySelector('app-docs-sidebar')).not.toBeNull();
   });
 
   it('marca la sección actual, para la vista y para los lectores (M.37)', async () => {
-    const fixture = TestBed.createComponent(MobileNav);
+    const { fixture, nav } = await openMenu();
     const links = () =>
-      Array.from(
-        (fixture.nativeElement as HTMLElement).querySelectorAll('nav[aria-label="Principal"] a'),
-      );
+      Array.from(dialog()!.querySelectorAll('nav[aria-label="Principal"] a')) as HTMLElement[];
     const current = () =>
       links()
         .filter((a) => a.getAttribute('aria-current') === 'true')
         .map((a) => a.textContent!.trim());
-    const router = TestBed.inject(Router);
-    await router.navigateByUrl('/');
-    await fixture.whenStable();
+    const goTo = async (url: string) => {
+      await TestBed.inject(Router).navigateByUrl(url);
+      await fixture.whenStable();
+      await vi.waitFor(() => expect(dialog()).toBeNull());
+      nav.open();
+      await fixture.whenStable();
+    };
     expect(current()).toEqual([]);
-    await router.navigateByUrl('/docs/components/card');
-    await fixture.whenStable();
+    await goTo('/docs/components/card');
     expect(current()).toEqual(['Componentes']);
     expect(links()[0].className).toContain('aria-[current=true]:bg-muted');
-    await router.navigateByUrl('/docs/theme');
-    await fixture.whenStable();
+    await goTo('/docs/theme');
     expect(current()).toEqual(['Docs']);
   });
 
   it('«Idioma» nombra el grupo una sola vez: el texto visible no se lee (M.37)', async () => {
-    const fixture = TestBed.createComponent(MobileNav);
-    await fixture.whenStable();
-    const group = (fixture.nativeElement as HTMLElement).querySelector('[role="group"]')!;
+    await openMenu();
+    const group = dialog()!.querySelector('[role="group"]')!;
     expect(group.getAttribute('aria-label')).toBe('Idioma');
     const visible = Array.from(group.children).find((el) => el.textContent!.trim() === 'Idioma')!;
     expect(visible.getAttribute('aria-hidden')).toBe('true');
   });
 
-  it('se cierra con un clic en el fondo, pero no con un clic dentro del panel', async () => {
-    const fixture = TestBed.createComponent(MobileNav);
-    const nav = TestBed.inject(MobileNavService);
+  it('se cierra al navegar y al tocar un enlace, aunque sea el de la página actual', async () => {
+    const { fixture, nav } = await openMenu();
+    await TestBed.inject(Router).navigateByUrl('/docs/theme');
+    expect(nav.isOpen()).toBe(false);
+    await fixture.whenStable();
+    await vi.waitFor(() => expect(dialog()).toBeNull());
+
     nav.open();
     await fixture.whenStable();
-    const dialog = (fixture.nativeElement as HTMLElement).querySelector('dialog')!;
-
-    dialog.querySelector('nav')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    dialog()!.querySelector('nav')!.click();
     expect(nav.isOpen()).toBe(true);
-
-    dialog.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    dialog()!.querySelector<HTMLElement>('a[href="/docs/theme"]')!.click();
     expect(nav.isOpen()).toBe(false);
+  });
+
+  it('si se destruye abierto, queda cerrado (al pasar a la vista previa de un Block)', async () => {
+    const { fixture, nav } = await openMenu();
+    fixture.destroy();
+    expect(nav.isOpen()).toBe(false);
+    expect(dialog()).toBeNull();
   });
 });

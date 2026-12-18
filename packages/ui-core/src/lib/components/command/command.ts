@@ -530,7 +530,7 @@ const FULLSCREEN_PANEL_CLASSES =
     >
       <ng-template mimiDialogContent>
         <mimi-command
-          class="max-h-[inherit] flex-1 rounded-none border-0 shadow-none"
+          [class]="commandClasses()"
           [size]="sized.effective()"
           [items]="items()"
           [placeholder]="placeholder()"
@@ -603,6 +603,14 @@ export class MimiCommandDialog<T = unknown> implements MimiCommandHost {
   protected readonly label = computed(() => this.ariaLabel() || this.texts.label);
   protected readonly panelClasses = computed(() =>
     cn(DIALOG_PANEL_CLASSES, this.userClass(), this.fullscreen() && FULLSCREEN_PANEL_CLASSES),
+  );
+
+  /** A pantalla completa, la lista llena el alto y el pie va abajo (sin el tope de la ventana). */
+  protected readonly commandClasses = computed(() =>
+    cn(
+      'max-h-[inherit] flex-1 rounded-none border-0 shadow-none',
+      this.fullscreen() && '[--mimi-command-list-height:none] [&_[data-slot=footer]]:mt-auto',
+    ),
   );
 
   protected onShortcut(event: KeyboardEvent): void {

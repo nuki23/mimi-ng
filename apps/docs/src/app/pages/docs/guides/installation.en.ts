@@ -113,7 +113,10 @@ export const INSTALLATION_EN: Translation<typeof INSTALLATION_ES> = {
             },
             { label: 'Replace a modified component' },
             {
-              text: 'The ones you did not touch are updated automatically when you run `ng g mimi` with a new version of the CLI, and it tells you which ones (for example, button from 0.9.4 to 0.9.5). If your Prettier reformatted them, they do not count as modified. The theme is updated too (`components/ui/theme/` and the utilities that `ng add` copied), if you did not modify it: new components use new tokens. If you modified it, it is left alone and the warning tells you what to do.',
+              text: 'The ones you did not touch are updated automatically when you run `ng g mimi` with a new version of the CLI, and it tells you which ones (for example, button from 0.9.5 to 0.9.6). If your Prettier reformatted them, they do not count as modified.',
+            },
+            {
+              text: 'The theme is updated too (`components/ui/theme/` and the utilities that `ng add` copied), if you did not modify it: new components use new tokens. If you modified it, it is left alone: if it did not change in the new version, the update goes on and says so; if it did, the warning tells you what to do.',
             },
             {
               text: 'All or nothing: if you modified a file of a component from an earlier version, none of its files is updated (so versions do not mix), nor the components that need it (Confirm uses Button). The warning says which one was not updated and why. To update it, save your changes (for example, in git), use `--overwrite` and apply them again, or merge them by hand with the original copy in `.mimi/base/`. With `--overwrite`, your version stays next to the original, in `.mimi/base/<file>.modificado`.',

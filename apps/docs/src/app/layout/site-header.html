@@ -200,14 +200,16 @@
       </svg>
     </a>
 
+    <!-- Safari no enfoca un botón al tocarlo: con focus(), el menú sabe a quién devolver el foco. -->
     <button
+      #menuButton
       type="button"
       appIconBtn="touch"
       class="-mr-1.5 lg:hidden"
+      aria-haspopup="dialog"
       [attr.aria-label]="t.openMenu"
-      aria-controls="docs-mobile-nav"
       [attr.aria-expanded]="mobileNav.isOpen()"
-      (click)="mobileNav.open()"
+      (click)="menuButton.focus(); mobileNav.open()"
     >
       <!-- Lucide menu (ISC), en línea para que @lucide/angular no entre en el bundle inicial -->
       <svg

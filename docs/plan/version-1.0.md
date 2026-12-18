@@ -257,6 +257,18 @@ La hizo el usuario (`docs/proceso/release.md`). Datos del usuario, anotados el 1
 - Despliegue: Cloudflare Workers Builds al fusionar el PR #43 en `main` (automático; su resultado, sin dato).
 - Escenarios: los de `docs/auto/componentes-b-2026-12-15.md`, sección 9, con el `.tgz` real y npm (proyecto nuevo con los nueve componentes; actualización desde la 0.9.3 de npm con el tema sin modificar y modificado, que avisa sin cambiar nada, y `--partial`). **Sin comprobar:** pnpm y yarn con el `.tgz`, y `--overwrite` con el tema modificado.
 
+## Publicación de la 0.9.5 (registro)
+
+La hizo el usuario (`docs/proceso/release.md`). Datos del usuario; los de npm y de git, comprobados también por Claude:
+
+- `@mimi-ng/cli@0.9.5` publicada en npm el `2026-12-16T02:59:01.279Z` (UTC; las 21:59 del 15/12/2026 en Colombia, UTC−5), según `npm view @mimi-ng/cli time`.
+- `dist-tags`: `{ latest: '0.9.5' }`.
+- Paquete publicado: 219 archivos, 1 609 969 bytes sin empaquetar, shasum `cdca4ffeb17c62c8b4b7fc47a4d1bc6f87768d63` (`npm view @mimi-ng/cli@0.9.5 dist`). Los mismos 219 archivos que el paquete de la preparación; el shasum no se compara (`npm publish` vuelve a empaquetar).
+- Etiqueta `v0.9.5` sobre `2e448ac` (`Merge pull request #44 from nuki23/auto/calidad-2026-12-16`, la fusión en `main`), según `git rev-list -n 1 v0.9.5`. **Se creó primero por error sobre `4c8924b`** (la fusión de la 0.9.4) y el usuario la movió el mismo día; `git ls-remote --tags origin` ya da `2e448ac`. De ahí la comprobación nueva en `docs/proceso/release.md`. Es una etiqueta ligera, como la `v0.9.4`.
+- Release de GitHub «v0.9.5», publicada por el usuario (dato del usuario).
+- Despliegue: Cloudflare Workers Builds al fusionar el PR #44 en `main` (automático; su resultado, sin dato).
+- Escenarios: los de `docs/auto/calidad-2026-12-16.md`, sección 6, con el `.tgz` real y npm (proyecto nuevo; actualización desde la 0.9.4 de npm sin modificar, con Rating modificado y con el tema modificado, que se detiene sin cambiar nada, y `--partial`). **Sin comprobar:** pnpm y yarn con el `.tgz`, y `--overwrite` con el tema modificado.
+
 ## Antes de la 1.0: revisión final del usuario
 
 (Hasta el 02/12/2026, «0.9.9: revisión final del usuario». Con D2, la 0.9.9 es una 0.9.x más, y esta revisión va en la última 0.9.x antes de la 1.0, cuando el usuario fije la fecha.)

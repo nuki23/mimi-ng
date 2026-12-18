@@ -72,7 +72,7 @@ describe('marca del sitio (R.25)', () => {
       const html = brandText(file).replace(/\s+/g, ' ');
       expect(html, file).toMatch(/src="mimi-logo-horizontal\.svg" alt="Mimi"[^>]*dark:hidden/);
       expect(html, file).toMatch(
-        /src="mimi-logo-horizontal-dark\.svg" alt="Mimi"[^>]*hidden h-9 w-auto dark:block/,
+        /src="mimi-logo-horizontal-dark\.svg" alt="Mimi"[^>]*h-9 w-auto not-dark:hidden/,
       );
     }
   });

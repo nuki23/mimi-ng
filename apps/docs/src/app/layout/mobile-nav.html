@@ -1,12 +1,11 @@
-<dialog
-  #dialog
-  id="docs-mobile-nav"
-  [attr.aria-label]="t.navigation"
-  class="m-0 mr-auto h-dvh max-h-dvh w-[280px] max-w-[85vw] border-r bg-background p-0 text-foreground shadow-card backdrop:bg-overlay lg:hidden"
-  (close)="nav.close()"
-  (click)="onDialogClick($event)"
+<mimi-sheet
+  side="left"
+  class="[--mimi-sheet-w:18rem]"
+  [closeButton]="false"
+  [aria-label]="t.navigation"
+  [(open)]="nav.isOpen"
 >
-  <div class="flex h-full flex-col">
+  <ng-template mimiSheetContent>
     <div class="flex h-15 shrink-0 items-center justify-between border-b px-5">
       <img
         src="mimi-logo-horizontal.svg"
@@ -15,24 +14,24 @@
         height="36"
         class="h-9 w-auto dark:hidden"
       />
+      <!-- «not-dark:hidden» y no «hidden dark:block»: el menú va en un overlay, y allí el .hidden de
+           components.css (que llega después) le gana al dark:block del CSS global. -->
       <img
         src="mimi-logo-horizontal-dark.svg"
         alt="Mimi"
         width="85"
         height="36"
-        class="hidden h-9 w-auto dark:block"
+        class="h-9 w-auto not-dark:hidden"
       />
       <button
         type="button"
-        appIconBtn
-        class="-mr-2"
+        appIconBtn="touch"
+        class="-mr-3"
         [attr.aria-label]="t.closeMenu"
         (click)="nav.close()"
       >
-        <!-- Lucide x (ISC), en línea para que @lucide/angular no entre en el bundle inicial -->
+        <!-- Lucide x (ISC) -->
         <svg
-          width="18"
-          height="18"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -46,7 +45,13 @@
         </svg>
       </button>
     </div>
-    <div class="flex flex-1 flex-col gap-6 overflow-y-auto px-5 py-6">
+    <!-- Sobre el fondo de la hoja (popover), muted no se distingue en oscuro: lo actual, en accent. -->
+    <div
+      data-slot="mobile-nav"
+      style="--mimi-muted: var(--mimi-accent)"
+      class="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-5 py-6"
+      (click)="onClick($event)"
+    >
       <!-- La navegación principal y el idioma de la cabecera (diseño nuevo, 08/12/2026). -->
       <nav [attr.aria-label]="t.main">
         <ul class="flex flex-col gap-0.5">
@@ -104,10 +109,7 @@
           }
         }
       </div>
-      <!-- DOCS_NAV se carga al abrir el panel por primera vez y se queda (M.13). -->
-      @if (sections(); as sections) {
-        <app-docs-sidebar [sections]="sections" />
-      }
+      <app-docs-sidebar [sections]="sections" />
     </div>
-  </div>
-</dialog>
+  </ng-template>
+</mimi-sheet>

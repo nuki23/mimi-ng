@@ -52,10 +52,10 @@ const EMPTY =
 
 /**
  * El botón de cada estrella editable: sin fondo; foco y clic como Checkbox. El área táctil solo
- * crece en alto: a lo ancho taparía a la estrella de al lado.
+ * crece en alto: a lo ancho taparía a la estrella de al lado. Nunca mide menos de 24 × 24 px.
  */
 const STAR_BUTTON = cn(
-  'relative mimi-touch-y inline-flex cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border-0 bg-transparent p-0.5 mimi-transition',
+  'relative mimi-touch-y inline-flex min-h-6 min-w-6 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border-0 bg-transparent p-0.5 mimi-transition',
   'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-1 focus-visible:outline-ring',
   'enabled:active:scale-(--mimi-press-scale-sm) disabled:cursor-not-allowed',
 );

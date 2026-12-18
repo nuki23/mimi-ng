@@ -97,18 +97,18 @@ describe('MimiSidebar', { timeout: 20_000 }, () => {
     expect(q<HTMLButtonElement>('[data-test="trigger"]').hidden).toBe(true);
   });
 
-  it('el botón de plegar: aria-expanded, aria-controls y su nombre cambian; plegada, los textos quedan solo para los lectores', async () => {
+  it('el botón de plegar: aria-expanded cambia y su nombre no (M.49); plegada, los textos quedan solo para los lectores', async () => {
     const { bar, collapse, host, q, settle } = await setup();
     expect(collapse().getAttribute('aria-expanded')).toBe('true');
     expect(collapse().getAttribute('aria-controls')).toBe(bar().id);
-    expect(collapse().getAttribute('aria-label')).toBe('Collapse menu');
+    expect(collapse().getAttribute('aria-label')).toBe('Side menu');
     collapse().click();
     await settle();
     expect(host.collapsed()).toBe(true);
     expect(bar().dataset['state']).toBe('collapsed');
     expect(bar().hasAttribute('data-collapsed')).toBe(true);
     expect(collapse().getAttribute('aria-expanded')).toBe('false');
-    expect(collapse().getAttribute('aria-label')).toBe('Expand menu');
+    expect(collapse().getAttribute('aria-label')).toBe('Side menu');
     for (const sel of ['[mimiSidebarLabel]', '[mimiSidebarGroupLabel]', '[mimiSidebarBadge]'])
       expect(q(sel).classList).toContain('sr-only');
     // El ítem sigue teniendo nombre: su texto está en el DOM.
@@ -180,9 +180,20 @@ describe('MimiSidebar', { timeout: 20_000 }, () => {
 
   it('textos en español con provideMimiSidebarText', async () => {
     const { collapse, settle } = await setup(true);
-    expect(collapse().getAttribute('aria-label')).toBe('Colapsar el menú');
+    expect(collapse().getAttribute('aria-label')).toBe('Menú lateral');
     collapse().click();
     await settle();
-    expect(collapse().getAttribute('aria-label')).toBe('Expandir el menú');
+    expect(collapse().getAttribute('aria-label')).toBe('Menú lateral');
+  });
+
+  it('tus textos de antes, sin `toggle`: el nombre fijo es tu `collapse`, no el inglés', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideMimiSidebarText({ collapse: 'Plier le menu', expand: 'Déplier le menu' })],
+    });
+    const { collapse, settle } = await setup();
+    expect(collapse().getAttribute('aria-label')).toBe('Plier le menu');
+    collapse().click();
+    await settle();
+    expect(collapse().getAttribute('aria-label')).toBe('Plier le menu');
   });
 });

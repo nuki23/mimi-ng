@@ -197,7 +197,7 @@ const ICON_BUTTON = cn(
     type: 'button',
     '[class]': 'classes()',
     '[hidden]': 'sidebar.mobile()',
-    '[attr.aria-label]': 'ariaLabel() || (sidebar.isCollapsed() ? text.expand : text.collapse)',
+    '[attr.aria-label]': 'ariaLabel() || text.toggle || text.collapse',
     '[attr.aria-expanded]': '!sidebar.isCollapsed()',
     '[attr.aria-controls]': 'sidebar.id',
     '(click)': 'sidebar.toggle()',
