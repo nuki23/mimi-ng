@@ -94,7 +94,7 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
   - Los push a `auto/**` (con el filtro de `solo-documentos.mjs`) van a su propio workflow, con nombres distintos de los obligatorios. `ci.yml` queda para `pull_request` y `main`, siempre completo, con los nombres del ruleset («Formato y build», «Pruebas», «Playwright (<navegador>)»).
   - Criterios de hecho: una prueba que falle si un trabajo de un push de rama tiene el nombre de un check obligatorio; los nombres de `ci.yml`, sin cambios; dicho en el informe si hay que tocar el ruleset.
   - v0.9.7 · S · Depende de: M.51 · Bloquea: —
-- [ ] M.54 Slider y Progress en alto contraste (decisión 2): con los colores forzados de Windows, Slider pierde la pista y Progress no se ve, como le pasaba a Switch (M.47).
+- [x] M.54 Slider y Progress en alto contraste (decisión 2; **hecha el 18/12/2026**): con los colores forzados de Windows, Slider pierde la pista y Progress no se ve, como le pasaba a Switch (M.47).
   - Criterios de hecho: casos nuevos en `apps/docs/e2e/forced-colors.spec.ts` que fallen antes; el aspecto normal no cambia; capturas.
   - v0.9.7 · S · Depende de: M.47 · Bloquea: —
 - [ ] M.55 Bajar el CSS global del sitio (decisión 3; a 0,22 kB del aviso de 180 kB): lo que está en el CSS global solo por la cabecera (Command, Sheet, Dropdown Menu…) pasa a la hoja que ya se carga aparte, sin parpadeo al abrir el buscador ni el menú.

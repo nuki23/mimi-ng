@@ -52,8 +52,13 @@ const FILL_STROKE: Record<MimiProgressTone, string> = {
   danger: 'stroke-destructive',
 };
 
+/**
+ * En alto contraste (colores forzados) el navegador quita los fondos: la barra lleva entonces un
+ * borde, y lo que lleva, el color del sistema para lo resaltado. Fuera de ese modo, nada cambia.
+ */
 const BAR_CLASSES =
-  'relative block w-full overflow-hidden rounded-full bg-[color:var(--mimi-progress-track,var(--mimi-track,var(--mimi-input)))]';
+  'relative block w-full overflow-hidden rounded-full bg-[color:var(--mimi-progress-track,var(--mimi-track,var(--mimi-input)))] forced-colors:border-[length:var(--mimi-border-width,1px)]';
+const FORCED_FILL = 'forced-colors:forced-color-adjust-none forced-colors:bg-[color:Highlight]';
 const BAR_HEIGHT: Record<MimiSize, string> = {
   sm: 'h-1',
   md: 'h-[var(--mimi-progress-height,8px)]',
@@ -193,8 +198,10 @@ export class MimiProgress {
       this.userClass(),
     ),
   );
-  protected readonly barFill = computed(() => cn(BAR_FILL, FILL_BG[this.tone()]));
-  protected readonly barIndeterminate = computed(() => cn(BAR_INDETERMINATE, FILL_BG[this.tone()]));
+  protected readonly barFill = computed(() => cn(BAR_FILL, FILL_BG[this.tone()], FORCED_FILL));
+  protected readonly barIndeterminate = computed(() =>
+    cn(BAR_INDETERMINATE, FILL_BG[this.tone()], FORCED_FILL),
+  );
   protected readonly trackClass = computed(() =>
     cn(
       'fill-none stroke-[color:var(--mimi-progress-track,var(--mimi-track,var(--mimi-input)))]',

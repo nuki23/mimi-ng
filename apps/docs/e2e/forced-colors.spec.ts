@@ -43,6 +43,31 @@ test('Switch: se ven la pista y el pulgar, y el pulgar cambia de lado (M.47)', a
   await expect.poll(side).toBeCloseTo(18, 0);
 });
 
+/** El fondo de la parte llena se distingue del de la pista (y no es transparente). */
+const filled = (fill: Locator, track: Locator) =>
+  Promise.all(
+    [fill, track].map((el) => el.evaluate((e) => getComputedStyle(e).backgroundColor)),
+  ).then(([a, b]) => a !== b && a !== 'rgba(0, 0, 0, 0)');
+
+test('Slider: se ven la pista y la parte llena (M.54)', async ({ page }) => {
+  await openDoc(page, '/docs/components/slider');
+  const slider = page.locator('[data-slot="example"] mimi-slider').first();
+  const track = slider.locator('[data-slot="track"]');
+  expect(await marked(track)).toBe(true);
+  expect(await filled(slider.locator('[data-slot="fill"]'), track)).toBe(true);
+  expect(await marked(slider.locator('[data-slot="thumb"]').first())).toBe(true);
+});
+
+test('Progress: se ven la barra y lo que lleva, también sin valor (M.54)', async ({ page }) => {
+  await openDoc(page, '/docs/components/progress');
+  const bars = page.locator('[data-slot="example"] mimi-progress[data-shape="bar"]');
+  for (const state of ['determinate', 'indeterminate']) {
+    const bar = bars.and(page.locator(`[data-state="${state}"]`)).first();
+    expect(await marked(bar), state).toBe(true);
+    expect(await filled(bar.locator('[data-slot="fill"]'), bar), state).toBe(true);
+  }
+});
+
 test('Time Picker: la hora elegida se distingue de las demás', async ({ page }) => {
   await openDoc(page, '/docs/components/time-picker');
   await page.locator('[data-slot="example"] mimi-time-picker button').first().click();
