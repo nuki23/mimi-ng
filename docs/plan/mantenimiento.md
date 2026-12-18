@@ -90,7 +90,7 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
   - v0.9.6 · S · Depende de: — · Bloquea: —
 - [ ] M.52 Image Preview, **después de la 1.0** (decisión 7 del usuario): mover la imagen con zoom sin arrastrar ni teclado (WCAG 2.5.7; por ejemplo, botones) y anunciar el giro, que necesita un texto opcional nuevo en `MIMI_IMAGE_PREVIEW_TEXT`.
   - v1.x · S · Depende de: — · Bloquea: —
-- [~] M.53 La CI de las ramas aparte (decisión 1 del usuario sobre `docs/auto/calidad-2-2026-12-16.md`, prioridad alta). Con los nombres fijos de la M.51, un trabajo omitido de un push a `auto/**` se llama igual que el obligatorio del PR, y GitHub cuenta un omitido como aprobado. Informe: `docs/auto/calidad-3-2026-12-18.md`.
+- [x] M.53 La CI de las ramas aparte (decisión 1 del usuario sobre `docs/auto/calidad-2-2026-12-16.md`, prioridad alta; **hecha el 18/12/2026**: `ci-rama.yml` llama a `ci.yml` y sus checks salen como «Rama / …»). Con los nombres fijos de la M.51, un trabajo omitido de un push a `auto/**` se llama igual que el obligatorio del PR, y GitHub cuenta un omitido como aprobado. Informe: `docs/auto/calidad-3-2026-12-18.md`.
   - Los push a `auto/**` (con el filtro de `solo-documentos.mjs`) van a su propio workflow, con nombres distintos de los obligatorios. `ci.yml` queda para `pull_request` y `main`, siempre completo, con los nombres del ruleset («Formato y build», «Pruebas», «Playwright (<navegador>)»).
   - Criterios de hecho: una prueba que falle si un trabajo de un push de rama tiene el nombre de un check obligatorio; los nombres de `ci.yml`, sin cambios; dicho en el informe si hay que tocar el ruleset.
   - v0.9.7 · S · Depende de: M.51 · Bloquea: —
