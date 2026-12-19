@@ -51,7 +51,7 @@ export class AiFlow {
   protected readonly t = injectAiText().t;
 }
 
-/** Los dos niveles: lo que se puede usar hoy y lo que llega con `ng g mimi:ai`. */
+/** Los dos niveles: lo que se puede usar hoy y lo que llega con `ng g mimi-ai`. */
 @Component({
   selector: 'app-ai-levels',
   imports: [DocText, MimiBadge, RouterLink],
@@ -144,7 +144,7 @@ export class AiFiles {
   protected readonly paste = this.t.files.paste(`${SITE_ORIGIN}${this.files[0]}`);
 }
 
-/** Lo que agregará `ng g mimi:ai`: el árbol de archivos y el bloque de AGENTS.md. */
+/** Lo que agregará `ng g mimi-ai`: el árbol de archivos y el bloque de AGENTS.md. */
 @Component({
   selector: 'app-ai-install',
   // prettier-ignore

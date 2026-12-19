@@ -21,8 +21,8 @@
   - v0.9.x · M · Depende de: 1.0-18 · Bloquea: IA.2, IA.3
   - En la configuración de cada página (`DocPage` y `BlockPage`), cuatro campos: **para qué**, **cuándo usarlo**, **cuándo NO** y **palabras clave**. De ahí sale un `mimi.json` que leen la IA y las tareas siguientes.
   - Los campos se escriben una sola vez, en la configuración: `llms.txt`, el `.md` y el manifiesto salen de ahí.
-  - Trampa: el proyecto del usuario ya tiene un `mimi.json`, el de la CLI (lo escribe `init`). Son archivos distintos (ver «Pendiente de decidir»).
-  - Criterios de hecho: los cuatro campos en todos los componentes y Blocks, en español y en inglés, con una prueba que falle si falta alguno; el manifiesto se genera al compilar; los «cuándo NO» nombran la pieza que sí conviene.
+  - **Dónde vive (decidido por el usuario el 19/12/2026):** se publica en el sitio y viaja dentro del paquete de la CLI. **No se copia al proyecto del usuario**, que ya tiene un `mimi.json` distinto: la configuración que escribe `init`.
+  - Criterios de hecho: los cuatro campos en todos los componentes y Blocks, en español y en inglés, con una prueba que falle si falta alguno; el manifiesto se genera al compilar, está en el sitio y en el paquete de la CLI, y ni `ng add` ni `ng g mimi` lo copian al proyecto; los «cuándo NO» nombran la pieza que sí conviene.
 - [ ] **IA.2** Los avisos en desarrollo (1.0-19) y `mimi:check`
   - v0.9.x · L · Depende de: IA.1 y 1.0-17 (la pide la 1.0-19, [`version-1.0.md`](version-1.0.md)) · Bloquea: IA.3, IA.4
   - `mimi:check` revisa el proyecto del usuario, con o sin IA: colores fijos, entradas que no existen, sintaxis vieja de Angular (`*ngIf`), imports y accesibilidad básica (un campo sin etiqueta). Salida para personas y en JSON.
@@ -33,8 +33,10 @@
   - Base técnica: `@modelcontextprotocol/sdk`. Al 18/12/2026, la 1.32.3 (MIT, Node 18 o más): trae también versión CommonJS, que la CLI necesita (spec 3), pesa 4,5 MB sin comprimir y tiene 17 dependencias directas (entre ellas `express` y `hono`).
   - Trampa: en `dependencies`, la descarga todo el que instala la CLI, use IA o no. Al hacerla, medir cuánto crece la instalación e informarlo.
   - Criterios de hecho: una prueba por herramienta con un cliente real; «agregar» hace lo mismo que `ng g mimi` y respeta los archivos modificados; sin conexión a internet.
-- [ ] **IA.4** `ng g mimi:ai`: instala lo de IA
+- [ ] **IA.4** `ng g mimi-ai`: instala lo de IA
   - v0.9.x · L · Depende de: IA.2, IA.3 · Bloquea: —
+  - **El nombre (decidido por el usuario el 19/12/2026):** `ng g mimi-ai`, y `ng g mimi-ai --remove` para quitarlo. No puede llevar dos puntos porque Angular lee lo que va antes de ellos como el nombre de un paquete, y el nuestro es `@mimi-ng/cli`, no `mimi` (que en npm es de otra persona).
+  - Se invoca igual que `ng g mimi`: basta con un schematic `mimi-ai` en `packages/cli/src/collection.json`. `ng add` ya deja `@mimi-ng/cli` en `cli.schematicCollections` de `angular.json`, y Angular busca ahí, por su nombre exacto, los comandos sin dos puntos (leído el 19/12/2026 en `@angular/cli`; se prueba al hacer la tarea).
   - Pregunta qué asistente se usa y escribe solo lo suyo:
     - `.mcp.json` en la raíz, y `.cursor/mcp.json` o `.vscode/mcp.json` según el asistente;
     - un bloque marcado en `AGENTS.md`, con `@AGENTS.md` en `CLAUDE.md` **solo si ya existe**;
@@ -54,5 +56,4 @@
 
 ## PENDIENTE DE DECIDIR
 
-- **IA.4: el nombre del comando.** `ng g mimi:ai` **no puede funcionar así**: Angular lee lo que va antes de los dos puntos como el nombre de un paquete, y el nuestro es `@mimi-ng/cli`. Comprobado el 18/12/2026 en un proyecto con Mimi: `Collection "mimi" cannot be resolved`. Además, en npm existe un paquete `mimi` de otra persona: quien intente arreglarlo instalándolo tendría código ajeno. **Recomendación:** `ng g mimi-ai` (funciona igual que `ng g mimi`, sin paquetes nuevos). Al decidirlo, se cambia en la portada y en Para IA, que hoy muestran `ng g mimi:ai` con «Pronto».
-- **IA.1: dónde vive el manifiesto.** El proyecto del usuario ya tiene un `mimi.json`, la configuración que escribe la CLI. **Recomendación:** que el manifiesto se publique en el sitio y viaje dentro de la CLI, sin copiarse al proyecto, para no mezclar los dos.
+Nada abierto. El nombre del comando (IA.4) y dónde vive el manifiesto (IA.1) los decidió el usuario el 19/12/2026; están en su tarea.

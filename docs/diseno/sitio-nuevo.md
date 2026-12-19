@@ -103,7 +103,7 @@ En este orden:
 7. **Accesibilidad:** 4 puntos y, al lado, un Select abierto con las teclas.
 8. **Buenas prácticas:** 4 tarjetas pequeñas de Haz/Evita y «Ver la guía».
 9. **Hecho para el Angular de hoy:** 4 tarjetas en 2×2.
-10. **Con IA, o sin ella** (14/12/2026): «La IA usa Mimi sin equivocarse», 4 tarjetas en 2×2 (`llms.txt`, «Disponible»; `npm run mimi:check`, `/mimi:theme "colores del mar"` y `ng g mimi:ai`, «Pronto») y «Ver Para IA». La frase dice que sin IA nada de esto llega a la app.
+10. **Con IA, o sin ella** (14/12/2026): «La IA usa Mimi sin equivocarse», 4 tarjetas en 2×2 (`llms.txt`, «Disponible»; `npm run mimi:check`, `/mimi:theme "colores del mar"` y `ng g mimi-ai`, «Pronto») y «Ver Para IA». La frase dice que sin IA nada de esto llega a la app.
 11. **Blocks:** 4 miniaturas y «Ver los 9 Blocks».
 12. **Cierre:** «Empieza en un minuto», también con «Pruébalo sin instalar».
 13. **Pie:** 4 columnas, con Aprende Mimi, Buenas prácticas, Migrar, Versiones y cambios, y Para IA (llms.txt).
@@ -175,8 +175,9 @@ En este orden:
 
 - Un aviso: hoy ya se puede usar `llms.txt`, el Markdown de cada página y «Copiar como Markdown», en español y en inglés; lo demás es opcional.
 - **llms.txt (Disponible):** los cuatro archivos (también `/en/llms.txt`), «Cómo usarlo» (el texto para pegarle al asistente) y «¿Hay que decírselo cada vez?».
-- **`ng g mimi:ai` (con AGENTS.md), comandos `/mimi` y `mimi:check` (Pronto).** Comandos: `/mimi:use`, `/mimi:component` (paso a paso), `/mimi:page` (descripción, foto o Figma), `/mimi:theme` y `/mimi:review`.
+- **`ng g mimi-ai` (con AGENTS.md), comandos `/mimi` y `mimi:check` (Pronto).** Comandos: `/mimi:use`, `/mimi:component` (paso a paso), `/mimi:page` (descripción, foto o Figma), `/mimi:theme` y `/mimi:review`.
 - **MCP (más adelante, opcional)** con sus cuatro herramientas, y **«Y si no usas IA»**.
+- **Dos cambios sobre las vistas, decididos por el usuario el 19/12/2026:** el comando se llama `ng g mimi-ai` (en las vistas llevaba dos puntos, y así Angular no lo encuentra; [`mimi-ia.md`](../plan/mimi-ia.md)), y la página se llama «Para IA» en el menú y en el título (en las vistas, «Resumen»).
 
 ## Notas
 

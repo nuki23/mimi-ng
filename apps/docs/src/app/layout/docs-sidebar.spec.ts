@@ -171,7 +171,7 @@ describe('DOCS_NAV', () => {
     // La página existe desde la 1.0-25; lo que explica y todavía no se puede usar, «Pronto».
     expect(ai.map((i) => [i.title, i.status])).toEqual([
       ['Para IA', 'ready'],
-      ['ng g mimi:ai', 'soon'],
+      ['ng g mimi-ai', 'soon'],
       ['Comandos /mimi', 'soon'],
       ['mimi:check', 'soon'],
       ['MCP', 'soon'],

@@ -30,12 +30,12 @@ export const AI_EN: Translation<GuidePage> = {
         },
         { label: 'The files and the text for your assistant', markdown: live.files },
         {
-          text: 'Do I have to say it every time? Today, yes: in every new conversation. Once `ng g mimi:ai` exists, no longer.',
+          text: 'Do I have to say it every time? Today, yes: in every new conversation. Once `ng g mimi-ai` exists, no longer.',
         },
       ],
     },
     {
-      title: 'ng g mimi:ai',
+      title: 'ng g mimi-ai',
       blocks: [
         {
           text: 'A command that will ask which assistant you use and add only what you ask for. It will not touch your code, and `--remove` will take everything out.',
@@ -68,7 +68,7 @@ export const AI_EN: Translation<GuidePage> = {
       title: 'MCP',
       blocks: [
         {
-          text: '`llms.txt` is the manual the AI reads if you ask it to. The MCP will be tools the AI uses on its own when it needs them, with the API of the version you have installed. `ng g mimi:ai` will set it up.',
+          text: '`llms.txt` is the manual the AI reads if you ask it to. The MCP will be tools the AI uses on its own when it needs them, with the API of the version you have installed. `ng g mimi-ai` will set it up.',
         },
         { label: 'The four tools', markdown: live.tools },
       ],
@@ -77,7 +77,7 @@ export const AI_EN: Translation<GuidePage> = {
       title: 'And if you do not use AI',
       blocks: [
         {
-          text: 'Mimi works in full without any of this. No AI file reaches your app or what the CLI copies: `llms.txt` lives on this site, and the rest will only be added if you run `ng g mimi:ai`.',
+          text: 'Mimi works in full without any of this. No AI file reaches your app or what the CLI copies: `llms.txt` lives on this site, and the rest will only be added if you run `ng g mimi-ai`.',
         },
       ],
     },

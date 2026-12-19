@@ -18,7 +18,7 @@ export const AI_TEXT_EN: AiText = {
       link: 'See llms.txt',
     },
     {
-      title: 'With ng g mimi:ai',
+      title: 'With ng g mimi-ai',
       text: 'Your assistant will know Mimi in every session: instructions, commands, the MCP and the check.',
       link: 'See what it will add',
     },
@@ -38,7 +38,7 @@ export const AI_TEXT_EN: AiText = {
       `Before using Mimi, read ${url}\nand the page of every component you are going to use.`,
   },
   install: {
-    treeLabel: 'The files ng g mimi:ai will add',
+    treeLabel: 'The files ng g mimi-ai will add',
     tree: [
       ['my-app/', ''],
       ['├─ AGENTS.md', 'the Mimi block (about 10 lines)'],

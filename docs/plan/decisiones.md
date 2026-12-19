@@ -14,10 +14,7 @@ Una línea por pregunta, con la tarea donde está escrita completa. Se actualiza
 
 **(a) Compartidas:** ninguna abierta.
 
-**(b) Al empezar su tarea.**
-
-- IA.4: ¿cómo se llama el comando que instala lo de IA? `ng g mimi:ai` no puede funcionar con el paquete `@mimi-ng/cli` (recomendación: `ng g mimi-ai`); [`mimi-ia.md`](mimi-ia.md).
-- IA.1: ¿dónde vive el manifiesto, si el proyecto del usuario ya tiene un `mimi.json`? (recomendación: en el sitio y dentro de la CLI); [`mimi-ia.md`](mimi-ia.md).
+**(b) Al empezar su tarea:** ninguna abierta.
 
 **(c) Se deciden solo si se llega a esa parte.**
 

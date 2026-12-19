@@ -185,7 +185,7 @@ describe('HomeSections', () => {
       ['llms.txt', 'Disponible'],
       ['npm run mimi:check', 'Pronto'],
       ['/mimi:theme "colores del mar"', 'Pronto'],
-      ['ng g mimi:ai', 'Pronto'],
+      ['ng g mimi-ai', 'Pronto'],
     ]);
   });
 

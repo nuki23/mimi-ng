@@ -45,13 +45,13 @@ export const AI_ES: GuidePage = {
         },
         {
           kind: 'note',
-          text: '¿Hay que decírselo cada vez? Hoy, sí: en cada conversación nueva. Cuando exista `ng g mimi:ai`, ya no.',
+          text: '¿Hay que decírselo cada vez? Hoy, sí: en cada conversación nueva. Cuando exista `ng g mimi-ai`, ya no.',
         },
       ],
     },
     {
       id: 'install',
-      title: 'ng g mimi:ai',
+      title: 'ng g mimi-ai',
       status: 'soon',
       blocks: [
         {
@@ -107,7 +107,7 @@ export const AI_ES: GuidePage = {
       blocks: [
         {
           kind: 'text',
-          text: '`llms.txt` es el manual que la IA lee si se lo pides. El MCP serán herramientas que la IA usará sola cuando las necesite, con la API de la versión que tienes instalada. Lo configurará `ng g mimi:ai`.',
+          text: '`llms.txt` es el manual que la IA lee si se lo pides. El MCP serán herramientas que la IA usará sola cuando las necesite, con la API de la versión que tienes instalada. Lo configurará `ng g mimi-ai`.',
         },
         {
           kind: 'live',
@@ -123,7 +123,7 @@ export const AI_ES: GuidePage = {
       blocks: [
         {
           kind: 'text',
-          text: 'Mimi funciona completa sin nada de esto. Ningún archivo de IA llega a tu app ni a lo que copia la CLI: `llms.txt` vive en este sitio, y lo demás solo se agregará si tú corres `ng g mimi:ai`.',
+          text: 'Mimi funciona completa sin nada de esto. Ningún archivo de IA llega a tu app ni a lo que copia la CLI: `llms.txt` vive en este sitio, y lo demás solo se agregará si tú corres `ng g mimi-ai`.',
         },
       ],
     },

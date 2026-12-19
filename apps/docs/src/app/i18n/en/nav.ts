@@ -33,7 +33,7 @@ export const NAV_TITLES_EN: Readonly<Record<string, string>> = {
   Accesibilidad: 'Accessibility',
   Compatibilidad: 'Compatibility',
   'Migrar desde PrimeNG / NG-ZORRO': 'Migrate from PrimeNG / NG-ZORRO',
-  'ng g mimi:ai': 'ng g mimi:ai',
+  'ng g mimi-ai': 'ng g mimi-ai',
   'Comandos /mimi': '/mimi commands',
   'mimi:check': 'mimi:check',
   MCP: 'MCP',

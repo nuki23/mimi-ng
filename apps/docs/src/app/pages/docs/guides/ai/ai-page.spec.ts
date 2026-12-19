@@ -28,7 +28,7 @@ describe('Para IA (1.0-25)', () => {
     });
     expect(titles).toEqual([
       ['llms.txt', 'Disponible'],
-      ['ng g mimi:ai', 'Pronto'],
+      ['ng g mimi-ai', 'Pronto'],
       ['Comandos /mimi', 'Pronto'],
       ['mimi:check', 'Pronto'],
       ['MCP', 'Pronto'],

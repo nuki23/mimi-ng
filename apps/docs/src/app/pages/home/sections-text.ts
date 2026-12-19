@@ -231,7 +231,7 @@ const ES = {
         text: 'Un tema nuevo con el contraste comprobado, en claro y oscuro. Todo lo hecho con Mimi cambia a la vez.',
       },
       {
-        code: 'ng g mimi:ai',
+        code: 'ng g mimi-ai',
         title: 'Se instala con un comando',
         text: 'Elige tu agente y agrega AGENTS.md y los comandos /mimi. No toca tu código; --remove lo quita todo.',
       },
@@ -425,7 +425,7 @@ const EN: SectionsText = {
         text: 'A new theme with its contrast checked, in light and dark. Everything made with Mimi changes at once.',
       },
       {
-        code: 'ng g mimi:ai',
+        code: 'ng g mimi-ai',
         title: 'It installs with one command',
         text: 'Choose your agent and it adds AGENTS.md and the /mimi commands. It does not touch your code; --remove takes everything out.',
       },
