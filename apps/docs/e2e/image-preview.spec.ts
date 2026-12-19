@@ -125,12 +125,17 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
+// La barra pasa a dos filas antes de cortar el nombre (M.56, decisión del usuario: a 390 px se
+// leía «Mont…» al lado de los botones). El nombre solo se corta si no cabe ni en su propia fila.
 for (const { name, width, scale, rows } of [
-  { name: 'a 390 px, en una fila', width: 390, scale: 1, rows: 1 },
+  { name: 'a 1280 px, en una fila', width: 1280, scale: 1, rows: 1 },
+  { name: 'a 390 px, en dos filas', width: 390, scale: 1, rows: 2 },
   { name: 'a 320 px, en dos filas', width: 320, scale: 1, rows: 2 },
   { name: 'a 390 px con el texto al 200 %, en dos filas', width: 390, scale: 2, rows: 2 },
 ]) {
-  test(`la barra ${name}: el nombre y el contador se ven (M.49)`, async ({ page }) => {
+  test(`la barra ${name}: el nombre entero, y el contador y los botones a la vista (M.56)`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width, height: 800 });
     await openDoc(page, PATH);
     await page.evaluate((s) => (document.documentElement.style.fontSize = `${16 * s}px`), scale);
@@ -142,19 +147,48 @@ for (const { name, width, scale, rows } of [
     const zoomOut = await box('zoom-out');
     const counter = await box('counter');
     expect(zoomOut.y >= title.y + title.height).toBe(rows === 2);
-    // El contador, dentro de la píldora; el nombre, con sitio; y nada se sale del visor.
-    expect(counter.x + counter.width).toBeLessThanOrEqual(title.x + title.width);
-    const name = await viewer(page)
+    // El nombre («Montañas»), entero; el contador, dentro de la píldora; en una fila, la píldora
+    // no llega a los botones; y nada se sale del visor.
+    const text = await viewer(page)
       .locator('[data-slot="title"] > span')
       .first()
       .evaluate((el) => ({ shown: el.clientWidth, full: el.scrollWidth }));
-    if (rows === 2) expect(name.shown).toBe(name.full);
-    else expect(name.shown).toBeGreaterThan(24);
+    expect(text.shown).toBe(text.full);
+    expect(counter.x + counter.width).toBeLessThanOrEqual(title.x + title.width);
+    if (rows === 1) expect(title.x + title.width).toBeLessThanOrEqual(zoomOut.x);
     const close = await box('close');
     expect(close.x + close.width).toBeLessThanOrEqual(width - 16);
     expect(title.x).toBeGreaterThanOrEqual(16);
   });
 }
+
+test('un nombre que no cabe ni en su fila se corta, y el contador sigue a la vista (M.56)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await openDoc(page, PATH);
+  await demoThumbs(page).nth(1).click();
+  await expect(viewer(page)).toBeVisible();
+  const title = viewer(page).locator('[data-slot="title"]');
+  await title
+    .locator('span')
+    .first()
+    .evaluate((el) => (el.textContent = 'Montañas nevadas al amanecer, vistas desde el refugio'));
+  const [pill, bar, counter, zoomOut] = await Promise.all(
+    ['title', 'toolbar', 'counter', 'zoom-out'].map(
+      async (slot) => (await viewer(page).locator(`[data-slot="${slot}"]`).boundingBox())!,
+    ),
+  );
+  const text = await title
+    .locator('span')
+    .first()
+    .evaluate((el) => ({ shown: el.clientWidth, full: el.scrollWidth }));
+  expect(text.shown).toBeLessThan(text.full);
+  // Sola en su fila y del ancho de la barra; los botones, debajo; el contador, dentro.
+  expect(zoomOut.y).toBeGreaterThanOrEqual(pill.y + pill.height);
+  expect(pill.width).toBeCloseTo(bar.width, 0);
+  expect(counter.x + counter.width).toBeLessThanOrEqual(pill.x + pill.width);
+});
 
 test('abierto con un botón propio, al cerrar el foco vuelve a ese botón (M.49)', async ({
   page,

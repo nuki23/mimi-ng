@@ -2,8 +2,9 @@
  * Los filtros de la CI (decididos por el usuario el 14/12/2026):
  * - «CLI en proyectos limpios» corre en push y en PR solo si cambia la CLI o lo que instala
  *   (`packages/**`, el lockfile, `package.json` o el propio workflow); el cron y el manual, igual.
- * - «CI», en un push a una rama `auto/…`, no corre si desde su última CI en verde solo cambiaron
- *   documentos; en los PR y en `main`, sin filtros (los checks obligatorios de `main` salen del PR).
+ * - «CI · rama» (los push a una rama `auto/…`) no corre si desde su última corrida en verde solo
+ *   cambiaron documentos; «CI» (los PR y `main`) corre siempre: los checks obligatorios de `main`
+ *   salen del PR. Desde la 0.9.7 (M.53) son dos workflows, con nombres distintos.
  *
  * Los documentos que leen las pruebas o el build cuentan como código: si cambian, la CI corre.
  * Se lee con fs y se ejecuta el script con el mismo Node, sin importarlos (ver agents.spec.ts).
@@ -13,7 +14,10 @@ const ciNode = (
     process: { cwd(): string; execPath: string; getBuiltinModule(id: string): unknown };
   }
 ).process;
-const ciFs = ciNode.getBuiltinModule('node:fs') as { readFileSync(p: string, e: 'utf8'): string };
+const ciFs = ciNode.getBuiltinModule('node:fs') as {
+  readFileSync(p: string, e: 'utf8'): string;
+  readdirSync(p: string): string[];
+};
 const ciChild = ciNode.getBuiltinModule('node:child_process') as {
   spawnSync(
     cmd: string,
@@ -39,6 +43,39 @@ function ciOnlyDocs(files: string[]): string {
 
 /** El bloque `on:` de un workflow, hasta la siguiente clave de primer nivel. */
 const ciOnBlock = (yml: string) => /\non:\n([\s\S]*?)\n[a-z]/.exec(yml)![1];
+
+/** Los workflows del repo. */
+const CI_WORKFLOWS = ciFs
+  .readdirSync(`${CI_ROOT}/.github/workflows`)
+  .filter((file) => file.endsWith('.yml'))
+  .map((file) => `.github/workflows/${file}`);
+
+/** Los checks que exige el ruleset `proteger-main` (desde el 17/12/2026, con «Pruebas»). */
+const REQUIRED_CHECKS = [
+  'Formato y build',
+  'Pruebas',
+  ...['chromium', 'firefox', 'webkit', 'android', 'iphone'].map((p) => `Playwright (${p})`),
+];
+
+/**
+ * Los nombres con que salen los checks de un workflow: el `name` de cada trabajo; con matriz de
+ * `project`, GitHub le añade el proyecto («Playwright (chromium)»); y si el trabajo llama a otro
+ * workflow (`uses:`), sale «llamador / llamado».
+ */
+function ciCheckNames(file: string): string[] {
+  const yml = ciRead(file);
+  const jobs = yml.slice(yml.indexOf('\njobs:\n') + 7);
+  return jobs
+    .split(/\n(?= {2}[a-z][\w-]*:\n)/)
+    .filter((block) => /^ {2}[a-z][\w-]*:\n/.test(block))
+    .flatMap((block) => {
+      const name = /\n {4}name: (.*)/.exec(block)?.[1] ?? '';
+      const uses = /\n {4}uses: \.\/(\.github\/workflows\/.*\.yml)/.exec(block)?.[1];
+      if (uses) return ciCheckNames(uses).map((called) => `${name} / ${called}`);
+      const projects = /\n {8}project: \[(.*)\]/.exec(block)?.[1];
+      return projects ? projects.split(', ').map((p) => `${name} (${p})`) : [name];
+    });
+}
 
 describe('filtros de la CI (14/12/2026)', () => {
   it('«CLI en proyectos limpios»: push y PR solo con cambios de la CLI; cron y manual, igual', () => {
@@ -71,26 +108,61 @@ describe('filtros de la CI (14/12/2026)', () => {
   it('«CI»: en los PR y en main, sin filtros de rutas (los checks obligatorios siempre salen)', () => {
     const on = ciOnBlock(ciRead('.github/workflows/ci.yml'));
     expect(on).not.toMatch(/paths/);
-    expect(on).toContain("  push:\n    branches: [main, 'auto/**']");
-    // El filtro de documentos está en «¿Corre la CI?», y solo para los push a ramas auto/….
-    const ci = ciRead('.github/workflows/ci.yml');
-    expect(ci).toContain('.github/scripts/solo-documentos.mjs');
+    expect(ciRead('.github/workflows/ci.yml')).not.toContain('solo-documentos');
+  });
+
+  it('«CI · rama»: los push a auto/…, con el filtro de documentos, llamando a «CI»', () => {
+    const rama = ciRead('.github/workflows/ci-rama.yml');
+    expect(ciOnBlock(rama)).toBe("  push:\n    branches: ['auto/**']\n");
+    expect(rama).toContain('node .github/scripts/solo-documentos.mjs');
+    // La última corrida en verde, de este workflow (no de ci.yml, que ya no corre en los push).
+    expect(rama).toContain('actions/workflows/ci-rama.yml/runs?branch=$BRANCH&status=success');
+    // «CI» se puede llamar, y «Rama» lo llama solo si «¿Corre?» lo dice.
+    expect(ciOnBlock(ciRead('.github/workflows/ci.yml'))).toContain('  workflow_call:');
+    expect(rama).toMatch(
+      /\n {2}ci:\n {4}name: Rama\n {4}needs: gate\n {4}if: needs\.gate\.outputs\.run == 'true'\n {4}uses: \.\/\.github\/workflows\/ci\.yml\n/,
+    );
+    // Los grupos de `concurrency` no coinciden: si coincidieran, GitHub cancela la llamada.
+    expect(rama).toContain('  group: rama-${{ github.ref }}');
+    expect(ciRead('.github/workflows/ci.yml')).toContain(
+      '  group: ci-${{ github.workflow }}-${{ github.ref }}',
+    );
   });
 
   // GitHub no evalúa el `name` de un trabajo que se omite: enseñaba la expresión tal cual (M.51).
-  it('«CI»: nombres fijos, sin expresiones, también cuando un trabajo se omite', () => {
-    const ci = ciRead('.github/workflows/ci.yml');
-    const names = [...ci.matchAll(/\n {2}([a-z\d]+):\n {4}name: (.*)/g)].map((m) => [m[1], m[2]]);
-    expect(names).toEqual([
-      ['gate', '¿Corre la CI?'],
-      ['build', 'Formato y build'],
-      ['test', 'Pruebas'],
-      // GitHub le añade el navegador de la matriz: «Playwright (chromium)».
-      ['e2e', 'Playwright'],
+  it('nombres fijos, sin expresiones, también cuando un trabajo se omite', () => {
+    expect(ciCheckNames('.github/workflows/ci-rama.yml')).toEqual([
+      'Rama · ¿Corre?',
+      ...REQUIRED_CHECKS.map((name) => `Rama / ${name}`),
     ]);
-    // Y cuándo corre cada uno no cambia.
-    expect(ci.match(/if: needs\.gate\.outputs\.run == 'true'/g)).toHaveLength(2);
-    expect(ci).toContain('project: [chromium, firefox, webkit, android, iphone]');
+    for (const file of ['.github/workflows/ci.yml', '.github/workflows/ci-rama.yml']) {
+      const names = [...ciRead(file).matchAll(/\n {4}name: (.*)/g)].map((m) => m[1]);
+      expect(names.join(' '), file).not.toContain('${{');
+    }
+  });
+
+  // GitHub cuenta como aprobado un check obligatorio que se omite: si un push a una rama `auto/…`
+  // tuviera un trabajo con el nombre de un check de `main`, un PR podría fusionarse sin que
+  // corrieran sus pruebas (decisión 1 del usuario sobre la 0.9.6; M.53).
+  it('los push a ramas auto/… no tienen trabajos con el nombre de un check obligatorio', () => {
+    const pushToBranch = CI_WORKFLOWS.filter((file) =>
+      /\n {2}push:\n {4}branches: \[[^\]]*'auto\/\*\*'/.test(`\n${ciOnBlock(ciRead(file))}`),
+    );
+    expect(pushToBranch.length, 'algún workflow corre en los push a ramas').toBeGreaterThan(0);
+    for (const file of pushToBranch) {
+      for (const name of ciCheckNames(file)) {
+        expect(REQUIRED_CHECKS, `${file}: «${name}»`).not.toContain(name);
+      }
+    }
+  });
+
+  it('«CI» corre en los PR y en main con los nombres que exige el ruleset, y nunca se omite', () => {
+    const on = ciOnBlock(ciRead('.github/workflows/ci.yml'));
+    expect(on).toContain('  pull_request:\n');
+    expect(on).toContain('  push:\n    branches: [main]\n');
+    expect(ciCheckNames('.github/workflows/ci.yml')).toEqual(REQUIRED_CHECKS);
+    // Sin `if:` en los trabajos: en los PR y en main, siempre completo.
+    expect(ciRead('.github/workflows/ci.yml')).not.toMatch(/\n {4}if:/);
   });
 
   // Lanza Node 15 veces: con la máquina cargada pasó de los 5 s por defecto (14/12/2026).

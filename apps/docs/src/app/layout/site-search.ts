@@ -19,6 +19,7 @@ import {
   type MimiCommandItem,
 } from '@/components/ui/command';
 import { MimiSheetImports } from '@/components/ui/sheet';
+import { COMPONENTS_STYLES_WAIT_MS, afterComponentsStyles } from '../core/components-styles';
 import { ThemeService } from '../core/theme.service';
 import { SITE_LOCALE } from '../i18n/locale';
 import { SHELL_TEXT, injectShellText } from './shell-text';
@@ -188,7 +189,9 @@ function pages(items: readonly DocsNavItem[], ids = false): MimiCommandItem<Site
 export class SiteSearch {
   private readonly router = inject(Router);
   private readonly theme = inject(ThemeService);
-  private readonly window = inject(DOCUMENT).defaultView;
+  private readonly document = inject(DOCUMENT);
+  private readonly window = this.document.defaultView;
+  private readonly stylesWait = inject(COMPONENTS_STYLES_WAIT_MS);
 
   /** Abierto en el diálogo centrado. */
   readonly open = signal(false);
@@ -247,10 +250,16 @@ export class SiteSearch {
     });
   }
 
-  /** Abre el buscador: la hoja si la pantalla es de teléfono (el corte de las hojas de Mimi). */
+  /**
+   * Abre el buscador: la hoja si la pantalla es de teléfono (el corte de las hojas de Mimi). Las
+   * clases de Command están en la hoja de los componentes, no en el CSS global (M.55): se abre
+   * cuando llega, para no verse ni un fotograma sin estilos.
+   */
   protected show(): void {
-    const phone = this.window?.matchMedia?.('(max-width: 639.98px)').matches;
-    (phone ? this.sheet : this.open).set(true);
+    afterComponentsStyles(this.document, this.stylesWait, () => {
+      const phone = this.window?.matchMedia?.('(max-width: 639.98px)').matches;
+      (phone ? this.sheet : this.open).set(true);
+    });
   }
 
   /** Ctrl K (⌘K en Mac) lo abre y lo cierra. */

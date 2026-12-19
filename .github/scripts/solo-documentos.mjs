@@ -1,5 +1,5 @@
-// ¿Un push solo cambia documentos? (decidido por el usuario el 14/12/2026; lo usa «¿Corre la CI?»
-// de ci.yml en los push a ramas auto/…). Lee de la entrada los archivos cambiados, uno por línea,
+// ¿Un push solo cambia documentos? (decidido por el usuario el 14/12/2026; lo usa «Rama · ¿Corre?»
+// de ci-rama.yml en los push a ramas auto/…). Lee de la entrada los archivos cambiados, uno por línea,
 // y escribe «true» si todos son documentos que no lee nada, o «false» si hay que correr la CI.
 // Sin lista (una rama nueva, un error al pedirla), «false»: ante la duda, la CI corre.
 // Lo prueba apps/docs/src/app/ci-filters.spec.ts.

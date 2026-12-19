@@ -2,6 +2,33 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
+## 0.9.7 (18/12/2026): Slider y Progress en alto contraste, y la barra de Image Preview
+
+Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.
+
+### Cómo actualizar desde la 0.9.6
+
+Instala la 0.9.7 (`npm i -D @mimi-ng/cli@0.9.7`, o con tu gestor) y ejecuta `ng g mimi` con tus componentes; con `--dry-run` ves antes lo que haría. Cambian tres componentes: Slider, Progress e Image Preview. El tema y las utilidades son los mismos de la 0.9.6.
+
+- **No modificaste nada:** los tres se actualizan solos.
+- **Modificaste uno de los tres:** la CLI te avisa y no lo toca; los demás se actualizan.
+- **Modificaste el tema:** no cambió en esta versión; la CLI lo deja como está y sigue.
+
+### Componentes
+
+**Arreglado:**
+
+- **Slider y Progress:** en alto contraste (los colores forzados de Windows) se ven la pista y lo que va lleno; antes, el navegador les quitaba el fondo y no se veían. El aspecto normal no cambia.
+- **Image Preview:** si el nombre no cabe al lado de los botones, la barra pasa a dos filas antes de cortarlo (a 390 px se leía «Mont…»). Solo se corta si no cabe ni en una fila propia.
+
+Cambian `slider/slider.ts`, `progress/progress.ts` e `image-preview/image-preview.ts`.
+
+### Documentación
+
+Solo el sitio; sin efecto en lo que copia la CLI:
+
+- **El CSS que se descarga al entrar** es unos 17 kB más pequeño: el buscador y cuatro componentes que solo usan sus páginas traen sus estilos aparte, y el buscador espera a tenerlos para abrirse.
+
 ## 0.9.6 (17/12/2026): accesibilidad de Image Preview, Switch y Rating, y actualizar con el tema modificado
 
 Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.

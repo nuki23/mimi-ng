@@ -90,6 +90,19 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
   - v0.9.6 · S · Depende de: — · Bloquea: —
 - [ ] M.52 Image Preview, **después de la 1.0** (decisión 7 del usuario): mover la imagen con zoom sin arrastrar ni teclado (WCAG 2.5.7; por ejemplo, botones) y anunciar el giro, que necesita un texto opcional nuevo en `MIMI_IMAGE_PREVIEW_TEXT`.
   - v1.x · S · Depende de: — · Bloquea: —
+- [x] M.53 La CI de las ramas aparte (decisión 1 del usuario sobre `docs/auto/calidad-2-2026-12-16.md`, prioridad alta; **hecha el 18/12/2026**: `ci-rama.yml` llama a `ci.yml` y sus checks salen como «Rama / …»). Con los nombres fijos de la M.51, un trabajo omitido de un push a `auto/**` se llama igual que el obligatorio del PR, y GitHub cuenta un omitido como aprobado. Informe: `docs/auto/calidad-3-2026-12-18.md`.
+  - Los push a `auto/**` (con el filtro de `solo-documentos.mjs`) van a su propio workflow, con nombres distintos de los obligatorios. `ci.yml` queda para `pull_request` y `main`, siempre completo, con los nombres del ruleset («Formato y build», «Pruebas», «Playwright (<navegador>)»).
+  - Criterios de hecho: una prueba que falle si un trabajo de un push de rama tiene el nombre de un check obligatorio; los nombres de `ci.yml`, sin cambios; dicho en el informe si hay que tocar el ruleset.
+  - v0.9.7 · S · Depende de: M.51 · Bloquea: —
+- [x] M.54 Slider y Progress en alto contraste (decisión 2; **hecha el 18/12/2026**): con los colores forzados de Windows, Slider pierde la pista y Progress no se ve, como le pasaba a Switch (M.47).
+  - Criterios de hecho: casos nuevos en `apps/docs/e2e/forced-colors.spec.ts` que fallen antes; el aspecto normal no cambia; capturas.
+  - v0.9.7 · S · Depende de: M.47 · Bloquea: —
+- [x] M.55 Bajar el CSS global del sitio (decisión 3; a 0,22 kB del aviso de 180 kB; **hecha el 18/12/2026**: 162,93 kB, con Command, Accordion, Loading, Stepper y Table fuera): lo que está en el CSS global solo por la cabecera (Command, Sheet, Dropdown Menu…) pasa a la hoja que ya se carga aparte, sin parpadeo al abrir el buscador ni el menú.
+  - Criterios de hecho: al menos 3 kB de margen bajo el aviso, sin subir presupuestos; el JS inicial no crece más de 1 kB; el tiempo hasta ver la página antes y después (media de 5); e2e de que el buscador y el menú se abren con estilo a la primera, también con la red lenta.
+  - v0.9.7 · M · Depende de: — · Bloquea: —
+- [x] M.56 Image Preview: la barra pasa a dos filas antes de cortar el nombre (**hecha el 18/12/2026**; decisión 4; a 390 px se veía «Mont…»). El nombre se lee entero mientras quepa en una línea propia; el contador y los botones nunca se tapan.
+  - Criterios de hecho: pruebas a 320, 390 y 390 con el texto al 200 %; capturas en claro y oscuro.
+  - v0.9.7 · S · Depende de: M.49 · Bloquea: —
 - [x] M.47 (**hecha el 15/12/2026**, informe en `docs/auto/calidad-2-2026-12-16.md`) Switch en alto contraste: con los colores forzados de Windows, el navegador quita el fondo y encendido y apagado se ven casi igual (hallazgo de la revisión de la M.45, 16/12/2026; fuera de su alcance, que eran los nueve componentes de la 0.9.4). El arreglo puede ser el de Radio Group: un borde transparente que solo se ve en ese modo.
   - Criterios de hecho: un caso nuevo en `apps/docs/e2e/forced-colors.spec.ts` que falle antes; el aspecto normal no cambia. Conviene revisar ahí mismo los demás componentes que marcan su estado solo con el fondo.
   - v0.9.x · S · Depende de: — · Bloquea: —

@@ -1,9 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { COMPONENTS_STYLES_WAIT_MS } from '../core/components-styles';
 import { SectionMenu } from './section-menu';
 
 describe('SectionMenu (desplegable del teléfono, 08/12/2026)', () => {
-  beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter([])] }));
+  // jsdom no carga hojas: sin esperar a la de los componentes (M.55).
+  beforeEach(() =>
+    TestBed.configureTestingModule({
+      providers: [provideRouter([]), { provide: COMPONENTS_STYLES_WAIT_MS, useValue: 0 }],
+    }),
+  );
 
   async function render(path: string) {
     const fixture = TestBed.createComponent(SectionMenu);

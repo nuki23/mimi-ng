@@ -86,12 +86,14 @@ const FILL = {
     <span
       aria-hidden="true"
       data-slot="track"
-      class="absolute inset-x-0 h-[var(--mimi-slider-h,var(--mimi-slider-height,6px))] rounded-full bg-[color:var(--mimi-slider-track,var(--mimi-track,var(--mimi-input)))]"
+      class="absolute inset-x-0 h-[var(--mimi-slider-h,var(--mimi-slider-height,6px))] rounded-full bg-[color:var(--mimi-slider-track,var(--mimi-track,var(--mimi-input)))] forced-colors:border-[length:var(--mimi-border-width,1px)]"
     ></span>
+    <!-- En alto contraste el navegador quita los fondos: la pista lleva un borde y la parte llena,
+      el color del sistema para lo resaltado. Fuera de ese modo, nada cambia. -->
     <span
       aria-hidden="true"
       data-slot="fill"
-      class="absolute h-[var(--mimi-slider-h,var(--mimi-slider-height,6px))] rounded-full"
+      class="absolute h-[var(--mimi-slider-h,var(--mimi-slider-height,6px))] rounded-full forced-colors:forced-color-adjust-none forced-colors:bg-[color:Highlight]"
       [class]="fillClass()"
       [style.inset-inline-start.%]="fillStart()"
       [style.width.%]="fillWidth()"

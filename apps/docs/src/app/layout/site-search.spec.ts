@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
+import { COMPONENTS_STYLES_WAIT_MS } from '../core/components-styles';
 import { ThemeService } from '../core/theme.service';
 import { INSTALL_COMMAND, SiteSearch, searchGroups } from './site-search';
 import { shortcutLabel } from './site-search-trigger';
@@ -12,7 +13,11 @@ describe('buscador Ctrl K del sitio (5.8, D11)', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [provideRouter([{ path: '**', component: Empty }])],
+      // jsdom no carga hojas: sin esperar a la de los componentes (M.55).
+      providers: [
+        provideRouter([{ path: '**', component: Empty }]),
+        { provide: COMPONENTS_STYLES_WAIT_MS, useValue: 0 },
+      ],
     });
   });
 

@@ -269,6 +269,19 @@ La hizo el usuario (`docs/proceso/release.md`). Datos del usuario; los de npm y 
 - Despliegue: Cloudflare Workers Builds al fusionar el PR #44 en `main` (automático; su resultado, sin dato).
 - Escenarios: los de `docs/auto/calidad-2026-12-16.md`, sección 6, con el `.tgz` real y npm (proyecto nuevo; actualización desde la 0.9.4 de npm sin modificar, con Rating modificado y con el tema modificado, que se detiene sin cambiar nada, y `--partial`). **Sin comprobar:** pnpm y yarn con el `.tgz`, y `--overwrite` con el tema modificado.
 
+## Publicación de la 0.9.6 (registro)
+
+La hizo el usuario (`docs/proceso/release.md`). Los datos de npm y de git, comprobados por Claude el 18/12/2026:
+
+- `@mimi-ng/cli@0.9.6` publicada en npm el `2026-12-18T00:45:51.880Z` (UTC; las 19:45 del 17/12/2026 en Colombia, UTC−5), según `npm view @mimi-ng/cli time --json`. Coincide con la fecha del CHANGELOG (17/12/2026).
+- `dist-tags`: `{ latest: '0.9.6' }` (`npm view @mimi-ng/cli dist-tags --prefer-online`).
+- Paquete publicado: 219 archivos, 1 614 301 bytes sin empaquetar, shasum `4718f112cae93c738ef533f41b3258af5d6c6081` (`npm view @mimi-ng/cli@0.9.6 dist`). Los mismos 219 archivos que el paquete de la preparación; el shasum no se compara (`npm publish` vuelve a empaquetar).
+- Etiqueta `v0.9.6` sobre `5e2bf98` (`Merge pull request #45 from nuki23/auto/calidad-2-2026-12-16`, la fusión en `main`), según `git rev-list -n 1 v0.9.6`; `git ls-remote --tags origin` da el mismo SHA, distinto del de `v0.9.5` (`2e448ac`). Es una etiqueta ligera, como las anteriores.
+- Release de GitHub «v0.9.6»: **NO COMPROBADO** que no esté como borrador (`gh release view` está denegado para Claude; lo comprueba el usuario).
+- Despliegue: Cloudflare Workers Builds al fusionar el PR #45 en `main` (automático; su resultado, sin dato).
+- Regla de `main`: el 17/12/2026, antes de fusionar el PR #45, el usuario cambió en el ruleset `proteger-main` el check obligatorio «Pruebas (docs, ui-core y CLI)» por «Pruebas» (el nombre nuevo de la M.51).
+- Escenarios: los de `docs/auto/calidad-2-2026-12-16.md`, sección 6, con el `.tgz` real y npm (proyecto nuevo; actualización desde la 0.9.5 de npm sin modificar, con el tema modificado e igual, que sigue, y modificado y distinto, que se detiene; desde la 0.9.3). **Sin comprobar:** pnpm y yarn con el `.tgz`.
+
 ## Antes de la 1.0: revisión final del usuario
 
 (Hasta el 02/12/2026, «0.9.9: revisión final del usuario». Con D2, la 0.9.9 es una 0.9.x más, y esta revisión va en la última 0.9.x antes de la 1.0, cuando el usuario fije la fecha.)

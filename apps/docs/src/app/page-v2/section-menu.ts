@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 import { MimiButton } from '@/components/ui/button';
 import { MimiCommand, type MimiCommandGroup, type MimiCommandItem } from '@/components/ui/command';
 import { MimiSheetImports } from '@/components/ui/sheet';
+import { COMPONENTS_STYLES_WAIT_MS, afterComponentsStyles } from '../core/components-styles';
 import { injectSiteText } from '../i18n/site-text';
 import {
   type DocsNavKind,
@@ -105,6 +106,7 @@ export class SectionMenu {
   protected readonly open = signal(false);
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
+  private readonly stylesWait = inject(COMPONENTS_STYLES_WAIT_MS);
 
   protected readonly current = computed(() => {
     const entry = findDocsNavEntry(this.path(), this.nav());
@@ -137,8 +139,15 @@ export class SectionMenu {
     };
   });
 
-  /** Abre la hoja y, con 40 componentes, lleva la página actual a la vista. */
+  /**
+   * Abre la hoja y, con 40 componentes, lleva la página actual a la vista. Las clases de Command
+   * están en la hoja de los componentes (M.55): se abre cuando llega, sin verse sin estilos.
+   */
   protected show(): void {
+    afterComponentsStyles(this.document, this.stylesWait, () => this.reveal());
+  }
+
+  private reveal(): void {
     this.open.set(true);
     const win = this.document.defaultView;
     win?.requestAnimationFrame(() =>

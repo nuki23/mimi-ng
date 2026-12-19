@@ -1,0 +1,75 @@
+# La CI de los push a las ramas del modo autónomo (auto/…, CLAUDE.md, A1: así se ve la CI antes de
+# abrir el PR). Separada de ci.yml desde la 0.9.7 (M.53, decisión del usuario): sus checks no se
+# pueden llamar como los obligatorios de main («Formato y build», «Pruebas», «Playwright (…)»),
+# porque GitHub cuenta como aprobado un check omitido, y un push omitido con ese nombre dejaba
+# fusionar sin que corriera el PR. Aquí salen como «Rama / Pruebas» y «Rama / Playwright
+# (chromium)»: el trabajo «Rama» llama a ci.yml (los mismos pasos, sin copiarlos). Lo vigila
+# apps/docs/src/app/ci-filters.spec.ts.
+#
+# Una sola corrida por commit (tanda 2 de la 0.9.0, pedido del usuario): si la rama ya tiene un PR
+# abierto, «Rama» no corre (lo corre ci.yml en el evento del PR).
+#
+# Tampoco corre si, desde la última corrida en verde de este workflow en la rama, solo cambiaron
+# documentos que nada lee (decidido por el usuario el 14/12/2026; .github/scripts/
+# solo-documentos.mjs y su prueba). En los PR y en main no hay filtros: eso es ci.yml.
+name: CI · rama
+
+on:
+  push:
+    branches: ['auto/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rama-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: Rama · ¿Corre?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      # Solo el script del filtro de documentos (abajo); el resto del repo no hace falta aquí.
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          open=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq length)
+          if [ "$open" != "0" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::La rama $BRANCH tiene un PR abierto: la CI corre en el evento del PR."
+            exit 0
+          fi
+          # Solo documentos: si desde la última corrida en verde de esta rama (o, si no hay, desde
+          # main) solo cambiaron documentos que nada lee, no corre. Se compara con la última en
+          # verde, no con el push anterior: así un push de documentos que cancela una corrida a
+          # medias (concurrency) no deja código sin probar.
+          base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci-rama.yml/runs?branch=$BRANCH&status=success&per_page=1" \
+            --jq '.workflow_runs[0].head_sha // empty' 2>/dev/null || true)
+          files=$(gh api "repos/$GITHUB_REPOSITORY/compare/${base:-main}...$GITHUB_SHA" \
+            --jq 'if (.files | length) >= 300 then "" else .files[].filename end' 2>/dev/null || true)
+          if [ "$(printf '%s\n' "$files" | node .github/scripts/solo-documentos.mjs)" = "true" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Desde ${base:-main}, solo cambiaron documentos: la CI no corre."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  ci:
+    name: Rama
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    uses: ./.github/workflows/ci.yml
