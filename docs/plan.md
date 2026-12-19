@@ -81,7 +81,8 @@ Los comandos del punto 9 (y los 4 escenarios del punto 5) están en `docs/proces
 Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
-- 1.0-16 · `auto/diseno-3a-2026-12-08` · modo autónomo · 08/12/2026 · hecha la cabecera y la base (oscuro y `sm`); falta la página de inicio
+- 1.0-16 · `auto/grupo-4a-2026-12-18` · modo autónomo · 18/12/2026 · la página de inicio (la cabecera y la base se hicieron en `auto/diseno-3a-2026-12-08`)
+  (La 0.9.7 se publicó el 18/12/2026; registro en `docs/plan/version-1.0.md`.)
   (La 0.9.5 se publicó el 15/12/2026; registro en `docs/plan/version-1.0.md`.)
   (La 0.9.4 se publicó el 15/12/2026; registro en `docs/plan/version-1.0.md`.)
   (La 0.9.0 se publicó el 02/12/2026; registro en `docs/historial/plan-0.9.0.md`. **Lo siguiente** (al día el 07/12/2026) es la 0.9.x: la M.20 con `docs/plan/m20-lista.md`; la 5.12 en la próxima rama; el diseño «Mimi · Landing nueva», aprobado por el usuario el 08/12/2026 ([docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md)), que desbloquea la 1.0-16 (con 5.8 y 5.10, D11) y la 1.0-20 (con DP.P como su puerta), y detrás la 1.0-17, 1.0-18, 1.0-21, 1.0-22 (5.6 y 5.9, D12) y 1.0-23; la M.33 y la M.34. Hechas el 07/12/2026, sin publicar: la 1.0-15 (D1), la M.22 y los menores M2, M3 y M5 de la puerta; la M4, a medias (el resto, en la 1.0-20). Ver `docs/plan/version-1.0.md`.)
@@ -116,6 +117,7 @@ Detalle: [docs/plan/mantenimiento.md](plan/mantenimiento.md), solo las abiertas.
 - [x] M.54 Slider y Progress en alto contraste (decisión 2; hecha el 18/12/2026 en `auto/calidad-3-2026-12-18`) · v0.9.7 · S · depende: M.47 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.55 Bajar el CSS global del sitio: lo que solo usa la cabecera, a la hoja que se carga aparte (decisión 3; hecha el 18/12/2026 en `auto/calidad-3-2026-12-18`: de 179,78 a 162,93 kB) · v0.9.7 · M · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.56 Image Preview: la barra pasa a dos filas antes de cortar el nombre (decisión 4; hecha el 18/12/2026 en `auto/calidad-3-2026-12-18`) · v0.9.7 · S · depende: M.49 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
+- [ ] M.57 La burbuja de Slider en alto contraste (decisión 1 del usuario sobre `docs/auto/calidad-3-2026-12-18.md`) · v0.9.8 · S · depende: M.54 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.45 Revisión de accesibilidad de los nueve componentes de la 0.9.4 y sus arreglos (pedida por el usuario; hecha el 16/12/2026 en `auto/calidad-2026-12-16`, con decisiones del usuario pendientes en el informe) · v0.9.5 · M · depende: M.43 · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.46 Sin referencias a tareas internas en el código de la CLI que va en el paquete (pedida por el usuario; hecha el 16/12/2026 en `auto/calidad-2026-12-16`) · v0.9.5 · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
 - [x] M.36 Command: `aria-current` en el ítem actual y una salida `escape` con el campo vacío (decisiones 5 y 6 (b) del usuario, 09/12/2026; sin rupturas; hecha el 09/12/2026) · v0.9.x · S · depende: — · [docs/plan/mantenimiento.md](plan/mantenimiento.md)
@@ -242,6 +244,7 @@ Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/
 - [x] 1.0-22 Traducción al inglés, con `/en/llms.txt` y la medida de tokens (la 5.6 y la 5.9, D12; anotada el 07/12/2026; diseño aprobado el 08/12/2026, [docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md)) · v0.9.x · L · depende: 1.0-20 en todas las páginas · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-23 Variables de movimiento para temas, neutras por defecto (D13; anotada el 07/12/2026; hecha el 09/12/2026) · v0.9.x · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-24 Traducir al inglés las demos de los componentes y los controles de `/docs/states` (anotada el 14/12/2026, aparte de la 1.0-22; antes, el usuario decide cómo se separan los textos del código de los ejemplos) · v0.9.x · L · depende: 1.0-22 · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [ ] 1.0-25 Página «Para IA» del sitio: lo disponible y lo que llega «Pronto» (pedida por el usuario el 18/12/2026; diseño aprobado el 14/12/2026, [docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md)) · v0.9.x · M · depende: 1.0-16, 1.0-18 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-13 Revisión final del usuario, antes de la 1.0 (hasta el 02/12/2026, «y la 0.9.9»; D2) · la última 0.9.x antes de la 1.0 · M · depende: 1.0-12, M.20 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-14 Lanzamiento de la 1.0.0 (entra en vigor la política de compatibilidad), en la fecha que decida el usuario (D2) · v1.0.0 · M · depende: 1.0-13 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 

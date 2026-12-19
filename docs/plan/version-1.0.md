@@ -94,6 +94,8 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
     - Al terminar, se quita la limitación de la declaración de accesibilidad (`/docs/accessibility`), y la entrada va al CHANGELOG como cambio visual (no es una ruptura de API).
 - [~] **1.0-16** Rediseño de la página de inicio del sitio (D3, decidido por el usuario el 02/12/2026).
   - Estado (08/12/2026): rama `auto/diseno-3a-2026-12-08`, modo autónomo. Hecha la **base del sitio nuevo**: la cabecera (D11: navegación, idioma, menú «Tema» con el tamaño, modo, GitHub; en el teléfono, Tema, modo y menú de 44 px), el **oscuro** y el **tamaño `sm`** por defecto, solo en el sitio. Falta la página de inicio (`Main.dc.html`) y los otros cuatro temas del menú (1.0-21). **D-1 (decidido por el usuario el 08/12/2026, opción a):** el sitio abre en **oscuro** aunque el sistema esté en claro (si no hay una elección guardada). Segunda pasada (08/12/2026): el menú «Tema» como el diseño (franjas, descripción, tamaño en control segmentado, «Crea el tuyo»). Informe: `docs/auto/diseno-3a-2026-12-08.md`. **Estado (08/12/2026): diseño aprobado por el usuario el 08/12/2026** (la puerta de diseño D3 de la 1.0-16, 1.0-17, 1.0-18, 1.0-20, 1.0-21 y 1.0-22): [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md). Antes (07/12/2026): diseño hecho en el lienzo, pendiente de aprobación.
+  - Estado (18/12/2026): rama `auto/grupo-4a-2026-12-18`, modo autónomo: la página de inicio, con el diseño ampliado y aprobado por el usuario el 14/12/2026 (secciones «Aprende» y «Con IA, o sin ella»). Informe: `docs/auto/grupo-4a-2026-12-18.md`.
+  - Criterios de hecho (pedidos por el usuario el 18/12/2026): todas las secciones del diseño en `/` y `/en`, con componentes reales de Mimi; lo que no se ve al cargar, en diferido; el título aparece antes que el 18/12/2026 con la red lenta (media de 5); el JS inicial no crece más de 1 kB y el CSS global queda lejos del aviso; un solo `h1` y los encabezados en orden, foco visible, movimiento reducido y contraste en claro y en oscuro; pruebas unitarias y e2e a 390 y 1280 px (secciones, enlaces, consola y axe) y capturas.
   - Primero, un diseño hecho con el sistema de diseño «Mimi», que aprueba el usuario; después se programa (no antes). Al aprobarlo, entra al repo en una carpeta nueva (D8).
   - Diseño: [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md), aprobado por el usuario el 08/12/2026 (puerta de diseño D3; las vistas del lienzo «Mimi · Landing nueva» quedan fuera del repo).
   - Alcance del diseño:
@@ -206,6 +208,10 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - **Los controles de la cuadrícula de `/docs/states`** (sus encabezados y notas ya están en inglés).
   - **Decisión a tomar antes (del usuario):** cómo se separan los textos sin romper la regla de que el código mostrado es el que corre. Por ejemplo: un ejemplo por idioma; los textos en un objeto que el ejemplo importa (el código mostrado lo enseña); o el código mostrado siempre en inglés, con las demos en el idioma de la página. Cambia el tamaño de la tarea y el límite de 80 líneas por ejemplo.
   - Criterios de hecho: en `/en`, ninguna demo con `lang="es"` y ninguna palabra del español (la prueba de `e2e/english.spec.ts` deja de excluir las demos); el código de los ejemplos sigue siendo el que corre; los límites de la plantilla, en los dos idiomas; axe en claro y oscuro.
+- [ ] **1.0-25** Página «Para IA» del sitio (pedida por el usuario el 18/12/2026; la 1.0-18 la dejó aparte). Diseño aprobado el 14/12/2026: [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md), «Para IA».
+  - v0.9.x · M · Depende de: 1.0-16, 1.0-18 · Bloquea: —
+  - Lo que existe se explica como disponible, con sus direcciones reales (`llms.txt`, `llms-full.txt`, el `.md` de cada página y los de inglés). Lo que no existe (`ng g mimi:ai`, los comandos `/mimi:*`, `mimi:check` y el MCP) lleva «Pronto», sin instrucciones que no funcionen y sin fechas. Cuando una parte salga, se cambia aquí su etiqueta.
+  - Criterios de hecho: en español y en inglés, enlazada desde el menú, el inicio y el pie; entra en `llms.txt` y tiene su `.md`; las mismas pruebas y medidas que la 1.0-16.
 - También pueden salir en una 0.9.x, sin prisa y sin API nueva: la **5.12** (en `plataforma.md`; en la próxima rama, decidido por el usuario el 07/12/2026), la **5.14** (se decide al llegar a la 1.0-18), la **M.32**, la **M.33** y la **M.34** (en `mantenimiento.md`), y el **Grupo 5** (D9, [`grupo-5.md`](grupo-5.md)). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron. La M.22 se hizo el 07/12/2026.)
 
 ## Publicación de la 0.9.1 (registro)
@@ -281,6 +287,18 @@ La hizo el usuario (`docs/proceso/release.md`). Los datos de npm y de git, compr
 - Despliegue: Cloudflare Workers Builds al fusionar el PR #45 en `main` (automático; su resultado, sin dato).
 - Regla de `main`: el 17/12/2026, antes de fusionar el PR #45, el usuario cambió en el ruleset `proteger-main` el check obligatorio «Pruebas (docs, ui-core y CLI)» por «Pruebas» (el nombre nuevo de la M.51).
 - Escenarios: los de `docs/auto/calidad-2-2026-12-16.md`, sección 6, con el `.tgz` real y npm (proyecto nuevo; actualización desde la 0.9.5 de npm sin modificar, con el tema modificado e igual, que sigue, y modificado y distinto, que se detiene; desde la 0.9.3). **Sin comprobar:** pnpm y yarn con el `.tgz`.
+
+## Publicación de la 0.9.7 (registro)
+
+La hizo el usuario (`docs/proceso/release.md`). Los datos de npm y de git, comprobados por Claude el 18/12/2026:
+
+- `@mimi-ng/cli@0.9.7` publicada en npm el `2026-12-19T03:04:35.749Z` (UTC; las 22:04 del 18/12/2026 en Colombia, UTC−5), según `npm view @mimi-ng/cli time --json`. Coincide con la fecha del CHANGELOG (18/12/2026).
+- `dist-tags`: `{ latest: '0.9.7' }` (`npm view @mimi-ng/cli dist-tags --prefer-online`).
+- Paquete publicado: 219 archivos, 1 615 172 bytes sin empaquetar, shasum `c947d2da45195ce4c5a5660d6415a8f1c4c226b0` (`npm view @mimi-ng/cli@0.9.7 dist`). Los mismos 219 archivos que el paquete de la preparación; el shasum no se compara (`npm publish` vuelve a empaquetar).
+- Etiqueta `v0.9.7` sobre `a104c48` (`Merge pull request #46 from nuki23/auto/calidad-3-2026-12-18`, la fusión en `main`), según `git rev-list -n 1 v0.9.7`; `git ls-remote --tags origin` da el mismo SHA, distinto del de `v0.9.6` (`5e2bf98`). Es una etiqueta ligera, como las anteriores.
+- Release de GitHub «v0.9.7»: **NO COMPROBADO** que no esté como borrador (`gh release view` está denegado para Claude; lo comprueba el usuario).
+- Despliegue: Cloudflare Workers Builds al fusionar el PR #46 en `main` (automático; su resultado, sin dato).
+- Escenarios: los de `docs/auto/calidad-3-2026-12-18.md`, sección 5, con el `.tgz` real y npm. **Sin comprobar:** pnpm y yarn con el `.tgz`.
 
 ## Antes de la 1.0: revisión final del usuario
 
