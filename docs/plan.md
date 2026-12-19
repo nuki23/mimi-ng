@@ -81,7 +81,6 @@ Los comandos del punto 9 (y los 4 escenarios del punto 5) están en `docs/proces
 Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
-- 1.0-16 · `auto/grupo-4a-2026-12-18` · modo autónomo · 18/12/2026 · la página de inicio (la cabecera y la base se hicieron en `auto/diseno-3a-2026-12-08`)
   (La 0.9.7 se publicó el 18/12/2026; registro en `docs/plan/version-1.0.md`.)
   (La 0.9.5 se publicó el 15/12/2026; registro en `docs/plan/version-1.0.md`.)
   (La 0.9.4 se publicó el 15/12/2026; registro en `docs/plan/version-1.0.md`.)
@@ -235,7 +234,7 @@ Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/
 - [x] 1.0-P9 (cerrada el 02/12/2026; la 0.9.0, publicada el 02/12/2026, registro en `docs/historial/plan-0.9.0.md`: revisor y accesibilidad sobre la 0.9.0, con la actualización transaccional de la CLI; texto en `docs/historial/plan-0.9.0.md`; la 1.0-11, DP.6 y DP.P pasan a la 0.9.x) Puerta de la 0.9.0 · v0.9.0 (tanda 4) · M · depende: 1.0-5 a 1.0-11 y lo de la 0.9.0 en «Mantenimiento», «Plataforma» y «Páginas» · [docs/historial/plan-0.9.0.md](historial/plan-0.9.0.md)
 - [ ] 1.0-12 Arreglos de la M.20 (una subtarea por hallazgo del usuario; sin rupturas, D2: si hiciera falta una, se pregunta al usuario) · v0.9.x · ? · depende: M.20, 1.0-P9 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-15 Borde de los campos: oscurecer `--mimi-input` (≥ 3:1 en reposo y en hover, claro y oscuro; D1, decidido por el usuario el 02/12/2026; cambio visual, no ruptura) · v0.9.x · S · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
-- [~] 1.0-16 Rediseño de la página de inicio del sitio (D3; **diseño aprobado por el usuario el 08/12/2026**: [docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md); con el header nuevo: 5.8 y 5.10, D11; no toca los componentes) · v0.9.x · L · depende: el diseño aprobado · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [x] 1.0-16 Rediseño de la página de inicio del sitio (hecha el 18/12/2026, pendiente de comprobación manual; D3; **diseño aprobado por el usuario el 08/12/2026**: [docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md); con el header nuevo: 5.8 y 5.10, D11; no toca los componentes) · v0.9.x · L · depende: el diseño aprobado · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-17 Guía de buenas prácticas: 30 reglas en 7 grupos con «Haz» y «Evita», y la lista antes de publicar (anotada el 07/12/2026; diseño aprobado el 08/12/2026, [docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md); solo documentación) · v0.9.x · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-18 `llms.txt`, `llms-full.txt`, un `.md` por página con sus `<link>` y «Copiar como Markdown» en el sitio, generados al compilar (anotada el 07/12/2026; diseño aprobado el 08/12/2026, [docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md); no depende de la 5.14) · v0.9.x · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-19 Avisos en modo desarrollo (por ejemplo, una modal sobre otra; anotada el 07/12/2026) · v0.9.x o después · S · depende: 1.0-17 · [docs/plan/version-1.0.md](plan/version-1.0.md)

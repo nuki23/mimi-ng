@@ -1,0 +1,105 @@
+<p class="text-base font-semibold">{{ t.title }}</p>
+<p class="mt-0.5 mb-5 text-[13px] text-muted-foreground">{{ t.text }}</p>
+
+<mimi-tabs variant="pill" class="max-w-full self-start" [aria-label]="t.sections">
+  <ng-template mimiTab="profile" [label]="t.profile">
+    <div class="grid items-start gap-3 md:grid-cols-[1.3fr_1fr]">
+      <div mimiCard class="flex min-w-0 flex-col gap-3 p-4 shadow-none">
+        <div class="flex items-center gap-3">
+          <mimi-avatar>
+            <mimi-avatar-fallback label="Ana Gómez">AG</mimi-avatar-fallback>
+          </mimi-avatar>
+          <div class="min-w-0 flex-1">
+            <p class="text-[13px] font-semibold">Ana Gómez</p>
+            <p class="text-xs text-muted-foreground">{{ t.photo }}</p>
+          </div>
+          <button mimiBtn type="button" variant="outline" (click)="toast.success(t.changed)">
+            {{ t.change }}
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <mimi-form-field [label]="t.name">
+            <input
+              mimiInput
+              autocomplete="off"
+              [value]="form().name"
+              (input)="edit('name', $event)"
+            />
+          </mimi-form-field>
+          <mimi-form-field [label]="t.surname">
+            <input
+              mimiInput
+              autocomplete="off"
+              [value]="form().surname"
+              (input)="edit('surname', $event)"
+            />
+          </mimi-form-field>
+        </div>
+        <mimi-form-field [label]="t.email">
+          <input
+            mimiInput
+            type="email"
+            autocomplete="off"
+            [value]="form().email"
+            (input)="edit('email', $event)"
+          />
+        </mimi-form-field>
+        <mimi-form-field [label]="t.zone">
+          <mimi-select [options]="zones" [(value)]="zone" />
+        </mimi-form-field>
+        <mimi-form-field [label]="t.about">
+          <textarea
+            mimiTextarea
+            rows="2"
+            class="min-h-16"
+            [value]="form().about"
+            (input)="edit('about', $event)"
+          ></textarea>
+        </mimi-form-field>
+      </div>
+
+      <div mimiCard class="flex min-w-0 flex-col gap-3 p-4 shadow-none">
+        <p class="text-[13px] font-semibold">{{ t.alerts }}</p>
+        @for (item of t.switches; track item.label; let i = $index) {
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-[13px]">
+              {{ item.label }}
+              <span class="block text-xs text-muted-foreground">{{ item.hint }}</span>
+            </p>
+            <mimi-switch
+              [checked]="switches()[i]"
+              [aria-label]="item.label"
+              (checkedChange)="turn(i, $event)"
+            />
+          </div>
+        }
+        <label class="flex items-center gap-2 border-t pt-3 text-[13px]">
+          <mimi-checkbox [(checked)]="monday" [aria-label]="t.monday" />
+          {{ t.monday }}
+        </label>
+        <div class="flex flex-col gap-2 text-[13px]">
+          <p class="flex justify-between gap-2">
+            {{ t.volume }}
+            <span class="text-muted-foreground tabular-nums">{{ volume() }} %</span>
+          </p>
+          <mimi-slider [(value)]="volume" [format]="percent" [aria-label]="t.volume" />
+        </div>
+        <div class="mt-1 flex flex-wrap justify-end gap-2">
+          <button mimiBtn type="button" variant="outline" (click)="cancel()">{{ t.cancel }}</button>
+          <button
+            mimiBtn
+            type="button"
+            (click)="toast.success(t.saved, { description: t.savedText })"
+          >
+            {{ t.save }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+  @for (item of t.others; track item.id) {
+    <ng-template [mimiTab]="item.id" [label]="item.label">
+      <p class="text-[13px] text-muted-foreground">{{ item.text }}</p>
+    </ng-template>
+  }
+</mimi-tabs>

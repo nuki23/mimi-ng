@@ -1,0 +1,227 @@
+import type { Page } from '@playwright/test';
+import { describeViolations, runAxe } from './axe';
+import { expect, openDoc, test } from './fixtures';
+
+/**
+ * La portada (1.0-16), en español y en inglés, a 390 y a 1280 px: las secciones del diseño, sus
+ * enlaces, sin errores en la consola y sin violaciones de axe en claro ni en oscuro.
+ */
+test.beforeEach(({}, info) => {
+  // Los dos anchos se ponen aquí; `pages.spec.ts` abre la portada en los cinco proyectos.
+  test.skip(info.project.name !== 'chromium', 'una vez, en Chromium');
+});
+
+const WIDTHS = [
+  { name: '390', width: 390, height: 844 },
+  { name: '1280', width: 1280, height: 800 },
+] as const;
+
+const SECTIONS = [
+  'hero',
+  'demo',
+  'start',
+  'learn',
+  'how',
+  'themes',
+  'a11y',
+  'practices',
+  'developers',
+  'ai',
+  'blocks',
+  'closing',
+];
+
+/** Abre la portada y llega hasta el pie, para que se pinte lo diferido. */
+async function openHome(page: Page, path: '/' | '/en', scheme: 'light' | 'dark' = 'light') {
+  await openDoc(page, path, scheme);
+  await expect(page.locator('app-home-demo mimi-tabs').first()).toBeVisible();
+  for (const name of ['app-theme-card', 'app-keyboard-card', 'app-practices-cards']) {
+    const id = { 'app-theme-card': 'themes', 'app-keyboard-card': 'a11y' }[name] ?? 'practices';
+    await page.locator(`[data-section="${id}"]`).scrollIntoViewIfNeeded();
+    await expect(page.locator(name)).toBeVisible();
+  }
+  await page.locator('footer').scrollIntoViewIfNeeded();
+}
+
+for (const { name, width, height } of WIDTHS) {
+  test.describe(`portada a ${name} px`, () => {
+    test.use({ viewport: { width, height } });
+
+    for (const path of ['/', '/en'] as const) {
+      test(`las secciones del diseño, un solo h1 y sin errores: ${path}`, async ({
+        page,
+        errors,
+      }) => {
+        await openHome(page, path);
+        const found = await page
+          .locator('[data-section]')
+          .evaluateAll((all) => all.map((el) => el.getAttribute('data-section')));
+        expect(found).toEqual(SECTIONS);
+
+        // Un h1 y ningún nivel saltado (h1 → h2 → h3).
+        const levels = await page
+          .locator('main :is(h1, h2, h3, h4, h5, h6)')
+          .evaluateAll((all) => all.map((h) => Number(h.tagName[1])));
+        expect(levels.filter((level) => level === 1)).toEqual([1]);
+        levels.forEach((level, i) => {
+          if (i) expect(level - levels[i - 1], `encabezado ${i}`).toBeLessThanOrEqual(1);
+        });
+
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow, 'la página no se desplaza de lado').toBeLessThanOrEqual(0);
+        expect(errors).toEqual([]);
+      });
+
+      for (const scheme of ['light', 'dark'] as const) {
+        test(`axe sin violaciones, con las cinco vistas: ${path} (${scheme})`, async ({ page }) => {
+          test.slow();
+          await openHome(page, path, scheme);
+          const tabs = page.locator('app-home-demo [role="tablist"]').first().getByRole('tab');
+          for (let i = 0; i < 5; i++) {
+            await tabs.nth(i).click();
+            await expect(tabs.nth(i)).toHaveAttribute('aria-selected', 'true');
+            // La página entera con la primera vista; con las otras, solo cambia la demo.
+            const violations = await runAxe(page, i ? 'app-home-demo' : undefined);
+            expect(violations, `vista ${i}: ${describeViolations(violations)}`).toEqual([]);
+          }
+        });
+      }
+    }
+  });
+}
+
+test.describe('portada', () => {
+  test('cada enlace abre una página que existe', async ({ page, request }) => {
+    test.slow();
+    await openHome(page, '/');
+    const links = await page
+      .locator('main a[href]')
+      .evaluateAll((all) => [...new Set(all.map((a) => (a as HTMLAnchorElement).href))]);
+    const origin = new URL(page.url()).origin;
+    const inside = links.filter((href) => href.startsWith(origin));
+    expect(inside.length).toBeGreaterThan(8);
+    for (const href of inside) {
+      if (href.endsWith('.txt')) {
+        expect((await (await request.get(href)).text()).startsWith('# Mimi'), href).toBe(true);
+        continue;
+      }
+      await page.goto(href);
+      await expect(page.locator('main h1').first()).toBeVisible({ timeout: 20_000 });
+      await expect(page.locator('main h1').first(), href).not.toHaveText('Esta página no existe');
+    }
+    // Los de fuera, solo el repositorio.
+    for (const href of links.filter((l) => !l.startsWith(origin))) {
+      expect(href).toContain('https://github.com/nuki23/mimi-ng');
+    }
+  });
+
+  test('antes del título se descarga poco: ni los íconos de Lucide ni la demo', async ({
+    browser,
+    baseURL,
+  }) => {
+    // Antes de la 1.0-16 eran 1071 kB de JS (312 de ellos, @lucide/angular entero).
+    // En una página aparte: el reloj fijo de fixtures.ts deja `performance` sin sus entradas.
+    const page = await browser.newPage({ baseURL });
+    await page.route(/fonts\.(googleapis|gstatic)/, (route) => route.abort());
+    await page.addInitScript(() => {
+      const observer = new MutationObserver(() => {
+        if (!document.querySelector('main h1')) return;
+        observer.disconnect();
+        (window as unknown as { titleBytes: number }).titleBytes = performance
+          .getEntriesByType('resource')
+          .filter((r): r is PerformanceResourceTiming => r.name.endsWith('.js'))
+          .reduce((sum, r) => sum + r.decodedBodySize, 0);
+      });
+      observer.observe(document, { childList: true, subtree: true });
+    });
+    await openDoc(page, '/');
+    const bytes = await page.evaluate(
+      () => (window as unknown as { titleBytes: number }).titleBytes,
+    );
+    expect(bytes).toBeGreaterThan(0);
+    expect(bytes / 1000).toBeLessThan(450);
+    await page.close();
+  });
+
+  test('la demo cambia de vista sola, «Pausar» la detiene y elegir una la deja', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 1000 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openDoc(page, '/');
+    const tabs = page.locator('app-home-demo [role="tablist"]').first().getByRole('tab');
+    const bar = page.locator('[data-slot="demo-progress"]');
+    await expect(bar).toBeVisible();
+    await page.mouse.move(2, 2);
+    const state = () => bar.evaluate((el) => getComputedStyle(el).animationPlayState);
+    expect(await state()).toBe('running');
+    // La barra termina: pasa a «Proyecto» (6 s; se adelanta la animación en vez de esperar).
+    await bar.evaluate((el) => el.getAnimations().forEach((a) => a.finish()));
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+
+    await page.getByRole('button', { name: 'Pausar el cambio de vista' }).click();
+    await page.mouse.move(2, 2);
+    expect(await state()).toBe('paused');
+    await page.getByRole('button', { name: 'Reanudar el cambio de vista' }).click();
+    await page.mouse.move(2, 2);
+    expect(await state()).toBe('running');
+
+    // Con el puntero encima, quieta.
+    await page.locator('app-demo-project').hover({ position: { x: 5, y: 5 } });
+    expect(await state()).toBe('paused');
+
+    await tabs.nth(3).click();
+    await expect(page.locator('app-demo-team')).toBeVisible();
+    await expect(bar).toHaveCount(0);
+  });
+
+  test('con movimiento reducido la demo no se mueve ni ofrece «Pausar»', async ({ page }) => {
+    // Así corren todas las pruebas (playwright.config.ts).
+    await openDoc(page, '/');
+    await expect(page.locator('app-home-demo mimi-tabs').first()).toBeVisible();
+    await expect(page.locator('[data-slot="demo-progress"]')).toBeHidden();
+    await expect(page.locator('[data-slot="demo-toggle"]')).toBeHidden();
+  });
+
+  test('se recorre con el teclado y el foco se ve', async ({ page }) => {
+    await openDoc(page, '/');
+    const start = page.locator('[data-section="hero"]').getByRole('link', { name: 'Empezar' });
+    await start.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(start).toBeFocused();
+    const outline = await start.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return `${style.outlineStyle} ${parseFloat(style.outlineWidth) >= 2}`;
+    });
+    expect(outline).toBe('solid true');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/docs\/installation$/);
+  });
+});
+
+test.describe('portada con los valores del sitio', () => {
+  test.use({ siteDefaults: true });
+
+  test('el hueco de la demo mide lo mismo que la demo: nada salta al llegar', async ({ page }) => {
+    for (const { width, height } of WIDTHS) {
+      await page.setViewportSize({ width, height });
+      // La hoja de los componentes, demorada: mientras tanto se ve el hueco.
+      await page.route('**/components.css*', async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        await route.continue();
+      });
+      await page.emulateMedia({ colorScheme: 'light' });
+      await page.goto('/');
+      const section = page.locator('[data-section="demo"]');
+      await expect(page.locator('h1')).toBeVisible();
+      const before = (await section.boundingBox())!.height;
+      await expect(page.locator('app-home-demo mimi-tabs').first()).toBeVisible();
+      const after = (await section.boundingBox())!.height;
+      expect(Math.abs(after - before), `a ${width} px`).toBeLessThanOrEqual(24);
+      await page.unroute('**/components.css*');
+    }
+  });
+});

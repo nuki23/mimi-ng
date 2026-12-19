@@ -1,0 +1,85 @@
+@if (styled()) {
+  <div data-components-scope data-slot="live">
+    <!-- `mimi-tabs` reparte sus piezas en esta rejilla: las pestañas y «Pausar» arriba, la app abajo. -->
+    <div
+      class="group/demo grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-4 md:grid-cols-[1fr_auto_auto_1fr] [&>mimi-tabs]:contents!"
+    >
+      <button
+        mimiBtn
+        type="button"
+        variant="outline"
+        size="icon"
+        data-slot="demo-toggle"
+        class="col-start-2 row-start-1 motion-reduce:hidden md:col-start-3"
+        [attr.aria-label]="playing() ? t.pause : t.play"
+        (click)="toggle()"
+      >
+        <svg [appHomeIcon]="playing() ? 'pause' : 'play'"></svg>
+      </button>
+      <mimi-tabs
+        variant="pill"
+        class="col-start-1 row-start-1 max-w-full min-w-0 overflow-x-auto md:col-start-2"
+        panelClass="col-span-full row-start-2 flex min-h-[960px] min-w-0 gap-5 rounded-card border bg-card p-3 md:min-h-[552px] md:p-5"
+        [aria-label]="t.viewsLabel"
+        [value]="view()"
+        (valueChange)="pick($event)"
+        (pointerdown)="auto.set(false)"
+      >
+        @for (id of views; track id) {
+          <ng-template [mimiTabLabel]="id">
+            <span class="px-1.5 md:px-3">{{ t.views[id] }}</span>
+            @if (auto() && view() === id) {
+              <span
+                aria-hidden="true"
+                data-slot="demo-progress"
+                [attr.data-paused]="paused() || !onScreen() ? '' : null"
+                class="absolute inset-x-2.5 bottom-[3px] h-0.5 origin-left animate-[home-demo-bar_6s_linear_forwards] rounded-full bg-primary group-has-[mimi-tabs_:focus-visible]/demo:[animation-play-state:paused] group-has-[mimi-tabs:hover]/demo:[animation-play-state:paused] motion-reduce:hidden data-paused:[animation-play-state:paused]"
+                (animationend)="next()"
+              ></span>
+            }
+          </ng-template>
+          <ng-template [mimiTab]="id" [label]="t.views[id]">
+            <!-- El menú lateral de la app de ejemplo: un dibujo, no se puede usar. -->
+            <div
+              aria-hidden="true"
+              class="hidden flex-none flex-col items-center gap-1 border-e py-1 pe-3 lg:flex"
+            >
+              <img src="favicon.svg" alt="" width="22" height="22" class="mt-1 mb-3.5 size-5.5" />
+              @for (item of views; track item) {
+                <span
+                  class="grid size-9 place-items-center rounded-lg text-muted-foreground data-active:bg-primary data-active:text-primary-foreground"
+                  [attr.data-active]="item === id ? '' : null"
+                >
+                  <svg [appHomeIcon]="icons[item]"></svg>
+                </span>
+              }
+            </div>
+            @switch (id) {
+              @case ('panel') {
+                <app-demo-panel class="min-w-0 flex-1" />
+              }
+              @case ('project') {
+                <app-demo-project class="min-w-0 flex-1" />
+              }
+              @case ('calendar') {
+                <app-demo-calendar class="min-w-0 flex-1" />
+              }
+              @case ('team') {
+                <app-demo-team class="min-w-0 flex-1" />
+              }
+              @case ('settings') {
+                <app-demo-settings class="min-w-0 flex-1" />
+              }
+            }
+          </ng-template>
+        }
+      </mimi-tabs>
+    </div>
+    <p class="mt-4.5 text-center text-[13px] text-pretty text-muted-foreground">
+      {{ t.made[0] }} <span class="font-mono">{{ size() }}</span
+      >: {{ names }} {{ t.made[1] }} {{ lastName }}.
+    </p>
+  </div>
+} @else {
+  <div class="min-h-[1120px] md:min-h-[664px]"></div>
+}
