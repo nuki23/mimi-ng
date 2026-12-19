@@ -2,6 +2,33 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
+## 0.9.8 (19/12/2026): la burbuja de Slider en alto contraste, y página de inicio nueva
+
+Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.
+
+### Cómo actualizar desde la 0.9.7
+
+Instala la 0.9.8 (`npm i -D @mimi-ng/cli@0.9.8`, o con tu gestor) y ejecuta `ng g mimi slider`; con `--dry-run` ves antes lo que haría. Solo cambia Slider. El tema, las utilidades y los demás componentes son los mismos de la 0.9.7.
+
+- **No modificaste Slider:** se actualiza solo.
+- **Lo modificaste:** la CLI te avisa y no lo toca.
+- **Modificaste el tema:** no cambió en esta versión; la CLI lo deja como está y sigue.
+
+### Componentes
+
+**Arreglado:**
+
+- **Slider:** en alto contraste (los colores forzados de Windows), la burbuja con el valor lleva borde; antes quedaba del color de la página y el valor parecía parte de la etiqueta. El aspecto normal no cambia.
+
+Cambia `slider/slider.ts`.
+
+### Documentación
+
+Solo el sitio; sin efecto en lo que copia la CLI:
+
+- **Página de inicio nueva**, en español e inglés, con una app de ejemplo hecha con los componentes de Mimi. Con una conexión lenta, el título aparece un segundo antes.
+- **Página nueva «Para IA»** (`/docs/ai`): cómo darle la documentación de Mimi a tu asistente con `llms.txt` y el Markdown de cada página, y lo que llega después, marcado «Pronto».
+
 ## 0.9.7 (18/12/2026): Slider y Progress en alto contraste, y la barra de Image Preview
 
 Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.
