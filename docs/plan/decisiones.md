@@ -4,7 +4,7 @@
 
 ## Decisiones pendientes
 
-Solo las abiertas. Lo decidido está en el historial: hasta el 02/12/2026, en [`docs/historial/decisiones-plan.md`](../historial/decisiones-plan.md) (texto sin cambiar, con el índice de lo que estuvo «PENDIENTE DE DECIDIR»); las del Grupo 2, en `docs/historial/plan-grupo-2.md`; las anteriores, en `docs/historial/decisiones.md`; las vigentes como regla, en la spec. Las decididas por defecto en modo autónomo, en `docs/auto/decisiones-por-defecto.md`. Las decisiones del usuario sobre versiones y tareas (D1 a D13), en `docs/plan/version-1.0.md`.
+Solo las abiertas. Lo decidido está en el historial: hasta el 02/12/2026, en [`docs/historial/decisiones-plan.md`](../historial/decisiones-plan.md) (texto sin cambiar, con el índice de lo que estuvo «PENDIENTE DE DECIDIR»); las del Grupo 2, en `docs/historial/plan-grupo-2.md`; las anteriores, en `docs/historial/decisiones.md`; las vigentes como regla, en la spec. Las decididas por defecto en modo autónomo, en `docs/auto/decisiones-por-defecto.md`. Las decisiones del usuario sobre versiones y tareas (D1 a D14), en `docs/plan/version-1.0.md`; la D15 (Mimi para IA), en `docs/plan/mimi-ia.md`.
 
 - [ ] Cambios de API que pueda exigir la revisión móvil (5.17, en `docs/historial/grupo-2/5.17.md`; la comprobación en teléfonos sigue en la M.20). **Con D2 (02/12/2026), un cambio de API no cabe en una 0.9.x:** si la revisión móvil lo exige, el agente para y le pregunta al usuario (la alternativa sería una 0.10.0).
 
@@ -12,7 +12,9 @@ Solo las abiertas. Lo decidido está en el historial: hasta el 02/12/2026, en [`
 
 Una línea por pregunta, con la tarea donde está escrita completa. Se actualiza cada vez que se decide algo (la línea se borra y la decisión queda en su tarea con la fecha).
 
-**(a) Compartidas** y **(b) al empezar su tarea:** ninguna abierta.
+**(a) Compartidas:** ninguna abierta.
+
+**(b) Al empezar su tarea:** ninguna abierta.
 
 **(c) Se deciden solo si se llega a esa parte.**
 

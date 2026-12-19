@@ -33,19 +33,19 @@ describe('CopyButton', () => {
     const text = 'pnpm mimi add button\n  <b>"exacto"</b>';
     const { fixture, button, live } = await setup(text);
     expect(button.getAttribute('aria-label')).toBe('Copiar');
-    expect(button.querySelector('svg[lucideCopy]')).not.toBeNull();
+    expect(button.querySelector('svg[data-icon="copy"]')).not.toBeNull();
     expect(live.textContent?.trim()).toBe('');
 
     vi.useFakeTimers();
     button.click();
     await vi.waitFor(() => expect(writeText).toHaveBeenCalledWith(text));
     fixture.detectChanges();
-    expect(button.querySelector('svg[lucideCheck]')).not.toBeNull();
+    expect(button.querySelector('svg[data-icon="check"]')).not.toBeNull();
     expect(live.textContent?.trim()).toBe('Copiado');
 
     vi.advanceTimersByTime(COPIED_DURATION);
     fixture.detectChanges();
-    expect(button.querySelector('svg[lucideCopy]')).not.toBeNull();
+    expect(button.querySelector('svg[data-icon="copy"]')).not.toBeNull();
     expect(live.textContent?.trim()).toBe('');
   });
 
@@ -65,7 +65,7 @@ describe('CopyButton', () => {
     await vi.waitFor(() => expect(writeText).toHaveBeenCalled());
     await fixture.whenStable();
     expect(live.textContent?.trim()).toBe('');
-    expect(button.querySelector('svg[lucideCopy]')).not.toBeNull();
+    expect(button.querySelector('svg[data-icon="copy"]')).not.toBeNull();
   });
 
   // M3 (puerta de la 0.9.0, aprobado por el usuario el 07/12/2026): los «Copiar código» se

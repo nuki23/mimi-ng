@@ -18,9 +18,13 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-/** Abre la página y comprueba que la hoja de los componentes todavía no está. */
+/**
+ * Abre la página y comprueba que la hoja de los componentes todavía no está. Sin esperar a `load`:
+ * la portada pide la hoja enseguida, para su app de ejemplo, y si el enlace entra antes de `load`,
+ * el navegador la espera.
+ */
 async function visit(page: Page, path: string) {
-  await page.goto(path);
+  await page.goto(path, { waitUntil: 'commit' });
   await expect(page.locator('h1').first()).toBeVisible({ timeout: 20_000 });
   expect(await stylesheetLoaded(page)).toBe(false);
 }

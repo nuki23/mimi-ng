@@ -2,6 +2,8 @@
 
 [← Índice del plan](../plan.md)
 
+**Desde el 18/12/2026, el plan es [`mimi-ia.md`](mimi-ia.md)** (D15, decidido por el usuario el 14/12/2026): los puntos (a), (c) y (d) son las tareas IA.1 a IA.6, con otros comandos. Lo de abajo queda como el texto original de la idea; solo siguen siendo ideas el generador de temas a partir de una semilla y mimi-studio.
+
 Anotado a pedido del usuario el 02/12/2026. **Es una idea, no un plan:** sin versión, sin tareas y sin orden. Cuando el usuario decida hacer una parte, se convierte en una tarea con la plantilla (`docs/plan.md`). Nada de esto cambia la API de los componentes.
 
 **Objetivo:** que un agente (Claude Code u otro) use Mimi bien en el proyecto del usuario sin tener que adivinar: qué está instalado, cómo se escribe cada componente y cómo se actualiza sin pisar los cambios del usuario.

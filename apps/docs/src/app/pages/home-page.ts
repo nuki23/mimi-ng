@@ -1,50 +1,29 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  LucideArrowLeftRight,
-  LucideArrowRight,
-  LucideGitMerge,
-  LucideLayers,
-  LucideListChecks,
-  LucideSparkles,
-} from '@lucide/angular';
-import { MimiBadge } from '@/components/ui/badge';
 import { MimiButton } from '@/components/ui/button';
-import { MimiCardImports } from '@/components/ui/card';
-import { CodeBlock } from '../code/code-block';
 import { SITE } from '../site';
+import { HomeIcon } from './home/home-icon';
+import { HomeSections } from './home/home-sections';
 import { injectHomeText } from './home/home-text';
-import { ShowcasePreferences } from './home/showcase-preferences';
-import { ShowcaseTeam } from './home/showcase-team';
-import { ShowcaseToasts } from './home/showcase-toasts';
+import { HomeDemo } from './home/live/home-demo';
 
 /**
- * Landing del showcase (spec 10, «Landing»). Ruta lazy: nada de aquí va al bundle inicial. Los
- * textos, en los dos idiomas, en `home/home-text.ts` (1.0-22).
+ * La portada (1.0-16; diseño aprobado, vista `Main.dc.html`). Este archivo es solo el primer
+ * bloque: el título y dos enlaces. Lo demás llega después de pintarlo, cada parte con sus textos:
+ *
+ * - la app de ejemplo (`home/live/`), al entrar en la pantalla;
+ * - las secciones de abajo y el pie (`home/home-sections`), al entrar en la pantalla o en el
+ *   primer momento libre: así los títulos están en la página para quien la recorre con un lector
+ *   de pantalla o la busca con Ctrl F, sin esperar a que baje.
  */
 @Component({
   selector: 'app-home-page',
-  imports: [
-    RouterLink,
-    LucideArrowLeftRight,
-    LucideArrowRight,
-    LucideGitMerge,
-    LucideLayers,
-    LucideListChecks,
-    LucideSparkles,
-    MimiBadge,
-    MimiButton,
-    MimiCardImports,
-    CodeBlock,
-    ShowcasePreferences,
-    ShowcaseTeam,
-    ShowcaseToasts,
-  ],
+  imports: [RouterLink, MimiButton, HomeDemo, HomeIcon, HomeSections],
   templateUrl: './home-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePage {
   protected readonly version = SITE.version;
-
+  protected readonly changelogUrl = `${SITE.githubUrl}/blob/main/CHANGELOG.md`;
   protected readonly t = injectHomeText();
 }

@@ -75,7 +75,9 @@ describe('llms.txt (1.0-18)', () => {
   it('sin rutas personales, correos reales ni referencias internas del repo', () => {
     const all = [output.index, output.full].join('\n');
     expect(all).not.toMatch(/[A-Z]:[\\/]|\/Users\/|\/home\//);
-    expect(all).not.toMatch(/docs\/(auto|plan|spec|historial)|CLAUDE\.md/);
+    expect(all).not.toMatch(/docs\/(auto|plan|spec|historial)/);
+    // El CLAUDE.md del repo, no; «Para IA» nombra el de la app del usuario, en su árbol (1.0-25).
+    expect(all.replace('├─ CLAUDE.md  ← + @AGENTS.md', '')).not.toContain('CLAUDE.md');
     // Los números de tarea y de decisión del plan (R.11, M.34, G3.1, 1.0-18, PD-4, D-6).
     expect(all).not.toMatch(/\b(R|M)\.\d+\b|\bG\d+\.\d+\b|\b1\.0-\d+\b|\bPD-\d+\b|\bD-\d+\b/);
     // Ni el proceso del repo (las decisiones del usuario, con su fecha).

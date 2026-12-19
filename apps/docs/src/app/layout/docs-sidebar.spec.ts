@@ -168,7 +168,14 @@ describe('DOCS_NAV', () => {
       'Marketing',
     ]);
     const ai = DOCS_NAV.find((s) => s.kind === 'ai')!.items;
-    expect(ai.every((i) => i.status === 'soon')).toBe(true);
+    // La página existe desde la 1.0-25; lo que explica y todavía no se puede usar, «Pronto».
+    expect(ai.map((i) => [i.title, i.status])).toEqual([
+      ['Para IA', 'ready'],
+      ['ng g mimi-ai', 'soon'],
+      ['Comandos /mimi', 'soon'],
+      ['mimi:check', 'soon'],
+      ['MCP', 'soon'],
+    ]);
   });
 
   it('D-4 (08/12/2026): cada Block con su nombre en español y su id en mono a la derecha', async () => {
@@ -209,7 +216,8 @@ describe('DOCS_NAV', () => {
       const { prev, next } = docsNavNeighbors(url);
       return [prev?.title ?? null, next?.title ?? null];
     };
-    // Instalación → Tema: se salta CLI, Versiones y Buenas prácticas («Pronto») y Para IA.
+    // Instalación → Tema: se salta CLI, Versiones y Buenas prácticas («Pronto»).
+    expect(at('/docs/ai')).toEqual(['Migrar desde PrimeNG / NG-ZORRO', 'Input']);
     expect(at('/docs/introduction')).toEqual(['Inicio', 'Instalación']);
     expect(at('/docs/installation')).toEqual(['Introducción', 'Tema']);
     expect(at('/docs/components/button')).toEqual(['FormField', 'Button Group']);

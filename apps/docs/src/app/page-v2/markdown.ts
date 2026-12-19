@@ -285,7 +285,10 @@ function guideBlockMarkdown(block: GuideBlock, t: SiteText): string {
         .map((l) => (l.path ? `[${l.label}](${base}${l.path})` : l.label))
         .join(' · ');
     case 'live':
-      return t.markdown.live(block.label);
+      return (
+        block.markdown?.map((b) => guideBlockMarkdown(b, t)).join('\n\n') ??
+        t.markdown.live(block.label)
+      );
     case 'example':
       return block.tabs.map((tab) => `**${tab.name}**\n\n${fence(tab.code, 'ts')}`).join('\n\n');
   }
@@ -299,7 +302,8 @@ export function guideMarkdown(page: GuidePage, t: SiteText = SITE_TEXT_ES): stri
     ...(page.intro ?? []).map((b) => guideBlockMarkdown(b, t)),
   ];
   for (const section of page.sections) {
-    parts.push(`## ${section.step ? `${section.step}. ` : ''}${section.title}`);
+    const status = section.status ? ` (${t.nav[section.status]})` : '';
+    parts.push(`## ${section.step ? `${section.step}. ` : ''}${section.title}${status}`);
     for (const block of section.blocks) parts.push(guideBlockMarkdown(block, t));
   }
   return parts.join('\n\n') + '\n';

@@ -1,0 +1,321 @@
+<!-- Así de simple -->
+<section data-section="start" class="px-4 py-[72px] md:px-6 md:py-32">
+  <div [class]="columns">
+    <div class="min-w-0">
+      <app-home-heading
+        [eyebrow]="t.start.eyebrow"
+        [heading]="t.start.title"
+        [lead]="t.start.lead"
+      />
+      <app-home-command class="mt-6" [command]="command" [label]="t.start.copy" />
+    </div>
+    <app-home-code [lines]="t.start.code" [label]="t.start.codeLabel" />
+  </div>
+</section>
+
+<!-- Aprende: los dos caminos. Sus páginas llegan en la tanda 4c: «Pronto», sin enlace. -->
+<section data-section="learn" [class]="section">
+  <div class="mx-auto max-w-[1120px]">
+    <app-home-heading
+      class="mb-7"
+      [eyebrow]="t.learn.eyebrow"
+      [heading]="t.learn.title"
+      [lead]="t.learn.lead"
+    />
+    <div class="grid gap-4 md:grid-cols-2">
+      @for (path of t.learn.cards; track path.title; let first = $first) {
+        <div mimiCard class="flex flex-col gap-2.5 p-6 shadow-none">
+          <p [class]="code">{{ path.code }}</p>
+          <h3 class="text-[17px] leading-snug font-semibold">{{ path.title }}</h3>
+          <p class="text-[13.5px] leading-[1.6] text-pretty text-muted-foreground">
+            {{ path.text }}
+          </p>
+          <ul class="my-1 flex flex-wrap gap-1.5">
+            @for (tag of path.tags; track tag) {
+              <li class="flex">
+                <span mimiBadge variant="soft" tone="secondary" class="font-medium">{{ tag }}</span>
+              </li>
+            }
+          </ul>
+          <div class="mt-auto flex flex-wrap items-center gap-2.5">
+            <button mimiBtn type="button" disabled [variant]="first ? 'solid' : 'outline'">
+              {{ path.cta }}
+            </button>
+            <span mimiBadge variant="soft" tone="secondary">{{ t.soon }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Cómo funciona -->
+<section data-section="how" [class]="section">
+  <div [class]="columns">
+    <div class="min-w-0">
+      <app-home-heading [eyebrow]="t.how.eyebrow" [heading]="t.how.title" [lead]="t.how.lead" />
+      <ol class="mt-6 flex flex-col gap-1">
+        @for (step of t.how.steps; track step.title; let i = $index) {
+          <li class="flex gap-3.5 border-t py-3">
+            <span aria-hidden="true" class="w-5 pt-0.5 font-mono text-xs text-muted-foreground"
+              >0{{ i + 1 }}</span
+            >
+            <div>
+              <h3 class="text-sm leading-normal font-semibold">{{ step.title }}</h3>
+              <p class="mt-0.5 text-[13.5px] leading-[1.55] text-muted-foreground">
+                {{ step.text }}
+              </p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+    <app-home-code [lines]="t.how.code" [label]="t.how.codeLabel" gutter="prompt" />
+  </div>
+</section>
+
+<!-- Temas -->
+<section data-section="themes" [class]="section">
+  <div [class]="columns">
+    <div class="min-w-0">
+      <app-home-heading
+        [eyebrow]="t.themes.eyebrow"
+        [heading]="t.themes.title"
+        [lead]="t.themes.lead"
+      />
+      <div class="mt-12 mb-10 min-h-[270px] w-full max-w-[340px]">
+        @defer (on viewport) {
+          <app-theme-card />
+        } @placeholder {
+          <div class="h-[270px]"></div>
+        }
+      </div>
+      <ul [attr.aria-label]="t.themes.list" class="flex flex-wrap items-center gap-1 text-[13px]">
+        <li
+          class="inline-flex h-8 items-center gap-1.5 rounded-lg bg-muted px-3 font-medium text-foreground"
+        >
+          <span aria-hidden="true" class="size-2 rounded-full bg-primary"></span>Mimi
+        </li>
+        <!-- Los otros cuatro temas y «Crea el tuyo» llegan con la 1.0-21: un solo «Pronto». -->
+        <li class="inline-flex min-h-8 flex-wrap items-center gap-x-2 px-2 text-muted-foreground">
+          {{ soonThemes }} · {{ t.themes.own }}
+          <span mimiBadge variant="soft" tone="secondary">{{ t.soon }}</span>
+        </li>
+      </ul>
+    </div>
+    <div class="min-w-0">
+      <app-home-code [lines]="t.themes.code" [label]="t.themes.codeLabel" />
+      <a mimiBtn variant="outline" routerLink="/docs/theme" class="mt-4">
+        {{ t.themes.link }}
+        <svg appHomeIcon="arrow-right"></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Accesibilidad -->
+<section data-section="a11y" [class]="section">
+  <div [class]="columns">
+    <div class="min-w-0">
+      <app-home-heading [eyebrow]="t.a11y.eyebrow" [heading]="t.a11y.title" [lead]="t.a11y.lead" />
+      <ul class="mt-6 flex flex-col gap-0.5">
+        @for (point of t.a11y.points; track point.title) {
+          <li class="rounded-lg px-3.5 py-3 first:bg-muted">
+            <h3 class="text-sm leading-normal font-semibold">{{ point.title }}</h3>
+            <p class="mt-0.5 text-[13px] leading-[1.55] text-muted-foreground">{{ point.text }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+    <div mimiCard class="min-h-[220px] px-6 pt-10 pb-7 shadow-none">
+      @defer (on viewport) {
+        <app-keyboard-card />
+      } @placeholder {
+        <div class="h-[150px]"></div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Buenas prácticas: la guía llega con la 1.0-17. -->
+<section data-section="practices" [class]="section">
+  <div [class]="columns">
+    <div class="min-w-0">
+      <app-home-heading
+        [eyebrow]="t.practices.eyebrow"
+        [heading]="t.practices.title"
+        [lead]="t.practices.lead"
+      />
+      <div class="mt-6 flex flex-wrap items-center gap-2.5">
+        <button mimiBtn type="button" variant="outline" disabled>{{ t.practices.link }}</button>
+        <span mimiBadge variant="soft" tone="secondary">{{ t.soon }}</span>
+      </div>
+    </div>
+    <div class="min-h-[292px]">
+      @defer (on viewport) {
+        <app-practices-cards />
+      } @placeholder {
+        <div class="h-[292px]"></div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Para desarrolladores -->
+<section data-section="developers" [class]="section">
+  <app-home-heading
+    class="mb-10"
+    [centered]="true"
+    [eyebrow]="t.developers.eyebrow"
+    [heading]="t.developers.title"
+    [lead]="t.developers.lead"
+  />
+  <div [class]="cards">
+    @for (item of t.developers.cards; track item.title) {
+      <div mimiCard [class]="card">
+        <p class="mb-2" [class]="code">{{ item.code }}</p>
+        <h3 class="text-[15px] leading-snug font-semibold">{{ item.title }}</h3>
+        <p class="text-[13.5px] leading-[1.55] text-pretty text-muted-foreground">
+          {{ item.text }}
+        </p>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Con IA, o sin ella: llms.txt ya existe; las otras tres, «Pronto» (diseño, 14/12/2026). -->
+<section data-section="ai" [class]="section">
+  <app-home-heading
+    class="mb-10"
+    [centered]="true"
+    [eyebrow]="t.ai.eyebrow"
+    [heading]="t.ai.title"
+    [lead]="t.ai.lead"
+  />
+  <div [class]="cards">
+    @for (item of t.ai.cards; track item.title; let ready = $first) {
+      <div mimiCard [class]="card">
+        <div class="mb-2 flex items-center justify-between gap-2">
+          <p [class]="code">{{ item.code }}</p>
+          <span mimiBadge variant="soft" [tone]="ready ? 'success' : 'secondary'">{{
+            ready ? t.available : t.soon
+          }}</span>
+        </div>
+        <h3 class="text-[15px] leading-snug font-semibold">{{ item.title }}</h3>
+        <p class="text-[13.5px] leading-[1.55] text-pretty text-muted-foreground">
+          {{ item.text }}
+        </p>
+      </div>
+    }
+  </div>
+  <div class="mt-7 flex justify-center">
+    <a mimiBtn variant="outline" routerLink="/docs/ai">
+      {{ t.ai.link }}
+      <svg appHomeIcon="arrow-right"></svg>
+    </a>
+  </div>
+</section>
+
+<!-- Blocks -->
+<section data-section="blocks" [class]="section">
+  <div class="mx-auto max-w-[1120px]">
+    <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <app-home-heading
+        [eyebrow]="t.blocks.eyebrow"
+        [heading]="t.blocks.title"
+        [lead]="t.blocks.lead"
+      />
+      <a mimiBtn variant="outline" routerLink="/docs/blocks/login-01">
+        {{ t.blocks.link }}
+        <svg appHomeIcon="arrow-right"></svg>
+      </a>
+    </div>
+    <ul class="grid grid-cols-2 gap-4 md:grid-cols-4">
+      @for (block of t.blocks.items; track block.id) {
+        <li>
+          <a
+            [routerLink]="'/docs/blocks/' + block.id"
+            class="group flex flex-col gap-2.5 rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          >
+            <span
+              aria-hidden="true"
+              class="grid aspect-4/3 place-items-center rounded-card border bg-muted mimi-transition group-hover:border-input"
+            >
+              <span class="flex w-[58%] flex-col gap-1.5 rounded-lg border bg-card p-3">
+                <span class="h-1.5 w-[45%] rounded-[3px] bg-foreground/60"></span>
+                <span class="h-3 rounded-[3px] border border-input"></span>
+                <span class="h-3 rounded-[3px] border border-input"></span>
+                <span class="h-3 rounded-[3px] bg-primary"></span>
+              </span>
+            </span>
+            <span class="flex flex-wrap items-center justify-between gap-x-2 px-0.5">
+              <span class="text-[13.5px] font-semibold">{{ block.name }}</span>
+              <span class="font-mono text-[11.5px] text-muted-foreground">{{ block.id }}</span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Cierre -->
+<section data-section="closing" [class]="section">
+  <div
+    mimiCard
+    class="mx-auto flex max-w-[1120px] flex-col items-center gap-3.5 bg-muted px-5 py-10 text-center shadow-none md:px-6 md:py-16"
+  >
+    <h2
+      class="text-[26px] leading-[1.12] font-semibold tracking-[-0.025em] text-balance md:text-4xl md:leading-[1.12]"
+    >
+      {{ t.closing.title }}
+    </h2>
+    <p class="max-w-[460px] text-[15px] leading-[1.65] text-pretty text-muted-foreground">
+      {{ t.closing.lead }}
+    </p>
+    <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
+      <app-home-command [command]="command" [label]="t.start.copy" />
+      <a mimiBtn routerLink="/docs/installation">{{ t.closing.guide }}</a>
+      <a mimiBtn variant="outline" routerLink="/docs/components/button">{{
+        t.closing.components
+      }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- Pie -->
+<footer class="border-t">
+  <div
+    class="mx-auto grid max-w-[1120px] grid-cols-2 gap-6 px-4 py-10 text-[13px] md:grid-cols-[2fr_1fr_1fr_1fr] md:px-6"
+  >
+    <div class="flex flex-col gap-2.5">
+      <img src="favicon.svg" alt="" width="24" height="24" class="size-6" />
+      <p class="text-[12.5px] leading-[1.6] text-muted-foreground">
+        @for (line of t.footer.about; track line) {
+          <span class="block">{{ line }}</span>
+        }
+      </p>
+    </div>
+    @for (group of t.footer.groups; track group.title; let i = $index) {
+      <div>
+        <p [id]="'home-footer-' + i" class="mb-1.5 font-semibold">{{ group.title }}</p>
+        <ul [attr.aria-labelledby]="'home-footer-' + i" class="flex flex-col gap-1">
+          @for (item of group.links; track item.title) {
+            <li>
+              @if (item.path) {
+                <a [routerLink]="item.path" [class]="link">{{ item.title }}</a>
+              } @else if (item.url) {
+                <a [href]="item.url" [class]="link">{{ item.title }}</a>
+              } @else {
+                <span class="inline-flex min-h-6 items-center gap-2 text-muted-foreground">
+                  {{ item.title }}
+                  <span mimiBadge variant="soft" tone="secondary">{{ t.soon }}</span>
+                </span>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</footer>

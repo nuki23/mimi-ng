@@ -7,6 +7,8 @@ import { DOCS_NAV, DOCS_NAV_EN } from '../layout/docs-nav';
 import { CONTENT_ES } from '../llms/content';
 import { AccessibilityPage } from '../pages/docs/guides/accessibility-page';
 import { ACCESSIBILITY_ES } from '../pages/docs/guides/accessibility.es';
+import { AiPage } from '../pages/docs/guides/ai-page';
+import { AI_ES } from '../pages/docs/guides/ai.es';
 import { CompatibilityPage } from '../pages/docs/guides/compatibility-page';
 import { COMPATIBILITY_ES } from '../pages/docs/guides/compatibility.es';
 import { guideMarkdown } from '../page-v2/markdown';
@@ -61,6 +63,8 @@ Object.assign(GUIDES, {
   '/docs/sizes': { page: SIZES_ES, component: SizesPage },
   '/docs/theme': { page: THEME_ES, component: ThemePage },
   '/docs/states': { page: STATES_ES, component: StatesPage },
+  // Para IA (1.0-25): sus piezas vivas llevan sus textos al Markdown.
+  '/docs/ai': { page: AI_ES, component: AiPage },
 });
 
 const items = DOCS_NAV.flatMap((section) => section.items);

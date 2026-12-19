@@ -33,8 +33,44 @@ export interface AxeViolation {
  */
 const CONTRAST_EXCLUDE = ['[data-disabled]'];
 
+/**
+ * Espera a los menús de la cabecera, que llegan en diferido: sus botones existen unos
+ * milisegundos (de 3 a 11, medidos) antes de recibir su nombre, y si axe cae justo ahí da
+ * `button-name`.
+ */
+async function headerReady(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    if (!document.querySelector('app-site-header')) return true;
+    const buttons = [...document.querySelectorAll('app-site-header-menus button')];
+    return (
+      buttons.length > 0 &&
+      buttons.every((b) => b.getAttribute('aria-label') || b.textContent?.trim())
+    );
+  });
+}
+
+/**
+ * Espera a que terminen las transiciones en marcha (1 s como máximo; las infinitas no cuentan): a
+ * mitad de una de color, axe mide un contraste que nadie llega a ver.
+ */
+async function transitionsDone(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const running = document
+      .getAnimations()
+      .filter(
+        (a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity,
+      );
+    await Promise.race([
+      Promise.allSettled(running.map((a) => a.finished)),
+      new Promise((resolve) => setTimeout(resolve, 1000)),
+    ]);
+  });
+}
+
 /** Corre axe sobre `include` (por defecto, el documento) con WCAG 2.0 a 2.2, A y AA. */
 export async function runAxe(page: Page, include?: string): Promise<AxeViolation[]> {
+  if (!include) await headerReady(page);
+  await transitionsDone(page);
   await page.evaluate(AXE_SOURCE);
   return page.evaluate(
     async ({ include, disabled, contrastExclude }) => {

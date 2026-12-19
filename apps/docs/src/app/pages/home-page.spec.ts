@@ -1,165 +1,243 @@
-import { TestBed } from '@angular/core/testing';
+import type { Type } from '@angular/core';
+import { DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import {
-  MIMI_ERROR_MESSAGES_ES,
-  provideMimiErrorMessages,
-} from '@/components/ui/form-field/error-messages';
-import { HighlighterService } from '../code/highlighter.service';
+import { SITE_LOCALE, type SiteLocale } from '../i18n/locale';
 import { DOCS_NAV } from '../layout/docs-nav';
+import { SITE } from '../site';
 import { HomePage } from './home-page';
+import { HomeSections } from './home/home-sections';
+import { HOME_COUNTS } from './home/home-text';
+import { CHANGELOG_URL, SECTIONS_TEXT, THEME_VALUES } from './home/sections-text';
 
-/** Las actualizaciones de los formularios llegan en microtareas. */
-const settle = async (fixture: { whenStable(): Promise<unknown> }) => {
-  await new Promise((r) => setTimeout(r));
-  await fixture.whenStable();
-  await new Promise((r) => setTimeout(r));
-  await fixture.whenStable();
+/** Las pruebas corren en Node: los archivos se leen con fs (como en commands.spec.ts). */
+declare const process: { cwd(): string; getBuiltinModule(id: string): unknown };
+const fs = process.getBuiltinModule('node:fs') as {
+  readFileSync(path: string, encoding: 'utf8'): string;
+  existsSync(path: string): boolean;
 };
+const ui = `${process.cwd()}/packages/ui-core/src/lib`;
 
-describe('HomePage', () => {
-  async function setup() {
-    TestBed.configureTestingModule({
-      providers: [
-        provideRouter([]),
-        provideMimiErrorMessages(MIMI_ERROR_MESSAGES_ES),
-        {
-          provide: HighlighterService,
-          useValue: { highlight: () => new Promise(() => undefined) },
-        },
-      ],
-    });
-    const fixture = TestBed.createComponent(HomePage);
-    await settle(fixture);
-    const el = fixture.nativeElement as HTMLElement;
-    const text = (node: Element | null) => node?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
-    return { fixture, el, text };
-  }
+const LOCALES: readonly SiteLocale[] = ['es', 'en'];
+const text = (node: Element | null | undefined) =>
+  node?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
 
-  it('hero: titular, badge sin fases y comando copiable (la CLI ya está publicada)', async () => {
-    const { el, text } = await setup();
-    expect(text(el.querySelector('h1'))).toBe(
-      'Los componentes son tuyos. Las actualizaciones también.',
-    );
-    expect(text(el.querySelector('section span'))).toMatch(/^v\d+\.\d+\.\d+ · Vista previa$/);
-    expect(el.querySelector('app-code-block')).not.toBeNull();
-    expect(el.textContent).not.toContain('disponible pronto');
-    // En los textos públicos no se mencionan las fases del plan.
-    expect(el.textContent).not.toMatch(/\bFase\b/i);
+/** Los componentes, con los bloques diferidos en espera (cada prueba pinta los suyos). */
+async function setup<T>(component: Type<T>, locale: SiteLocale = 'es') {
+  TestBed.configureTestingModule({
+    deferBlockBehavior: DeferBlockBehavior.Manual,
+    providers: [provideRouter([]), { provide: SITE_LOCALE, useValue: locale }],
+  });
+  const fixture = TestBed.createComponent(component);
+  await fixture.whenStable();
+  return { fixture, el: fixture.nativeElement as HTMLElement };
+}
+
+describe('HomePage: el primer bloque', () => {
+  it('el título en dos líneas, un solo h1 y la versión de la CLI', async () => {
+    const { el } = await setup(HomePage);
+    expect(el.querySelectorAll('h1').length).toBe(1);
+    expect(Array.from(el.querySelectorAll('h1 > span')).map(text)).toEqual([
+      'Los componentes son tuyos.',
+      'Las actualizaciones también.',
+    ]);
+    const version = el.querySelector<HTMLAnchorElement>('[data-section="hero"] a')!;
+    expect(text(version)).toBe(`@mimi-ng/cli ${SITE.version}: versiones y cambios`);
+    expect(version.getAttribute('href')).toBe(CHANGELOG_URL);
   });
 
-  it('los botones llevan a Instalación y a Button', async () => {
-    const { el, text } = await setup();
-    const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('a[mimiBtn]'));
+  it('«Empezar» va a Instalación y el segundo botón, a los componentes', async () => {
+    const { el } = await setup(HomePage);
+    const links = Array.from(el.querySelectorAll('a[mimiBtn]'));
     expect(links.map((a) => [text(a), a.getAttribute('href')])).toEqual([
       ['Empezar', '/docs/installation'],
-      ['Componentes', '/docs/components/button'],
+      ['Ver los componentes', '/docs/components/button'],
     ]);
   });
 
-  it('todos los enlaces llevan a páginas listas del menú (ninguno a 404 o deshabilitadas)', async () => {
-    const { el } = await setup();
+  it('en inglés', async () => {
+    const { el } = await setup(HomePage, 'en');
+    expect(text(el.querySelector('h1'))).toBe('The components are yours.So are the updates.');
+  });
+
+  it('al abrir no pinta ni la app de ejemplo ni las secciones: van después del título', async () => {
+    const { fixture, el } = await setup(HomePage);
+    expect(el.querySelector('app-home-demo')).toBeNull();
+    expect(el.querySelector('app-home-sections')).toBeNull();
+    const blocks = await fixture.getDeferBlocks();
+    expect(blocks.length).toBe(2);
+    await blocks[1].render(DeferBlockState.Complete);
+    expect(el.querySelector('app-home-sections h2')).not.toBeNull();
+  });
+
+  it('el primer bloque no importa @lucide/angular: salen 312 kB antes del título', () => {
+    const dir = `${process.cwd()}/apps/docs/src/app`;
+    for (const file of [
+      'pages/home-page.ts',
+      'pages/home/home-icon.ts',
+      'pages/home/home-parts.ts',
+      'pages/home/home-sections.ts',
+      'pages/home/live/home-demo.ts',
+      'code/copy-button.ts',
+    ]) {
+      expect(fs.readFileSync(`${dir}/${file}`, 'utf8'), file).not.toMatch(/from '@lucide/);
+    }
+  });
+});
+
+describe('los números y los datos de la portada', () => {
+  it('53 componentes y 9 Blocks son los del menú', () => {
+    const ready = (kind: string) =>
+      DOCS_NAV.filter((s) => s.kind === kind)
+        .flatMap((s) => s.items)
+        .filter((i) => i.status === 'ready').length;
+    expect(HOME_COUNTS).toEqual({ components: ready('components'), blocks: ready('blocks') });
+  });
+
+  it('los valores del tema son los de theme-base.css', () => {
+    const css = fs.readFileSync(`${ui}/theme/theme-base.css`, 'utf8');
+    const value = (name: string): string => {
+      const found = new RegExp(`--mimi-${name}: ([^;]+);`).exec(css)![1];
+      const ref = /^var\(--mimi-([\w-]+)\)$/.exec(found);
+      return ref ? value(ref[1]) : found;
+    };
+    expect(value('primary')).toBe(THEME_VALUES.primary);
+    expect(value('background')).toBe(THEME_VALUES.background);
+    expect(value('border')).toBe(THEME_VALUES.border);
+    expect(value('radius')).toBe(THEME_VALUES.radius);
+    expect(value('border-width')).toBe(THEME_VALUES.borderWidth);
+    // «…y unas 230 variables más»: las que define el archivo, menos las seis que se ven.
+    const names = new Set(Array.from(css.matchAll(/^\s+(--mimi-[\w-]+):/gm), (m) => m[1]));
+    expect(Math.abs(names.size - 6 - 230)).toBeLessThanOrEqual(15);
+  });
+
+  it('el ejemplo de código importa componentes que existen', () => {
+    for (const locale of LOCALES) {
+      const code = SECTIONS_TEXT[locale].start.code
+        .map((line) => line.map((part) => (typeof part === 'string' ? part : part[1])).join(''))
+        .join('\n');
+      const imports = Array.from(
+        code.matchAll(/import \{ (\w+) \} from '@\/components\/ui\/([\w-]+)';/g),
+      );
+      expect(imports.map((m) => m[1])).toEqual(['MimiButton', 'MimiFormField', 'MimiInput']);
+      for (const [, name, dir] of imports) {
+        const source = fs.readFileSync(`${ui}/components/${dir}/${dir}.ts`, 'utf8');
+        expect(source).toContain(`export class ${name}`);
+      }
+    }
+  });
+
+  it('el ejemplo de la terminal dice lo que dice la CLI', () => {
+    const cli = fs.readFileSync(`${process.cwd()}/packages/cli/src/utils/write-files.ts`, 'utf8');
+    expect(cli).toContain('`${item} actualizado de ${from');
+    expect(cli).toContain('${label} no se actualizó a ${version} porque modificaste');
+  });
+});
+
+describe('HomeSections', () => {
+  const SECTIONS = [
+    ['start', 'Así de simple'],
+    ['learn', 'Pruébala hoy, úsala mañana'],
+    ['how', 'El código es tuyo. Las mejoras también llegan.'],
+    ['themes', 'Tu sistema de diseño'],
+    ['a11y', 'Accesible desde el inicio'],
+    ['practices', 'Hecho para que tu app quede bien'],
+    ['developers', 'Hecho para el Angular de hoy'],
+    ['ai', 'La IA usa Mimi sin equivocarse'],
+    ['blocks', 'Pantallas completas'],
+    ['closing', 'Empieza en un minuto'],
+  ];
+
+  it('las diez secciones del diseño, en su orden, cada una con su h2', async () => {
+    const { el } = await setup(HomeSections);
+    const found = Array.from(el.querySelectorAll('[data-section]')).map((section) => [
+      section.getAttribute('data-section'),
+      Array.from(section.querySelectorAll('h2'))
+        .map((h2) => {
+          const lines = Array.from(h2.querySelectorAll('span')).map(text);
+          return lines.length ? lines.join(' ') : text(h2);
+        })
+        .join('|'),
+    ]);
+    expect(found).toEqual(SECTIONS);
+    expect(el.querySelector('h1')).toBeNull();
+    expect(el.querySelector('footer')).not.toBeNull();
+  });
+
+  it.each(LOCALES)('cada enlace lleva a una página que existe (%s)', async (locale) => {
+    const { el } = await setup(HomeSections, locale);
     const ready = DOCS_NAV.flatMap((s) => s.items)
       .filter((i) => i.status === 'ready')
       .map((i) => i.path);
-    const hrefs = Array.from(el.querySelectorAll('a[href]')).map((a) => a.getAttribute('href'));
-    expect(hrefs.length).toBeGreaterThan(0);
-    for (const href of hrefs) expect(ready).toContain(href);
+    const outside = [SITE.githubUrl, CHANGELOG_URL];
+    const hrefs = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    expect(hrefs.length).toBeGreaterThan(12);
+    // «Para IA», en su sección y en el pie (1.0-25).
+    expect(hrefs.filter((href) => href === '/docs/ai').length).toBe(2);
+    for (const href of hrefs) expect([...ready, ...outside]).toContain(href);
   });
 
-  it('cuatro diferenciales; lo que no existe lleva su etiqueta y ninguno enlaza', async () => {
-    const { el, text } = await setup();
-    const cards = Array.from(el.querySelectorAll('[data-feature]'));
-    expect(cards.length).toBe(4);
-    const badges = cards
-      .filter((c) => c.querySelector('[mimiBadge]'))
-      .map((c) => [text(c.querySelector('h2')), text(c.querySelector('[mimiBadge]'))]);
-    expect(badges).toEqual([
-      // La actualización ya existe entera (ng g mimi): sin etiqueta.
-      ['¿Vienes de PrimeNG o NG-ZORRO? Te sentirás en casa', 'Próximamente'],
+  it('con IA: llms.txt «Disponible» y las otras tres «Pronto»', async () => {
+    const { el } = await setup(HomeSections);
+    const cards = Array.from(el.querySelectorAll('[data-section="ai"] [mimiCard]'));
+    expect(
+      cards.map((c) => [text(c.querySelector('p')), text(c.querySelector('[mimiBadge]'))]),
+    ).toEqual([
+      ['llms.txt', 'Disponible'],
+      ['npm run mimi:check', 'Pronto'],
+      ['/mimi:theme "colores del mar"', 'Pronto'],
+      ['ng g mimi-ai', 'Pronto'],
     ]);
-    const updates = cards.find(
-      (c) => text(c.querySelector('h2')) === 'Actualiza sin perder tus cambios',
-    )!;
-    expect(text(updates.querySelector('p'))).toContain('nunca se sobrescriben');
-    expect(text(updates.querySelector('p'))).toContain('ng g mimi');
-    expect(text(updates)).not.toMatch(/mimi update|próximamente/i);
-    for (const card of cards) expect(card.querySelector('a')).toBeNull();
   });
 
-  it('vitrina «Hecho con Mimi» y pie con la licencia', async () => {
-    const { el, text } = await setup();
-    expect(text(el.querySelector('#showcase-title'))).toBe('Hecho con Mimi');
-    // B.P-a: un enlace a los Blocks (la prueba de enlaces comprueba que su página está lista).
-    expect(el.querySelector('[data-slot="blocks-link"]')?.getAttribute('href')).toBe(
-      '/docs/blocks/login-01',
-    );
-    expect(text(el.querySelector('footer'))).toBe('Mimi · Licencia MIT · Hecho para Angular');
+  it('lo que todavía no existe va deshabilitado y con «Pronto», sin enlace', async () => {
+    const { el } = await setup(HomeSections);
+    for (const id of ['learn', 'practices']) {
+      const section = el.querySelector(`[data-section="${id}"]`)!;
+      const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('button[mimiBtn]'));
+      expect(buttons.length).toBe(id === 'learn' ? 2 : 1);
+      for (const button of buttons) {
+        expect(button.disabled).toBe(true);
+        expect(text(button.parentElement)).toContain('Pronto');
+      }
+      expect(section.querySelector('a')).toBeNull();
+    }
   });
 
-  it('preferencias: Verificar muestra el error; Guardar confirma; Cancelar restablece', async () => {
-    const { fixture, el, text } = await setup();
-    const card = el.querySelector('app-showcase-preferences')!;
-    const buttons = Array.from(card.querySelectorAll<HTMLButtonElement>('button[mimiBtn]'));
-    const button = (label: string) => buttons.find((b) => text(b) === label)!;
-    const email = card.querySelector<HTMLInputElement>('input[type="email"]')!;
-    const status = card.querySelector('[aria-live="polite"]:not(mimi-form-error)')!;
+  it('los ejemplos con componentes, al llegar a ellos: el tema, el Select y las prácticas', async () => {
+    const { fixture, el } = await setup(HomeSections);
+    const blocks = await fixture.getDeferBlocks();
+    expect(blocks.length).toBe(3);
+    for (const block of blocks) await block.render(DeferBlockState.Complete);
 
-    button('Verificar').click();
-    await settle(fixture);
-    expect(email.getAttribute('aria-invalid')).toBe('true');
-    expect(card.textContent).toContain('Este campo es obligatorio.');
+    const theme = el.querySelector('app-theme-card')!;
+    const name = theme.querySelector<HTMLInputElement>('input')!;
+    expect(name.labels?.[0]?.textContent?.trim()).toBe('Nombre');
+    name.value = 'Otra persona';
+    name.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    Array.from(theme.querySelectorAll('button'))
+      .find((b) => text(b) === 'Cancelar')!
+      .click();
+    await fixture.whenStable();
+    expect(name.value).toBe('Ana Gómez');
 
-    email.value = 'equipo@empresa.com';
-    email.dispatchEvent(new Event('input', { bubbles: true }));
-    button('Verificar').click();
-    await settle(fixture);
-    expect(text(status)).toBe('El correo es válido.');
+    const keyboard = el.querySelector('app-keyboard-card')!;
+    expect(text(keyboard.querySelector('[role="combobox"]'))).toContain('Colombia');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+    await fixture.whenStable();
+    expect(text(keyboard.querySelector('kbd[data-state="active"]'))).toBe('↓');
+    document.dispatchEvent(new KeyboardEvent('keyup', { key: 'ArrowDown' }));
+    await fixture.whenStable();
+    expect(keyboard.querySelector('kbd[data-state="active"]')).toBeNull();
 
-    button('Guardar cambios').click();
-    await settle(fixture);
-    expect(text(status)).toBe('Cambios guardados.');
-
-    button('Cancelar').click();
-    await settle(fixture);
-    expect(email.value).toBe('');
-    expect(text(status)).toBe('');
-    expect(card.querySelector<HTMLInputElement>('input:not([type])')!.value).toBe('panel-ventas');
-  });
-
-  it('equipo: «Invitar persona» agrega una cuarta persona y se deshabilita', async () => {
-    const { fixture, el, text } = await setup();
-    const card = el.querySelector('app-showcase-team')!;
-    const rows = () => Array.from(card.querySelectorAll('li'));
-    expect(rows().length).toBe(3);
-    expect(text(card.querySelector('[mimiCardDescription]'))).toBe('3 personas con acceso.');
-
-    const invite = card.querySelector<HTMLButtonElement>('button[mimiBtn]')!;
-    expect(invite.disabled).toBe(false);
-    invite.click();
-    await settle(fixture);
-
-    expect(rows().length).toBe(4);
-    const last = rows()[3];
-    expect(text(last.querySelector('mimi-avatar-fallback'))).toBe('LP');
-    expect(last.querySelector('mimi-avatar-fallback')!.getAttribute('aria-label')).toBe(
-      'Lucía Pérez',
-    );
-    expect(last.textContent).toContain('lucia@empresa.com');
-    expect(text(last.querySelector('[mimiBadge]'))).toBe('Lectura');
-    expect(text(card.querySelector('[mimiCardDescription]'))).toBe('4 personas con acceso.');
-    expect(invite.disabled).toBe(true);
-  });
-
-  it('avisos: un botón por tamaño de Toast, y cada uno muestra un aviso de su tamaño', async () => {
-    const { fixture, el, text } = await setup();
-    const card = el.querySelector('app-showcase-toasts')!;
-    const buttons = Array.from(card.querySelectorAll<HTMLButtonElement>('button[mimiBtn]'));
-    expect(buttons.map((b) => text(b))).toEqual(['Aviso sm', 'Aviso md', 'Aviso lg']);
-    for (const button of buttons) button.click();
-    await settle(fixture);
-    const sizes = Array.from(document.querySelectorAll('li[mimiToastItem]')).map((t) =>
-      t.getAttribute('data-size'),
-    );
-    expect(sizes).toEqual(expect.arrayContaining(['sm', 'md', 'lg']));
+    // Los dibujos de las prácticas no se pueden usar; el texto dice si está bien o mal.
+    const practices = Array.from(el.querySelectorAll('app-practices-cards li'));
+    expect(practices.every((li) => li.querySelector('[inert]'))).toBe(true);
+    expect(practices.map((li) => text(li.querySelector('p')))).toEqual([
+      '✓Bien: Un botón principal por vista',
+      '✕Mal: Dos que compiten',
+      '✓Bien: En el teléfono, hoja inferior',
+      '✕Mal: Una ventana encima de otra',
+    ]);
   });
 });

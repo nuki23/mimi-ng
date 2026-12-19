@@ -65,6 +65,14 @@ describe('hoja de las páginas de componentes (M.23)', () => {
     await expect(pending).resolves.toBe(true);
   });
 
+  it('«Para IA» también la pide (sus piezas tienen las clases solo en ella, 1.0-25)', async () => {
+    const pending = run('/docs/ai') as Promise<boolean>;
+    const link = document.head.querySelector<HTMLLinkElement>('link[data-mimi-components]')!;
+    expect(link).not.toBeNull();
+    link.dispatchEvent(new Event('load'));
+    await expect(pending).resolves.toBe(true);
+  });
+
   it('si la hoja se demora más que el tope, la página se pinta igual', async () => {
     TestBed.configureTestingModule({
       providers: [{ provide: COMPONENTS_STYLES_WAIT_MS, useValue: 20 }],

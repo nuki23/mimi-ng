@@ -6,6 +6,7 @@ import {
   input,
   isDevMode,
 } from '@angular/core';
+import { MimiBadge } from '@/components/ui/badge';
 import { injectSiteText } from '../i18n/site-text';
 import { guideMarkdown } from '../page-v2/markdown';
 import { PageHead } from '../page-v2/page-head';
@@ -22,7 +23,7 @@ import type { GuidePage } from './guide-page.types';
  */
 @Component({
   selector: 'app-guide-page',
-  imports: [GuideBlocks, PageHead, PagePager],
+  imports: [GuideBlocks, MimiBadge, PageHead, PagePager],
   template: `
     @let p = page();
     <article class="flex flex-col gap-14" data-slot="guide-page">
@@ -50,6 +51,15 @@ import type { GuidePage } from './guide-page.types';
               ><span class="sr-only">{{ text.step(section.step) }}: </span>
             }
             {{ section.title }}
+            @if (section.status; as status) {
+              <span
+                mimiBadge
+                variant="soft"
+                class="ms-1.5 align-[3px] tracking-normal"
+                [tone]="status === 'available' ? 'success' : 'secondary'"
+                >{{ text.nav[status] }}</span
+              >
+            }
           </h2>
           <app-guide-blocks [blocks]="section.blocks" />
         </section>

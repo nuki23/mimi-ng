@@ -1,6 +1,7 @@
 # Diseño nuevo del sitio de Mimi
 
 **Estado:** aprobado por el usuario el 08/12/2026. Es la puerta de diseño (D3) de las tareas 1.0-16, 1.0-17, 1.0-18, 1.0-20, 1.0-21 y 1.0-22.
+**Ampliación aprobada por el usuario el 14/12/2026:** la página de inicio (secciones «Aprende» y «Con IA, o sin ella») y la página Para IA, al día en este documento desde el 18/12/2026. También aprobó ese día el Editor de temas, Aprende Mimi y Prueba Mimi: su parte entra aquí con sus tareas (tandas 4b y 4c); mientras tanto está en el documento del usuario, fuera del repo.
 **Origen:** lienzo «Mimi · Landing nueva» (Claude Design). Las vistas (`vistas/`) **no están en el repo**: las guarda el usuario fuera de él (decidido el 08/12/2026); entra solo este documento (D8).
 
 ## Cómo leer los archivos de `vistas/`
@@ -84,7 +85,7 @@ En este orden:
    - una píldora `● @mimi-ng/cli 0.9.x`;
    - el título de 52 px (32 px en el móvil), peso 600: «Los componentes son tuyos.» y, en gris, «Las actualizaciones también.»;
    - un texto de 15 px;
-   - dos botones `sm`: Empezar (lleva a Instalación) y Ver componentes.
+   - dos botones `sm`: Empezar (lleva a Instalación) y «Pruébalo sin instalar» (a Prueba Mimi). «Ver componentes» salió del hero el 14/12/2026: ya está en la cabecera.
 2. **App de ejemplo:** pestañas Panel · Proyecto · Calendario · Equipo · Ajustes, y botón de pausa.
    - **Rotación:** cambia sola cada 6 s, con una barrita que avanza bajo la pestaña. Se detiene con el mouse encima o con pausa. Si se elige una pestaña, se queda fija. Con «reducir movimiento», solo la primera vista.
    - **Las vistas están hechas con componentes reales en el tamaño elegido:**
@@ -96,14 +97,16 @@ En este orden:
    - **Debajo:** la frase con la lista de componentes usados.
    - **En el móvil:** sin el menú lateral de la app, y 2 columnas en los indicadores y el kanban. Cuidado: las vistas van apiladas en una grilla, y la columna necesita `minmax(0, 1fr)` para que la tabla ancha no empuje todo.
 3. **Así de simple:** el texto, el comando y, al lado, el código con números de línea.
-4. **Cómo funciona:** 3 pasos en lista y, al lado, la terminal. Los mensajes de la terminal son ilustrativos: pon los reales de la CLI.
-5. **Temas:** la tarjeta «Editar perfil» con etiquetas (`radius`, `primary`, `font`), botones de los 5 temas y, al lado, el CSS del tema activo.
-6. **Accesibilidad:** 4 puntos y, al lado, un Select abierto con las teclas.
-7. **Buenas prácticas:** 4 tarjetas pequeñas de Haz/Evita y «Ver la guía».
-8. **Hecho para el Angular de hoy:** 4 tarjetas en 2×2.
-9. **Blocks:** 4 miniaturas y «Ver los 9 Blocks».
-10. **Cierre:** «Empieza en un minuto».
-11. **Pie:** 4 columnas, con Buenas prácticas, Migrar, Versiones y cambios, y Para IA (llms.txt).
+4. **Aprende** (14/12/2026): «Pruébala hoy, úsala mañana», dos tarjetas (Prueba Mimi, en el navegador, 10 min; Tu primera app con Mimi, en tu computador, 30 a 45 min), cada una con 4 etiquetas y su botón, y «Ver los dos caminos».
+5. **Cómo funciona:** 3 pasos en lista y, al lado, la terminal. Los mensajes de la terminal son ilustrativos: pon los reales de la CLI.
+6. **Temas:** la tarjeta «Editar perfil» con etiquetas (`radius`, `primary`, `font`), botones de los 5 temas y, al lado, el CSS del tema activo.
+7. **Accesibilidad:** 4 puntos y, al lado, un Select abierto con las teclas.
+8. **Buenas prácticas:** 4 tarjetas pequeñas de Haz/Evita y «Ver la guía».
+9. **Hecho para el Angular de hoy:** 4 tarjetas en 2×2.
+10. **Con IA, o sin ella** (14/12/2026): «La IA usa Mimi sin equivocarse», 4 tarjetas en 2×2 (`llms.txt`, «Disponible»; `npm run mimi:check`, `/mimi:theme "colores del mar"` y `ng g mimi-ai`, «Pronto») y «Ver Para IA». La frase dice que sin IA nada de esto llega a la app.
+11. **Blocks:** 4 miniaturas y «Ver los 9 Blocks».
+12. **Cierre:** «Empieza en un minuto», también con «Pruébalo sin instalar».
+13. **Pie:** 4 columnas, con Aprende Mimi, Buenas prácticas, Migrar, Versiones y cambios, y Para IA (llms.txt).
 
 **Medidas:** 128 px entre secciones (72 px en el móvil), contenido de 1120 px como máximo y columnas separadas 72 px.
 **Lo que ya no va:** la franja de cifras, la tabla comparativa, la cuadrícula de 6 funciones, las tarjetas grandes de temas, la tarjeta de migración ni la franja violeta.
@@ -168,13 +171,13 @@ En este orden:
 - **Fuentes de inspiración:** Practical UI, Refactoring UI, Nielsen Norman Group y WCAG 2.2. Los textos son propios.
 - **En el móvil**, los pares pasan a una columna (una container query sobre el contenido).
 
-## Para IA (`ParaIA.dc.html`)
+## Para IA (`ParaIA.dc.html`, al día el 14/12/2026)
 
-- Un aviso: todo está en preparación, y hoy se puede usar «Copiar como Markdown».
-- **Tres secciones con «Pronto»:**
-  - **llms.txt:** los tres archivos.
-  - **AGENTS.md:** con un bloque de ejemplo; el texto exacto es un ejemplo.
-  - **Comandos /mimi:** los cuatro comandos y el MCP opcional.
+- Un aviso: hoy ya se puede usar `llms.txt`, el Markdown de cada página y «Copiar como Markdown», en español y en inglés; lo demás es opcional.
+- **llms.txt (Disponible):** los cuatro archivos (también `/en/llms.txt`), «Cómo usarlo» (el texto para pegarle al asistente) y «¿Hay que decírselo cada vez?».
+- **`ng g mimi-ai` (con AGENTS.md), comandos `/mimi` y `mimi:check` (Pronto).** Comandos: `/mimi:use`, `/mimi:component` (paso a paso), `/mimi:page` (descripción, foto o Figma), `/mimi:theme` y `/mimi:review`.
+- **MCP (más adelante, opcional)** con sus cuatro herramientas, y **«Y si no usas IA»**.
+- **Dos cambios sobre las vistas, decididos por el usuario el 19/12/2026:** el comando se llama `ng g mimi-ai` (en las vistas llevaba dos puntos, y así Angular no lo encuentra; [`mimi-ia.md`](../plan/mimi-ia.md)), y la página se llama «Para IA» en el menú y en el título (en las vistas, «Resumen»).
 
 ## Notas
 

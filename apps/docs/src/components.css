@@ -7,7 +7,8 @@
    artículo de una página de componentes y en los overlays (los paneles de Tooltip, menús,
    Combobox…, que el CDK monta fuera del artículo). Así una clase como `.hidden` de esta hoja no
    pisa a `.lg:block` del CSS global en el menú ni en la cabecera: el orden de las utilidades de
-   Tailwind es por hoja, no entre hojas. */
+   Tailwind es por hoja, no entre hojas. Fuera de un artículo, la app de ejemplo de la portada
+   entra en el alcance con `data-components-scope` (1.0-16). */
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @reference '@mimi-ng/ui-core/theme.css';
@@ -15,6 +16,8 @@
 @source './app/pages/docs/components';
 @source './app/doc-page';
 @source './app/pages/docs/guides/forms';
+@source './app/pages/docs/guides/ai';
+@source './app/pages/home/live';
 @source '../../../packages/ui-core/src/lib/components';
 /* Las utilidades con clases (la hoja común, `utils/sheet.ts`, 22/11/2026): esta hoja va después
    de la global; si trae `size-[30px]` (de Dialog) sin el `max-sm:size-10` de la hoja, lo pisa. */
@@ -22,8 +25,15 @@
 @source not '../../../packages/ui-core/src/**/*.spec.ts';
 @source not './app/**/*.spec.ts';
 
-@scope (article, .cdk-overlay-container) {
+@scope (article, [data-components-scope], .cdk-overlay-container) {
   @layer utilities {
     @tailwind utilities source(none);
+  }
+}
+
+/* La barra de la pestaña activa en la app de ejemplo de la portada (home/live/home-demo.html). */
+@keyframes home-demo-bar {
+  from {
+    transform: scaleX(0);
   }
 }

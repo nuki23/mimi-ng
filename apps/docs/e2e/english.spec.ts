@@ -18,9 +18,6 @@ const SPANISH =
  * ejemplo), el código y lo que pinta cada página en vivo.
  */
 const NOT_TEMPLATE = [
-  'app-showcase-preferences',
-  'app-showcase-team',
-  'app-showcase-toasts',
   '[data-slot="example-preview"]',
   // La vista previa de los ejemplos de las guías (bloque `example`, «Formularios»).
   '[data-slot="guide-example-preview"]',
@@ -40,7 +37,10 @@ for (const path of PAGES) {
     test.skip(info.project.name !== 'chromium', 'el texto no depende del motor');
     await openDoc(page, url);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    if (path !== '/') {
+    if (path === '/') {
+      // Las secciones de la portada llegan después del título (1.0-16).
+      await expect(page.locator('app-home-sections footer')).toBeAttached();
+    } else {
       for (const lang of ['es', 'en', 'x-default']) {
         await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`)).toHaveCount(1);
       }
