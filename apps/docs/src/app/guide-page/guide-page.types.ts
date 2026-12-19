@@ -26,6 +26,8 @@ export interface GuideSection {
   title: string;
   /** En la plantilla nueva, el número del paso (un círculo delante del título). */
   step?: number;
+  /** Una etiqueta junto al título: ya se puede usar («Disponible») o llega después («Pronto»). */
+  status?: 'available' | 'soon';
   blocks: readonly GuideBlock[];
 }
 
@@ -76,9 +78,15 @@ export type GuideBlock =
    * Una pieza viva de la página (1.0-20, segunda parte): lo interactivo de Tema, Tamaños o
    * Estados, que no es texto. `label` dice qué es (lo usa «Copiar como Markdown»). Sus textos, si
    * tiene, van en su componente; las piezas de una misma página comparten su estado con un
-   * servicio que provee la página.
+   * servicio que provee la página. Si la pieza dice algo que también sirve leído (Para IA), sus
+   * textos van en `markdown`, como bloques: es lo que sale en el Markdown en vez de la etiqueta.
    */
-  | { kind: 'live'; component: Type<unknown>; label: string }
+  | {
+      kind: 'live';
+      component: Type<unknown>;
+      label: string;
+      markdown?: readonly GuideBlock[];
+    }
   /**
    * Un ejemplo vivo con su código en pestañas (G5.13, «Formularios»): la vista previa en una
    * tarjeta, como en las páginas de componentes, y debajo una pestaña por versión (Signal Forms y

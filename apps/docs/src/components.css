@@ -16,6 +16,7 @@
 @source './app/pages/docs/components';
 @source './app/doc-page';
 @source './app/pages/docs/guides/forms';
+@source './app/pages/docs/guides/ai';
 @source './app/pages/home/live';
 @source '../../../packages/ui-core/src/lib/components';
 /* Las utilidades con clases (la hoja común, `utils/sheet.ts`, 22/11/2026): esta hoja va después

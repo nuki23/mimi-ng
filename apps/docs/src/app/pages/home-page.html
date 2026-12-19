@@ -38,7 +38,8 @@
   class="mx-auto max-w-[1320px] px-3 pb-20 md:px-6"
 >
   @defer (on viewport) {
-    <app-home-demo />
+    <!-- El mismo alto que el hueco: en su primer cuadro todavía está vacía. -->
+    <app-home-demo class="min-h-[1120px] md:min-h-[664px]" />
   } @placeholder {
     <div class="min-h-[1120px] md:min-h-[664px]"></div>
   }

@@ -168,9 +168,11 @@ describe('HomeSections', () => {
     const ready = DOCS_NAV.flatMap((s) => s.items)
       .filter((i) => i.status === 'ready')
       .map((i) => i.path);
-    const outside = [SITE.githubUrl, CHANGELOG_URL, locale === 'en' ? '/en/llms.txt' : '/llms.txt'];
+    const outside = [SITE.githubUrl, CHANGELOG_URL];
     const hrefs = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
     expect(hrefs.length).toBeGreaterThan(12);
+    // «Para IA», en su sección y en el pie (1.0-25).
+    expect(hrefs.filter((href) => href === '/docs/ai').length).toBe(2);
     for (const href of hrefs) expect([...ready, ...outside]).toContain(href);
   });
 

@@ -93,7 +93,7 @@ for (const { name, width, height } of WIDTHS) {
 }
 
 test.describe('portada', () => {
-  test('cada enlace abre una página que existe', async ({ page, request }) => {
+  test('cada enlace abre una página que existe', async ({ page }) => {
     test.slow();
     await openHome(page, '/');
     const links = await page
@@ -103,10 +103,6 @@ test.describe('portada', () => {
     const inside = links.filter((href) => href.startsWith(origin));
     expect(inside.length).toBeGreaterThan(8);
     for (const href of inside) {
-      if (href.endsWith('.txt')) {
-        expect((await (await request.get(href)).text()).startsWith('# Mimi'), href).toBe(true);
-        continue;
-      }
       await page.goto(href);
       await expect(page.locator('main h1').first()).toBeVisible({ timeout: 20_000 });
       await expect(page.locator('main h1').first(), href).not.toHaveText('Esta página no existe');
@@ -206,6 +202,16 @@ test.describe('portada con los valores del sitio', () => {
   test.use({ siteDefaults: true });
 
   test('el hueco de la demo mide lo mismo que la demo: nada salta al llegar', async ({ page }) => {
+    // El alto en cada cuadro: un salto de un solo cuadro también cuenta.
+    await page.addInitScript(() => {
+      const heights: number[] = ((window as unknown as { heights: number[] }).heights = []);
+      const tick = () => {
+        const demo = document.querySelector('[data-section="demo"]');
+        if (demo) heights.push(demo.getBoundingClientRect().height);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
     for (const { width, height } of WIDTHS) {
       await page.setViewportSize({ width, height });
       // La hoja de los componentes, demorada: mientras tanto se ve el hueco.
@@ -215,12 +221,13 @@ test.describe('portada con los valores del sitio', () => {
       });
       await page.emulateMedia({ colorScheme: 'light' });
       await page.goto('/');
-      const section = page.locator('[data-section="demo"]');
-      await expect(page.locator('h1')).toBeVisible();
-      const before = (await section.boundingBox())!.height;
       await expect(page.locator('app-home-demo mimi-tabs').first()).toBeVisible();
-      const after = (await section.boundingBox())!.height;
-      expect(Math.abs(after - before), `a ${width} px`).toBeLessThanOrEqual(24);
+      const { min, max } = await page.evaluate(() => {
+        const { heights } = window as unknown as { heights: number[] };
+        return { min: Math.min(...heights), max: Math.max(...heights) };
+      });
+      expect(min, `a ${width} px`).toBeGreaterThan(500);
+      expect(max - min, `a ${width} px`).toBeLessThanOrEqual(24);
       await page.unroute('**/components.css*');
     }
   });

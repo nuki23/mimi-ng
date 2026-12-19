@@ -176,7 +176,7 @@ export const SITE_TEXT_ES = {
     resources: 'Recursos',
     links: { source: 'Código fuente', changelog: 'Cambios (CHANGELOG)' },
   },
-  nav: { docs: 'Documentación', soon: 'Pronto' },
+  nav: { docs: 'Documentación', soon: 'Pronto', available: 'Disponible' },
   /** Solo en el `.md` (1.0-18). */
   markdown: {
     /** La dirección de las páginas en este idioma, para los enlaces absolutos. */

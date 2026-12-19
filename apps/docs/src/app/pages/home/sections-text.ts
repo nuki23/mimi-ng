@@ -236,7 +236,7 @@ const ES = {
         text: 'Elige tu agente y agrega AGENTS.md y los comandos /mimi. No toca tu código; --remove lo quita todo.',
       },
     ] as readonly HomeCard[],
-    link: 'Abrir llms.txt',
+    link: 'Ver Para IA',
   },
   blocks: {
     eyebrow: 'Blocks',
@@ -282,7 +282,7 @@ const ES = {
         links: [
           { title: 'GitHub', url: SITE.githubUrl },
           { title: 'Versiones y cambios', url: CHANGELOG_URL },
-          { title: 'Para IA (llms.txt)', url: '/llms.txt' },
+          { title: 'Para IA (llms.txt)', path: '/docs/ai' },
         ],
       },
     ] as readonly { title: string; links: readonly FooterLink[] }[],
@@ -430,7 +430,7 @@ const EN: SectionsText = {
         text: 'Choose your agent and it adds AGENTS.md and the /mimi commands. It does not touch your code; --remove takes everything out.',
       },
     ],
-    link: 'Open llms.txt',
+    link: 'See For AI',
   },
   blocks: {
     eyebrow: 'Blocks',
@@ -476,7 +476,7 @@ const EN: SectionsText = {
         links: [
           { title: 'GitHub', url: SITE.githubUrl },
           { title: 'Versions and changes', url: CHANGELOG_URL },
-          { title: 'For AI (llms.txt)', url: '/en/llms.txt' },
+          { title: 'For AI (llms.txt)', path: '/docs/ai' },
         ],
       },
     ],

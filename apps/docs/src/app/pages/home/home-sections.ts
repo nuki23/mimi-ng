@@ -1,9 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MimiBadge } from '@/components/ui/badge';
 import { MimiButton } from '@/components/ui/button';
 import { MimiCardImports } from '@/components/ui/card';
-import { SITE_LOCALE } from '../../i18n/locale';
 import { HomeCode } from './home-code';
 import { HomeIcon } from './home-icon';
 import { HomeCommand, HomeHeading } from './home-parts';
@@ -39,7 +38,6 @@ import { ThemeCard } from './theme-card';
 export class HomeSections {
   protected readonly t = injectSectionsText();
   protected readonly command = ADD_COMMAND;
-  protected readonly llmsUrl = inject(SITE_LOCALE) === 'en' ? '/en/llms.txt' : '/llms.txt';
 
   /** Los temas que llegan con la 1.0-21 (son nombres propios: iguales en los dos idiomas). */
   protected readonly soonThemes = 'Caramelo · 8 bits · Nube · Sobrio';

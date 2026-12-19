@@ -27,6 +27,8 @@
 @source not './app/doc-page';
 /* Los ejemplos vivos de la guía «Formularios» (G5.13): en components.css, como los de componentes. */
 @source not './app/pages/docs/guides/forms';
+/* Las piezas de «Para IA» (1.0-25): también en components.css. */
+@source not './app/pages/docs/guides/ai';
 /* La app de ejemplo de la portada (1.0-16): también en components.css, que llega después del
    título; usa Calendar, Table, Pagination y otros que no están en esta hoja. */
 @source not './app/pages/home/live';
