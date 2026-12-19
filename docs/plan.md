@@ -197,9 +197,16 @@ Detalle: [docs/plan/grupo-5.md](plan/grupo-5.md). Decidido por el usuario el 23/
 - [x] G5.4 Image Preview (diseño aprobado el 14/12/2026: [docs/diseno/componentes-nuevos.md](diseno/componentes-nuevos.md); hecha el 15/12/2026 en `auto/componentes-b-2026-12-15`) · v0.9.4 (D14, tanda B) · M · depende: G1.6 · [docs/plan/grupo-5.md](plan/grupo-5.md)
 - [ ] G5.6 Resizable · después de la 1.0.0 (D14) · — · depende: — · [docs/plan/grupo-5.md](plan/grupo-5.md)
 
-## Ideas con IA (sin versión)
+## Mimi para IA
 
-[docs/plan/ideas-ia.md](plan/ideas-ia.md): una idea, sin tareas ni versión (anotada a pedido del usuario el 02/12/2026): el bloque de Mimi en el `AGENTS.md` del proyecto del usuario, `llms.txt` y `llms-full.txt` en el sitio (desde el 07/12/2026, la tarea 1.0-18), un plugin de Claude Code «mimi» (con `/mimi:update`, lo que era la 5.4) y, más adelante, un servidor MCP en la CLI. Desde el 07/12/2026, también «Después de la versión estable»: el generador de temas, «mimi-studio», los comandos de IA con la guía de buenas prácticas (1.0-17) y una propuesta de instalación.
+Detalle: [docs/plan/mimi-ia.md](plan/mimi-ia.md) (D15, decidido por el usuario el 14/12/2026: este orden y cinco comandos, `/mimi:use`, `/mimi:component`, `/mimi:page`, `/mimi:theme` y `/mimi:review`). Todo es opcional y sin rupturas. La idea original, en [docs/plan/ideas-ia.md](plan/ideas-ia.md).
+
+- [ ] IA.1 Manifiesto `mimi.json`: para qué, cuándo usarlo, cuándo NO y palabras clave, en `DocPage` y `BlockPage` · v0.9.x · M · depende: 1.0-18 · [docs/plan/mimi-ia.md](plan/mimi-ia.md)
+- [ ] IA.2 Avisos en desarrollo (1.0-19) y `mimi:check` · v0.9.x · L · depende: IA.1, 1.0-17 · [docs/plan/mimi-ia.md](plan/mimi-ia.md)
+- [ ] IA.3 Servidor MCP dentro de `@mimi-ng/cli` (dependencia `@modelcontextprotocol/sdk`, aprobada por el usuario el 14/12/2026) · v0.9.x · L · depende: IA.1, IA.2 · [docs/plan/mimi-ia.md](plan/mimi-ia.md)
+- [ ] IA.4 `ng g mimi:ai`, con `--remove` (el nombre, por decidir: no funciona con los dos puntos) · v0.9.x · L · depende: IA.2, IA.3 · [docs/plan/mimi-ia.md](plan/mimi-ia.md)
+- [ ] IA.5 Temas con IA y proyectos de prueba · v0.9.x · L · depende: IA.4, 1.0-21 · [docs/plan/mimi-ia.md](plan/mimi-ia.md)
+- [ ] IA.6 Benchmark chico · después de la 1.0.0 · M · depende: IA.5 · [docs/plan/mimi-ia.md](plan/mimi-ia.md)
 
 ## Plataforma y experiencia
 
