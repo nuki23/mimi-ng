@@ -103,7 +103,7 @@ Pendientes sin grupo, solo las **abiertas**. Desde el 02/12/2026 (limpieza de lo
 - [x] M.56 Image Preview: la barra pasa a dos filas antes de cortar el nombre (**hecha el 18/12/2026**; decisión 4; a 390 px se veía «Mont…»). El nombre se lee entero mientras quepa en una línea propia; el contador y los botones nunca se tapan.
   - Criterios de hecho: pruebas a 320, 390 y 390 con el texto al 200 %; capturas en claro y oscuro.
   - v0.9.7 · S · Depende de: M.49 · Bloquea: —
-- [ ] M.57 La burbuja de Slider en alto contraste (decisión 1 del usuario sobre `docs/auto/calidad-3-2026-12-18.md`): con los colores forzados de Windows pierde el fondo, y el valor se lee encima de la etiqueta.
+- [x] M.57 La burbuja de Slider en alto contraste (**hecha el 18/12/2026**; decisión 1 del usuario sobre `docs/auto/calidad-3-2026-12-18.md`): con los colores forzados de Windows pierde el fondo, y el valor se lee encima de la etiqueta.
   - Criterios de hecho: un caso nuevo en `apps/docs/e2e/forced-colors.spec.ts` que falle antes; el aspecto normal no cambia; capturas.
   - v0.9.8 · S · Depende de: M.54 · Bloquea: —
 - [x] M.47 (**hecha el 15/12/2026**, informe en `docs/auto/calidad-2-2026-12-16.md`) Switch en alto contraste: con los colores forzados de Windows, el navegador quita el fondo y encendido y apagado se ven casi igual (hallazgo de la revisión de la M.45, 16/12/2026; fuera de su alcance, que eran los nueve componentes de la 0.9.4). El arreglo puede ser el de Radio Group: un borde transparente que solo se ve en ese modo.
