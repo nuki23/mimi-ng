@@ -35,6 +35,15 @@ const found = (text: string): string[] =>
       PATTERNS.flatMap((re) => [...line.matchAll(re)].map((m) => `${i + 1}: «${m[0]}»`)),
     );
 
+/**
+ * El texto de un archivo. En el catálogo (los datos de las páginas) F8 y F10 son teclas («Shift+F10
+ * abre el menú»), no los diseños F8 o F10 del plan.
+ */
+const textOf = (file: string): string => {
+  const text = readFileSync(file, 'utf8');
+  return /catalog\.\w+\.json$/.test(file) ? text.replace(/\bF(?:8|10)\b/g, 'tecla') : text;
+};
+
 const files = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
@@ -64,9 +73,7 @@ describe('el código de la CLI no cita tareas ni documentos internos', () => {
       expect.arrayContaining(['collection.json', 'registry.json', 'ui/index.js', 'init/index.js']),
     );
     const hits = all.flatMap((file) =>
-      found(readFileSync(file, 'utf8')).map(
-        (hit) => `${relative(DIST, file).split(sep).join('/')}:${hit}`,
-      ),
+      found(textOf(file)).map((hit) => `${relative(DIST, file).split(sep).join('/')}:${hit}`),
     );
     expect(hits).toEqual([]);
   });
