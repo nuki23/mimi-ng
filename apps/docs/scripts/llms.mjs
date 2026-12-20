@@ -6,7 +6,12 @@
 // Sin dependencias nuevas y sin @angular/ssr. Corre dentro de `pnpm build:docs`, después de
 // `ng build`.
 //
+// También escribe el manifiesto (IA.1): `mimi.json` y `en/mimi.json` en el sitio. Con `--catalog`
+// escribe solo ese, como `catalog.es.json` y `catalog.en.json`, en la carpeta que se le dé: lo usa
+// `packages/cli/scripts/build.mjs` para meterlo en el paquete (no necesita `ng build`).
+//
 // Uso: node apps/docs/scripts/llms.mjs [carpeta de salida]   (por defecto, dist/docs/browser)
+//      node apps/docs/scripts/llms.mjs --catalog <carpeta de salida>
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import Module, { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
@@ -14,7 +19,12 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const APP = join(ROOT, 'apps', 'docs', 'src', 'app');
-const OUT = resolve(process.argv[2] ?? join(ROOT, 'dist', 'docs', 'browser'));
+const CATALOG = process.argv[2] === '--catalog';
+if (CATALOG && !process.argv[3]) {
+  console.error('llms: --catalog necesita la carpeta de salida');
+  process.exit(1);
+}
+const OUT = resolve(process.argv[CATALOG ? 3 : 2] ?? join(ROOT, 'dist', 'docs', 'browser'));
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
 
@@ -54,6 +64,16 @@ Module._resolveFilename = function (request, parent, ...rest) {
   return resolveFilename.call(this, request, parent, ...rest);
 };
 
+// Lo que solo se pinta no se carga: los íconos (al importarlos se compilan todos, más de mil) y los
+// componentes de los ejemplos (su código se lee como texto, abajo). Era casi todo el tiempo de este
+// script (de 60 a 8 s en Windows). En su lugar, una clase vacía por nombre.
+const painted = new Proxy({}, { get: (_, name) => (name === '__esModule' ? true : class {}) });
+const load = Module._load;
+Module._load = function (request, ...rest) {
+  if (request === '@lucide/angular' || request.endsWith('.example')) return painted;
+  return load.call(this, request, ...rest);
+};
+
 /** `import x from './a' with { loader: 'text' };` → `const x = "<el texto de ./a.ts>";` */
 const TEXT_IMPORT = /import\s+(\w+)\s+from\s+'([^']+)'\s+with\s+\{\s*loader:\s*'text',?\s*\};?/g;
 
@@ -83,6 +103,10 @@ require('@angular/compiler');
 
 const { CONTENT_EN, CONTENT_ES } = require(join(APP, 'llms', 'content.ts'));
 const { buildLlms, LLMS_TEXT_EN, LLMS_TEXT_ES } = require(join(APP, 'llms', 'llms.ts'));
+const { DOCS_NAV_EN, DOCS_NAV_ES } = require(join(APP, 'layout', 'docs-nav.ts'));
+const { SITE_TEXT_EN } = require(join(APP, 'i18n', 'en', 'site.ts'));
+const { buildManifest } = require(join(APP, 'llms', 'manifest.ts'));
+const { version } = require(join(ROOT, 'packages', 'cli', 'package.json'));
 
 if (!existsSync(OUT)) {
   console.error(`llms: no existe ${OUT} (¿corrió ng build?)`);
@@ -109,13 +133,25 @@ for (const entry of CONTENT_ES) {
   }
 }
 
+// El manifiesto (IA.1), en los dos idiomas: los mismos datos en el sitio y en el paquete.
+const manifests = {
+  es: buildManifest(CONTENT_ES, version, { nav: DOCS_NAV_ES }),
+  en: buildManifest(CONTENT_EN, version, { nav: DOCS_NAV_EN, t: SITE_TEXT_EN }),
+};
+if (CATALOG) {
+  for (const [lang, manifest] of Object.entries(manifests)) {
+    write(`catalog.${lang}.json`, JSON.stringify(manifest));
+  }
+  console.log(`llms: catalog.es.json y catalog.en.json en ${OUT}`);
+  process.exit(0);
+}
+
 // Español en la raíz; inglés bajo /en (1.0-22), con su menú, sus textos y sus enlaces.
-const { DOCS_NAV_EN } = require(join(APP, 'layout', 'docs-nav.ts'));
-const { SITE_TEXT_EN } = require(join(APP, 'i18n', 'en', 'site.ts'));
 const languages = [
-  { dir: '', output: buildLlms(CONTENT_ES, LLMS_TEXT_ES) },
+  { dir: '', manifest: manifests.es, output: buildLlms(CONTENT_ES, LLMS_TEXT_ES) },
   {
     dir: 'en/',
+    manifest: manifests.en,
     output: buildLlms(CONTENT_EN, LLMS_TEXT_EN, {
       nav: DOCS_NAV_EN,
       prefix: '/en',
@@ -123,7 +159,12 @@ const languages = [
     }),
   },
 ];
-for (const { dir, output } of languages) {
+for (const { dir, manifest, output } of languages) {
+  const json = JSON.stringify(manifest);
+  write(`${dir}mimi.json`, json);
+  console.log(
+    `llms: /${dir}mimi.json (${(Buffer.byteLength(json) / 1000).toFixed(1)} kB): ${manifest.components.length} componentes y ${manifest.blocks.length} Blocks`,
+  );
   write(`${dir}llms.txt`, output.index);
   write(`${dir}llms-full.txt`, output.full);
   for (const file of output.files) write(`${dir}${file.path.replace(/^\//, '')}`, file.content);

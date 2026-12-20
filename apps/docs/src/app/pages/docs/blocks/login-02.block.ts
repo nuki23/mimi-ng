@@ -12,6 +12,16 @@ export const LOGIN_02_BLOCK: BlockPage = {
   kind: 'page',
   description:
     'Inicio de sesión en dos columnas: el formulario a un lado y tu imagen con un testimonio en vidrio al otro. En móvil, la imagen es un banner arriba.',
+  purpose: 'Da una pantalla de acceso a dos columnas, con tu imagen y un testimonio',
+  whenToUse: [
+    'Productos que quieren mostrar su marca al entrar',
+    'Tener una buena imagen para ocupar media pantalla',
+  ],
+  whenNotToUse: [
+    { when: 'Un acceso sencillo y centrado, sin imagen', use: ['login-01'] },
+    { when: 'Crear una cuenta nueva', use: ['signup-01'] },
+  ],
+  keywords: ['inicio de sesión', 'login', 'dos columnas', 'imagen', 'testimonio', 'marca'],
   usage: {
     note: 'Es tu página: pega la línea en tus rutas y da tu imagen con `imageSrc`. Sin imagen se ve un degradado neutro. El testimonio está escrito en la plantilla: cámbialo ahí. El Block no trae archivos de imagen (la CLI solo copia texto).',
     code: [

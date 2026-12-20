@@ -33,6 +33,18 @@ import verticalSource from './examples/tabs-vertical.example' with { loader: 'te
 export const TABS_PAGE: DocPage = {
   name: 'Tabs',
   lead: 'Pestañas para pasar entre secciones de un mismo contenido, con un indicador que se desliza a la elegida.',
+  purpose: 'Reparte el contenido de una página en secciones del mismo nivel, una a la vista',
+  whenToUse: [
+    'Los apartados de un perfil, un producto o unos ajustes',
+    'Secciones que se visitan en cualquier orden',
+  ],
+  whenNotToUse: [
+    { when: 'Pasos con un orden fijo', use: ['stepper'] },
+    { when: 'Cambiar cómo se ven los mismos datos', use: ['toggle-group'] },
+    { when: 'Las secciones principales de la aplicación', use: ['sidebar'] },
+    { when: 'Leer varias secciones a la vez', use: ['accordion'] },
+  ],
+  keywords: ['pestañas', 'secciones', 'apartados', 'tab', 'navegación interna'],
   demo: {
     id: 'demo',
     title: '',

@@ -4,6 +4,17 @@ import type { BADGE_PAGE } from './badge.page';
 /** La página de Badge en inglés (1.0-22): solo los textos, con la forma de `badge.page.ts`. */
 export const BADGE_PAGE_EN: Translation<typeof BADGE_PAGE> = {
   lead: 'Short label for statuses, categories or counts, in three variants and six tones, on the native `<span>`.',
+  purpose: 'Marks something with a short label: a status, a category or a count',
+  whenToUse: [
+    'The status of a row or an order (“Paid”, “Overdue”)',
+    'A number next to a title or a menu item',
+  ],
+  whenNotToUse: [
+    { when: 'Something people click' },
+    { when: 'Tags that people type and remove' },
+    { when: 'A message that appears and goes away' },
+  ],
+  keywords: ['label', 'status', 'badge', 'counter', 'pill', 'tag'],
   demo: {
     sentence: 'The status of each order in a list, with `variant="soft"` and one tone per status.',
   },

@@ -4,6 +4,13 @@ import type { DATE_RANGE_PAGE } from './date-range.page';
 /** La página de Date Range en inglés (1.0-22): solo los textos, con la forma de `date-range.page.ts`. */
 export const DATE_RANGE_PAGE_EN: Translation<typeof DATE_RANGE_PAGE> = {
   lead: 'A field to pick a period between two dates on a calendar, with optional presets and a day count.',
+  purpose: 'Picks a period between two dates, on a calendar or with a shortcut',
+  whenToUse: [
+    'Filtering a report by date, with shortcuts such as “Last 7 days”',
+    'Bookings or vacations, with check-in and check-out',
+  ],
+  whenNotToUse: [{ when: 'A single day' }, { when: 'A range of numbers, such as a price' }],
+  keywords: ['period', 'date range', 'from to', 'booking', 'last days', 'report'],
   demo: {
     sentence:
       'The first click sets the start and the second, the end (if earlier, they swap). With presets and no future dates.',

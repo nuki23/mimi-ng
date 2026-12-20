@@ -60,6 +60,11 @@ export const TRANSLATED_KEYS: ReadonlySet<string> = new Set([
   'rows',
   'accessibility',
   'step',
+  // Los cuatro campos de una pieza (`doc-page/piece-guide.ts`); `use` son ids y queda igual.
+  'purpose',
+  'whenToUse',
+  'when',
+  'keywords',
 ]);
 
 /** Palabras del español que no aparecen en un valor ni en un tipo de TypeScript. */

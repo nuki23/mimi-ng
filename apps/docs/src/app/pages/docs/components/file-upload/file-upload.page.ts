@@ -23,6 +23,16 @@ import simulatedSource from './examples/simulated-upload' with { loader: 'text' 
 export const FILE_UPLOAD_PAGE: DocPage = {
   name: 'File Upload',
   lead: 'Zona para elegir archivos con un clic, el teclado o arrastrando, con validación y la lista con el progreso que da tu app.',
+  purpose: 'Recibe archivos, los valida y muestra en una lista cómo va la subida que hace tu app',
+  whenToUse: [
+    'Adjuntar documentos o imágenes a un formulario',
+    'Límites de tipo, tamaño o cantidad de archivos',
+  ],
+  whenNotToUse: [
+    { when: 'Ver o ampliar imágenes que ya están subidas', use: ['image-preview'] },
+    { when: 'El avance de una tarea que no son archivos', use: ['progress'] },
+  ],
+  keywords: ['subir archivos', 'adjuntar', 'arrastrar y soltar', 'dropzone', 'documentos'],
   demo: {
     id: 'demo',
     title: '',

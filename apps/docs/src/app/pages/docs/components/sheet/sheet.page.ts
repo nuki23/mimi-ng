@@ -18,6 +18,18 @@ import sizesSource from './examples/sheet-sizes.example' with { loader: 'text' }
 export const SHEET_PAGE: DocPage = {
   name: 'Sheet',
   lead: 'Panel modal pegado a un lado de la pantalla, para editar algo o navegar sin salir de la página. Abajo se cierra arrastrando la barra.',
+  purpose: 'Abre un panel desde un borde de la pantalla para editar o ver un detalle',
+  whenToUse: [
+    'El detalle o la edición de una fila, sin perder la lista',
+    'Filtros o un carrito',
+    'Un menú o unas opciones en el teléfono, desde abajo',
+  ],
+  whenNotToUse: [
+    { when: 'Una decisión o un formulario corto, en el centro', use: ['dialog'] },
+    { when: 'El menú fijo de una aplicación', use: ['sidebar'] },
+    { when: 'Un simple sí o no', use: ['confirm'] },
+  ],
+  keywords: ['panel lateral', 'drawer', 'cajón', 'hoja inferior', 'bottom sheet', 'filtros'],
   demo: {
     id: 'demo',
     title: '',

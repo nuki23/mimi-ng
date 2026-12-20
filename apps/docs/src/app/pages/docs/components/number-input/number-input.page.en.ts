@@ -4,6 +4,17 @@ import type { NUMBER_INPUT_PAGE } from './number-input.page';
 /** La página de Number Input en inglés (1.0-22): solo los textos, con la forma de `number-input.page.ts`. */
 export const NUMBER_INPUT_PAGE_EN: Translation<typeof NUMBER_INPUT_PAGE> = {
   lead: 'Numeric field with − and + buttons, limits and the locale’s format: currency, decimals or units.',
+  purpose: 'Asks for an exact quantity, with limits and the format of the language',
+  whenToUse: [
+    'Units in a cart, a price or a percentage',
+    'Values adjusted little by little with − and +',
+  ],
+  whenNotToUse: [
+    { when: 'An approximate value within a range' },
+    { when: 'Numbers that are not quantities, such as a phone' },
+    { when: 'Rating with stars' },
+  ],
+  keywords: ['number', 'quantity', 'currency', 'price', 'counter', 'percentage', 'decimals'],
   demo: {
     sentence:
       'Quantity, weight and price: with focus you see the raw number; on leaving, it rounds to the step and is formatted.',

@@ -33,6 +33,19 @@ const customersFile = { name: 'customers.ts', code: customersSource as string };
 export const DATA_TABLE_PAGE: DocPage = {
   name: 'Data Table',
   lead: 'Tabla de datos que busca, filtra, ordena y pagina tus filas: tú das los datos y las columnas, ella hace el resto.',
+  purpose:
+    'Muestra muchos registros y deja buscarlos, filtrarlos, ordenarlos, paginarlos y elegirlos',
+  whenToUse: [
+    'Clientes, pedidos o facturas que la persona consulta y gestiona',
+    'Acciones sobre varias filas a la vez',
+    'Datos que llegan por páginas desde el servidor',
+  ],
+  whenNotToUse: [
+    { when: 'Pocas filas fijas, o una tabla con tu propio HTML', use: ['table'] },
+    { when: 'Trabajo que avanza entre columnas por estado', use: ['kanban-01'] },
+    { when: 'Registros con niveles dentro de otros niveles', use: ['tree'] },
+  ],
+  keywords: ['tabla de datos', 'datagrid', 'filtrar', 'ordenar', 'paginar', 'listado', 'registros'],
   demo: {
     id: 'demo',
     title: '',

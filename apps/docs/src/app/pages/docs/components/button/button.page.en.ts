@@ -4,6 +4,18 @@ import type { BUTTON_PAGE } from './button.page';
 /** La página de Button en inglés (1.0-22): solo los textos, con la forma de `button.page.ts`. */
 export const BUTTON_PAGE_EN: Translation<typeof BUTTON_PAGE> = {
   lead: 'A button for the actions and links on a page, in five variants, six tones and three sizes.',
+  purpose: 'Runs an action or goes to another page with a click, a tap or the keyboard',
+  whenToUse: [
+    'Submitting a form, saving, creating or deleting',
+    'A link that should look like a button',
+    'An action that takes time, with `loading` on the button itself',
+  ],
+  whenNotToUse: [
+    { when: 'Choosing among several buttons and remembering which one is active' },
+    { when: 'Many actions in little space' },
+    { when: 'Turning a setting on or off' },
+  ],
+  keywords: ['button', 'action', 'submit', 'save', 'link', 'cta'],
   demo: {
     sentence:
       'Change the variant, tone and size in "Example options". Press the save button to see the loading state.',

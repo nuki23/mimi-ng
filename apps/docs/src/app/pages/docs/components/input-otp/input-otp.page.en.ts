@@ -4,6 +4,14 @@ import type { INPUT_OTP_PAGE } from './input-otp.page';
 /** La página de Input OTP en inglés (1.0-22): solo los textos, con la forma de `input-otp.page.ts`. */
 export const INPUT_OTP_PAGE_EN: Translation<typeof INPUT_OTP_PAGE> = {
   lead: 'Field for a one-time code in boxes: the system can suggest it from the SMS and it can be pasted whole.',
+  purpose: 'Takes a short one-time code, one box per character',
+  whenToUse: ['The second step of signing in', 'Confirming an email or a phone with a code'],
+  whenNotToUse: [
+    { when: 'A phone, a card or another number with a format' },
+    { when: 'A password or a permanent PIN' },
+    { when: 'The whole verification screen, with resend' },
+  ],
+  keywords: ['verification code', 'otp', '2fa', 'sms', 'two-factor', 'pin'],
   demo: {
     sentence:
       'Try 246810: the verification and the message are yours; the component only draws success or error.',

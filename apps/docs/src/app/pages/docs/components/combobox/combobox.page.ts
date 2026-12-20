@@ -33,6 +33,18 @@ import statesSource from './examples/combobox-states.example' with { loader: 'te
 export const COMBOBOX_PAGE: DocPage = {
   name: 'Combobox',
   lead: 'Campo de texto que filtra una lista mientras escribes, para elegir una o varias opciones, crear valores o buscar en el servidor.',
+  purpose: 'Encuentra una o varias opciones de una lista escribiendo parte de su nombre',
+  whenToUse: [
+    'Listas largas donde se sabe qué se busca: clientes, productos o ciudades',
+    'Varias opciones a la vez, que se ven como chips',
+    'Crear una opción que no está en la lista, o buscarla en el servidor',
+  ],
+  whenNotToUse: [
+    { when: 'Una lista corta que se recorre de un vistazo', use: ['select'] },
+    { when: 'Etiquetas libres, sin una lista de opciones', use: ['tags-input'] },
+    { when: 'Ejecutar una acción en vez de guardar un valor', use: ['command'] },
+  ],
+  keywords: ['autocompletar', 'buscador', 'selección múltiple', 'chips', 'filtrar lista'],
   demo: {
     id: 'demo',
     title: '',

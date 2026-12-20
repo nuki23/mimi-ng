@@ -20,6 +20,16 @@ import { CommandPhoneExample } from './examples/command-phone.example';
 export const COMMAND_PAGE: DocPage = {
   name: 'Command',
   lead: 'Paleta de comandos que se abre con ⌘K o Ctrl+K, filtra mientras escribes y ejecuta el elegido con Enter; también va dentro de la página.',
+  purpose: 'Busca y ejecuta cualquier acción o página de la app desde el teclado',
+  whenToUse: [
+    'Un buscador global con Ctrl+K o ⌘K',
+    'Muchas acciones repartidas por la app, para quien la usa a diario',
+  ],
+  whenNotToUse: [
+    { when: 'Elegir el valor de un campo de formulario', use: ['combobox'] },
+    { when: 'Pocas acciones sobre un elemento concreto', use: ['dropdown-menu'] },
+  ],
+  keywords: ['paleta de comandos', 'ctrl k', 'buscador global', 'atajos', 'lanzador'],
   demo: {
     id: 'demo',
     title: '',

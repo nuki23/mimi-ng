@@ -4,6 +4,17 @@ import type { SKELETON_PAGE } from './skeleton.page';
 /** La página de Skeleton en inglés (1.0-22): solo los textos, con la forma de `skeleton.page.ts`. */
 export const SKELETON_PAGE_EN: Translation<typeof SKELETON_PAGE> = {
   lead: 'Block that pulses while content loads, with the size and shape of the content it will replace.',
+  purpose: 'Holds the place of the content while it loads, so the page does not jump',
+  whenToUse: [
+    'The first load of a list, a card or a profile',
+    'Content whose shape and size are known',
+  ],
+  whenNotToUse: [
+    { when: 'Content that is already visible and refreshes' },
+    { when: 'Progress that can be measured' },
+    { when: 'It already loaded and there is no data' },
+  ],
+  keywords: ['loading', 'skeleton', 'placeholder', 'initial load', 'shimmer'],
   demo: {
     sentence: 'A card while it loads: avatar, two lines, a paragraph and a button.',
   },

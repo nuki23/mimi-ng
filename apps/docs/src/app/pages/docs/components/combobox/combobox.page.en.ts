@@ -4,6 +4,18 @@ import type { COMBOBOX_PAGE } from './combobox.page';
 /** La página de Combobox en inglés (1.0-22): solo los textos, con la forma de `combobox.page.ts`. */
 export const COMBOBOX_PAGE_EN: Translation<typeof COMBOBOX_PAGE> = {
   lead: 'A text field that filters a list as you type, to pick one or more options, create values or search the server.',
+  purpose: 'Finds one or several options in a list by typing part of their name',
+  whenToUse: [
+    'Long lists where people know what they want: customers, products or cities',
+    'Several options at once, shown as chips',
+    'Creating an option that is not in the list, or searching on the server',
+  ],
+  whenNotToUse: [
+    { when: 'A short list that can be scanned at a glance' },
+    { when: 'Free tags, without a list of options' },
+    { when: 'Running an action instead of storing a value' },
+  ],
+  keywords: ['autocomplete', 'searchable select', 'multi select', 'chips', 'filter list'],
   demo: {
     sentence: 'Type "mede": the filter ignores accents and case. "Lima" is disabled.',
   },

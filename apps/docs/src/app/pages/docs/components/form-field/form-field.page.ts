@@ -39,6 +39,19 @@ import signalFormsSource from './examples/form-field-signal-forms.example' with 
 export const FORM_FIELD_PAGE: DocPage = {
   name: 'FormField',
   lead: 'Contenedor de un campo de formulario: une la etiqueta, el control y el mensaje de error, y lo muestra sin escribir ningún `@if`.',
+  purpose: 'Une un control con su etiqueta, su ayuda y su mensaje de error',
+  whenToUse: [
+    'Cualquier campo de un formulario que se valida',
+    'Mensajes de error iguales en toda la app',
+  ],
+  whenNotToUse: [
+    {
+      when: 'Una opción que ya lleva su texto al lado y no se valida',
+      use: ['checkbox', 'switch'],
+    },
+    { when: 'Agrupar varios campos con un título', use: ['card'] },
+  ],
+  keywords: ['formulario', 'etiqueta', 'mensaje de error', 'validación', 'campo obligatorio'],
   demo: {
     id: 'demo',
     title: '',

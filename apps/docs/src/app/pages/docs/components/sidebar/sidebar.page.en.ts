@@ -4,6 +4,18 @@ import type { SIDEBAR_PAGE } from './sidebar.page';
 /** La página de Sidebar en inglés: solo los textos, con la forma de `sidebar.page.ts`. */
 export const SIDEBAR_PAGE_EN: Translation<typeof SIDEBAR_PAGE> = {
   lead: 'An app’s side menu: groups with titles, badges and the current item; it collapses to icons and is a sheet on phones.',
+  purpose: 'Takes people to the main sections of an application from a menu always at hand',
+  whenToUse: [
+    'A dashboard or a tool with several sections',
+    'Navigation that collapses to icons and, on the phone, opens as a sheet',
+  ],
+  whenNotToUse: [
+    { when: 'A few sections within the same page' },
+    { when: 'A panel that opens to edit or filter' },
+    { when: 'Folders and files with levels' },
+    { when: 'The whole home screen, with a menu and metrics' },
+  ],
+  keywords: ['side menu', 'navigation', 'sidebar', 'admin panel', 'layout'],
   demo: {
     sentence:
       'Press the header button to collapse it: the icons stay, and each name shows in a tooltip.',

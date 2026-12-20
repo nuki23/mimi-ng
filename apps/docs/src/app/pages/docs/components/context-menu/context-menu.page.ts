@@ -29,6 +29,16 @@ import { ContextMenuPhoneExample } from './examples/context-menu-phone.example';
 export const CONTEXT_MENU_PAGE: DocPage = {
   name: 'Context Menu',
   lead: 'Menú que aparece con el clic derecho sobre una zona, una lista o una tabla, en el punto del puntero.',
+  purpose: 'Ofrece, con el clic derecho, las acciones de aquello que está bajo el puntero',
+  whenToUse: [
+    'Atajos sobre archivos, filas o un lienzo, para quien ya conoce la app',
+    'Acciones que también están en otro sitio visible',
+  ],
+  whenNotToUse: [
+    { when: 'El único camino a esas acciones: nadie las vería', use: ['dropdown-menu'] },
+    { when: 'Acciones sobre varias filas elegidas', use: ['data-table'] },
+  ],
+  keywords: ['clic derecho', 'menú contextual', 'botón secundario', 'acciones rápidas'],
   demo: {
     id: 'demo',
     title: '',

@@ -176,13 +176,13 @@ describe('HomeSections', () => {
     for (const href of hrefs) expect([...ready, ...outside]).toContain(href);
   });
 
-  it('con IA: llms.txt «Disponible» y las otras tres «Pronto»', async () => {
+  it('con IA: llms.txt y mimi.json (IA.1), «Disponible»; las otras tres, «Pronto»', async () => {
     const { el } = await setup(HomeSections);
     const cards = Array.from(el.querySelectorAll('[data-section="ai"] [mimiCard]'));
     expect(
       cards.map((c) => [text(c.querySelector('p')), text(c.querySelector('[mimiBadge]'))]),
     ).toEqual([
-      ['llms.txt', 'Disponible'],
+      ['llms.txt · mimi.json', 'Disponible'],
       ['npm run mimi:check', 'Pronto'],
       ['/mimi:theme "colores del mar"', 'Pronto'],
       ['ng g mimi-ai', 'Pronto'],

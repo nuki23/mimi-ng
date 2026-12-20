@@ -183,6 +183,11 @@ export const SITE_TEXT_ES = {
     base: 'https://ng.mimiworks.dev',
     more: 'En el sitio',
     files: 'Archivos',
+    /** Los cuatro campos de una pieza (`doc-page/piece-guide.ts`). */
+    purpose: 'Para qué sirve',
+    whenToUse: 'Cuándo usarlo',
+    whenNotToUse: 'Cuándo no usarlo',
+    keywords: 'Palabras clave',
     /** Lo que solo se ve en el sitio (el editor del tema, la tabla de estados). */
     live: (label: string) => `_(${label}: interactivo, en el sitio.)_`,
   },

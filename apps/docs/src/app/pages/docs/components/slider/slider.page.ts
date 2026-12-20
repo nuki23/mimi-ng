@@ -21,6 +21,17 @@ import statesSource from './examples/slider-states.example' with { loader: 'text
 export const SLIDER_PAGE: DocPage = {
   name: 'Slider',
   lead: 'Control para elegir un valor o un rango arrastrando o con el teclado, con marcas y el valor en una burbuja.',
+  purpose: 'Ajusta un valor o un rango dentro de unos límites, viendo el efecto al mover',
+  whenToUse: [
+    'Volumen, brillo o zoom, donde basta con un valor aproximado',
+    'Un filtro por rango de precios',
+  ],
+  whenNotToUse: [
+    { when: 'Una cantidad que debe ser exacta', use: ['number-input'] },
+    { when: 'Un periodo entre dos fechas', use: ['date-range'] },
+    { when: 'Mostrar un avance que nadie cambia', use: ['progress'] },
+  ],
+  keywords: ['deslizador', 'rango', 'volumen', 'rango de precios', 'control deslizante'],
   demo: {
     id: 'demo',
     title: '',

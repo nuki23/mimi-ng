@@ -21,6 +21,17 @@ import statesSource from './examples/radio-group-states.example' with { loader: 
 export const RADIO_GROUP_PAGE: DocPage = {
   name: 'Radio Group',
   lead: 'Una opción entre varias, todas a la vista: una lista con círculos o tarjetas con ícono y texto.',
+  purpose: 'Elige una sola opción entre pocas, todas a la vista para compararlas',
+  whenToUse: [
+    'De dos a seis opciones, como el envío o la forma de pago',
+    'Opciones que necesitan una descripción o un ícono, en tarjetas',
+  ],
+  whenNotToUse: [
+    { when: 'Más opciones de las que caben a la vista', use: ['select'] },
+    { when: 'Marcar varias a la vez', use: ['checkbox'] },
+    { when: 'Cambiar de vista o de filtro, con textos muy cortos', use: ['toggle-group'] },
+  ],
+  keywords: ['radio', 'opción única', 'tarjetas de opción', 'forma de pago', 'elegir una'],
   demo: {
     id: 'demo',
     title: '',

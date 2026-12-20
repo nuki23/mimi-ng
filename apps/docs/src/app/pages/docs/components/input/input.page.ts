@@ -24,6 +24,18 @@ import sizesSource from './examples/input-sizes.example' with { loader: 'text' }
 export const INPUT_PAGE: DocPage = {
   name: 'Input',
   lead: 'Campo de texto de una línea sobre el `<input>` nativo: funciona con cualquier formulario y se pone en rojo solo cuando hay un error.',
+  purpose: 'Recibe un texto corto, de una sola línea',
+  whenToUse: [
+    'Un nombre, un correo, una dirección o una búsqueda',
+    'Los tipos nativos de texto: `email`, `url`, `tel` o `search`',
+  ],
+  whenNotToUse: [
+    { when: 'Texto de varias líneas', use: ['textarea'] },
+    { when: 'Una contraseña', use: ['password'] },
+    { when: 'Un número con límites o moneda', use: ['number-input'] },
+    { when: 'Un texto que debe salir de una lista', use: ['combobox'] },
+  ],
+  keywords: ['campo de texto', 'correo', 'nombre', 'formulario', 'buscar', 'textbox'],
   demo: {
     id: 'demo',
     title: '',

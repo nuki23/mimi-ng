@@ -4,6 +4,16 @@ import type { CONTEXT_MENU_PAGE } from './context-menu.page';
 /** La página de Context Menu en inglés (1.0-22): solo los textos, con la forma de `context-menu.page.ts`. */
 export const CONTEXT_MENU_PAGE_EN: Translation<typeof CONTEXT_MENU_PAGE> = {
   lead: 'A menu that appears on right-click over an area, a list or a table, at the pointer position.',
+  purpose: 'Offers, on right click, the actions for whatever is under the pointer',
+  whenToUse: [
+    'Shortcuts on files, rows or a canvas, for people who already know the app',
+    'Actions that are also available somewhere visible',
+  ],
+  whenNotToUse: [
+    { when: 'The only way to those actions: nobody would see them' },
+    { when: 'Actions on several selected rows' },
+  ],
+  keywords: ['right click', 'context menu', 'secondary button', 'quick actions'],
   demo: {
     sentence:
       'Items with icons and shortcuts, one disabled and one destructive action. It opens at the click point and flips if it does not fit.',

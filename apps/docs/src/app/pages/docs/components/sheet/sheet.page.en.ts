@@ -4,6 +4,18 @@ import type { SHEET_PAGE } from './sheet.page';
 /** La página de Sheet en inglés (1.0-22): solo los textos, con la forma de `sheet.page.ts`. */
 export const SHEET_PAGE_EN: Translation<typeof SHEET_PAGE> = {
   lead: 'Modal panel attached to a screen edge, to edit something or navigate without leaving the page. At the bottom, dragging the bar closes it.',
+  purpose: 'Opens a panel from an edge of the screen to edit or see a detail',
+  whenToUse: [
+    'Viewing or editing a row without losing the list',
+    'Filters or a cart',
+    'A menu or some options on the phone, from the bottom',
+  ],
+  whenNotToUse: [
+    { when: 'A decision or a short form, in the center' },
+    { when: 'The fixed menu of an application' },
+    { when: 'A simple yes or no' },
+  ],
+  keywords: ['side panel', 'drawer', 'slide-over', 'action sheet', 'bottom sheet', 'filters'],
   demo: {
     sentence:
       'From the right, with title, description, a form and the footer. On opening, focus moves to the first field.',

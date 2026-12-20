@@ -18,6 +18,20 @@ import horizontalSource from './examples/scroll-area-horizontal.example' with { 
 export const SCROLL_AREA_PAGE: DocPage = {
   name: 'Scroll Area',
   lead: 'Una zona con scroll y la barra nativa del navegador con el aspecto de Mimi: fina, sin flechas, con los colores del tema.',
+  purpose: 'Da a una zona con scroll una barra fina, con los colores del tema',
+  whenToUse: [
+    'Una lista larga dentro de una tarjeta o de un panel, con alto fijo',
+    'Una fila horizontal que no cabe en el ancho',
+  ],
+  whenNotToUse: [
+    {
+      when: 'Una tabla que no cabe en el teléfono: puede mostrar cada fila como tarjeta',
+      use: ['table'],
+    },
+    { when: 'Cientos de registros', use: ['data-table'] },
+    { when: 'Un panel que se abre a un lado: ya trae su scroll', use: ['sheet'] },
+  ],
+  keywords: ['scroll', 'barra de desplazamiento', 'desborde', 'scrollbar', 'alto fijo'],
   demo: {
     id: 'demo',
     title: '',

@@ -21,6 +21,16 @@ import { ColorPickerPhoneExample } from './examples/color-picker-phone.example';
 export const COLOR_PICKER_PAGE: DocPage = {
   name: 'Color Picker',
   lead: 'Selector de color con área de saturación y brillo, tono, valor escrito en HEX u OKLCH y paleta, suelto o en un panel.',
+  purpose: 'Elige cualquier color, a ojo o escribiendo su valor, y lo guarda en hexadecimal',
+  whenToUse: [
+    'El color de una marca, una etiqueta o un calendario',
+    'Una paleta sugerida que también admite otros colores',
+  ],
+  whenNotToUse: [
+    { when: 'Pocos colores fijos, sin dejar elegir otro', use: ['radio-group'] },
+    { when: 'Un tema con nombre de una lista', use: ['select'] },
+  ],
+  keywords: ['color', 'paleta', 'hexadecimal', 'oklch', 'selector de color', 'marca'],
   demo: {
     id: 'demo',
     title: '',

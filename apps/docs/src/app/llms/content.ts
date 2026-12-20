@@ -144,6 +144,8 @@ import { INSTALLATION_EN } from '../pages/docs/guides/installation.en';
 import { INSTALLATION_ES } from '../pages/docs/guides/installation.es';
 import { INTRODUCTION_EN } from '../pages/docs/guides/introduction.en';
 import { INTRODUCTION_ES } from '../pages/docs/guides/introduction.es';
+import { MANIFEST_EN } from '../pages/docs/guides/manifest.en';
+import { MANIFEST_ES } from '../pages/docs/guides/manifest.es';
 import { MIGRATION_EN } from '../pages/docs/guides/migration.en';
 import { MIGRATION_ES } from '../pages/docs/guides/migration.es';
 import { SIZES_EN } from '../pages/docs/guides/sizes.en';
@@ -198,6 +200,7 @@ export const CONTENT_ES: readonly ContentEntry[] = [
   guide('/docs/compatibility', COMPATIBILITY_ES, COMPATIBILITY_EN),
   guide('/docs/migration', MIGRATION_ES, MIGRATION_EN),
   guide('/docs/ai', AI_ES, AI_EN),
+  guide('/docs/ai/manifest', MANIFEST_ES, MANIFEST_EN),
   ...(
     [
       [ACCORDION_PAGE, ACCORDION_PAGE_EN],

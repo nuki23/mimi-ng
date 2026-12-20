@@ -4,6 +4,17 @@ import type { TOOLTIP_PAGE } from './tooltip.page';
 /** La página de Tooltip en inglés (1.0-22): solo los textos, con la forma de `tooltip.page.ts`. */
 export const TOOLTIP_PAGE_EN: Translation<typeof TOOLTIP_PAGE> = {
   lead: 'Short text that appears when you hover or reach an element with the keyboard, using the `mimiTooltip` attribute.',
+  purpose: 'Clarifies an element with a short sentence, on hover or on focus',
+  whenToUse: [
+    'The name of an icon-only button, with its shortcut',
+    'An extra detail that people can do without',
+  ],
+  whenNotToUse: [
+    { when: 'Content with links, buttons or fields' },
+    { when: 'The help needed to fill in a field' },
+    { when: 'The result of an action' },
+  ],
+  keywords: ['help', 'hint', 'hover', 'pop-up text', 'shortcut', 'tip'],
   demo: {
     sentence: 'Hover or reach it with Tab. Escape closes it.',
   },

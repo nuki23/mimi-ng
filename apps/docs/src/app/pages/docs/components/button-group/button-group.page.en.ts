@@ -4,6 +4,16 @@ import type { BUTTON_GROUP_PAGE } from './button-group.page';
 /** La página de Button Group en inglés: solo los textos, con la forma de `button-group.page.ts`. */
 export const BUTTON_GROUP_PAGE_EN: Translation<typeof BUTTON_GROUP_PAGE> = {
   lead: 'Puts several buttons for related actions together in a row or a column, with their borders and corners joined.',
+  purpose: 'Joins buttons with related actions so they read as a single block',
+  whenToUse: [
+    'Two or more actions on the same thing, such as “Save” and a menu with more options',
+    'Previous and next buttons',
+  ],
+  whenNotToUse: [
+    { when: 'Buttons that keep a choice' },
+    { when: 'Tools with state and arrow key navigation' },
+  ],
+  keywords: ['joined buttons', 'button with menu', 'split button', 'related actions'],
   demo: {
     sentence: 'The actions of a draft, with a menu of more actions at the end of the group.',
   },

@@ -18,6 +18,16 @@ import verticalSource from './examples/separator-vertical.example' with { loader
 export const SEPARATOR_PAGE: DocPage = {
   name: 'Separator',
   lead: 'Línea de 1 px para separar contenido, en horizontal o en vertical, solo visual o anunciada a los lectores de pantalla.',
+  purpose: 'Separa dos partes de una página con una línea fina',
+  whenToUse: [
+    'Secciones de un formulario o de una tarjeta',
+    'Elementos de una misma fila, con la línea en vertical',
+  ],
+  whenNotToUse: [
+    { when: 'Contenido que forma un bloque propio', use: ['card'] },
+    { when: 'Grupos de botones en una barra: trae su separador', use: ['toolbar'] },
+  ],
+  keywords: ['línea', 'divisor', 'división', 'divider', 'hr'],
   demo: {
     id: 'demo',
     title: '',

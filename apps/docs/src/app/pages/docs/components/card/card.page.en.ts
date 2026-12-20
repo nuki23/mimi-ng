@@ -4,6 +4,17 @@ import type { CARD_PAGE } from './card.page';
 /** La página de Card en inglés (1.0-22): solo los textos, con la forma de `card.page.ts`. */
 export const CARD_PAGE_EN: Translation<typeof CARD_PAGE> = {
   lead: 'A surface (background, border, radius and shadow) for any element, with optional parts for the header, content and footer.',
+  purpose: 'Groups related content on a surface with a background, a border and a title',
+  whenToUse: [
+    'A summary, a short form or a metric on a dashboard',
+    'A grid of items, each with its own link',
+  ],
+  whenNotToUse: [
+    { when: 'Records to compare, sort or filter' },
+    { when: 'Content that opens on top of the page' },
+    { when: 'Saying that there is no data yet' },
+  ],
+  keywords: ['card', 'panel', 'surface', 'container', 'box', 'summary'],
   demo: {
     sentence: 'A pricing plan: your `<section>`, your `<h3>` and a footer with two actions.',
   },

@@ -5,6 +5,17 @@ import type { TABLE_01_BLOCK } from './table-01.block';
 export const TABLE_01_BLOCK_EN: Translation<typeof TABLE_01_BLOCK> = {
   description:
     'The "Customers" screen: on desktop, a summary by status and the Data Table (search, filter, sort, paginate and select rows); on mobile, a card list with search, pills and an action bar.',
+  purpose: 'Gives a screen to manage records, with a table on desktop and cards on the phone',
+  whenToUse: [
+    'Customers, orders or users, with a summary by status and actions',
+    'Listings that are also used from the phone',
+  ],
+  whenNotToUse: [
+    { when: 'Just the table, inside a page of yours' },
+    { when: 'A few rows without filters or actions' },
+    { when: 'Work that moves through statuses' },
+  ],
+  keywords: ['customers', 'listing', 'management', 'crud', 'filters', 'responsive table'],
   usage: {
     note: 'It is your page: paste the line into your routes, give it your customers with `customers` (without them, the example’s 36) and connect the actions to your service. For thousands of customers, switch the Data Table to server mode (`[total]`) in `table.html`. Change the width between the two views with the template’s `md` breakpoint.',
   },

@@ -26,6 +26,17 @@ import verticalSource from './examples/toolbar-vertical.example' with { loader: 
 export const TOOLBAR_PAGE: DocPage = {
   name: 'Toolbar',
   lead: 'Barra de herramientas en una píldora, horizontal o vertical: herramienta activa, interruptores, acciones, separadores y contadores.',
+  purpose: 'Reúne las herramientas de un editor o de un lienzo en una sola barra',
+  whenToUse: [
+    'Un editor de texto, de imágenes o de planos',
+    'Herramienta activa, interruptores y acciones en la misma fila',
+  ],
+  whenNotToUse: [
+    { when: 'Dos o tres acciones relacionadas', use: ['button-group'] },
+    { when: 'Elegir una opción en un formulario', use: ['toggle-group'] },
+    { when: 'La navegación de la aplicación', use: ['sidebar'] },
+  ],
+  keywords: ['barra de herramientas', 'editor', 'lienzo', 'herramientas', 'formato'],
   demo: {
     id: 'demo',
     title: '',

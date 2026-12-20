@@ -4,6 +4,17 @@ import type { POPOVER_PAGE } from './popover.page';
 /** La página de Popover en inglés (1.0-22): solo los textos, con la forma de `popover.page.ts`. */
 export const POPOVER_PAGE_EN: Translation<typeof POPOVER_PAGE> = {
   lead: 'Floating panel next to a button, for short content or a small form, that closes with Escape or a click outside.',
+  purpose: 'Opens a small panel next to a button, with content people can interact with',
+  whenToUse: [
+    'A form with one or two fields, such as renaming or filtering',
+    'An explanation with links or buttons',
+  ],
+  whenNotToUse: [
+    { when: 'Just a sentence of help' },
+    { when: 'A list of actions' },
+    { when: 'A task that needs full attention' },
+  ],
+  keywords: ['floating panel', 'bubble', 'filters', 'popup', 'small form'],
   demo: {
     sentence:
       'Title, description and a close button. On opening, focus moves to the first element in the panel.',

@@ -24,6 +24,16 @@ import statesSource from './examples/password-states.example' with { loader: 'te
 export const PASSWORD_PAGE: DocPage = {
   name: 'Password',
   lead: 'Campo de contraseña con un botón para mostrarla u ocultarla y, si lo pides, un medidor orientativo con reglas.',
+  purpose: 'Pide una contraseña, que se puede mostrar, y orienta sobre lo segura que es',
+  whenToUse: [
+    'Iniciar sesión, con el botón de mostrar',
+    'Crear o cambiar una contraseña, con el medidor y sus reglas',
+  ],
+  whenNotToUse: [
+    { when: 'Un código de un solo uso', use: ['input-otp'] },
+    { when: 'La pantalla completa de acceso o de registro', use: ['login-01', 'signup-01'] },
+  ],
+  keywords: ['contraseña', 'clave', 'mostrar contraseña', 'seguridad', 'medidor', 'registro'],
   demo: {
     id: 'demo',
     title: '',

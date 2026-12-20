@@ -5,6 +5,17 @@ import type { LOGIN_01_BLOCK } from './login-01.block';
 export const LOGIN_01_BLOCK_EN: Translation<typeof LOGIN_01_BLOCK> = {
   description:
     'Centered sign-in: email, password with show or hide, "remember me" and Google and GitHub buttons. Ready to plug into your authentication with an output.',
+  purpose: 'Gives the screen to sign in with email and password, or with another account',
+  whenToUse: [
+    'The way into an application, in a centered card',
+    'A plain screen, without a brand image',
+  ],
+  whenNotToUse: [
+    { when: 'A sign-in with an image and a testimonial beside it' },
+    { when: 'Creating a new account' },
+    { when: 'Just the password field' },
+  ],
+  keywords: ['sign in', 'login', 'access', 'log in', 'google', 'github'],
   usage: {
     note: 'It is your page: paste the line into your routes and connect the submit to your authentication in `login.ts` (or use it inside another page, with its inputs and outputs). The texts are in English, in the template (`login.html`): change them there. The form uses Signal Forms; error messages come from `provideMimiErrorMessages`.',
   },

@@ -161,6 +161,10 @@ export const SITE_TEXT_EN: SiteText = {
     base: 'https://ng.mimiworks.dev/en',
     more: 'On the site',
     files: 'Files',
+    purpose: 'What it is for',
+    whenToUse: 'When to use it',
+    whenNotToUse: 'When not to use it',
+    keywords: 'Keywords',
     live: (label: string) => `_(${label}: interactive, on the site.)_`,
   },
 };

@@ -12,6 +12,16 @@ export const SETTINGS_01_BLOCK: BlockPage = {
   kind: 'page',
   description:
     'Ajustes de cuenta de un producto SaaS: perfil, notificaciones, seguridad y facturación, con navegación lateral (pestañas verticales; píldoras en móvil) y una barra de «cambios sin guardar».',
+  purpose: 'Da la pantalla de ajustes de una cuenta, con secciones y aviso de cambios sin guardar',
+  whenToUse: [
+    'El perfil, las notificaciones, la seguridad y la facturación de un producto SaaS',
+    'Ajustes que se guardan todos juntos',
+  ],
+  whenNotToUse: [
+    { when: 'Uno o dos ajustes sueltos, con efecto inmediato', use: ['switch'] },
+    { when: 'Editar pocos datos sin salir de la página', use: ['dialog', 'sheet'] },
+  ],
+  keywords: ['ajustes', 'configuración', 'cuenta', 'perfil', 'preferencias', 'facturación'],
   usage: {
     note: 'Dale tus datos con `profile`, `preferences`, `sessions` y `plan` (sin ellos, los del ejemplo). La barra aparece cuando el formulario es distinto de esos datos y se va al volver a ellos, al descartar o al guardar. «Delete account» y «Save» son salidas: el Block no confirma ni avisa; aquí, cómo enchufarle `mimi-confirm` y un Toast.',
     code: [

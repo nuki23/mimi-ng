@@ -18,6 +18,16 @@ import statesSource from './examples/rating-states.example' with { loader: 'text
 export const RATING_PAGE: DocPage = {
   name: 'Rating',
   lead: 'Una calificación con estrellas: editable, como un grupo de opciones, o de solo lectura para mostrar un promedio con fracciones.',
+  purpose: 'Pide o muestra una calificación con estrellas',
+  whenToUse: [
+    'La opinión sobre un producto, un servicio o una visita',
+    'Un promedio de solo lectura, con fracciones',
+  ],
+  whenNotToUse: [
+    { when: 'Respuestas con texto, como «De acuerdo»', use: ['radio-group'] },
+    { when: 'Una nota numérica exacta', use: ['number-input'] },
+  ],
+  keywords: ['estrellas', 'calificación', 'reseña', 'opinión', 'puntuación', 'valorar'],
   demo: {
     id: 'demo',
     title: '',

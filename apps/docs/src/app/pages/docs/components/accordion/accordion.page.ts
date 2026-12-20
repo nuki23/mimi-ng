@@ -27,6 +27,15 @@ import statesSource from './examples/accordion-states.example' with { loader: 't
 export const ACCORDION_PAGE: DocPage = {
   name: 'Accordion',
   lead: 'Secciones que se abren y se cierran, una o varias a la vez, para preguntas frecuentes, ajustes o pasos largos.',
+  purpose:
+    'Agrupa contenido en secciones que se abren y se cierran, para leer solo lo que interesa',
+  whenToUse: ['Preguntas frecuentes', 'Ajustes o detalles largos, agrupados por tema'],
+  whenNotToUse: [
+    { when: 'Pasar entre vistas del mismo nivel, una a la vez', use: ['tabs'] },
+    { when: 'Pasos con un orden fijo', use: ['stepper'] },
+    { when: 'Niveles dentro de otros niveles, como carpetas', use: ['tree'] },
+  ],
+  keywords: ['acordeón', 'desplegable', 'preguntas frecuentes', 'faq', 'plegar', 'secciones'],
   demo: {
     id: 'demo',
     title: '',

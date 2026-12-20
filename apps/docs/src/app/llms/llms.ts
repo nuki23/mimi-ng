@@ -1,4 +1,5 @@
 import { plainText } from '../doc-page/doc-text';
+import { pieceName, piecesOf } from '../doc-page/piece-guide';
 import { blockTitle, DOCS_NAV, type DocsNavSection } from '../layout/docs-nav';
 import { blockMarkdown, docPageMarkdown, guideMarkdown, SITE_ORIGIN } from '../page-v2/markdown';
 import { type SiteText, SITE_TEXT_ES } from '../i18n/es/site';
@@ -32,10 +33,28 @@ export function pageMarkdown(
   }
 }
 
-/** La línea de una página en `llms.txt`: su frase de cabecera, en texto plano. */
-function summary(entry: ContentEntry): string {
-  const text = entry.kind === 'block' ? entry.page.description : entry.page.lead;
-  return plainText(text).replace(/\s+/g, ' ').trim();
+const oneLine = (text: string) => plainText(text).replace(/\s+/g, ' ').trim();
+
+/**
+ * Lo que dice `llms.txt` de una página, después de su enlace: la frase de cabecera de una guía, o
+ * los cuatro campos de una pieza (IA.1), con el nombre de las que convienen en los «cuándo no».
+ */
+function summary(entry: ContentEntry, nav: DocsNavSection[], t: SiteText): string {
+  if (entry.kind === 'guide') return oneLine(entry.page.lead);
+  const { purpose, whenToUse, whenNotToUse, keywords } = entry.page;
+  const m = t.markdown;
+  const pieces = piecesOf(nav);
+  const name = (id: string) => {
+    const item = pieces.get(id);
+    return item ? pieceName(item) : id;
+  };
+  const not = whenNotToUse.map((w) => `${w.when} → ${w.use.map(name).join(', ')}`);
+  return [
+    oneLine(purpose),
+    `${m.whenToUse}: ${oneLine(whenToUse.join('; '))}`,
+    `${m.whenNotToUse}: ${oneLine(not.join('; '))}`,
+    `${m.keywords}: ${keywords.join(', ')}`,
+  ].join('\n  - ');
 }
 
 /** Los textos de la cabecera de `llms.txt`, por idioma. */
@@ -52,7 +71,7 @@ export const LLMS_TEXT_ES: LlmsText = {
   summary:
     'Componentes de UI para Angular 22 y Tailwind CSS 4 que una CLI copia a tu proyecto (como shadcn/ui), con un solo prefijo, `mimi`, y un tema opcional y tipado.',
   details:
-    'Se instala con `ng add @mimi-ng/cli` y cada componente se agrega con `ng g mimi <nombre>`. El código queda en tu proyecto; al actualizar, la CLI respeta lo que modificaste. Cada enlace lleva a la versión en Markdown de la página.',
+    'Se instala con `ng add @mimi-ng/cli` y cada componente se agrega con `ng g mimi <nombre>`. El código queda en tu proyecto; al actualizar, la CLI respeta lo que modificaste. Cada enlace lleva a la versión en Markdown de la página. Los mismos componentes y Blocks, como datos (con sus entradas, un ejemplo mínimo y su accesibilidad), en [mimi.json](https://ng.mimiworks.dev/mimi.json).',
   full: 'Toda la documentación de Mimi en un solo archivo: cada página, en Markdown, separada por una línea.',
 };
 
@@ -61,7 +80,7 @@ export const LLMS_TEXT_EN: LlmsText = {
   summary:
     'UI components for Angular 22 and Tailwind CSS 4 that a CLI copies into your project (like shadcn/ui), with a single prefix, `mimi`, and an optional, typed theme.',
   details:
-    'Install it with `ng add @mimi-ng/cli` and add each component with `ng g mimi <name>`. The code stays in your project; when you update, the CLI keeps what you modified. Each link goes to the Markdown version of the page.',
+    'Install it with `ng add @mimi-ng/cli` and add each component with `ng g mimi <name>`. The code stays in your project; when you update, the CLI keeps what you modified. Each link goes to the Markdown version of the page. The same components and Blocks, as data (with their inputs, a minimal example and their accessibility), in [mimi.json](https://ng.mimiworks.dev/en/mimi.json).',
   full: 'All of the Mimi documentation in a single file: each page, in Markdown, separated by a line.',
 };
 
@@ -94,7 +113,7 @@ export function buildLlms(
       if (item.status !== 'ready' || !entry) continue;
       ordered.push(entry);
       lines.push(
-        `- [${item.title}](${origin}${prefix}${markdownPath(item.path)}): ${summary(entry)}`,
+        `- [${item.title}](${origin}${prefix}${markdownPath(item.path)}): ${summary(entry, nav, t)}`,
       );
     }
     if (lines.length) index.push(`## ${section.title}`, lines.join('\n'));

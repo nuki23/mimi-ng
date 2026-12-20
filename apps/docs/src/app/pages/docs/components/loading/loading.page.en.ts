@@ -4,6 +4,17 @@ import type { LOADING_PAGE } from './loading.page';
 /** La página de Loading en inglés (1.0-22): solo los textos, con la forma de `loading.page.ts`. */
 export const LOADING_PAGE_EN: Translation<typeof LOADING_PAGE> = {
   lead: 'A loading overlay for the whole view or for a container: what lies below cannot be clicked or focused, and it is announced.',
+  purpose: 'Covers an area or the whole view while something finishes, so nobody uses it halfway',
+  whenToUse: [
+    'Refreshing a card or a form that is already visible',
+    'An operation that allows no other action meanwhile, such as a payment',
+  ],
+  whenNotToUse: [
+    { when: 'The first load, when the shape of the content is known' },
+    { when: 'A long task whose progress can be measured' },
+    { when: 'Only the pressed button is waiting' },
+  ],
+  keywords: ['loading', 'spinner', 'block', 'loading layer', 'overlay', 'wait'],
   demo: {
     sentence:
       'Press the save report button: the overlay covers the page meanwhile, and focus returns to the button afterwards.',

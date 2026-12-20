@@ -4,6 +4,14 @@ import type { ACCORDION_PAGE } from './accordion.page';
 /** La página de Accordion en inglés (1.0-22): solo los textos, con la forma de `accordion.page.ts`. */
 export const ACCORDION_PAGE_EN: Translation<typeof ACCORDION_PAGE> = {
   lead: 'Sections that open and close, one or several at a time, for FAQs, settings or long steps.',
+  purpose: 'Groups content in sections that open and close, so people read only what they need',
+  whenToUse: ['Frequently asked questions', 'Long settings or details, grouped by topic'],
+  whenNotToUse: [
+    { when: 'Moving between views of the same level, one at a time' },
+    { when: 'Steps with a fixed order' },
+    { when: 'Levels inside other levels, such as folders' },
+  ],
+  keywords: ['accordion', 'collapsible', 'frequently asked questions', 'faq', 'fold', 'sections'],
   demo: {
     sentence:
       'FAQs with one open. Opening another closes the last; with the keyboard, Tab or the arrows between headers.',

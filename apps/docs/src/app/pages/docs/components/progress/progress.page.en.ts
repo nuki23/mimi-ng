@@ -4,6 +4,17 @@ import type { PROGRESS_PAGE } from './progress.page';
 /** La página de Progress en inglés (1.0-22): solo los textos, con la forma de `progress.page.ts`. */
 export const PROGRESS_PAGE_EN: Translation<typeof PROGRESS_PAGE> = {
   lead: 'Indicator of a task’s progress, determinate or indeterminate, as a bar or a circle and in five tones.',
+  purpose: 'Shows how far a task has gone or how much of a limit has been used',
+  whenToUse: [
+    'An upload, an export or an import',
+    'The used space of a plan or a goal, as a bar or a circle',
+  ],
+  whenNotToUse: [
+    { when: 'Content that is loading and whose shape is known' },
+    { when: 'Named steps that people go through' },
+    { when: 'A value that people change' },
+  ],
+  keywords: ['progress', 'progress bar', 'percentage', 'circle', 'quota', 'upload'],
   demo: {
     sentence:
       'An upload: the text and percentage are yours, and the bar takes them as its name with `aria-labelledby`. Try the buttons.',

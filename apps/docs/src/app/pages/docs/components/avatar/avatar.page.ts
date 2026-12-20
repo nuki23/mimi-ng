@@ -18,6 +18,16 @@ import sizesSource from './examples/avatar-sizes.example' with { loader: 'text' 
 export const AVATAR_PAGE: DocPage = {
   name: 'Avatar',
   lead: 'Foto de una persona con iniciales de respaldo, que se ven mientras la imagen carga, si falla o si no hay imagen.',
+  purpose: 'Identifica a una persona o un equipo con su foto o, si no hay, con sus iniciales',
+  whenToUse: [
+    'El autor de un comentario, el responsable de una tarea o la cuenta actual',
+    'Fotos que pueden faltar o fallar al cargar',
+  ],
+  whenNotToUse: [
+    { when: 'Imágenes que se abren y se amplían', use: ['image-preview'] },
+    { when: 'Un estado, una categoría o un conteo', use: ['badge'] },
+  ],
+  keywords: ['foto de perfil', 'iniciales', 'usuario', 'persona', 'cuenta', 'imagen redonda'],
   demo: {
     id: 'demo',
     title: '',

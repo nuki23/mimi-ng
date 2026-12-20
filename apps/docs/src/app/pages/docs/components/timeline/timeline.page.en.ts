@@ -4,6 +4,16 @@ import type { TIMELINE_PAGE } from './timeline.page';
 /** La página de Timeline en inglés: solo los textos, con la forma de `timeline.page.ts`. */
 export const TIMELINE_PAGE_EN: Translation<typeof TIMELINE_PAGE> = {
   lead: 'An ordered list of events joined by a line: tracking a process step by step, or the activity of a project.',
+  purpose: 'Tells in order what happened, or what is left, with a line joining the events',
+  whenToUse: [
+    'The tracking of a shipment or a request',
+    'The recent activity of a project or an account',
+  ],
+  whenNotToUse: [
+    { when: 'Steps that people go through with buttons' },
+    { when: 'A long log, to search and filter' },
+  ],
+  keywords: ['timeline', 'history', 'activity', 'tracking', 'events', 'chronology'],
   demo: {
     sentence:
       'Tracking an order: two steps done, the current one with its halo and one still to come.',

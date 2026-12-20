@@ -24,6 +24,17 @@ import { DatePickerPhoneExample } from './examples/date-picker-phone.example';
 export const DATE_PICKER_PAGE: DocPage = {
   name: 'Date Picker',
   lead: 'Botón con la fecha que abre un calendario, en el idioma de la app y con fechas no disponibles.',
+  purpose: 'Elige un día en un calendario y lo guarda como fecha ISO, sin hora',
+  whenToUse: [
+    'Una cita, un vencimiento o una entrega, donde importa el día de la semana',
+    'Fechas con límites o días no disponibles',
+  ],
+  whenNotToUse: [
+    { when: 'Un periodo con inicio y fin', use: ['date-range'] },
+    { when: 'Una fecha que se sabe de memoria, como la de nacimiento', use: ['input-mask'] },
+    { when: 'Una hora', use: ['time-picker'] },
+  ],
+  keywords: ['fecha', 'calendario', 'día', 'cita', 'vencimiento', 'datepicker'],
   demo: {
     id: 'demo',
     title: '',

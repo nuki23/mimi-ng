@@ -78,6 +78,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
     items: [
       // La página los explica a todos (1.0-25); lo que lleva «Pronto» tendrá la suya si la necesita.
       ready('Para IA', '/docs/ai'),
+      ready('mimi.json', '/docs/ai/manifest'),
       soon('ng g mimi-ai', '/docs/ai/install'),
       soon('Comandos /mimi', '/docs/ai/commands'),
       soon('mimi:check', '/docs/ai/check'),

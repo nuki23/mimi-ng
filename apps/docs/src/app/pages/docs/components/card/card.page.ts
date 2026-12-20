@@ -27,6 +27,17 @@ import variantsSource from './examples/card-variants.example' with { loader: 'te
 export const CARD_PAGE: DocPage = {
   name: 'Card',
   lead: 'Una superficie (fondo, borde, radio y sombra) para cualquier elemento, con piezas opcionales para el encabezado, el contenido y el pie.',
+  purpose: 'Agrupa contenido relacionado en una superficie con fondo, borde y título',
+  whenToUse: [
+    'Un resumen, un formulario corto o una métrica en un panel',
+    'Una cuadrícula de elementos, cada uno con su enlace',
+  ],
+  whenNotToUse: [
+    { when: 'Registros para comparar, ordenar o filtrar', use: ['data-table', 'table'] },
+    { when: 'Contenido que se abre encima de la página', use: ['dialog'] },
+    { when: 'Decir que todavía no hay datos', use: ['empty'] },
+  ],
+  keywords: ['tarjeta', 'panel', 'superficie', 'contenedor', 'caja', 'resumen'],
   demo: {
     id: 'demo',
     title: '',

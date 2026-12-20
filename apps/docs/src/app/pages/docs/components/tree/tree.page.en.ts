@@ -4,6 +4,17 @@ import type { TREE_PAGE } from './tree.page';
 /** La página de Tree en inglés (1.0-22): solo los textos, con la forma de `tree.page.ts`. */
 export const TREE_PAGE_EN: Translation<typeof TREE_PAGE> = {
   lead: 'Tree for hierarchies that expand and collapse, like files, categories or permissions: select one node or check several with checkboxes.',
+  purpose: 'Browses and picks items with levels, opening only the branches that matter',
+  whenToUse: [
+    'Files and folders, categories or an org chart',
+    'Permissions with checkboxes, where the parent reflects its children',
+  ],
+  whenNotToUse: [
+    { when: 'A single level of sections' },
+    { when: 'The main menu of the application' },
+    { when: 'A flat list of options' },
+  ],
+  keywords: ['tree', 'hierarchy', 'folders', 'categories', 'permissions', 'levels'],
   demo: {
     sentence:
       'Click a folder to open it and a file to select it, or move through it with the arrows.',

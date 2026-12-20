@@ -5,6 +5,17 @@ import type { PRICING_01_BLOCK } from './pricing-01.block';
 export const PRICING_01_BLOCK_EN: Translation<typeof PRICING_01_BLOCK> = {
   description:
     'Three plans with a monthly/yearly switch; the featured one with a "Most popular" badge and a colored border. The plans are data and prices are written with Intl.',
+  purpose: 'Compares three plans with their price, per month or per year, to pick one',
+  whenToUse: [
+    'The pricing page of a subscription product',
+    'A plans section inside your landing page',
+  ],
+  whenNotToUse: [
+    { when: 'Picking a plan inside a form' },
+    { when: 'Comparing many features row by row' },
+    { when: 'Showing the current plan in the settings' },
+  ],
+  keywords: ['pricing', 'plans', 'subscription', 'rates', 'monthly', 'yearly'],
   usage: {
     note: 'Give it your plans with `plans` (without them, the example’s three), the currency with `currency` and the number language with `locale` (by default, your app’s `LOCALE_ID`). The featured border is static; the rotating one (Border Beam) will come with Mimi Effects.',
   },

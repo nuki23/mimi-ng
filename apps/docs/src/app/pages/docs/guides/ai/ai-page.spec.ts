@@ -20,7 +20,7 @@ async function render(locale: SiteLocale = 'es'): Promise<HTMLElement> {
 }
 
 describe('Para IA (1.0-25)', () => {
-  it('solo llms.txt está «Disponible»; lo demás, «Pronto», y «Y si no usas IA» sin etiqueta', async () => {
+  it('llms.txt y mimi.json (IA.1) están «Disponible»; lo demás, «Pronto», y «Y si no usas IA» sin etiqueta', async () => {
     const el = await render();
     const titles = Array.from(el.querySelectorAll('h2')).map((h2) => {
       const badge = h2.querySelector('[mimiBadge]');
@@ -28,6 +28,7 @@ describe('Para IA (1.0-25)', () => {
     });
     expect(titles).toEqual([
       ['llms.txt', 'Disponible'],
+      ['mimi.json', 'Disponible'],
       ['ng g mimi-ai', 'Pronto'],
       ['Comandos /mimi', 'Pronto'],
       ['mimi:check', 'Pronto'],

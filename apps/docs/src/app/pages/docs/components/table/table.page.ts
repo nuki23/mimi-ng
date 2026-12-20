@@ -21,6 +21,16 @@ import phoneSource from './examples/table-phone.example' with { loader: 'text' }
 export const TABLE_PAGE: DocPage = {
   name: 'Table',
   lead: 'Tu `<table>` con `@for` y `@if`, con el aspecto de Mimi, y un estado sin interfaz para ordenar, buscar, paginar, elegir y expandir filas.',
+  purpose: 'Da el aspecto de Mimi a una tabla escrita por ti, con todo el control del HTML',
+  whenToUse: [
+    'Pocas filas: un resumen, una factura o una comparación',
+    'Una tabla con una estructura propia, que solo necesita parte de la lógica',
+  ],
+  whenNotToUse: [
+    { when: 'Búsqueda, filtros y paginación ya hechos', use: ['data-table'] },
+    { when: 'Una pantalla de gestión completa', use: ['table-01'] },
+  ],
+  keywords: ['tabla', 'filas', 'columnas', 'html', 'comparación', 'factura'],
   demo: {
     id: 'demo',
     title: '',

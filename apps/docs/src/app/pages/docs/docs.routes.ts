@@ -82,6 +82,11 @@ export const DOCS_ROUTES: Routes = [
     loadComponent: () => import('./guides/ai-page').then((m) => m.AiPage),
   },
   {
+    path: 'ai/manifest',
+    title: guideTitle('mimi.json'),
+    loadComponent: () => import('./guides/manifest-page').then((m) => m.ManifestPage),
+  },
+  {
     path: 'components/button',
     title: 'Button · Mimi',
     loadComponent: () => import('./components/button/button-page').then((m) => m.ButtonPage),

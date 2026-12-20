@@ -12,6 +12,16 @@ export const SIGNUP_01_BLOCK: BlockPage = {
   kind: 'page',
   description:
     'Registro que guía mientras escribes: mensajes al salir de cada campo, el medidor de Password con sus reglas, confirmación de la contraseña y un botón que dice qué falta.',
+  purpose: 'Da la pantalla para crear una cuenta, con ayuda en cada campo mientras se escribe',
+  whenToUse: [
+    'El registro de una aplicación con correo y contraseña',
+    'Contraseñas que deben cumplir unas reglas',
+  ],
+  whenNotToUse: [
+    { when: 'Entrar con una cuenta que ya existe', use: ['login-01', 'login-02'] },
+    { when: 'Un registro largo, dividido en pasos', use: ['stepper'] },
+  ],
+  keywords: ['registro', 'crear cuenta', 'signup', 'alta', 'contraseña segura', 'formulario'],
   usage: {
     note: 'Es tu página: pega la línea en tus rutas y conecta `submitted` con tu registro. Escribe en la vista previa para ver los mensajes: aparecen al salir de cada campo y, una vez tocado, cambian mientras escribes. «Fuerte» son las cuatro reglas del medidor; el Block las pasa a `mimi-password` y las usa para su validador (una sola lista, con los textos de `provideMimiPasswordText`).',
     code: [

@@ -10,8 +10,10 @@ import {
   type DocPage,
 } from '../doc-page/doc-page.types';
 import { docTextsCode, docTextsSentence } from '../doc-page/doc-texts';
+import { hasPieceGuide, type PieceGuide, pieceName, piecesOf } from '../doc-page/piece-guide';
 import type { GuideBlock, GuidePage } from '../guide-page/guide-page.types';
 import { SITE_TEXT_ES, type SiteText } from '../i18n/es/site';
+import { DOCS_NAV_EN, DOCS_NAV_ES } from '../layout/docs-nav';
 
 /**
  * El Markdown de cada página: lo copia «Copiar como Markdown» y es el `.md` que genera el build
@@ -61,11 +63,35 @@ function exampleMarkdown(
   return [`${level} ${example.title}`, md(example.sentence), ...code];
 }
 
+/**
+ * Los cuatro campos para elegir bien una pieza (IA.1). Solo están aquí, en `llms.txt` y en el
+ * manifiesto: la página visible no los pinta. Cada «cuándo no» enlaza a la pieza que conviene.
+ */
+function pieceGuideMarkdown(guide: PieceGuide, t: SiteText): string[] {
+  const { base, md, bullets } = writer(t);
+  const m = t.markdown;
+  const pieces = piecesOf(t.lang === 'en' ? DOCS_NAV_EN : DOCS_NAV_ES);
+  const link = (id: string) => {
+    const item = pieces.get(id);
+    return item ? `[${pieceName(item)}](${base}${item.path})` : id;
+  };
+  return [
+    `**${m.purpose}:** ${md(guide.purpose)}.`,
+    `## ${m.whenToUse}`,
+    bullets(guide.whenToUse),
+    `## ${m.whenNotToUse}`,
+    guide.whenNotToUse
+      .map(({ when, use }) => `- ${md(when)}: ${use.map(link).join(', ')}`)
+      .join('\n'),
+    `**${m.keywords}:** ${guide.keywords.join(', ')}`,
+  ];
+}
+
 /** La página de un componente, entera, en el orden de la plantilla. */
 export function docPageMarkdown(page: DocPage, t: SiteText = SITE_TEXT_ES): string {
   const { base, md, bullets, table } = writer(t);
   const c = t.columns;
-  const parts = [`# ${page.name}`, md(page.lead)];
+  const parts = [`# ${page.name}`, md(page.lead), ...pieceGuideMarkdown(page, t)];
 
   parts.push(`## ${t.sections.usage}`, fence(page.usage.code, 'ts'));
   if (page.usage.note) parts.push(md(page.usage.note));
@@ -200,7 +226,7 @@ export function blockMarkdown(
     inputs: readonly BlockRow[];
     outputs: readonly BlockRow[];
     files?: readonly { name: string; code: string; lang: string }[];
-  },
+  } & Partial<PieceGuide>,
   t: SiteText = SITE_TEXT_ES,
 ): string {
   const { base, md, bullets, table } = writer(t);
@@ -214,6 +240,7 @@ export function blockMarkdown(
     [
       `# ${title}`,
       md(block.description),
+      ...(hasPieceGuide(block) ? pieceGuideMarkdown(block, t) : []),
       `## ${t.sections.installation}`,
       fence(`ng g mimi ${block.name}`, 'bash'),
       ...(block.usage

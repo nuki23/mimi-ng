@@ -24,6 +24,17 @@ import validateSource from './examples/tags-input-validate.example' with { loade
 export const TAGS_INPUT_PAGE: DocPage = {
   name: 'Tags Input',
   lead: 'Campo para varias etiquetas: se escriben, se ven como chips y se quitan con el teclado o el puntero.',
+  purpose: 'Recoge varios textos libres en un solo campo, cada uno como una etiqueta',
+  whenToUse: [
+    'Palabras clave, habilidades o temas',
+    'Varios correos para una invitación, cada uno validado',
+  ],
+  whenNotToUse: [
+    { when: 'Valores que salen de una lista', use: ['combobox'] },
+    { when: 'Mostrar etiquetas que nadie edita', use: ['badge'] },
+    { when: 'Un solo texto', use: ['input'] },
+  ],
+  keywords: ['etiquetas', 'chips', 'palabras clave', 'varios correos', 'invitar', 'tags'],
   demo: {
     id: 'demo',
     title: '',

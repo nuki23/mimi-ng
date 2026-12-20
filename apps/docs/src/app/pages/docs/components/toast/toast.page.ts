@@ -30,6 +30,17 @@ import tonesSource from './examples/toast-tones.example' with { loader: 'text' }
 export const TOAST_PAGE: DocPage = {
   name: 'Toast',
   lead: 'Avisos breves que aparecen en una esquina y se van solos, lanzados desde tu código sin poner nada en la plantilla.',
+  purpose: 'Cuenta el resultado de una acción sin interrumpir lo que hace la persona',
+  whenToUse: [
+    '«Guardado», «Enlace copiado» o «No se pudo enviar»',
+    'Ofrecer deshacer lo que se acaba de hacer',
+  ],
+  whenNotToUse: [
+    { when: 'Una pregunta que necesita respuesta', use: ['confirm'] },
+    { when: 'El error de un campo', use: ['form-field'] },
+    { when: 'Un error que deja la pantalla sin contenido', use: ['empty'] },
+  ],
+  keywords: ['notificación', 'aviso', 'snackbar', 'mensaje', 'guardado', 'deshacer'],
   demo: {
     id: 'demo',
     title: '',

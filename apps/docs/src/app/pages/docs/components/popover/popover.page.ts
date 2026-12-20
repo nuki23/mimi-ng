@@ -27,6 +27,17 @@ import { PopoverPhoneExample } from './examples/popover-phone.example';
 export const POPOVER_PAGE: DocPage = {
   name: 'Popover',
   lead: 'Panel flotante junto a un botón, para contenido breve o un formulario pequeño, que se cierra con Escape o con un clic fuera.',
+  purpose: 'Abre un panel pequeño junto a un botón, con contenido que se puede usar',
+  whenToUse: [
+    'Un formulario de uno o dos campos, como renombrar o filtrar',
+    'Una explicación con enlaces o botones',
+  ],
+  whenNotToUse: [
+    { when: 'Solo una frase de ayuda', use: ['tooltip'] },
+    { when: 'Una lista de acciones', use: ['dropdown-menu'] },
+    { when: 'Una tarea que necesita toda la atención', use: ['dialog'] },
+  ],
+  keywords: ['panel flotante', 'burbuja', 'filtros', 'emergente', 'formulario pequeño'],
   demo: {
     id: 'demo',
     title: '',

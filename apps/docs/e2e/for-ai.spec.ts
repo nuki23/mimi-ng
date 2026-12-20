@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { describeViolations, runAxe } from './axe';
 import { expect, openDoc, test } from './fixtures';
 
@@ -52,25 +53,79 @@ for (const { path, prefix, other, soon } of PAGES) {
         await page.setViewportSize({ width, height });
         await openDoc(page, path, scheme);
         await expect(page.locator('app-ai-commands article')).toHaveCount(5);
-        const levels = await page
-          .locator('article[data-slot="guide-page"] :is(h1, h2, h3, h4)')
-          .evaluateAll((all) => all.map((h) => Number(h.tagName[1])));
-        expect(levels[0]).toBe(1);
-        expect(levels.filter((level) => level === 1).length).toBe(1);
-        levels.forEach((level, i) => {
-          if (i) expect(level - levels[i - 1]).toBeLessThanOrEqual(1);
-        });
-        const overflow = await page.evaluate(
-          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        );
-        expect(overflow, 'la página no se desplaza de lado').toBeLessThanOrEqual(0);
-        const violations = await runAxe(page);
-        expect(violations, describeViolations(violations)).toEqual([]);
+        await expectCleanGuide(page);
+        expect(errors).toEqual([]);
+      });
+
+      test(`axe, encabezados, desborde y consola: ${path}/manifest, ${width} px (${scheme})`, async ({
+        page,
+        errors,
+      }) => {
+        await page.setViewportSize({ width, height });
+        await openDoc(page, `${path}/manifest`, scheme);
+        await expect(page.locator('h1')).toHaveText('mimi.json');
+        await expectCleanGuide(page);
         expect(errors).toEqual([]);
       });
     }
   }
 }
+
+/** Los encabezados en orden, sin desborde de lado y sin violaciones de axe. */
+async function expectCleanGuide(page: Page) {
+  const levels = await page
+    .locator('article[data-slot="guide-page"] :is(h1, h2, h3, h4)')
+    .evaluateAll((all) => all.map((h) => Number(h.tagName[1])));
+  expect(levels[0]).toBe(1);
+  expect(levels.filter((level) => level === 1).length).toBe(1);
+  levels.forEach((level, i) => {
+    if (i) expect(level - levels[i - 1]).toBeLessThanOrEqual(1);
+  });
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow, 'la página no se desplaza de lado').toBeLessThanOrEqual(0);
+  const violations = await runAxe(page);
+  expect(violations, describeViolations(violations)).toEqual([]);
+}
+
+/**
+ * IA.1: el manifiesto del sitio. Está en las dos direcciones, es JSON, y ninguna página lo pide:
+ * no entra en lo que se descarga al abrir el sitio.
+ */
+test('mimi.json responde en los dos idiomas con todas las piezas', async ({ request }) => {
+  for (const { prefix } of PAGES) {
+    const manifest = await (await request.get(`${prefix}/mimi.json`)).json();
+    expect(manifest.language).toBe(prefix ? 'en' : 'es');
+    const index = await (await request.get(`${prefix}/llms.txt`)).text();
+    for (const piece of [...manifest.components, ...manifest.blocks]) {
+      expect(index, piece.id).toContain(`](${piece.markdown})`);
+      expect(piece.whenNotToUse.length, piece.id).toBeGreaterThan(0);
+    }
+  }
+});
+
+for (const path of ['/', '/docs/components/select', '/docs/ai/manifest']) {
+  test(`el sitio no descarga el manifiesto: ${path}`, async ({ page }) => {
+    const asked: string[] = [];
+    page.on('request', (r) => asked.push(new URL(r.url()).pathname));
+    await openDoc(page, path);
+    await page.waitForLoadState('networkidle');
+    expect(asked.length).toBeGreaterThan(0);
+    expect(asked.filter((url) => /mimi\.json|catalog|llms/.test(url))).toEqual([]);
+  });
+}
+
+test('se llega a mimi.json desde Para IA y desde el menú', async ({ page }) => {
+  await openDoc(page, '/docs/ai');
+  const section = page.locator('section[aria-labelledby="manifest"]');
+  await expect(section.locator('h2')).toContainText('Disponible');
+  await section.getByRole('link', { name: 'mimi.json' }).click();
+  await expect(page).toHaveURL(/\/docs\/ai\/manifest$/);
+  await expect(page.locator('h1')).toHaveText('mimi.json');
+  const menu = page.getByRole('navigation', { name: 'Documentación' });
+  await expect(menu.locator('a[aria-current="page"]')).toHaveText('mimi.json');
+});
 
 test('se llega desde el inicio y desde el menú, y las tarjetas llevan a su sección', async ({
   page,

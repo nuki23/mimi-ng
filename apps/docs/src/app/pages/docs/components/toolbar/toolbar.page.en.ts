@@ -4,6 +4,17 @@ import type { TOOLBAR_PAGE } from './toolbar.page';
 /** La página de Toolbar en inglés (1.0-22): solo los textos, con la forma de `toolbar.page.ts`. */
 export const TOOLBAR_PAGE_EN: Translation<typeof TOOLBAR_PAGE> = {
   lead: 'Toolbar in a pill, horizontal or vertical: active tool, toggles, actions, separators and counters.',
+  purpose: 'Gathers the tools of an editor or a canvas in a single bar',
+  whenToUse: [
+    'A text, image or floor plan editor',
+    'The active tool, toggles and actions in the same row',
+  ],
+  whenNotToUse: [
+    { when: 'Two or three related actions' },
+    { when: 'Choosing an option in a form' },
+    { when: 'The navigation of the application' },
+  ],
+  keywords: ['toolbar', 'editor', 'canvas', 'tools', 'formatting'],
   demo: {
     sentence:
       '`kind="toggle"` toggles in `[(pressed)]` (gray background) and `kind="tool"` picks just one in `[(value)]` (the disc).',

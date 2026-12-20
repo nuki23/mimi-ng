@@ -12,6 +12,16 @@ export const OTP_01_BLOCK: BlockPage = {
   kind: 'page',
   description:
     'Verificación con un código de 6 dígitos (Input OTP), con reenvío y cuenta regresiva. Encaja después del registro o del inicio de sesión.',
+  purpose: 'Da la pantalla para confirmar un código de 6 dígitos, con reenvío y cuenta regresiva',
+  whenToUse: [
+    'El segundo paso del inicio de sesión',
+    'Confirmar el correo o el teléfono después del registro',
+  ],
+  whenNotToUse: [
+    { when: 'Solo el campo del código, en un formulario tuyo', use: ['input-otp'] },
+    { when: 'Entrar con correo y contraseña', use: ['login-01'] },
+  ],
+  keywords: ['verificación', 'código', 'otp', '2fa', 'reenviar código', 'doble factor'],
   usage: {
     note: '`verify` sale con el código al completar los dígitos o al pulsar «Verify», una sola vez por código. Tu app lo comprueba y responde con `status` (vale para ese código: al escribir otro, vuelve a «idle»). En la vista previa, una verificación de mentira acepta `246810`.',
     code: [

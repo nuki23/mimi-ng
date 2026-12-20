@@ -27,6 +27,17 @@ import toolbarSource from './examples/tooltip-toolbar.example' with { loader: 't
 export const TOOLTIP_PAGE: DocPage = {
   name: 'Tooltip',
   lead: 'Texto breve que aparece al pasar el puntero o al llegar con el teclado a un elemento, con el atributo `mimiTooltip`.',
+  purpose: 'Aclara un elemento con una frase corta, al pasar el puntero o al enfocarlo',
+  whenToUse: [
+    'El nombre de un botón que solo tiene un ícono, con su atajo',
+    'Un dato extra del que se puede prescindir',
+  ],
+  whenNotToUse: [
+    { when: 'Contenido con enlaces, botones o campos', use: ['popover'] },
+    { when: 'La ayuda que hace falta para llenar un campo', use: ['form-field'] },
+    { when: 'El resultado de una acción', use: ['toast'] },
+  ],
+  keywords: ['ayuda', 'pista', 'hover', 'texto emergente', 'atajo', 'globo'],
   demo: {
     id: 'demo',
     title: '',

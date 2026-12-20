@@ -4,6 +4,16 @@ import type { COMMAND_PAGE } from './command.page';
 /** La página de Command en inglés (1.0-22): solo los textos, con la forma de `command.page.ts`. */
 export const COMMAND_PAGE_EN: Translation<typeof COMMAND_PAGE> = {
   lead: 'A command palette that opens with ⌘K or Ctrl+K, filters as you type and runs your choice with Enter; it also fits inside the page.',
+  purpose: 'Finds and runs any action or page of the app from the keyboard',
+  whenToUse: [
+    'A global search with Ctrl+K or ⌘K',
+    'Many actions spread across the app, for people who use it daily',
+  ],
+  whenNotToUse: [
+    { when: 'Choosing the value of a form field' },
+    { when: 'A few actions on a specific item' },
+  ],
+  keywords: ['command palette', 'ctrl k', 'global search', 'shortcuts', 'launcher'],
   demo: {
     sentence:
       '`mimi-command` is the palette alone, on the page. Escape clears the query; `keywords` match too ("ocultar"); `mimiCommandEmpty` shows without results.',

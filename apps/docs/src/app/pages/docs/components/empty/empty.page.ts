@@ -27,6 +27,16 @@ import variantsSource from './examples/empty-variants.example' with { loader: 't
 export const EMPTY_PAGE: DocPage = {
   name: 'Empty',
   lead: 'Estado vacío para cuando no hay nada que mostrar: un ícono, un título, qué hacer y las acciones para salir de ahí.',
+  purpose: 'Explica por qué no hay nada que mostrar y qué puede hacer la persona',
+  whenToUse: [
+    'Una lista que todavía no tiene elementos',
+    'Una búsqueda sin resultados, una página sin permiso o un error al cargar',
+  ],
+  whenNotToUse: [
+    { when: 'Los datos todavía están cargando', use: ['skeleton'] },
+    { when: 'Un aviso breve que se va solo', use: ['toast'] },
+  ],
+  keywords: ['estado vacío', 'sin datos', 'sin resultados', 'error', 'sin permisos', 'bienvenida'],
   demo: {
     id: 'demo',
     title: '',

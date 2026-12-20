@@ -4,6 +4,17 @@ import type { SORTABLE_LIST_PAGE } from './sortable-list.page';
 /** La página de Sortable List en inglés (1.0-22): solo los textos, con la forma de `sortable-list.page.ts`. */
 export const SORTABLE_LIST_PAGE_EN: Translation<typeof SORTABLE_LIST_PAGE> = {
   lead: 'List you reorder by dragging its handle, with a finger or the keyboard, that announces where each item ended up.',
+  purpose: 'Lets people put items in the order they want, or move them between lists',
+  whenToUse: [
+    'Priorities, the order of a menu or of a playlist',
+    'Items that move from one list to another',
+  ],
+  whenNotToUse: [
+    { when: 'Sorting records by a column' },
+    { when: 'A board with columns, already built' },
+    { when: 'Items with levels' },
+  ],
+  keywords: ['drag', 'reorder', 'drag and drop', 'priority', 'order', 'move'],
   demo: {
     sentence:
       'Drag from ⋮⋮, or focus the handle and use Space and ↑ ↓: the new order is written to `[(items)]`.',

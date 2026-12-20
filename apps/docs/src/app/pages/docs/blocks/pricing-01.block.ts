@@ -13,6 +13,17 @@ export const PRICING_01_BLOCK: BlockPage = {
   kind: 'section',
   description:
     'Tres planes con un interruptor mensual/anual; el destacado con la insignia «Most popular» y un borde de color. Los planes son datos y los precios se escriben con Intl.',
+  purpose: 'Compara tres planes con su precio, por mes o por año, para elegir uno',
+  whenToUse: [
+    'La página de precios de un producto por suscripción',
+    'Una sección de planes dentro de tu página de inicio',
+  ],
+  whenNotToUse: [
+    { when: 'Elegir un plan dentro de un formulario', use: ['radio-group'] },
+    { when: 'Comparar muchas características fila por fila', use: ['table'] },
+    { when: 'Mostrar el plan actual en los ajustes', use: ['settings-01'] },
+  ],
+  keywords: ['precios', 'planes', 'suscripción', 'tarifas', 'mensual', 'anual'],
   usage: {
     note: 'Dale tus planes con `plans` (sin ellos, los tres del ejemplo), la moneda con `currency` y el idioma de los números con `locale` (por defecto, el `LOCALE_ID` de tu app). El borde del destacado es estático; el que gira (Border Beam) llegará con Mimi Effects.',
     code: [

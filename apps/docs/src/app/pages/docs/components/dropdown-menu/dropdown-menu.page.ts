@@ -31,6 +31,17 @@ import { DropdownMenuPhoneExample } from './examples/dropdown-menu-phone.example
 export const DROPDOWN_MENU_PAGE: DocPage = {
   name: 'Dropdown Menu',
   lead: 'Lista de acciones que se abre desde un botón y se maneja entera con el teclado, con íconos, atajos y submenús.',
+  purpose: 'Guarda varias acciones detrás de un botón, para no llenar la pantalla de botones',
+  whenToUse: [
+    'Las acciones de una fila o de una tarjeta, en un botón «…»',
+    'El menú de la cuenta, con submenús o atajos',
+  ],
+  whenNotToUse: [
+    { when: 'Elegir el valor de un campo', use: ['select'] },
+    { when: 'Contenido propio o un formulario pequeño', use: ['popover'] },
+    { when: 'Tantas acciones que conviene buscarlas', use: ['command'] },
+  ],
+  keywords: ['menú', 'acciones', 'tres puntos', 'más opciones', 'submenú', 'menú de usuario'],
   demo: {
     id: 'demo',
     title: '',

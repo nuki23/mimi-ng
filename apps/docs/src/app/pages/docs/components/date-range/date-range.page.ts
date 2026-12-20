@@ -18,6 +18,16 @@ import { DateRangePhoneExample } from './examples/date-range-phone.example';
 export const DATE_RANGE_PAGE: DocPage = {
   name: 'Date Range',
   lead: 'Campo para elegir un periodo entre dos fechas en un calendario, con atajos opcionales y la cuenta de días.',
+  purpose: 'Elige un periodo entre dos fechas, en un calendario o con un atajo',
+  whenToUse: [
+    'Filtrar un informe por fechas, con atajos como «Últimos 7 días»',
+    'Reservas o vacaciones, con entrada y salida',
+  ],
+  whenNotToUse: [
+    { when: 'Un solo día', use: ['date-picker'] },
+    { when: 'Un rango de números, como un precio', use: ['slider'] },
+  ],
+  keywords: ['periodo', 'rango de fechas', 'desde hasta', 'reserva', 'últimos días', 'informe'],
   demo: {
     id: 'demo',
     title: '',

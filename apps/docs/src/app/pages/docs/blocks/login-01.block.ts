@@ -12,6 +12,17 @@ export const LOGIN_01_BLOCK: BlockPage = {
   kind: 'page',
   description:
     'Inicio de sesión centrado: correo, contraseña con mostrar u ocultar, «recordarme» y botones de Google y GitHub. Listo para enchufar a tu autenticación con una salida.',
+  purpose: 'Da la pantalla para entrar con correo y contraseña, o con otra cuenta',
+  whenToUse: [
+    'El acceso de una aplicación, en una tarjeta centrada',
+    'Una pantalla sobria, sin imagen de marca',
+  ],
+  whenNotToUse: [
+    { when: 'Un acceso con imagen y testimonio al lado', use: ['login-02'] },
+    { when: 'Crear una cuenta nueva', use: ['signup-01'] },
+    { when: 'Solo el campo de la contraseña', use: ['password'] },
+  ],
+  keywords: ['inicio de sesión', 'login', 'acceso', 'entrar', 'google', 'github'],
   usage: {
     note: 'Es tu página: pega la línea en tus rutas y conecta el envío con tu autenticación en `login.ts` (o úsala dentro de otra página, con sus entradas y salidas). Los textos están en inglés y en la plantilla (`login.html`): cámbialos ahí. El formulario usa Signal Forms; los mensajes de error salen de `provideMimiErrorMessages`.',
     code: [

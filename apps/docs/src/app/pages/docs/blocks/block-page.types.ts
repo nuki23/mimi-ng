@@ -1,4 +1,5 @@
 import type { CodeLang } from '../../../code/highlighter.service';
+import type { PieceGuide } from '../../../doc-page/piece-guide';
 import type { BlockState } from './block-frame';
 
 /**
@@ -7,7 +8,7 @@ import type { BlockState } from './block-frame';
  * En los textos (`usage.note`, `accessibility`), lo que va entre comillas invertidas se pinta
  * como código, como en `DocPage`.
  */
-export interface BlockPage {
+export interface BlockPage extends PieceGuide {
   /** El id del Block en el registro de la CLI (`login-01`). El título es su nombre del menú (D-4). */
   name: string;
   /** `page`: la CLI genera una página del usuario (B.11); `section`: lo copia tal cual. */

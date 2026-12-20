@@ -30,6 +30,18 @@ import withIconSource from './examples/button-with-icon.example' with { loader: 
 export const BUTTON_PAGE: DocPage = {
   name: 'Button',
   lead: 'Botón para las acciones y los enlaces de una página, en cinco variantes, seis tonos y tres tamaños.',
+  purpose: 'Ejecuta una acción o lleva a otra página con un clic, un toque o el teclado',
+  whenToUse: [
+    'Enviar un formulario, guardar, crear o eliminar',
+    'Un enlace que debe verse como botón',
+    'Una acción que tarda, con `loading` en el mismo botón',
+  ],
+  whenNotToUse: [
+    { when: 'Elegir entre varios botones y recordar cuál está activo', use: ['toggle-group'] },
+    { when: 'Muchas acciones en poco espacio', use: ['dropdown-menu'] },
+    { when: 'Activar o desactivar un ajuste', use: ['switch'] },
+  ],
+  keywords: ['botón', 'acción', 'enviar', 'guardar', 'enlace', 'cta'],
   demo: {
     id: 'demo',
     title: '',

@@ -4,6 +4,16 @@ import type { EMPTY_PAGE } from './empty.page';
 /** La página de Empty en inglés: solo los textos, con la forma de `empty.page.ts`. */
 export const EMPTY_PAGE_EN: Translation<typeof EMPTY_PAGE> = {
   lead: 'Empty state for when there is nothing to show: an icon, a title, what to do and the actions to move on.',
+  purpose: 'Explains why there is nothing to show and what people can do about it',
+  whenToUse: [
+    'A list that has no items yet',
+    'A search without results, a page without permission or a loading error',
+  ],
+  whenNotToUse: [
+    { when: 'The data is still loading' },
+    { when: 'A brief message that goes away on its own' },
+  ],
+  keywords: ['empty state', 'no data', 'no results', 'error', 'no permission', 'welcome'],
   demo: {
     sentence: 'A project list that is still empty, with the main action and a secondary one.',
   },
