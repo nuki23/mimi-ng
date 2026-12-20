@@ -6,7 +6,7 @@
 
 **Objetivo:** que un asistente de IA use Mimi sin adivinar y compruebe su propio trabajo. **Quien no usa IA no recibe nada de esto en su proyecto.**
 
-**Lo que ya existe:** `llms.txt`, `llms-full.txt` y el `.md` de cada página (1.0-18 y 1.0-22) y la página Para IA (1.0-25), que muestra lo demás con «Pronto». Al hacer cada tarea, se cambia ahí su etiqueta (`status` de la sección y el ítem del menú) y en la portada.
+**Lo que ya existe:** `llms.txt`, `llms-full.txt` y el `.md` de cada página (1.0-18 y 1.0-22), la página Para IA (1.0-25), que muestra lo demás con «Pronto», y el manifiesto (IA.1). Al hacer cada tarea, se cambia ahí su etiqueta (`status` de la sección y el ítem del menú) y en la portada.
 
 **Reglas del grupo**
 
@@ -17,11 +17,11 @@
 
 ## Orden
 
-- [ ] **IA.1** El manifiesto: para qué sirve cada pieza
+- [x] **IA.1** El manifiesto: para qué sirve cada pieza (hecha el 20/12/2026 en `auto/ia1-2026-12-20`; informe en `docs/auto/ia1-2026-12-20.md`)
   - v0.9.x · M · Depende de: 1.0-18 · Bloquea: IA.2, IA.3
   - En la configuración de cada página (`DocPage` y `BlockPage`), cuatro campos: **para qué**, **cuándo usarlo**, **cuándo NO** y **palabras clave**. De ahí sale un `mimi.json` que leen la IA y las tareas siguientes.
   - Los campos se escriben una sola vez, en la configuración: `llms.txt`, el `.md` y el manifiesto salen de ahí.
-  - **Dónde vive (decidido por el usuario el 19/12/2026):** se publica en el sitio y viaja dentro del paquete de la CLI. **No se copia al proyecto del usuario**, que ya tiene un `mimi.json` distinto: la configuración que escribe `init`.
+  - **Dónde vive (decidido por el usuario el 19/12/2026):** se publica en el sitio y viaja dentro del paquete de la CLI. **No se copia al proyecto del usuario**, que ya tiene un `mimi.json` distinto: la configuración que escribe `init`. En el paquete se llama `catalog.es.json` y `catalog.en.json` (spec 5, «El manifiesto para IA»).
   - Criterios de hecho: los cuatro campos en todos los componentes y Blocks, en español y en inglés, con una prueba que falle si falta alguno; el manifiesto se genera al compilar, está en el sitio y en el paquete de la CLI, y ni `ng add` ni `ng g mimi` lo copian al proyecto; los «cuándo NO» nombran la pieza que sí conviene.
 - [ ] **IA.2** Los avisos en desarrollo (1.0-19) y `mimi:check`
   - v0.9.x · L · Depende de: IA.1 y 1.0-17 (la pide la 1.0-19, [`version-1.0.md`](version-1.0.md)) · Bloquea: IA.3, IA.4

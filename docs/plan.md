@@ -201,7 +201,7 @@ Detalle: [docs/plan/grupo-5.md](plan/grupo-5.md). Decidido por el usuario el 23/
 
 Detalle: [docs/plan/mimi-ia.md](plan/mimi-ia.md) (D15, decidido por el usuario el 14/12/2026: este orden y cinco comandos, `/mimi:use`, `/mimi:component`, `/mimi:page`, `/mimi:theme` y `/mimi:review`). Todo es opcional y sin rupturas. La idea original, en [docs/plan/ideas-ia.md](plan/ideas-ia.md).
 
-- [ ] IA.1 Manifiesto `mimi.json`: para qué, cuándo usarlo, cuándo NO y palabras clave, en `DocPage` y `BlockPage` · v0.9.x · M · depende: 1.0-18 · [docs/plan/mimi-ia.md](plan/mimi-ia.md)
+- [x] IA.1 Manifiesto `mimi.json`: para qué, cuándo usarlo, cuándo NO y palabras clave, en `DocPage` y `BlockPage` (hecha el 20/12/2026 en `auto/ia1-2026-12-20`) · v0.9.x · M · depende: 1.0-18 · [docs/plan/mimi-ia.md](plan/mimi-ia.md)
 - [ ] IA.2 Avisos en desarrollo (1.0-19) y `mimi:check` · v0.9.x · L · depende: IA.1, 1.0-17 · [docs/plan/mimi-ia.md](plan/mimi-ia.md)
 - [ ] IA.3 Servidor MCP dentro de `@mimi-ng/cli` (dependencia `@modelcontextprotocol/sdk`, aprobada por el usuario el 14/12/2026) · v0.9.x · L · depende: IA.1, IA.2 · [docs/plan/mimi-ia.md](plan/mimi-ia.md)
 - [ ] IA.4 `ng g mimi-ai`, con `--remove` (el nombre, decidido por el usuario el 19/12/2026) · v0.9.x · L · depende: IA.2, IA.3 · [docs/plan/mimi-ia.md](plan/mimi-ia.md)
