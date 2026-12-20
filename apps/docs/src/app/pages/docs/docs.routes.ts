@@ -77,6 +77,11 @@ export const DOCS_ROUTES: Routes = [
     loadComponent: () => import('./guides/migration-page').then((m) => m.MigrationPage),
   },
   {
+    path: 'ai',
+    title: guideTitle('Para IA'),
+    loadComponent: () => import('./guides/ai-page').then((m) => m.AiPage),
+  },
+  {
     path: 'components/button',
     title: 'Button · Mimi',
     loadComponent: () => import('./components/button/button-page').then((m) => m.ButtonPage),

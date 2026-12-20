@@ -15,10 +15,10 @@ export const COMPONENTS_STYLES_WAIT_MS = new InjectionToken<number>('COMPONENTS_
 });
 
 /**
- * Páginas que necesitan la hoja: las de componentes, «Estados» (todos los controles juntos) y
- * «Formularios» (ejemplos vivos con Combobox, Radio Group…).
+ * Páginas que necesitan la hoja: las de componentes, «Estados» (todos los controles juntos),
+ * «Formularios» (ejemplos vivos con Combobox, Radio Group…) y «Para IA» (sus piezas).
  */
-const COMPONENTS_PREFIXES = ['/docs/components', '/docs/states', '/docs/forms'];
+const COMPONENTS_PREFIXES = ['/docs/components', '/docs/states', '/docs/forms', '/docs/ai'];
 
 /** Las hojas pedidas que todavía no llegan. */
 const pending = new WeakMap<HTMLLinkElement, Promise<boolean>>();

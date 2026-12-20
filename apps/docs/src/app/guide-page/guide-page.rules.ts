@@ -30,6 +30,8 @@ export function blockTexts(block: GuideBlock): string[] {
       return block.links.flatMap((l) => (l.path ? [`[${l.label}](${l.path})`] : [l.label]));
     case 'example':
       return [block.label];
+    case 'live':
+      return (block.markdown ?? []).flatMap(blockTexts);
     default:
       return [];
   }

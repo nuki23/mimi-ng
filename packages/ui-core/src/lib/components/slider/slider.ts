@@ -146,13 +146,14 @@ const FILL = {
         (blur)="onThumbBlur()"
       >
         @if (thumb.bubble) {
+          <!-- En alto contraste, con borde: si no, el valor parece parte de la etiqueta que tapa. -->
           <span
             aria-hidden="true"
             data-slot="bubble"
-            class="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-[7px] bg-tooltip px-2 py-1 text-xs font-semibold whitespace-nowrap text-tooltip-foreground tabular-nums"
+            class="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-[7px] bg-tooltip px-2 py-1 text-xs font-semibold whitespace-nowrap text-tooltip-foreground tabular-nums forced-colors:border-[length:var(--mimi-border-width,1px)]"
             >{{ thumb.text
             }}<span
-              class="absolute -bottom-[3px] left-1/2 -ml-[3.5px] size-[7px] rotate-45 bg-tooltip"
+              class="absolute -bottom-[3px] left-1/2 -ml-[3.5px] size-[7px] rotate-45 bg-tooltip forced-colors:-bottom-[4px] forced-colors:border-r-[length:var(--mimi-border-width,1px)] forced-colors:border-b-[length:var(--mimi-border-width,1px)]"
             ></span
           ></span>
         }

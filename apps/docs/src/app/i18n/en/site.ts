@@ -156,7 +156,7 @@ export const SITE_TEXT_EN: SiteText = {
     resources: 'Resources',
     links: { source: 'Source code', changelog: 'Changes (CHANGELOG)' },
   },
-  nav: { docs: 'Documentation', soon: 'Soon' },
+  nav: { docs: 'Documentation', soon: 'Soon', available: 'Available' },
   markdown: {
     base: 'https://ng.mimiworks.dev/en',
     more: 'On the site',

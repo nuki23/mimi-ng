@@ -76,9 +76,12 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
     title: 'Para IA',
     kind: 'ai',
     items: [
-      soon('llms.txt', '/docs/ai/llms-txt'),
-      soon('AGENTS.md', '/docs/ai/agents-md'),
+      // La página los explica a todos (1.0-25); lo que lleva «Pronto» tendrá la suya si la necesita.
+      ready('Para IA', '/docs/ai'),
+      soon('ng g mimi-ai', '/docs/ai/install'),
       soon('Comandos /mimi', '/docs/ai/commands'),
+      soon('mimi:check', '/docs/ai/check'),
+      soon('MCP', '/docs/ai/mcp'),
     ],
   },
   // Los componentes por categoría, como en el diseño. Calendar, Menu y Chip no tienen página propia.

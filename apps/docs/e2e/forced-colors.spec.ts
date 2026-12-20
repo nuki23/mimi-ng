@@ -58,6 +58,23 @@ test('Slider: se ven la pista y la parte llena (M.54)', async ({ page }) => {
   expect(await marked(slider.locator('[data-slot="thumb"]').first())).toBe(true);
 });
 
+test('Slider: la burbuja se separa de la etiqueta que tiene detrás (M.57)', async ({ page }) => {
+  await openDoc(page, '/docs/components/slider');
+  const bubble = page.locator('[data-slot="example"] [data-slot="bubble"]').first();
+  await expect(bubble).toBeVisible();
+  expect(await marked(bubble)).toBe(true);
+  // La flecha, solo los dos lados de la punta: los otros dos cortarían la burbuja.
+  const arrow = await bubble.locator('span').evaluate((el) => {
+    const s = getComputedStyle(el);
+    return [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth].map(
+      (width) => parseFloat(width) > 0,
+    );
+  });
+  expect(arrow).toEqual([false, true, true, false]);
+  // Opaca: la etiqueta no se lee a través de ella.
+  expect(await bubble.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toMatch(/^rgba/);
+});
+
 test('Progress: se ven la barra y lo que lleva, también sin valor (M.54)', async ({ page }) => {
   await openDoc(page, '/docs/components/progress');
   const bars = page.locator('[data-slot="example"] mimi-progress[data-shape="bar"]');

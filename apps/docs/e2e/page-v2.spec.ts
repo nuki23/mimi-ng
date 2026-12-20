@@ -96,8 +96,8 @@ test('«En esta página» tiene niveles y «Recursos»; el menú marca la págin
   const menu = page.getByRole('navigation', { name: 'Documentación' });
   await expect(menu.locator('a[aria-current="page"]')).toHaveText('Button');
   // Lo que llega después («Pronto») no es un enlace.
-  await expect(menu.getByText('llms.txt')).toBeVisible();
-  await expect(menu.getByRole('link', { name: /llms\.txt/ })).toHaveCount(0);
+  await expect(menu.getByText('mimi:check')).toBeVisible();
+  await expect(menu.getByRole('link', { name: /mimi:check/ })).toHaveCount(0);
 });
 
 test('teléfono: «Componentes · Button» abre la lista, navega y marca la página', async ({

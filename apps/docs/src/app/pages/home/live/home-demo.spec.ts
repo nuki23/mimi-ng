@@ -1,0 +1,204 @@
+import { TestBed } from '@angular/core/testing';
+import { COMPONENTS_STYLES_WAIT_MS } from '../../../core/components-styles';
+import { SITE_LOCALE, type SiteLocale } from '../../../i18n/locale';
+import { DEMO_TEXT, DEMO_VIEWS } from './demo-text';
+import { DEMO_COMPONENTS, HomeDemo } from './home-demo';
+
+const text = (node: Element | null | undefined) =>
+  node?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+
+describe('HomeDemo', () => {
+  async function setup(locale: SiteLocale = 'es') {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: COMPONENTS_STYLES_WAIT_MS, useValue: 0 },
+        { provide: SITE_LOCALE, useValue: locale },
+      ],
+    });
+    const fixture = TestBed.createComponent(HomeDemo);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const tabs = () =>
+      Array.from(
+        el
+          .querySelector('[role="tablist"]')!
+          .querySelectorAll<HTMLButtonElement>(':scope > [role="tab"]'),
+      );
+    return {
+      fixture,
+      el,
+      tabs,
+      selected: () => text(tabs().find((t) => t.getAttribute('aria-selected') === 'true')),
+      bar: () => el.querySelector('[data-slot="demo-progress"]'),
+      toggle: () => el.querySelector<HTMLButtonElement>('[data-slot="demo-toggle"]')!,
+      button: (label: string) =>
+        Array.from(el.querySelectorAll<HTMLButtonElement>('button')).find(
+          (b) => text(b) === label,
+        )!,
+      open: async (view: number) => {
+        tabs()[view].click();
+        await fixture.whenStable();
+      },
+    };
+  }
+
+  afterEach(() => {
+    document.querySelectorAll('app-home-demo, [ng-version]').forEach((node) => node.remove());
+  });
+
+  it('cinco vistas con nombre, en pestañas', async () => {
+    const { el, tabs, selected } = await setup();
+    expect(tabs().map(text)).toEqual(['Panel', 'Proyecto', 'Calendario', 'Equipo', 'Ajustes']);
+    expect(el.querySelector('[role="tablist"]')!.getAttribute('aria-label')).toBe(
+      'Vistas del ejemplo',
+    );
+    expect(selected()).toBe('Panel');
+  });
+
+  it('al terminar la barra pasa a la siguiente, y de la última a la primera', async () => {
+    const { fixture, selected, bar } = await setup();
+    for (const next of ['Proyecto', 'Calendario', 'Equipo', 'Ajustes', 'Panel']) {
+      bar()!.dispatchEvent(new Event('animationend'));
+      await fixture.whenStable();
+      expect(selected()).toBe(next);
+    }
+  });
+
+  it('«Pausar» detiene la barra y «Reanudar» la sigue', async () => {
+    const { fixture, bar, toggle } = await setup();
+    expect(toggle().getAttribute('aria-label')).toBe('Pausar el cambio de vista');
+    expect(bar()!.hasAttribute('data-paused')).toBe(false);
+    toggle().click();
+    await fixture.whenStable();
+    expect(toggle().getAttribute('aria-label')).toBe('Reanudar el cambio de vista');
+    expect(bar()!.hasAttribute('data-paused')).toBe(true);
+    toggle().click();
+    await fixture.whenStable();
+    expect(bar()!.hasAttribute('data-paused')).toBe(false);
+  });
+
+  it('al elegir una vista se queda en ella; «Reanudar» vuelve a moverla', async () => {
+    const { fixture, selected, bar, toggle, open } = await setup();
+    await open(3);
+    expect(selected()).toBe('Equipo');
+    expect(bar()).toBeNull();
+    toggle().click();
+    await fixture.whenStable();
+    expect(bar()).not.toBeNull();
+  });
+
+  it('al usar la demo deja de moverse (puede haber un panel abierto)', async () => {
+    const { fixture, el, bar } = await setup();
+    el.querySelector('app-demo-panel')!.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    await fixture.whenStable();
+    expect(bar()).toBeNull();
+  });
+
+  it('Panel: busca pedidos sin tildes', async () => {
+    const { fixture, el } = await setup();
+    const rows = () => Array.from(el.querySelectorAll('app-demo-panel tbody tr')).map(text);
+    expect(rows().length).toBe(4);
+    const search = el.querySelector<HTMLInputElement>('app-demo-panel input[type="search"]')!;
+    search.value = 'sofia';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(rows()).toEqual([expect.stringContaining('Sofía P.')]);
+  });
+
+  it('Proyecto: agrega una tarea y filtra las urgentes', async () => {
+    const { fixture, el, open, button } = await setup();
+    await open(1);
+    const tasks = () => el.querySelectorAll('app-demo-project li').length;
+    expect(tasks()).toBe(7);
+    button('Nueva tarea').click();
+    await fixture.whenStable();
+    expect(tasks()).toBe(8);
+    button('Solo urgentes').click();
+    await fixture.whenStable();
+    expect(button('Solo urgentes').getAttribute('aria-pressed')).toBe('true');
+    expect(tasks()).toBe(2);
+  });
+
+  it('Calendario: catorce reuniones, cuatro el día 9, y agrega otra', async () => {
+    const { fixture, el, open, button } = await setup();
+    await open(2);
+    const view = el.querySelector('app-demo-calendar')!;
+    expect(view.textContent).toContain('miércoles, 9 de diciembre');
+    expect(view.querySelectorAll('li').length).toBe(4);
+    expect(text(view.querySelector('[mimiBadge]'))).toBe('4 eventos');
+    button('Reunión').click();
+    await fixture.whenStable();
+    expect(view.querySelectorAll('li').length).toBe(5);
+  });
+
+  it('Equipo: selecciona la página, pasa a la siguiente y filtra por rol', async () => {
+    const { fixture, el, open } = await setup();
+    await open(3);
+    const view = el.querySelector('app-demo-team')!;
+    const rows = () => view.querySelectorAll('tbody tr').length;
+    expect(view.textContent).toContain('2 seleccionadas');
+    expect(rows()).toBe(5);
+    view.querySelector<HTMLElement>('thead [role="checkbox"]')!.click();
+    await fixture.whenStable();
+    expect(view.textContent).toContain('5 seleccionadas');
+    view.querySelector<HTMLElement>('mimi-pagination button:last-of-type')!.click();
+    await fixture.whenStable();
+    expect(rows()).toBe(3);
+    Array.from(view.querySelectorAll<HTMLButtonElement>('[role="radio"]'))
+      .find((b) => text(b).startsWith('Desarrollo'))!
+      .click();
+    await fixture.whenStable();
+    expect(rows()).toBe(4);
+  });
+
+  it('Ajustes: «Cancelar» devuelve lo que había', async () => {
+    const { fixture, el, open, button } = await setup();
+    await open(4);
+    const name = el.querySelector<HTMLInputElement>('app-demo-settings input')!;
+    name.value = 'Otra';
+    name.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    button('Cancelar').click();
+    await fixture.whenStable();
+    expect(name.value).toBe('Ana');
+  });
+
+  it('el pie nombra los componentes que usa la demo, ni uno más', async () => {
+    const { el, open } = await setup();
+    const selectors: Record<(typeof DEMO_COMPONENTS)[number], string> = {
+      Card: '[mimiCard]',
+      Badge: '[mimiBadge]',
+      Button: 'button[mimiBtn]',
+      'Toggle Group': 'mimi-toggle-group',
+      'Date Range': 'mimi-date-range-picker',
+      Table: 'table[mimiTable]',
+      Chip: 'mimi-chip',
+      Avatar: 'mimi-avatar',
+      Calendar: 'mimi-calendar',
+      Popover: 'mimi-popover',
+      Checkbox: 'mimi-checkbox',
+      Pagination: 'mimi-pagination',
+      Tabs: 'mimi-tabs',
+      Input: 'input[mimiInput]',
+      Textarea: 'textarea[mimiTextarea]',
+      Select: 'mimi-select',
+      Switch: 'mimi-switch',
+      Slider: 'mimi-slider',
+      // Sale al usar los botones, fuera de la demo.
+      Toast: '[data-slot="live"]',
+    };
+    const seen = new Set<string>();
+    for (let i = 0; i < DEMO_VIEWS.length; i++) {
+      await open(i);
+      for (const name of DEMO_COMPONENTS) if (el.querySelector(selectors[name])) seen.add(name);
+    }
+    expect([...seen].sort()).toEqual([...DEMO_COMPONENTS].sort());
+    expect(el.textContent).toContain('Switch, Slider y Toast.');
+  });
+
+  it('en inglés, la misma demo con sus textos', async () => {
+    const { tabs } = await setup('en');
+    expect(tabs().map(text)).toEqual(DEMO_VIEWS.map((view) => DEMO_TEXT.en.views[view]));
+  });
+});
