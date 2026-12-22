@@ -4,6 +4,16 @@ import type { IMAGE_PREVIEW_PAGE } from './image-preview.page';
 /** La página de Image Preview en inglés: solo los textos, con la forma de `image-preview.page.ts`. */
 export const IMAGE_PREVIEW_PAGE_EN: Translation<typeof IMAGE_PREVIEW_PAGE> = {
   lead: 'A thumbnail gallery that opens a viewer: zoom, rotate, download and move from one image to the next with the keyboard.',
+  purpose: 'Shows thumbnails and opens each image large, to see it up close',
+  whenToUse: [
+    'The photos of a product, a property or an order',
+    'Images worth zooming, rotating or downloading',
+  ],
+  whenNotToUse: [
+    { when: 'The photo of a person next to their name' },
+    { when: 'Choosing images to upload' },
+  ],
+  keywords: ['gallery', 'photos', 'lightbox', 'zoom', 'image viewer', 'thumbnails'],
   demo: {
     sentence: 'Press a thumbnail: the viewer opens on that image, and ← and → move to the others.',
   },

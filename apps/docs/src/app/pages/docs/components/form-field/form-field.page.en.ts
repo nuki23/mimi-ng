@@ -4,6 +4,16 @@ import type { FORM_FIELD_PAGE } from './form-field.page';
 /** La página de Form Field en inglés (1.0-22): solo los textos, con la forma de `form-field.page.ts`. */
 export const FORM_FIELD_PAGE_EN: Translation<typeof FORM_FIELD_PAGE> = {
   lead: 'Container for a form field: it ties together the label, the control and the error message, and shows it without any `@if`.',
+  purpose: 'Ties a control to its label, its help text and its error message',
+  whenToUse: [
+    'Any form field that is validated',
+    'Error messages that look the same across the app',
+  ],
+  whenNotToUse: [
+    { when: 'An option that already has its text next to it and is not validated' },
+    { when: 'Grouping several fields under a title' },
+  ],
+  keywords: ['form', 'label', 'error message', 'validation', 'required field'],
   demo: {
     sentence: 'Type an invalid email or submit with the field empty.',
   },

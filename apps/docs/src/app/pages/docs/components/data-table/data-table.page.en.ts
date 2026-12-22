@@ -4,6 +4,18 @@ import type { DATA_TABLE_PAGE } from './data-table.page';
 /** La página de Data Table en inglés (1.0-22): solo los textos, con la forma de `data-table.page.ts`. */
 export const DATA_TABLE_PAGE_EN: Translation<typeof DATA_TABLE_PAGE> = {
   lead: 'A data table that searches, filters, sorts and paginates your rows: you give the data and columns, it does the rest.',
+  purpose: 'Shows many records and lets people search, filter, sort, page through and select them',
+  whenToUse: [
+    'Customers, orders or invoices that people look up and manage',
+    'Actions on several rows at once',
+    'Data that comes in pages from the server',
+  ],
+  whenNotToUse: [
+    { when: 'A few fixed rows, or a table with your own HTML' },
+    { when: 'Work that moves between columns by status' },
+    { when: 'Records with levels inside other levels' },
+  ],
+  keywords: ['data table', 'datagrid', 'filter', 'sort', 'paginate', 'listing', 'records'],
   demo: {
     sentence:
       'Search, sort with the header, filter the status with the funnel and select rows: the top checkbox selects the page.',

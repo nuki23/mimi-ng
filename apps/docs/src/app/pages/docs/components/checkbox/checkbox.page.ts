@@ -78,6 +78,17 @@ const INPUTS: ApiRow[] = [
 export const CHECKBOX_PAGE: DocPage = {
   name: 'Checkbox',
   lead: 'Casilla para marcar una opción que se confirma después, como aceptar los términos al enviar un formulario.',
+  purpose: 'Marca o desmarca una opción que se confirma después, al enviar',
+  whenToUse: [
+    'Aceptar los términos o «recordarme»',
+    'Varias opciones cortas a la vista, con «seleccionar todo»',
+  ],
+  whenNotToUse: [
+    { when: 'Un ajuste que se aplica al instante', use: ['switch'] },
+    { when: 'Una sola opción entre varias', use: ['radio-group'] },
+    { when: 'Varias opciones de una lista larga', use: ['combobox'] },
+  ],
+  keywords: ['casilla', 'marcar', 'aceptar términos', 'seleccionar todo', 'opción múltiple'],
   demo: {
     id: 'demo',
     title: '',

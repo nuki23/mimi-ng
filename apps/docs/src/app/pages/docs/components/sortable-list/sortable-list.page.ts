@@ -21,6 +21,17 @@ import statesSource from './examples/sortable-list-states.example' with { loader
 export const SORTABLE_LIST_PAGE: DocPage = {
   name: 'Sortable List',
   lead: 'Lista que se reordena arrastrando desde su asa, con el dedo o con el teclado, y que anuncia dónde quedó cada elemento.',
+  purpose: 'Deja a la persona poner los elementos en el orden que quiera, o moverlos entre listas',
+  whenToUse: [
+    'Prioridades, el orden de un menú o de una lista de reproducción',
+    'Elementos que pasan de una lista a otra',
+  ],
+  whenNotToUse: [
+    { when: 'Ordenar registros por una columna', use: ['data-table'] },
+    { when: 'Un tablero con columnas, ya armado', use: ['kanban-01'] },
+    { when: 'Elementos con niveles', use: ['tree'] },
+  ],
+  keywords: ['arrastrar', 'reordenar', 'drag and drop', 'prioridad', 'orden', 'mover'],
   demo: {
     id: 'demo',
     title: '',

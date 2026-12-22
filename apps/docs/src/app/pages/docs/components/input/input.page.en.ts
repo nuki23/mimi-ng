@@ -4,6 +4,18 @@ import type { INPUT_PAGE } from './input.page';
 /** La página de Input en inglés (1.0-22): solo los textos, con la forma de `input.page.ts`. */
 export const INPUT_PAGE_EN: Translation<typeof INPUT_PAGE> = {
   lead: 'Single-line text field on the native `<input>`: it works with any form and turns red only when there is an error.',
+  purpose: 'Takes a short text, on a single line',
+  whenToUse: [
+    'A name, an email, an address or a search',
+    'The native text types: `email`, `url`, `tel` or `search`',
+  ],
+  whenNotToUse: [
+    { when: 'Text with several lines' },
+    { when: 'A password' },
+    { when: 'A number with limits or a currency' },
+    { when: 'A text that must come from a list' },
+  ],
+  keywords: ['text field', 'email', 'name', 'form', 'search', 'textbox'],
   demo: {
     sentence: 'A `<label for>` names the field; the rest is the usual `<input>`.',
   },

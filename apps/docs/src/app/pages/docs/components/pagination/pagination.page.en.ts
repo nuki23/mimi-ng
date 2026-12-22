@@ -4,6 +4,13 @@ import type { PAGINATION_PAGE } from './pagination.page';
 /** La página de Pagination en inglés (1.0-22): solo los textos, con la forma de `pagination.page.ts`. */
 export const PAGINATION_PAGE_EN: Translation<typeof PAGINATION_PAGE> = {
   lead: 'Compact pill for moving between pages: previous, a page you can type, the total, next and the rows per page.',
+  purpose: 'Goes through a long list page by page and changes how many records are shown',
+  whenToUse: ['Search results or a grid of cards', 'A table built with your own HTML'],
+  whenNotToUse: [
+    { when: 'A data table: it already has its own pagination' },
+    { when: 'Moving through the steps of a process' },
+  ],
+  keywords: ['pages', 'next', 'previous', 'results per page', 'paginator'],
   demo: {
     sentence:
       'Change page with the arrows or by typing. Changing the rows per page keeps the first visible row in view.',

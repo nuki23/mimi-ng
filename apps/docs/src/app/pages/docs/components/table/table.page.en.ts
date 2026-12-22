@@ -4,6 +4,16 @@ import type { TABLE_PAGE } from './table.page';
 /** La página de Table en inglés (1.0-22): solo los textos, con la forma de `table.page.ts`. */
 export const TABLE_PAGE_EN: Translation<typeof TABLE_PAGE> = {
   lead: 'Your `<table>` with `@for` and `@if`, styled by Mimi, plus a headless state to sort, search, paginate, select and expand rows.',
+  purpose: 'Gives a table you write the Mimi look, with full control of the HTML',
+  whenToUse: [
+    'A few rows: a summary, an invoice or a comparison',
+    'A table with its own structure that needs only part of the logic',
+  ],
+  whenNotToUse: [
+    { when: 'Search, filters and pagination already built' },
+    { when: 'A complete management screen' },
+  ],
+  keywords: ['table', 'rows', 'columns', 'html', 'comparison', 'invoice'],
   demo: {
     sentence:
       'Sort with the headers; each invoice’s status is an `@if` and the total, one more row.',

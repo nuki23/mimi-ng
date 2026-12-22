@@ -15,6 +15,17 @@ import viewSource from './examples/loading-view.example' with { loader: 'text' }
 export const LOADING_PAGE: DocPage = {
   name: 'Loading',
   lead: 'Una capa de carga para toda la vista o para un contenedor: lo de debajo no se puede pulsar ni enfocar, y se anuncia.',
+  purpose: 'Tapa una zona o toda la vista mientras termina algo, para que nadie la use a medias',
+  whenToUse: [
+    'Actualizar una tarjeta o un formulario que ya se ve',
+    'Una operación que no admite otra acción mientras tanto, como un pago',
+  ],
+  whenNotToUse: [
+    { when: 'La primera carga, cuando se conoce la forma del contenido', use: ['skeleton'] },
+    { when: 'Una tarea larga con un avance que se puede medir', use: ['progress'] },
+    { when: 'Solo espera el botón que se pulsó', use: ['button'] },
+  ],
+  keywords: ['cargando', 'spinner', 'bloquear', 'capa de carga', 'overlay', 'espera'],
   demo: {
     id: 'demo',
     title: '',

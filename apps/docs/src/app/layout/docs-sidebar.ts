@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { type IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
 import type { DocsNavSection } from './docs-nav';
 import { injectShellText } from './shell-text';
 
@@ -17,6 +17,13 @@ import { injectShellText } from './shell-text';
 export class DocsSidebar {
   readonly sections = input.required<DocsNavSection[]>();
   protected readonly t = injectShellText();
+  /** La actual es una sola: `/docs/ai/manifest` no marca también `/docs/ai`. */
+  protected readonly samePage: IsActiveMatchOptions = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    matrixParams: 'ignored',
+    fragment: 'ignored',
+  };
   /** Prefijo de los id de los títulos: el menú está a la vez en escritorio y en el panel móvil. */
   protected readonly uid = `docs-nav-${nextId++}`;
 }

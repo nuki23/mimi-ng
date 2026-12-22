@@ -4,6 +4,18 @@ import type { DIALOG_PAGE } from './dialog.page';
 /** La página de Dialog en inglés (1.0-22): solo los textos, con la forma de `dialog.page.ts`. */
 export const DIALOG_PAGE_EN: Translation<typeof DIALOG_PAGE> = {
   lead: 'A modal window to edit something or ask for a decision without leaving the page, in your template or opening your component.',
+  purpose: 'Opens a window on top of the page for a short task, and blocks the rest',
+  whenToUse: [
+    'Creating or editing something with a few fields, without leaving the page',
+    'A decision that needs context or your own content',
+  ],
+  whenNotToUse: [
+    { when: 'A simple yes or no' },
+    { when: 'A long form or a detail view, at one side of the screen' },
+    { when: 'Something brief next to a button, without blocking the page' },
+    { when: 'A message that needs no answer' },
+  ],
+  keywords: ['modal', 'window', 'dialog', 'overlay', 'popup', 'edit'],
   demo: {
     sentence:
       'The service opens `AskNameDialog` with the name input; on save, the page gets the new one.',

@@ -26,6 +26,18 @@ const withMenu = (name: string, code: unknown) => [
 export const SIDEBAR_PAGE: DocPage = {
   name: 'Sidebar',
   lead: 'El menú lateral de una aplicación: grupos con título, insignias y el ítem actual; se pliega a íconos y en el teléfono es una hoja.',
+  purpose: 'Lleva a las secciones principales de una aplicación desde un menú siempre a mano',
+  whenToUse: [
+    'Un panel o una herramienta con varias secciones',
+    'Navegación que se pliega a íconos y, en el teléfono, se abre como hoja',
+  ],
+  whenNotToUse: [
+    { when: 'Pocas secciones dentro de una misma página', use: ['tabs'] },
+    { when: 'Un panel que se abre para editar o filtrar', use: ['sheet'] },
+    { when: 'Carpetas y archivos con niveles', use: ['tree'] },
+    { when: 'La pantalla de inicio completa, con menú y métricas', use: ['dashboard-01'] },
+  ],
+  keywords: ['menú lateral', 'navegación', 'barra lateral', 'panel de administración', 'layout'],
   demo: {
     id: 'demo',
     title: '',

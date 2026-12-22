@@ -18,7 +18,7 @@ export const AI_EN: Translation<GuidePage> = {
     { label: 'The steps of your assistant', markdown: live.flow },
     { label: 'The two levels', markdown: live.levels },
     {
-      text: 'Today you can already use `llms.txt`, the Markdown of every page and “Copy as Markdown”, in Spanish and in English. What says “Soon” does not exist yet: here you see what it will be like. All of it is optional.',
+      text: 'Today you can already use `llms.txt`, `mimi.json`, the Markdown of every page and “Copy as Markdown”, in Spanish and in English. What says “Soon” does not exist yet: here you see what it will be like. All of it is optional.',
     },
   ],
   sections: [
@@ -31,6 +31,17 @@ export const AI_EN: Translation<GuidePage> = {
         { label: 'The files and the text for your assistant', markdown: live.files },
         {
           text: 'Do I have to say it every time? Today, yes: in every new conversation. Once `ng g mimi-ai` exists, no longer.',
+        },
+      ],
+    },
+    {
+      title: 'mimi.json',
+      blocks: [
+        {
+          text: 'The manifest: every component and every Block, as data. It says what each one is for, when to use it and when not to, and which one fits in that case. It also has its inputs, a minimal example and its accessibility.',
+        },
+        {
+          text: 'It is on this site, in Spanish and in English, and inside the CLI package. It is not copied to your project. Where it is and what it has: [mimi.json](/docs/ai/manifest).',
         },
       ],
     },
@@ -77,7 +88,7 @@ export const AI_EN: Translation<GuidePage> = {
       title: 'And if you do not use AI',
       blocks: [
         {
-          text: 'Mimi works in full without any of this. No AI file reaches your app or what the CLI copies: `llms.txt` lives on this site, and the rest will only be added if you run `ng g mimi-ai`.',
+          text: 'Mimi works in full without any of this. No AI file reaches your app or what the CLI copies: `llms.txt` lives on this site, so does `mimi.json` (and inside the CLI package), and the rest will only be added if you run `ng g mimi-ai`.',
         },
       ],
     },

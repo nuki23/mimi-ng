@@ -4,6 +4,17 @@ import type { CHECKBOX_PAGE } from './checkbox.page';
 /** La página de Checkbox en inglés (1.0-22): solo los textos, con la forma de `checkbox.page.ts`. */
 export const CHECKBOX_PAGE_EN: Translation<typeof CHECKBOX_PAGE> = {
   lead: 'A checkbox for an option confirmed later, like accepting the terms when submitting a form.',
+  purpose: 'Checks or unchecks an option that is confirmed later, on submit',
+  whenToUse: [
+    'Accepting the terms or “remember me”',
+    'Several short options in view, with “select all”',
+  ],
+  whenNotToUse: [
+    { when: 'A setting that applies right away' },
+    { when: 'A single option among several' },
+    { when: 'Several options from a long list' },
+  ],
+  keywords: ['checkbox', 'check', 'accept terms', 'select all', 'multiple choice'],
   demo: {
     sentence: 'Two checkboxes with `[(checked)]`. Check the terms to enable the button.',
   },

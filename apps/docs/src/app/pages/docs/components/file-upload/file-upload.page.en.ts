@@ -4,6 +4,16 @@ import type { FILE_UPLOAD_PAGE } from './file-upload.page';
 /** La página de File Upload en inglés (1.0-22): solo los textos, con la forma de `file-upload.page.ts`. */
 export const FILE_UPLOAD_PAGE_EN: Translation<typeof FILE_UPLOAD_PAGE> = {
   lead: 'Zone for picking files with a click, the keyboard or by dragging, with validation and a list showing the progress your app reports.',
+  purpose: 'Takes files, validates them and lists how the upload your app does is going',
+  whenToUse: [
+    'Attaching documents or images to a form',
+    'Limits on the type, size or number of files',
+  ],
+  whenNotToUse: [
+    { when: 'Viewing or zooming images that are already uploaded' },
+    { when: 'The progress of a task that is not about files' },
+  ],
+  keywords: ['upload files', 'attach', 'drag and drop', 'dropzone', 'documents'],
   demo: {
     sentence:
       'With `accept` and `maxSize`, files that fail reach `(rejected)` with their reason. Drop or pick several files.',

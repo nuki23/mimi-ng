@@ -15,6 +15,13 @@ import statesSource from './examples/textarea-states.example' with { loader: 'te
 export const TEXTAREA_PAGE: DocPage = {
   name: 'Textarea',
   lead: 'Campo de texto de varias líneas sobre el `<textarea>` nativo: funciona con cualquier formulario y se pone en rojo solo con error.',
+  purpose: 'Recibe un texto largo, de varias líneas',
+  whenToUse: ['Un comentario, una descripción o un mensaje', 'Notas sin formato'],
+  whenNotToUse: [
+    { when: 'Un dato de una sola línea', use: ['input'] },
+    { when: 'Varios valores separados por comas', use: ['tags-input'] },
+  ],
+  keywords: ['área de texto', 'comentario', 'descripción', 'mensaje', 'varias líneas', 'notas'],
   demo: {
     id: 'demo',
     title: '',

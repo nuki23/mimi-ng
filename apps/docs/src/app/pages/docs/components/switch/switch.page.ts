@@ -74,6 +74,16 @@ const INPUTS: ApiRow[] = [
 export const SWITCH_PAGE: DocPage = {
   name: 'Switch',
   lead: 'Interruptor de sí o no que aplica un ajuste al instante, con su texto como etiqueta y tres tamaños.',
+  purpose: 'Activa o desactiva un ajuste, con efecto inmediato',
+  whenToUse: [
+    'Notificaciones, modo oscuro u otra preferencia de sí o no',
+    'Cambios que no esperan a un botón de guardar',
+  ],
+  whenNotToUse: [
+    { when: 'Una opción que se confirma al enviar', use: ['checkbox'] },
+    { when: 'Dos opciones con nombre propio, como «Mes» y «Año»', use: ['toggle-group'] },
+  ],
+  keywords: ['interruptor', 'activar', 'encender', 'preferencia', 'sí o no', 'toggle'],
   demo: {
     id: 'demo',
     title: '',

@@ -28,6 +28,16 @@ const clientsFile = { name: 'clients.ts', code: clientsSource as string };
 export const PAGINATION_PAGE: DocPage = {
   name: 'Pagination',
   lead: 'Píldora compacta para moverse entre páginas: anterior, la página que se puede escribir, el total, siguiente y los registros por página.',
+  purpose: 'Recorre una lista larga por páginas y cambia cuántos registros se ven',
+  whenToUse: [
+    'Resultados de búsqueda o una cuadrícula de tarjetas',
+    'Una tabla hecha con tu propio HTML',
+  ],
+  whenNotToUse: [
+    { when: 'Una tabla de datos: ya trae su paginación', use: ['data-table'] },
+    { when: 'Avanzar por los pasos de un proceso', use: ['stepper'] },
+  ],
+  keywords: ['páginas', 'siguiente', 'anterior', 'resultados por página', 'paginador'],
   demo: {
     id: 'demo',
     title: '',

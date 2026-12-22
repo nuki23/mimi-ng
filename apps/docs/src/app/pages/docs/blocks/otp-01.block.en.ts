@@ -5,6 +5,16 @@ import type { OTP_01_BLOCK } from './otp-01.block';
 export const OTP_01_BLOCK_EN: Translation<typeof OTP_01_BLOCK> = {
   description:
     'Verification with a 6-digit code (Input OTP), with resend and a countdown. It fits after sign-up or sign-in.',
+  purpose: 'Gives the screen to confirm a 6-digit code, with resend and a countdown',
+  whenToUse: [
+    'The second step of signing in',
+    'Confirming the email or the phone after signing up',
+  ],
+  whenNotToUse: [
+    { when: 'Just the code field, in a form of yours' },
+    { when: 'Signing in with email and password' },
+  ],
+  keywords: ['verification', 'code', 'otp', '2fa', 'resend code', 'two-factor'],
   usage: {
     note: '`verify` emits the code when the digits are complete or on "Verify", once per code. Your app checks it and replies with `status` (it applies to that code: typing another one goes back to "idle"). In the preview, a fake check accepts `246810`.',
   },

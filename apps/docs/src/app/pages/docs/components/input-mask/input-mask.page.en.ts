@@ -4,6 +4,17 @@ import type { INPUT_MASK_PAGE } from './input-mask.page';
 /** La página de Input Mask en inglés (1.0-22): solo los textos, con la forma de `input-mask.page.ts`. */
 export const INPUT_MASK_PAGE_EN: Translation<typeof INPUT_MASK_PAGE> = {
   lead: 'Field that formats as you type, like a phone, a date or a card, and stores only the digits.',
+  purpose: 'Asks for a number with a fixed format that fills in as people type the digits',
+  whenToUse: [
+    'A phone number, a card or an ID number',
+    'A date people know by heart, such as a birthday',
+  ],
+  whenNotToUse: [
+    { when: 'Quantities, prices or percentages' },
+    { when: 'The code that arrives by SMS or email' },
+    { when: 'A date chosen by looking at the calendar' },
+  ],
+  keywords: ['mask', 'phone', 'credit card', 'format', 'id number', 'mobile'],
   demo: {
     sentence:
       'A fixed prefix, an icon and a placeholder for what is missing; below, the digits the model receives.',

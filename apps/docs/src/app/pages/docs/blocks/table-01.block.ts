@@ -12,6 +12,18 @@ export const TABLE_01_BLOCK: BlockPage = {
   kind: 'page',
   description:
     'La pantalla «Clientes»: en escritorio, un resumen por estado y la Data Table (buscar, filtrar, ordenar, paginar y elegir filas); en móvil, una lista de tarjetas con búsqueda, píldoras y una barra de acciones.',
+  purpose:
+    'Da una pantalla para gestionar registros, con tabla en escritorio y tarjetas en el teléfono',
+  whenToUse: [
+    'Clientes, pedidos o usuarios, con resumen por estado y acciones',
+    'Listados que también se usan desde el teléfono',
+  ],
+  whenNotToUse: [
+    { when: 'Solo la tabla, dentro de una página tuya', use: ['data-table'] },
+    { when: 'Pocas filas sin filtros ni acciones', use: ['table'] },
+    { when: 'Trabajo que avanza por estados', use: ['kanban-01'] },
+  ],
+  keywords: ['clientes', 'listado', 'gestión', 'crud', 'filtros', 'tabla responsive'],
   usage: {
     note: 'Es tu página: pega la línea en tus rutas, dale tus clientes con `customers` (sin ellos, los 36 del ejemplo) y conecta las acciones con tu servicio. Para miles de clientes, pasa la Data Table a modo servidor (`[total]`) en `table.html`. Cambia el ancho entre las dos vistas con el punto de corte `md` de la plantilla.',
     code: [

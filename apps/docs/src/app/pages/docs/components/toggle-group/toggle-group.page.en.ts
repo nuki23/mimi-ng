@@ -4,6 +4,18 @@ import type { TOGGLE_GROUP_PAGE } from './toggle-group.page';
 /** La página de Toggle Group en inglés (1.0-22): solo los textos, con la forma de `toggle-group.page.ts`. */
 export const TOGGLE_GROUP_PAGE_EN: Translation<typeof TOGGLE_GROUP_PAGE> = {
   lead: 'Segmented control to pick one option, like a radio, or several, like toggle buttons.',
+  purpose: 'Switches between a few short options with one tap, and shows which one is active',
+  whenToUse: [
+    'List or grid, monthly or yearly, day, week or month',
+    'Several active options at once, such as bold and italic',
+  ],
+  whenNotToUse: [
+    { when: 'Options with long texts or a description' },
+    { when: 'More than five options' },
+    { when: 'Buttons that do something and keep no choice' },
+    { when: 'Sections with their own content' },
+  ],
+  keywords: ['segmented buttons', 'segmented control', 'switch view', 'toggle', 'buttons'],
   demo: {
     sentence:
       'A period with `[(value)]`: one option at a time. The arrows move focus and select; the background slides to the selected one.',

@@ -18,6 +18,16 @@ import progressSource from './examples/timeline-progress.example' with { loader:
 export const TIMELINE_PAGE: DocPage = {
   name: 'Timeline',
   lead: 'Una lista ordenada de eventos unidos por una línea: el seguimiento de un proceso, paso a paso, o la actividad de un proyecto.',
+  purpose: 'Cuenta en orden lo que pasó, o lo que falta, con una línea que une los eventos',
+  whenToUse: [
+    'El seguimiento de un envío o de una solicitud',
+    'La actividad reciente de un proyecto o de una cuenta',
+  ],
+  whenNotToUse: [
+    { when: 'Pasos que la persona recorre con botones', use: ['stepper'] },
+    { when: 'Un registro largo, para buscar y filtrar', use: ['data-table'] },
+  ],
+  keywords: ['línea de tiempo', 'historial', 'actividad', 'seguimiento', 'eventos', 'cronología'],
   demo: {
     id: 'demo',
     title: '',

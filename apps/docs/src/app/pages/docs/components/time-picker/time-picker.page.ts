@@ -21,6 +21,16 @@ import statesSource from './examples/time-picker-states.example' with { loader: 
 export const TIME_PICKER_PAGE: DocPage = {
   name: 'Time Picker',
   lead: 'Un botón con la hora que abre un panel con una columna por parte: horas, minutos y, en 12 horas, a. m. o p. m.',
+  purpose: 'Elige una hora del día y la guarda en 24 horas, se vea como se vea',
+  whenToUse: [
+    'La hora de una cita, de una alarma o de apertura',
+    'Horas con límites o de 15 en 15 minutos',
+  ],
+  whenNotToUse: [
+    { when: 'Un día del calendario', use: ['date-picker'] },
+    { when: 'Una duración, como «3 horas»', use: ['number-input'] },
+  ],
+  keywords: ['hora', 'reloj', 'horario', 'minutos', 'cita', 'am pm'],
   demo: {
     id: 'demo',
     title: '',

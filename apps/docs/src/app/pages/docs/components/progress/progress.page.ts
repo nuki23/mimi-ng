@@ -24,6 +24,17 @@ import tonesSource from './examples/progress-tones.example' with { loader: 'text
 export const PROGRESS_PAGE: DocPage = {
   name: 'Progress',
   lead: 'Indicador del avance de una tarea, determinado o indeterminado, en barra o en círculo y en cinco tonos.',
+  purpose: 'Muestra cuánto lleva una tarea o cuánto se ha usado de un límite',
+  whenToUse: [
+    'Una subida, una exportación o una importación',
+    'El espacio usado de un plan o una meta, en barra o en círculo',
+  ],
+  whenNotToUse: [
+    { when: 'Contenido que carga y cuya forma se conoce', use: ['skeleton'] },
+    { when: 'Pasos con nombre que la persona recorre', use: ['stepper'] },
+    { when: 'Un valor que la persona cambia', use: ['slider'] },
+  ],
+  keywords: ['avance', 'barra de progreso', 'porcentaje', 'círculo', 'cuota', 'subida'],
   demo: {
     id: 'demo',
     title: '',

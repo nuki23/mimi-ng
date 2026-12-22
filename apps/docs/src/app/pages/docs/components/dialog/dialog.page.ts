@@ -32,6 +32,18 @@ import askNameDialogSource from './examples/ask-name-dialog' with { loader: 'tex
 export const DIALOG_PAGE: DocPage = {
   name: 'Dialog',
   lead: 'Ventana modal para editar algo o pedir una decisión sin salir de la página, en tu plantilla o abriendo un componente tuyo.',
+  purpose: 'Abre una ventana encima de la página para una tarea corta, y bloquea el resto',
+  whenToUse: [
+    'Crear o editar algo con pocos campos, sin cambiar de página',
+    'Una decisión que necesita contexto o contenido propio',
+  ],
+  whenNotToUse: [
+    { when: 'Un simple sí o no', use: ['confirm'] },
+    { when: 'Un formulario largo o un detalle, a un lado de la pantalla', use: ['sheet'] },
+    { when: 'Algo breve junto a un botón, sin bloquear la página', use: ['popover'] },
+    { when: 'Un aviso que no pide respuesta', use: ['toast'] },
+  ],
+  keywords: ['modal', 'ventana', 'diálogo', 'emergente', 'popup', 'editar'],
   demo: {
     id: 'demo',
     title: '',

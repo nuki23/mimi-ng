@@ -1,6 +1,7 @@
 import type { Type } from '@angular/core';
 import type { CodeFile } from '../code/code-preview';
 import type { TokenComponent } from '../code/component-tokens';
+import type { PieceGuide } from './piece-guide';
 
 /**
  * La plantilla de las páginas de componentes (`docs/spec/plantilla-pagina.md`; PD-4, variante A,
@@ -132,7 +133,7 @@ export interface DocTexts {
   note?: string;
 }
 
-export interface DocPage {
+export interface DocPage extends PieceGuide {
   /** El h1: el mismo título del menú (`docs-nav.ts`). */
   name: string;
   /** La frase de cabecera: qué es y para qué sirve (12 a 25 palabras). */

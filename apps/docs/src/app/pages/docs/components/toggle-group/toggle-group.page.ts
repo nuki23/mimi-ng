@@ -27,6 +27,18 @@ import textSource from './examples/toggle-group-text.example' with { loader: 'te
 export const TOGGLE_GROUP_PAGE: DocPage = {
   name: 'Toggle Group',
   lead: 'Control segmentado para elegir una opción, como una radio, o varias, como botones de alternancia.',
+  purpose: 'Cambia entre pocas opciones cortas con un toque, y deja ver cuál está activa',
+  whenToUse: [
+    'Lista o cuadrícula, mensual o anual, día, semana o mes',
+    'Varias opciones activas a la vez, como negrita y cursiva',
+  ],
+  whenNotToUse: [
+    { when: 'Opciones con textos largos o una descripción', use: ['radio-group'] },
+    { when: 'Más de cinco opciones', use: ['select'] },
+    { when: 'Botones que hacen algo y no guardan una elección', use: ['button-group'] },
+    { when: 'Secciones con su propio contenido', use: ['tabs'] },
+  ],
+  keywords: ['control segmentado', 'segmented control', 'cambiar vista', 'alternar', 'botones'],
   demo: {
     id: 'demo',
     title: '',

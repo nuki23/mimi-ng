@@ -4,6 +4,16 @@ import type { RATING_PAGE } from './rating.page';
 /** La página de Rating en inglés: solo los textos, con la forma de `rating.page.ts`. */
 export const RATING_PAGE_EN: Translation<typeof RATING_PAGE> = {
   lead: 'A star rating: editable, like a group of options, or read-only to show an average with fractions.',
+  purpose: 'Asks for or shows a rating with stars',
+  whenToUse: [
+    'The opinion about a product, a service or a visit',
+    'A read-only average, with fractions',
+  ],
+  whenNotToUse: [
+    { when: 'Answers with text, such as “Agree”' },
+    { when: 'An exact numeric grade' },
+  ],
+  keywords: ['stars', 'rating', 'review', 'opinion', 'score', 'rate'],
   demo: {
     sentence: 'A rating from 1 to 5. With the pointer over it, you see the one you would pick.',
   },

@@ -4,6 +4,17 @@ import type { STEPPER_PAGE } from './stepper.page';
 /** La página de Stepper en inglés (1.0-22): solo los textos, con la forma de `stepper.page.ts`. */
 export const STEPPER_PAGE_EN: Translation<typeof STEPPER_PAGE> = {
   lead: 'A process in numbered steps, with their status, for sign-ups, checkouts or wizards. On phones, the list turns vertical.',
+  purpose: 'Splits a long process into ordered steps, and shows which one people are on',
+  whenToUse: [
+    'A purchase, a registration or a setup wizard',
+    'Forms where each step is validated before moving on',
+  ],
+  whenNotToUse: [
+    { when: 'Sections visited in any order' },
+    { when: 'The history or the tracking of something, without buttons' },
+    { when: 'Only the percentage of a task' },
+  ],
+  keywords: ['steps', 'assistant', 'wizard', 'process', 'checkout', 'multi-step form'],
   demo: {
     sentence:
       'Five steps with back and next buttons. Tapping a step’s number also changes step; the current one has `aria-current="step"`.',

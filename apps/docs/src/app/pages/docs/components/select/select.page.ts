@@ -35,6 +35,17 @@ import { SelectLongListExample } from './examples/select-long-list.example';
 export const SELECT_PAGE: DocPage = {
   name: 'Select',
   lead: 'Lista desplegable para elegir una opción, con buscador, grupos, botón de limpiar y estado de carga.',
+  purpose: 'Elige una opción de una lista que se abre, sin ocupar más espacio que un campo',
+  whenToUse: [
+    'Un valor de una lista conocida: país, categoría o estado',
+    'Formularios y filtros donde no caben todas las opciones',
+  ],
+  whenNotToUse: [
+    { when: 'Una opción entre pocas, siempre a la vista', use: ['radio-group'] },
+    { when: 'Varias opciones a la vez, o crear una que no está en la lista', use: ['combobox'] },
+    { when: 'Ejecutar una acción', use: ['dropdown-menu'] },
+  ],
+  keywords: ['lista desplegable', 'elegir', 'opciones', 'dropdown', 'país', 'categoría'],
   demo: {
     id: 'demo',
     title: '',

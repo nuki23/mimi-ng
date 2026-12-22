@@ -12,6 +12,16 @@ export const DASHBOARD_01_BLOCK: BlockPage = {
   kind: 'page',
   description:
     'La pantalla de inicio de una aplicación: menú lateral (un Sheet en el teléfono), saludo, cuatro métricas, los ingresos por mes, la actividad y los clientes recientes.',
+  purpose: 'Da la pantalla de inicio de una aplicación, con menú lateral, métricas y actividad',
+  whenToUse: [
+    'Empezar un panel de administración o el inicio de un producto SaaS',
+    'Ver de un vistazo cómo va un negocio',
+  ],
+  whenNotToUse: [
+    { when: 'Solo hace falta el menú lateral', use: ['sidebar'] },
+    { when: 'Gestionar una lista de registros', use: ['table-01'] },
+  ],
+  keywords: ['panel', 'dashboard', 'métricas', 'administración', 'inicio', 'kpi'],
   usage: {
     note: 'Es tu página: pega la línea en tus rutas y dale tus datos con sus entradas (sin ellas, los del ejemplo). El menú cambia `[(active)]`: conéctalo a tus rutas. Los números son fijos y la actividad es una lista: cuando lleguen Number Ticker y Timeline, puedes cambiarlos.',
     code: [

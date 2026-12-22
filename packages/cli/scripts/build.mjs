@@ -62,6 +62,15 @@ for (const dir of TEMPLATE_DIRS) {
   });
 }
 
+// 4b. El catálogo (IA.1): el mismo manifiesto que publica el sitio en /mimi.json, en español y en
+// inglés, hecho con las páginas de la documentación. Se queda en el paquete (los schematics no lo
+// copian al proyecto) y no se llama `mimi.json`: así se llama la configuración del proyecto.
+execFileSync(
+  process.execPath,
+  [join(repoRoot, 'apps', 'docs', 'scripts', 'llms.mjs'), '--catalog', dist],
+  { stdio: 'inherit' },
+);
+
 // 5. Licencia y avisos de terceros: npm solo publica lo que está dentro del paquete.
 for (const file of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
   await cp(join(repoRoot, file), join(cliRoot, file));

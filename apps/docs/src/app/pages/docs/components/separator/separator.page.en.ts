@@ -4,6 +4,13 @@ import type { SEPARATOR_PAGE } from './separator.page';
 /** La página de Separator en inglés (1.0-22): solo los textos, con la forma de `separator.page.ts`. */
 export const SEPARATOR_PAGE_EN: Translation<typeof SEPARATOR_PAGE> = {
   lead: 'A 1 px line to separate content, horizontal or vertical, purely visual or announced to screen readers.',
+  purpose: 'Separates two parts of a page with a thin line',
+  whenToUse: ['Sections of a form or a card', 'Items in the same row, with a vertical line'],
+  whenNotToUse: [
+    { when: 'Content that forms its own block' },
+    { when: 'Groups of buttons in a bar: it has its own separator' },
+  ],
+  keywords: ['line', 'separator', 'division', 'divider', 'hr'],
   demo: {
     sentence: 'Between a heading and its text: the horizontal line spans the full container width.',
   },

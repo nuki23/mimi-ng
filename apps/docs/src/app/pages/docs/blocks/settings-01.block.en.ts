@@ -5,6 +5,16 @@ import type { SETTINGS_01_BLOCK } from './settings-01.block';
 export const SETTINGS_01_BLOCK_EN: Translation<typeof SETTINGS_01_BLOCK> = {
   description:
     'Account settings for a SaaS product: profile, notifications, security and billing, with side navigation (vertical tabs; pills on mobile) and an "unsaved changes" bar.',
+  purpose: 'Gives an account its settings screen, with sections and an unsaved changes notice',
+  whenToUse: [
+    'The profile, notifications, security and billing of a SaaS product',
+    'Settings that are saved all together',
+  ],
+  whenNotToUse: [
+    { when: 'One or two separate settings, with immediate effect' },
+    { when: 'Editing a few values without leaving the page' },
+  ],
+  keywords: ['settings', 'configuration', 'account', 'profile', 'preferences', 'billing'],
   usage: {
     note: 'Give it your data with `profile`, `preferences`, `sessions` and `plan` (without them, the example’s). The bar appears when the form differs from that data and goes away when you return to it, discard or save. "Delete account" and "Save" are outputs: the Block neither confirms nor notifies; here is how to plug in `mimi-confirm` and a Toast.',
   },

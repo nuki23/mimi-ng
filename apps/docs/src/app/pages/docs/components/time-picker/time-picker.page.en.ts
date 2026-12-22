@@ -4,6 +4,13 @@ import type { TIME_PICKER_PAGE } from './time-picker.page';
 /** La página de Time Picker en inglés: solo los textos, con la forma de `time-picker.page.ts`. */
 export const TIME_PICKER_PAGE_EN: Translation<typeof TIME_PICKER_PAGE> = {
   lead: 'A button with the time that opens a panel with one column per part: hours, minutes and, in 12-hour time, AM or PM.',
+  purpose: 'Picks a time of day and stores it in 24-hour format, however it is shown',
+  whenToUse: [
+    'The time of an appointment, an alarm or an opening',
+    'Times with limits or every 15 minutes',
+  ],
+  whenNotToUse: [{ when: 'A day on the calendar' }, { when: 'A duration, such as “3 hours”' }],
+  keywords: ['time', 'clock', 'schedule', 'minutes', 'appointment', 'am pm'],
   demo: {
     sentence:
       'During opening hours and every 15 minutes, with `minTime`, `maxTime` and `minuteStep`. The value is “HH:mm”.',

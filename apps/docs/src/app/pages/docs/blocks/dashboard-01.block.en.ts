@@ -5,6 +5,13 @@ import type { DASHBOARD_01_BLOCK } from './dashboard-01.block';
 export const DASHBOARD_01_BLOCK_EN: Translation<typeof DASHBOARD_01_BLOCK> = {
   description:
     'An app’s home screen: side menu (a Sheet on phones), greeting, four metrics, monthly revenue, activity and recent customers.',
+  purpose: 'Gives an application its home screen, with a side menu, metrics and activity',
+  whenToUse: [
+    'Starting an admin panel or the home of a SaaS product',
+    'Seeing at a glance how a business is doing',
+  ],
+  whenNotToUse: [{ when: 'Only the side menu is needed' }, { when: 'Managing a list of records' }],
+  keywords: ['panel', 'dashboard', 'metrics', 'admin', 'home', 'kpi'],
   usage: {
     note: 'It is your page: paste the line into your routes and give it your data through its inputs (without them, the example’s). The menu changes `[(active)]`: connect it to your routes. The numbers are static and the activity is a list: when Number Ticker and Timeline arrive, you can swap them.',
   },

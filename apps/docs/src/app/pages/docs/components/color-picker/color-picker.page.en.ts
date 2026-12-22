@@ -4,6 +4,16 @@ import type { COLOR_PICKER_PAGE } from './color-picker.page';
 /** La página del Color Picker en inglés (1.0-22): solo los textos, con la forma de `color-picker.page.ts`. */
 export const COLOR_PICKER_PAGE_EN: Translation<typeof COLOR_PICKER_PAGE> = {
   lead: 'A color picker with a saturation and brightness area, hue, typed HEX or OKLCH value and palette, standalone or in a panel.',
+  purpose: 'Picks any color, by eye or by typing its value, and stores it as hexadecimal',
+  whenToUse: [
+    'The color of a brand, a tag or a calendar',
+    'A suggested palette that also accepts other colors',
+  ],
+  whenNotToUse: [
+    { when: 'A few fixed colors, with no other choice' },
+    { when: 'A named theme from a list' },
+  ],
+  keywords: ['color', 'palette', 'hexadecimal', 'oklch', 'colour picker', 'brand'],
   demo: {
     sentence:
       '`<mimi-color-input>` opens the picker in a panel. With `[swatches]`, the palette; with `format="oklch"`, the field starts in OKLCH.',

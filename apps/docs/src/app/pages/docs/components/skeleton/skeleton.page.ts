@@ -18,6 +18,17 @@ import shapesSource from './examples/skeleton-shapes.example' with { loader: 'te
 export const SKELETON_PAGE: DocPage = {
   name: 'Skeleton',
   lead: 'Bloque que late mientras el contenido carga, con el tamaño y la forma del contenido que va a reemplazar.',
+  purpose: 'Reserva el sitio del contenido mientras carga, para que la página no salte',
+  whenToUse: [
+    'La primera carga de una lista, una tarjeta o un perfil',
+    'Contenido cuya forma y tamaño se conocen',
+  ],
+  whenNotToUse: [
+    { when: 'Contenido que ya se ve y se actualiza', use: ['loading'] },
+    { when: 'Un avance que se puede medir', use: ['progress'] },
+    { when: 'Ya cargó y no hay datos', use: ['empty'] },
+  ],
+  keywords: ['cargando', 'esqueleto', 'placeholder', 'carga inicial', 'shimmer'],
   demo: {
     id: 'demo',
     title: '',

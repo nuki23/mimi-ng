@@ -4,6 +4,16 @@ import type { SWITCH_PAGE } from './switch.page';
 /** La página de Switch en inglés (1.0-22): solo los textos, con la forma de `switch.page.ts`. */
 export const SWITCH_PAGE_EN: Translation<typeof SWITCH_PAGE> = {
   lead: 'Yes-or-no switch that applies a setting instantly, with its text as the label and three sizes.',
+  purpose: 'Turns a setting on or off, with immediate effect',
+  whenToUse: [
+    'Notifications, dark mode or another yes or no preference',
+    'Changes that do not wait for a save button',
+  ],
+  whenNotToUse: [
+    { when: 'An option that is confirmed on submit' },
+    { when: 'Two options with their own names, such as “Month” and “Year”' },
+  ],
+  keywords: ['switch', 'enable', 'turn on', 'preference', 'yes or no', 'toggle'],
   demo: {
     sentence:
       'Two settings with `[(checked)]`. Turn on airplane mode: wifi stays disabled until you turn it off.',

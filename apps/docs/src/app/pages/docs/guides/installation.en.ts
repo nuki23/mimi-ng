@@ -113,7 +113,7 @@ export const INSTALLATION_EN: Translation<typeof INSTALLATION_ES> = {
             },
             { label: 'Replace a modified component' },
             {
-              text: 'The ones you did not touch are updated automatically when you run `ng g mimi` with a new version of the CLI, and it tells you which ones (for example, button from 0.9.7 to 0.9.8). If your Prettier reformatted them, they do not count as modified.',
+              text: 'The ones you did not touch are updated automatically when you run `ng g mimi` with a new version of the CLI, and it tells you which ones (for example, button from 0.9.8 to 0.9.9). If your Prettier reformatted them, they do not count as modified.',
             },
             {
               text: 'The theme is updated too (`components/ui/theme/` and the utilities that `ng add` copied), if you did not modify it: new components use new tokens. If you modified it, it is left alone: if it did not change in the new version, the update goes on and says so; if it did, the warning tells you what to do.',

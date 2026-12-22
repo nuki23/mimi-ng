@@ -4,6 +4,17 @@ import type { DROPDOWN_MENU_PAGE } from './dropdown-menu.page';
 /** La página de Dropdown Menu en inglés (1.0-22): solo los textos, con la forma de `dropdown-menu.page.ts`. */
 export const DROPDOWN_MENU_PAGE_EN: Translation<typeof DROPDOWN_MENU_PAGE> = {
   lead: 'A list of actions that opens from a button and is fully keyboard operable, with icons, shortcuts and submenus.',
+  purpose: 'Keeps several actions behind one button, so the screen does not fill with buttons',
+  whenToUse: [
+    'The actions of a row or a card, in a “…” button',
+    'The account menu, with submenus or shortcuts',
+  ],
+  whenNotToUse: [
+    { when: 'Choosing the value of a field' },
+    { when: 'Your own content or a small form' },
+    { when: 'So many actions that searching is better' },
+  ],
+  keywords: ['menu', 'actions', 'three dots', 'more options', 'submenu', 'user menu'],
   demo: {
     sentence:
       'Items with `(selected)` and one disabled. The `class="w-52"` on `mimi-dropdown-menu` changes the panel width.',

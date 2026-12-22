@@ -4,6 +4,14 @@ import type { TOAST_PAGE } from './toast.page';
 /** La página de Toast en inglés (1.0-22): solo los textos, con la forma de `toast.page.ts`. */
 export const TOAST_PAGE_EN: Translation<typeof TOAST_PAGE> = {
   lead: 'Brief notices that appear in a corner and leave on their own, triggered from your code with nothing in the template.',
+  purpose: 'Tells the result of an action without interrupting what people are doing',
+  whenToUse: ['“Saved”, “Link copied” or “Could not send”', 'Offering to undo what was just done'],
+  whenNotToUse: [
+    { when: 'A question that needs an answer' },
+    { when: 'The error of a field' },
+    { when: 'An error that leaves the screen without content' },
+  ],
+  keywords: ['notification', 'notice', 'snackbar', 'message', 'saved', 'undo'],
   demo: {
     sentence: 'Title and description. It closes after 6 seconds; hovering opens the stack.',
   },

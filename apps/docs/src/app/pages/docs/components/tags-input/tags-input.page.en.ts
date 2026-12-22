@@ -4,6 +4,14 @@ import type { TAGS_INPUT_PAGE } from './tags-input.page';
 /** La página de Tags Input en inglés (1.0-22): solo los textos, con la forma de `tags-input.page.ts`. */
 export const TAGS_INPUT_PAGE_EN: Translation<typeof TAGS_INPUT_PAGE> = {
   lead: 'Field for multiple tags: type them, see them as chips and remove them with the keyboard or pointer.',
+  purpose: 'Collects several free texts in a single field, each one as a tag',
+  whenToUse: ['Keywords, skills or topics', 'Several emails for an invitation, each one validated'],
+  whenNotToUse: [
+    { when: 'Values that come from a list' },
+    { when: 'Showing labels that nobody edits' },
+    { when: 'A single text' },
+  ],
+  keywords: ['labels', 'chips', 'keywords', 'several emails', 'invite', 'tags'],
   demo: {
     sentence:
       'With a limit of 5: try a duplicate tag or reach the maximum. The normalization (lowercase, no #) is the example’s own.',

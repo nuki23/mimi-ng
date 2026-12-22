@@ -2,6 +2,28 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
+## 0.9.9 (20/12/2026): el manifiesto para tu asistente de IA
+
+Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.
+
+### Cómo actualizar desde la 0.9.8
+
+Instala la 0.9.9 (`npm i -D @mimi-ng/cli@0.9.9`, o con tu gestor). Los componentes, los Blocks, el tema y las utilidades son los mismos de la 0.9.8: no hace falta ejecutar `ng g mimi`.
+
+### CLI
+
+- **El manifiesto viaja dentro del paquete:** `node_modules/@mimi-ng/cli/dist/catalog.es.json` y `catalog.en.json`, con cada componente y cada Block de la versión que tienes instalada. Sirven sin conexión. No es el `mimi.json` de tu proyecto, y ni `ng add` ni `ng g mimi` lo copian a tu proyecto.
+
+### Documentación
+
+Solo el sitio; sin efecto en lo que copia la CLI:
+
+- **El manifiesto, `mimi.json`**, en [ng.mimiworks.dev/mimi.json](https://ng.mimiworks.dev/mimi.json) y en inglés en [/en/mimi.json](https://ng.mimiworks.dev/en/mimi.json). De cada componente y cada Block: para qué sirve, cuándo usarlo, cuándo no (y qué pieza de Mimi conviene en ese caso), palabras clave, el comando que lo instala, sus entradas y salidas con sus tipos, un ejemplo mínimo y su accesibilidad.
+- **Las 62 piezas** (53 componentes y 9 Blocks) tienen esos cuatro campos nuevos (para qué, cuándo sí, cuándo no y palabras clave), en español y en inglés.
+- **`llms.txt` y el Markdown de cada página** muestran también los cuatro campos; «Copiar como Markdown», lo mismo.
+- **Página nueva `mimi.json`** (`/docs/ai/manifest`): dónde está el manifiesto, qué trae, un ejemplo y cómo dárselo a tu asistente. En Para IA y en la página de inicio, el manifiesto aparece como «Disponible».
+- **Menú lateral:** marca solo la página actual, también cuando su dirección está dentro de la de otra.
+
 ## 0.9.8 (19/12/2026): la burbuja de Slider en alto contraste, y página de inicio nueva
 
 Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.

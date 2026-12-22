@@ -4,6 +4,17 @@ import type { SCROLL_AREA_PAGE } from './scroll-area.page';
 /** La página de Scroll Area en inglés: solo los textos, con la forma de `scroll-area.page.ts`. */
 export const SCROLL_AREA_PAGE_EN: Translation<typeof SCROLL_AREA_PAGE> = {
   lead: 'A scrolling area with the browser’s native scrollbar styled like Mimi: thin, without arrows, with the theme colors.',
+  purpose: 'Gives a scrollable area a thin bar, with the colors of the theme',
+  whenToUse: [
+    'A long list inside a card or a panel, with a fixed height',
+    'A horizontal row that does not fit the width',
+  ],
+  whenNotToUse: [
+    { when: 'A table that does not fit on a phone: it can show each row as a card' },
+    { when: 'Hundreds of records' },
+    { when: 'A panel that opens at one side: it already scrolls' },
+  ],
+  keywords: ['scroll', 'scroll bar', 'overflow', 'scrollbar', 'fixed height'],
   demo: {
     sentence: 'A list of versions taller than its box, with its thin scrollbar.',
   },

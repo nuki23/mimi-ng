@@ -26,6 +26,16 @@ import toggleSource from './examples/button-group-toggle.example' with { loader:
 export const BUTTON_GROUP_PAGE: DocPage = {
   name: 'Button Group',
   lead: 'Junta varios botones de acciones relacionadas en una fila o una columna, con los bordes y las esquinas pegados.',
+  purpose: 'Une botones de acciones relacionadas para que se lean como un solo bloque',
+  whenToUse: [
+    'Dos o más acciones sobre lo mismo, como «Guardar» y un menú con más opciones',
+    'Botones de anterior y siguiente',
+  ],
+  whenNotToUse: [
+    { when: 'Botones que guardan una elección', use: ['toggle-group'] },
+    { when: 'Herramientas con estado y navegación por flechas', use: ['toolbar'] },
+  ],
+  keywords: ['botones pegados', 'botón dividido', 'split button', 'acciones relacionadas'],
   demo: {
     id: 'demo',
     title: '',

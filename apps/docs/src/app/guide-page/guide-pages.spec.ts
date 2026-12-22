@@ -18,6 +18,8 @@ import { CustomizationPage } from '../pages/docs/guides/customization-page';
 import { CUSTOMIZATION_ES } from '../pages/docs/guides/customization.es';
 import { IconsPage } from '../pages/docs/guides/icons-page';
 import { ICONS_ES } from '../pages/docs/guides/icons.es';
+import { ManifestPage } from '../pages/docs/guides/manifest-page';
+import { MANIFEST_ES } from '../pages/docs/guides/manifest.es';
 import { MigrationPage } from '../pages/docs/guides/migration-page';
 import { MIGRATION_ES } from '../pages/docs/guides/migration.es';
 import { INSTALLATION_ES } from '../pages/docs/guides/installation.es';
@@ -65,6 +67,7 @@ Object.assign(GUIDES, {
   '/docs/states': { page: STATES_ES, component: StatesPage },
   // Para IA (1.0-25): sus piezas vivas llevan sus textos al Markdown.
   '/docs/ai': { page: AI_ES, component: AiPage },
+  '/docs/ai/manifest': { page: MANIFEST_ES, component: ManifestPage },
 });
 
 const items = DOCS_NAV.flatMap((section) => section.items);

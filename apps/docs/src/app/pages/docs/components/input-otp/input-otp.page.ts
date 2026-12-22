@@ -21,6 +21,17 @@ import verifySource from './examples/input-otp-verify.example' with { loader: 't
 export const INPUT_OTP_PAGE: DocPage = {
   name: 'Input OTP',
   lead: 'Campo para un código de un solo uso en casillas: el sistema puede proponerlo desde el SMS y se puede pegar entero.',
+  purpose: 'Recibe un código corto de un solo uso, una casilla por carácter',
+  whenToUse: [
+    'El segundo paso del inicio de sesión',
+    'Confirmar un correo o un teléfono con un código',
+  ],
+  whenNotToUse: [
+    { when: 'Un teléfono, una tarjeta u otro número con formato', use: ['input-mask'] },
+    { when: 'Una contraseña o un PIN permanente', use: ['password'] },
+    { when: 'La pantalla de verificación completa, con reenvío', use: ['otp-01'] },
+  ],
+  keywords: ['código de verificación', 'otp', '2fa', 'sms', 'doble factor', 'pin'],
   demo: {
     id: 'demo',
     title: '',

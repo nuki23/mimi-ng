@@ -24,6 +24,17 @@ import verticalSource from './examples/stepper-vertical.example' with { loader: 
 export const STEPPER_PAGE: DocPage = {
   name: 'Stepper',
   lead: 'Un proceso en pasos numerados, con su estado, para altas, compras o asistentes. En el teléfono, la lista pasa a vertical.',
+  purpose: 'Divide un proceso largo en pasos con orden, y muestra en cuál va la persona',
+  whenToUse: [
+    'Una compra, un alta o un asistente de configuración',
+    'Formularios donde cada paso se valida antes de seguir',
+  ],
+  whenNotToUse: [
+    { when: 'Secciones que se visitan en cualquier orden', use: ['tabs'] },
+    { when: 'El historial o el seguimiento de algo, sin botones', use: ['timeline'] },
+    { when: 'Solo el porcentaje de una tarea', use: ['progress'] },
+  ],
+  keywords: ['pasos', 'asistente', 'wizard', 'proceso', 'checkout', 'formulario por pasos'],
   demo: {
     id: 'demo',
     title: '',

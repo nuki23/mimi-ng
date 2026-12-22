@@ -4,6 +4,15 @@ import type { CONFIRM_PAGE } from './confirm.page';
 /** La página de Confirm en inglés (1.0-22): solo los textos, con la forma de `confirm.page.ts`. */
 export const CONFIRM_PAGE_EN: Translation<typeof CONFIRM_PAGE> = {
   lead: 'A dialog that asks before an action and awaits the answer: two buttons, no X, with `if (await confirm(…))` in your code.',
+  purpose: 'Asks for a yes or a no before an action and waits for the answer in your code',
+  whenToUse: [
+    'Actions that are hard to undo: deleting, canceling a subscription or leaving without saving',
+  ],
+  whenNotToUse: [
+    { when: 'A form or your own content inside the window' },
+    { when: 'Telling that something already finished, or offering to undo it' },
+  ],
+  keywords: ['confirm', 'delete', 'alert', 'are you sure?', 'dangerous action'],
   demo: {
     sentence:
       "With `tone: 'danger'` the confirm button is red and focus starts on the cancel button, so Enter does not delete anything by accident.",

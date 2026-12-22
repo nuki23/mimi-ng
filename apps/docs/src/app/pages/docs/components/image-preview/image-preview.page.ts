@@ -15,6 +15,16 @@ import openSource from './examples/image-preview-open.example' with { loader: 't
 export const IMAGE_PREVIEW_PAGE: DocPage = {
   name: 'Image Preview',
   lead: 'Una galería de miniaturas que abre un visor: acercar, girar, descargar y pasar de una imagen a otra con el teclado.',
+  purpose: 'Muestra miniaturas y abre cada imagen en grande, para verla de cerca',
+  whenToUse: [
+    'Las fotos de un producto, de una propiedad o de un pedido',
+    'Imágenes que conviene acercar, girar o descargar',
+  ],
+  whenNotToUse: [
+    { when: 'La foto de una persona junto a su nombre', use: ['avatar'] },
+    { when: 'Elegir imágenes para subirlas', use: ['file-upload'] },
+  ],
+  keywords: ['galería', 'fotos', 'lightbox', 'zoom', 'visor de imágenes', 'miniaturas'],
   demo: {
     id: 'demo',
     title: '',

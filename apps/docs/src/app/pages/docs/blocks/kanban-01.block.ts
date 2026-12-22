@@ -12,6 +12,16 @@ export const KANBAN_01_BLOCK: BlockPage = {
   kind: 'page',
   description:
     'Un tablero con tres columnas («To do», «In progress», «Done»): las tarjetas, con su etiqueta y su responsable, se mueven entre columnas con el puntero, el dedo o el teclado.',
+  purpose: 'Da un tablero donde las tareas avanzan entre columnas según su estado',
+  whenToUse: [
+    'Tareas de un equipo, un embudo de ventas o solicitudes por estado',
+    'Columnas con un límite de trabajo en curso',
+  ],
+  whenNotToUse: [
+    { when: 'Reordenar una sola lista', use: ['sortable-list'] },
+    { when: 'Muchos registros para buscar, filtrar y comparar', use: ['table-01'] },
+  ],
+  keywords: ['tablero', 'kanban', 'tareas', 'columnas', 'arrastrar tarjetas', 'embudo'],
   usage: {
     note: 'Es tu página: pega la línea en tus rutas y dale tu tablero con `[(columns)]` (sin él, el del ejemplo). El Block no guarda nada: al mover una tarjeta cambia `columns` y `(moved)` te dice qué se movió y adónde, para tu servidor. Una columna con `limit` no acepta más tarjetas. En móvil, las columnas se desplazan en horizontal.',
     code: [

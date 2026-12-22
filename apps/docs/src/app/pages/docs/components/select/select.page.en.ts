@@ -4,6 +4,17 @@ import type { SELECT_PAGE } from './select.page';
 /** La página de Select en inglés (1.0-22): solo los textos, con la forma de `select.page.ts`. */
 export const SELECT_PAGE_EN: Translation<typeof SELECT_PAGE> = {
   lead: 'Dropdown list for picking one option, with search, groups, a clear button and a loading state.',
+  purpose: 'Picks an option from a list that opens, taking no more space than a field',
+  whenToUse: [
+    'A value from a known list: country, category or status',
+    'Forms and filters where not all the options fit',
+  ],
+  whenNotToUse: [
+    { when: 'One option among a few, always in view' },
+    { when: 'Several options at once, or creating one that is not in the list' },
+    { when: 'Running an action' },
+  ],
+  keywords: ['drop-down list', 'choose', 'options', 'dropdown', 'country', 'category'],
   demo: {
     sentence:
       'Groups with `<mimi-optgroup>`, search and a clear button. Type "mex": the filter ignores accents and case.',

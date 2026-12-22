@@ -24,7 +24,7 @@ export const AI_ES: GuidePage = {
     { kind: 'live', component: AiLevels, label: 'Los dos niveles', markdown: live.levels },
     {
       kind: 'note',
-      text: 'Hoy ya puedes usar `llms.txt`, el Markdown de cada página y «Copiar como Markdown», en español y en inglés. Lo que lleva «Pronto» todavía no existe: aquí ves cómo será. Todo es opcional.',
+      text: 'Hoy ya puedes usar `llms.txt`, `mimi.json`, el Markdown de cada página y «Copiar como Markdown», en español y en inglés. Lo que lleva «Pronto» todavía no existe: aquí ves cómo será. Todo es opcional.',
     },
   ],
   sections: [
@@ -46,6 +46,21 @@ export const AI_ES: GuidePage = {
         {
           kind: 'note',
           text: '¿Hay que decírselo cada vez? Hoy, sí: en cada conversación nueva. Cuando exista `ng g mimi-ai`, ya no.',
+        },
+      ],
+    },
+    {
+      id: 'manifest',
+      title: 'mimi.json',
+      status: 'available',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'El manifiesto: cada componente y cada Block, como datos. Dice para qué sirve cada uno, cuándo usarlo y cuándo no, y en ese caso cuál conviene. También trae sus entradas, un ejemplo mínimo y su accesibilidad.',
+        },
+        {
+          kind: 'text',
+          text: 'Está en este sitio, en español y en inglés, y dentro del paquete de la CLI. No se copia a tu proyecto. Dónde está y qué trae: [mimi.json](/docs/ai/manifest).',
         },
       ],
     },
@@ -123,7 +138,7 @@ export const AI_ES: GuidePage = {
       blocks: [
         {
           kind: 'text',
-          text: 'Mimi funciona completa sin nada de esto. Ningún archivo de IA llega a tu app ni a lo que copia la CLI: `llms.txt` vive en este sitio, y lo demás solo se agregará si tú corres `ng g mimi-ai`.',
+          text: 'Mimi funciona completa sin nada de esto. Ningún archivo de IA llega a tu app ni a lo que copia la CLI: `llms.txt` vive en este sitio, `mimi.json` también (y dentro del paquete de la CLI), y lo demás solo se agregará si tú corres `ng g mimi-ai`.',
         },
       ],
     },

@@ -30,6 +30,15 @@ import sizesSource from './examples/confirm-sizes.example' with { loader: 'text'
 export const CONFIRM_PAGE: DocPage = {
   name: 'Confirm',
   lead: 'Diálogo que pregunta antes de una acción y espera la respuesta: dos botones, sin X, con `if (await confirm(…))` en tu código.',
+  purpose: 'Pide un sí o un no antes de una acción y espera la respuesta en tu código',
+  whenToUse: [
+    'Acciones difíciles de deshacer: eliminar, cancelar una suscripción o salir sin guardar',
+  ],
+  whenNotToUse: [
+    { when: 'Un formulario o contenido propio dentro de la ventana', use: ['dialog'] },
+    { when: 'Avisar de que algo ya terminó, o ofrecer deshacerlo', use: ['toast'] },
+  ],
+  keywords: ['confirmar', 'eliminar', 'alerta', '¿estás seguro?', 'acción peligrosa'],
   demo: {
     id: 'demo',
     title: '',

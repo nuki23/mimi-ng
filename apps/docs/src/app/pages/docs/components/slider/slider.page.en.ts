@@ -4,6 +4,17 @@ import type { SLIDER_PAGE } from './slider.page';
 /** La página de Slider en inglés (1.0-22): solo los textos, con la forma de `slider.page.ts`. */
 export const SLIDER_PAGE_EN: Translation<typeof SLIDER_PAGE> = {
   lead: 'Control to pick a value or a range by dragging or with the keyboard, with marks and the value in a bubble.',
+  purpose: 'Adjusts a value or a range within limits, seeing the effect while it moves',
+  whenToUse: [
+    'Volume, brightness or zoom, where an approximate value is enough',
+    'A price range filter',
+  ],
+  whenNotToUse: [
+    { when: 'A quantity that must be exact' },
+    { when: 'A period between two dates' },
+    { when: 'Showing progress that nobody changes' },
+  ],
+  keywords: ['slider', 'range', 'volume', 'price range', 'range input'],
   demo: {
     sentence:
       '`[format]` gives the value text in the bubble and for screen readers; with `showValue="always"`, the bubble stays visible.',

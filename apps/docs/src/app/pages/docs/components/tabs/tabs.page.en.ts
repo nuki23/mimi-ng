@@ -4,6 +4,18 @@ import type { TABS_PAGE } from './tabs.page';
 /** La página de Tabs en inglés (1.0-22): solo los textos, con la forma de `tabs.page.ts`. */
 export const TABS_PAGE_EN: Translation<typeof TABS_PAGE> = {
   lead: 'Tabs to switch between sections of the same content, with an indicator that slides to the selected one.',
+  purpose: 'Splits the content of a page into sections of the same level, one in view',
+  whenToUse: [
+    'The parts of a profile, a product or some settings',
+    'Sections visited in any order',
+  ],
+  whenNotToUse: [
+    { when: 'Steps with a fixed order' },
+    { when: 'Changing how the same data looks' },
+    { when: 'The main sections of the application' },
+    { when: 'Reading several sections at once' },
+  ],
+  keywords: ['tabs', 'sections', 'tabbed content', 'tab', 'in-page navigation'],
   demo: {
     sentence:
       'An account’s sections, underlined and with a counter. The arrows switch tabs; Home and End go to the first and the last.',

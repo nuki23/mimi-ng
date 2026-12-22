@@ -30,6 +30,10 @@ const example = (id: string, extra: Partial<DocExample> = {}): DocExample => ({
 const PAGE: DocPage = {
   name: 'Fake',
   lead: 'Componente de prueba para comprobar que la plantilla pinta cada sección en su orden fijo.',
+  purpose: 'Comprueba la plantilla',
+  whenToUse: ['En esta prueba'],
+  whenNotToUse: [{ when: 'Una página de verdad', use: ['input'] }],
+  keywords: ['prueba', 'plantilla', 'orden', 'secciones'],
   demo: example('demo', { title: '' }),
   install: 'button',
   usage: {

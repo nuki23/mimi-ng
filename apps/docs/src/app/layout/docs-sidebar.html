@@ -18,6 +18,7 @@
                 <a
                   [routerLink]="item.path"
                   routerLinkActive
+                  [routerLinkActiveOptions]="samePage"
                   ariaCurrentWhenActive="page"
                   class="flex min-h-7.5 w-full items-center justify-between gap-2 rounded-md px-2.5 py-1 text-[0.8125rem] leading-[1.35] text-muted-foreground mimi-transition hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-muted aria-[current=page]:font-semibold aria-[current=page]:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-(--mimi-press-scale)"
                 >

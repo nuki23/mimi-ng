@@ -5,6 +5,16 @@ import type { LOGIN_02_BLOCK } from './login-02.block';
 export const LOGIN_02_BLOCK_EN: Translation<typeof LOGIN_02_BLOCK> = {
   description:
     'Two-column sign-in: the form on one side and your image with a glass testimonial on the other. On mobile, the image is a banner on top.',
+  purpose: 'Gives a two-column sign-in screen, with your image and a testimonial',
+  whenToUse: [
+    'Products that want to show their brand at sign-in',
+    'Having a good image to fill half the screen',
+  ],
+  whenNotToUse: [
+    { when: 'A simple, centered sign-in, without an image' },
+    { when: 'Creating a new account' },
+  ],
+  keywords: ['sign in', 'login', 'two columns', 'image', 'testimonial', 'brand'],
   usage: {
     note: 'It is your page: paste the line into your routes and give your image with `imageSrc`. Without an image you see a neutral gradient. The testimonial is written in the template: change it there. The Block ships no image files (the CLI only copies text).',
   },

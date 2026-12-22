@@ -4,6 +4,13 @@ import type { PASSWORD_PAGE } from './password.page';
 /** La página de Password en inglés (1.0-22): solo los textos, con la forma de `password.page.ts`. */
 export const PASSWORD_PAGE_EN: Translation<typeof PASSWORD_PAGE> = {
   lead: 'Password field with a show/hide button and, on request, an indicative meter with rules.',
+  purpose: 'Asks for a password, which can be shown, and guides people on how strong it is',
+  whenToUse: [
+    'Signing in, with the show button',
+    'Creating or changing a password, with the meter and its rules',
+  ],
+  whenNotToUse: [{ when: 'A one-time code' }, { when: 'The whole sign-in or sign-up screen' }],
+  keywords: ['password', 'secret', 'show password', 'security', 'strength meter', 'sign up'],
   demo: {
     sentence:
       'With `meter`, the meter and its rules below the field. Type a password to see the level rise.',

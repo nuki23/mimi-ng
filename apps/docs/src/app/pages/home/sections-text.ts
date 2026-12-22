@@ -216,9 +216,9 @@ const ES = {
     /** La primera ya existe; las demás, «Pronto» (el orden del diseño). */
     cards: [
       {
-        code: 'llms.txt',
+        code: 'llms.txt · mimi.json',
         title: 'Lee la documentación real',
-        text: 'Toda la documentación en texto simple, en español y en inglés, y cada página en Markdown. La IA la consulta en vez de adivinar.',
+        text: 'Toda la documentación en texto simple, y un manifiesto que dice cuándo usar cada componente y cuándo no. En español y en inglés.',
       },
       {
         code: 'npm run mimi:check',
@@ -410,9 +410,9 @@ const EN: SectionsText = {
     lead: 'We do not just tell it how to use Mimi: we give it a way to check that it did it right. And if you do not use AI, none of this reaches your app.',
     cards: [
       {
-        code: 'llms.txt',
+        code: 'llms.txt · mimi.json',
         title: 'It reads the real documentation',
-        text: 'All the documentation in plain text, in Spanish and in English, and every page in Markdown. The AI looks it up instead of guessing.',
+        text: 'All the documentation in plain text, and a manifest that says when to use each component and when not to. In Spanish and in English.',
       },
       {
         code: 'npm run mimi:check',

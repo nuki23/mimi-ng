@@ -4,6 +4,13 @@ import type { TEXTAREA_PAGE } from './textarea.page';
 /** La página de Textarea en inglés (1.0-22): solo los textos, con la forma de `textarea.page.ts`. */
 export const TEXTAREA_PAGE_EN: Translation<typeof TEXTAREA_PAGE> = {
   lead: 'Multi-line text field on the native `<textarea>`: it works with any form and turns red only on error.',
+  purpose: 'Takes a long text, with several lines',
+  whenToUse: ['A comment, a description or a message', 'Notes without formatting'],
+  whenNotToUse: [
+    { when: 'A value on a single line' },
+    { when: 'Several values separated by commas' },
+  ],
+  keywords: ['text area', 'comment', 'description', 'message', 'multiline', 'notes'],
   demo: {
     sentence:
       'A `<label for>` names the field and `rows` sets the initial height; you can stretch it downward.',

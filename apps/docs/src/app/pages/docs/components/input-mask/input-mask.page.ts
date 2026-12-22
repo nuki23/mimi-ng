@@ -21,6 +21,17 @@ import statesSource from './examples/input-mask-states.example' with { loader: '
 export const INPUT_MASK_PAGE: DocPage = {
   name: 'Input Mask',
   lead: 'Campo que da formato mientras escribes, como un teléfono, una fecha o una tarjeta, y guarda solo los dígitos.',
+  purpose: 'Pide un número con formato fijo, que se escribe solo con los dígitos',
+  whenToUse: [
+    'Un teléfono, una tarjeta o un documento de identidad',
+    'Una fecha que se sabe de memoria, como la de nacimiento',
+  ],
+  whenNotToUse: [
+    { when: 'Cantidades, precios o porcentajes', use: ['number-input'] },
+    { when: 'El código que llega por SMS o correo', use: ['input-otp'] },
+    { when: 'Una fecha que se elige mirando el calendario', use: ['date-picker'] },
+  ],
+  keywords: ['máscara', 'teléfono', 'tarjeta de crédito', 'formato', 'documento', 'celular'],
   demo: {
     id: 'demo',
     title: '',

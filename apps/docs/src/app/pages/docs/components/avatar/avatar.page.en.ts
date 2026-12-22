@@ -4,6 +4,16 @@ import type { AVATAR_PAGE } from './avatar.page';
 /** La página de Avatar en inglés (1.0-22): solo los textos, con la forma de `avatar.page.ts`. */
 export const AVATAR_PAGE_EN: Translation<typeof AVATAR_PAGE> = {
   lead: 'A person’s photo with fallback initials, shown while the image loads, if it fails or if there is no image.',
+  purpose: 'Identifies a person or a team with their photo or, without one, with their initials',
+  whenToUse: [
+    'The author of a comment, the owner of a task or the current account',
+    'Photos that may be missing or fail to load',
+  ],
+  whenNotToUse: [
+    { when: 'Images that open and zoom' },
+    { when: 'A status, a category or a count' },
+  ],
+  keywords: ['profile picture', 'initials', 'user', 'person', 'account', 'round image'],
   demo: {
     sentence: 'A list of people: the first with a photo, the second with only initials.',
   },

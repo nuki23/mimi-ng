@@ -117,6 +117,39 @@ describe('DocsSidebar', () => {
     expect(current.length).toBe(1);
     expect(current[0].textContent?.trim()).toBe('Instalación');
   });
+
+  // IA.1: `/docs/ai/manifest` está dentro de `/docs/ai`, y el menú marcaba las dos.
+  it('marca una sola página aunque su ruta esté dentro de la de otra', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: 'docs/ai', component: StubPage },
+          { path: 'docs/ai/manifest', component: StubPage },
+        ]),
+      ],
+    });
+    const harness = await RouterTestingHarness.create();
+    const fixture = TestBed.createComponent(DocsSidebar);
+    fixture.componentRef.setInput('sections', docsNavFor('/docs/ai'));
+    for (const [url, title] of [
+      ['/docs/ai/manifest', 'mimi.json'],
+      ['/docs/ai', 'Para IA'],
+      // Con un ancla o con parámetros sigue siendo la misma página.
+      ['/docs/ai#llms', 'Para IA'],
+      ['/docs/ai?x=1', 'Para IA'],
+    ]) {
+      await harness.navigateByUrl(url);
+      await fixture.whenStable();
+      const current = (fixture.nativeElement as HTMLElement).querySelectorAll(
+        '[aria-current="page"]',
+      );
+      expect(
+        Array.from(current).map((a) => a.textContent?.trim()),
+        url,
+      ).toEqual([title]);
+    }
+  });
 });
 
 describe('DOCS_NAV', () => {
@@ -171,6 +204,7 @@ describe('DOCS_NAV', () => {
     // La página existe desde la 1.0-25; lo que explica y todavía no se puede usar, «Pronto».
     expect(ai.map((i) => [i.title, i.status])).toEqual([
       ['Para IA', 'ready'],
+      ['mimi.json', 'ready'],
       ['ng g mimi-ai', 'soon'],
       ['Comandos /mimi', 'soon'],
       ['mimi:check', 'soon'],
@@ -217,7 +251,8 @@ describe('DOCS_NAV', () => {
       return [prev?.title ?? null, next?.title ?? null];
     };
     // Instalación → Tema: se salta CLI, Versiones y Buenas prácticas («Pronto»).
-    expect(at('/docs/ai')).toEqual(['Migrar desde PrimeNG / NG-ZORRO', 'Input']);
+    expect(at('/docs/ai')).toEqual(['Migrar desde PrimeNG / NG-ZORRO', 'mimi.json']);
+    expect(at('/docs/ai/manifest')).toEqual(['Para IA', 'Input']);
     expect(at('/docs/introduction')).toEqual(['Inicio', 'Instalación']);
     expect(at('/docs/installation')).toEqual(['Introducción', 'Tema']);
     expect(at('/docs/components/button')).toEqual(['FormField', 'Button Group']);

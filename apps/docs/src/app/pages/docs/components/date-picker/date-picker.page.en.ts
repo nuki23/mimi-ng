@@ -4,6 +4,17 @@ import type { DATE_PICKER_PAGE } from './date-picker.page';
 /** La página de Date Picker en inglés (1.0-22): solo los textos, con la forma de `date-picker.page.ts`. */
 export const DATE_PICKER_PAGE_EN: Translation<typeof DATE_PICKER_PAGE> = {
   lead: 'A button showing the date that opens a calendar, in the app’s language and with unavailable dates.',
+  purpose: 'Picks a day on a calendar and stores it as an ISO date, without time',
+  whenToUse: [
+    'An appointment, a due date or a delivery, where the day of the week matters',
+    'Dates with limits or unavailable days',
+  ],
+  whenNotToUse: [
+    { when: 'A period with a start and an end' },
+    { when: 'A date people know by heart, such as a birthday' },
+    { when: 'A time' },
+  ],
+  keywords: ['date', 'calendar', 'day', 'appointment', 'due date', 'datepicker'],
   demo: {
     sentence:
       'From today and without weekends, with `[minDate]` and `[isDateDisabled]`. The value is an ISO date.',

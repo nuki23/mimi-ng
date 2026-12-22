@@ -24,6 +24,17 @@ import withIconSource from './examples/badge-with-icon.example' with { loader: '
 export const BADGE_PAGE: DocPage = {
   name: 'Badge',
   lead: 'Etiqueta corta para estados, categorías o conteos, en tres variantes y seis tonos, sobre el `<span>` nativo.',
+  purpose: 'Marca algo con una etiqueta corta: un estado, una categoría o un conteo',
+  whenToUse: [
+    'El estado de una fila o de un pedido («Pagado», «Vencido»)',
+    'Un número junto a un título o a un ítem de menú',
+  ],
+  whenNotToUse: [
+    { when: 'Algo que se pulsa', use: ['button'] },
+    { when: 'Etiquetas que la persona escribe y quita', use: ['tags-input'] },
+    { when: 'Un aviso que aparece y se va', use: ['toast'] },
+  ],
+  keywords: ['etiqueta', 'estado', 'insignia', 'contador', 'píldora', 'tag'],
   demo: {
     id: 'demo',
     title: '',

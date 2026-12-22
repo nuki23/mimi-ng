@@ -18,6 +18,17 @@ import statesSource from './examples/number-input-states.example' with { loader:
 export const NUMBER_INPUT_PAGE: DocPage = {
   name: 'Number Input',
   lead: 'Campo numérico con botones − y +, límites y el formato del idioma: moneda, decimales o unidades.',
+  purpose: 'Pide una cantidad exacta, con límites y el formato del idioma',
+  whenToUse: [
+    'Unidades de un carrito, un precio o un porcentaje',
+    'Valores que se ajustan de a poco con − y +',
+  ],
+  whenNotToUse: [
+    { when: 'Un valor aproximado dentro de un rango', use: ['slider'] },
+    { when: 'Números que no son cantidades, como un teléfono', use: ['input-mask'] },
+    { when: 'Calificar con estrellas', use: ['rating'] },
+  ],
+  keywords: ['número', 'cantidad', 'moneda', 'precio', 'contador', 'porcentaje', 'decimales'],
   demo: {
     id: 'demo',
     title: '',

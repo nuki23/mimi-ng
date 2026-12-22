@@ -5,6 +5,16 @@ import type { KANBAN_01_BLOCK } from './kanban-01.block';
 export const KANBAN_01_BLOCK_EN: Translation<typeof KANBAN_01_BLOCK> = {
   description:
     'A board with three columns ("To do", "In progress", "Done"): cards, with their tag and assignee, move between columns with the pointer, touch or the keyboard.',
+  purpose: 'Gives a board where tasks move between columns according to their status',
+  whenToUse: [
+    'A team’s tasks, a sales pipeline or requests by status',
+    'Columns with a work-in-progress limit',
+  ],
+  whenNotToUse: [
+    { when: 'Reordering a single list' },
+    { when: 'Many records to search, filter and compare' },
+  ],
+  keywords: ['board', 'kanban', 'tasks', 'columns', 'drag cards', 'pipeline'],
   usage: {
     note: 'It is your page: paste the line into your routes and give it your board with `[(columns)]` (without it, the example’s). The Block saves nothing: moving a card changes `columns` and `(moved)` tells you what moved and where, for your server. A column with `limit` accepts no more cards. On mobile, the columns scroll horizontally.',
   },

@@ -23,6 +23,17 @@ import statesSource from './examples/tree-states.example' with { loader: 'text' 
 export const TREE_PAGE: DocPage = {
   name: 'Tree',
   lead: 'Árbol para jerarquías que se abren y se cierran, como archivos, categorías o permisos: elige un nodo o marca varios con casillas.',
+  purpose: 'Recorre y elige elementos con niveles, abriendo solo las ramas que interesan',
+  whenToUse: [
+    'Archivos y carpetas, categorías o un organigrama',
+    'Permisos con casillas, donde el padre refleja a los hijos',
+  ],
+  whenNotToUse: [
+    { when: 'Un solo nivel de secciones', use: ['accordion'] },
+    { when: 'El menú principal de la aplicación', use: ['sidebar'] },
+    { when: 'Una lista plana de opciones', use: ['select', 'combobox'] },
+  ],
+  keywords: ['árbol', 'jerarquía', 'carpetas', 'categorías', 'permisos', 'niveles'],
   demo: {
     id: 'demo',
     title: '',
