@@ -214,3 +214,28 @@ Va en dos commits, porque Input Group es un componente nuevo con su página: pri
 **Alerta:** el texto de al lado no se anuncia al entrar al campo; la página pide incluirlo en el nombre cuando cambia el significado.
 
 **Archivos:** nuevos, `packages/ui-core/src/lib/components/input-group/` (3) y `apps/docs/src/app/pages/docs/components/input-group/` (10); modificados, los registros (`index.ts` de ui-core, `registry.json`, `schema.json`, README de la CLI, rutas, menú, `llms/content.ts`, `doc-pages.spec.ts`, Introducción, Fundamentos, portada, `styles.css`, `install-map.json`, `api-1.0.md`) y `e2e/mimi-style.spec.ts`.
+
+## T6. Selector de tema del sitio
+
+**Plan breve:** un servicio con la elección guardada, como el del tamaño, y dos filas en el menú «Tema» que ya existía. «Simple» se descarga solo al elegirlo.
+
+| Criterio                                    | Estado | Evidencia                                                                                   |
+| ------------------------------------------- | ------ | ------------------------------------------------------------------------------------------- |
+| «Mimi» y «Simple» en el menú, y se recuerda | Hecho  | `site-preset.service.spec.ts` (6) y `e2e/site-header.spec.ts`: elegir, recargar y volver    |
+| Llega a la vista previa de los Blocks       | Hecho  | Comprobado en Chromium: el `iframe` pasa de radio 1rem a 0,75rem sin recargar               |
+| No rompe la página «Tema»                   | Hecho  | `site-preset.service.spec.ts`: el CSS de la página va después y gana                        |
+| Lo elegido como en el diseño                | Hecho  | Violeta suave con borde y sin check en «Mimi»; con check en «Simple». Capturas y prueba e2e |
+
+**Comprobaciones:** `pnpm build`, `pnpm test` (1126, 1486 y 245) y `pnpm format:check`, en 0. e2e de la cabecera y el teléfono: 23 en verde.
+
+**Bundle:** JS inicial 307,77 / 99,49 kB (+1,17 / +0,50): entra `core/site-preset.service.ts`, que tiene que estar en `main` para que la cabecera diga el tema y la vista previa de los Blocks lo siga. El CSS de «Simple» va en su propio archivo. CSS global 175,98 / 25,55 kB (+0,79 / +0,09: las clases de lo elegido en el menú).
+
+**Capturas:** `C:\t\capturas\2026-12-22\estilo-mimi\t6`.
+
+**Alertas:**
+
+- Con «Simple» guardado, al recargar se ve «Mimi» un instante, hasta que llega su archivo. Evitarlo obligaría a meter su CSS en `index.html`.
+- La página «Tema» parte siempre de «Mimi»: con «Simple» elegido, sus cambios se suman a «Simple».
+- **Regla incumplida:** un cambio en `e2e/site-header.spec.ts` se hizo con un script y no con la herramienta de archivos, que es lo que pide CLAUDE.md para un solo archivo. Se revisó el resultado línea por línea.
+
+**Archivos:** nuevos, `core/site-preset.service.ts`, su prueba y `core/simple-theme.ts`; modificados, `app.ts`, `site-header.ts`, `site-header.html`, `site-header-menus.ts`, `shell-text.ts`, `e2e/site-header.spec.ts` y `docs/spec.md`.
