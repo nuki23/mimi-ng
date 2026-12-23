@@ -71,13 +71,15 @@ function contrastResolver(mode: Map<string, string>) {
       const al = alpha === undefined ? 1 : pct ? +alpha / 100 : +alpha;
       return { L: +L, a: +C * Math.cos(toRad(+H)), b: +C * Math.sin(toRad(+H)), alpha: al };
     }
-    const mix = /^color-mix\(in (oklab|oklch), (.*)\)$/.exec(text);
-    if (mix) return colorMix(mix[1] as 'oklab' | 'oklch', contrastSplit(mix[2]));
+    if (text === '#fff') return { L: 1, a: 0, b: 0, alpha: 1 };
+    if (text === '#000') return { L: 0, a: 0, b: 0, alpha: 1 };
+    const mix = /^color-mix\(in (oklab|oklch|srgb), (.*)\)$/.exec(text);
+    if (mix) return colorMix(mix[1] as 'oklab' | 'oklch' | 'srgb', contrastSplit(mix[2]));
     throw new Error(`Color no soportado: ${text}`);
   };
 
   /** color-mix con las reglas de CSS: porcentajes normalizados y alfa si suman menos de 100 %. */
-  function colorMix(space: 'oklab' | 'oklch', args: string[]): Oklab {
+  function colorMix(space: 'oklab' | 'oklch' | 'srgb', args: string[]): Oklab {
     const parse = (arg: string) => {
       const m = /^(.*?)(?: ((?:var\([^)]*\))|[\d.]+%))?$/.exec(arg)!;
       return { c: color(m[1]), p: m[2] === undefined ? undefined : percent(m[2]) };
@@ -93,6 +95,11 @@ function contrastResolver(mode: Map<string, string>) {
     const alpha = x.c.alpha * p1 + y.c.alpha * p2;
     const w1 = (x.c.alpha * p1) / (alpha || 1);
     const w2 = (y.c.alpha * p2) / (alpha || 1);
+    if (space === 'srgb') {
+      const [s1, s2] = [x.c, y.c].map((c) => toLinearSrgb(c).map(encode));
+      const rgb = s1.map((v, i) => decode(v * w1 + s2[i] * w2));
+      return { ...fromLinearSrgb(rgb), alpha: alpha * alphaMult };
+    }
     let L = x.c.L * w1 + y.c.L * w2;
     let a: number;
     let b: number;
@@ -125,6 +132,16 @@ function toLinearSrgb({ L, a, b }: Oklab): number[] {
     -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
     -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
   ].map((v) => Math.min(1, Math.max(0, v)));
+}
+function fromLinearSrgb([r, g, b]: number[]): Omit<Oklab, 'alpha'> {
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return {
+    L: 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    a: 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    b: 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+  };
 }
 const encode = (v: number) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
 const decode = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -164,6 +181,18 @@ const CONTRAST_PAIRS: [string, string, string][] = [
   ['zona de arrastre (File Upload)', 'foreground', 'file-upload-dropzone'],
   ['zona de arrastre activa', 'info-soft-foreground', 'file-upload-dropzone-active'],
   ['banda del rango (Date Range)', 'foreground', 'range'],
+  // Estilo Mimi (0.10.0): botones sólidos con texto claro y la regla única de selección.
+  ...(['primary', 'success', 'warning', 'info', 'destructive'] as const).flatMap(
+    (t): [string, string, string][] => [
+      [`${t}: botón sólido`, `${t}-solid-foreground`, `${t}-solid`],
+      [`${t}: botón sólido, hover`, `${t}-solid-foreground`, `${t}-solid-hover`],
+    ],
+  ),
+  ['botón suave', 'foreground', 'input-background'],
+  ['botón suave, hover', 'foreground', 'soft-hover'],
+  ['elegido', 'selected-fg', 'selected-bg'],
+  ['resaltado', 'foreground', 'highlight-bg'],
+  ['banda', 'foreground', 'range-bg'],
   ...(['success', 'warning', 'info', 'destructive'] as const).flatMap(
     (t): [string, string, string][] => {
       const soft = `${t}-soft`;
@@ -183,6 +212,24 @@ const CONTRAST_PAIRS: [string, string, string][] = [
 describe('Contraste AA de los tokens (theme-base.css)', () => {
   const light = contrastBlock(':root');
   const dark = new Map([...light, ...contrastBlock('.dark')]);
+  // Los derivados de los sólidos valen en los dos modos y van en un bloque aparte.
+  for (const mode of [light, dark]) {
+    for (const [name, value] of contrastBlock('.dark,\n:root')) mode.set(name, value);
+  }
+
+  // El contorno del foco de un botón sólido es del color de su texto y va por dentro: las parejas
+  // de arriba (≥ 4,5:1) cubren también su 3:1.
+  it('las mezclas nuevas van en srgb, nunca en oklch (salía un tono salmón)', () => {
+    for (const mode of [light, dark]) {
+      for (const [name, value] of mode) {
+        if (
+          !/^(rim|glow-(color|edge|solid)|selected|highlight|range-bg|soft-hover)|-solid/.test(name)
+        )
+          continue;
+        expect(value, name).not.toMatch(/color-mix\(in (oklch|oklab)/);
+      }
+    }
+  });
 
   for (const [modeName, mode] of [
     ['claro', light],

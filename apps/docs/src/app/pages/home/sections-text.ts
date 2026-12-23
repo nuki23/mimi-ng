@@ -79,7 +79,7 @@ export const THEME_VALUES = {
   primary: 'oklch(0.54 0.239 292)',
   background: 'oklch(0.985 0.007 292)',
   border: 'oklch(0.922 0.014 292)',
-  radius: '0.75rem',
+  radius: '1rem',
   borderWidth: '1px',
 } as const;
 
@@ -157,7 +157,7 @@ const ES = {
     own: 'Crea el tuyo',
     link: 'Cómo cambiar el tema',
     codeLabel: 'Archivo del tema',
-    code: theme('theme-base.css · tema Mimi', '…y unas 230 variables más'),
+    code: theme('theme-base.css · tema Mimi', '…y unas 290 variables más'),
   },
   a11y: {
     eyebrow: 'Accesibilidad',
@@ -346,7 +346,7 @@ const EN: SectionsText = {
     own: 'Make your own',
     link: 'How to change the theme',
     codeLabel: 'Theme file',
-    code: theme('theme-base.css · Mimi theme', '…and about 230 more variables'),
+    code: theme('theme-base.css · Mimi theme', '…and about 290 more variables'),
   },
   a11y: {
     eyebrow: 'Accessibility',

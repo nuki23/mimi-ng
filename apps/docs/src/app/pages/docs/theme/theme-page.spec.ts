@@ -45,7 +45,7 @@ describe('theme-color', () => {
 
 describe('themePagePreset y themePresetCode', () => {
   it('el estado de fábrica es un preset vacío', () => {
-    expect(themePagePreset({ primary: 'base', radius: '12', density: 'normal' })).toEqual({});
+    expect(themePagePreset({ primary: 'base', radius: '16', density: 'normal' })).toEqual({});
   });
 
   it('cada elección agrega solo globales con los nombres de theme/types.ts', () => {
@@ -66,14 +66,14 @@ describe('themePagePreset y themePresetCode', () => {
         primaryForeground: LIGHT_TEXT,
         ring: 'oklch(0.54 0.24 292)',
       },
-      controls: { height: '36px' },
+      controls: { height: '40px' },
     } satisfies MimiThemePreset);
     expect(preset.components).toBeUndefined();
     // Un color claro del selector nativo lleva texto oscuro.
     expect(themePagePreset({ primary: '#fde047', radius: '4', density: 'comfy' })).toMatchObject({
       radius: '4px',
       colors: { primaryForeground: DARK_TEXT },
-      controls: { height: '44px' },
+      controls: { height: '48px' },
     });
   });
 
@@ -129,7 +129,7 @@ describe('ThemePage', () => {
     expect(style()).toBe(mimiThemeToCss(preset));
     expect(style()).toContain('--mimi-primary: oklch(0.52 0.2 262);');
     expect(style()).toContain('--mimi-radius: 4px;');
-    expect(style()).toContain('--mimi-control-height: 44px;');
+    expect(style()).toContain('--mimi-control-height: 48px;');
     // Claro y oscuro: el mismo principal en :root:not(.dark) y en .dark.
     expect(style()).toContain(':root:not(.dark) {');
     expect(style()).toContain('.dark {');
@@ -268,7 +268,16 @@ describe('ThemePage', () => {
     await settle(fixture);
     const names = [...(style() ?? '').matchAll(/--mimi-([a-z-]+):/g)].map((m) => m[1]);
     expect(new Set(names)).toEqual(
-      new Set(['radius', 'control-height', 'primary', 'primary-foreground', 'ring']),
+      new Set([
+        'radius',
+        'control-height',
+        'primary',
+        'primary-foreground',
+        'ring',
+        // Desde la 0.10.0, el botón sólido sigue al primario del preset.
+        'primary-solid',
+        'primary-solid-foreground',
+      ]),
     );
   });
 

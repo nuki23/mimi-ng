@@ -30,8 +30,14 @@ const at = (name: string) =>
 const FIELD = 'text-[length:var(--mimi-field-text,0.875rem)]';
 
 describe('M.34: el tamaño sm, coherente', () => {
-  it('la escala: solo sm baja la letra; md y lg valen initial (el respaldo de siempre)', () => {
-    expect(at('field-text')).toEqual(['var(--mimi-size-text)', 'initial', 'initial']);
+  it('la escala: los campos siguen la letra de los controles; Badge y Toggle Group, solo en sm', () => {
+    // Desde la 0.10.0 (13,5 / 14,5 / 16 px). En «Simple», las tres --mimi-control-text* valen
+    // initial: sm baja a la de la escala y md y lg vuelven al respaldo de siempre.
+    expect(at('field-text')).toEqual([
+      'var(--mimi-control-text-sm, var(--mimi-size-text))',
+      'var(--mimi-control-text)',
+      'var(--mimi-control-text-lg)',
+    ]);
     // Badge 12 → 11 px y Toggle Group 13,5 → 12,5 px (como la píldora de Tabs en sm).
     expect(at('badge-text')).toEqual(['0.6875rem', 'initial', 'initial']);
     expect(at('toggle-group-text')).toEqual(['0.78125rem', 'initial', 'initial']);

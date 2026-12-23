@@ -1,0 +1,103 @@
+import type { MimiThemePreset, MimiThemeVariables } from './types';
+
+/**
+ * Lo que se apaga: con `initial`, cada componente vuelve a su valor de respaldo, que es el de la
+ * 0.9.8. Vale en claro y en oscuro (theme-base.css las escribe en los dos).
+ */
+const OFF = {
+  // Bordes, fondos suaves y luz.
+  '--mimi-rim': 'initial',
+  '--mimi-rim-hover': 'initial',
+  '--mimi-top-light': 'initial',
+  '--mimi-soft-hover': 'initial',
+  '--mimi-glow-color': 'initial',
+  '--mimi-glow-edge': 'initial',
+  // Selección.
+  '--mimi-selected-bg': 'initial',
+  '--mimi-selected-fg': 'initial',
+  '--mimi-selected-border': 'initial',
+  '--mimi-highlight-bg': 'initial',
+  '--mimi-highlight-border': 'initial',
+  '--mimi-range-bg': 'initial',
+  // Botones sólidos: el color del tono, con su texto, su hover y su sombra.
+  '--mimi-primary-solid': 'initial',
+  '--mimi-primary-solid-foreground': 'initial',
+  '--mimi-primary-solid-hover': 'initial',
+  '--mimi-primary-solid-border': 'initial',
+  '--mimi-success-solid': 'initial',
+  '--mimi-success-solid-foreground': 'initial',
+  '--mimi-success-solid-hover': 'initial',
+  '--mimi-success-solid-border': 'initial',
+  '--mimi-warning-solid': 'initial',
+  '--mimi-warning-solid-foreground': 'initial',
+  '--mimi-warning-solid-hover': 'initial',
+  '--mimi-warning-solid-border': 'initial',
+  '--mimi-info-solid': 'initial',
+  '--mimi-info-solid-foreground': 'initial',
+  '--mimi-info-solid-hover': 'initial',
+  '--mimi-info-solid-border': 'initial',
+  '--mimi-destructive-solid': 'initial',
+  '--mimi-destructive-solid-foreground': 'initial',
+  '--mimi-destructive-solid-hover': 'initial',
+  '--mimi-destructive-solid-border': 'initial',
+} as const satisfies MimiThemeVariables;
+
+/**
+ * El tema «Simple» (0.10.0): el aspecto que tenía Mimi hasta la 0.9.9. Sin luz, sin píldoras que se
+ * deslizan, con los radios, los altos y los colores de antes.
+ *
+ * ```ts
+ * provideMimiTheme(MIMI_THEME_SIMPLE)
+ * ```
+ *
+ * Para partir de él: `provideMimiTheme({ ...MIMI_THEME_SIMPLE, radius: '0.5rem' })`.
+ */
+export const MIMI_THEME_SIMPLE: MimiThemePreset = {
+  name: 'simple',
+  variables: {
+    ...OFF,
+    '--mimi-glow-solid': 'initial',
+    '--mimi-glow-solid-edge': 'initial',
+    '--mimi-button-solid-shadow': 'initial',
+    // Radios.
+    '--mimi-radius-card': 'min(calc(var(--mimi-radius) + 4px), 24px)',
+    '--mimi-radius-panel': 'initial',
+    '--mimi-radius-option': 'initial',
+    '--mimi-radius-group-item': 'initial',
+    '--mimi-radius-table': 'initial',
+    '--mimi-radius-table-body': 'initial',
+    '--mimi-checkbox-radius': 'initial',
+    '--mimi-button-radius-ratio': 'initial',
+    '--mimi-button-radius-max': 'initial',
+    // Letra, relleno y tamaños.
+    '--mimi-control-text': 'initial',
+    '--mimi-control-text-sm': 'initial',
+    '--mimi-control-text-lg': 'initial',
+    '--mimi-control-px': 'initial',
+    '--mimi-control-px-sm': 'initial',
+    '--mimi-control-px-lg': 'initial',
+    '--mimi-input-px': 'initial',
+    '--mimi-choice-size': 'initial',
+    '--mimi-choice-size-sm': 'initial',
+    '--mimi-choice-size-lg': 'initial',
+    '--mimi-choice-switch-width': 'initial',
+    '--mimi-choice-switch-width-sm': 'initial',
+    '--mimi-choice-switch-width-lg': 'initial',
+    // Movimiento: todos se hundían igual y sin resorte.
+    '--mimi-press-scale-field': 'initial',
+    '--mimi-move': '0.15s cubic-bezier(0.2, 0.8, 0.2, 1)',
+    '--mimi-ease-glide': 'initial',
+    '--mimi-ease-spring': 'initial',
+  },
+  darkVariables: OFF,
+  radius: '0.75rem',
+  colors: { input: 'oklch(0.65 0.014 292)' },
+  // Con el dedo, los controles `md` ya medían 44 px.
+  controls: {
+    height: 'var(--mimi-control-height-touch, 2.5rem)',
+    heightSm: '2rem',
+    heightLg: '3rem',
+    focusOffset: '2px',
+  },
+  effects: { glow: false, highlightSlide: false },
+};

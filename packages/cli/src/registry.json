@@ -93,6 +93,7 @@
         "theme/types.ts",
         "theme/provider.ts",
         "theme/neutral.ts",
+        "theme/simple.ts",
         "theme/index.ts"
       ]
     },

@@ -29,20 +29,21 @@ export const THEME_SWATCHES: readonly { value: string; label: string }[] = [
   { value: 'oklch(0.55 0.17 45)', label: 'Naranja' },
 ];
 
-/** Radios del diseño (`RADII`); 12px es el de fábrica. */
+/** Radios del diseño (`RADII`); 16px es el de fábrica (desde la 0.10.0). */
 export const THEME_RADII: readonly { value: string; label: string; css: string }[] = [
   { value: '0', label: '0', css: '0px' },
   { value: '4', label: '4', css: '4px' },
   { value: '8', label: '8', css: '8px' },
   { value: '12', label: '12', css: '12px' },
+  { value: '16', label: '16', css: '16px' },
   { value: 'full', label: 'Total', css: '9999px' },
 ];
 
-/** Densidades del diseño (`HEIGHTS`): el alto de control; 40px es el de fábrica. */
+/** Densidades del diseño (`HEIGHTS`): el alto de control; 44px es el de fábrica (desde la 0.10.0). */
 export const THEME_DENSITIES: readonly { value: string; label: string; css: string }[] = [
-  { value: 'compact', label: 'Compacta', css: '36px' },
-  { value: 'normal', label: 'Normal', css: '40px' },
-  { value: 'comfy', label: 'Cómoda', css: '44px' },
+  { value: 'compact', label: 'Compacta', css: '40px' },
+  { value: 'normal', label: 'Normal', css: '44px' },
+  { value: 'comfy', label: 'Cómoda', css: '48px' },
 ];
 
 /** Los nombres de las muestras, los radios y las densidades en inglés (1.0-22). */
@@ -72,7 +73,7 @@ export function themePagePreset(choice: {
 }): MimiThemePreset {
   const preset: MimiThemePreset = {};
   const radius = THEME_RADII.find((r) => r.value === choice.radius);
-  if (radius && radius.value !== '12') preset.radius = radius.css;
+  if (radius && radius.value !== '16') preset.radius = radius.css;
   if (choice.primary !== 'base') {
     const { text } = bestText(choice.primary);
     const colors = { primary: choice.primary, primaryForeground: text, ring: choice.primary };
@@ -134,7 +135,7 @@ export class ThemePage implements ThemeEditor {
   /** `base`, una muestra o un `#rrggbb` del selector nativo. */
   readonly primary = signal<string | null>('base');
   readonly custom = signal(CUSTOM_START);
-  readonly radius = signal<string | null>('12');
+  readonly radius = signal<string | null>('16');
   readonly density = signal<string | null>('normal');
   readonly previewMode = signal<string | null>('light');
   /** La vista previa en oscuro: lo pidió el usuario o el sitio ya está en oscuro. */
@@ -143,7 +144,7 @@ export class ThemePage implements ThemeEditor {
   readonly preset = computed(() =>
     themePagePreset({
       primary: this.primary() ?? 'base',
-      radius: this.radius() ?? '12',
+      radius: this.radius() ?? '16',
       density: this.density() ?? 'normal',
     }),
   );

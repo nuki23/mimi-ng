@@ -212,6 +212,11 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - v0.9.x · M · Depende de: 1.0-16, 1.0-18 · Bloquea: —
   - Lo que existe se explica como disponible, con sus direcciones reales (`llms.txt`, `llms-full.txt`, el `.md` de cada página y los de inglés). Lo que no existe (`ng g mimi-ai`, los comandos `/mimi:*`, `mimi:check` y el MCP) lleva «Pronto», sin instrucciones que no funcionen y sin fechas. Cuando una parte salga, se cambia aquí su etiqueta.
   - Criterios de hecho: en español y en inglés, enlazada desde el menú, el inicio y el pie; entra en `llms.txt` y tiene su `.md`; las mismas pruebas y medidas que la 1.0-16.
+- [~] **1.0-26** (en `auto/estilo-mimi-2026-12-22`) El estilo nuevo «Mimi» por defecto; el aspecto de la 0.9.8 pasa a ser el tema «Simple». Diseño aprobado por el usuario el 19/12/2026: [`docs/diseno/estilo-mimi/`](../diseno/estilo-mimi/DISENO.md).
+  - v0.10.0 (el usuario confirma el número) · L · Depende de: — · Bloquea: la tanda «Sitio en el estilo nuevo».
+  - Sin rupturas de API (D2): mismas entradas, salidas, selectores y atributos `data-*`. Todo sale de variables `--mimi-`.
+  - Partes: T1, variables y «Simple»; T2, la luz y la píldora compartidas; T3, acciones y campos; T4, navegación, avisos y capas simples; T5, listas y capas; T6, el selector de tema del sitio; T7, el cierre. Lo hecho y lo que queda, en `docs/auto/estilo-mimi-2026-12-22.md`.
+  - Criterios de hecho: con «Simple», igual que la 0.9.8 (Playwright); contraste AA en claro y oscuro; «Reducir movimiento» quita la luz, los deslizamientos y los resortes; ningún presupuesto subido.
 - También pueden salir en una 0.9.x, sin prisa y sin API nueva: la **5.12** (en `plataforma.md`; en la próxima rama, decidido por el usuario el 07/12/2026), la **5.14** (se decide al llegar a la 1.0-18), la **M.32**, la **M.33** y la **M.34** (en `mantenimiento.md`), y el **Grupo 5** (D9, [`grupo-5.md`](grupo-5.md)). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron. La M.22 se hizo el 07/12/2026.)
 
 ## Publicación de la 0.9.1 (registro)

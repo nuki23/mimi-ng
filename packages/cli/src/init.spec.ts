@@ -26,6 +26,7 @@ const BASE_FILES = [
   'theme/types.ts',
   'theme/provider.ts',
   'theme/neutral.ts',
+  'theme/simple.ts',
   'theme/index.ts',
   'utils/cn.ts',
   'utils/control-styles.ts',
