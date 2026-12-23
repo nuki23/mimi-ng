@@ -7,7 +7,7 @@ import { expect, openDoc, test } from './fixtures';
  * el elemento o su `::after`, lo que sea mayor, en la demo de cada página.
  */
 test.describe('con ratón', () => {
-  test('nada cambia: Button md sigue en 40 px y el Checkbox sin área extra', async ({
+  test('nada cambia: Button md sigue en 44 px y el Checkbox sin área extra', async ({
     page,
     isMobile,
   }) => {
@@ -18,7 +18,7 @@ test.describe('con ratón', () => {
     expect(await box.evaluate((el) => getComputedStyle(el, '::after').content)).toBe('none');
     await openDoc(page, '/docs/components/button');
     const button = page.locator('[data-slot="doc-page"] [data-slot="example"] button').first();
-    expect((await button.boundingBox())!.height).toBe(40);
+    expect((await button.boundingBox())!.height).toBe(44);
   });
 });
 

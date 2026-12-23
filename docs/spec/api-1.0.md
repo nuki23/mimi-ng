@@ -765,7 +765,7 @@ Agregado en la 0.9.4 (G5.5, D14), después de congelar la API: es una adición, 
 | `MimiLight`     | `[mimiLight]`          | —           | —       |
 
 - Los estilos de los campos (`field*Styles`, `control*Styles`, `buttonFocusStyles`, `choicePressStyles`) son públicos: sirven para un control propio con el aspecto de Mimi.
-- **Exports** (`index.ts`): `MIMI_SIZE`, `MimiLight`, `MimiSize`, `MimiSizeContext`, `MimiSizeScope`, `MimiSized`, `buttonFocusStyles`, `choicePressStyles`, `cn`, `controlDisabledStyles`, `controlInvalidStyles`, `controlPressStyles`, `fieldBoxStyles`, `fieldButtonHoverStyles`, `fieldFocusStyles`, `fieldNativeStyles`, `fieldTriggerBoxStyles`, `fieldTriggerStyles`, `injectMimiSize`, `lightSolidStyles`, `lightStyles`, `pillStyles`.
+- **Exports** (`index.ts`): `MIMI_SIZE`, `MimiLight`, `MimiSize`, `MimiSizeContext`, `MimiSizeScope`, `MimiSized`, `buttonFocusOutsideStyles`, `buttonFocusStyles`, `choicePressStyles`, `cn`, `controlDisabledStyles`, `controlInvalidStyles`, `controlPressStyles`, `fieldBoxStyles`, `fieldButtonHoverStyles`, `fieldFocusStyles`, `fieldNativeStyles`, `fieldTriggerBoxStyles`, `fieldTriggerStyles`, `injectMimiSize`, `lightOffStyles`, `lightSolidStyles`, `lightStyles`, `pillStyles`.
 
 ### theme
 

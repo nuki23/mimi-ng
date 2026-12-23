@@ -73,6 +73,17 @@ describe('hoja de las páginas de componentes (M.23)', () => {
     await expect(pending).resolves.toBe(true);
   });
 
+  it.each(['/docs/theme', '/docs/sizes'])(
+    '%s también la pide: Checkbox, Switch y Avatar no van en el CSS global (0.10.0)',
+    async (url) => {
+      const pending = run(url) as Promise<boolean>;
+      const link = document.head.querySelector<HTMLLinkElement>('link[data-mimi-components]')!;
+      expect(link).not.toBeNull();
+      link.dispatchEvent(new Event('load'));
+      await expect(pending).resolves.toBe(true);
+    },
+  );
+
   it('si la hoja se demora más que el tope, la página se pinta igual', async () => {
     TestBed.configureTestingModule({
       providers: [{ provide: COMPONENTS_STYLES_WAIT_MS, useValue: 20 }],

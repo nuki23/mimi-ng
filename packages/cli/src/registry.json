@@ -153,7 +153,7 @@
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
-      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/size"]
+      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/light", "utils/size"]
     },
     "button-group": {
       "type": "component",
@@ -326,7 +326,13 @@
       "peerDependencies": {
         "@angular/forms": "^22.0.0"
       },
-      "registryDependencies": ["utils/cn", "utils/field-state", "utils/field-styles", "utils/size"]
+      "registryDependencies": [
+        "utils/cn",
+        "utils/field-state",
+        "utils/field-styles",
+        "utils/light",
+        "utils/size"
+      ]
     },
     "input-otp": {
       "type": "component",
@@ -346,7 +352,13 @@
       "peerDependencies": {
         "@angular/forms": "^22.0.0"
       },
-      "registryDependencies": ["utils/cn", "utils/field-state", "utils/field-styles", "utils/size"]
+      "registryDependencies": [
+        "utils/cn",
+        "utils/field-state",
+        "utils/field-styles",
+        "utils/light",
+        "utils/size"
+      ]
     },
     "password": {
       "type": "component",
@@ -363,6 +375,7 @@
         "utils/cn",
         "utils/control-styles",
         "utils/field-styles",
+        "utils/light",
         "utils/size"
       ]
     },
@@ -425,6 +438,7 @@
         "utils/overlay",
         "utils/overlay-config",
         "utils/sheet",
+        "utils/light",
         "utils/size"
       ]
     },
@@ -472,6 +486,7 @@
         "utils/field-state",
         "utils/field-styles",
         "utils/overlay-config",
+        "utils/light",
         "utils/size"
       ]
     },
@@ -493,6 +508,7 @@
         "utils/field-state",
         "utils/field-styles",
         "utils/overlay-config",
+        "utils/light",
         "utils/size"
       ]
     },
@@ -523,6 +539,7 @@
         "utils/control-styles",
         "utils/field-state",
         "utils/overlay-config",
+        "utils/light",
         "utils/size"
       ]
     },
@@ -558,6 +575,7 @@
         "utils/field-state",
         "utils/field-styles",
         "utils/overlay-config",
+        "utils/light",
         "utils/size"
       ]
     },
@@ -576,6 +594,7 @@
         "utils/cn",
         "utils/field-state",
         "utils/field-styles",
+        "utils/light",
         "utils/size"
       ]
     },
@@ -662,6 +681,7 @@
         "utils/control-styles",
         "utils/field-state",
         "utils/field-styles",
+        "utils/light",
         "utils/size"
       ]
     },
@@ -702,6 +722,7 @@
         "utils/overlay",
         "utils/overlay-config",
         "utils/sheet",
+        "utils/light",
         "utils/size"
       ]
     },
@@ -805,6 +826,7 @@
         "utils/control-styles",
         "utils/field-state",
         "utils/field-styles",
+        "utils/light",
         "utils/size"
       ]
     },

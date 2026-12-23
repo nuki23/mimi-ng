@@ -24,10 +24,11 @@ describe('SiteIconButton (M.25)', () => {
   beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter([])] }));
 
   it('tiene las mismas clases que mimiBtn fantasma de ícono con las de la cabecera', () => {
+    // Menos la luz: estos botones no llevan la directiva que la mueve.
     const expected = cn(
       mimiButtonVariants({ variant: 'ghost', tone: 'secondary', size: 'icon' }),
       HEADER_EXTRAS,
-    );
+    ).replace(' mimi-light [--mimi-light-opacity:0.8]', '');
     expect(SITE_ICON_BUTTON_CLASSES).toBe(expected);
   });
 

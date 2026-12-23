@@ -30,6 +30,7 @@ import {
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 import { fieldTriggerBoxStyles } from '@/components/ui/utils/field-styles';
@@ -219,7 +220,7 @@ const OPTION_CLASSES = cn(
 );
 
 const TRIGGER_CLASSES = cn(
-  'group/select relative flex w-full min-w-0 items-center gap-2 pr-2.5 pl-3 font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
+  'group/select relative flex w-full min-w-0 items-center gap-2 pr-2.5 pl-[var(--mimi-input-px,0.75rem)] font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
   'h-[var(--mimi-select-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))]',
   // Borde, hover, foco (solo con el teclado: `data-focus-visible`, origen del FocusMonitor),
   // clic (se hunde y crece el halo), error, deshabilitado y solo lectura: los de todos los campos
@@ -290,6 +291,7 @@ const SEARCH_INPUT_CLASSES =
   selector: 'mimi-select',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   imports: [
+    MimiLight,
     Combobox,
     ComboboxPopup,
     ComboboxWidget,
@@ -306,6 +308,7 @@ const SEARCH_INPUT_CLASSES =
   template: `
     <div
       #box
+      mimiLight
       [class]="classes()"
       [attr.data-state]="open() ? 'open' : 'closed'"
       [attr.data-invalid]="showInvalid() ? '' : null"

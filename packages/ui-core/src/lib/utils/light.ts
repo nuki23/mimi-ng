@@ -11,6 +11,9 @@ export const lightStyles = 'relative isolate mimi-light';
 export const lightSolidStyles =
   '[--mimi-light-in:var(--mimi-glow-solid)] [--mimi-light-edge:var(--mimi-glow-solid-edge)]';
 
+/** Una pieza que no la enciende (un botón con aspecto de enlace). */
+export const lightOffStyles = '[--mimi-glow-strength:0]';
+
 /** En estos estados la luz no se enciende. */
 const OFF =
   ':disabled, [aria-disabled="true"], [data-disabled], [readonly], [data-readonly], [aria-busy="true"]';

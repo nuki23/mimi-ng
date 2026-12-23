@@ -105,9 +105,9 @@ describe('los números y los datos de la portada', () => {
     expect(value('border')).toBe(THEME_VALUES.border);
     expect(value('radius')).toBe(THEME_VALUES.radius);
     expect(value('border-width')).toBe(THEME_VALUES.borderWidth);
-    // «…y unas 290 variables más»: las que define el archivo, menos las seis que se ven.
+    // «…y unas 310 variables más»: las que define el archivo, menos las seis que se ven.
     const names = new Set(Array.from(css.matchAll(/^\s+(--mimi-[\w-]+):/gm), (m) => m[1]));
-    expect(Math.abs(names.size - 6 - 290)).toBeLessThanOrEqual(15);
+    expect(Math.abs(names.size - 6 - 310)).toBeLessThanOrEqual(15);
   });
 
   it('el ejemplo de código importa componentes que existen', () => {

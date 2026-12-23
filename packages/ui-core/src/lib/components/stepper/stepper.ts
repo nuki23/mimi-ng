@@ -18,7 +18,7 @@ import {
   untracked,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
-import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
+import { buttonFocusOutsideStyles } from '@/components/ui/utils/control-styles';
 import { MimiSized } from '@/components/ui/utils/size';
 import { MIMI_STEPPER_TEXT } from './stepper-texts';
 
@@ -81,7 +81,7 @@ const LAYOUT = {
 const BUTTON_CLASSES = cn(
   'group/step rounded-[var(--mimi-radius-sm)] bg-transparent p-0 font-sans',
   'not-aria-disabled:cursor-pointer aria-disabled:cursor-not-allowed',
-  buttonFocusStyles,
+  buttonFocusOutsideStyles,
 );
 
 const INDICATOR_CLASSES = cn(

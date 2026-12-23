@@ -16,6 +16,7 @@ import { MimiChip } from '@/components/ui/chip';
 import { injectMimiChipAnnouncer } from '@/components/ui/chip/chip';
 import { cn } from '@/components/ui/utils/cn';
 import { fieldBoxStyles } from '@/components/ui/utils/field-styles';
+import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_FIELD_CONTROL,
@@ -58,9 +59,10 @@ const trim = (tag: string): string => tag.trim();
 @Component({
   selector: 'mimi-tags-input',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
-  imports: [MimiChip],
+  imports: [MimiChip, MimiLight],
   template: `
     <div
+      mimiLight
       data-slot="box"
       [class]="boxClasses()"
       [attr.data-invalid]="invalidShown() ? '' : null"

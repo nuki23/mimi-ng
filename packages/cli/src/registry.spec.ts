@@ -186,6 +186,7 @@ describe('registry.json', () => {
       'utils/control-styles',
       'utils/field-state',
       'utils/field-styles',
+      'utils/light',
       'utils/size',
       'input',
     ]);

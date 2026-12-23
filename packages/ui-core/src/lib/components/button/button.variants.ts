@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { buttonFocusStyles, controlDisabledStyles } from '@/components/ui/utils/control-styles';
+import { lightOffStyles, lightSolidStyles, lightStyles } from '@/components/ui/utils/light';
 
 /** Cómo se ve el botón (spec 4, «Variante y tono»). El color va en `tone`. */
 export type MimiButtonVariant = 'solid' | 'soft' | 'outline' | 'ghost' | 'link';
@@ -9,34 +10,37 @@ export type MimiButtonTone = 'primary' | 'secondary' | 'success' | 'warning' | '
 
 /**
  * Colores de cada tono en cada variante: una fila por tono, una entrada por variante. Todas las
- * clases van completas y literales para que Tailwind las detecte. El diseño traía solid, soft y
- * outline con tono; las celdas de secondary, ghost y link con tono son las de Mimi (spec 13).
+ * clases van completas y literales para que Tailwind las detecte.
+ *
+ * Sólidos: `<tono>-solid` (con texto claro y una línea de luz arriba). El secundario y los suaves
+ * llevan el fondo de los campos, borde fino y la misma línea. El contorno es transparente. Lo que
+ * va después de la coma en cada `var()` es lo que se ve con el tema «Simple».
  */
 const TONE_CLASSES = {
   primary: {
     solid:
-      'bg-primary text-primary-foreground shadow-primary hover:not-disabled:not-aria-busy:bg-primary-hover hover:not-disabled:not-aria-busy:shadow-primary-hover active:not-aria-busy:ring-[length:var(--mimi-focus-ring-width,3px)] active:not-aria-busy:ring-ring-soft',
-    soft: 'bg-secondary text-secondary-foreground hover:not-disabled:not-aria-busy:bg-primary-soft-hover',
+      'border-primary-solid-border bg-primary-solid text-primary-solid-foreground shadow-primary-solid hover:not-disabled:not-aria-busy:bg-primary-solid-hover hover:not-disabled:not-aria-busy:shadow-primary-solid-hover active:not-aria-busy:ring-ring-soft',
+    soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-secondary))] text-secondary-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-primary-soft-hover))]',
     outline:
-      'border-primary-border bg-transparent text-secondary-foreground hover:not-disabled:not-aria-busy:bg-primary-subtle',
+      'border-[color:var(--mimi-rim,var(--mimi-primary-border))] bg-transparent text-secondary-foreground hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,var(--mimi-primary-border))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-primary-subtle))]',
     ghost:
-      'bg-transparent text-foreground hover:not-disabled:not-aria-busy:bg-accent hover:not-disabled:not-aria-busy:text-accent-foreground',
-    link: 'bg-transparent text-primary',
+      'bg-transparent text-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] hover:not-disabled:not-aria-busy:text-accent-foreground',
+    link: 'bg-transparent text-[color:var(--mimi-selected-fg,var(--mimi-primary))]',
   },
   secondary: {
     solid:
-      'bg-secondary text-secondary-foreground shadow-neutral hover:not-disabled:not-aria-busy:bg-secondary-hover hover:not-disabled:not-aria-busy:shadow-neutral-hover active:not-aria-busy:ring-[length:var(--mimi-focus-ring-width,3px)] active:not-aria-busy:ring-ring-soft',
-    soft: 'bg-muted text-foreground hover:not-disabled:not-aria-busy:bg-accent hover:not-disabled:not-aria-busy:text-accent-foreground',
+      'border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-soft-bg,var(--mimi-secondary))] text-secondary-foreground shadow-[shadow:var(--mimi-top-light,var(--mimi-shadow-neutral))] hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,transparent)] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-secondary-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-top-light,var(--mimi-shadow-neutral-hover))] active:not-aria-busy:ring-ring-soft',
+    soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-muted))] text-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-accent))] hover:not-disabled:not-aria-busy:text-accent-foreground',
     outline:
-      'border-border bg-card text-foreground shadow-neutral hover:not-disabled:not-aria-busy:bg-accent hover:not-disabled:not-aria-busy:text-accent-foreground hover:not-disabled:not-aria-busy:shadow-neutral-hover active:not-aria-busy:ring-[length:var(--mimi-focus-ring-width,3px)] active:not-aria-busy:ring-ring-soft',
+      'border-[color:var(--mimi-rim,var(--mimi-border))] bg-[color:var(--mimi-button-outline-bg,var(--mimi-card))] text-foreground shadow-[shadow:var(--mimi-button-outline-shadow,var(--mimi-shadow-neutral))] hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,var(--mimi-border))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] hover:not-disabled:not-aria-busy:text-accent-foreground hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-outline-shadow,var(--mimi-shadow-neutral-hover))] active:not-aria-busy:ring-ring-soft',
     ghost:
-      'bg-transparent text-foreground hover:not-disabled:not-aria-busy:bg-accent hover:not-disabled:not-aria-busy:text-accent-foreground',
+      'bg-transparent text-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] hover:not-disabled:not-aria-busy:text-accent-foreground',
     link: 'bg-transparent text-foreground',
   },
   success: {
     solid:
-      'bg-success text-success-foreground shadow-success hover:not-disabled:not-aria-busy:bg-success-hover hover:not-disabled:not-aria-busy:shadow-success-hover active:not-aria-busy:ring-[length:var(--mimi-focus-ring-width,3px)] active:not-aria-busy:ring-success-ring',
-    soft: 'bg-success-soft text-success-soft-foreground hover:not-disabled:not-aria-busy:bg-success-soft-hover',
+      'border-success-solid-border bg-success-solid text-success-solid-foreground shadow-success-solid hover:not-disabled:not-aria-busy:bg-success-solid-hover hover:not-disabled:not-aria-busy:shadow-success-solid-hover active:not-aria-busy:ring-success-ring',
+    soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-success-soft))] text-success-soft-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-success-soft-hover))]',
     outline:
       'border-success-border bg-transparent text-success-soft-foreground hover:not-disabled:not-aria-busy:bg-success-subtle',
     ghost:
@@ -45,8 +49,8 @@ const TONE_CLASSES = {
   },
   warning: {
     solid:
-      'bg-warning text-warning-foreground shadow-warning hover:not-disabled:not-aria-busy:bg-warning-hover hover:not-disabled:not-aria-busy:shadow-warning-hover active:not-aria-busy:ring-[length:var(--mimi-focus-ring-width,3px)] active:not-aria-busy:ring-warning-ring',
-    soft: 'bg-warning-soft text-warning-soft-foreground hover:not-disabled:not-aria-busy:bg-warning-soft-hover',
+      'border-warning-solid-border bg-warning-solid text-warning-solid-foreground shadow-warning-solid hover:not-disabled:not-aria-busy:bg-warning-solid-hover hover:not-disabled:not-aria-busy:shadow-warning-solid-hover active:not-aria-busy:ring-warning-ring',
+    soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-warning-soft))] text-warning-soft-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-warning-soft-hover))]',
     outline:
       'border-warning-border bg-transparent text-warning-soft-foreground hover:not-disabled:not-aria-busy:bg-warning-subtle',
     ghost:
@@ -55,8 +59,8 @@ const TONE_CLASSES = {
   },
   info: {
     solid:
-      'bg-info text-info-foreground shadow-info hover:not-disabled:not-aria-busy:bg-info-hover hover:not-disabled:not-aria-busy:shadow-info-hover active:not-aria-busy:ring-[length:var(--mimi-focus-ring-width,3px)] active:not-aria-busy:ring-info-ring',
-    soft: 'bg-info-soft text-info-soft-foreground hover:not-disabled:not-aria-busy:bg-info-soft-hover',
+      'border-info-solid-border bg-info-solid text-info-solid-foreground shadow-info-solid hover:not-disabled:not-aria-busy:bg-info-solid-hover hover:not-disabled:not-aria-busy:shadow-info-solid-hover active:not-aria-busy:ring-info-ring',
+    soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-info-soft))] text-info-soft-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-info-soft-hover))]',
     outline:
       'border-info-border bg-transparent text-info-soft-foreground hover:not-disabled:not-aria-busy:bg-info-subtle',
     ghost: 'bg-transparent text-info-soft-foreground hover:not-disabled:not-aria-busy:bg-info-soft',
@@ -64,8 +68,8 @@ const TONE_CLASSES = {
   },
   danger: {
     solid:
-      'bg-destructive text-destructive-foreground shadow-destructive hover:not-disabled:not-aria-busy:bg-destructive-hover hover:not-disabled:not-aria-busy:shadow-destructive-hover active:not-aria-busy:ring-[length:var(--mimi-focus-ring-width,3px)] active:not-aria-busy:ring-destructive-ring',
-    soft: 'bg-destructive-soft text-destructive-soft-foreground hover:not-disabled:not-aria-busy:bg-destructive-soft-hover',
+      'border-destructive-solid-border bg-destructive-solid text-destructive-solid-foreground shadow-destructive-solid hover:not-disabled:not-aria-busy:bg-destructive-solid-hover hover:not-disabled:not-aria-busy:shadow-destructive-solid-hover active:not-aria-busy:ring-destructive-ring',
+    soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-destructive-soft))] text-destructive-soft-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-destructive-soft-hover))]',
     outline:
       'border-destructive-border bg-transparent text-destructive-soft-foreground hover:not-disabled:not-aria-busy:bg-destructive-subtle',
     ghost:
@@ -73,6 +77,10 @@ const TONE_CLASSES = {
     link: 'bg-transparent text-destructive-soft-foreground',
   },
 } as const satisfies Record<MimiButtonTone, Record<MimiButtonVariant, string>>;
+
+/** El halo al presionar de los botones con relieve; el estilo Mimi lo pone en 0. */
+const PRESS_RING =
+  'active:not-aria-busy:ring-[length:var(--mimi-button-press-ring,var(--mimi-focus-ring-width,3px))]';
 
 /**
  * Clases de mimiBtn. Todas literales para
@@ -86,8 +94,12 @@ const SIZE_SCALE =
 
 export const mimiButtonVariants = cva(
   [
-    'relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap select-none',
-    'rounded-[var(--mimi-button-radius,var(--mimi-radius,0.75rem))]',
+    'inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap select-none',
+    lightStyles,
+    '[--mimi-light-opacity:0.8]',
+    // Radio: el alto × 0,38, sin pasar de 1,2 × el radio del tema (0 da esquinas rectas); con un
+    // radio grande lo sigue (hasta la píldora). Sin esas dos variables, el radio del tema.
+    'rounded-[var(--mimi-button-radius,max(min(calc(var(--mimi-button-h,2.5rem)*var(--mimi-button-radius-ratio,1)),calc(var(--mimi-radius,0.75rem)*var(--mimi-button-radius-max,1))),calc(var(--mimi-radius,0.75rem)_-_0.5rem)))]',
     'border-[length:var(--mimi-button-border-width,var(--mimi-border-width,1px))] border-transparent',
     'font-sans leading-none font-[weight:var(--mimi-button-font-weight,500)] tracking-[var(--mimi-button-letter-spacing,normal)]',
     '[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
@@ -109,11 +121,12 @@ export const mimiButtonVariants = cva(
   {
     variants: {
       variant: {
-        solid: '',
-        soft: '',
+        solid: PRESS_RING,
+        soft: 'border-[color:var(--mimi-rim,transparent)] shadow-[shadow:var(--mimi-top-light,0_0_transparent)] hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,transparent)]',
         outline: '',
         ghost: '',
-        link: 'underline-offset-4 hover:not-disabled:not-aria-busy:underline',
+        // Un enlace no lleva luz.
+        link: `${lightOffStyles} underline-offset-4 hover:not-disabled:not-aria-busy:underline`,
       },
       tone: {
         primary: '',
@@ -141,6 +154,13 @@ export const mimiButtonVariants = cva(
           class: cls,
         })),
       ),
+      { variant: 'outline', tone: 'secondary', class: PRESS_RING },
+      // Sobre un color, la luz es blanca y el contorno del foco, que va por dentro, también.
+      {
+        variant: 'solid',
+        tone: ['primary', 'success', 'warning', 'info', 'danger'],
+        class: `${lightSolidStyles} focus-visible:outline-[color:var(--mimi-button-focus-solid,var(--mimi-ring))]`,
+      },
       // El enlace del diseño solo tiene 4px de padding horizontal.
       { variant: 'link', size: ['md', 'sm', 'lg'], class: 'px-1' },
     ],

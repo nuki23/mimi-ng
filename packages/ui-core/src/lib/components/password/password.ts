@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { MimiInput } from '@/components/ui/input';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 import { fieldBoxStyles, fieldButtonHoverStyles } from '@/components/ui/utils/field-styles';
@@ -56,15 +57,15 @@ export function mimiPasswordLevel(
 
 const BOX_CLASSES = cn(
   'relative flex w-full min-w-0 items-center gap-1.5 font-sans text-foreground mimi-transition',
-  'h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))] ps-3 pe-1',
+  'h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))] ps-[var(--mimi-input-px,0.75rem)] pe-1',
   // Borde, hover, foco, error y deshabilitado: los de Input, con sus tokens (utils/control-styles).
   fieldBoxStyles,
   // El input del usuario (mimiInput) va sin su caja: la caja es esta. Sin el ojo de Edge.
   '[&_input]:h-full [&_input]:min-w-0 [&_input]:flex-1 [&_input]:rounded-none [&_input]:border-0 [&_input]:bg-transparent [&_input]:p-0 [&_input]:shadow-none',
   '[&_input]:focus-visible:ring-0 [&_input]:disabled:opacity-100 [&_input::-ms-reveal]:hidden',
-  // El halo (foco y clic) lo dibuja la caja: el input de dentro nunca lleva el suyo, ni su fondo
-  // de solo lectura.
-  '[&_input]:ring-0! [&_input]:bg-transparent!',
+  // El halo (foco y clic), la luz y el hundirse son de la caja: el input de dentro nunca lleva los
+  // suyos, ni su fondo de solo lectura.
+  '[&_input]:ring-0! [&_input]:bg-transparent! [&_input]:bg-none! [&_input]:inset-shadow-none!',
 );
 
 const TOGGLE_CLASSES = cn(
@@ -107,8 +108,10 @@ let nextId = 0;
 @Component({
   selector: 'mimi-password',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
+  imports: [MimiLight],
   template: `
     <div
+      mimiLight
       data-slot="box"
       [class]="boxClasses()"
       [attr.data-invalid]="invalid() ? '' : null"

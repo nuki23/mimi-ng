@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from '@/components/ui/utils/cn';
-import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
+import { buttonFocusOutsideStyles } from '@/components/ui/utils/control-styles';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_FIELD_CONTROL,
@@ -57,7 +57,7 @@ const THUMB_BASE = cn(
   'not-aria-disabled:not-aria-readonly:active:shadow-[shadow:var(--mimi-slider-thumb-active-shadow,0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]',
   // Deshabilitado y solo lectura como los demás campos (utils/field-styles): sin hover.
   'aria-disabled:cursor-not-allowed aria-readonly:cursor-default',
-  buttonFocusStyles,
+  buttonFocusOutsideStyles,
 );
 const DRAGGING =
   'scale-[1.12] cursor-grabbing shadow-[shadow:var(--mimi-slider-thumb-active-shadow,0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]';

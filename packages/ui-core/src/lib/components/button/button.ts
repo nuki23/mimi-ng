@@ -11,6 +11,7 @@ import {
   input,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight } from '@/components/ui/utils/light';
 import { injectMimiSize } from '@/components/ui/utils/size';
 import {
   type MimiButtonSize,
@@ -38,6 +39,7 @@ import {
 @Component({
   selector: 'button[mimiBtn], a[mimiBtn]',
   exportAs: 'mimiBtn',
+  hostDirectives: [MimiLight],
   template: `
     @if (loading()) {
       <svg

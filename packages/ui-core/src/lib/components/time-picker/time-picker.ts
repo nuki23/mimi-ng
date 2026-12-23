@@ -16,6 +16,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import { MimiPopover, MimiPopoverContent, MimiPopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import type { MimiOverlayPresentation } from '@/components/ui/utils/overlay-config';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
@@ -45,7 +46,7 @@ import {
 
 /** El disparador: el mismo de Date Picker (la caja de Input con un botón). */
 const TRIGGER = cn(
-  'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-3 text-left font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground',
+  'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-[var(--mimi-input-px,0.75rem)] text-left font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground',
   'rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))] [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground',
   fieldTriggerStyles,
 );
@@ -101,7 +102,7 @@ const toTime = (value: unknown): number | null => mimiTimeToMinutes(value);
 @Component({
   selector: 'mimi-time-picker',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
-  imports: [MimiPopover, MimiPopoverTrigger, MimiPopoverContent],
+  imports: [MimiLight, MimiPopover, MimiPopoverTrigger, MimiPopoverContent],
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiTimePicker }],
   template: `
     <mimi-popover
@@ -120,6 +121,7 @@ const toTime = (value: unknown): number | null => mimiTimeToMinutes(value);
         #trigger
         type="button"
         mimiPopoverTrigger
+        mimiLight
         [id]="controlId()"
         [class]="classes()"
         [disabled]="disabled()"

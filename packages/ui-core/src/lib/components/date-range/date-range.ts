@@ -28,6 +28,7 @@ import {
 } from '@/components/ui/date-picker/date-picker';
 import { MimiPopover, MimiPopoverContent, MimiPopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import type { MimiOverlayPresentation } from '@/components/ui/utils/overlay-config';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
@@ -91,7 +92,7 @@ let nextId = 0;
 @Component({
   selector: 'mimi-date-range-picker',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
-  imports: [MimiPopover, MimiPopoverTrigger, MimiPopoverContent, MimiCalendar],
+  imports: [MimiLight, MimiPopover, MimiPopoverTrigger, MimiPopoverContent, MimiCalendar],
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiDateRangePicker }],
   template: `
     <mimi-popover
@@ -110,6 +111,7 @@ let nextId = 0;
         #trigger
         type="button"
         mimiPopoverTrigger
+        mimiLight
         [id]="controlId()"
         [class]="classes()"
         [disabled]="disabled()"

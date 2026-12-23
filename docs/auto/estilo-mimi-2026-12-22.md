@@ -32,7 +32,7 @@ Rama `auto/estilo-mimi-2026-12-22`, desde `main` en `985b831` (la 0.9.9). Modo a
 
 - Un preset que cambia el color de un tono (`primary`) y no el de su botón (`primarySolid`) hace que el botón lo siga: los temas propios con `provideMimiTheme` conservan su color. Quien sobrescribe `--mimi-primary` a mano en su CSS, en oscuro, tiene que poner también `--mimi-primary-solid` (va en el CHANGELOG).
 - La página del tema del sitio decía «de fábrica» 12 px y 40 px: ahora 16 y 44 (densidades 40, 44 y 48). Es lo mínimo para que no mienta.
-- El hover de los botones sólidos aclara un 2 % y no el 8 % del diseño: con el 8 % el texto blanco baja de 4,5:1. Lo que se nota es la luz.
+- El hover de los botones sólidos aclara un 4 % (2 % en success, 1 % en danger) y no el 8 % del diseño: con el 8 % el texto blanco baja de 4,5:1. Lo que se nota es la luz.
 
 ## T2. Piezas compartidas
 
@@ -54,3 +54,40 @@ Rama `auto/estilo-mimi-2026-12-22`, desde `main` en `985b831` (la 0.9.9). Modo a
 - Las coordenadas se llaman `--mimi-mx` y `--mimi-my` (regla del prefijo), no `--mx` y `--my`.
 - Un `<input>` y un `<textarea>` no admiten `::before`: su luz es un fondo. El borde que se ilumina junto al puntero necesita `background-clip: border-area` (Chrome y Safari); en Firefox queda el brillo de dentro y el borde de hover. Un campo con un fondo propio (una lupa) lo conserva y no lleva luz (decisión del usuario del 10/12/2026).
 - El CSS global queda a 3,3 kB del aviso de 180 kB: la T3 quita variables derivadas que se pueden ahorrar.
+
+## T3. Acciones y campos
+
+**Plan breve:** los botones, los campos y los controles de elegir leen las variables nuevas con el valor de la 0.9.8 de respaldo; doce campos y Button llevan la directiva de luz; los altos salen de `--mimi-control-height`.
+
+| Criterio                           | Estado | Evidencia                                                                                                                                                                                                 |
+| ---------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Altos 34, 44 y 50, alineados       | Hecho  | `e2e/mimi-style.spec.ts`: Button e Input, mismo alto y misma posición en `/docs/sizes`                                                                                                                    |
+| Checkbox, Radio y Switch de 22 px  | Hecho  | La misma prueba mide Checkbox y Switch; Radio comparte `control-styles.ts` y se miró en las capturas                                                                                                      |
+| La luz sigue al puntero y se apaga | Hecho  | La misma prueba: coordenadas en un campo, blanca en un sólido, y nada con fuerza 0 ni con movimiento reducido                                                                                             |
+| Contraste de sólidos y bordes      | Hecho  | `contrast.spec.ts` y axe en claro y oscuro                                                                                                                                                                |
+| Campos y botones se hunden         | Hecho  | `field-depth.spec.ts`; con movimiento reducido, no                                                                                                                                                        |
+| Error con luz roja                 | Hecho  | La regla `data-invalid` / `aria-invalid` de `mimi-light` (`theme-base.css`). Sin prueba automática propia                                                                                                 |
+| «Simple» sigue como la 0.9.8       | Hecho  | Siete páginas en claro y oscuro frente a la 0.9.9: 0,031 % de píxeles distintos como máximo (Select) y 0,000 % en las demás. Button, comparado hasta los 3600 px: más abajo, su tabla de variables creció |
+| Cero rupturas de API               | Hecho  | `api-1.0.spec.ts`: dos exportaciones nuevas en `utils` (`buttonFocusOutsideStyles`, `lightOffStyles`) y ninguna quitada                                                                                   |
+
+**Bundle:** JS inicial 306,60 / 99,00 kB (+0,11 / +0,05); CSS global 166,84 / 24,25 kB (−9,9 / −1,0 frente a T2). El CSS llegó a 186,91 kB, por encima del aviso de 180: seis componentes (Avatar, Checkbox, Confirm, Dialog, Popover y Switch) y las páginas de estados y tema pasaron a `components.css`, que se pide aparte. El presupuesto no se tocó.
+
+**e2e (Chromium de escritorio):** la batería completa dio 780 en verde y 22 en rojo.
+
+- **Medidas que cambian por diseño** (11): las pruebas esperaban los altos y la letra de la 0.9.8, o un campo sin ninguna sombra (ahora lleva la línea de luz por dentro). Se actualizaron.
+- **Dos defectos del sitio, arreglados:** a 320 px con el tamaño `md`, los botones junto al título desbordaban la página, y ahora pasan a otra línea; y «Ver código», 2 px más alto, tapaba parte de la segunda línea.
+- **Nueve por tiempo de espera** con seis procesos a la vez (portada, `motion-vars`, hojas y la medida de los controles de elegir): en verde al repetirlos con tres.
+- Se repitieron los diez archivos con fallos, 167 pruebas en verde. La batería entera no se volvió a pasar después de los arreglos: se pasa al final de la tanda.
+
+**Capturas:** `C:\t\capturas\2026-12-22\estilo-mimi\t3` y `…\t3-simple`.
+
+**Alertas:**
+
+- El brillo blanco sobre un sólido baja un momento el contraste del texto a cerca de 4:1 junto al puntero.
+- En `sm`, un campo de 34 px con radio 16 queda casi en píldora, y el botón, con 13. Así lo dice el diseño.
+- Los botones de la cabecera del sitio no llevan luz: meterla ahí llevaría la directiva al JS inicial.
+- Badge en oscuro sigue en el `primary` claro.
+
+**NO COMPROBADO:** Safari (WebKit no está instalado aquí) y Firefox, donde el borde de luz de los `<input>` no se pinta.
+
+**Archivos:** en `ui-core`, `theme-base.css`, `simple.ts`, `cn.ts`, `control-styles.ts`, `field-styles.ts`, `light.ts`, Button, Checkbox, Radio Group, Switch, los doce campos (Input, Textarea, Select, Combobox, Date Picker, Date Range, Time Picker, Number Input, Input Mask, Password, Tags Input y Color Picker), Slider, Stepper, Image Preview y sus pruebas; en `docs`, `components-styles`, `icon-button`, `component-tokens`, `sections-text`, `styles.css`, `components.css`, `install-map.json` y `e2e/mimi-style.spec.ts` (nuevo); en la CLI, `registry.json` y sus pruebas; `docs/spec/api-1.0.md`.

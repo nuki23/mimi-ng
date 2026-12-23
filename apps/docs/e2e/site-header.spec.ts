@@ -15,7 +15,7 @@ async function open(page: import('@playwright/test').Page, path: string) {
   await page.locator('app-site-header-menus').waitFor({ state: 'attached', timeout: 15_000 });
 }
 
-test('sin elección: oscuro y sm en todo el sitio (un Button sin size mide 32 px)', async ({
+test('sin elección: oscuro y sm en todo el sitio (un Button sin size mide 34 px)', async ({
   page,
 }, info) => {
   test.skip(isPhone(info.project.name), 'con el dedo, el área táctil cambia la medida');
@@ -24,7 +24,7 @@ test('sin elección: oscuro y sm en todo el sitio (un Button sin size mide 32 px
   await expect(html).toHaveClass(/\bdark\b/);
   await expect(html).toHaveAttribute('data-size', 'sm');
   const button = page.locator('[data-slot="doc-page"] [data-slot="example"] button').first();
-  await expect.poll(async () => (await button.boundingBox())!.height).toBe(32);
+  await expect.poll(async () => (await button.boundingBox())!.height).toBe(34);
 });
 
 test('navegación principal: la sección actual con aria-current', async ({ page }, info) => {
@@ -59,7 +59,7 @@ test('menú Tema con el teclado: md cambia el tamaño de todo el sitio y se recu
   await menu.getByRole('menuitemradio', { name: 'md' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-size', 'md');
   const button = page.locator('[data-slot="doc-page"] [data-slot="example"] button').first();
-  await expect.poll(async () => (await button.boundingBox())!.height).toBe(40);
+  await expect.poll(async () => (await button.boundingBox())!.height).toBe(44);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-size', 'md');
   // Escape cierra el menú y el foco vuelve al disparador.

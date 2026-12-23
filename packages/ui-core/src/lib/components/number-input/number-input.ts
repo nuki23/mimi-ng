@@ -16,6 +16,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from '@/components/ui/utils/cn';
 import { fieldBoxStyles, fieldButtonHoverStyles } from '@/components/ui/utils/field-styles';
+import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_FIELD_CONTROL,
@@ -85,7 +86,7 @@ const REPEAT_EVERY = 80;
  */
 @Component({
   selector: 'mimi-number-input',
-  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
+  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }, MimiLight],
   template: `
     <button
       type="button"

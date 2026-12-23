@@ -51,6 +51,7 @@ import {
 import { cn } from '@/components/ui/utils/cn';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 import { fieldBoxStyles } from '@/components/ui/utils/field-styles';
+import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_FIELD_CONTROL,
@@ -124,7 +125,7 @@ const BOX_CLASSES = cn(
 /** Simple: el alto de los controles. Múltiple: la caja de Tags Input, que crece con los chips. */
 const BOX_MODE_CLASSES = {
   single:
-    'h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] gap-2 pl-3',
+    'h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] gap-2 pl-[var(--mimi-input-px,0.75rem)]',
   multiple:
     'min-h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] flex-wrap gap-1.5 py-[5px] pl-1.5 in-data-[size=sm]:py-[3px]',
 } as const;
@@ -223,6 +224,7 @@ export class MimiComboboxOption {
   selector: 'mimi-combobox',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   imports: [
+    MimiLight,
     Combobox,
     ComboboxPopup,
     CdkConnectedOverlay,
@@ -235,6 +237,7 @@ export class MimiComboboxOption {
   template: `
     <div
       #box
+      mimiLight
       data-slot="box"
       [class]="classes()"
       [attr.data-state]="open() ? 'open' : 'closed'"

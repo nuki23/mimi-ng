@@ -95,6 +95,7 @@ describe('mimi (alias ui)', () => {
         'utils/control-styles.ts',
         'utils/field-state.ts',
         'utils/field-styles.ts',
+        'utils/light.ts',
         'utils/size.ts',
       ].sort(),
     );

@@ -14,6 +14,7 @@ import {
 import { type FormValueControl, transformedValue } from '@angular/forms/signals';
 import { cn } from '@/components/ui/utils/cn';
 import { fieldBoxStyles } from '@/components/ui/utils/field-styles';
+import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_FIELD_CONTROL,
@@ -69,7 +70,7 @@ function caretAfterDigits(masked: string, count: number): number {
  * adentro, para poder poner el prefijo y los íconos al lado.
  */
 const BOX_CLASSES = cn(
-  'relative flex w-full min-w-0 cursor-text items-center gap-[var(--mimi-mask-gap,8px)] px-3 font-sans text-foreground mimi-transition',
+  'relative flex w-full min-w-0 cursor-text items-center gap-[var(--mimi-mask-gap,8px)] px-[var(--mimi-input-px,0.75rem)] font-sans text-foreground mimi-transition',
   'h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))]',
   // Los estados de todos los campos (utils/field-styles).
   fieldBoxStyles,
@@ -138,7 +139,7 @@ export class MimiMaskEnd {
  */
 @Component({
   selector: 'mimi-input-mask',
-  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
+  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }, MimiLight],
   template: `
     <ng-content select="[mimiMaskPrefix], [mimiMaskStart]" />
     <span class="relative flex h-full min-w-0 flex-1 items-center">

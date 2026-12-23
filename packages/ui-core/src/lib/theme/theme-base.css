@@ -127,6 +127,14 @@
   --mimi-choice-switch-width: 2.375rem;
   --mimi-choice-switch-width-sm: 2rem;
   --mimi-choice-switch-width-lg: 2.75rem;
+  /* Encendidos: cuánto del color lleva la pista (y el borde), cuánto el punto o el pulgar (el
+     resto, `primary-foreground`), y el tamaño del punto de Radio (14 de 20 px por dentro). */
+  --mimi-choice-tint: 18%;
+  --mimi-choice-edge: 45%;
+  --mimi-choice-dot-mix: 100%;
+  --mimi-choice-dot-size: 70%;
+  --mimi-choice-on-shadow: 0 0 transparent;
+  --mimi-choice-thumb: oklch(1 0 0);
 
   /* Grosores y sombra de los campos (spec 6, «Grosores y sombra de los campos»). Un tema los
      cambia para todos los componentes: los bordes de 1 px usan `--mimi-border-width` (los de
@@ -357,6 +365,16 @@
   --mimi-destructive-solid: oklch(0.577 0.215 27.3);
   --mimi-destructive-solid-foreground: oklch(1 0 0);
   --mimi-button-solid-shadow: inset 0 1px 0 oklch(1 0 0 / 16%);
+  /* Los demás botones: el contorno, transparente y sin sombra; la letra, 600; sin halo al
+     presionar (solo se hunden). */
+  --mimi-button-outline-bg: transparent;
+  --mimi-button-outline-shadow: 0 0 transparent;
+  --mimi-button-font-weight: 600;
+  --mimi-button-press-ring: 0px;
+  /* El foco de un botón de color, que va por dentro: el de su texto. */
+  --mimi-button-focus-solid: currentColor;
+  /* La sombra de dentro de un campo al presionarlo. */
+  --mimi-field-press: inset 0 2px 8px oklch(0.205 0.014 292 / 8%);
 
   color-scheme: light;
 }
@@ -375,6 +393,16 @@
   --mimi-info-solid-border: color-mix(in srgb, var(--mimi-info-solid) 80%, #000);
   --mimi-destructive-solid-hover: color-mix(in srgb, var(--mimi-destructive-solid) 99%, #fff);
   --mimi-destructive-solid-border: color-mix(in srgb, var(--mimi-destructive-solid) 80%, #000);
+
+  /* Fondo suave de los botones (el de los campos) y línea de luz de los campos. */
+  --mimi-soft-bg: var(--mimi-input-background);
+  --mimi-shadow-field: var(--mimi-top-light);
+  /* Checkbox, Radio y Switch: el borde de la pista apagada, el anillo de dentro de la casilla
+     marcada y el halo con el puntero encima. */
+  --mimi-choice-switch-border: var(--mimi-input);
+  --mimi-choice-check-shadow: inset 0 0 0 2px
+    color-mix(in srgb, var(--mimi-primary) var(--mimi-choice-tint, 18%), var(--mimi-card));
+  --mimi-choice-halo: 0 0 0 5px var(--mimi-glow-color);
 }
 
 /* ── Oscuro ────────────────────────────────────── */
@@ -878,6 +906,8 @@
   --mimi-success-solid: oklch(0.527 0.137 150);
   --mimi-success-solid-foreground: oklch(1 0 0);
   --mimi-destructive-solid: oklch(0.585 0.2 25.9);
+  --mimi-field-press: inset 0 2px 8px oklch(0 0 0 / 45%);
+  --mimi-input-border-focus: var(--mimi-rim-hover);
 
   color-scheme: dark;
 }
@@ -950,6 +980,42 @@
   --color-info-soft-foreground: var(--mimi-info-soft-foreground);
   --color-info-hover: var(--mimi-info-hover);
   --color-info-ring: var(--mimi-info-ring);
+  /* Botones sólidos; con un tema anterior o «Simple», el color del tono. */
+  --color-primary-solid: var(--mimi-primary-solid, var(--mimi-primary));
+  --color-primary-solid-foreground: var(
+    --mimi-primary-solid-foreground,
+    var(--mimi-primary-foreground)
+  );
+  --color-primary-solid-hover: var(--mimi-primary-solid-hover, var(--mimi-primary-hover));
+  --color-primary-solid-border: var(--mimi-primary-solid-border, transparent);
+  --color-success-solid: var(--mimi-success-solid, var(--mimi-success));
+  --color-success-solid-foreground: var(
+    --mimi-success-solid-foreground,
+    var(--mimi-success-foreground)
+  );
+  --color-success-solid-hover: var(--mimi-success-solid-hover, var(--mimi-success-hover));
+  --color-success-solid-border: var(--mimi-success-solid-border, transparent);
+  --color-warning-solid: var(--mimi-warning-solid, var(--mimi-warning));
+  --color-warning-solid-foreground: var(
+    --mimi-warning-solid-foreground,
+    var(--mimi-warning-foreground)
+  );
+  --color-warning-solid-hover: var(--mimi-warning-solid-hover, var(--mimi-warning-hover));
+  --color-warning-solid-border: var(--mimi-warning-solid-border, transparent);
+  --color-info-solid: var(--mimi-info-solid, var(--mimi-info));
+  --color-info-solid-foreground: var(--mimi-info-solid-foreground, var(--mimi-info-foreground));
+  --color-info-solid-hover: var(--mimi-info-solid-hover, var(--mimi-info-hover));
+  --color-info-solid-border: var(--mimi-info-solid-border, transparent);
+  --color-destructive-solid: var(--mimi-destructive-solid, var(--mimi-destructive));
+  --color-destructive-solid-foreground: var(
+    --mimi-destructive-solid-foreground,
+    var(--mimi-destructive-foreground)
+  );
+  --color-destructive-solid-hover: var(
+    --mimi-destructive-solid-hover,
+    var(--mimi-destructive-hover)
+  );
+  --color-destructive-solid-border: var(--mimi-destructive-solid-border, transparent);
   --color-primary-soft-hover: var(--mimi-primary-soft-hover);
   --color-primary-border: var(--mimi-primary-border);
   --color-primary-subtle: var(--mimi-primary-subtle);
@@ -1012,6 +1078,19 @@
   --shadow-warning-hover: var(--mimi-shadow-warning-hover);
   --shadow-info: var(--mimi-shadow-info);
   --shadow-info-hover: var(--mimi-shadow-info-hover);
+  --shadow-primary-solid: var(--mimi-button-solid-shadow, var(--mimi-shadow-primary));
+  --shadow-primary-solid-hover: var(--mimi-button-solid-shadow, var(--mimi-shadow-primary-hover));
+  --shadow-success-solid: var(--mimi-button-solid-shadow, var(--mimi-shadow-success));
+  --shadow-success-solid-hover: var(--mimi-button-solid-shadow, var(--mimi-shadow-success-hover));
+  --shadow-warning-solid: var(--mimi-button-solid-shadow, var(--mimi-shadow-warning));
+  --shadow-warning-solid-hover: var(--mimi-button-solid-shadow, var(--mimi-shadow-warning-hover));
+  --shadow-info-solid: var(--mimi-button-solid-shadow, var(--mimi-shadow-info));
+  --shadow-info-solid-hover: var(--mimi-button-solid-shadow, var(--mimi-shadow-info-hover));
+  --shadow-destructive-solid: var(--mimi-button-solid-shadow, var(--mimi-shadow-destructive));
+  --shadow-destructive-solid-hover: var(
+    --mimi-button-solid-shadow,
+    var(--mimi-shadow-destructive-hover)
+  );
   --shadow-popover: var(--mimi-shadow-popover);
   --shadow-glow: var(--mimi-glow);
   --shadow-glow-primary: var(--mimi-glow-primary);

@@ -16,9 +16,17 @@ export const COMPONENTS_STYLES_WAIT_MS = new InjectionToken<number>('COMPONENTS_
 
 /**
  * Páginas que necesitan la hoja: las de componentes, «Estados» (todos los controles juntos),
- * «Formularios» (ejemplos vivos con Combobox, Radio Group…) y «Para IA» (sus piezas).
+ * «Formularios» (ejemplos vivos con Combobox, Radio Group…), «Para IA» (sus piezas) y, desde la
+ * 0.10.0, «Tema» y «Tamaños» (Checkbox, Switch y Avatar ya no van en el CSS global).
  */
-const COMPONENTS_PREFIXES = ['/docs/components', '/docs/states', '/docs/forms', '/docs/ai'];
+const COMPONENTS_PREFIXES = [
+  '/docs/components',
+  '/docs/states',
+  '/docs/forms',
+  '/docs/ai',
+  '/docs/theme',
+  '/docs/sizes',
+];
 
 /** Las hojas pedidas que todavía no llegan. */
 const pending = new WeakMap<HTMLLinkElement, Promise<boolean>>();

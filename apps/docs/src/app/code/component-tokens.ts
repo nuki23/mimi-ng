@@ -196,10 +196,46 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-button-radius',
-      default: '0.75rem',
+      default: '— (el alto × 0,38)',
       inherits: '--mimi-radius',
       preset: true,
-      description: 'Radio.',
+      description: 'Radio fijo, en lugar del que sale del alto.',
+    },
+    {
+      name: '--mimi-button-radius-ratio',
+      default: '0.38',
+      preset: false,
+      description: 'Qué parte del alto es el radio.',
+    },
+    {
+      name: '--mimi-button-radius-max',
+      default: '1.2',
+      preset: false,
+      description: 'Tope del radio: veces el radio del tema.',
+    },
+    {
+      name: '--mimi-button-outline-bg',
+      default: 'transparent',
+      preset: false,
+      description: 'Fondo de outline neutro.',
+    },
+    {
+      name: '--mimi-button-outline-shadow',
+      default: '0 0 transparent',
+      preset: false,
+      description: 'Sombra de outline neutro.',
+    },
+    {
+      name: '--mimi-button-press-ring',
+      default: '0px',
+      preset: false,
+      description: 'Grosor del halo al presionar.',
+    },
+    {
+      name: '--mimi-button-focus-solid',
+      default: 'currentColor',
+      preset: false,
+      description: 'Contorno de foco de los sólidos de color.',
     },
     {
       name: '--mimi-button-px',
@@ -221,7 +257,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-button-font-weight',
-      default: '500',
+      default: '600',
       preset: true,
       description: 'Peso de la letra.',
     },
