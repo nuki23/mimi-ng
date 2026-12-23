@@ -91,3 +91,43 @@ Rama `auto/estilo-mimi-2026-12-22`, desde `main` en `985b831` (la 0.9.9). Modo a
 **NO COMPROBADO:** Safari (WebKit no está instalado aquí) y Firefox, donde el borde de luz de los `<input>` no se pinta.
 
 **Archivos:** en `ui-core`, `theme-base.css`, `simple.ts`, `cn.ts`, `control-styles.ts`, `field-styles.ts`, `light.ts`, Button, Checkbox, Radio Group, Switch, los doce campos (Input, Textarea, Select, Combobox, Date Picker, Date Range, Time Picker, Number Input, Input Mask, Password, Tags Input y Color Picker), Slider, Stepper, Image Preview y sus pruebas; en `docs`, `components-styles`, `icon-button`, `component-tokens`, `sections-text`, `styles.css`, `components.css`, `install-map.json` y `e2e/mimi-style.spec.ts` (nuevo); en la CLI, `registry.json` y sus pruebas; `docs/spec/api-1.0.md`.
+
+## T4. Navegación, avisos y capas simples
+
+**Plan breve:** Card lleva la directiva de luz; Tabs en píldora y Toggle Group leen los colores de lo elegido; Tooltip y Slider comparten la tarjeta pequeña; Toast con tono usa la tarjeta neutra. Los valores de la 0.9.8 quedan de respaldo y en «Simple».
+
+| Criterio                                    | Estado | Evidencia                                                                                                                                                                                                                                                                        |
+| ------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Card con borde de luz                       | Hecho  | `e2e/mimi-style.spec.ts`: la luz sigue al puntero en una tarjeta. `ghost` no la lleva: no tiene caja                                                                                                                                                                             |
+| La píldora se mueve solo al elegir          | Hecho  | La misma prueba, en Toggle Group: con el puntero encima no se mueve y al hacer clic llega al botón. Tabs usa la misma pieza                                                                                                                                                      |
+| Elegido violeta suave, borde parejo de 1 px | Hecho  | `pill-dark.spec.ts`, `tabs.spec.ts`, `toggle-group.spec.ts`; capturas                                                                                                                                                                                                            |
+| Grupo de 44 px, como un campo               | Hecho  | La misma prueba e2e mide Toggle Group en `md`                                                                                                                                                                                                                                    |
+| Tooltip con borde, flecha y resorte         | Hecho  | La misma prueba: anima con `mimi-overlay-spring` y la flecha apunta al centro del botón. Con movimiento reducido, sin animación (`overlay.spec.ts`)                                                                                                                              |
+| El valor del Slider sigue al pulgar         | Hecho  | La burbuja es hija del pulgar y no tiene transición de posición                                                                                                                                                                                                                  |
+| Toast neutro, color solo en el ícono        | Hecho  | `toast.spec.ts` y captura con tres avisos abiertos                                                                                                                                                                                                                               |
+| «Simple» sigue como la 0.9.8                | Hecho  | Diez páginas en claro y oscuro frente a la 0.9.9. Los estilos solo difieren en sombras de 0 px y en el color de un borde de ancho 0, que no se ven, y en los 2 px de «Ver código» (T3). En Tabs y Toast la página cambia de alto porque cambió el texto de su tabla de variables |
+| e2e relacionadas                            | Hecho  | 52 pruebas en verde (Chromium): estilo, áreas táctiles, anchos del tema, portada, paneles y barra lateral                                                                                                                                                                        |
+
+**Comprobaciones:** `pnpm build`, `pnpm test` (1110, 1466 y 245) y `pnpm format:check`, en 0.
+
+**Bundle:** JS inicial 306,60 / 98,99 kB (igual); CSS global 169,90 / 24,66 kB (+3,1 / +0,4: las variables y las clases de los grupos).
+
+**Capturas:** `C:\t\capturas\2026-12-22\estilo-mimi\t4` y `…\t4-simple`.
+
+**Decidido por defecto:**
+
+- La pestaña subrayada sigue como estaba (texto y línea en `foreground`): el diseño solo muestra la píldora.
+- El grupo recorta la píldora (`overflow-hidden`) solo con puntero fino: con el dedo, el área táctil de cada botón es más alta que la caja.
+- Toggle Group `solid` usa el violeta de los botones sólidos, sin halo.
+- La burbuja del Slider sigue a 10 px del pulgar y con flecha de 7 px (el diseño: 6 px y 9 px), y el borde del pulgar, en 2 px (el diseño: 1,5).
+- El tooltip crece desde el botón sin los 8 px de desplazamiento del diseño.
+- El botón de cerrar del Toast sigue en 24 px.
+
+**Alertas:**
+
+- Una tarjeta con `overflow-hidden` puesto por el usuario conserva el brillo de dentro y pierde la luz del borde.
+- Card pasa a ser `relative isolate`: algo con `z-index` dentro de una tarjeta ya no compite con lo de fuera. Va en el CHANGELOG.
+- El Slider en `lg` queda igual que en `md` (pista de 8 px y pulgar de 24): el diseño solo da una medida.
+- La caja del ícono del Toast mide 30 px en los tres tamaños.
+
+**Archivos:** en `ui-core`, `theme-base.css`, `simple.ts`, `overlay.ts`, Card, Tabs, Toggle Group, Tooltip, Slider, Toast y sus pruebas, `pill-dark.spec.ts`, `provider.spec.ts`, `size-scale.spec.ts` y `choice-hover.spec.ts`; en `docs`, `component-tokens` (español e inglés), `install-map.json` y `e2e/mimi-style.spec.ts`; en la CLI, `registry.json`.

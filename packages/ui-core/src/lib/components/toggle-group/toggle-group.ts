@@ -46,8 +46,11 @@ const groupVariants = cva(
   [
     'relative isolate items-stretch align-middle font-sans',
     'gap-[var(--mimi-toggle-group-gap,2px)] p-[var(--mimi-toggle-group-padding,3px)]',
-    'rounded-[calc(var(--mimi-toggle-group-radius,var(--mimi-radius))_+_var(--mimi-toggle-group-padding,3px))]',
-    'bg-[color:var(--mimi-toggle-group-bg,var(--mimi-muted))] mimi-transition',
+    'rounded-[calc(var(--mimi-toggle-group-radius,var(--mimi-radius-group-item,var(--mimi-radius)))_+_var(--mimi-toggle-group-padding,3px))]',
+    'bg-[color:var(--mimi-toggle-group-bg,var(--mimi-soft-bg,var(--mimi-muted)))] mimi-transition',
+    'border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] shadow-[shadow:var(--mimi-top-light,0_0_transparent)]',
+    // Recorta lo que la píldora se pasa al llegar, menos con el dedo (el área táctil sobresale).
+    'pointer-fine:overflow-hidden',
     // Deshabilitado: el grupo entero (el diseño no tiene ítems deshabilitados de a uno).
     'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
     // Error del formulario: un filo de 1px como el borde de Input (el grupo
@@ -75,12 +78,12 @@ const groupVariants = cva(
 /** Fondo y sombra del elegido: el indicador (simple) o cada botón (múltiple). */
 const SELECTED_SURFACE: Record<MimiToggleGroupVariant, string> = {
   default:
-    'bg-[color:var(--mimi-toggle-group-indicator,var(--mimi-card))] shadow-[shadow:var(--mimi-toggle-group-indicator-shadow,var(--mimi-shadow-neutral))]',
-  solid: 'bg-primary shadow-primary',
+    'bg-[color:var(--mimi-toggle-group-indicator,var(--mimi-selected-bg,var(--mimi-card)))] shadow-[shadow:var(--mimi-toggle-group-indicator-shadow,var(--mimi-selected-shadow,var(--mimi-shadow-neutral)))]',
+  solid: 'bg-primary-solid shadow-primary-solid',
 };
 
 /** El indicador de la selección simple (su posición y su ancho van en `style`). */
-const INDICATOR_CLASSES = `${pillStyles} -z-1 rounded-[var(--mimi-toggle-group-radius,var(--mimi-radius))] [--mimi-pill-ease:var(--mimi-toggle-group-spring)]`;
+const INDICATOR_CLASSES = `${pillStyles} -z-1 rounded-[var(--mimi-toggle-group-radius,var(--mimi-radius-group-item,var(--mimi-radius)))] [--mimi-pill-ease:var(--mimi-toggle-group-spring)]`;
 
 /**
  * Posición del indicador: a un relleno del borde; ancho de una columna, (100% − 2 × relleno −
@@ -98,13 +101,13 @@ const INDICATOR_STYLE = {
 const ITEM_CLASSES = cn(
   'relative mimi-touch inline-flex min-w-[var(--mimi-toggle-group-icon-width,44px)] cursor-pointer items-center justify-center gap-1.5 border-0 bg-transparent whitespace-nowrap',
   'h-[var(--mimi-toggle-group-h,var(--mimi-toggle-group-item-height,32px))] px-[var(--mimi-toggle-group-px,var(--mimi-toggle-group-item-px,12px))]',
-  'rounded-[var(--mimi-toggle-group-radius,var(--mimi-radius))]',
-  'text-[length:var(--mimi-toggle-group-font-size,var(--mimi-toggle-group-text,0.84375rem))] font-medium text-[color:var(--mimi-toggle-group-fg,var(--mimi-muted-foreground))]',
+  'rounded-[var(--mimi-toggle-group-radius,var(--mimi-radius-group-item,var(--mimi-radius)))]',
+  'text-[length:var(--mimi-toggle-group-font-size,var(--mimi-toggle-group-text,0.84375rem))] font-[weight:var(--mimi-group-font-weight,500)] text-[color:var(--mimi-toggle-group-fg,var(--mimi-muted-foreground))]',
   '[&_svg]:size-4 [&_svg]:shrink-0',
   // Hover y clic, no en solo lectura (el grupo lleva data-readonly).
-  'mimi-transition enabled:not-in-data-readonly:hover:text-[color:var(--mimi-toggle-group-active-fg,var(--mimi-foreground))]',
+  'mimi-transition enabled:not-in-data-readonly:data-[state=off]:hover:text-[color:var(--mimi-toggle-group-active-fg,var(--mimi-foreground))]',
   // La opción no elegida, además, un fondo suave (13/11/2026); la elegida ya tiene el indicador.
-  'enabled:not-in-data-readonly:data-[state=off]:hover:bg-[color:color-mix(in_oklab,var(--mimi-foreground)_6%,transparent)]',
+  'enabled:not-in-data-readonly:data-[state=off]:hover:bg-[color:var(--mimi-group-hover,color-mix(in_oklab,var(--mimi-foreground)_6%,transparent))]',
   // Clic: se hunde poco y le crece el halo, como Button (utils/field-styles, profundidad B).
   'enabled:not-in-data-readonly:active:scale-(--mimi-press-scale-sm) enabled:not-in-data-readonly:active:ring-[length:var(--mimi-focus-ring-width,3px)] enabled:not-in-data-readonly:active:ring-ring-soft',
   'disabled:cursor-not-allowed in-data-readonly:cursor-default',
@@ -113,8 +116,11 @@ const ITEM_CLASSES = cn(
 
 /** Elegido: más peso y el color activo; en `solid`, el texto sobre primary. */
 const ON_TEXT: Record<MimiToggleGroupVariant, string> = {
-  default: 'font-semibold text-[color:var(--mimi-toggle-group-active-fg,var(--mimi-foreground))]',
-  solid: 'font-semibold text-primary-foreground enabled:hover:text-primary-foreground',
+  default:
+    'font-semibold text-[color:var(--mimi-toggle-group-active-fg,var(--mimi-selected-fg,var(--mimi-foreground)))]',
+  // El foco va por dentro: del color del texto, o no se vería sobre el relleno.
+  solid:
+    'font-semibold text-primary-solid-foreground focus-visible:outline-[color:var(--mimi-button-focus-solid,var(--mimi-ring))]',
 };
 
 /**

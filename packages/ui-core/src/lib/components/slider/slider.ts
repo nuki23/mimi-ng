@@ -150,10 +150,10 @@ const FILL = {
           <span
             aria-hidden="true"
             data-slot="bubble"
-            class="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-[7px] bg-tooltip px-2 py-1 text-xs font-semibold whitespace-nowrap text-tooltip-foreground tabular-nums forced-colors:border-[length:var(--mimi-border-width,1px)]"
+            class="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-[var(--mimi-tooltip-radius,7px)] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-tooltip px-2 py-1 text-xs font-semibold whitespace-nowrap text-tooltip-foreground tabular-nums shadow-[shadow:var(--mimi-float-shadow,0_0_transparent)] forced-colors:border-[length:var(--mimi-border-width,1px)]"
             >{{ thumb.text
             }}<span
-              class="absolute -bottom-[3px] left-1/2 -ml-[3.5px] size-[7px] rotate-45 bg-tooltip forced-colors:-bottom-[4px] forced-colors:border-r-[length:var(--mimi-border-width,1px)] forced-colors:border-b-[length:var(--mimi-border-width,1px)]"
+              class="absolute -bottom-[3px] left-1/2 -ml-[3.5px] size-[7px] rotate-45 border-r-[length:var(--mimi-rim-width,0px)] border-b-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-tooltip forced-colors:-bottom-[4px] forced-colors:border-r-[length:var(--mimi-border-width,1px)] forced-colors:border-b-[length:var(--mimi-border-width,1px)]"
             ></span
           ></span>
         }

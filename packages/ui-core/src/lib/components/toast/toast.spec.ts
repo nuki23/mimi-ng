@@ -144,7 +144,7 @@ describe('injectMimiToast', { timeout: 20_000 }, () => {
       'border-[length:var(--mimi-border-width,1px)]',
       'bg-[color:var(--mimi-toast-bg,var(--mimi-popover))]',
       'border-[color:var(--mimi-toast-border,var(--mimi-border))]',
-      'shadow-[shadow:var(--mimi-toast-shadow,var(--mimi-shadow-popover))]',
+      'shadow-[shadow:var(--mimi-toast-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
       'rounded-[var(--mimi-toast-radius,var(--mimi-radius))]',
       'text-popover-foreground',
     ]) {
@@ -222,21 +222,25 @@ describe('injectMimiToast', { timeout: 20_000 }, () => {
     ]);
   });
 
-  it('outline lleva el color del tono (borde y fondo suave); neutral es la tarjeta de la 0.5.0 (R.5)', async () => {
+  it('outline: la tarjeta del tema, con el color del tono de respaldo; neutral es la tarjeta de la 0.5.0 (R.5)', async () => {
     const { toast, settle, items, row, slot } = await setup();
     const TONES = [
-      ['success', 'success', 'bg-success-soft'],
-      ['warning', 'warning', 'bg-warning-soft'],
-      ['info', 'info', 'bg-info-soft'],
-      ['error', 'destructive', 'bg-destructive-soft'],
+      ['success', 'success'],
+      ['warning', 'warning'],
+      ['info', 'info'],
+      ['error', 'destructive'],
     ] as const;
-    for (const [method, token, soft] of TONES) {
+    for (const [method, token] of TONES) {
       (toast as unknown as Record<string, (t: string, o?: object) => void>)[method]('Con tono');
       await settle();
       const li = items()[0];
       expect(li.dataset['variant'], method).toBe('outline');
-      expect(row(li).classList, method).toContain(`border-${token}-border`);
-      expect(row(li).classList, method).toContain(soft);
+      expect(row(li).classList, method).toContain(
+        `border-[color:var(--mimi-toast-tone-border,var(--mimi-${token}-border))]`,
+      );
+      expect(row(li).classList, method).toContain(
+        `bg-[color:var(--mimi-toast-tone-bg,var(--mimi-${token}-soft))]`,
+      );
       expect(slot(li, 'icon')!.classList, method).toContain(`text-${token}-soft-foreground`);
     }
 
@@ -244,7 +248,7 @@ describe('injectMimiToast', { timeout: 20_000 }, () => {
     await settle();
     const neutral = items()[0];
     expect(neutral.dataset['variant']).toBe('neutral');
-    expect(row(neutral).classList).not.toContain('bg-success-soft');
+    expect(row(neutral).className).not.toContain('success');
     expect(row(neutral).classList).toContain('border-[length:var(--mimi-border-width,1px)]');
     expect(slot(neutral, 'icon')!.classList).toContain('text-success-soft-foreground');
   });

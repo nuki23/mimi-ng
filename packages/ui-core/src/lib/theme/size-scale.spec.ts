@@ -88,7 +88,7 @@ describe('escala de tamaños en el tema ([data-size])', () => {
     expect(at('tabs-text-p')).toEqual(['0.78125rem', '0.84375rem', '0.9375rem']);
     expect(at('toggle-group-h')).toEqual([
       '28px',
-      'var(--mimi-toggle-group-item-height, 32px)',
+      'var(--mimi-toggle-group-item-height, var(--mimi-group-item-height, 32px))',
       '40px',
     ]);
     expect(at('toggle-group-px')).toEqual([

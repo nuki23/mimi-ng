@@ -163,7 +163,7 @@
     "card": {
       "type": "component",
       "files": ["components/card/card.ts", "components/card/index.ts"],
-      "registryDependencies": ["utils/cn", "utils/size"]
+      "registryDependencies": ["utils/cn", "utils/light", "utils/size"]
     },
     "checkbox": {
       "type": "component",

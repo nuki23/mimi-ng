@@ -114,9 +114,21 @@ export function mimiArrowOffset(
 /**
  * Entrada y salida de los overlays, para el `styles` del componente. Valores de
  * --mimi-transition (spec 6.6): 0.15s cubic-bezier(.2,.8,.2,1), escala desde --mimi-press-scale.
- * Sin animación con movimiento reducido. El panel lleva `data-mimi-overlay-panel` y `data-state`.
+ * Sin animación con movimiento reducido. El panel lleva `data-mimi-overlay-panel` y `data-state`; con
+ * `data-mimi-spring` (lo que sale de un botón), entra con el resorte del tema (`--mimi-spring`).
  */
 export const MIMI_OVERLAY_ANIMATION = `
+  @keyframes mimi-overlay-spring {
+    from {
+      scale: var(--mimi-spring-from, var(--mimi-press-scale));
+      filter: blur(var(--mimi-spring-blur, 0px));
+    }
+  }
+  @keyframes mimi-overlay-fade {
+    from {
+      opacity: 0;
+    }
+  }
   @keyframes mimi-overlay-in {
     from {
       opacity: 0;
@@ -131,6 +143,11 @@ export const MIMI_OVERLAY_ANIMATION = `
   }
   [data-mimi-overlay-panel][data-state='open'] {
     animation: mimi-overlay-in 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [data-mimi-overlay-panel][data-mimi-spring][data-state='open'] {
+    animation:
+      mimi-overlay-spring var(--mimi-spring, 0.15s cubic-bezier(0.2, 0.8, 0.2, 1)),
+      mimi-overlay-fade 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   [data-mimi-overlay-panel][data-state='closed'] {
     animation: mimi-overlay-out 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;

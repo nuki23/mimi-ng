@@ -344,7 +344,8 @@ describe('MimiTabs', { timeout: 20_000 }, () => {
     await settle(fixture);
     expect(host.dataset['variant']).toBe('pill');
     for (const cls of [
-      'bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-muted))]',
+      'bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-soft-bg,var(--mimi-muted)))]',
+      'pointer-fine:overflow-hidden',
       'p-[4px]',
       'max-w-none',
     ]) {
@@ -354,8 +355,8 @@ describe('MimiTabs', { timeout: 20_000 }, () => {
     expect(tab('a').classList).toContain('h-[var(--mimi-tabs-h-p,34px)]');
     for (const cls of [
       'w-[calc((100%_-_8px)_/_var(--mimi-tabs-count))]',
-      'bg-[color:var(--mimi-tabs-pill-active,var(--mimi-card))]',
-      'shadow-[shadow:var(--mimi-tabs-pill-shadow,var(--mimi-shadow-neutral))]',
+      'bg-[color:var(--mimi-tabs-pill-active,var(--mimi-selected-bg,var(--mimi-card)))]',
+      'shadow-[shadow:var(--mimi-tabs-pill-shadow,var(--mimi-selected-shadow,var(--mimi-shadow-neutral)))]',
       'start-[4px]',
     ]) {
       expect(indicator().classList).toContain(cls);

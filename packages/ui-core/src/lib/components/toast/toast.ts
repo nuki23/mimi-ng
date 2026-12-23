@@ -157,29 +157,34 @@ const MAX_DELAY = 2 ** 31 - 1;
 
 /** El tono sin `solid` y el `solid` sin tono se ven como la tarjeta (el diseño no los muestra). */
 const OUTLINE =
-  'border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-toast-border,var(--mimi-border))] bg-[color:var(--mimi-toast-bg,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-toast-shadow,var(--mimi-shadow-popover))]';
+  'border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-toast-border,var(--mimi-border))] bg-[color:var(--mimi-toast-bg,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-toast-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]';
 
-/** Colores de cada tono en cada variante (spec 4, «Variante y tono»). */
-const TONAL_SHADOW = 'shadow-[shadow:var(--mimi-toast-shadow,var(--mimi-shadow-popover))]';
+/**
+ * Colores de cada tono en cada variante (spec 4, «Variante y tono»). En `outline`, el fondo y el
+ * borde son los de la tarjeta si el tema los da (`--mimi-toast-tone-bg` y `-border`: el color queda
+ * solo en el ícono) o, si no, los del tono.
+ */
+const TONAL_SHADOW =
+  'shadow-[shadow:var(--mimi-toast-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]';
 const TONE_CLASSES = {
   success: {
     neutral: OUTLINE,
-    outline: `border-[length:var(--mimi-border-width,1px)] border-success-border bg-success-soft text-popover-foreground ${TONAL_SHADOW}`,
+    outline: `border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-toast-tone-border,var(--mimi-success-border))] bg-[color:var(--mimi-toast-tone-bg,var(--mimi-success-soft))] text-popover-foreground ${TONAL_SHADOW}`,
     solid: 'bg-success text-success-foreground shadow-success-hover',
   },
   warning: {
     neutral: OUTLINE,
-    outline: `border-[length:var(--mimi-border-width,1px)] border-warning-border bg-warning-soft text-popover-foreground ${TONAL_SHADOW}`,
+    outline: `border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-toast-tone-border,var(--mimi-warning-border))] bg-[color:var(--mimi-toast-tone-bg,var(--mimi-warning-soft))] text-popover-foreground ${TONAL_SHADOW}`,
     solid: 'bg-warning text-warning-foreground shadow-warning-hover',
   },
   info: {
     neutral: OUTLINE,
-    outline: `border-[length:var(--mimi-border-width,1px)] border-info-border bg-info-soft text-popover-foreground ${TONAL_SHADOW}`,
+    outline: `border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-toast-tone-border,var(--mimi-info-border))] bg-[color:var(--mimi-toast-tone-bg,var(--mimi-info-soft))] text-popover-foreground ${TONAL_SHADOW}`,
     solid: 'bg-info text-info-foreground shadow-info-hover',
   },
   danger: {
     neutral: OUTLINE,
-    outline: `border-[length:var(--mimi-border-width,1px)] border-destructive-border bg-destructive-soft text-popover-foreground ${TONAL_SHADOW}`,
+    outline: `border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-toast-tone-border,var(--mimi-destructive-border))] bg-[color:var(--mimi-toast-tone-bg,var(--mimi-destructive-soft))] text-popover-foreground ${TONAL_SHADOW}`,
     solid: 'bg-destructive text-destructive-foreground shadow-destructive-hover',
   },
 } as const satisfies Record<ToastTone, Record<MimiToastVariant, string>>;
@@ -442,7 +447,7 @@ class MimiToastItem {
       'absolute inset-x-0 block rounded-[var(--mimi-toast-radius,var(--mimi-radius))]',
       this.top() ? 'top-0 origin-top' : 'bottom-0 origin-bottom',
       // Sin outline-none: en Tailwind 4 anula este anillo (focus-styles.spec.ts).
-      'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
+      'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
     ),
   );
   protected readonly rowClasses = computed(() =>
@@ -459,7 +464,8 @@ class MimiToastItem {
     }
     const tone = this.toast().tone;
     return cn(
-      'inline-flex shrink-0 [&_svg]:size-[var(--mimi-toast-icon,18px)]',
+      // El ícono en su cajita, si el tema la da (`--mimi-toast-icon-box`).
+      'inline-flex size-[var(--mimi-toast-icon-box,auto)] shrink-0 items-center justify-center rounded-[12px] bg-[color:var(--mimi-toast-icon-bg,transparent)] [&_svg]:size-[var(--mimi-toast-icon,18px)]',
       tone ? ICON_TONE_CLASSES[tone] : ICON_NO_TONE,
     );
   });

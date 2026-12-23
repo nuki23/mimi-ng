@@ -65,7 +65,7 @@ describe('Hover de Checkbox, Switch y Toggle Group', () => {
     const off = el.querySelector<HTMLElement>('[mimiToggleGroupItem="table"]')!;
     expect(off.getAttribute('data-state')).toBe('off');
     expect(off.className).toContain(
-      'enabled:not-in-data-readonly:data-[state=off]:hover:bg-[color:color-mix(in_oklab,var(--mimi-foreground)_6%,transparent)]',
+      'enabled:not-in-data-readonly:data-[state=off]:hover:bg-[color:var(--mimi-group-hover,color-mix(in_oklab,var(--mimi-foreground)_6%,transparent))]',
     );
   });
 });

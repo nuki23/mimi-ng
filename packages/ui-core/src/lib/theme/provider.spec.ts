@@ -117,6 +117,8 @@ describe('mimiThemeToCss', () => {
       ...Object.keys(MIMI_THEME_SIMPLE.variables ?? {}),
       ...Object.keys(MIMI_THEME_SIMPLE.darkVariables ?? {}),
     ]) {
+      // Las de la píldora son del componente: el tema Mimi no las define (`pill-dark.spec.ts`).
+      if (/^--mimi-(tabs-pill|toggle-group-indicator)/.test(name)) continue;
       expect(themeBaseCss, name).toContain(`${name}:`);
     }
   });

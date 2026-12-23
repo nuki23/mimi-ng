@@ -50,6 +50,42 @@ async function hover(page: Page, target: Locator) {
   await page.mouse.move(b.x + 20, b.y + 12);
 }
 
+test('Toggle Group mide 44 px y su píldora solo se mueve al elegir', async ({ page }) => {
+  await openDoc(page, '/docs/components/toggle-group');
+  const group = page.locator('main mimi-toggle-group').first();
+  expect((await box(group)).height).toBe(44);
+  const pill = group.locator('[data-slot="indicator"]');
+  const items = group.locator('button');
+  const before = (await box(pill)).x;
+  await items.last().hover();
+  await page.waitForTimeout(300);
+  expect((await box(pill)).x, 'con el puntero encima no se mueve').toBe(before);
+  await items.last().click();
+  await expect
+    .poll(async () => Math.round((await box(pill)).x - (await box(items.last())).x))
+    .toBe(0);
+});
+
+test('el tooltip sale con resorte y su flecha apunta al centro del botón', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/components/tooltip');
+  const trigger = page.locator('main [data-slot="example"] [data-tooltip-state]').first();
+  await trigger.scrollIntoViewIfNeeded();
+  await trigger.hover();
+  const tooltip = page.getByRole('tooltip');
+  await expect(tooltip).toBeVisible();
+  expect(await tooltip.evaluate((el) => getComputedStyle(el).animationName)).toContain(
+    'mimi-overlay-spring',
+  );
+  await expect.poll(() => tooltip.evaluate((el) => el.getAnimations().length)).toBe(0);
+  const arrow = await box(tooltip.locator('span[aria-hidden="true"]'));
+  const button = await box(trigger);
+  // La caja se mide sin el encogido del resorte: si no, la flecha quedaría corrida.
+  expect(Math.abs(arrow.x + arrow.width / 2 - (button.x + button.width / 2))).toBeLessThanOrEqual(
+    1.5,
+  );
+});
+
 test.describe('la luz', () => {
   test.describe('con movimiento', () => {
     test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'no-preference' }));
@@ -61,6 +97,13 @@ test.describe('la luz', () => {
       expect(await light(input)).toEqual(['20px', '12px']);
       await page.mouse.move(2, 2);
       expect(await light(input)).toBeNull();
+    });
+
+    test('una tarjeta también la lleva', async ({ page }) => {
+      await openDoc(page, '/docs/components/card');
+      const card = page.locator('main [mimiCard][data-variant="outline"]:visible').first();
+      await hover(page, card);
+      expect(await light(card)).toEqual(['20px', '12px']);
     });
 
     test('un sólido la lleva blanca; con la luz en 0 no se enciende', async ({ page }) => {
