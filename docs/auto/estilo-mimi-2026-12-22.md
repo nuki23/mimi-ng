@@ -239,3 +239,97 @@ Va en dos commits, porque Input Group es un componente nuevo con su página: pri
 - **Regla incumplida:** un cambio en `e2e/site-header.spec.ts` se hizo con un script y no con la herramienta de archivos, que es lo que pide CLAUDE.md para un solo archivo. Se revisó el resultado línea por línea.
 
 **Archivos:** nuevos, `core/site-preset.service.ts`, su prueba y `core/simple-theme.ts`; modificados, `app.ts`, `site-header.ts`, `site-header.html`, `site-header-menus.ts`, `shell-text.ts`, `e2e/site-header.spec.ts` y `docs/spec.md`.
+
+## T7. Cierre
+
+**Plan breve:** spec, CHANGELOG y páginas al día; revisión de los subagentes `revisor` y `accesibilidad` sobre la rama; arreglar lo aceptado con una prueba; batería completa; un solo push.
+
+| Criterio                                | Estado  | Evidencia                                                                                                                                    |
+| --------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec al día                             | Hecho   | Sección 6.7 (variables, «Simple», piezas compartidas, reglas de selección) y nota en la 13                                                   |
+| CHANGELOG 0.10.0, sin publicar          | Hecho   | `CHANGELOG.md`: qué cambia, cómo volver con «Simple» y qué revisar. `package.json` sigue en 0.9.9                                            |
+| «Simple» se ve como la 0.9.9            | Hecho   | Siete páginas en claro y oscuro, los primeros 1000 px de cada una: 0,000 % de píxeles distintos. Lo que cambia más abajo son textos y tablas |
+| Sin rupturas de API                     | Hecho   | `api-1.0.spec.ts` y el `revisor`: solo hay entradas nuevas y opcionales                                                                      |
+| Componentes nuevos con el tema anterior | Hecho   | Compilados con el `theme-base.css` de la 0.9.9: los botones de color salen con los colores y los altos de antes                              |
+| Contraste AA en los dos temas           | Parcial | `contrast.spec.ts` y `axe`. El borde del Switch apagado en «Simple» no llega a 3:1 (ver «Preguntas»)                                         |
+| Revisión con los dos subagentes         | Hecho   | Las tablas de abajo                                                                                                                          |
+
+**Comprobaciones:** `pnpm build`, `pnpm test` (docs 1126, ui-core 1491, CLI 245) y `pnpm format:check`, en 0.
+
+**Bundle, de la 0.9.9 al final de la rama** (ningún presupuesto subido):
+
+|            | Antes (crudo / gzip) | Después (crudo / gzip) | Diferencia     | Aviso          |
+| ---------- | -------------------- | ---------------------- | -------------- | -------------- |
+| JS inicial | 306,49 / 98,95 kB    | 307,77 / 99,50 kB      | +1,28 / +0,55  | 345 kB (crudo) |
+| CSS global | 166,37 / 23,77 kB    | 178,83 / 25,84 kB      | +12,46 / +2,07 | 180 kB (crudo) |
+
+**Alerta: al CSS global le queda 1,2 kB hasta el aviso.** La tanda «Sitio en el estilo nuevo» empieza casi sin margen.
+
+**Capturas:** `C:\t\capturas\2026-12-23\simple`.
+
+**Hallazgos del `revisor`** (sin rupturas de API):
+
+| Hallazgo                                                                       | Qué se hizo                                                                        |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Con `--partial` y el tema de la 0.9.9, los botones de color quedaban sin color | El valor de antes va en la clase, como respaldo. Prueba en `group2-tokens.spec.ts` |
+| Partir de «Simple» y cambiar `colors` o `effects` perdía el resto              | «Simple» usa `variables`, y lo demás le gana. Prueba en `provider.spec.ts`         |
+| La luz del borde agrandaba una tarjeta con desplazamiento propio               | En ella solo se pinta la luz de dentro. Prueba en `e2e/mimi-style.spec.ts`         |
+| La receta de altos del CHANGELOG quitaba los 44 px táctiles                    | Corregida: usa `--mimi-control-height-touch`                                       |
+| «Simple»: sombra del Checkbox deshabilitado y recorte de la píldora            | Como en la 0.9.9                                                                   |
+| El Checkbox `sm` parecía un Radio                                              | Radio proporcional. Prueba en `e2e/mimi-style.spec.ts`                             |
+| La luz seguía encendida al deshabilitar un botón con el puntero encima         | Se apaga. Prueba en `e2e/mimi-style.spec.ts`                                       |
+| Input Group y Password se hundían dos veces                                    | Se hunde solo la caja. Prueba en `e2e/mimi-style.spec.ts`                          |
+| Input Group no estaba en `/docs/states`                                        | Fila nueva                                                                         |
+| El editor de temas no tiene el grupo «Efectos» de DISENO.md                    | Pendiente: es del sitio, va en su tanda                                            |
+
+**Hallazgos de `accesibilidad`** (ninguno bloquea):
+
+| Hallazgo                                                                            | Qué se hizo                                                                           |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| La luz blanca por dentro de los botones sólidos bajaba el texto a 3,1:1             | Solo queda la del borde. **Se aparta del diseño** (24 %)                              |
+| El borde de lo elegido no llegaba a 3:1 (1,87:1)                                    | 68 % en claro y 60 % en oscuro. **Se aparta del diseño** (40 y 50 %)                  |
+| En alto contraste no se veía lo elegido en Tabs y Toggle Group, ni la opción activa | Borde y contorno del sistema. Prueba en `e2e/forced-colors.spec.ts`                   |
+| Input Group dentro de un contenedor enfocable: el clic no llegaba al campo          | Corregido, con prueba (esta no se vio fallar antes: se escribió junto con el arreglo) |
+| El foco del selector de Pagination era un halo muy suave                            | Contorno. Ya pasaba en la 0.9.9                                                       |
+| Switch apagado en «Simple»: 1,54:1 en claro y 1,88:1 en oscuro                      | Sin cambiar: es el aspecto de la 0.9.9 (ver «Preguntas»)                              |
+
+**Anotados sin arreglar:**
+
+- Lo elegido y lo resaltado tienen un fondo casi igual: los distinguen el borde y la negrita.
+- En alto contraste, el día elegido y «hoy» se ven iguales en Date Picker.
+- El contador de Sidebar queda en 4,49 y 4,44:1. Sidebar espera su diseño.
+- Input Group con el campo deshabilitado deja activo su botón: se deshabilita aparte.
+- El encabezado fijo del sitio puede tapar el foco al volver con Mayús+Tab en Data Table.
+- Con el texto al 200 %, la página de Input Group se desborda. No se comparó con las demás.
+
+**e2e, la batería entera sobre el código final:** Chromium y Firefox, 981 en verde, 893 omitidas y 0 fallos; Android, 636 en verde, 301 omitidas y 0 fallos. En una pasada anterior falló una prueba de Data Table en RTL (medía la barra, y en «Mimi» el pie flota) y dos de Firefox (43,99997 px en vez de 44): se corrigieron las pruebas, no el código. El resultado de la CI, con Safari y iPhone, va en el mensaje al usuario: este informe entra en el push.
+
+**Archivos:** los 37 de `git show --stat 8036673` y los de `git show --stat a578e16`.
+
+## Para la siguiente tanda
+
+- **«Sitio en el estilo nuevo»:** cabecera, plantillas, landing y el resto de páginas, cuando apruebes los diseños. Ahí va también el grupo «Efectos» del editor de temas.
+- **Pendientes de diseño:** Command, Sheet, Sidebar, Tree, File Upload, Color Picker, Image Preview y Toolbar. Solo reciben las variables y las piezas compartidas.
+
+## Valores que no estaban en el diseño, o que se apartan de él
+
+- **Por contraste:** la luz por dentro de los sólidos (0, no 24 %), el borde de lo elegido (68 y 60 %, no 40 y 50) y el hover de los sólidos (4 %, no 8).
+- **Por no verse:** el foco va por fuera en Checkbox, Radio Group, Switch, Slider, Stepper, muestras de color e imágenes.
+- **El más cercano del diseño:** altos de opción `sm` y `lg` (34 y 46), contorno de color de Button al 55 %, borde de foco de los campos en oscuro (blanco al 85 %), Switch de 38 × 22 y hundido de Checkbox y Switch (0,9; el diseño, 0,85).
+- **Medidas:** link con 4 px a los lados (el diseño, 6). El radio del botón sale del radio del tema.
+- **Sin hacer del diseño:** el punto del Radio no lleva sombra ni salto al marcarse, y los botones de la cabecera no llevan luz.
+
+Todo lo decidido por defecto está en `docs/auto/decisiones-por-defecto.md`.
+
+## NO COMPROBADO
+
+- Safari y iPhone en este equipo: WebKit no está instalado. Los cubre la CI.
+- Lector de pantalla y alto contraste en un Windows real (solo la emulación de Chromium).
+- `ng g mimi --partial` en un proyecto real: se compiló el código nuevo con el tema anterior, sin pasar por la CLI.
+- Si el release de GitHub de la 0.9.9 está publicado o en borrador: `gh release` no está permitido.
+
+## Preguntas
+
+1. **¿Confirmas que esta versión es la 0.10.0?** El CHANGELOG ya lo dice y `package.json` sigue en 0.9.9. No hay rupturas de API, pero el aspecto por defecto cambia, y D2 reservaba las 0.9.x para cambios compatibles.
+2. **¿El Switch apagado de «Simple» lleva borde?** Así llegaría a 3:1, como pide el encargo, pero dejaría de verse igual que en la 0.9.8, que también lo pide. Por defecto quedó igual que antes.
+3. **¿Aceptas los dos cambios por contraste** (los sólidos sin luz por dentro y el borde de lo elegido más marcado)?

@@ -80,7 +80,6 @@ Los comandos del punto 9 (y los 4 escenarios del punto 5) están en `docs/proces
 
 Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
-- 1.0-26 · `auto/estilo-mimi-2026-12-22` · modo autónomo · 22/12/2026
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
   (La 0.9.7 se publicó el 18/12/2026; registro en `docs/plan/version-1.0.md`.)
   (La 0.9.5 se publicó el 15/12/2026; registro en `docs/plan/version-1.0.md`.)
@@ -252,7 +251,7 @@ Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/
 - [x] 1.0-23 Variables de movimiento para temas, neutras por defecto (D13; anotada el 07/12/2026; hecha el 09/12/2026) · v0.9.x · M · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-24 Traducir al inglés las demos de los componentes y los controles de `/docs/states` (anotada el 14/12/2026, aparte de la 1.0-22; antes, el usuario decide cómo se separan los textos del código de los ejemplos) · v0.9.x · L · depende: 1.0-22 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-25 Página «Para IA» del sitio: lo disponible y lo que llega «Pronto» (hecha el 18/12/2026: `/docs/ai`, pendiente de comprobación manual; pedida por el usuario el 18/12/2026; diseño aprobado el 14/12/2026, [docs/diseno/sitio-nuevo.md](diseno/sitio-nuevo.md)) · v0.9.x · M · depende: 1.0-16, 1.0-18 · [docs/plan/version-1.0.md](plan/version-1.0.md)
-- [~] 1.0-26 El estilo nuevo «Mimi» por defecto y el de antes como tema «Simple» (diseño aprobado por el usuario el 19/12/2026, [docs/diseno/estilo-mimi/DISENO.md](diseno/estilo-mimi/DISENO.md)) · v0.10.0 · L · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [x] 1.0-26 El estilo nuevo «Mimi» por defecto y el de antes como tema «Simple» (hecha el 23/12/2026, sin publicar, pendiente de comprobación manual; diseño aprobado por el usuario el 19/12/2026, [docs/diseno/estilo-mimi/DISENO.md](diseno/estilo-mimi/DISENO.md)) · v0.10.0 · L · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-13 Revisión final del usuario, antes de la 1.0 (hasta el 02/12/2026, «y la 0.9.9»; D2) · la última 0.9.x antes de la 1.0 · M · depende: 1.0-12, M.20 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-14 Lanzamiento de la 1.0.0 (entra en vigor la política de compatibilidad), en la fecha que decida el usuario (D2) · v1.0.0 · M · depende: 1.0-13 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 
