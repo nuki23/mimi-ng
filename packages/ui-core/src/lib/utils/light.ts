@@ -7,7 +7,7 @@ import { DestroyRef, Directive, ElementRef, NgZone, inject } from '@angular/core
  */
 export const lightStyles = 'relative isolate mimi-light';
 
-/** La luz de un botón sólido: blanca, y más fuerte por dentro que la de los campos. */
+/** La luz de un botón sólido: blanca, en el borde (por dentro bajaría el contraste de su texto). */
 export const lightSolidStyles =
   '[--mimi-light-in:var(--mimi-glow-solid)] [--mimi-light-edge:var(--mimi-glow-solid-edge)]';
 
@@ -54,7 +54,9 @@ export class MimiLight {
       const native = element.tagName === 'INPUT' || element.tagName === 'TEXTAREA';
       if (native && style.backgroundImage && style.backgroundImage !== 'none') return;
       move(event);
-      element.setAttribute('data-light', '');
+      // El borde de luz sobresale 1 px: en una caja que se desplaza o recorta, solo la luz de dentro.
+      const inside = /auto|scroll|hidden/.test(`${style.overflowX} ${style.overflowY}`);
+      element.setAttribute('data-light', inside ? 'inside' : '');
       element.addEventListener('pointermove', move, { passive: true });
       element.addEventListener('pointerleave', leave);
     };

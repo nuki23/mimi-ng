@@ -122,8 +122,10 @@ describe('MimiButton', () => {
     expect(button.dataset['variant']).toBe('solid');
     expect(button.dataset['tone']).toBe('primary');
     expect(button.dataset['size']).toBe('md');
-    expect(button.classList).toContain('bg-primary-solid');
-    expect(button.classList).toContain('shadow-primary-solid');
+    expect(button.classList).toContain('bg-[color:var(--mimi-primary-solid,var(--mimi-primary))]');
+    expect(button.classList).toContain(
+      'shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary))]',
+    );
     expect(button.classList).toContain(
       'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]',
     );
@@ -140,12 +142,12 @@ describe('MimiButton', () => {
   // Una clase representativa de cada variante con cada tono (button.variants.ts, TONE_CLASSES).
   const EXPECTED: Record<MimiButtonVariant, Record<MimiButtonTone, string>> = {
     solid: {
-      primary: 'bg-primary-solid',
+      primary: 'bg-[color:var(--mimi-primary-solid,var(--mimi-primary))]',
       secondary: 'bg-[color:var(--mimi-soft-bg,var(--mimi-secondary))]',
-      success: 'bg-success-solid',
-      warning: 'bg-warning-solid',
-      info: 'bg-info-solid',
-      danger: 'bg-destructive-solid',
+      success: 'bg-[color:var(--mimi-success-solid,var(--mimi-success))]',
+      warning: 'bg-[color:var(--mimi-warning-solid,var(--mimi-warning))]',
+      info: 'bg-[color:var(--mimi-info-solid,var(--mimi-info))]',
+      danger: 'bg-[color:var(--mimi-destructive-solid,var(--mimi-destructive))]',
     },
     soft: {
       primary: 'bg-[color:var(--mimi-soft-bg,var(--mimi-secondary))]',

@@ -18,7 +18,8 @@ test.describe('con ratón', () => {
     expect(await box.evaluate((el) => getComputedStyle(el, '::after').content)).toBe('none');
     await openDoc(page, '/docs/components/button');
     const button = page.locator('[data-slot="doc-page"] [data-slot="example"] button').first();
-    expect((await button.boundingBox())!.height).toBe(44);
+    // Firefox redondea la posición: 43,99997.
+    expect((await button.boundingBox())!.height).toBeCloseTo(44, 1);
   });
 });
 

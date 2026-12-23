@@ -109,6 +109,14 @@ describe('MimiInputGroup', () => {
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Buscar');
   });
 
+  it('también dentro de un contenedor enfocable (un Dialog, un panel)', async () => {
+    const { fixture, get } = await setup();
+    (fixture.nativeElement as HTMLElement).setAttribute('role', 'dialog');
+    (fixture.nativeElement as HTMLElement).tabIndex = -1;
+    get('text').dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Precio');
+  });
+
   it('el botón no envía el formulario, salvo con type="submit"', async () => {
     const { host, get } = await setup();
     expect(get<HTMLButtonElement>('button').type).toBe('button');
@@ -127,7 +135,7 @@ describe('MimiInputGroup', () => {
     expect(get('text').hasAttribute('data-piece')).toBe(true);
     expect(get('text').className).toContain('bg-secondary');
     expect(get('button').dataset['variant']).toBe('solid');
-    expect(get('button').className).toContain('bg-primary-solid');
+    expect(get('button').className).toContain('bg-[color:var(--mimi-primary-solid,');
   });
 
   it('`size` activa la escala del tema', async () => {

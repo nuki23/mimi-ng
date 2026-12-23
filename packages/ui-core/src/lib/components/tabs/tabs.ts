@@ -205,7 +205,7 @@ const containerVariants = cva('relative font-sans', {
       // Con un margen de 1px, para no recortar el borde de luz.
       pill: [
         lightStyles,
-        'rounded-[calc(var(--mimi-radius-group-item,var(--mimi-radius))_+_4px)] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-soft-bg,var(--mimi-muted)))] p-[4px] shadow-[shadow:var(--mimi-top-light,0_0_transparent)] [overflow-clip-margin:1px] pointer-fine:overflow-clip',
+        'rounded-[calc(var(--mimi-radius-group-item,var(--mimi-radius))_+_4px)] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-soft-bg,var(--mimi-muted)))] p-[4px] shadow-[shadow:var(--mimi-top-light,0_0_transparent)] [overflow-clip-margin:1px] pointer-fine:[overflow:var(--mimi-group-overflow,visible)]',
       ],
     },
     orientation: { horizontal: '', vertical: 'self-start' },
@@ -235,6 +235,8 @@ const indicatorVariants = cva(
     // Su movimiento es el de la píldora compartida; la curva, la del componente si el tema la da.
     pillStyles,
     '[--mimi-pill-ease:var(--mimi-tabs-spring)]',
+    // En alto contraste el navegador quita el fondo y la sombra: un borde.
+    'forced-colors:border-[length:var(--mimi-border-width,1px)] forced-colors:border-[color:Highlight]',
   ],
   {
     variants: {

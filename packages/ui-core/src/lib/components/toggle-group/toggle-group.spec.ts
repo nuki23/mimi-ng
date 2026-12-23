@@ -317,10 +317,10 @@ describe('MimiToggleGroup', () => {
     expect(group('single').getAttribute('data-variant')).toBe('solid');
     expect(indicator().getAttribute('data-variant')).toBe('solid');
     expect(item('s').getAttribute('data-variant')).toBe('solid');
-    expect(indicator().className).toContain('bg-primary-solid');
-    expect(indicator().className).toContain('shadow-primary-solid');
-    expect(item('s').className).toContain('text-primary-solid-foreground');
-    expect(item('d').className).not.toContain('text-primary-solid-foreground');
+    expect(indicator().className).toContain('bg-[color:var(--mimi-primary-solid,');
+    expect(indicator().className).toContain('shadow-[shadow:var(--mimi-button-solid-shadow,');
+    expect(item('s').className).toContain('text-[color:var(--mimi-primary-solid-foreground,');
+    expect(item('d').className).not.toContain('--mimi-primary-solid-foreground');
     // El foco va por dentro: sobre el relleno, del color del texto.
     expect(item('s').className).toContain('var(--mimi-button-focus-solid,var(--mimi-ring))');
   });

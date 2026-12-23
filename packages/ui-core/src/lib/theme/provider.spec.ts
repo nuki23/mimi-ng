@@ -123,6 +123,32 @@ describe('mimiThemeToCss', () => {
     }
   });
 
+  it('Simple: partir de él con otros grupos no trae de vuelta el estilo Mimi', () => {
+    const css = mimiThemeToCss({
+      ...MIMI_THEME_SIMPLE,
+      colors: { primary: 'red' },
+      controls: { height: '2.25rem' },
+      effects: { overlayBlur: '4px' },
+    });
+    for (const line of [
+      '--mimi-input: oklch(0.65 0.014 292);',
+      '--mimi-control-height-sm: 2rem;',
+      '--mimi-control-height-lg: 3rem;',
+      '--mimi-focus-offset: 2px;',
+      '--mimi-glow-strength: 0;',
+      '--mimi-highlight-motion: 0s;',
+    ]) {
+      expect(css).toContain(line);
+    }
+    // Lo que pone el preset va después: gana.
+    expect(css.indexOf('--mimi-control-height: 2.25rem;')).toBeGreaterThan(
+      css.indexOf('--mimi-control-height: var(--mimi-control-height-touch, 2.5rem);'),
+    );
+    // El borde de los campos en oscuro es el del tema base, que no cambió.
+    const dark = /\.dark \{[\s\S]*?--mimi-input: ([^;]+);/;
+    expect(dark.exec(css)?.[1]).toBe(dark.exec(themeBaseCss)?.[1]);
+  });
+
   it('pone darkColors en .dark, después del modo claro', () => {
     const css = mimiThemeToCss({
       colors: { primary: 'red', inputBackground: 'white' },

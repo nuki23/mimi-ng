@@ -125,7 +125,7 @@ describe('MimiDatePicker', { timeout: 20_000 }, () => {
     );
     // Se hunde al hacer clic (profundidad B).
     expect(button.classList).toContain(
-      'not-disabled:not-data-[readonly]:active:scale-(--mimi-press-scale-field)',
+      'not-disabled:not-data-[readonly]:active:scale-[var(--mimi-press-scale-field,var(--mimi-press-scale))]',
     );
     expect(host('english').querySelector('button')!.textContent?.trim()).toBe('Sep 30, 2026');
   });

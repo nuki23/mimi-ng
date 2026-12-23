@@ -589,7 +589,7 @@ describe('MimiCombobox', { timeout: 20_000 }, () => {
       expect(listbox().getAttribute('aria-multiselectable')).toBe('true');
       expect(option('Angular').getAttribute('aria-selected')).toBe('true');
       expect(option('Angular').querySelector('[data-slot="checkbox"]')!.classList).toContain(
-        'bg-primary-solid',
+        'bg-[color:var(--mimi-primary-solid,var(--mimi-primary))]',
       );
       expect(option('React').getAttribute('aria-selected')).toBe('false');
       expect(option('React').querySelector('[data-slot="checkbox"] svg')).toBeNull();

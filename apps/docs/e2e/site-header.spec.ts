@@ -59,7 +59,8 @@ test('menú Tema con el teclado: md cambia el tamaño de todo el sitio y se recu
   await menu.getByRole('menuitemradio', { name: 'md' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-size', 'md');
   const button = page.locator('[data-slot="doc-page"] [data-slot="example"] button').first();
-  await expect.poll(async () => (await button.boundingBox())!.height).toBe(44);
+  // Firefox redondea la posición: 43,99997.
+  await expect.poll(async () => (await button.boundingBox())!.height).toBeCloseTo(44, 1);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-size', 'md');
   // Escape cierra el menú y el foco vuelve al disparador.

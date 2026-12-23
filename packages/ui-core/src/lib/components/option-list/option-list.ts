@@ -362,13 +362,16 @@ const CREATE_CLASSES =
  * La opción activa con el teclado (22/11/2026): un anillo interior con el color del foco, además
  * del fondo suave (que solo da 1,1:1 a 1,2:1 frente al panel; WCAG 1.4.11 y 2.4.7 piden 3:1). Solo
  * cuando la lista se recorre con el teclado (`data-nav="keyboard"`): con el puntero, el hover
- * sigue siendo solo el fondo.
+ * sigue siendo solo el fondo. En alto contraste el navegador quita la sombra: un contorno.
  */
 export const MIMI_ACTIVE_RING_CLASSES =
-  'in-data-[nav=keyboard]:data-[active=true]:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]';
+  'in-data-[nav=keyboard]:data-[active=true]:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)] forced-colors:in-data-[nav=keyboard]:data-[active=true]:[outline:2px_solid_Highlight] forced-colors:outline-offset-[-2px]';
 const BOX_CLASSES =
-  'inline-flex size-4 shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)] border-input text-primary-solid-foreground [&_svg]:size-3';
-const BOX_CHECKED_CLASSES = cn(BOX_CLASSES, 'border-primary-solid bg-primary-solid');
+  'inline-flex size-4 shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)] border-input text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] [&_svg]:size-3';
+const BOX_CHECKED_CLASSES = cn(
+  BOX_CLASSES,
+  'border-[color:var(--mimi-primary-solid,var(--mimi-primary))] bg-[color:var(--mimi-primary-solid,var(--mimi-primary))]',
+);
 const SKELETON_CLASSES =
   'h-[26px] rounded-[var(--mimi-radius-sm)] bg-muted animate-mimi-pulse motion-reduce:animate-none';
 

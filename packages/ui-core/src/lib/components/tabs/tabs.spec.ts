@@ -346,7 +346,7 @@ describe('MimiTabs', { timeout: 20_000 }, () => {
     for (const cls of [
       'bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-soft-bg,var(--mimi-muted)))]',
       // Recorta el pequeño exceso de la píldora, pero no el borde de luz (a 1px).
-      'pointer-fine:overflow-clip',
+      'pointer-fine:[overflow:var(--mimi-group-overflow,visible)]',
       '[overflow-clip-margin:1px]',
       'mimi-light',
       'p-[4px]',

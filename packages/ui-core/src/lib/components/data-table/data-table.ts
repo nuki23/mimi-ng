@@ -375,14 +375,14 @@ const UI = {
     'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
   ),
   refineCount:
-    'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary-solid px-1.5 text-xs font-semibold text-primary-solid-foreground',
+    'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] px-1.5 text-xs font-semibold text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))]',
   option: cn(
     'inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.875rem] font-medium mimi-transition hover:bg-accent [&_svg]:size-[14px]',
     'aria-pressed:border-primary aria-pressed:bg-primary-subtle aria-pressed:text-primary',
     'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
   ),
   showResults: cn(
-    'h-11 flex-1 cursor-pointer rounded-[var(--mimi-radius)] border-0 bg-primary-solid px-4 text-[0.875rem] font-semibold text-primary-solid-foreground mimi-transition hover:opacity-90',
+    'h-11 flex-1 cursor-pointer rounded-[var(--mimi-radius)] border-0 bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] px-4 text-[0.875rem] font-semibold text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] mimi-transition hover:opacity-90',
     // Por fuera: por dentro, el anillo tendría el color del botón.
     'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
   ),

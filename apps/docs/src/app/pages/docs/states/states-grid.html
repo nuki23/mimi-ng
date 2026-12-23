@@ -53,6 +53,19 @@
                       [showError]="e ? true : undefined"
                     />
                   }
+                  @case ('group') {
+                    <div mimiInputGroup>
+                      <span mimiInputGroupText>$</span>
+                      <input
+                        mimiInput
+                        aria-label="Precio en dólares"
+                        value="120"
+                        [disabled]="d"
+                        [readOnly]="r"
+                        [showError]="e ? true : undefined"
+                      />
+                    </div>
+                  }
                   @case ('textarea') {
                     <textarea
                       mimiTextarea

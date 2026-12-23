@@ -14,12 +14,12 @@ export type MimiButtonTone = 'primary' | 'secondary' | 'success' | 'warning' | '
  *
  * Sólidos: `<tono>-solid` (con texto claro y una línea de luz arriba). El secundario y los suaves
  * llevan el fondo de los campos, borde fino y la misma línea. El contorno es transparente. Lo que
- * va después de la coma en cada `var()` es lo que se ve con el tema «Simple».
+ * va después de la coma en cada `var()` es lo que se ve con el tema «Simple» o con uno anterior.
  */
 const TONE_CLASSES = {
   primary: {
     solid:
-      'border-primary-solid-border bg-primary-solid text-primary-solid-foreground shadow-primary-solid hover:not-disabled:not-aria-busy:bg-primary-solid-hover hover:not-disabled:not-aria-busy:shadow-primary-solid-hover active:not-aria-busy:ring-ring-soft',
+      'border-[color:var(--mimi-primary-solid-border,transparent)] bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-primary-solid-hover,var(--mimi-primary-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary-hover))] active:not-aria-busy:ring-ring-soft',
     soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-secondary))] text-secondary-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-primary-soft-hover))]',
     outline:
       'border-[color:var(--mimi-rim,var(--mimi-primary-border))] bg-transparent text-secondary-foreground hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,var(--mimi-primary-border))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-primary-subtle))]',
@@ -39,7 +39,7 @@ const TONE_CLASSES = {
   },
   success: {
     solid:
-      'border-success-solid-border bg-success-solid text-success-solid-foreground shadow-success-solid hover:not-disabled:not-aria-busy:bg-success-solid-hover hover:not-disabled:not-aria-busy:shadow-success-solid-hover active:not-aria-busy:ring-success-ring',
+      'border-[color:var(--mimi-success-solid-border,transparent)] bg-[color:var(--mimi-success-solid,var(--mimi-success))] text-[color:var(--mimi-success-solid-foreground,var(--mimi-success-foreground))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-success))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-success-solid-hover,var(--mimi-success-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-success-hover))] active:not-aria-busy:ring-success-ring',
     soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-success-soft))] text-success-soft-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-success-soft-hover))]',
     outline:
       'border-success-border bg-transparent text-success-soft-foreground hover:not-disabled:not-aria-busy:bg-success-subtle',
@@ -49,7 +49,7 @@ const TONE_CLASSES = {
   },
   warning: {
     solid:
-      'border-warning-solid-border bg-warning-solid text-warning-solid-foreground shadow-warning-solid hover:not-disabled:not-aria-busy:bg-warning-solid-hover hover:not-disabled:not-aria-busy:shadow-warning-solid-hover active:not-aria-busy:ring-warning-ring',
+      'border-[color:var(--mimi-warning-solid-border,transparent)] bg-[color:var(--mimi-warning-solid,var(--mimi-warning))] text-[color:var(--mimi-warning-solid-foreground,var(--mimi-warning-foreground))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-warning))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-warning-solid-hover,var(--mimi-warning-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-warning-hover))] active:not-aria-busy:ring-warning-ring',
     soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-warning-soft))] text-warning-soft-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-warning-soft-hover))]',
     outline:
       'border-warning-border bg-transparent text-warning-soft-foreground hover:not-disabled:not-aria-busy:bg-warning-subtle',
@@ -59,7 +59,7 @@ const TONE_CLASSES = {
   },
   info: {
     solid:
-      'border-info-solid-border bg-info-solid text-info-solid-foreground shadow-info-solid hover:not-disabled:not-aria-busy:bg-info-solid-hover hover:not-disabled:not-aria-busy:shadow-info-solid-hover active:not-aria-busy:ring-info-ring',
+      'border-[color:var(--mimi-info-solid-border,transparent)] bg-[color:var(--mimi-info-solid,var(--mimi-info))] text-[color:var(--mimi-info-solid-foreground,var(--mimi-info-foreground))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-info))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-info-solid-hover,var(--mimi-info-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-info-hover))] active:not-aria-busy:ring-info-ring',
     soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-info-soft))] text-info-soft-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-info-soft-hover))]',
     outline:
       'border-info-border bg-transparent text-info-soft-foreground hover:not-disabled:not-aria-busy:bg-info-subtle',
@@ -68,7 +68,7 @@ const TONE_CLASSES = {
   },
   danger: {
     solid:
-      'border-destructive-solid-border bg-destructive-solid text-destructive-solid-foreground shadow-destructive-solid hover:not-disabled:not-aria-busy:bg-destructive-solid-hover hover:not-disabled:not-aria-busy:shadow-destructive-solid-hover active:not-aria-busy:ring-destructive-ring',
+      'border-[color:var(--mimi-destructive-solid-border,transparent)] bg-[color:var(--mimi-destructive-solid,var(--mimi-destructive))] text-[color:var(--mimi-destructive-solid-foreground,var(--mimi-destructive-foreground))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-destructive))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-destructive-solid-hover,var(--mimi-destructive-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-destructive-hover))] active:not-aria-busy:ring-destructive-ring',
     soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-destructive-soft))] text-destructive-soft-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-destructive-soft-hover))]',
     outline:
       'border-destructive-border bg-transparent text-destructive-soft-foreground hover:not-disabled:not-aria-busy:bg-destructive-subtle',

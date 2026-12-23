@@ -106,7 +106,8 @@
   --mimi-mark-edge: 1px;
   --mimi-radius-table: min(calc(var(--mimi-radius) * 1.625), 32px);
   --mimi-radius-table-body: min(calc(var(--mimi-radius) * 1.25), 26px);
-  --mimi-checkbox-radius: min(calc(var(--mimi-radius) * 0.5), 8px);
+  /* 8 px en la casilla de 22; en las demás, en proporción (con 8, la de 18 parecía un Radio). */
+  --mimi-checkbox-radius: min(calc(var(--mimi-radius) * 0.5), 36.4%);
   --mimi-button-radius-ratio: 0.38;
   --mimi-button-radius-max: 1.2;
   --mimi-badge-radius: 999px;
@@ -329,18 +330,19 @@
   --mimi-soft-hover: color-mix(in srgb, var(--mimi-foreground) 3%, var(--mimi-input-background));
 
   /* Luz que sigue al puntero (utils/light.ts): color de dentro, color del borde y fuerza (0 la
-     apaga y nada escucha el puntero). `-solid`: sobre los botones de color. */
+     apaga y nada escucha el puntero). `-solid`: sobre los botones de color; por dentro no se ve,
+     porque el texto bajaría de 4,5:1. */
   --mimi-glow-color: color-mix(in srgb, var(--mimi-primary) 15%, transparent);
   --mimi-glow-edge: var(--mimi-primary);
   --mimi-glow-strength: 1;
-  --mimi-glow-solid: oklch(1 0 0 / 24%);
+  --mimi-glow-solid: oklch(1 0 0 / 0%);
   --mimi-glow-solid-edge: oklch(1 0 0 / 85%);
 
   /* Una sola regla de selección: violeta suave con borde = elegido; gris = resaltado (puntero o
      teclado); banda = rango o filas elegidas. */
   --mimi-selected-bg: color-mix(in srgb, var(--mimi-primary) 10%, transparent);
   --mimi-selected-fg: color-mix(in srgb, var(--mimi-primary) 88%, #000);
-  --mimi-selected-border: color-mix(in srgb, var(--mimi-primary) 40%, transparent);
+  --mimi-selected-border: color-mix(in srgb, var(--mimi-primary) 68%, transparent);
   --mimi-highlight-bg: color-mix(in srgb, var(--mimi-primary) 5%, var(--mimi-muted));
   --mimi-highlight-border: color-mix(in srgb, var(--mimi-primary) 12%, transparent);
   --mimi-range-bg: color-mix(in srgb, var(--mimi-primary) 6%, transparent);
@@ -365,6 +367,7 @@
   --mimi-group-font-weight: 600;
   --mimi-group-hover: transparent;
   --mimi-group-inset: 10px;
+  --mimi-group-overflow: clip;
   /* Input OTP: la casilla de tamaño md. */
   --mimi-code-width: 44px;
   --mimi-code-height: 48px;
@@ -956,7 +959,7 @@
   --mimi-glow-edge: oklch(1 0 0);
   --mimi-selected-bg: color-mix(in srgb, var(--mimi-primary) 12%, transparent);
   --mimi-selected-fg: color-mix(in srgb, var(--mimi-primary) 75%, #fff);
-  --mimi-selected-border: color-mix(in srgb, var(--mimi-primary) 50%, transparent);
+  --mimi-selected-border: color-mix(in srgb, var(--mimi-primary) 60%, transparent);
   --mimi-highlight-bg: color-mix(in srgb, var(--mimi-foreground) 8%, transparent);
   --mimi-highlight-border: color-mix(in srgb, var(--mimi-foreground) 8%, transparent);
   --mimi-range-bg: color-mix(in srgb, var(--mimi-primary) 7%, transparent);
@@ -1039,42 +1042,6 @@
   --color-info-soft-foreground: var(--mimi-info-soft-foreground);
   --color-info-hover: var(--mimi-info-hover);
   --color-info-ring: var(--mimi-info-ring);
-  /* Botones sólidos; con un tema anterior o «Simple», el color del tono. */
-  --color-primary-solid: var(--mimi-primary-solid, var(--mimi-primary));
-  --color-primary-solid-foreground: var(
-    --mimi-primary-solid-foreground,
-    var(--mimi-primary-foreground)
-  );
-  --color-primary-solid-hover: var(--mimi-primary-solid-hover, var(--mimi-primary-hover));
-  --color-primary-solid-border: var(--mimi-primary-solid-border, transparent);
-  --color-success-solid: var(--mimi-success-solid, var(--mimi-success));
-  --color-success-solid-foreground: var(
-    --mimi-success-solid-foreground,
-    var(--mimi-success-foreground)
-  );
-  --color-success-solid-hover: var(--mimi-success-solid-hover, var(--mimi-success-hover));
-  --color-success-solid-border: var(--mimi-success-solid-border, transparent);
-  --color-warning-solid: var(--mimi-warning-solid, var(--mimi-warning));
-  --color-warning-solid-foreground: var(
-    --mimi-warning-solid-foreground,
-    var(--mimi-warning-foreground)
-  );
-  --color-warning-solid-hover: var(--mimi-warning-solid-hover, var(--mimi-warning-hover));
-  --color-warning-solid-border: var(--mimi-warning-solid-border, transparent);
-  --color-info-solid: var(--mimi-info-solid, var(--mimi-info));
-  --color-info-solid-foreground: var(--mimi-info-solid-foreground, var(--mimi-info-foreground));
-  --color-info-solid-hover: var(--mimi-info-solid-hover, var(--mimi-info-hover));
-  --color-info-solid-border: var(--mimi-info-solid-border, transparent);
-  --color-destructive-solid: var(--mimi-destructive-solid, var(--mimi-destructive));
-  --color-destructive-solid-foreground: var(
-    --mimi-destructive-solid-foreground,
-    var(--mimi-destructive-foreground)
-  );
-  --color-destructive-solid-hover: var(
-    --mimi-destructive-solid-hover,
-    var(--mimi-destructive-hover)
-  );
-  --color-destructive-solid-border: var(--mimi-destructive-solid-border, transparent);
   --color-primary-soft-hover: var(--mimi-primary-soft-hover);
   --color-primary-border: var(--mimi-primary-border);
   --color-primary-subtle: var(--mimi-primary-subtle);
@@ -1137,19 +1104,6 @@
   --shadow-warning-hover: var(--mimi-shadow-warning-hover);
   --shadow-info: var(--mimi-shadow-info);
   --shadow-info-hover: var(--mimi-shadow-info-hover);
-  --shadow-primary-solid: var(--mimi-button-solid-shadow, var(--mimi-shadow-primary));
-  --shadow-primary-solid-hover: var(--mimi-button-solid-shadow, var(--mimi-shadow-primary-hover));
-  --shadow-success-solid: var(--mimi-button-solid-shadow, var(--mimi-shadow-success));
-  --shadow-success-solid-hover: var(--mimi-button-solid-shadow, var(--mimi-shadow-success-hover));
-  --shadow-warning-solid: var(--mimi-button-solid-shadow, var(--mimi-shadow-warning));
-  --shadow-warning-solid-hover: var(--mimi-button-solid-shadow, var(--mimi-shadow-warning-hover));
-  --shadow-info-solid: var(--mimi-button-solid-shadow, var(--mimi-shadow-info));
-  --shadow-info-solid-hover: var(--mimi-button-solid-shadow, var(--mimi-shadow-info-hover));
-  --shadow-destructive-solid: var(--mimi-button-solid-shadow, var(--mimi-shadow-destructive));
-  --shadow-destructive-solid-hover: var(
-    --mimi-button-solid-shadow,
-    var(--mimi-shadow-destructive-hover)
-  );
   --shadow-popover: var(--mimi-shadow-popover);
   --shadow-glow: var(--mimi-glow);
   --shadow-glow-primary: var(--mimi-glow-primary);
@@ -1184,6 +1138,11 @@
     --mimi-light-rest: var(--mimi-destructive);
   }
 
+  /* Se deshabilita (o empieza a cargar) con el puntero encima: se apaga. */
+  &:is(:disabled, [aria-disabled='true'], [data-disabled], [aria-busy='true']) {
+    --mimi-glow-strength: 0;
+  }
+
   @media (pointer: fine) {
     &:not(input, textarea)::before,
     &:not(input, textarea)::after {
@@ -1205,8 +1164,16 @@
       );
     }
 
+    /* Sobresale 1 px: apagada no existe, para no dar desplazamiento a una caja con `overflow`. */
+    &:not(input, textarea):not([data-light=''])::after {
+      display: none;
+    }
+
     &:not(input, textarea)::after {
       inset: -1px;
+      transition:
+        opacity 0.35s ease-out,
+        display 0.35s allow-discrete;
       padding: 1px;
       background: radial-gradient(
         120px circle at var(--mimi-mx) var(--mimi-my),
@@ -1224,6 +1191,10 @@
 
     &[data-light]::after {
       opacity: calc(0.9 * var(--mimi-glow-strength));
+
+      @starting-style {
+        opacity: 0;
+      }
     }
 
     /* Un `<input>` no admite `::before`: el brillo es un fondo y, donde se puede, también el borde. */

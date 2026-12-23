@@ -69,12 +69,23 @@ const OFF = {
  * provideMimiTheme(MIMI_THEME_SIMPLE)
  * ```
  *
- * Para partir de él: `provideMimiTheme({ ...MIMI_THEME_SIMPLE, radius: '0.5rem' })`.
+ * Para partir de él: `provideMimiTheme({ ...MIMI_THEME_SIMPLE, radius: '0.5rem' })`. Casi todo va en
+ * `variables`, que se escribe primero: así `colors`, `controls` o `effects` cambian solo lo que
+ * digan y no pisan lo demás.
  */
 export const MIMI_THEME_SIMPLE: MimiThemePreset = {
   name: 'simple',
   variables: {
     ...OFF,
+    '--mimi-glow-strength': '0',
+    '--mimi-highlight-motion': '0s',
+    '--mimi-group-overflow': 'initial',
+    '--mimi-input': 'oklch(0.65 0.014 292)',
+    // Con el dedo, los controles `md` ya medían 44 px.
+    '--mimi-control-height': 'var(--mimi-control-height-touch, 2.5rem)',
+    '--mimi-control-height-sm': '2rem',
+    '--mimi-control-height-lg': '3rem',
+    '--mimi-focus-offset': '2px',
     '--mimi-glow-solid': 'initial',
     '--mimi-glow-solid-edge': 'initial',
     '--mimi-button-solid-shadow': 'initial',
@@ -163,6 +174,8 @@ export const MIMI_THEME_SIMPLE: MimiThemePreset = {
   },
   darkVariables: {
     ...OFF,
+    // El mismo del tema base: `variables` pone el de claro en los dos modos.
+    '--mimi-input': 'oklch(1 0.007 292 / 35%)',
     '--mimi-tooltip': 'oklch(0.922 0 0)',
     '--mimi-tooltip-foreground': 'oklch(0.205 0 0)',
     // La píldora de Tabs y de Toggle Group, más clara que su contenedor y con una sombra corta que
@@ -173,13 +186,4 @@ export const MIMI_THEME_SIMPLE: MimiThemePreset = {
     '--mimi-toggle-group-indicator-shadow': 'var(--mimi-tabs-pill-shadow)',
   },
   radius: '0.75rem',
-  colors: { input: 'oklch(0.65 0.014 292)' },
-  // Con el dedo, los controles `md` ya medían 44 px.
-  controls: {
-    height: 'var(--mimi-control-height-touch, 2.5rem)',
-    heightSm: '2rem',
-    heightLg: '3rem',
-    focusOffset: '2px',
-  },
-  effects: { glow: false, highlightSlide: false },
 };

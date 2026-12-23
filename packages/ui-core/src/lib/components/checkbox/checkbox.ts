@@ -191,7 +191,6 @@ export class MimiCheckbox implements FormCheckboxControl, MimiFieldControl {
     'group-hover/checkbox:not-disabled:not-aria-readonly:[--tw-inset-shadow:var(--mimi-choice-halo,0_0_transparent)]',
     // Error, la forma de todos los campos: borde rojo, también marcada o mixta.
     'aria-invalid:border-[color:var(--mimi-input-error,var(--mimi-destructive))] not-data-[state=unchecked]:aria-invalid:border-[color:var(--mimi-input-error,var(--mimi-destructive))]',
-    'disabled:shadow-none',
     // Por fuera: sobre el relleno violeta, un contorno por dentro no se vería.
     buttonFocusOutsideStyles,
     controlDisabledStyles,

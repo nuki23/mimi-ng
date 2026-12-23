@@ -168,6 +168,9 @@ test('Data Table en RTL: la barra y el pie con el relleno del inicio a la derech
   page,
 }, info) => {
   test.skip(isPhone(info.project.name), 'la barra y el pie de escritorio');
+  // Con «Simple», donde el pie es una barra: en «Mimi» flota centrado, con el mismo relleno a los
+  // dos lados.
+  await page.addInitScript(() => localStorage.setItem('mimi-docs-preset', 'simple'));
   await openDoc(page, '/docs/components/data-table');
   const pad = () =>
     page
@@ -179,7 +182,7 @@ test('Data Table en RTL: la barra y el pie con el relleno del inicio a la derech
           return { slot, left: style.paddingLeft, right: style.paddingRight };
         }),
       );
-  expect(await pad()).toEqual([
+  await expect.poll(pad).toEqual([
     { slot: 'toolbar', left: '16px', right: '12px' },
     { slot: 'footer', left: '16px', right: '12px' },
   ]);

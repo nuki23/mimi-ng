@@ -16,7 +16,7 @@ import { MIMI_THEME_SIMPLE } from '@/components/ui/theme/simple';
 providers: [provideMimiTheme(MIMI_THEME_SIMPLE)];
 ```
 
-Si ya tienes un preset, parte de él: `provideMimiTheme({ ...MIMI_THEME_SIMPLE, colors: { … } })`. Una diferencia: en «Simple», la píldora de Tabs y Toggle Group cambia de sitio sin deslizarse; para que se deslice, `effects: { glow: false, highlightSlide: true }`.
+Para cambiarle algo, parte de él: `provideMimiTheme({ ...MIMI_THEME_SIMPLE, colors: { … } })`. Una diferencia: en «Simple», la píldora de Tabs y Toggle Group cambia de sitio sin deslizarse; para que se deslice, `effects: { highlightSlide: true }`.
 
 ### Cómo actualizar desde la 0.9.9
 
@@ -27,7 +27,7 @@ Instala la 0.10.0 (`npm i -D @mimi-ng/cli@0.10.0`, o con tu gestor) y ejecuta `n
 
 Revisa esto en tu app:
 
-- **Altos:** un control `md` pasa de 40 a 44 px, `sm` de 32 a 34 y `lg` de 48 a 50. Para los de antes, `controls: { height: '2.5rem', heightSm: '2rem', heightLg: '3rem' }` en tu preset.
+- **Altos:** un control `md` pasa de 40 a 44 px, `sm` de 32 a 34 y `lg` de 48 a 50. Para los de antes en botones y campos, `controls: { height: 'var(--mimi-control-height-touch, 2.5rem)', heightSm: '2rem', heightLg: '3rem' }` en tu preset (así, con el dedo siguen en 44). Tabs, Toggle Group y las opciones de las listas tienen sus propias medidas: para todas, el tema «Simple».
 - **Radio:** `--mimi-radius` pasa de 12 a 16 px.
 - **Un color propio en oscuro, escrito en tu CSS:** los botones sólidos usan ahora `--mimi-primary-solid`. Si cambias `--mimi-primary` dentro de `.dark`, pon también `--mimi-primary-solid` y `--mimi-primary-solid-foreground`. Con `provideMimiTheme` no hace falta.
 - **Card** es ahora `relative isolate`: un elemento con `z-index` dentro de una tarjeta ya no se compara con los de fuera. Y con `overflow-hidden` en la tarjeta, la luz del borde no se ve.
@@ -50,6 +50,11 @@ Revisa esto en tu app:
 - **Botones:** los de color, sólidos y con texto blanco; los demás, con el fondo suave de los campos. Botones y campos se hunden un poco al presionar.
 - **Checkbox, Radio Group y Switch**, más grandes (22 px en `md`).
 - **Tooltip**, una tarjeta pequeña con borde; **Toast**, neutro, con el color solo en el ícono; **Data Table** y **Accordion**, una caja con tarjetas dentro.
+
+**Arreglado:**
+
+- **Alto contraste** (los colores forzados de Windows): se ve la opción activa con el teclado en Select, Combobox y los menús, y lo elegido en Tabs y Toggle Group.
+- **Pagination:** el foco de «Registros por página» se ve con un contorno; antes solo tenía un halo muy suave.
 
 ### Tema
 

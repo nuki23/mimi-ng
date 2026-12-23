@@ -52,8 +52,9 @@ const groupVariants = cva(
     'border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] shadow-[shadow:var(--mimi-top-light,0_0_transparent)]',
     lightStyles,
     // Recorta lo que la píldora se pasa al llegar, menos con el dedo (el área táctil sobresale). El
-    // margen de 1px deja ver el borde de luz.
-    '[overflow-clip-margin:1px] pointer-fine:overflow-clip',
+    // margen de 1px deja ver el borde de luz. «Simple» no recorta: la píldora no se pasa, y su sombra
+    // sale de la caja.
+    '[overflow-clip-margin:1px] pointer-fine:[overflow:var(--mimi-group-overflow,visible)]',
     // Deshabilitado: el grupo entero (el diseño no tiene ítems deshabilitados de a uno).
     'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
     // Error del formulario: un filo de 1px como el borde de Input (el grupo
@@ -78,11 +79,15 @@ const groupVariants = cva(
  * geometría del indicador va en `style`: el mismo aspecto con menos CSS global (spec 10).
  */
 
-/** Fondo y sombra del elegido: el indicador (simple) o cada botón (múltiple). */
+/**
+ * Fondo y sombra del elegido: el indicador (simple) o cada botón (múltiple). En alto contraste el
+ * navegador quita los dos: un borde.
+ */
 const SELECTED_SURFACE: Record<MimiToggleGroupVariant, string> = {
   default:
-    'bg-[color:var(--mimi-toggle-group-indicator,var(--mimi-selected-bg,var(--mimi-card)))] shadow-[shadow:var(--mimi-toggle-group-indicator-shadow,var(--mimi-selected-shadow,var(--mimi-shadow-neutral)))]',
-  solid: 'bg-primary-solid shadow-primary-solid',
+    'forced-colors:border-[length:var(--mimi-border-width,1px)] forced-colors:border-[color:Highlight] bg-[color:var(--mimi-toggle-group-indicator,var(--mimi-selected-bg,var(--mimi-card)))] shadow-[shadow:var(--mimi-toggle-group-indicator-shadow,var(--mimi-selected-shadow,var(--mimi-shadow-neutral)))]',
+  solid:
+    'forced-colors:border-[length:var(--mimi-border-width,1px)] forced-colors:border-[color:Highlight] bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary))]',
 };
 
 /** El indicador de la selección simple (su posición y su ancho van en `style`). */
@@ -123,7 +128,7 @@ const ON_TEXT: Record<MimiToggleGroupVariant, string> = {
     'font-semibold text-[color:var(--mimi-toggle-group-active-fg,var(--mimi-selected-fg,var(--mimi-foreground)))]',
   // El foco va por dentro: del color del texto, o no se vería sobre el relleno.
   solid:
-    'font-semibold text-primary-solid-foreground focus-visible:outline-[color:var(--mimi-button-focus-solid,var(--mimi-ring))]',
+    'font-semibold text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] focus-visible:outline-[color:var(--mimi-button-focus-solid,var(--mimi-ring))]',
 };
 
 /**

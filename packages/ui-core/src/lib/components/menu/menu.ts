@@ -290,6 +290,8 @@ const MENU_ITEM_BASE = [
   // reciben el foco (foco itinerante): `focus-visible`, y `data-nav="keyboard"` del panel para que
   // no salga al pasar el ratón después de usar el teclado.
   'in-data-[nav=keyboard]:focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]',
+  // En alto contraste el navegador quita la sombra: un contorno.
+  'forced-colors:in-data-[nav=keyboard]:focus-visible:[outline:2px_solid_Highlight] forced-colors:outline-offset-[-2px]',
 ];
 
 /**

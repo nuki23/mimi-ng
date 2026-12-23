@@ -177,9 +177,94 @@ test('Data Table: la paginación flota abajo al centro', async ({ page }) => {
   expect(Math.abs(center - (t.x + t.width / 2))).toBeLessThanOrEqual(1.5);
 });
 
+test('un campo dentro de otra caja no se hunde aparte: se hunde la caja', async ({ page }) => {
+  for (const [path, group] of [
+    ['input-group', '[mimiInputGroup]'],
+    ['password', 'mimi-password > [data-slot="box"]'],
+  ]) {
+    await openDoc(page, `/docs/components/${path}`);
+    // Con movimiento reducido las escalas valen 1: se pone una que se note.
+    await page.addStyleTag({
+      content: ':root { --mimi-press-scale: 0.9; --mimi-press-scale-field: 0.9 }',
+    });
+    const field = page
+      .locator(`main ${group}:not([data-readonly], [data-disabled]):visible`)
+      .first();
+    const input = field.locator('input');
+    await input.scrollIntoViewIfNeeded();
+    const b = await box(input);
+    await page.mouse.move(b.x + 10, b.y + b.height / 2);
+    await page.mouse.down();
+    await expect(field, path).toHaveCSS('scale', '0.9');
+    expect(await input.evaluate((el) => getComputedStyle(el).scale), path).toMatch(/^(1|none)$/);
+    await page.mouse.up();
+  }
+});
+
+test('el Checkbox sm conserva la forma: su radio es proporcional', async ({ page }) => {
+  await openDoc(page, '/docs/components/checkbox');
+  const ratios = await page
+    .locator('main mimi-checkbox')
+    .first()
+    .evaluate((host) =>
+      ['sm', 'md'].map((size) => {
+        host.setAttribute('data-size', size);
+        const button = host.querySelector('button')!;
+        // Chromium lo da como `8px` o como `min(8px, 36.4%)`.
+        const radius = getComputedStyle(button).borderTopLeftRadius;
+        const width = button.offsetWidth;
+        const values = [...radius.matchAll(/([\d.]+)(px|%)/g)].map(([, value, unit]) =>
+          unit === '%' ? Number(value) / 100 : Number(value) / width,
+        );
+        return Math.min(...values);
+      }),
+    );
+  // 0,5 sería un círculo, como un Radio.
+  expect(ratios[0]).toBeGreaterThan(0);
+  expect(ratios[0]).toBeLessThanOrEqual(ratios[1] + 0.01);
+});
+
 test.describe('la luz', () => {
+  test('no cambia el tamaño de una tarjeta con desplazamiento propio', async ({ page }) => {
+    for (const preset of ['mimi', 'simple']) {
+      await page.addInitScript((p) => localStorage.setItem('mimi-docs-preset', p), preset);
+      await openDoc(page, '/docs/components/card');
+      const card = page.locator('main [mimiCard][data-variant="outline"]:visible').first();
+      const extra = await card.evaluate((el: HTMLElement) => {
+        el.style.overflow = 'auto';
+        return [el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight];
+      });
+      expect(extra, preset).toEqual([0, 0]);
+    }
+  });
+
   test.describe('con movimiento', () => {
     test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'no-preference' }));
+
+    test('una tarjeta con desplazamiento propio se enciende sin el borde', async ({ page }) => {
+      await openDoc(page, '/docs/components/card');
+      const card = page.locator('main [mimiCard][data-variant="outline"]:visible').first();
+      await card.evaluate((el: HTMLElement) => (el.style.overflow = 'auto'));
+      await hover(page, card);
+      expect(await light(card)).not.toBeNull();
+      expect(await card.evaluate((el) => [el.scrollWidth - el.clientWidth, el.scrollTop])).toEqual([
+        0, 0,
+      ]);
+    });
+
+    test('se apaga si el botón se deshabilita con el puntero encima', async ({ page }) => {
+      await openDoc(page, '/docs/components/button');
+      const button = page.locator('main button[mimiBtn][data-variant="solid"]:visible').first();
+      await hover(page, button);
+      const edge = () =>
+        button.evaluate((el) => {
+          const after = getComputedStyle(el, '::after');
+          return after.display === 'none' ? 0 : Number(after.opacity);
+        });
+      await expect.poll(edge).toBeCloseTo(0.9);
+      await button.evaluate((el: HTMLButtonElement) => (el.disabled = true));
+      await expect.poll(edge).toBe(0);
+    });
 
     test('sigue al puntero en un campo y se apaga al salir', async ({ page }) => {
       await openDoc(page, '/docs/components/input');

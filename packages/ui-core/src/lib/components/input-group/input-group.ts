@@ -46,7 +46,7 @@ const GROUP_CLASSES = cn(
   '[&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground',
   // El input del usuario va sin su caja: la caja es esta (como en Password).
   '[&_input]:h-full [&_input]:min-w-0 [&_input]:flex-1 [&_input]:rounded-none [&_input]:border-0 [&_input]:p-0 [&_input]:shadow-none [&_input]:disabled:opacity-100',
-  '[&_input]:ring-0! [&_input]:bg-transparent! [&_input]:bg-none! [&_input]:inset-shadow-none!',
+  '[&_input]:scale-100! [&_input]:ring-0! [&_input]:bg-transparent! [&_input]:bg-none! [&_input]:inset-shadow-none!',
 );
 
 const PIECE_CLASSES = 'my-1 inline-flex shrink-0 items-center self-stretch';
@@ -71,7 +71,7 @@ const BUTTON_BASE = cn(
 const BUTTON_VARIANT: Record<MimiInputGroupButtonVariant, string> = {
   soft: 'bg-secondary text-secondary-foreground enabled:hover:bg-[color:color-mix(in_srgb,var(--mimi-foreground)_8%,var(--mimi-secondary))]',
   solid:
-    'bg-primary-solid text-primary-solid-foreground enabled:hover:bg-primary-solid-hover focus-visible:outline-current',
+    'bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] enabled:hover:bg-[color:var(--mimi-primary-solid-hover,var(--mimi-primary-hover))] focus-visible:outline-current',
 };
 
 /** Lo que recibe su propio clic: el grupo no le quita el foco. */
@@ -133,7 +133,11 @@ export class MimiInputGroup {
 
   protected focusField(event: MouseEvent): void {
     const element = this.element();
-    if (!element || event.button !== 0 || (event.target as Element).closest(INTERACTIVE)) return;
+    if (!element || event.button !== 0) return;
+    // Solo cuenta lo de dentro: el grupo puede estar en un Dialog, un panel o una celda enfocables.
+    const host = event.currentTarget as Element;
+    const hit = (event.target as Element).closest(INTERACTIVE);
+    if (hit && hit !== host && host.contains(hit)) return;
     // Sin esto, el navegador quitaría el foco después de dárselo.
     event.preventDefault();
     element.focus();

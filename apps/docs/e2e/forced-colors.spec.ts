@@ -85,6 +85,40 @@ test('Progress: se ven la barra y lo que lleva, también sin valor (M.54)', asyn
   }
 });
 
+test('Toggle Group y Tabs: lo elegido lleva borde', async ({ page }) => {
+  await openDoc(page, '/docs/components/toggle-group');
+  expect(await marked(page.locator('main mimi-toggle-group [data-slot="indicator"]').first())).toBe(
+    true,
+  );
+  await openDoc(page, '/docs/components/tabs');
+  for (const variant of ['underline', 'pill']) {
+    const tabs = page.locator(`main mimi-tabs[data-variant="${variant}"]`).first();
+    expect(await marked(tabs.locator('[data-slot="indicator"]')), variant).toBe(true);
+  }
+});
+
+test('Select y menús: la opción activa con el teclado lleva contorno', async ({ page }) => {
+  const outlined = (target: Locator) =>
+    target.evaluate((el) => {
+      const { outlineStyle, outlineWidth } = getComputedStyle(el);
+      return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
+    });
+  await openDoc(page, '/docs/components/select');
+  await page.locator('main [data-slot="example"] [role="combobox"]').first().focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowDown');
+  const options = page.getByRole('listbox').getByRole('option');
+  await expect.poll(() => outlined(options.and(page.locator('[data-active="true"]')))).toBe(true);
+  expect(await outlined(options.and(page.locator(':not([data-active="true"])')).first())).toBe(
+    false,
+  );
+  await openDoc(page, '/docs/components/dropdown-menu');
+  await page.locator('main [data-slot="example"] button[aria-haspopup="menu"]').first().focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(() => outlined(page.locator('[role="menuitem"]:focus'))).toBe(true);
+});
+
 test('Time Picker: la hora elegida se distingue de las demás', async ({ page }) => {
   await openDoc(page, '/docs/components/time-picker');
   await page.locator('[data-slot="example"] mimi-time-picker button').first().click();

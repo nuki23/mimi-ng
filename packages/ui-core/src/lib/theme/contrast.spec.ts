@@ -250,6 +250,46 @@ describe('Contraste AA de los tokens (theme-base.css)', () => {
     });
   }
 
+  it('estilo Mimi: con la luz encima, el texto de un botón sólido sigue en ≥ 4,5:1', () => {
+    for (const mode of [light, dark]) {
+      const { color } = contrastResolver(mode);
+      const glow = color('var(--mimi-glow-solid)');
+      for (const tone of ['primary', 'success', 'warning', 'info', 'destructive']) {
+        const under = color(`var(--mimi-${tone}-solid-hover)`);
+        // La luz de un botón se pinta al 80 % (`--mimi-light-opacity`, button.variants.ts).
+        const lit = luminance({ ...glow, alpha: glow.alpha * 0.8 }, under);
+        const text = luminance(color(`var(--mimi-${tone}-solid-foreground)`), under);
+        const ratio = (Math.max(lit, text) + 0.05) / (Math.min(lit, text) + 0.05);
+        expect(ratio, `${tone}: ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it('estilo Mimi: el borde de lo elegido se distingue ≥ 3:1 de lo que tiene alrededor', () => {
+    for (const [modeName, mode] of [
+      ['claro', light],
+      ['oscuro', dark],
+    ] as const) {
+      const { color } = contrastResolver(mode);
+      const page = color('var(--mimi-background)');
+      const border = color('var(--mimi-selected-border)');
+      // El fondo de los grupos (translúcido en oscuro) y el de los paneles.
+      for (const surface of ['input-background', 'card', 'popover']) {
+        const under = color(`var(--mimi-${surface})`);
+        const rgb = [under, page].map((c) => toLinearSrgb(c).map(encode));
+        const solid = {
+          ...fromLinearSrgb(
+            rgb[0].map((v, i) => decode(v * under.alpha + rgb[1][i] * (1 - under.alpha))),
+          ),
+          alpha: 1,
+        };
+        const [hi, lo] = [luminance(border, solid), luminance(solid, page)].sort((p, q) => q - p);
+        const ratio = (hi + 0.05) / (lo + 0.05);
+        expect(ratio, `${modeName}, ${surface}: ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
   it('reproduce las cifras de contraste del diseño (F2 Tokens y Tonos, en reposo)', () => {
     const { color } = contrastResolver(light);
     const ratio = (text: string, bg: string) => {
