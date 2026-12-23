@@ -23,7 +23,7 @@ export const INPUT_OTP_PAGE_EN: Translation<typeof INPUT_OTP_PAGE> = {
     sizes: [
       {
         title: 'Sizes',
-        sentence: 'With `size`, boxes of 40×46, 46×54 or 52×62 px, with matching text and gap.',
+        sentence: 'With `size`, boxes of 40×46, 44×48 or 52×62 px, with matching text and gap.',
       },
     ],
     states: [

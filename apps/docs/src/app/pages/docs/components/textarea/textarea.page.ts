@@ -50,7 +50,7 @@ export const TEXTAREA_PAGE: DocPage = {
         id: 'sizes',
         title: 'Tamaños',
         sentence:
-          '`sm`, `md` y `lg` cambian el alto mínimo (32, 40 y 48 px). Con `rows="1"`, se alinea con Input y Button.',
+          '`sm`, `md` y `lg` cambian el alto mínimo (34, 44 y 50 px). Con `rows="1"`, se alinea con Input y Button.',
         component: TextareaSizesExample,
         source: sizesSource as string,
       },
@@ -81,8 +81,7 @@ export const TEXTAREA_PAGE: DocPage = {
         name: 'size',
         type: "'sm' | 'md' | 'lg'",
         default: "'md' (o el del contenedor con mimiSize)",
-        description:
-          'Alto mínimo de 32, 40 o 48 px: con `rows="1"`, el de Input y Button. Letra de 14 px.',
+        description: 'Alto mínimo de 34, 44 o 50 px: con `rows="1"`, el de Input y Button.',
       },
       {
         name: 'showError',

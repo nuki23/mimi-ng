@@ -22,11 +22,15 @@ function block(selector: string): string {
   return CSS.slice(start, CSS.indexOf('\n}', start));
 }
 
-/** El valor de una variable, con el respaldo final de `var(--x, respaldo)` si lo tiene. */
+/**
+ * El valor de una variable. De `var(--x, respaldo)`, lo que el tema le da a `--x` en `:root`; el
+ * respaldo (el de la 0.9.8, para el tema Simple) solo si no la define.
+ */
 function value(body: string, name: string): string {
   const raw = new RegExp(`--mimi-${name}:\\s*([^;]+);`).exec(body)?.[1].trim() ?? '';
-  const fallback = /^var\([^,]+,\s*(.+)\)$/.exec(raw);
-  return fallback ? fallback[1].trim() : raw;
+  const parts = /^var\(--mimi-([^,]+),\s*(.+)\)$/.exec(raw);
+  if (!parts) return raw;
+  return new RegExp(`--mimi-${parts[1]}:\\s*([^;]+);`).exec(CSS)?.[1].trim() ?? parts[2].trim();
 }
 
 describe('página de Tamaños', () => {

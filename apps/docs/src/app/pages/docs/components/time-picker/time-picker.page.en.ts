@@ -22,7 +22,7 @@ export const TIME_PICKER_PAGE_EN: Translation<typeof TIME_PICKER_PAGE> = {
     sizes: [
       {
         title: 'Sizes',
-        sentence: '`size` changes the button height (32, 40 or 48 px), like Input and Date Picker.',
+        sentence: '`size` changes the button height (34, 44 or 50 px), like Input and Date Picker.',
       },
     ],
     states: [

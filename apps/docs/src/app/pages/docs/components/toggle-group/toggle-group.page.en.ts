@@ -27,7 +27,7 @@ export const TOGGLE_GROUP_PAGE_EN: Translation<typeof TOGGLE_GROUP_PAGE> = {
     sizes: [
       {
         title: 'Sizes',
-        sentence: '`sm`, `md` and `lg` change each button’s height (28, 32 and 40 px) and padding.',
+        sentence: '`sm`, `md` and `lg` change each button’s height (28, 34 and 40 px) and padding.',
       },
     ],
     variants: [

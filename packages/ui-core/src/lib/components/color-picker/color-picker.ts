@@ -647,7 +647,7 @@ let nextInputId = 0;
   selector: 'mimi-color-input',
   imports: [MimiLight, MimiPopover, MimiPopoverTrigger, MimiPopoverContent, MimiColorPicker],
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiColorInput }],
-  // `size`: el alto del disparador (32 / 40 / 48 px, como Input) y el selector del panel,
+  // `size`: el alto del disparador (34 / 44 / 50 px, como Input) y el selector del panel,
   // que se pinta en un overlay y por eso recibe el tamaño de verdad (`effective()`).
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   template: `

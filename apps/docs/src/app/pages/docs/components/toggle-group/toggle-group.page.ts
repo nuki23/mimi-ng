@@ -73,7 +73,7 @@ export const TOGGLE_GROUP_PAGE: DocPage = {
       {
         id: 'sizes',
         title: 'Tamaños',
-        sentence: '`sm`, `md` y `lg` cambian el alto de cada botón (28, 32 y 40 px) y su relleno.',
+        sentence: '`sm`, `md` y `lg` cambian el alto de cada botón (28, 34 y 40 px) y su relleno.',
         component: ToggleGroupSizesExample,
         source: sizesSource as string,
       },

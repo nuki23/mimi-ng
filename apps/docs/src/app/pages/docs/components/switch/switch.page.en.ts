@@ -26,7 +26,7 @@ export const SWITCH_PAGE_EN: Translation<typeof SWITCH_PAGE> = {
       {
         title: 'Sizes',
         sentence:
-          '`sm` (32×18 px), `md` (36×20 px) and `lg` (44×24 px). For a whole form, set it once on the container with `mimiSize`.',
+          '`sm` (32×18 px), `md` (38×22 px) and `lg` (44×26 px). For a whole form, set it once on the container with `mimiSize`.',
       },
     ],
     states: [
@@ -64,7 +64,7 @@ export const SWITCH_PAGE_EN: Translation<typeof SWITCH_PAGE> = {
       { description: 'On or off. Use it with `[(checked)]` or let the form handle it.' },
       {
         default: "'md' (or the container’s, with mimiSize)",
-        description: 'Track of 32×18, 36×20 or 44×24 px, with the text at the scale size.',
+        description: 'Track of 32×18, 38×22 or 44×26 px, with the text at the scale size.',
       },
       { description: 'Disables the control. With a form, the form sets it.' },
       { description: 'Read-only: it shows and takes focus, but does not change.' },

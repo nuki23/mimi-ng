@@ -65,7 +65,7 @@ export const SLIDER_PAGE: DocPage = {
         id: 'sizes',
         title: 'Tamaños',
         sentence:
-          '`sm`, `md` (por defecto) y `lg`: la pista mide 4, 6 u 8 px de alto y el pulgar, 16, 20 o 24 px.',
+          'En `sm`, pista de 4 px y pulgar de 16; en `md` (por defecto) y `lg`, de 8 y 24 px.',
         component: SliderSizesExample,
         source: sizesSource as string,
       },
@@ -161,7 +161,7 @@ export const SLIDER_PAGE: DocPage = {
         name: 'size',
         type: "'sm' | 'md' | 'lg'",
         default: "'md' (o el del contenedor con mimiSize)",
-        description: 'Pista de 4, 6 u 8 px y pulgar de 16, 20 o 24 px.',
+        description: 'Pista de 4 px y pulgar de 16 px en `sm`; de 8 y 24 px en `md` y `lg`.',
       },
       {
         name: 'disabled',

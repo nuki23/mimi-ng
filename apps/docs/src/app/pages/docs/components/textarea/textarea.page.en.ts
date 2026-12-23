@@ -23,7 +23,7 @@ export const TEXTAREA_PAGE_EN: Translation<typeof TEXTAREA_PAGE> = {
       {
         title: 'Sizes',
         sentence:
-          '`sm`, `md` and `lg` set the minimum height (32, 40 and 48 px). With `rows="1"`, it matches Input and Button.',
+          '`sm`, `md` and `lg` set the minimum height (34, 44 and 50 px). With `rows="1"`, it matches Input and Button.',
       },
     ],
     states: [
@@ -47,7 +47,7 @@ export const TEXTAREA_PAGE_EN: Translation<typeof TEXTAREA_PAGE> = {
       {
         default: "'md' (or the container’s, with mimiSize)",
         description:
-          'Minimum height of 32, 40 or 48 px: with `rows="1"`, matching Input and Button. 14 px text.',
+          'Minimum height of 34, 44 or 50 px: with `rows="1"`, matching Input and Button.',
       },
       {
         description:

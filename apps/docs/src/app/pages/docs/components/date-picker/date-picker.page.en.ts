@@ -37,7 +37,7 @@ export const DATE_PICKER_PAGE_EN: Translation<typeof DATE_PICKER_PAGE> = {
       {
         title: 'Sizes',
         sentence:
-          '`size` changes the button height (32, 40 or 48 px; the text stays at 14 px) and the calendar cells.',
+          '`size` changes the button height (34, 44 or 50 px), its text and the calendar cells.',
       },
     ],
     states: [

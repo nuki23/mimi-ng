@@ -59,7 +59,7 @@ export const TIME_PICKER_PAGE: DocPage = {
       {
         id: 'sizes',
         title: 'Tamaños',
-        sentence: '`size` cambia el alto del botón (32, 40 o 48 px), como Input y Date Picker.',
+        sentence: '`size` cambia el alto del botón (34, 44 o 50 px), como Input y Date Picker.',
         component: TimePickerSizesExample,
         source: sizesSource as string,
       },

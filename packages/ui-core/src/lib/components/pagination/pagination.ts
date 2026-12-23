@@ -249,9 +249,9 @@ export class MimiPagination {
   /** Tamaños para elegir. Vacío (por defecto), sin selector. */
   readonly pageSizeOptions = input<readonly number[]>([]);
   /**
-   * Tamaño (`size`, de `MimiSized`), con la escala del tema: `sm`, botones de 32px y 40px de alto
-   * en total; `md` (por defecto, o el de un `[mimiSize]` de arriba), 40 y 50px; `lg`, 48 y 60px
-   * (el total suma el relleno y el borde de la píldora). Hasta la 0.8.0, `sm` por defecto.
+   * Tamaño (`size`, de `MimiSized`), con la escala del tema: `sm`, botones de 24px y 32px de alto
+   * en total; `md` (por defecto, o el de un `[mimiSize]` de arriba), 34 y 44px; `lg`, 40 y 52px
+   * (el total suma el relleno y el borde de la píldora). Con «Simple», 32, 40 y 48px. Hasta la 0.8.0, `sm` por defecto.
    */
   private readonly sized = inject(MimiSized);
   /** El tamaño de verdad: el propio, el del contenedor `mimiSize` o `md`. */
