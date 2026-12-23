@@ -26,6 +26,26 @@ test('Button e Input quedan alineados al píxel: 34, 44 y 50', async ({ page }) 
   }
 });
 
+test('Input Group mide como Input y sus piezas van a 4 px del borde', async ({ page }) => {
+  await openDoc(page, '/docs/components/input-group');
+  const groups = page
+    .locator('main [data-slot="example"]')
+    .filter({ has: page.getByRole('textbox', { name: 'Buscar, tamaño md' }) })
+    .locator('[mimiInputGroup]');
+  for (const [index, height] of [34, 44, 50].entries()) {
+    const group = await box(groups.nth(index));
+    const button = await box(groups.nth(index).getByRole('button'));
+    expect(group.height).toBe(height);
+    // El borde de 1 px y 4 de separación.
+    expect(button.height).toBe(height - 10);
+    expect(Math.round(group.x + group.width - button.x - button.width)).toBe(5);
+    await expect(groups.nth(index).getByRole('textbox')).toHaveCSS('border-top-width', '0px');
+  }
+  // Un botón con solo un ícono es cuadrado.
+  const clear = await box(page.getByRole('button', { name: 'Borrar la ciudad' }));
+  expect([clear.width, clear.height]).toEqual([34, 34]);
+});
+
 test('los controles de elegir miden 22 px', async ({ page }) => {
   await openDoc(page, '/docs/components/checkbox');
   const checkbox = await box(page.locator('main button[role="checkbox"]').first());

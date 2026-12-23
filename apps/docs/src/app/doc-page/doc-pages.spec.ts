@@ -87,6 +87,8 @@ import { SEPARATOR_PAGE } from '../pages/docs/components/separator/separator.pag
 import { SeparatorPage } from '../pages/docs/components/separator/separator-page';
 import { SKELETON_PAGE } from '../pages/docs/components/skeleton/skeleton.page';
 import { SkeletonPage } from '../pages/docs/components/skeleton/skeleton-page';
+import { INPUT_GROUP_PAGE } from '../pages/docs/components/input-group/input-group.page';
+import { InputGroupPage } from '../pages/docs/components/input-group/input-group-page';
 import { BUTTON_GROUP_PAGE } from '../pages/docs/components/button-group/button-group.page';
 import { ButtonGroupPage } from '../pages/docs/components/button-group/button-group-page';
 import { RATING_PAGE } from '../pages/docs/components/rating/rating.page';
@@ -142,6 +144,7 @@ const PAGES: Record<string, { page: DocPage; component: Type<unknown> }> = {
   progress: { page: PROGRESS_PAGE, component: ProgressPage },
   skeleton: { page: SKELETON_PAGE, component: SkeletonPage },
   empty: { page: EMPTY_PAGE, component: EmptyPage },
+  'input-group': { page: INPUT_GROUP_PAGE, component: InputGroupPage },
   'button-group': { page: BUTTON_GROUP_PAGE, component: ButtonGroupPage },
   'radio-group': { page: RADIO_GROUP_PAGE, component: RadioGroupPage },
   'scroll-area': { page: SCROLL_AREA_PAGE, component: ScrollAreaPage },

@@ -358,6 +358,18 @@
       },
       "registryDependencies": ["utils/cn", "utils/field-state", "utils/size"]
     },
+    "input-group": {
+      "type": "component",
+      "files": ["components/input-group/input-group.ts", "components/input-group/index.ts"],
+      "registryDependencies": [
+        "input",
+        "utils/cn",
+        "utils/control-styles",
+        "utils/field-styles",
+        "utils/light",
+        "utils/size"
+      ]
+    },
     "number-input": {
       "type": "component",
       "files": [

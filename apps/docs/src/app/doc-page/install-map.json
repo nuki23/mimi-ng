@@ -175,6 +175,11 @@
     "packages": ["@angular/forms"],
     "css": []
   },
+  "input-group": {
+    "items": ["input", "utils/field-state", "utils/field-styles", "utils/light", "utils/size"],
+    "packages": ["@angular/forms"],
+    "css": []
+  },
   "input-mask": {
     "items": ["utils/field-state", "utils/field-styles", "utils/light", "utils/size"],
     "packages": ["@angular/forms"],

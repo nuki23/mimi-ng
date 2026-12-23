@@ -183,3 +183,34 @@ Va en dos commits, porque Input Group es un componente nuevo con su página: pri
 **NO COMPROBADO:** Safari y Firefox; lector de pantalla real (manual, usuario).
 
 **Archivos:** en `ui-core`, `utils/list-pill.ts` y su prueba (nuevos), `utils/index.ts`, el tema (`theme-base.css`, `simple.ts`, `contrast.spec.ts`) y los componentes nombrados con sus pruebas; en `docs`, `component-tokens` (español e inglés), la página de Data Table, los textos de la portada, `install-map.json` y `e2e/mimi-style.spec.ts`; en la CLI, `registry.json`; `docs/spec/api-1.0.md`.
+
+### T5b. Input Group
+
+**Plan breve:** tres directivas sobre los elementos del usuario (`[mimiInputGroup]`, `[mimiInputGroupText]`, `button[mimiInputGroupButton]`) alrededor de su `<input mimiInput>`, como hace Password: el valor, el formulario y el nombre siguen en el input nativo. La caja reutiliza `fieldBoxStyles` y la luz de T2.
+
+| Criterio                         | Estado | Evidencia                                                                                                                                    |
+| -------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Componente nuevo, sin rupturas   | Hecho  | `input-group.spec.ts` (9 pruebas): estado del formulario, `disabled` y `readonly` que cambian después, clic en el texto, Form Field, `class` |
+| Alineado con Input y Button      | Hecho  | `e2e/mimi-style.spec.ts`: 34, 44 y 50 px; piezas a 4 px del borde; botón de ícono cuadrado                                                   |
+| Página con la plantilla, ES y EN | Hecho  | `doc-pages.spec.ts` e `input-group-page.spec.ts`; menú, rutas, `llms.txt`, Introducción y Fundamentos                                        |
+| Instalable con la CLI            | Hecho  | `registry.json`, `schema.json` y README; pruebas de la CLI en verde                                                                          |
+| Accesible                        | Hecho  | `axe` en claro y oscuro, y área táctil                                                                                                       |
+
+**Comprobaciones:** `pnpm build`, `pnpm test` (1120, 1486 y 245) y `pnpm format:check`, en 0. e2e: 241 en verde.
+
+**Bundle:** JS inicial 306,60 / 98,99 kB y CSS global 175,19 / 25,46 kB, los dos iguales: sus clases van en la hoja de los componentes.
+
+**Capturas:** `C:\t\capturas\2026-12-22\estilo-mimi\t5-input-group`.
+
+**Decidido por defecto:**
+
+- Alto 44 en `md` (la vista dibuja 48): así queda alineado con Input y Button, como pide DISENO.md para los campos. Las piezas miden el alto menos 10 px (34; la vista, 38).
+- Letra normal: la vista usa la monoespaciada solo porque el ejemplo es un comando. Se cambia con `class`.
+- Las piezas suaves usan `secondary` y no `muted`: en oscuro, `muted` se confunde con el fondo del campo.
+- El ejemplo «− 1 personas +» de la vista no está en la página: para eso está Number Input.
+- Al presionar un botón de dentro se hunde el botón y no la caja (como en la vista).
+- Un botón de dentro es `type="button"` si no se escribe otro.
+
+**Alerta:** el texto de al lado no se anuncia al entrar al campo; la página pide incluirlo en el nombre cuando cambia el significado.
+
+**Archivos:** nuevos, `packages/ui-core/src/lib/components/input-group/` (3) y `apps/docs/src/app/pages/docs/components/input-group/` (10); modificados, los registros (`index.ts` de ui-core, `registry.json`, `schema.json`, README de la CLI, rutas, menú, `llms/content.ts`, `doc-pages.spec.ts`, Introducción, Fundamentos, portada, `styles.css`, `install-map.json`, `api-1.0.md`) y `e2e/mimi-style.spec.ts`.

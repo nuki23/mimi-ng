@@ -5,7 +5,7 @@ import { SITE_LOCALE } from '../../i18n/locale';
  * Cuántos componentes y Blocks tiene Mimi: los del menú de la documentación (`home-page.spec.ts`
  * comprueba que coinciden). Como número fijo para que el menú entero no vaya en la portada.
  */
-export const HOME_COUNTS = { components: 53, blocks: 9 } as const;
+export const HOME_COUNTS = { components: 54, blocks: 9 } as const;
 
 /**
  * Los textos del primer bloque de la portada, en los dos idiomas (1.0-16). Los de las secciones de

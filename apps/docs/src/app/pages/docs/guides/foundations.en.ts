@@ -209,7 +209,7 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
               ],
               [
                 '@angular/forms (already in your project)',
-                'Input, Textarea, Switch, Checkbox and FormField',
+                'Input, Input Group, Textarea, Switch, Checkbox and FormField',
               ],
               [
                 '@angular/cdk',

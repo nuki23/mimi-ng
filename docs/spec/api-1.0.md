@@ -375,6 +375,19 @@ Agregado en la 0.9.4 (G5.4, D14), después de congelar la API: es una adición, 
 - **Variables propias** (`--mimi-…`): input-background, input-bg, input-border, input-border-focus, input-border-width, input-disabled-opacity, input-error, input-fg, input-focus-ring-width, input-font-size, input-h, input-height, input-placeholder, input-px, input-radius, input-text.
 - **Exports** (`index.ts`): `MimiInput`, `MimiInputSize` ✔C4, `mimiInputVariants` ✔C5.
 
+### input-group
+
+Agregado en la 0.10.0, después de congelar la API: es una adición, no una ruptura.
+
+| Pieza                  | Selector                       | Entradas                  | Salidas |
+| ---------------------- | ------------------------------ | ------------------------- | ------- |
+| `MimiInputGroup`       | `[mimiInputGroup]`             | `size`, comunes: class    | —       |
+| `MimiInputGroupText`   | `[mimiInputGroupText]`         | `variant`, comunes: class | —       |
+| `MimiInputGroupButton` | `button[mimiInputGroupButton]` | `variant`, comunes: class | —       |
+
+- Sin textos propios (todo lo que dice lo pone el usuario).
+- **Exports** (`index.ts`): `MimiInputGroup`, `MimiInputGroupButton`, `MimiInputGroupButtonVariant`, `MimiInputGroupImports`, `MimiInputGroupText`, `MimiInputGroupTextVariant`.
+
 ### input-mask
 
 | Pieza            | Selector           | Entradas                                                                                                                                                                                                    | Salidas |
