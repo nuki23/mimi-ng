@@ -312,9 +312,16 @@ La hizo el usuario (`docs/proceso/release.md`). Los datos de npm y de git, compr
 - Despliegue: Cloudflare Workers Builds al fusionar el PR #47 en `main` (automático; su resultado, sin dato).
 - Escenarios: los de `docs/auto/grupo-4a-2026-12-18.md`, con el `.tgz` real y npm. **Sin comprobar:** pnpm y yarn con el `.tgz`.
 
-## Publicación de la 0.9.9 (pendiente)
+## Publicación de la 0.9.9 (registro)
 
-Preparada el 20/12/2026 en `auto/ia1-2026-12-20` (la IA.1; informe `docs/auto/ia1-2026-12-20.md`, sección «0.9.9»). **Sin publicar:** la publica el usuario al fusionar, con `docs/proceso/release.md`. Lo que trae: el manifiesto en el sitio (`/mimi.json` y `/en/mimi.json`) y en el paquete (`dist/catalog.es.json` y `dist/catalog.en.json`; 221 archivos, dos más que la 0.9.8). Los componentes, el tema y las utilidades no cambian. Los datos de npm y de git se anotan aquí cuando el usuario la publique.
+Preparada el 20/12/2026 en `auto/ia1-2026-12-20` (la IA.1; informe `docs/auto/ia1-2026-12-20.md`, sección «0.9.9»). Lo que trae: el manifiesto en el sitio (`/mimi.json` y `/en/mimi.json`) y en el paquete (`dist/catalog.es.json` y `dist/catalog.en.json`). Los componentes, el tema y las utilidades no cambian. La publicó el usuario el 22/12/2026 (`docs/proceso/release.md`); la fecha del CHANGELOG, que decía 20/12/2026 (el día en que se preparó), se corrigió a 22/12/2026. Los datos de npm y de git, comprobados por Claude el 22/12/2026:
+
+- `@mimi-ng/cli@0.9.9` publicada en npm el `2026-12-23T00:15:13.090Z` (UTC; las 19:15 del 22/12/2026 en Colombia, UTC−5), según `npm view @mimi-ng/cli time --json`. Coincide con la fecha del CHANGELOG (22/12/2026).
+- `dist-tags`: `{ latest: '0.9.9' }` (`npm view @mimi-ng/cli dist-tags --json`).
+- Paquete publicado: 221 archivos (dos más que la 0.9.8: los dos catálogos), 2 048 289 bytes sin empaquetar, shasum `426a54eca542e6d808581b8d5ba46efb93ef6f7d` (`npm view @mimi-ng/cli@0.9.9 dist --json`).
+- Etiqueta `v0.9.9` sobre `985b831` (`Merge pull request #48 from nuki23/auto/ia1-2026-12-20`, la fusión en `main`, del 22/12/2026), según `git ls-remote --tags origin`; distinta de la de `v0.9.8` (`1248675`). **A diferencia de las anteriores (ligeras desde la 0.9.4), es una etiqueta anotada** (objeto `5464756`, con `^{}`; autor `nuki23` con la dirección noreply, mensaje «0.9.9»). No cambia nada para npm ni para GitHub.
+- Release de GitHub «v0.9.9»: **NO COMPROBADO** que no esté como borrador (`gh release view` está denegado para Claude; lo comprueba el usuario).
+- Despliegue: Cloudflare Workers Builds al fusionar el PR #48 en `main` (automático; su resultado, sin dato).
 
 ## Antes de la 1.0: revisión final del usuario
 
