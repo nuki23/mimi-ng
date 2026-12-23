@@ -1034,6 +1034,96 @@
 }
 
 /*
+ * Borde de luz (0.10.0; utils/light.ts pone `data-light` y las coordenadas del puntero): un brillo
+ * por dentro (`::before`, bajo el contenido) y otro en el borde (`::after`, con una máscara que deja
+ * solo 1 px). Solo con un puntero fino: con el dedo, el `::after` es de `mimi-touch`. Lo que cambia
+ * cada pieza: `--mimi-light-in`, `--mimi-light-edge` y `--mimi-light-opacity`.
+ */
+@utility mimi-light {
+  &:is([data-invalid], [aria-invalid='true']) {
+    --mimi-light-in: color-mix(in srgb, var(--mimi-destructive) 16%, transparent);
+    --mimi-light-edge: var(--mimi-destructive);
+    --mimi-light-rest: var(--mimi-destructive);
+  }
+
+  @media (pointer: fine) {
+    &:not(input, textarea)::before,
+    &:not(input, textarea)::after {
+      content: '';
+      position: absolute;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease-out;
+    }
+
+    &:not(input, textarea)::before {
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(
+        150px circle at var(--mimi-mx) var(--mimi-my),
+        var(--mimi-light-in, var(--mimi-glow-color)),
+        transparent 70%
+      );
+    }
+
+    &:not(input, textarea)::after {
+      inset: -1px;
+      padding: 1px;
+      background: radial-gradient(
+        120px circle at var(--mimi-mx) var(--mimi-my),
+        var(--mimi-light-edge, var(--mimi-glow-edge)),
+        transparent 72%
+      );
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+    }
+
+    &[data-light]::before {
+      opacity: calc(var(--mimi-light-opacity, 0.5) * var(--mimi-glow-strength));
+    }
+
+    &[data-light]::after {
+      opacity: calc(0.9 * var(--mimi-glow-strength));
+    }
+
+    /* Un `<input>` no admite `::before`: el brillo es un fondo y, donde se puede, también el borde. */
+    &:is(input, textarea)[data-light] {
+      --mimi-light-field: radial-gradient(
+        150px circle at var(--mimi-mx) var(--mimi-my),
+        color-mix(
+          in srgb,
+          var(--mimi-light-in, var(--mimi-glow-color)) calc(50% * var(--mimi-glow-strength)),
+          transparent
+        ),
+        transparent 70%
+      );
+      background-image: var(--mimi-light-field);
+
+      @supports (background-clip: border-area) {
+        &:not(:focus-visible) {
+          border-color: transparent;
+          background-image:
+            radial-gradient(
+              120px circle at var(--mimi-mx) var(--mimi-my),
+              var(--mimi-light-edge, var(--mimi-glow-edge)),
+              transparent 72%
+            ),
+            linear-gradient(
+              var(--mimi-light-rest, var(--mimi-input)),
+              var(--mimi-light-rest, var(--mimi-input))
+            ),
+            var(--mimi-light-field);
+          background-origin: border-box, border-box, padding-box;
+          background-clip: border-area, border-area, padding-box;
+        }
+      }
+    }
+  }
+}
+
+/*
  * Área táctil de 44 px con el dedo (desde la 0.9.0): con un puntero grueso
  * (`pointer: coarse`: teléfonos y tabletas), un `::after` invisible y centrado agranda la zona
  * que se puede tocar hasta 44 × 44 (WCAG 2.5.5 y las guías de Apple y Android) sin cambiar el

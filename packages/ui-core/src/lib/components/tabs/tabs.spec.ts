@@ -333,7 +333,7 @@ describe('MimiTabs', { timeout: 20_000 }, () => {
       'rtl:translate-x-[calc(-100%_*_var(--mimi-tabs-index))]',
       'bg-[color:var(--mimi-tabs-indicator,var(--mimi-foreground))]',
       'motion-reduce:transition-none',
-      'ease-[var(--mimi-tabs-spring,cubic-bezier(0.3,1.35,0.5,1))]',
+      '[--mimi-pill-ease:var(--mimi-tabs-spring)]',
     ]) {
       expect(indicator().classList).toContain(cls);
     }

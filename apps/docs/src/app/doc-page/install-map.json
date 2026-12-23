@@ -72,6 +72,7 @@
       "utils/field-styles",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -234,7 +235,7 @@
     "css": []
   },
   "table": { "items": ["utils/size"], "packages": [], "css": [] },
-  "tabs": { "items": ["utils/size"], "packages": ["@angular/aria"], "css": [] },
+  "tabs": { "items": ["utils/pill", "utils/size"], "packages": ["@angular/aria"], "css": [] },
   "tags-input": {
     "items": ["chip", "utils/field-state", "utils/field-styles", "utils/size"],
     "packages": ["@angular/cdk", "@angular/forms"],
@@ -265,7 +266,7 @@
     "css": []
   },
   "toggle-group": {
-    "items": ["utils/size"],
+    "items": ["utils/pill", "utils/size"],
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   },

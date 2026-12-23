@@ -23,6 +23,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import { cva } from 'class-variance-authority';
 import { cn } from '@/components/ui/utils/cn';
+import { pillStyles } from '@/components/ui/utils/pill';
 import { MimiSized } from '@/components/ui/utils/size';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 
@@ -79,8 +80,7 @@ const SELECTED_SURFACE: Record<MimiToggleGroupVariant, string> = {
 };
 
 /** El indicador de la selección simple (su posición y su ancho van en `style`). */
-const INDICATOR_CLASSES =
-  'pointer-events-none absolute -z-1 rounded-[var(--mimi-toggle-group-radius,var(--mimi-radius))] transition-[translate,background-color] duration-[450ms] motion-reduce:transition-none';
+const INDICATOR_CLASSES = `${pillStyles} -z-1 rounded-[var(--mimi-toggle-group-radius,var(--mimi-radius))] [--mimi-pill-ease:var(--mimi-toggle-group-spring)]`;
 
 /**
  * Posición del indicador: a un relleno del borde; ancho de una columna, (100% − 2 × relleno −
@@ -93,7 +93,6 @@ const INDICATOR_STYLE = {
   bottom: PAD,
   start: PAD,
   width: `calc((100% - 2 * ${PAD} - (var(--mimi-toggle-group-count) - 1) * ${GAP}) / var(--mimi-toggle-group-count))`,
-  easing: 'var(--mimi-toggle-group-spring, cubic-bezier(.3, 1.35, .5, 1))',
 } as const;
 
 const ITEM_CLASSES = cn(
@@ -206,7 +205,6 @@ export class MimiToggleGroupItem implements FocusableOption {
         [style.bottom]="indicatorStyle.bottom"
         [style.inset-inline-start]="indicatorStyle.start"
         [style.width]="indicatorStyle.width"
-        [style.transition-timing-function]="indicatorStyle.easing"
         [style.translate]="indicatorTranslate()"
         [attr.data-variant]="variant()"
         [hidden]="paintedIndex() < 0"

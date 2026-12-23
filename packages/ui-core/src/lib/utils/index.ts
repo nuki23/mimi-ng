@@ -4,4 +4,6 @@
 export * from './cn';
 export * from './control-styles';
 export * from './field-styles';
+export * from './light';
+export * from './pill';
 export * from './size';

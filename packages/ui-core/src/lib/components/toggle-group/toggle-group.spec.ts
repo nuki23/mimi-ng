@@ -251,7 +251,7 @@ describe('MimiToggleGroup', () => {
   it('el indicador no se anima con movimiento reducido y usa la curva de su token', async () => {
     const { indicator } = await setup();
     expect(indicator().className).toContain('motion-reduce:transition-none');
-    expect(indicator().style.transitionTimingFunction).toContain('--mimi-toggle-group-spring');
+    expect(indicator().className).toContain('[--mimi-pill-ease:var(--mimi-toggle-group-spring)]');
   });
 
   it('el indicador mide una columna y se desplaza un ancho más una separación por ítem', async () => {

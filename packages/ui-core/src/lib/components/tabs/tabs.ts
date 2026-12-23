@@ -25,6 +25,7 @@ import {
 } from '@angular/core';
 import { cva } from 'class-variance-authority';
 import { cn } from '@/components/ui/utils/cn';
+import { pillStyles } from '@/components/ui/utils/pill';
 import { MimiSized } from '@/components/ui/utils/size';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 
@@ -225,8 +226,9 @@ const containerVariants = cva('relative font-sans', {
  */
 const indicatorVariants = cva(
   [
-    'pointer-events-none absolute',
-    'transition-[translate] duration-[450ms] ease-[var(--mimi-tabs-spring,cubic-bezier(0.3,1.35,0.5,1))] motion-reduce:transition-none',
+    // Su movimiento es el de la píldora compartida; la curva, la del componente si el tema la da.
+    pillStyles,
+    '[--mimi-pill-ease:var(--mimi-tabs-spring)]',
   ],
   {
     variants: {

@@ -33,6 +33,14 @@
         "@angular/cdk": "^22.2.4"
       }
     },
+    "utils/light": {
+      "type": "util",
+      "files": ["utils/light.ts"]
+    },
+    "utils/pill": {
+      "type": "util",
+      "files": ["utils/pill.ts"]
+    },
     "utils/size": {
       "type": "util",
       "files": ["utils/size.ts"]
@@ -221,7 +229,7 @@
       "peerDependencies": {
         "@angular/aria": "^22.2.4"
       },
-      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/size"]
+      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/pill", "utils/size"]
     },
     "toast": {
       "type": "component",
@@ -600,7 +608,7 @@
         "@angular/cdk": "^22.2.4",
         "@angular/forms": "^22.0.0"
       },
-      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/size"]
+      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/pill", "utils/size"]
     },
     "toolbar": {
       "type": "component",
