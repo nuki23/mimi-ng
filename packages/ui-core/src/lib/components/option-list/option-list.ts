@@ -24,6 +24,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import {
+  MimiListPill,
+  type MimiListPillMode,
+  listItemSelectedStyles,
+  listPillStyles,
+} from '@/components/ui/utils/list-pill';
 
 /*
  * Utilidades de lista (ítem `option-list` de la CLI; decidido por defecto el 05/11/2026):
@@ -349,9 +355,9 @@ const ICON = {
 } as const;
 
 const GROUP_LABEL_CLASSES =
-  'px-2 pt-1.5 pb-1 text-[0.6875rem] font-semibold tracking-[.05em] text-muted-foreground uppercase';
+  'px-[var(--mimi-list-item-px,0.5rem)] pt-1.5 pb-1 text-[0.6875rem] font-semibold tracking-[.05em] text-muted-foreground uppercase';
 const CREATE_CLASSES =
-  'mt-[3px] border-t-[length:var(--mimi-border-width,1px)] border-border text-primary data-[active=true]:bg-primary-subtle';
+  'mt-[3px] border-t-[length:var(--mimi-border-width,1px)] border-border text-primary [--mimi-pill-bg:var(--mimi-primary-subtle)] data-[active=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-primary-subtle))]';
 /**
  * La opción activa con el teclado (22/11/2026): un anillo interior con el color del foco, además
  * del fondo suave (que solo da 1,1:1 a 1,2:1 frente al panel; WCAG 1.4.11 y 2.4.7 piden 3:1). Solo
@@ -361,8 +367,8 @@ const CREATE_CLASSES =
 export const MIMI_ACTIVE_RING_CLASSES =
   'in-data-[nav=keyboard]:data-[active=true]:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]';
 const BOX_CLASSES =
-  'inline-flex size-4 shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)] border-input text-primary-foreground [&_svg]:size-3';
-const BOX_CHECKED_CLASSES = cn(BOX_CLASSES, 'border-primary bg-primary');
+  'inline-flex size-4 shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)] border-input text-primary-solid-foreground [&_svg]:size-3';
+const BOX_CHECKED_CLASSES = cn(BOX_CLASSES, 'border-primary-solid bg-primary-solid');
 const SKELETON_CLASSES =
   'h-[26px] rounded-[var(--mimi-radius-sm)] bg-muted animate-mimi-pulse motion-reduce:animate-none';
 
@@ -378,9 +384,10 @@ const SKELETON_CLASSES =
  */
 @Component({
   selector: 'mimi-option-list',
-  imports: [Listbox, Option, ComboboxWidget, MimiListOutlet, MimiHighlight],
+  imports: [Listbox, Option, ComboboxWidget, MimiListOutlet, MimiHighlight, MimiListPill],
   template: `
     <div
+      [mimiListPill]="multi() && pill() ? 'fade' : pill()"
       ngListbox
       ngComboboxWidget
       #listbox="ngListbox"
@@ -457,12 +464,16 @@ const SKELETON_CLASSES =
                 <mimi-highlight class="flex-1" [text]="row.option.label" [query]="query()" />
               }
               @if (row.option.hint) {
-                <span class="shrink-0 text-xs text-muted-foreground">{{ row.option.hint }}</span>
+                <span
+                  class="shrink-0 text-xs text-[color:var(--mimi-highlight-muted,var(--mimi-muted-foreground))]"
+                  >{{ row.option.hint }}</span
+                >
               }
               @if (!multi() && isSelected(row.key)) {
                 <svg
                   aria-hidden="true"
-                  class="size-4 shrink-0"
+                  data-slot="check"
+                  class="size-4 shrink-0 [display:var(--mimi-list-check,block)] forced-colors:block"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
@@ -581,6 +592,8 @@ export class MimiOptionList {
   /** Clases de la lista y de cada opción (literales, del componente que la usa). */
   readonly listClass = input('');
   readonly optionClass = input('');
+  /** La píldora de la lista (`utils/list-pill`). Con `null`, cada opción pinta su fondo. */
+  readonly pill = input<MimiListPillMode | null>(null);
   /**
    * La lista recibe el foco y elige con Enter y Espacio (sin combobox: dentro de un
    * `mimiOptionListStandalone`).
@@ -596,7 +609,12 @@ export class MimiOptionList {
   protected readonly createKey = MIMI_LIST_CREATE_KEY;
   protected readonly groupLabelClasses = GROUP_LABEL_CLASSES;
   protected readonly optionClasses = computed(() =>
-    cn(this.optionClass(), MIMI_ACTIVE_RING_CLASSES),
+    cn(
+      // Con casillas, lo elegido lo dice la casilla.
+      this.pill() && !this.multi() && listItemSelectedStyles,
+      this.optionClass(),
+      MIMI_ACTIVE_RING_CLASSES,
+    ),
   );
   protected readonly createClasses = computed(() =>
     cn(this.optionClass(), CREATE_CLASSES, MIMI_ACTIVE_RING_CLASSES),
@@ -622,9 +640,12 @@ export class MimiOptionList {
     () => !this.loading() && this.keys().length === 0 && !!this.emptyTitle(),
   );
   protected readonly listClasses = computed(() =>
-    cn('flex flex-col gap-px overflow-y-auto p-1 outline-none', this.listClass(), {
-      hidden: this.keys().length === 0,
-    }),
+    cn(
+      'flex flex-col gap-px overflow-y-auto p-[var(--mimi-list-padding,0.25rem)] outline-none',
+      this.pill() && listPillStyles,
+      this.listClass(),
+      { hidden: this.keys().length === 0 },
+    ),
   );
 
   /** Cambia para volver a escribir el valor en el listbox (un arreglo nuevo cada vez). */

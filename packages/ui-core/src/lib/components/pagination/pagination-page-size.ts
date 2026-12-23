@@ -27,7 +27,7 @@ import { MIMI_PAGINATION_TEXT } from './pagination-texts';
       [(value)]="selected"
       [aria-label]="text.pageSize"
       [class]="triggerClasses()"
-      panelClass="min-w-[120px] [--mimi-select-option-height:30px]"
+      panelClass="min-w-[120px] [--mimi-select-option-height:var(--mimi-list-item-height-sm,30px)]"
       (valueChange)="onChange($event)"
     />
   `,
@@ -53,12 +53,12 @@ export class MimiPaginationPageSize {
   protected readonly triggerClasses = computed(() =>
     [
       // El botón «10 / pág.» del diseño: sin borde, transparente, redondo y del alto de los demás.
-      'w-auto gap-1 rounded-full border-0 bg-transparent pr-2 pl-2.5 font-semibold tabular-nums',
+      'w-auto gap-1 rounded-[var(--mimi-radius-group-item,9999px)] border-0 bg-transparent pr-2 pl-2.5 font-semibold tabular-nums',
       'hover:bg-accent data-[state=open]:bg-accent has-[[role=combobox]:active]:scale-95',
       // El chevron mira hacia arriba (el panel abre arriba) y mide 14px.
       '[&>svg:last-child]:size-3.5 [&>svg:last-child]:-scale-y-100',
       // Alto y texto de la escala del tema: `data-size` está en el anfitrión de Pagination.
-      'h-[var(--mimi-pagination-item-size,var(--mimi-size-height,2rem))] text-[length:var(--mimi-size-text,0.8125rem)]',
+      'h-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] text-[length:var(--mimi-size-text,0.8125rem)]',
     ].join(' '),
   );
 

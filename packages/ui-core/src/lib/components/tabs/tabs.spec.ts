@@ -345,7 +345,10 @@ describe('MimiTabs', { timeout: 20_000 }, () => {
     expect(host.dataset['variant']).toBe('pill');
     for (const cls of [
       'bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-soft-bg,var(--mimi-muted)))]',
-      'pointer-fine:overflow-hidden',
+      // Recorta el pequeño exceso de la píldora, pero no el borde de luz (a 1px).
+      'pointer-fine:overflow-clip',
+      '[overflow-clip-margin:1px]',
+      'mimi-light',
       'p-[4px]',
       'max-w-none',
     ]) {

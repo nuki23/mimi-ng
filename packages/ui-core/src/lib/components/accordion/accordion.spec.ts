@@ -216,18 +216,20 @@ describe('MimiAccordion', () => {
 
   it('class del usuario con cn() en el acordeón y en el ítem; tokens con tipo', async () => {
     const { host, root, items, stable } = await setup();
-    expect(root().className).toContain(
-      'rounded-[var(--mimi-accordion-radius,var(--mimi-radius-card))]',
-    );
-    expect(root().className).toContain('bg-[color:var(--mimi-accordion-bg,var(--mimi-card))]');
+    // La caja con tarjetas dentro; sin sus variables (el tema «Simple»), una tarjeta con filas.
+    const radius =
+      'rounded-[var(--mimi-accordion-radius,var(--mimi-radius-table,var(--mimi-radius-card)))]';
+    const background = 'bg-[color:var(--mimi-accordion-bg,var(--mimi-box-bg,var(--mimi-card)))]';
+    expect(root().className).toContain(radius);
+    expect(root().className).toContain(background);
     host.extra.set('rounded-none border-0 bg-transparent');
     host.itemExtra.set('border-t-2');
     await stable();
     const classes = root().className.split(/\s+/);
     expect(classes).toContain('rounded-none');
     expect(classes).toContain('bg-transparent');
-    expect(classes).not.toContain('rounded-[var(--mimi-accordion-radius,var(--mimi-radius-card))]');
-    expect(classes).not.toContain('bg-[color:var(--mimi-accordion-bg,var(--mimi-card))]');
+    expect(classes).not.toContain(radius);
+    expect(classes).not.toContain(background);
     const item = items()[1].className.split(/\s+/);
     expect(item).toContain('border-t-2');
     expect(item).not.toContain('border-t');

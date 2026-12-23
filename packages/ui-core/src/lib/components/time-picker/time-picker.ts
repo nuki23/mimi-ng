@@ -17,6 +17,7 @@ import type { FormValueControl } from '@angular/forms/signals';
 import { MimiPopover, MimiPopoverContent, MimiPopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/components/ui/utils/cn';
 import { MimiLight } from '@/components/ui/utils/light';
+import { MimiListPill } from '@/components/ui/utils/list-pill';
 import { MimiSized } from '@/components/ui/utils/size';
 import type { MimiOverlayPresentation } from '@/components/ui/utils/overlay-config';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
@@ -52,7 +53,7 @@ const TRIGGER = cn(
 );
 
 const PANEL =
-  'w-auto p-[var(--mimi-time-picker-padding,8px)] bg-[color:var(--mimi-time-picker-menu-bg,var(--mimi-popover))] shadow-[shadow:var(--mimi-time-picker-menu-shadow,var(--mimi-shadow-popover))]';
+  'w-auto p-[var(--mimi-time-picker-padding,8px)] bg-[color:var(--mimi-time-picker-menu-bg,var(--mimi-popover))] shadow-[shadow:var(--mimi-time-picker-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]';
 
 /*
  * Las columnas reparten el ancho del panel (en la hoja del teléfono, el de la hoja) hasta un
@@ -62,19 +63,20 @@ const PANEL =
  */
 const COLUMNS = 'flex w-full justify-center gap-[var(--mimi-time-picker-gap,0.5rem)]';
 const COLUMN =
-  'relative flex max-h-[var(--mimi-time-picker-column-height,14rem)] min-w-[var(--mimi-time-picker-column-width,4.5rem)] max-w-[var(--mimi-time-picker-column-max-width,7rem)] flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-0.5 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+  'relative isolate flex max-h-[var(--mimi-time-picker-column-height,14rem)] min-w-[var(--mimi-time-picker-column-width,4.5rem)] max-w-[var(--mimi-time-picker-column-max-width,7rem)] flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-0.5 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
 const OPTION = cn(
-  'flex h-[var(--mimi-time-picker-option-height,2rem)] w-full shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] px-2 text-[length:var(--mimi-field-text,0.875rem)] tabular-nums select-none mimi-transition',
+  'flex h-[var(--mimi-time-picker-option-height,2rem)] w-full shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-group-item,var(--mimi-radius-sm))] px-2 text-[length:var(--mimi-field-text,0.875rem)] tabular-nums select-none mimi-transition',
   buttonFocusStyles,
   'focus-visible:outline-offset-[-2px]',
 );
-const OPTION_OFF = 'text-foreground hover:bg-accent hover:text-accent-foreground';
+const OPTION_OFF =
+  'text-foreground hover:bg-[color:var(--mimi-pill-paint,var(--mimi-highlight-bg,var(--mimi-accent)))] hover:text-accent-foreground';
 // El anillo de la elegida va por dentro, sobre su fondo: del color de su texto, no del anillo de
 // siempre (que en oscuro es el mismo color que primary). El borde transparente solo se ve en alto
 // contraste, donde el navegador quita el fondo.
 const OPTION_ON =
-  'border-[length:calc(var(--mimi-border-width,1px)*2)] border-transparent bg-[color:var(--mimi-time-picker-selected,var(--mimi-primary))] text-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-primary-foreground))] shadow-primary focus-visible:outline-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-primary-foreground))]';
+  'border-[length:calc(var(--mimi-border-width,1px)*2)] border-transparent bg-[color:var(--mimi-time-picker-selected,var(--mimi-pill-paint,var(--mimi-selected-bg,var(--mimi-primary))))] font-[weight:var(--mimi-selected-font-weight,400)] text-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-selected-fg,var(--mimi-primary-foreground)))] shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,var(--mimi-shadow-primary)))] focus-visible:outline-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-selected-fg,var(--mimi-primary-foreground)))]';
 const OPTION_DISABLED = 'cursor-not-allowed opacity-[var(--mimi-disabled-opacity,0.5)]';
 
 interface Option {
@@ -102,7 +104,7 @@ const toTime = (value: unknown): number | null => mimiTimeToMinutes(value);
 @Component({
   selector: 'mimi-time-picker',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
-  imports: [MimiLight, MimiPopover, MimiPopoverTrigger, MimiPopoverContent],
+  imports: [MimiLight, MimiListPill, MimiPopover, MimiPopoverTrigger, MimiPopoverContent],
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiTimePicker }],
   template: `
     <mimi-popover
@@ -165,6 +167,7 @@ const toTime = (value: unknown): number | null => mimiTimeToMinutes(value);
           @for (column of columns(); track column.part) {
             <div
               role="listbox"
+              mimiListPill="return"
               [attr.aria-label]="column.label"
               [attr.data-part]="column.part"
               [class]="columnClasses"

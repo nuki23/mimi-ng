@@ -238,6 +238,13 @@ export const DATA_TABLE_PAGE: DocPage = {
         description: 'Los tamaños de página que ofrece el pie.',
       },
       {
+        name: 'paginationPosition',
+        type: "'floating' | 'bar'",
+        default: 'la del tema',
+        description:
+          'La paginación flota sobre las filas, abajo al centro (tema Mimi), o va en una barra debajo (tema Simple).',
+      },
+      {
         name: 'searchPlaceholder',
         type: 'string',
         default: "''",

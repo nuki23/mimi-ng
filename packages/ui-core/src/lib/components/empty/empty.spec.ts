@@ -63,10 +63,14 @@ describe('MimiEmpty (G5.9: estado vacío)', () => {
     await update(() => host.variant.set('dashed'));
     expect(empty.dataset['variant']).toBe('dashed');
     expect(empty.classList).toContain('border-dashed');
-    expect(empty.classList).toContain('border-[color:var(--mimi-empty-border,var(--mimi-border))]');
+    expect(empty.classList).toContain(
+      'border-[color:var(--mimi-empty-border,var(--mimi-rim,var(--mimi-border)))]',
+    );
     expect(empty.classList).not.toContain('border-transparent');
     expect(empty.classList).toContain('border-[length:var(--mimi-border-width,1px)]');
-    expect(empty.classList).toContain('rounded-[var(--mimi-empty-radius,var(--mimi-radius-card))]');
+    expect(empty.classList).toContain(
+      'rounded-[var(--mimi-empty-radius,var(--mimi-radius-panel,var(--mimi-radius-card)))]',
+    );
   });
 
   it('size: data-size propio, o el del contenedor por la cascada; relleno, ícono y texto de la escala', async () => {

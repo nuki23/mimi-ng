@@ -27,10 +27,22 @@ const at = (name: string) =>
   );
 
 describe('M.27: Input OTP y File Upload en la escala del tema', () => {
-  it('Input OTP: casilla 40×46 / 46×54 / 52×62, texto 18 / 22 / 26 y hueco 6 / 8 / 10; md con sus tokens', () => {
-    expect(at('otp-w')).toEqual(['40px', 'var(--mimi-otp-width, 46px)', '52px']);
-    expect(at('otp-h')).toEqual(['46px', 'var(--mimi-otp-height, 54px)', '62px']);
-    expect(at('otp-text')).toEqual(['1.125rem', 'var(--mimi-otp-font-size, 1.375rem)', '1.625rem']);
+  it('Input OTP: casilla 40×46 / 44×48 / 52×62 (46×54 con «Simple»), texto y hueco; md con sus tokens', () => {
+    expect(at('otp-w')).toEqual([
+      '40px',
+      'var(--mimi-otp-width, var(--mimi-code-width, 46px))',
+      '52px',
+    ]);
+    expect(at('otp-h')).toEqual([
+      '46px',
+      'var(--mimi-otp-height, var(--mimi-code-height, 54px))',
+      '62px',
+    ]);
+    expect(at('otp-text')).toEqual([
+      '1.125rem',
+      'var(--mimi-otp-font-size, var(--mimi-code-text, 1.375rem))',
+      '1.625rem',
+    ]);
     expect(at('otp-gap-s')).toEqual(['6px', 'var(--mimi-otp-gap, 8px)', '10px']);
   });
 

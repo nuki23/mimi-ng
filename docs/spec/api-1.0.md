@@ -254,18 +254,18 @@ Agregado en la 0.9.4 (G5.11, D14), después de congelar la API: es una adición,
 
 ### data-table
 
-| Pieza              | Selector                        | Entradas                                                                                                                                                                                                                                                                                            | Salidas |
-| ------------------ | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `MimiTableCell`    | `ng-template[mimiTableCell]`    | `mimiTableCell`*                                                                                                                                                                                                                                                                                    | —       |
-| `MimiTableDetail`  | `ng-template[mimiTableDetail]`  | —                                                                                                                                                                                                                                                                                                   | —       |
-| `MimiTableActions` | `ng-template[mimiTableActions]` | —                                                                                                                                                                                                                                                                                                   | —       |
-| `MimiTableBulk`    | `ng-template[mimiTableBulk]`    | —                                                                                                                                                                                                                                                                                                   | —       |
-| `MimiTableEmpty`   | `[mimiTableEmpty]`              | —                                                                                                                                                                                                                                                                                                   | —       |
-| `MimiDataTable`    | `mimi-data-table`               | `size`, `data`, `columns`, `rowId`, `selectable`, `toolbar`, `loading`, `total`, `pageSizeOptions`, `searchPlaceholder`, `[(selection)]`, `[(expanded)]`, `expandMode`, `[(sort)]`, `[(query)]`, `[(filters)]`, `[(page)]`, `[(pageSize)]`, `[(density)]` ✔P1, `mobile`, comunes: aria-label, class | —       |
+| Pieza              | Selector                        | Entradas                                                                                                                                                                                                                                                                                                                  | Salidas |
+| ------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `MimiTableCell`    | `ng-template[mimiTableCell]`    | `mimiTableCell`*                                                                                                                                                                                                                                                                                                          | —       |
+| `MimiTableDetail`  | `ng-template[mimiTableDetail]`  | —                                                                                                                                                                                                                                                                                                                         | —       |
+| `MimiTableActions` | `ng-template[mimiTableActions]` | —                                                                                                                                                                                                                                                                                                                         | —       |
+| `MimiTableBulk`    | `ng-template[mimiTableBulk]`    | —                                                                                                                                                                                                                                                                                                                         | —       |
+| `MimiTableEmpty`   | `[mimiTableEmpty]`              | —                                                                                                                                                                                                                                                                                                                         | —       |
+| `MimiDataTable`    | `mimi-data-table`               | `size`, `data`, `columns`, `rowId`, `selectable`, `toolbar`, `loading`, `total`, `pageSizeOptions`, `paginationPosition`, `searchPlaceholder`, `[(selection)]`, `[(expanded)]`, `expandMode`, `[(sort)]`, `[(query)]`, `[(filters)]`, `[(page)]`, `[(pageSize)]`, `[(density)]` ✔P1, `mobile`, comunes: aria-label, class | —       |
 
 - **Textos** `MimiDataTableText`: search, clearSearch, selectAll, selectRow, selected, clearSelection, filter, clearFilters, density, compact, comfortable, expand, select, details, actions, loading, empty, emptyHint, noResults, noResultsHint, range, refine, sortBy, showResults, ascending, descending, active, results.
 - **Variables propias** (`--mimi-…`): table-bg, table-density-comfortable ✔P1, table-density-compact ✔P1, table-density-shift ✔P1, table-expanded-bg, table-font-size, table-sticky-shadow, table-text ✔P1, table-toolbar-height.
-- **Exports** (`index.ts`): `MIMI_DATA_TABLE_TEXT`, `MIMI_DATA_TABLE_TEXT_EN`, `MIMI_DATA_TABLE_TEXT_ES`, `MimiDataTable`, `MimiDataTableImports`, `MimiDataTableText`, `MimiTableActions`, `MimiTableBulk`, `MimiTableCell`, `MimiTableCellContext`, `MimiTableColumn`, `MimiTableDensity`, `MimiTableDetail`, `MimiTableEmpty`, `MimiTableFilterOption`, `MimiTableFilters`, `MimiTableRowContext`, `MimiTableSort`, `provideMimiDataTableText`.
+- **Exports** (`index.ts`): `MIMI_DATA_TABLE_TEXT`, `MIMI_DATA_TABLE_TEXT_EN`, `MIMI_DATA_TABLE_TEXT_ES`, `MimiDataTable`, `MimiDataTableImports`, `MimiDataTableText`, `MimiTableActions`, `MimiTableBulk`, `MimiTableCell`, `MimiTableCellContext`, `MimiTableColumn`, `MimiTableDensity`, `MimiTableDetail`, `MimiTableEmpty`, `MimiTableFilterOption`, `MimiTableFilters`, `MimiTablePaginationPosition`, `MimiTableRowContext`, `MimiTableSort`, `provideMimiDataTableText`.
 
 ### date-picker
 
@@ -758,14 +758,15 @@ Agregado en la 0.9.4 (G5.5, D14), después de congelar la API: es una adición, 
 
 ### utils
 
-| Pieza           | Selector               | Entradas    | Salidas |
-| --------------- | ---------------------- | ----------- | ------- |
-| `MimiSized`     | (directiva anfitriona) | `size`      | —       |
-| `MimiSizeScope` | `[mimiSize]`           | `mimiSize`* | —       |
-| `MimiLight`     | `[mimiLight]`          | —           | —       |
+| Pieza           | Selector               | Entradas       | Salidas |
+| --------------- | ---------------------- | -------------- | ------- |
+| `MimiSized`     | (directiva anfitriona) | `size`         | —       |
+| `MimiSizeScope` | `[mimiSize]`           | `mimiSize`*    | —       |
+| `MimiLight`     | `[mimiLight]`          | —              | —       |
+| `MimiListPill`  | `[mimiListPill]`       | `mimiListPill` | —       |
 
 - Los estilos de los campos (`field*Styles`, `control*Styles`, `buttonFocusStyles`, `choicePressStyles`) son públicos: sirven para un control propio con el aspecto de Mimi.
-- **Exports** (`index.ts`): `MIMI_SIZE`, `MimiLight`, `MimiSize`, `MimiSizeContext`, `MimiSizeScope`, `MimiSized`, `buttonFocusOutsideStyles`, `buttonFocusStyles`, `choicePressStyles`, `cn`, `controlDisabledStyles`, `controlInvalidStyles`, `controlPressStyles`, `fieldBoxStyles`, `fieldButtonHoverStyles`, `fieldFocusStyles`, `fieldNativeStyles`, `fieldTriggerBoxStyles`, `fieldTriggerStyles`, `injectMimiSize`, `lightOffStyles`, `lightSolidStyles`, `lightStyles`, `pillStyles`.
+- **Exports** (`index.ts`): `MIMI_SIZE`, `MimiLight`, `MimiListPill`, `MimiListPillMode`, `MimiSize`, `MimiSizeContext`, `MimiSizeScope`, `MimiSized`, `buttonFocusOutsideStyles`, `buttonFocusStyles`, `choicePressStyles`, `cn`, `controlDisabledStyles`, `controlInvalidStyles`, `controlPressStyles`, `fieldBoxStyles`, `fieldButtonHoverStyles`, `fieldFocusStyles`, `fieldNativeStyles`, `fieldTriggerBoxStyles`, `fieldTriggerStyles`, `injectMimiSize`, `lightOffStyles`, `lightSolidStyles`, `lightStyles`, `listItemActiveStyles`, `listItemSelectedStyles`, `listPillStyles`, `pillStyles`.
 
 ### theme
 

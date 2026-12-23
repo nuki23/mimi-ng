@@ -192,6 +192,8 @@ const CONTRAST_PAIRS: [string, string, string][] = [
   ['botón suave, hover', 'foreground', 'soft-hover'],
   ['elegido', 'selected-fg', 'selected-bg'],
   ['resaltado', 'foreground', 'highlight-bg'],
+  ['texto de ayuda en lo resaltado', 'highlight-muted', 'highlight-bg'],
+  ['texto de ayuda en lo elegido', 'highlight-muted', 'selected-bg'],
   ['banda', 'foreground', 'range-bg'],
   ...(['success', 'warning', 'info', 'destructive'] as const).flatMap(
     (t): [string, string, string][] => {

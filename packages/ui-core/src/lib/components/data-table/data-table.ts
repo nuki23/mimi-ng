@@ -106,6 +106,9 @@ export type { MimiTableFilters, MimiTableSort } from '@/components/ui/table';
  */
 export type MimiTableDensity = 'compact' | 'comfortable';
 
+/** Dónde va la paginación: `floating` (flota abajo al centro) o `bar` (una barra al final). */
+export type MimiTablePaginationPosition = 'floating' | 'bar';
+
 /** Contexto de las plantillas de celda: `let-row let-value="value" let-density="density"`. */
 export interface MimiTableCellContext<T = any> {
   $implicit: T;
@@ -259,12 +262,39 @@ const HOST_CLASSES = cn(
   // Lo que la densidad suma (o resta) a la base del tamaño; la cabecera, la mitad.
   '[--mimi-table-density-shift:var(--mimi-table-density-compact,-4px)]',
   'data-[density=comfortable]:[--mimi-table-density-shift:var(--mimi-table-density-comfortable,8px)]',
-  'rounded-[var(--mimi-radius-card)] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-table-bg,var(--mimi-card))]',
+  // Una caja con la tabla en una tarjeta dentro (`--mimi-box-*`); sin ella («Simple»), una tarjeta.
+  'rounded-[var(--mimi-radius-table,var(--mimi-radius-card))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-box-bg,var(--mimi-table-bg,var(--mimi-card)))] p-[var(--mimi-box-gap,0px)]',
   'shadow-[shadow:var(--mimi-shadow-card)]',
 );
 
 const TOOLBAR_CLASSES =
-  'flex min-h-[var(--mimi-table-toolbar-height,56px)] flex-wrap items-center gap-2.5 border-b-[length:var(--mimi-border-width,1px)] border-border py-2.5 ps-4 pe-3';
+  'flex min-h-[var(--mimi-table-toolbar-height,56px)] flex-wrap items-center gap-2.5 border-b-[length:var(--mimi-box-line,var(--mimi-border-width,1px))] border-border py-2.5 ps-4 pe-3';
+
+/** La tarjeta de la tabla, dentro de la caja. En el teléfono, con `stack`, cada fila es la suya. */
+const SCROLL_CLASSES = cn(
+  'overflow-x-auto overscroll-x-contain rounded-[var(--mimi-radius-table-body,0px)] border-[length:var(--mimi-box-edge,0px)] border-border',
+  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:-outline-offset-2 focus-visible:outline-ring',
+  // Lo enfocado con el teclado no queda debajo de la paginación que flota.
+  '[&_:is(a,button,input)]:scroll-mb-[var(--mimi-box-footer-room,0px)]',
+);
+
+/**
+ * El pie: la cuenta de filas y la paginación. Flota abajo al centro, de vidrio y pegado al borde de
+ * la pantalla mientras la tabla sigue, o es una barra al final. Lo dice `paginationPosition` y, sin
+ * él, el tema (`--mimi-box-footer*`): aquí solo hay variables, y cada posición las fija.
+ */
+const FOOTER_CLASSES =
+  'bottom-3 z-[4] flex flex-wrap items-center gap-3 border-t-[length:var(--mimi-box-line,var(--mimi-border-width,1px))] border-border py-3 ps-[var(--mimi-box-footer-px,1rem)] pe-[var(--mimi-box-footer-px,0.75rem)] text-[0.8125rem] text-muted-foreground tabular-nums [justify-content:var(--mimi-box-footer-justify,space-between)] [position:var(--mimi-box-footer,static)]';
+const FOOTER_POSITION: Record<MimiTablePaginationPosition, string> = {
+  floating:
+    '[--mimi-box-footer-glass:var(--mimi-glass)] [--mimi-box-footer-justify:center] [--mimi-box-footer-px:0.75rem] [--mimi-box-footer-shadow:var(--mimi-shadow-popover)] [--mimi-box-footer:sticky] [--mimi-box-line:0px] [--mimi-box-range-px:0.625rem]',
+  bar: '[--mimi-box-range-px:0px] [--mimi-box-footer-glass:transparent] [--mimi-box-footer-justify:space-between] [--mimi-box-footer-px:0.75rem] [--mimi-box-footer-shadow:0_0_transparent] [--mimi-box-footer:static]',
+};
+/** La cuenta de filas; al flotar, en su propia cápsula de vidrio (pasan filas por debajo). */
+const RANGE_CLASSES =
+  'rounded-[var(--mimi-radius-group-item,9999px)] bg-[color:var(--mimi-box-footer-glass,transparent)] px-[var(--mimi-box-range-px,0px)] py-[calc(var(--mimi-box-range-px,0px)*0.4)] backdrop-blur-[var(--mimi-glass-blur)]';
+const PAGINATION_CLASSES =
+  'shadow-[shadow:var(--mimi-box-footer-shadow,var(--mimi-shadow-neutral))]';
 
 /**
  * Celda y encabezado: los de la capa base (`mimiTd`, `mimiTh`), con el alto del tamaño
@@ -293,7 +323,7 @@ const EDGE_CLASSES = cn(
 const ICON_BUTTON_CLASSES = cn(
   'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border-0 bg-transparent text-muted-foreground',
   'mimi-transition hover:bg-accent hover:text-foreground',
-  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
+  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
 );
 
 const SKELETON_CLASSES =
@@ -309,7 +339,7 @@ const UI = {
   actionsHead: cn(HEAD_CLASSES, 'w-14'),
   selectCell: cn(
     CELL_CLASSES,
-    'sticky start-0 z-[1] focus-within:z-[3] box-border w-11 min-w-11 max-w-11 pe-0 ps-3.5',
+    'sticky start-0 z-[1] focus-within:z-[3] box-border w-11 min-w-11 max-w-11 pe-0 ps-3.5 [&>mimi-checkbox]:align-middle',
   ),
   // Con el foco dentro, la celda fija sube sobre la de la fila siguiente: con filas de 30 px
   // (sm + compact), esa tapaba el borde de abajo del anillo de foco.
@@ -337,22 +367,23 @@ const UI = {
   ),
   clearAll: cn(
     'h-9 cursor-pointer rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.84375rem] font-medium shadow-[shadow:var(--mimi-shadow-neutral)] mimi-transition hover:bg-accent',
-    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
   ),
   /** Teléfono: el botón de la barra que abre la hoja, su contador y las opciones de orden. */
   refine: cn(
     'inline-flex h-11 min-w-0 shrink cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.875rem] font-medium shadow-[shadow:var(--mimi-shadow-neutral)] mimi-transition hover:bg-accent [&_svg]:size-4 [&_svg]:shrink-0',
-    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
   ),
   refineCount:
-    'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground',
+    'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary-solid px-1.5 text-xs font-semibold text-primary-solid-foreground',
   option: cn(
     'inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.875rem] font-medium mimi-transition hover:bg-accent [&_svg]:size-[14px]',
     'aria-pressed:border-primary aria-pressed:bg-primary-subtle aria-pressed:text-primary',
-    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
   ),
   showResults: cn(
-    'h-11 flex-1 cursor-pointer rounded-[var(--mimi-radius)] border-0 bg-primary px-4 text-[0.875rem] font-semibold text-primary-foreground mimi-transition hover:opacity-90',
+    'h-11 flex-1 cursor-pointer rounded-[var(--mimi-radius)] border-0 bg-primary-solid px-4 text-[0.875rem] font-semibold text-primary-solid-foreground mimi-transition hover:opacity-90',
+    // Por fuera: por dentro, el anillo tendría el color del botón.
     'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
   ),
   /** El detalle de una fila en «stack»: pegado debajo de su tarjeta. */
@@ -554,7 +585,7 @@ interface ColumnView<T> {
               <button
                 type="button"
                 data-slot="clear-filters"
-                class="h-[26px] cursor-pointer rounded-full px-2 text-[0.78125rem] font-medium text-muted-foreground underline underline-offset-[3px] hover:text-foreground focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring"
+                class="h-[26px] cursor-pointer rounded-full px-2 text-[0.78125rem] font-medium text-muted-foreground underline underline-offset-[3px] hover:text-foreground focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring"
                 (click)="clearFilters()"
               >
                 {{ texts.clearFilters }}
@@ -612,7 +643,7 @@ interface ColumnView<T> {
 
     <div
       data-slot="scroll"
-      class="overflow-x-auto overscroll-x-contain focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      [class]="scrollClasses"
       role="region"
       tabindex="0"
       [attr.aria-label]="ariaLabel() || null"
@@ -945,12 +976,15 @@ interface ColumnView<T> {
     @if (!loading() && count() > 0) {
       <div
         data-slot="footer"
-        class="flex flex-wrap items-center justify-between gap-3 border-t-[length:var(--mimi-border-width,1px)] border-border py-3 ps-4 pe-3 text-[0.8125rem] text-muted-foreground tabular-nums"
+        [class]="footerClasses()"
+        [attr.data-position]="paginationPosition() ?? null"
       >
-        <span data-slot="range">{{ rangeText() }}</span>
+        <span data-slot="range" [class]="rangeClasses">{{ rangeText() }}</span>
         <!-- En el teléfono, compacta: sin «filas por página». Pequeña en el pie. -->
         <mimi-pagination
           size="sm"
+          variant="floating"
+          [class]="paginationClasses"
           [aria-label]="paginationLabel()"
           [total]="count()"
           [pageSizeOptions]="phone() ? noSizes : pageSizeOptions()"
@@ -1082,6 +1116,11 @@ export class MimiDataTable<T = any> {
   /** Modo servidor: el total de filas. Con él, `data` ya es la página y la tabla no la procesa. */
   readonly total = input<number | null>(null);
   readonly pageSizeOptions = input<readonly number[]>([10, 25, 50]);
+  /**
+   * Dónde va la paginación: `floating` (de vidrio, abajo al centro, a la vista mientras la tabla
+   * sigue) o `bar` (una barra al final). Sin valor, la del tema: flota, salvo en «Simple».
+   */
+  readonly paginationPosition = input<MimiTablePaginationPosition | undefined>(undefined);
   readonly searchPlaceholder = input('');
   /** Nombre de la tabla. */
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
@@ -1141,6 +1180,13 @@ export class MimiDataTable<T = any> {
   protected readonly icon = ICON;
   protected readonly ui = UI;
   protected readonly toolbarClasses = TOOLBAR_CLASSES;
+  protected readonly scrollClasses = SCROLL_CLASSES;
+  protected readonly rangeClasses = RANGE_CLASSES;
+  protected readonly paginationClasses = PAGINATION_CLASSES;
+  protected readonly footerClasses = computed(() => {
+    const position = this.paginationPosition();
+    return cn(FOOTER_CLASSES, position && FOOTER_POSITION[position]);
+  });
   protected readonly cellClasses = CELL_CLASSES;
   protected readonly classes = computed(() => cn(HOST_CLASSES, this.userClass()));
 

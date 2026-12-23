@@ -99,7 +99,7 @@ describe('Timeline', () => {
     expect(dot(current).className).toContain(
       'ring-[color:var(--mimi-timeline-halo-color,var(--mimi-ring-soft))]',
     );
-    expect(dot(current).className).toContain('bg-card');
+    expect(dot(current).className).toContain('bg-[color:var(--mimi-mark-bg,var(--mimi-card))]');
     expect(dot(upcoming).className).toContain(
       'border-[color:var(--mimi-timeline-upcoming,var(--mimi-input))]',
     );

@@ -4,6 +4,7 @@ import {
   MimiDataTableImports,
   type MimiTableColumn,
   type MimiTableFilters,
+  type MimiTablePaginationPosition,
   type MimiTableSort,
 } from './data-table';
 import { MIMI_DATA_TABLE_TEXT_ES, provideMimiDataTableText } from './data-table-texts';
@@ -49,6 +50,7 @@ const COLUMNS: MimiTableColumn<Client>[] = [
       [loading]="loading()"
       [total]="total()"
       [pageSizeOptions]="[2, 5]"
+      [paginationPosition]="pagination()"
       [class]="extra()"
       [(selection)]="selection"
       [(sort)]="sort"
@@ -103,6 +105,7 @@ class Host {
   readonly pageSize = signal(2);
   readonly expanded = signal<unknown[]>([]);
   readonly density = signal<'compact' | 'comfortable'>('compact');
+  readonly pagination = signal<MimiTablePaginationPosition | undefined>(undefined);
 }
 
 @Component({
@@ -370,7 +373,12 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
       ).toEqual([]);
     }
     expect(classes('[data-slot="toolbar"]')).toEqual(expect.arrayContaining(['ps-4', 'pe-3']));
-    expect(classes('[data-slot="footer"]')).toEqual(expect.arrayContaining(['ps-4', 'pe-3']));
+    expect(classes('[data-slot="footer"]')).toEqual(
+      expect.arrayContaining([
+        'ps-[var(--mimi-box-footer-px,1rem)]',
+        'pe-[var(--mimi-box-footer-px,0.75rem)]',
+      ]),
+    );
     expect(classes('[data-slot="sort"]')).toContain('-ms-1.5');
   });
 
@@ -528,7 +536,7 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
     expect(plain.querySelector('[data-slot="toolbar"]')).toBeNull();
     expect(plain.querySelectorAll('th').length).toBe(1);
     expect(plain.querySelector('[role="checkbox"]')).toBeNull();
-    expect(table.className).toContain('rounded-[var(--mimi-radius-card)]');
+    expect(table.className).toContain('rounded-[var(--mimi-radius-table,var(--mimi-radius-card))]');
     expect(table.querySelector('[data-slot="toolbar"]')!.className).toContain(
       'min-h-[var(--mimi-table-toolbar-height,56px)]',
     );
@@ -538,7 +546,27 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
     host.extra.set('rounded-none shadow-none');
     await settle(fixture);
     expect(table.className).toContain('rounded-none');
-    expect(table.className).not.toContain('rounded-[var(--mimi-radius-card)]');
+    expect(table.className).not.toContain('var(--mimi-radius-card)');
+  });
+
+  it('paginationPosition: sin valor la decide el tema; floating y bar la fijan', async () => {
+    const { host, table, fixture } = await setup();
+    const footer = () => table.querySelector<HTMLElement>('[data-slot="footer"]')!;
+    const classes = () => footer().className.split(/\s+/);
+    // Todo sale de variables del tema: sin ellas (el tema «Simple»), una barra al final.
+    expect(footer().hasAttribute('data-position')).toBe(false);
+    expect(classes()).toContain('[position:var(--mimi-box-footer,static)]');
+    expect(classes()).not.toContain('[--mimi-box-footer:sticky]');
+    host.pagination.set('floating');
+    await settle(fixture);
+    expect(footer().dataset['position']).toBe('floating');
+    expect(classes()).toContain('[--mimi-box-footer:sticky]');
+    expect(classes()).toContain('[--mimi-box-footer-justify:center]');
+    host.pagination.set('bar');
+    await settle(fixture);
+    expect(footer().dataset['position']).toBe('bar');
+    expect(classes()).toContain('[--mimi-box-footer:static]');
+    expect(classes()).not.toContain('[--mimi-box-footer:sticky]');
   });
 
   it('textos en español', async () => {

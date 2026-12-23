@@ -4,7 +4,11 @@
   "badge": { "items": ["utils/size"], "packages": [], "css": [] },
   "button": { "items": ["utils/light", "utils/size"], "packages": [], "css": [] },
   "button-group": { "items": ["utils/size"], "packages": [], "css": [] },
-  "calendar": { "items": ["utils/size"], "packages": ["@angular/cdk"], "css": [] },
+  "calendar": {
+    "items": ["utils/list-pill", "utils/pill", "utils/size"],
+    "packages": ["@angular/cdk"],
+    "css": []
+  },
   "card": { "items": ["utils/light", "utils/size"], "packages": [], "css": [] },
   "checkbox": {
     "items": ["utils/field-state", "utils/field-styles", "utils/size"],
@@ -33,8 +37,10 @@
       "utils/field-state",
       "utils/field-styles",
       "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -42,7 +48,15 @@
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "command": {
-    "items": ["dialog", "option-list", "utils/overlay", "utils/overlay-config", "utils/size"],
+    "items": [
+      "dialog",
+      "option-list",
+      "utils/list-pill",
+      "utils/overlay",
+      "utils/overlay-config",
+      "utils/pill",
+      "utils/size"
+    ],
     "packages": ["@angular/aria", "@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
@@ -52,7 +66,15 @@
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "context-menu": {
-    "items": ["menu", "utils/overlay", "utils/overlay-config", "utils/sheet", "utils/size"],
+    "items": [
+      "menu",
+      "utils/list-pill",
+      "utils/overlay",
+      "utils/overlay-config",
+      "utils/pill",
+      "utils/sheet",
+      "utils/size"
+    ],
     "packages": ["@angular/aria", "@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
@@ -73,6 +95,7 @@
       "utils/field-state",
       "utils/field-styles",
       "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
       "utils/pill",
@@ -89,8 +112,10 @@
       "utils/field-state",
       "utils/field-styles",
       "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -105,8 +130,10 @@
       "utils/field-state",
       "utils/field-styles",
       "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -119,7 +146,15 @@
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "dropdown-menu": {
-    "items": ["menu", "utils/overlay", "utils/overlay-config", "utils/sheet", "utils/size"],
+    "items": [
+      "menu",
+      "utils/list-pill",
+      "utils/overlay",
+      "utils/overlay-config",
+      "utils/pill",
+      "utils/sheet",
+      "utils/size"
+    ],
     "packages": ["@angular/aria", "@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
@@ -165,8 +200,10 @@
       "utils/field-state",
       "utils/field-styles",
       "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -201,8 +238,10 @@
       "utils/field-state",
       "utils/field-styles",
       "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -243,7 +282,11 @@
     "css": []
   },
   "table": { "items": ["utils/size"], "packages": [], "css": [] },
-  "tabs": { "items": ["utils/pill", "utils/size"], "packages": ["@angular/aria"], "css": [] },
+  "tabs": {
+    "items": ["utils/light", "utils/pill", "utils/size"],
+    "packages": ["@angular/aria"],
+    "css": []
+  },
   "tags-input": {
     "items": ["chip", "utils/field-state", "utils/field-styles", "utils/light", "utils/size"],
     "packages": ["@angular/cdk", "@angular/forms"],
@@ -260,8 +303,10 @@
       "utils/field-state",
       "utils/field-styles",
       "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -275,7 +320,7 @@
     "css": []
   },
   "toggle-group": {
-    "items": ["utils/pill", "utils/size"],
+    "items": ["utils/light", "utils/pill", "utils/size"],
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   },

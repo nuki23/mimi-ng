@@ -1,0 +1,227 @@
+import {
+  DestroyRef,
+  Directive,
+  ElementRef,
+  NgZone,
+  afterNextRender,
+  effect,
+  inject,
+  input,
+} from '@angular/core';
+import { pillStyles } from '@/components/ui/utils/pill';
+
+/**
+ * Las clases del contenedor de una lista con píldora: de él salen las medidas, y la píldora queda
+ * por encima de su fondo y por debajo de los ítems.
+ */
+export const listPillStyles = 'relative isolate';
+
+/**
+ * El fondo de un ítem resaltado (el puntero o el teclado) de una lista de `data-active`. Con la
+ * píldora puesta es transparente (lo pinta ella); sin deslizamiento lo pinta el ítem. El color sale
+ * de `--mimi-pill-bg` (el token del componente) o del tema.
+ */
+export const listItemActiveStyles =
+  'data-[active=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg,var(--mimi-highlight-bg,var(--mimi-accent))))] data-[active=true]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-highlight-shadow,0_0_transparent))]';
+
+/** El ítem elegido (`aria-selected`): el texto en el color de lo elegido y, sin píldora, su fondo. */
+export const listItemSelectedStyles =
+  'aria-selected:bg-[color:var(--mimi-pill-paint,var(--mimi-selected-bg,transparent))] aria-selected:font-[weight:var(--mimi-selected-font-weight,inherit)] aria-selected:text-[color:var(--mimi-selected-fg,inherit)] aria-selected:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]';
+
+const PILL =
+  '-z-10 bg-[color:var(--mimi-pill-bg,var(--mimi-highlight-bg,var(--mimi-accent)))] shadow-[shadow:var(--mimi-highlight-shadow,0_0_transparent)] data-[selected]:bg-[color:var(--mimi-selected-bg,var(--mimi-accent))] data-[selected]:shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]';
+
+const ITEM = '[role="option"], [role^="menuitem"], [role="gridcell"]';
+
+/** `return`: al salir vuelve a lo elegido. `fade`: se desvanece (acciones). */
+export type MimiListPillMode = 'return' | 'fade';
+
+/**
+ * La píldora de una lista: sigue al puntero y al teclado y, al salir, vuelve a lo elegido
+ * (`return`) o se desvanece (`fade`). Va en el contenedor de los ítems (`option`, `menuitem*` o
+ * `gridcell`), junto con `listPillStyles`. Con `null` no hay píldora.
+ *
+ * Es solo pintura (`aria-hidden`): lo elegido y lo activo los dicen los atributos de los ítems. Si
+ * `--mimi-highlight-motion` es 0 o el sistema pide reducir el movimiento no se crea, y cada ítem
+ * pinta su propio fondo. Corre fuera de la detección de cambios.
+ */
+@Directive({ selector: '[mimiListPill]' })
+export class MimiListPill {
+  readonly mode = input<MimiListPillMode | null>('return', { alias: 'mimiListPill' });
+
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private pill: HTMLElement | null = null;
+  private hovered: Element | null = null;
+  private shown = false;
+
+  constructor() {
+    const { element } = this;
+    const zone = inject(NgZone);
+    const update = () => this.update();
+    const over = (event: PointerEvent) => {
+      this.hovered = event.pointerType === 'touch' ? null : this.itemOf(event.target);
+      update();
+    };
+    const leave = () => {
+      this.hovered = null;
+      update();
+    };
+    let changes: MutationObserver | undefined;
+    let sizes: ResizeObserver | undefined;
+
+    afterNextRender({
+      read: () =>
+        zone.runOutsideAngular(() => {
+          element.addEventListener('pointerover', over);
+          element.addEventListener('pointerleave', leave);
+          element.addEventListener('keydown', leave);
+          element.addEventListener('focusin', update);
+          element.addEventListener('focusout', update);
+          if (typeof MutationObserver !== 'undefined') {
+            changes = new MutationObserver(update);
+            changes.observe(element, {
+              subtree: true,
+              childList: true,
+              attributeFilter: [
+                'data-active',
+                'data-nav',
+                'aria-selected',
+                'aria-expanded',
+                'hidden',
+              ],
+            });
+          }
+          if (typeof ResizeObserver !== 'undefined') {
+            sizes = new ResizeObserver(update);
+            sizes.observe(element);
+          }
+          update();
+        }),
+    });
+    effect(() => {
+      this.mode();
+      if (this.pill) this.update();
+    });
+    inject(DestroyRef).onDestroy(() => {
+      changes?.disconnect();
+      sizes?.disconnect();
+      element.removeEventListener('pointerover', over);
+      element.removeEventListener('pointerleave', leave);
+      element.removeEventListener('keydown', leave);
+      element.removeEventListener('focusin', update);
+      element.removeEventListener('focusout', update);
+    });
+  }
+
+  /** El ítem de esta lista (no el de una lista de dentro) en el que está `target`. */
+  private itemOf(target: EventTarget | null): Element | null {
+    const item = (target as Element | null)?.closest?.(ITEM);
+    return item && this.owns(item) ? item : null;
+  }
+
+  private owns(item: Element): boolean {
+    return item.closest('[data-list-pill]') === this.element;
+  }
+
+  private find(state: string): Element | null {
+    for (const item of this.element.querySelectorAll(state)) {
+      if (item.matches(ITEM) && this.owns(item)) return item;
+    }
+    return null;
+  }
+
+  /** Dónde va la píldora, o `null` si no se ve. */
+  private target(): Element | null {
+    const nav = this.element.closest<HTMLElement>('[data-nav]')?.dataset['nav'];
+    if (this.hovered?.isConnected && nav !== 'keyboard') return this.hovered;
+    if (nav === 'keyboard') {
+      const active = this.find('[data-active="true"]');
+      if (active) return active;
+    } else if (!nav) {
+      const focused = this.itemOf(this.element.ownerDocument.activeElement);
+      if (focused?.matches(':focus-visible')) return focused;
+    }
+    return (
+      this.find('[aria-expanded="true"]') ??
+      (this.mode() === 'return' ? this.find('[aria-selected="true"]') : null)
+    );
+  }
+
+  private slides(): boolean {
+    if (!this.mode()) return false;
+    if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return false;
+    const motion = getComputedStyle(this.element).getPropertyValue('--mimi-highlight-motion');
+    return parseFloat(motion) > 0;
+  }
+
+  private update(): void {
+    const { element } = this;
+    if (!this.slides()) {
+      this.remove();
+      return;
+    }
+    element.setAttribute('data-list-pill', '');
+    const pill = this.pill ?? this.create();
+    let target = this.target();
+    if (target?.getAttribute('aria-disabled') === 'true') target = null;
+    if (!(target instanceof HTMLElement) || target.offsetWidth === 0) {
+      pill.style.opacity = '0';
+      this.shown = false;
+      return;
+    }
+    // Las medidas de maqueta: la escala con la que entra el panel no las cambia.
+    let x = 0;
+    let y = 0;
+    for (
+      let box: HTMLElement | null = target;
+      box && box !== element;
+      box = box.offsetParent as HTMLElement | null
+    ) {
+      x += box.offsetLeft;
+      y += box.offsetTop;
+    }
+    const style = getComputedStyle(target);
+    const jump = !this.shown;
+    if (jump) pill.style.transition = 'none';
+    pill.style.translate = `${x}px ${y}px`;
+    pill.style.width = `${target.offsetWidth}px`;
+    pill.style.height = `${target.offsetHeight}px`;
+    pill.style.borderRadius = style.borderRadius;
+    pill.style.setProperty('--mimi-pill-bg', style.getPropertyValue('--mimi-pill-bg'));
+    pill.toggleAttribute(
+      'data-selected',
+      this.mode() === 'return' && target.getAttribute('aria-selected') === 'true',
+    );
+    if (jump) {
+      // Aparece en su sitio: solo se anima la opacidad.
+      void pill.offsetWidth;
+      pill.style.transition = '';
+    }
+    pill.style.opacity = '1';
+    this.shown = true;
+  }
+
+  private create(): HTMLElement {
+    const pill = this.element.ownerDocument.createElement('span');
+    pill.setAttribute('aria-hidden', 'true');
+    pill.setAttribute('data-slot', 'pill');
+    pill.className = `${pillStyles} ${PILL}`;
+    pill.style.top = '0';
+    pill.style.left = '0';
+    pill.style.opacity = '0';
+    this.element.prepend(pill);
+    this.element.style.setProperty('--mimi-pill-paint', 'transparent');
+    this.element.style.setProperty('--mimi-pill-edge', '0 0 transparent');
+    return (this.pill = pill);
+  }
+
+  private remove(): void {
+    if (!this.pill) return;
+    this.pill.remove();
+    this.pill = null;
+    this.shown = false;
+    this.element.removeAttribute('data-list-pill');
+    this.element.style.removeProperty('--mimi-pill-paint');
+    this.element.style.removeProperty('--mimi-pill-edge');
+  }
+}

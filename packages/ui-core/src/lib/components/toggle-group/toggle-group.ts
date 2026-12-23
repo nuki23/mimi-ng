@@ -23,6 +23,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import { cva } from 'class-variance-authority';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight, lightStyles } from '@/components/ui/utils/light';
 import { pillStyles } from '@/components/ui/utils/pill';
 import { MimiSized } from '@/components/ui/utils/size';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
@@ -49,8 +50,10 @@ const groupVariants = cva(
     'rounded-[calc(var(--mimi-toggle-group-radius,var(--mimi-radius-group-item,var(--mimi-radius)))_+_var(--mimi-toggle-group-padding,3px))]',
     'bg-[color:var(--mimi-toggle-group-bg,var(--mimi-soft-bg,var(--mimi-muted)))] mimi-transition',
     'border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] shadow-[shadow:var(--mimi-top-light,0_0_transparent)]',
-    // Recorta lo que la píldora se pasa al llegar, menos con el dedo (el área táctil sobresale).
-    'pointer-fine:overflow-hidden',
+    lightStyles,
+    // Recorta lo que la píldora se pasa al llegar, menos con el dedo (el área táctil sobresale). El
+    // margen de 1px deja ver el borde de luz.
+    '[overflow-clip-margin:1px] pointer-fine:overflow-clip',
     // Deshabilitado: el grupo entero (el diseño no tiene ítems deshabilitados de a uno).
     'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
     // Error del formulario: un filo de 1px como el borde de Input (el grupo
@@ -200,7 +203,7 @@ export class MimiToggleGroupItem implements FocusableOption {
  */
 @Component({
   selector: 'mimi-toggle-group',
-  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
+  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }, MimiLight],
   template: `
     @if (!multiple()) {
       <span

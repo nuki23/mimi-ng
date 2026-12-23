@@ -1,0 +1,126 @@
+import { Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { MimiListPill, type MimiListPillMode } from './list-pill';
+
+@Component({
+  imports: [MimiListPill],
+  template: `
+    <div role="listbox" [mimiListPill]="mode()">
+      <button id="a" role="option" aria-selected="false">A</button>
+      <button id="b" role="option" aria-selected="true"><i id="icon"></i>B</button>
+      <button id="c" role="option" aria-selected="false" aria-disabled="true">C</button>
+      <div mimiListPill="fade">
+        <button id="inner" role="menuitem">Dentro</button>
+      </div>
+    </div>
+  `,
+})
+class ListHost {
+  readonly mode = signal<MimiListPillMode | null>('return');
+}
+
+const TOP: Record<string, number> = { a: 0, b: 40, c: 80, inner: 0 };
+
+describe('MimiListPill: la píldora de una lista', () => {
+  let reduced = false;
+  let motion = '1';
+
+  beforeEach(() => {
+    reduced = false;
+    motion = '1';
+    vi.stubGlobal('matchMedia', () => ({ matches: reduced }));
+    vi.stubGlobal('getComputedStyle', () => ({
+      getPropertyValue: (name: string) => (name === '--mimi-highlight-motion' ? motion : ''),
+      borderRadius: '16px',
+    }));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** jsdom no maqueta: cada ítem mide 200 × 40. En el elemento, no en el prototipo (es de todos). */
+  function measure(root: HTMLElement) {
+    for (const el of root.querySelectorAll<HTMLElement>('[role]')) {
+      Object.defineProperties(el, {
+        offsetWidth: { value: 200 },
+        offsetHeight: { value: 40 },
+        offsetTop: { value: TOP[el.id] ?? 0 },
+        offsetLeft: { value: 0 },
+      });
+    }
+  }
+
+  async function setup() {
+    const fixture = TestBed.createComponent(ListHost);
+    const root = fixture.nativeElement as HTMLElement;
+    measure(root);
+    await fixture.whenStable();
+    const list = root.querySelector<HTMLElement>('[role="listbox"]')!;
+    const item = (id: string) => root.querySelector<HTMLElement>(`#${id}`)!;
+    const pill = () => list.querySelector<HTMLElement>(':scope > [data-slot="pill"]');
+    const fire = (el: Element, type: string, pointerType = 'mouse') => {
+      const event = new MouseEvent(type, { bubbles: true });
+      Object.defineProperty(event, 'pointerType', { value: pointerType });
+      el.dispatchEvent(event);
+    };
+    return { fixture, list, item, pill, fire };
+  }
+
+  it('empieza en lo elegido, sigue al puntero y al salir vuelve', async () => {
+    const { list, item, pill, fire } = await setup();
+    expect(pill()!.getAttribute('aria-hidden')).toBe('true');
+    expect(pill()!.style.translate).toBe('0px 40px');
+    expect(pill()!.style.opacity).toBe('1');
+    expect(pill()!.hasAttribute('data-selected')).toBe(true);
+    // Con la píldora, los ítems no pintan su fondo.
+    expect(list.style.getPropertyValue('--mimi-pill-paint')).toBe('transparent');
+    fire(item('a'), 'pointerover');
+    expect(pill()!.style.translate).toBe('0px 0px');
+    expect(pill()!.hasAttribute('data-selected')).toBe(false);
+    // Desde un hijo del ítem, también.
+    fire(item('icon'), 'pointerover');
+    expect(pill()!.style.translate).toBe('0px 40px');
+    fire(item('a'), 'pointerover');
+    fire(list, 'pointerleave');
+    expect(pill()!.style.translate).toBe('0px 40px');
+  });
+
+  it('`fade`: sin puntero no se ve, y al salir se desvanece', async () => {
+    const { fixture, list, item, pill, fire } = await setup();
+    fixture.componentInstance.mode.set('fade');
+    await fixture.whenStable();
+    expect(pill()!.style.opacity).toBe('0');
+    fire(item('a'), 'pointerover');
+    expect(pill()!.style.opacity).toBe('1');
+    fire(list, 'pointerleave');
+    expect(pill()!.style.opacity).toBe('0');
+  });
+
+  it('no va a un ítem deshabilitado, ni al de una lista de dentro, ni al tocar', async () => {
+    const { item, pill, fire } = await setup();
+    fire(item('c'), 'pointerover');
+    expect(pill()!.style.opacity).toBe('0');
+    fire(item('inner'), 'pointerover');
+    expect(pill()!.style.translate).toBe('0px 40px');
+    fire(item('a'), 'pointerover', 'touch');
+    expect(pill()!.style.translate).toBe('0px 40px');
+  });
+
+  it.each([
+    ['el tema no la desliza (--mimi-highlight-motion: 0)', () => (motion = '0')],
+    ['el sistema pide menos movimiento', () => (reduced = true)],
+  ])('no existe si %s: pinta cada ítem', async (_, change) => {
+    change();
+    const { list, item, pill, fire } = await setup();
+    fire(item('a'), 'pointerover');
+    expect(pill()).toBeNull();
+    expect(list.style.getPropertyValue('--mimi-pill-paint')).toBe('');
+  });
+
+  it('con `null` se quita y los ítems vuelven a pintar', async () => {
+    const { fixture, list, pill } = await setup();
+    fixture.componentInstance.mode.set(null);
+    await fixture.whenStable();
+    expect(pill()).toBeNull();
+    expect(list.style.getPropertyValue('--mimi-pill-paint')).toBe('');
+    expect(list.hasAttribute('data-list-pill')).toBe(false);
+  });
+});

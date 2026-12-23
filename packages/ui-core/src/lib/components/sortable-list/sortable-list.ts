@@ -145,6 +145,8 @@ const LIST_BASE = cn(
   '[.cdk-drop-list-dragging>&>li:not(.cdk-drag-placeholder)]:transition-transform',
   '[.cdk-drop-list-dragging>&>li:not(.cdk-drag-placeholder)]:duration-[180ms]',
   '[.cdk-drop-list-dragging>&>li:not(.cdk-drag-placeholder)]:ease-[var(--mimi-sortable-easing,cubic-bezier(.2,.8,.2,1))]',
+  // La lista de destino, en banda (el color de los rangos), que sobresale un poco de las tarjetas.
+  'rounded-[var(--mimi-sortable-radius,var(--mimi-radius))] [.cdk-drop-list-dragging>&]:bg-[color:var(--mimi-range-bg,transparent)] [.cdk-drop-list-dragging>&]:shadow-[shadow:var(--mimi-box-open-shadow,0_0_transparent)]',
 );
 
 /**
@@ -449,7 +451,7 @@ export class MimiSortableList<T = unknown> {
     'relative mimi-touch inline-flex h-9 w-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-sm border-0 bg-transparent p-0 text-muted-foreground',
     'mimi-transition hover:bg-[color:var(--mimi-sortable-handle-hover,var(--mimi-accent))] hover:text-foreground',
     'aria-pressed:bg-[color:var(--mimi-sortable-handle-hover,var(--mimi-accent))] aria-pressed:text-foreground data-[dragging]:bg-[color:var(--mimi-sortable-handle-hover,var(--mimi-accent))] data-[dragging]:text-foreground',
-    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
     'disabled:cursor-not-allowed disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
   );
 

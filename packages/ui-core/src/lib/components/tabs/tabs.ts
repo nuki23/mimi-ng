@@ -26,6 +26,7 @@ import {
 import { cva } from 'class-variance-authority';
 import { cn } from '@/components/ui/utils/cn';
 import { pillStyles } from '@/components/ui/utils/pill';
+import { MimiLight, lightStyles } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 
@@ -201,7 +202,11 @@ const containerVariants = cva('relative font-sans', {
       underline: 'border-border',
       // 4px fijos (no rem): el indicador resta los mismos 8px. Recorta lo que la píldora se pasa al
       // llegar, menos con el dedo: el área táctil de cada pestaña es más alta que la caja.
-      pill: 'rounded-[calc(var(--mimi-radius-group-item,var(--mimi-radius))_+_4px)] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-soft-bg,var(--mimi-muted)))] p-[4px] shadow-[shadow:var(--mimi-top-light,0_0_transparent)] pointer-fine:overflow-hidden',
+      // Con un margen de 1px, para no recortar el borde de luz.
+      pill: [
+        lightStyles,
+        'rounded-[calc(var(--mimi-radius-group-item,var(--mimi-radius))_+_4px)] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-soft-bg,var(--mimi-muted)))] p-[4px] shadow-[shadow:var(--mimi-top-light,0_0_transparent)] [overflow-clip-margin:1px] pointer-fine:overflow-clip',
+      ],
     },
     orientation: { horizontal: '', vertical: 'self-start' },
   },
@@ -315,12 +320,13 @@ const COUNT_CLASSES =
   selector: 'mimi-tabs',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   providers: [{ provide: MIMI_TAB_GROUP, useExisting: forwardRef(() => MimiTabs) }],
-  imports: [Tabs, TabList, Tab, TabPanel, TabContent, MimiTabsOutlet],
+  imports: [Tabs, TabList, Tab, TabPanel, TabContent, MimiLight, MimiTabsOutlet],
   template: `
     <div ngTabs class="contents">
       @if (tabs().length) {
         <div
           #list
+          mimiLight
           data-slot="list"
           [class]="containerClasses()"
           [attr.data-variant]="variant()"

@@ -41,6 +41,11 @@
       "type": "util",
       "files": ["utils/pill.ts"]
     },
+    "utils/list-pill": {
+      "type": "util",
+      "files": ["utils/list-pill.ts"],
+      "registryDependencies": ["utils/pill"]
+    },
     "utils/size": {
       "type": "util",
       "files": ["utils/size.ts"]
@@ -71,7 +76,12 @@
         "@angular/aria": "^22.2.4",
         "@angular/cdk": "^22.2.4"
       },
-      "registryDependencies": ["utils/cn", "utils/overlay", "utils/overlay-config"]
+      "registryDependencies": [
+        "utils/cn",
+        "utils/list-pill",
+        "utils/overlay",
+        "utils/overlay-config"
+      ]
     },
     "chip": {
       "type": "util",
@@ -92,7 +102,7 @@
         "@angular/aria": "^22.2.4",
         "@angular/cdk": "^22.2.4"
       },
-      "registryDependencies": ["utils/cn"]
+      "registryDependencies": ["utils/cn", "utils/list-pill"]
     },
     "theme": {
       "type": "theme",
@@ -229,7 +239,13 @@
       "peerDependencies": {
         "@angular/aria": "^22.2.4"
       },
-      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/pill", "utils/size"]
+      "registryDependencies": [
+        "utils/cn",
+        "utils/control-styles",
+        "utils/light",
+        "utils/pill",
+        "utils/size"
+      ]
     },
     "toast": {
       "type": "component",
@@ -267,7 +283,7 @@
       "peerDependencies": {
         "@angular/cdk": "^22.2.4"
       },
-      "registryDependencies": ["button", "input", "select", "utils/cn", "utils/size"]
+      "registryDependencies": ["button", "input", "select", "utils/cn", "utils/light", "utils/size"]
     },
     "data-table": {
       "type": "component",
@@ -435,6 +451,7 @@
         "utils/control-styles",
         "utils/field-state",
         "utils/field-styles",
+        "utils/list-pill",
         "utils/overlay",
         "utils/overlay-config",
         "utils/sheet",
@@ -471,7 +488,7 @@
       "peerDependencies": {
         "@angular/cdk": "^22.2.4"
       },
-      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/size"]
+      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/list-pill", "utils/size"]
     },
     "date-picker": {
       "type": "component",
@@ -507,6 +524,7 @@
         "utils/control-styles",
         "utils/field-state",
         "utils/field-styles",
+        "utils/list-pill",
         "utils/overlay-config",
         "utils/light",
         "utils/size"
@@ -627,7 +645,13 @@
         "@angular/cdk": "^22.2.4",
         "@angular/forms": "^22.0.0"
       },
-      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/pill", "utils/size"]
+      "registryDependencies": [
+        "utils/cn",
+        "utils/control-styles",
+        "utils/light",
+        "utils/pill",
+        "utils/size"
+      ]
     },
     "toolbar": {
       "type": "component",
@@ -719,6 +743,7 @@
         "utils/control-styles",
         "utils/field-state",
         "utils/field-styles",
+        "utils/list-pill",
         "utils/overlay",
         "utils/overlay-config",
         "utils/sheet",

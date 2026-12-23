@@ -171,10 +171,9 @@ export const TOKEN_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
   '--mimi-pagination-item-size': 'Size of ← and → and height of the page size selector.',
   '--mimi-pagination-input-width': 'Width of the page field.',
   '--mimi-pagination-blur': 'Blur behind the pill.',
-  '--mimi-pagination-bg': 'Translucent pill background.',
+  '--mimi-pagination-bg': 'Group background.',
   '--mimi-pagination-border': 'Pill border.',
-  '--mimi-pagination-shadow':
-    'Shadow of the floating variant (the inline one uses shadow-neutral).',
+  '--mimi-pagination-shadow': 'Shadow of the floating variant.',
   '--mimi-pagination-error': 'Field border and "Between 1 and N" bubble with an invalid page.',
   '--mimi-toggle-group-radius':
     'Radius of each button and the indicator; the group’s is radius + padding.',

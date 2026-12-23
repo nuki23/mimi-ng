@@ -314,12 +314,13 @@ describe('MimiPagination', { timeout: 20_000 }, () => {
   it('tamaños, variantes, data-* y class con cn()', async () => {
     const { fixture, h, nav, next, field } = await setup();
     for (const cls of [
-      'rounded-full',
+      'rounded-[calc(var(--mimi-radius-group-item,9999px)_+_4px)]',
       'p-[3px]',
       'gap-[4px]',
-      'shadow-neutral',
-      'bg-[color:var(--mimi-pagination-bg,var(--mimi-glass))]',
-      'border-[color:var(--mimi-pagination-border,var(--mimi-glass-border))]',
+      'mimi-light',
+      'shadow-[shadow:var(--mimi-top-light,var(--mimi-shadow-neutral))]',
+      'bg-[color:var(--mimi-pagination-bg,var(--mimi-soft-bg,var(--mimi-glass)))]',
+      'border-[color:var(--mimi-pagination-border,var(--mimi-rim,var(--mimi-glass-border)))]',
       'backdrop-blur-[var(--mimi-pagination-blur,var(--mimi-glass-blur))]',
     ]) {
       expect(nav.classList).toContain(cls);
@@ -327,7 +328,7 @@ describe('MimiPagination', { timeout: 20_000 }, () => {
     // La escala vive en el tema: el alto sale de --mimi-size-height (2rem en sm) por data-size.
     expect(nav.dataset['size']).toBe('sm');
     expect(next().classList).toContain(
-      'size-[var(--mimi-pagination-item-size,var(--mimi-size-height,2rem))]',
+      'size-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))]',
     );
     expect(next().classList).toContain('active:scale-(--mimi-press-scale-sm)');
     expect(field().classList).toContain('w-[var(--mimi-pagination-input-width,44px)]');
@@ -341,7 +342,7 @@ describe('MimiPagination', { timeout: 20_000 }, () => {
     expect(nav.dataset['variant']).toBe('floating');
     expect(nav.dataset['disabled']).toBe('');
     expect(nav.classList).toContain(
-      'shadow-[shadow:var(--mimi-pagination-shadow,var(--mimi-shadow-popover))]',
+      'shadow-[shadow:var(--mimi-pagination-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
     );
     expect(nav.classList).toContain('p-2');
     expect(nav.classList).not.toContain('p-[4px]');

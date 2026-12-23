@@ -60,11 +60,14 @@ const DEFAULT_FORMAT: Intl.DateTimeFormatOptions = {
 };
 
 const PRESET_BASE = cn(
-  'h-8 cursor-pointer rounded-[var(--mimi-radius-sm)] border-0 px-2 text-left text-[0.8125rem] text-foreground mimi-transition hover:bg-accent active:scale-(--mimi-press-scale)',
+  'h-8 cursor-pointer rounded-[var(--mimi-radius-group-item,var(--mimi-radius-sm))] border-0 px-2 text-left text-[0.8125rem] text-foreground mimi-transition hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] active:scale-(--mimi-press-scale)',
   buttonFocusStyles,
 );
 const PRESET = {
-  on: cn(PRESET_BASE, 'bg-accent font-semibold'),
+  on: cn(
+    PRESET_BASE,
+    'bg-[color:var(--mimi-selected-bg,var(--mimi-accent))] font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)] hover:bg-[color:var(--mimi-selected-bg,var(--mimi-accent))]',
+  ),
   off: cn(PRESET_BASE, 'bg-transparent'),
 } as const;
 

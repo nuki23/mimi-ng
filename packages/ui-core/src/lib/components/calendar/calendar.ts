@@ -17,6 +17,7 @@ import {
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
+import { MimiListPill, listPillStyles } from '@/components/ui/utils/list-pill';
 import { MimiSized } from '@/components/ui/utils/size';
 import { MIMI_CALENDAR_TEXT } from './calendar-texts';
 import {
@@ -71,24 +72,30 @@ const TITLE_BUTTON_CLASSES = cn(
 );
 const CELL_BASE = cn(
   'relative inline-flex size-[var(--mimi-calendar-cell,var(--mimi-calendar-cell-size,36px))] cursor-pointer items-center justify-center text-[0.84375rem] tabular-nums select-none',
-  'rounded-[var(--mimi-calendar-cell-radius,var(--mimi-radius-sm))] mimi-transition active:scale-(--mimi-press-scale-sm)',
+  'rounded-[var(--mimi-calendar-cell-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] mimi-transition active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
 );
+const CHOSEN =
+  'font-semibold text-[color:var(--mimi-calendar-selected-fg,var(--mimi-selected-fg,var(--mimi-primary-foreground)))]';
+/** El fondo del día bajo el puntero: lo pinta la píldora o, sin deslizamiento, la celda. */
+const CELL_HOVER = 'hover:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))]';
 /** Clases de cada estado del día, elegidas en TypeScript (spec 10: sin variantes encadenadas). */
 const CELL = {
+  // Un día: su fondo es la píldora, que vuelve a él (con un color propio, siempre lo pinta él).
   selected: cn(
     CELL_BASE,
-    'bg-[color:var(--mimi-calendar-selected-bg,var(--mimi-primary))] font-semibold text-[color:var(--mimi-calendar-selected-fg,var(--mimi-primary-foreground))]',
+    CHOSEN,
+    'bg-[color:var(--mimi-calendar-selected-bg,var(--mimi-pill-paint,var(--mimi-selected-bg,var(--mimi-primary))))] shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
   ),
-  day: cn(
+  // Los extremos de un periodo: son dos, así que se pintan solos.
+  edge: cn(
     CELL_BASE,
-    'text-foreground hover:bg-[color:var(--mimi-calendar-cell-hover,var(--mimi-accent))]',
+    CHOSEN,
+    'bg-[color:var(--mimi-calendar-selected-bg,var(--mimi-selected-bg,var(--mimi-primary)))] shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]',
   ),
-  outside: cn(
-    CELL_BASE,
-    // Sin opacidad encima: se puede elegir, así que su texto cumple 4,5:1.
-    'text-muted-foreground hover:bg-[color:var(--mimi-calendar-cell-hover,var(--mimi-accent))]',
-  ),
+  day: cn(CELL_BASE, 'text-foreground', CELL_HOVER),
+  // Sin opacidad encima: se puede elegir, así que su texto cumple 4,5:1.
+  outside: cn(CELL_BASE, 'text-muted-foreground', CELL_HOVER),
   disabled: cn(
     CELL_BASE,
     'cursor-not-allowed text-foreground line-through opacity-[.38] active:scale-100',
@@ -103,18 +110,21 @@ const TODAY_CLASSES =
 const BAND = {
   none: 'flex justify-center',
   middle:
-    'flex justify-center bg-[color:var(--mimi-calendar-range,var(--mimi-range,var(--mimi-accent)))]',
+    'flex justify-center bg-[color:var(--mimi-calendar-range,var(--mimi-range-bg,var(--mimi-range,var(--mimi-accent))))]',
   start:
-    'flex justify-center rounded-s-[var(--mimi-calendar-cell-radius,var(--mimi-radius-sm))] bg-[color:var(--mimi-calendar-range,var(--mimi-range,var(--mimi-accent)))]',
-  end: 'flex justify-center rounded-e-[var(--mimi-calendar-cell-radius,var(--mimi-radius-sm))] bg-[color:var(--mimi-calendar-range,var(--mimi-range,var(--mimi-accent)))]',
+    'flex justify-center rounded-s-[var(--mimi-calendar-cell-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] bg-[color:var(--mimi-calendar-range,var(--mimi-range-bg,var(--mimi-range,var(--mimi-accent))))]',
+  end: 'flex justify-center rounded-e-[var(--mimi-calendar-cell-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] bg-[color:var(--mimi-calendar-range,var(--mimi-range-bg,var(--mimi-range,var(--mimi-accent))))]',
   both: 'flex justify-center',
 } as const;
 const PICK_BASE = cn(
-  'h-11 cursor-pointer rounded-[var(--mimi-radius-sm)] border-0 text-sm tabular-nums mimi-transition hover:shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-border)] active:scale-(--mimi-press-scale)',
+  'h-11 cursor-pointer rounded-[var(--mimi-radius-group-item,var(--mimi-radius-sm))] border-0 text-sm tabular-nums mimi-transition hover:shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-border)] active:scale-(--mimi-press-scale)',
   buttonFocusStyles,
 );
 const PICK = {
-  on: cn(PICK_BASE, 'bg-primary font-semibold text-primary-foreground'),
+  on: cn(
+    PICK_BASE,
+    'bg-[color:var(--mimi-selected-bg,var(--mimi-primary))] font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-primary-foreground))] shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]',
+  ),
   off: cn(PICK_BASE, 'bg-transparent text-foreground'),
 } as const;
 
@@ -135,6 +145,7 @@ const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase() + text.s
 @Component({
   selector: 'mimi-calendar',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
+  imports: [MimiListPill],
   template: `
     <div class="flex items-center justify-between gap-2">
       <button
@@ -201,6 +212,7 @@ const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase() + text.s
       @case ('days') {
         <div
           role="grid"
+          [mimiListPill]="mode() === 'range' ? 'fade' : 'return'"
           [class]="gridClasses()"
           [attr.aria-labelledby]="titleId"
           (keydown)="onGridKeydown($event)"
@@ -362,9 +374,13 @@ export class MimiCalendar {
   );
   /** Los días: siete columnas del tamaño de la celda o, con `fill`, repartidas. */
   protected readonly gridClasses = computed(() =>
-    this.fill()
-      ? 'grid w-full grid-cols-[repeat(7,minmax(0,1fr))] gap-y-0.5'
-      : 'grid grid-cols-[repeat(7,var(--mimi-calendar-cell,var(--mimi-calendar-cell-size,36px)))] gap-y-0.5',
+    cn(
+      listPillStyles,
+      'grid gap-y-0.5 [--mimi-pill-bg:var(--mimi-calendar-cell-hover,var(--mimi-highlight-bg,var(--mimi-accent)))]',
+      this.fill()
+        ? 'w-full grid-cols-[repeat(7,minmax(0,1fr))]'
+        : 'grid-cols-[repeat(7,var(--mimi-calendar-cell,var(--mimi-calendar-cell-size,36px)))]',
+    ),
   );
   /** Meses y años: el ancho de siete días o, con `fill`, todo. */
   protected readonly pickGridClasses = computed(() =>
@@ -495,7 +511,9 @@ export class MimiCalendar {
 
   protected cellClasses(day: Day): string {
     const state = day.selected
-      ? CELL.selected
+      ? this.mode() === 'range'
+        ? CELL.edge
+        : CELL.selected
       : day.disabled
         ? day.inMonth
           ? CELL.disabled

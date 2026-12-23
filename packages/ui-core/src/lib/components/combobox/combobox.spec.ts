@@ -286,9 +286,11 @@ describe('MimiCombobox', { timeout: 20_000 }, () => {
     expect(options().length).toBe(6);
     expect(option('Lima').getAttribute('aria-disabled')).toBe('true');
     expect(option('Bogotá').textContent).toContain('Colombia');
-    expect(option('Bogotá').classList).toContain('min-h-[var(--mimi-combobox-option-height,34px)]');
+    expect(option('Bogotá').classList).toContain(
+      'min-h-[var(--mimi-combobox-option-height,var(--mimi-list-item-height,34px))]',
+    );
     expect(panel()!.classList).toContain(
-      'shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-shadow-popover))]',
+      'shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
     );
     expect(listbox().classList).toContain('max-h-[var(--mimi-combobox-menu-max-height,228px)]');
   });
@@ -587,7 +589,7 @@ describe('MimiCombobox', { timeout: 20_000 }, () => {
       expect(listbox().getAttribute('aria-multiselectable')).toBe('true');
       expect(option('Angular').getAttribute('aria-selected')).toBe('true');
       expect(option('Angular').querySelector('[data-slot="checkbox"]')!.classList).toContain(
-        'bg-primary',
+        'bg-primary-solid',
       );
       expect(option('React').getAttribute('aria-selected')).toBe('false');
       expect(option('React').querySelector('[data-slot="checkbox"] svg')).toBeNull();

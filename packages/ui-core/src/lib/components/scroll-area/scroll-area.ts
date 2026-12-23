@@ -41,7 +41,7 @@ const OVERFLOW: Record<MimiScrollAreaOrientation, string> = {
 
 /** Foco visible del contenedor, como los botones. */
 const FOCUS =
-  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring';
+  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring';
 
 /*
  * La barra en Chrome, Edge y Safari: `::-webkit-scrollbar` **primero**. En Chrome 121 o

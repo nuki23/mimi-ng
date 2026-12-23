@@ -21,13 +21,13 @@ import { MIMI_CHIP_TEXT } from './chip-texts';
 
 const CHIP_BASE = cn(
   'inline-flex max-w-full min-w-0 shrink-0 items-center gap-1 ps-2.5 font-medium whitespace-nowrap mimi-transition',
-  'h-[var(--mimi-chip-h,var(--mimi-chip-height,26px))] rounded-[var(--mimi-chip-radius,var(--mimi-badge-radius,999px))] text-[length:var(--mimi-chip-text,var(--mimi-chip-font-size,0.8125rem))]',
+  'h-[var(--mimi-chip-h,var(--mimi-chip-height,26px))] rounded-[var(--mimi-chip-radius,var(--mimi-radius-mark,var(--mimi-badge-radius,999px)))] border-[length:var(--mimi-rim-width,0px)] text-[length:var(--mimi-chip-text,var(--mimi-chip-font-size,0.8125rem))]',
 );
 /** Colores: el global `--mimi-chip` (con respaldo) o, con error, el suave de `danger`. */
 const CHIP_TONE = {
   default:
-    'bg-[color:var(--mimi-chip-bg,var(--mimi-chip,var(--mimi-secondary)))] text-[color:var(--mimi-chip-fg,var(--mimi-chip-foreground,var(--mimi-secondary-foreground)))]',
-  invalid: 'bg-destructive-soft text-destructive-soft-foreground',
+    'border-border bg-[color:var(--mimi-chip-bg,var(--mimi-chip,var(--mimi-secondary)))] text-[color:var(--mimi-chip-fg,var(--mimi-chip-foreground,var(--mimi-secondary-foreground)))]',
+  invalid: 'border-destructive-soft bg-destructive-soft text-destructive-soft-foreground',
 } as const;
 
 const REMOVE_CLASSES = cn(

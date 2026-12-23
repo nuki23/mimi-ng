@@ -131,3 +131,55 @@ Rama `auto/estilo-mimi-2026-12-22`, desde `main` en `985b831` (la 0.9.9). Modo a
 - La caja del ícono del Toast mide 30 px en los tres tamaños.
 
 **Archivos:** en `ui-core`, `theme-base.css`, `simple.ts`, `overlay.ts`, Card, Tabs, Toggle Group, Tooltip, Slider, Toast y sus pruebas, `pill-dark.spec.ts`, `provider.spec.ts`, `size-scale.spec.ts` y `choice-hover.spec.ts`; en `docs`, `component-tokens` (español e inglés), `install-map.json` y `e2e/mimi-style.spec.ts`; en la CLI, `registry.json`.
+
+## T5. Listas y capas
+
+Va en dos commits, porque Input Group es un componente nuevo con su página: primero las listas, las capas y lo que hereda; después, Input Group.
+
+### T5a. Listas, capas y «Heredan directo»
+
+**Plan breve:** una segunda pieza en `utils`, `MimiListPill` (sobre la píldora de T2), sigue a la opción activa de una lista por ratón o teclado; con `return` vuelve a la elegida y con `fade` se desvanece. La usan Select, Combobox, Time Picker, Calendar y los menús. Los paneles toman el radio, el borde y la sombra de lo que flota.
+
+| Criterio                                              | Estado | Evidencia                                                                                                                                                    |
+| ----------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| La píldora sigue al ratón y al teclado y vuelve       | Hecho  | `e2e/mimi-style.spec.ts` (Select: mide la distancia entre la píldora y la opción) y `list-pill.spec.ts`                                                      |
+| Elegido en negrita y sin chulito                      | Hecho  | `select.spec.ts`, `combobox.spec.ts`; el chulito vuelve en alto contraste (`forced-colors.spec.ts`)                                                          |
+| En los menús se desvanece al salir                    | Hecho  | `e2e/mimi-style.spec.ts` (Dropdown Menu)                                                                                                                     |
+| Fechas: la píldora vuelve, extremos con borde y banda | Hecho  | Pruebas de Calendar y Date Range; capturas de fecha y rango                                                                                                  |
+| Pagination como Tabs                                  | Hecho  | `pagination.spec.ts`; capturas                                                                                                                               |
+| Data Table encapsulada, paginación flotante de vidrio | Hecho  | `data-table.spec.ts` y e2e. Entrada nueva opcional: `paginationPosition` (`floating` o `bar`)                                                                |
+| Popover, Dialog y Accordion según el diseño           | Hecho  | Sus pruebas y capturas. El resorte, solo en lo que sale de un botón                                                                                          |
+| Movimiento reducido: sin deslizamientos               | Hecho  | `e2e/mimi-style.spec.ts`                                                                                                                                     |
+| «Heredan directo»                                     | Hecho  | Date Range, Stepper, Timeline, Chip, Empty, Sortable List, Input OTP, Table y Scroll Area leen las variables nuevas                                          |
+| Contraste                                             | Hecho  | `axe` en claro y oscuro. Encontró la ayuda de una opción resaltada en 4,34:1: ahora usa `--mimi-highlight-muted`, con dos filas nuevas en `contrast.spec.ts` |
+| «Simple» sigue como la 0.9.8                          | Hecho  | 19 páginas en claro y oscuro frente a la 0.9.9 (detalle abajo)                                                                                               |
+
+**«Simple» frente a la 0.9.9:** la comparación encontró 8 px de más en el pie de Data Table, ya corregidos. Select queda por encima de la tolerancia (0,19 %) por el ícono de carga, que gira y cae en otro ángulo. Button, Tabs, Select, Empty y Data Table se comparan solo en los primeros 2200 px, porque sus tablas de variables tienen otro texto y la página cambia de alto.
+
+**Comprobaciones:** `pnpm build`, `pnpm test` (1110, 1477 y 245) y `pnpm format:check`, en 0. e2e de Chromium: 318 en verde y 7 omitidas en trece archivos (axe entero incluido).
+
+**Bundle:** JS inicial 306,60 / 99,00 kB (igual); CSS global 175,19 / 25,46 kB (+5,3 / +0,8: la caja con tarjetas, la píldora de lista y las variables). El aviso está en 180 kB.
+
+**Capturas:** `C:\t\capturas\2026-12-22\estilo-mimi\t5`, `…\simple-t5` y `…\simple-t5b`.
+
+**Decidido por defecto:**
+
+- Altos de opción: `md` 40 (el diseño), `sm` 34 y `lg` 46 (el diseño no los da).
+- Las casillas y puntos de los menús se conservan, y también las casillas del Combobox múltiple, donde la píldora se desvanece.
+- En la hoja del teléfono los menús no llevan píldora.
+- Con un color propio de día u hora elegidos (`--mimi-calendar-selected-bg`…), se pinta la celda y no la píldora.
+- Se conservan: celda de calendario de 36 px (diseño 32), padding de Popover de 16 (diseño 14), círculo de Stepper de 32 (diseño 28) y borde de Empty de 1 px (diseño 1,5).
+- La cabecera de Data Table va dentro de la tarjeta (en el diseño, sobre la caja), y la cuenta de filas, en su propia cápsula de vidrio.
+- Sin `paginationPosition`, decide el tema: Mimi flota y Simple usa la barra.
+- Input OTP: solo cambia `md` (44 × 48).
+
+**Alertas:**
+
+- Un `--mimi-table-bg` propio pinta las filas; la caja de fuera sigue en `--mimi-box-bg`.
+- Chip deja de seguir `--mimi-badge-radius` en Mimi: usa `--mimi-radius-mark`.
+- La paginación flotante tapa parte de la última fila hasta que se desplaza hasta el final; el pie reserva su espacio.
+- En oscuro, el selector «10 / pág.» muestra una línea de luz tenue arriba.
+
+**NO COMPROBADO:** Safari y Firefox; lector de pantalla real (manual, usuario).
+
+**Archivos:** en `ui-core`, `utils/list-pill.ts` y su prueba (nuevos), `utils/index.ts`, el tema (`theme-base.css`, `simple.ts`, `contrast.spec.ts`) y los componentes nombrados con sus pruebas; en `docs`, `component-tokens` (español e inglés), la página de Data Table, los textos de la portada, `install-map.json` y `e2e/mimi-style.spec.ts`; en la CLI, `registry.json`; `docs/spec/api-1.0.md`.

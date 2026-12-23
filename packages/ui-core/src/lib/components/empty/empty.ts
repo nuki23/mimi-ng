@@ -25,7 +25,8 @@ export type MimiEmptyVariant = 'plain' | 'dashed';
 
 const SURFACE = {
   plain: 'border-transparent',
-  dashed: 'border-dashed border-[color:var(--mimi-empty-border,var(--mimi-border))]',
+  dashed:
+    'border-dashed border-[color:var(--mimi-empty-border,var(--mimi-rim,var(--mimi-border)))]',
 } as const satisfies Record<MimiEmptyVariant, string>;
 
 /**
@@ -49,7 +50,7 @@ export class MimiEmpty {
   protected readonly classes = computed(() =>
     cn(
       'flex w-full flex-col items-center justify-center gap-[var(--mimi-empty-gap-s,0.5rem)] text-center font-sans text-foreground',
-      'p-[var(--mimi-empty-p,var(--mimi-empty-padding,2rem))] rounded-[var(--mimi-empty-radius,var(--mimi-radius-card))]',
+      'p-[var(--mimi-empty-p,var(--mimi-empty-padding,2rem))] rounded-[var(--mimi-empty-radius,var(--mimi-radius-panel,var(--mimi-radius-card)))]',
       'border-[length:var(--mimi-border-width,1px)]',
       SURFACE[this.variant()],
       this.userClass(),

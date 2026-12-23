@@ -27,6 +27,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiListPill, listPillStyles } from '@/components/ui/utils/list-pill';
 import { MIMI_OVERLAY_ANIMATION, MIMI_VIEWPORT_MARGIN } from '@/components/ui/utils/overlay';
 import { MIMI_SHEET_LEVELS, type MimiSheetLevel } from '@/components/ui/utils/overlay-config';
 
@@ -88,8 +89,7 @@ export class MimiMenuOutlet {
  * Panel del menú y del submenú: fondo, borde, radio y sombra de la spec 13.
  * @internal No está en el índice; no forma parte de la API de Mimi.
  */
-export const MIMI_MENU_PANEL_CLASSES =
-  'flex flex-col p-1 outline-none rounded-[var(--mimi-menu-radius,var(--mimi-radius))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-menu-border,var(--mimi-border))] bg-[color:var(--mimi-menu-bg,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-menu-shadow,var(--mimi-shadow-popover))]';
+export const MIMI_MENU_PANEL_CLASSES = `${listPillStyles} flex flex-col p-[var(--mimi-list-padding,0.25rem)] outline-none rounded-[var(--mimi-menu-radius,var(--mimi-radius-panel,var(--mimi-radius)))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-menu-border,var(--mimi-border))] bg-[color:var(--mimi-menu-bg,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] [--mimi-pill-bg:var(--mimi-menu-item-hover,var(--mimi-highlight-bg,var(--mimi-accent)))]`;
 
 /**
  * Uso interno de Dropdown Menu y Context Menu (no está en los Imports): el `ngMenu` raíz con el
@@ -101,12 +101,14 @@ export const MIMI_MENU_PANEL_CLASSES =
  */
 @Component({
   selector: 'mimi-menu-panel',
-  imports: [Menu, MimiMenuOutlet],
+  imports: [Menu, MimiListPill, MimiMenuOutlet],
   template: `
     <div
       ngMenu
       #panel
+      [mimiListPill]="sheet() ? null : 'fade'"
       data-mimi-overlay-panel
+      data-mimi-spring
       [id]="menuId()"
       [class]="classes()"
       [attr.aria-label]="label() || null"
@@ -265,20 +267,22 @@ export type MimiMenuItemTone = 'danger';
 /** Sin tono: activo (puntero o teclado) con fondo; deshabilitado, solo con el foco de teclado. */
 const NO_TONE = [
   'text-popover-foreground',
-  'not-aria-disabled:data-[active=true]:bg-[color:var(--mimi-menu-item-hover,var(--mimi-accent))]',
-  'aria-disabled:focus-visible:bg-[color:var(--mimi-menu-item-hover,var(--mimi-accent))]',
-  'aria-expanded:bg-[color:var(--mimi-menu-item-hover,var(--mimi-accent))]',
+  'not-aria-disabled:data-[active=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))]',
+  'aria-disabled:focus-visible:bg-[color:var(--mimi-pill-bg)]',
+  'aria-expanded:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))]',
 ];
 
+// La píldora (o el propio ítem, sin deslizamiento) toma de aquí su color.
 const DANGER = [
   'text-[color:var(--mimi-menu-danger,var(--mimi-destructive-soft-foreground))]',
-  'not-aria-disabled:data-[active=true]:bg-[color:var(--mimi-menu-danger-hover,var(--mimi-destructive-soft))]',
+  '[--mimi-pill-bg:var(--mimi-menu-danger-hover,var(--mimi-destructive-soft))]',
+  'not-aria-disabled:data-[active=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))]',
   'aria-disabled:focus-visible:bg-[color:var(--mimi-menu-danger-hover,var(--mimi-destructive-soft))]',
 ];
 
 const MENU_ITEM_BASE = [
-  'relative flex h-[var(--mimi-menu-item-h,var(--mimi-menu-item-height,32px))] cursor-pointer items-center gap-2 px-2 text-[length:var(--mimi-menu-text,0.875rem)] outline-none select-none',
-  'rounded-[var(--mimi-menu-item-radius,var(--mimi-radius-sm))]',
+  'relative flex h-[var(--mimi-menu-item-h,var(--mimi-menu-item-height,32px))] cursor-pointer items-center gap-2 px-[var(--mimi-list-item-px,0.5rem)] text-[length:var(--mimi-menu-text,0.875rem)] outline-none select-none',
+  'rounded-[var(--mimi-menu-item-radius,var(--mimi-radius-option,var(--mimi-radius-sm)))]',
   'transition-[background-color] duration-120 ease-[ease] active:scale-(--mimi-press-scale)',
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:active:scale-100',
   // El ítem con el foco de teclado (22/11/2026): un anillo interior con el color del foco, además
@@ -305,7 +309,7 @@ const ICON_TONE = {
 };
 const LABEL = 'min-w-0 flex-1 truncate';
 const SHORTCUT =
-  'font-mono text-[0.71875rem] tracking-[.06em] text-[color:var(--mimi-menu-shortcut,var(--mimi-muted-foreground))]';
+  'font-mono text-[0.71875rem] tracking-[.06em] text-[color:var(--mimi-menu-shortcut,var(--mimi-highlight-muted,var(--mimi-muted-foreground)))]';
 
 /** Registra el ítem en el menú raíz y devuelve el `value` interno de su `ngMenuItem` (único). */
 function registerMenuItem(select: () => void): string {
@@ -523,7 +527,7 @@ export class MimiMenuLabel {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'block px-2 pt-1.5 pb-1 text-[0.6875rem] font-semibold tracking-[.05em] text-muted-foreground uppercase',
+      'block px-[var(--mimi-list-item-px,0.5rem)] pt-1.5 pb-1 text-[0.6875rem] font-semibold tracking-[.05em] text-muted-foreground uppercase',
       this.userClass(),
     ),
   );
@@ -539,7 +543,10 @@ export class MimiMenuLabel {
 export class MimiMenuSeparator {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
-    cn('-mx-1 my-1 block h-px bg-border', this.userClass()),
+    cn(
+      '-mx-[var(--mimi-list-padding,0.25rem)] my-[var(--mimi-list-padding,0.25rem)] block h-px bg-border',
+      this.userClass(),
+    ),
   );
 }
 
@@ -582,7 +589,7 @@ export class MimiMenuSubContent {
  */
 @Component({
   selector: 'mimi-menu-sub',
-  imports: [Menu, MenuItem, MimiMenuOutlet],
+  imports: [Menu, MenuItem, MimiListPill, MimiMenuOutlet],
   template: `
     <div
       ngMenuItem
@@ -613,7 +620,9 @@ export class MimiMenuSubContent {
       ngMenu
       #menu="ngMenu"
       #panel
+      [mimiListPill]="inSheet() ? null : 'fade'"
       data-mimi-overlay-panel
+      data-mimi-spring
       [id]="menuId"
       [hidden]="!menu.visible()"
       [attr.aria-labelledby]="triggerId"

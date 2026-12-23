@@ -102,6 +102,8 @@
   --mimi-radius-panel: min(calc(var(--mimi-radius) * 1.375), 28px);
   --mimi-radius-option: var(--mimi-radius);
   --mimi-radius-group-item: calc(var(--mimi-radius) * 0.875);
+  --mimi-radius-mark: calc(var(--mimi-radius) * 0.625);
+  --mimi-mark-edge: 1px;
   --mimi-radius-table: min(calc(var(--mimi-radius) * 1.625), 32px);
   --mimi-radius-table-body: min(calc(var(--mimi-radius) * 1.25), 26px);
   --mimi-checkbox-radius: min(calc(var(--mimi-radius) * 0.5), 8px);
@@ -362,6 +364,31 @@
   --mimi-group-item-height: 34px;
   --mimi-group-font-weight: 600;
   --mimi-group-hover: transparent;
+  --mimi-group-inset: 10px;
+  /* Input OTP: la casilla de tamaño md. */
+  --mimi-code-width: 44px;
+  --mimi-code-height: 48px;
+  --mimi-code-text: 1.125rem;
+  /* Listas y menús: alto y relleno de una opción, relleno del panel y cómo se ve lo elegido (en
+     negrita y sin marca; el fondo lo pone la píldora). */
+  --mimi-list-item-height: 40px;
+  --mimi-list-item-height-sm: 34px;
+  --mimi-list-item-height-lg: 46px;
+  --mimi-list-item-px: 12px;
+  --mimi-list-padding: 6px;
+  --mimi-list-check: none;
+  --mimi-selected-font-weight: 600;
+  /* Cajas con tarjetas dentro (Accordion, Data Table): la separación, el borde de la tarjeta, las
+     líneas de la caja y la paginación, que flota abajo al centro. */
+  --mimi-box-gap: 6px;
+  --mimi-box-edge: 1px;
+  --mimi-box-line: 0px;
+  --mimi-box-icon-px: 5px;
+  --mimi-box-footer: sticky;
+  --mimi-box-footer-justify: center;
+  --mimi-box-footer-px: 0.75rem;
+  --mimi-box-footer-room: 5rem;
+  --mimi-box-range-px: 0.625rem;
   /* Tooltip, Toast y Slider. */
   --mimi-tooltip-radius: calc(var(--mimi-radius) * 0.75);
   --mimi-tooltip-arrow: 9px;
@@ -426,7 +453,21 @@
   /* El borde de dentro de la píldora elegida y de la resaltada, y la sombra de lo que flota. */
   --mimi-selected-shadow: inset 0 0 0 1px var(--mimi-selected-border);
   --mimi-highlight-shadow: inset 0 0 0 1px var(--mimi-highlight-border);
+  /* El texto de ayuda de una opción (4,5:1 también sobre lo resaltado y lo elegido). */
+  --mimi-highlight-muted: color-mix(
+    in srgb,
+    var(--mimi-muted-foreground) 85%,
+    var(--mimi-foreground)
+  );
   --mimi-float-shadow: var(--mimi-shadow-popover), var(--mimi-top-light);
+  /* Cajas con tarjetas dentro: los fondos, el anillo de la tarjeta abierta y el vidrio del pie. */
+  --mimi-box-bg: var(--mimi-muted);
+  --mimi-box-card: var(--mimi-card);
+  --mimi-box-open-shadow: 0 0 0 3px var(--mimi-range-bg);
+  --mimi-box-footer-glass: var(--mimi-glass);
+  --mimi-box-footer-shadow: var(--mimi-float-shadow);
+  /* Marcas de avance (Stepper, Timeline): lo elegido, opaco, porque la línea pasa por debajo. */
+  --mimi-mark-bg: color-mix(in srgb, var(--mimi-primary) 10%, var(--mimi-background));
   /* Tooltip: una tarjeta pequeña con borde. */
   --mimi-tooltip: var(--mimi-card);
   --mimi-tooltip-foreground: var(--mimi-card-foreground);
@@ -496,7 +537,7 @@
   --mimi-toolbar-icon: 18px;
   --mimi-calendar-cell: var(--mimi-calendar-cell-size, 36px);
   --mimi-calendar-nav: 30px;
-  --mimi-menu-item-h: var(--mimi-menu-item-height, 32px);
+  --mimi-menu-item-h: var(--mimi-menu-item-height, var(--mimi-list-item-height, 32px));
   --mimi-menu-text: 0.875rem;
   --mimi-command-input-h: var(--mimi-command-input-height, 52px);
   --mimi-command-item-h: var(--mimi-command-item-height, 40px);
@@ -512,9 +553,9 @@
   --mimi-tooltip-px: 10px;
   --mimi-popover-w: 300px;
   /* Input OTP y File Upload: casilla, texto y hueco; alto mínimo, relleno, ícono y textos. */
-  --mimi-otp-w: var(--mimi-otp-width, 46px);
-  --mimi-otp-h: var(--mimi-otp-height, 54px);
-  --mimi-otp-text: var(--mimi-otp-font-size, 1.375rem);
+  --mimi-otp-w: var(--mimi-otp-width, var(--mimi-code-width, 46px));
+  --mimi-otp-h: var(--mimi-otp-height, var(--mimi-code-height, 54px));
+  --mimi-otp-text: var(--mimi-otp-font-size, var(--mimi-code-text, 1.375rem));
   --mimi-otp-gap-s: var(--mimi-otp-gap, 8px);
   --mimi-file-upload-min-h: var(--mimi-file-upload-height, 176px);
   --mimi-file-upload-p: 1rem;
@@ -588,7 +629,7 @@
   --mimi-toolbar-icon: 16px;
   --mimi-calendar-cell: 32px;
   --mimi-calendar-nav: 28px;
-  --mimi-menu-item-h: 28px;
+  --mimi-menu-item-h: var(--mimi-list-item-height-sm, 28px);
   --mimi-menu-text: 0.8125rem;
   --mimi-command-input-h: 44px;
   --mimi-command-item-h: 34px;
@@ -675,7 +716,7 @@
   --mimi-toolbar-icon: 20px;
   --mimi-calendar-cell: 40px;
   --mimi-calendar-nav: 34px;
-  --mimi-menu-item-h: 36px;
+  --mimi-menu-item-h: var(--mimi-list-item-height-lg, 36px);
   --mimi-menu-text: 0.9375rem;
   --mimi-command-input-h: 60px;
   --mimi-command-item-h: 46px;

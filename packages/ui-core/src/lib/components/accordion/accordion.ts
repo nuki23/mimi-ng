@@ -31,22 +31,31 @@ export type MimiAccordionIndicator = 'chevron' | 'plus';
 let nextId = 0;
 
 const ROOT_CLASSES =
-  'flex flex-col overflow-hidden rounded-[var(--mimi-accordion-radius,var(--mimi-radius-card))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-accordion-border,var(--mimi-border))] bg-[color:var(--mimi-accordion-bg,var(--mimi-card))] font-sans text-foreground';
+  'flex flex-col gap-[var(--mimi-box-gap,0px)] overflow-hidden rounded-[var(--mimi-accordion-radius,var(--mimi-radius-table,var(--mimi-radius-card)))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-accordion-border,var(--mimi-border))] bg-[color:var(--mimi-accordion-bg,var(--mimi-box-bg,var(--mimi-card)))] p-[var(--mimi-box-gap,0px)] font-sans text-foreground';
 
-const ITEM_CLASSES =
-  'block border-t-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-accordion-border,var(--mimi-border))] first:border-t-0';
+// Cada ítem es una tarjeta dentro de la caja (`--mimi-box-*`); sin ellas (el tema «Simple»), una fila
+// con una línea arriba.
+const ITEM_CLASSES = cn(
+  'block overflow-hidden rounded-[var(--mimi-radius-table-body,0px)] bg-[color:var(--mimi-box-card,transparent)]',
+  'border-[length:var(--mimi-box-edge,0px)] border-t-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-accordion-border,var(--mimi-border))] first:border-t-[length:var(--mimi-box-edge,0px)]',
+  'data-[state=open]:border-[color:var(--mimi-selected-border,var(--mimi-accordion-border,var(--mimi-border)))] data-[state=open]:shadow-[shadow:var(--mimi-box-open-shadow,0_0_transparent)]',
+);
 
 const TRIGGER_CLASSES = cn(
   'flex w-full min-h-[var(--mimi-accordion-h,52px)] cursor-pointer items-center gap-3 bg-transparent px-[var(--mimi-accordion-px,1rem)] text-left text-[length:var(--mimi-accordion-text,0.90625rem)] font-semibold text-foreground',
-  'mimi-transition hover:not-aria-disabled:bg-[color:var(--mimi-accordion-hover,var(--mimi-accent))]',
+  'mimi-transition hover:not-aria-disabled:bg-[color:var(--mimi-accordion-hover,var(--mimi-highlight-bg,var(--mimi-accent)))]',
   // El anillo va por dentro: el contenedor recorta lo que sale (`overflow-hidden`).
   'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:-outline-offset-2 focus-visible:outline-ring',
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
   '[&_svg]:shrink-0',
 );
 
-const INDICATOR_CLASSES =
-  'size-4 text-muted-foreground transition-[rotate] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none';
+// El ícono va en una cajita con borde (`--mimi-box-icon-px`); abierto, en el color de lo elegido.
+const INDICATOR_CLASSES = cn(
+  'box-content size-4 rounded-[var(--mimi-radius-mark,0px)] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-soft-bg,transparent)] p-[var(--mimi-box-icon-px,0px)] text-muted-foreground',
+  '[[data-state=open]>&]:border-[color:var(--mimi-selected-border,transparent)] [[data-state=open]>&]:bg-[color:var(--mimi-selected-bg,transparent)] [[data-state=open]>&]:text-[color:var(--mimi-selected-fg,var(--mimi-muted-foreground))]',
+  'transition-[rotate] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none',
+);
 
 const PANEL_CLASSES =
   'grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none data-[state=open]:grid-rows-[1fr]';

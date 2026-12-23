@@ -272,9 +272,11 @@ describe('MimiSelect', { timeout: 20_000 }, () => {
     expect(option('Chile').querySelector('svg')).not.toBeNull();
     expect(option('Brasil').getAttribute('aria-selected')).toBe('false');
     expect(active(btn)).toBe('Chile');
-    expect(option('Chile').classList).toContain('h-[var(--mimi-select-option-height,34px)]');
+    expect(option('Chile').classList).toContain(
+      'h-[var(--mimi-select-option-height,var(--mimi-list-item-height,34px))]',
+    );
     expect(panel()!.classList).toContain(
-      'shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-shadow-popover))]',
+      'shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
     );
   });
 
@@ -418,7 +420,9 @@ describe('MimiSelect', { timeout: 20_000 }, () => {
     expect(panel()!.querySelector('mimi-option-list')).not.toBeNull();
     expect(panel()!.querySelector('mimi-select-list')).toBeNull();
     expect(panel()!.querySelector('[role="listbox"]')!.classList).toContain('max-h-[280px]');
-    expect(options()[0].classList).toContain('h-[var(--mimi-select-option-height,34px)]');
+    expect(options()[0].classList).toContain(
+      'h-[var(--mimi-select-option-height,var(--mimi-list-item-height,34px))]',
+    );
   });
 
   it('cargando: spinner en el disparador y, en el panel, aria-busy sin opciones', async () => {

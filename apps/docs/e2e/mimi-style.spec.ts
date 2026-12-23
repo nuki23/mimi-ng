@@ -86,6 +86,77 @@ test('el tooltip sale con resorte y su flecha apunta al centro del botón', asyn
   );
 });
 
+/** Cuánto separa la píldora de una lista del ítem (0 = encima), o `null` si no se ve. */
+const pillGap = async (list: Locator, item: Locator) => {
+  const pill = list.locator(':scope > [data-slot="pill"]');
+  if ((await pill.evaluate((el) => getComputedStyle(el).opacity)) !== '1') return null;
+  const [a, b] = [await box(pill), await box(item)];
+  return Math.round(Math.abs(a.x - b.x) + Math.abs(a.y - b.y) + Math.abs(a.height - b.height));
+};
+
+test('Select: la píldora sigue al puntero y al teclado, y vuelve a lo elegido', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/components/select');
+  const trigger = page.locator('main [data-slot="example"] [role="combobox"]').first();
+  await trigger.click();
+  const list = page.getByRole('listbox');
+  const options = list.getByRole('option');
+  await options.nth(1).click();
+  await trigger.click();
+  await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await expect.poll(() => pillGap(list, options.nth(1))).toBe(0);
+  await options.nth(0).hover();
+  await expect.poll(() => pillGap(list, options.nth(0))).toBe(0);
+  await page.mouse.move(2, 2);
+  await expect.poll(() => pillGap(list, options.nth(1)), 'vuelve al salir').toBe(0);
+  await page.keyboard.press('End');
+  await expect(options.last()).toHaveAttribute('data-active', 'true');
+  await expect.poll(() => pillGap(list, options.last()), 'sigue al teclado').toBe(0);
+  // Sin chulito: lo dicen el color, el peso y `aria-selected`.
+  await expect(options.nth(1).locator('[data-slot="check"]')).toBeHidden();
+});
+
+test('Dropdown Menu: la píldora se desvanece al salir', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/components/dropdown-menu');
+  await page.locator('main [data-slot="example"] [aria-haspopup="menu"]').first().click();
+  const menu = page.getByRole('menu');
+  const items = menu.getByRole('menuitem');
+  await items.nth(1).hover();
+  await expect.poll(() => pillGap(menu, items.nth(1))).toBe(0);
+  await page.mouse.move(2, 2);
+  await expect.poll(() => pillGap(menu, items.nth(1))).toBeNull();
+});
+
+test('con movimiento reducido no hay píldora: pinta la opción', async ({ page }) => {
+  await openDoc(page, '/docs/components/select');
+  await page.locator('main [data-slot="example"] [role="combobox"]').first().click();
+  const list = page.getByRole('listbox');
+  const option = list.getByRole('option').nth(1);
+  await option.hover();
+  await expect(list.locator('[data-slot="pill"]')).toHaveCount(0);
+  await expect
+    .poll(() => option.evaluate((el) => getComputedStyle(el).backgroundColor))
+    .not.toBe('rgba(0, 0, 0, 0)');
+});
+
+test('Data Table: la paginación flota abajo al centro', async ({ page }) => {
+  await openDoc(page, '/docs/components/data-table');
+  const table = page.locator('main mimi-data-table').first();
+  const footer = table.locator('[data-slot="footer"]');
+  await footer.scrollIntoViewIfNeeded();
+  expect(await footer.evaluate((el) => getComputedStyle(el).position)).toBe('sticky');
+  const [t, first, last] = [
+    await box(table),
+    await box(footer.locator('[data-slot="range"]')),
+    await box(footer.locator('mimi-pagination')),
+  ];
+  const center = (first.x + last.x + last.width) / 2;
+  expect(Math.abs(center - (t.x + t.width / 2))).toBeLessThanOrEqual(1.5);
+});
+
 test.describe('la luz', () => {
   test.describe('con movimiento', () => {
     test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'no-preference' }));
