@@ -213,7 +213,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - Lo que existe se explica como disponible, con sus direcciones reales (`llms.txt`, `llms-full.txt`, el `.md` de cada página y los de inglés). Lo que no existe (`ng g mimi-ai`, los comandos `/mimi:*`, `mimi:check` y el MCP) lleva «Pronto», sin instrucciones que no funcionen y sin fechas. Cuando una parte salga, se cambia aquí su etiqueta.
   - Criterios de hecho: en español y en inglés, enlazada desde el menú, el inicio y el pie; entra en `llms.txt` y tiene su `.md`; las mismas pruebas y medidas que la 1.0-16.
 - [x] **1.0-26** (hecha el 23/12/2026 en `auto/estilo-mimi-2026-12-22`; sin publicar; pendiente de comprobación manual, con lector de pantalla y alto contraste reales) El estilo nuevo «Mimi» por defecto; el aspecto de la 0.9.8 pasa a ser el tema «Simple». Diseño aprobado por el usuario el 19/12/2026: [`docs/diseno/estilo-mimi/`](../diseno/estilo-mimi/DISENO.md).
-  - v0.10.0 (el usuario confirma el número) · L · Depende de: — · Bloquea: la tanda «Sitio en el estilo nuevo».
+  - v0.10.0 (número confirmado por el usuario el 23/12/2026) · L · Depende de: — · Bloquea: la tanda «Sitio en el estilo nuevo».
   - Sin rupturas de API (D2): mismas entradas, salidas, selectores y atributos `data-*`. Todo sale de variables `--mimi-`.
   - Partes: T1, variables y «Simple»; T2, la luz y la píldora compartidas; T3, acciones y campos; T4, navegación, avisos y capas simples; T5, listas y capas; T6, el selector de tema del sitio; T7, el cierre. Lo hecho y lo que queda, en `docs/auto/estilo-mimi-2026-12-22.md`.
   - Criterios de hecho: con «Simple», igual que la 0.9.8 (Playwright); contraste AA en claro y oscuro; «Reducir movimiento» quita la luz, los deslizamientos y los resortes; ningún presupuesto subido.
@@ -325,8 +325,12 @@ Preparada el 20/12/2026 en `auto/ia1-2026-12-20` (la IA.1; informe `docs/auto/ia
 - `dist-tags`: `{ latest: '0.9.9' }` (`npm view @mimi-ng/cli dist-tags --json`).
 - Paquete publicado: 221 archivos (dos más que la 0.9.8: los dos catálogos), 2 048 289 bytes sin empaquetar, shasum `426a54eca542e6d808581b8d5ba46efb93ef6f7d` (`npm view @mimi-ng/cli@0.9.9 dist --json`).
 - Etiqueta `v0.9.9` sobre `985b831` (`Merge pull request #48 from nuki23/auto/ia1-2026-12-20`, la fusión en `main`, del 22/12/2026), según `git ls-remote --tags origin`; distinta de la de `v0.9.8` (`1248675`). **A diferencia de las anteriores (ligeras desde la 0.9.4), es una etiqueta anotada** (objeto `5464756`, con `^{}`; autor `nuki23` con la dirección noreply, mensaje «0.9.9»). No cambia nada para npm ni para GitHub.
-- Release de GitHub «v0.9.9»: **NO COMPROBADO** que no esté como borrador (`gh release view` está denegado para Claude; lo comprueba el usuario).
+- Release de GitHub «v0.9.9»: publicado y marcado como «Latest» (lo confirmó el usuario el 23/12/2026).
 - Despliegue: Cloudflare Workers Builds al fusionar el PR #48 en `main` (automático; su resultado, sin dato).
+
+## Publicación de la 0.10.0 (pendiente)
+
+Preparada el 24/12/2026 en `auto/estilo-mimi-2026-12-22` (la 1.0-26; informe `docs/auto/estilo-mimi-2026-12-22.md`, sección «Cierre 0.10.0»). **Sin publicar:** la publica el usuario al fusionar, con `docs/proceso/release.md`. Los datos de npm y de git se anotan aquí cuando la publique.
 
 ## Antes de la 1.0: revisión final del usuario
 

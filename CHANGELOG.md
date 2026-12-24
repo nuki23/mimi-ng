@@ -2,7 +2,7 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
-## 0.10.0 (23/12/2026, sin publicar): el estilo nuevo de Mimi, e Input Group
+## 0.10.0 (24/12/2026): el estilo nuevo de Mimi, e Input Group
 
 **Cambia el aspecto por defecto de todos los componentes. Tu código no cambia:** los selectores, las entradas, las salidas y los atributos `data-*` son los mismos. El aspecto de antes sigue disponible como tema «Simple».
 
@@ -18,6 +18,18 @@ providers: [provideMimiTheme(MIMI_THEME_SIMPLE)];
 
 Para cambiarle algo, parte de él: `provideMimiTheme({ ...MIMI_THEME_SIMPLE, colors: { … } })`. Una diferencia: en «Simple», la píldora de Tabs y Toggle Group cambia de sitio sin deslizarse; para que se deslice, `effects: { highlightSlide: true }`.
 
+**Límite conocido:** en «Simple», el Switch apagado se ve igual que en la 0.9.8, y su contraste con el fondo no llega a 3:1 (1,53:1 en claro y 1,84:1 en oscuro). Para darle un borde que sí llega, pon `--mimi-choice-switch-border` en claro y en oscuro:
+
+```ts
+const switchBorder = { '--mimi-choice-switch-border': 'var(--mimi-input)' } as const;
+
+provideMimiTheme({
+  ...MIMI_THEME_SIMPLE,
+  variables: { ...MIMI_THEME_SIMPLE.variables, ...switchBorder },
+  darkVariables: { ...MIMI_THEME_SIMPLE.darkVariables, ...switchBorder },
+});
+```
+
 ### Cómo actualizar desde la 0.9.9
 
 Instala la 0.10.0 (`npm i -D @mimi-ng/cli@0.10.0`, o con tu gestor) y ejecuta `ng g mimi` con **todos** tus componentes, para que no convivan los dos aspectos; con `--dry-run` ves antes lo que haría. Cambian el tema, las utilidades y casi todos los componentes.
@@ -28,7 +40,7 @@ Instala la 0.10.0 (`npm i -D @mimi-ng/cli@0.10.0`, o con tu gestor) y ejecuta `n
 Revisa esto en tu app:
 
 - **Altos:** un control `md` pasa de 40 a 44 px, `sm` de 32 a 34 y `lg` de 48 a 50. Para los de antes en botones y campos, `controls: { height: 'var(--mimi-control-height-touch, 2.5rem)', heightSm: '2rem', heightLg: '3rem' }` en tu preset (así, con el dedo siguen en 44). Tabs, Toggle Group y las opciones de las listas tienen sus propias medidas: para todas, el tema «Simple».
-- **Radio:** `--mimi-radius` pasa de 12 a 16 px.
+- **Radio:** `--mimi-radius` pasa de 12 a 16 px. En botones y campos, el radio sale además del alto (13, 17 y 19 px en `sm`, `md` y `lg`), así que un campo y el botón de al lado coinciden. Tus variables (`--mimi-radius`, `--mimi-input-radius`, `--mimi-select-radius`…) siguen mandando.
 - **Un color propio en oscuro, escrito en tu CSS:** los botones sólidos usan ahora `--mimi-primary-solid`. Si cambias `--mimi-primary` dentro de `.dark`, pon también `--mimi-primary-solid` y `--mimi-primary-solid-foreground`. Con `provideMimiTheme` no hace falta.
 - **Card** es ahora `relative isolate`: un elemento con `z-index` dentro de una tarjeta ya no se compara con los de fuera. Y con `overflow-hidden` en la tarjeta, la luz del borde no se ve.
 - **Data Table:** la paginación flota abajo al centro. Para la barra de antes, `paginationPosition="bar"`.

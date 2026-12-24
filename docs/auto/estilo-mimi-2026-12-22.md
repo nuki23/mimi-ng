@@ -1,13 +1,13 @@
 # Estilo Mimi nuevo (0.10.0) — 22/12/2026
 
-Rama `auto/estilo-mimi-2026-12-22`, desde `main` en `985b831` (la 0.9.9). Modo autónomo, un commit por tarea y **un solo push al terminar** (A5). El diseño aprobado está en `docs/diseno/estilo-mimi/`. No se publica nada y `package.json` no cambia de versión.
+Rama `auto/estilo-mimi-2026-12-22`, desde `main` en `985b831` (la 0.9.9). Modo autónomo, un commit por tarea y **un solo push al terminar** (A5). El diseño aprobado está en `docs/diseno/estilo-mimi/`. No se publica nada. La versión se puso en la sección «Cierre 0.10.0», al final.
 
 **Bundle de partida (0.9.9):** JS inicial 306,49 kB crudo / 98,95 kB gzip; CSS global 166,37 kB crudo / 23,77 kB gzip.
 
 ## T0. Registro de la 0.9.9
 
 - **Hecho:** la fecha del CHANGELOG es 22/12/2026 y la publicación está en `docs/plan/version-1.0.md`. El sitio no muestra la fecha (enlaza al CHANGELOG).
-- **NO COMPROBADO:** si el release de GitHub quedó como borrador (`gh release` está denegado).
+- **Release de GitHub:** publicado y marcado como «Latest» (lo confirmó el usuario el 23/12/2026).
 - **Archivos:** `CHANGELOG.md`, `docs/plan/version-1.0.md`.
 
 ## T1. Variables y tema «Simple»
@@ -84,7 +84,7 @@ Rama `auto/estilo-mimi-2026-12-22`, desde `main` en `985b831` (la 0.9.9). Modo a
 **Alertas:**
 
 - El brillo blanco sobre un sólido baja un momento el contraste del texto a cerca de 4:1 junto al puntero.
-- En `sm`, un campo de 34 px con radio 16 queda casi en píldora, y el botón, con 13. Así lo dice el diseño.
+- En `sm`, un campo de 34 px con radio 16 queda casi en píldora, y el botón, con 13. Así lo decía el diseño; corregido en «Cierre 0.10.0».
 - Los botones de la cabecera del sitio no llevan luz: meterla ahí llevaría la directiva al JS inicial.
 - Badge en oscuro sigue en el `primary` claro.
 
@@ -325,11 +325,115 @@ Todo lo decidido por defecto está en `docs/auto/decisiones-por-defecto.md`.
 
 - Safari y iPhone en este equipo: WebKit no está instalado. Los cubre la CI.
 - Lector de pantalla y alto contraste en un Windows real (solo la emulación de Chromium).
-- `ng g mimi --partial` en un proyecto real: se compiló el código nuevo con el tema anterior, sin pasar por la CLI.
-- Si el release de GitHub de la 0.9.9 está publicado o en borrador: `gh release` no está permitido.
+- (Resuelto en el cierre: `--partial` con la CLI real, y el release de la 0.9.9.)
 
-## Preguntas
+## Preguntas, ya respondidas por el usuario (23/12/2026)
 
-1. **¿Confirmas que esta versión es la 0.10.0?** El CHANGELOG ya lo dice y `package.json` sigue en 0.9.9. No hay rupturas de API, pero el aspecto por defecto cambia, y D2 reservaba las 0.9.x para cambios compatibles.
-2. **¿El Switch apagado de «Simple» lleva borde?** Así llegaría a 3:1, como pide el encargo, pero dejaría de verse igual que en la 0.9.8, que también lo pide. Por defecto quedó igual que antes.
-3. **¿Aceptas los dos cambios por contraste** (los sólidos sin luz por dentro y el borde de lo elegido más marcado)?
+1. **Versión:** es la 0.10.0.
+2. **Switch apagado de «Simple»:** igual que en la 0.9.8, como límite conocido en el CHANGELOG y en la spec.
+3. **Contraste:** aceptados los sólidos con luz solo en el borde, el borde de lo elegido al 68 y 60 %, y el hover al 4 %.
+
+## Cierre 0.10.0
+
+Encargo del 23/12/2026: un arreglo (el radio de campos y grupos sigue al alto) y la preparación de la versión.
+
+### Plan breve
+
+1. Una utilidad `mimi-shape` en `theme-base.css` que calcula el radio en cada elemento, a partir del alto de su tamaño y de `--mimi-radius`. Los componentes la leen con su valor de la 0.9.8 de respaldo.
+2. Pruebas, comparación de «Simple» con la 0.9.9 y documentos.
+3. Versión, prueba de actualización con el `.tgz` real, medidas, un push y la CI.
+
+### Criterios
+
+| Criterio                                                    | Resultado | Evidencia                                                                                                                                                                                                                                   |
+| ----------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Campos con el radio de Button (13, 17 y 19)                 | Sí        | Medido en Chromium: 12,92, 16,72 y 19 px en todos los campos del encargo, igual que Button. Altos: 34, 44 y 50                                                                                                                              |
+| Textarea y los campos que crecen usan el radio de su tamaño | Sí        | `e2e/mimi-style.spec.ts` (Textarea alto en `/docs/states`)                                                                                                                                                                                  |
+| Piezas de Input Group y botones de dentro: radio menos 4 px | Sí        | 8,92, 12,72 y 15 px                                                                                                                                                                                                                         |
+| Toggle Group, Tabs en píldora y Pagination: 14, 18 y 20     | Sí        | 13,92, 17,72 y 20 px por fuera; las piezas, 9,92, 13,72 y 16                                                                                                                                                                                |
+| Manda `--mimi-radius`, y la variable propia gana            | Sí        | Prueba e2e con las dos                                                                                                                                                                                                                      |
+| «Simple» no cambia                                          | Sí        | Ver abajo                                                                                                                                                                                                                                   |
+| Prueba e2e de alto y radio en `sm`, `md` y `lg`             | Sí        | `e2e/mimi-style.spec.ts`: Button, Input y Select iguales, y la pieza de Toggle Group encaja en su caja                                                                                                                                      |
+| Límite del Switch en «Simple», con su variable              | Sí        | `--mimi-choice-switch-border: var(--mimi-input)`. Medido: de 1,53 a 3,09:1 sobre el fondo y de 1,54 a 3,22:1 sobre una tarjeta (claro); de 1,84 a 4,90 y de 1,88 a 4,76 (oscuro). El ejemplo del CHANGELOG compila en el proyecto de prueba |
+| Actualización real desde la 0.9.9                           | Sí        | Ver abajo                                                                                                                                                                                                                                   |
+| Presupuestos sin subir                                      | Sí        | CSS global, 179,29 kB: a 0,71 kB del aviso de 180                                                                                                                                                                                           |
+| `pnpm build`, `pnpm test` y `pnpm format:check`             | Sí        | Los tres en 0, sin tuberías: 1126 pruebas de `docs`, 1491 de `ui-core` y 245 de la CLI                                                                                                                                                      |
+
+**Fecha del CHANGELOG:** 24/12/2026, la de Colombia al hacer el commit (el encargo llegó el 23). Si se publica otro día, se corrige al registrar la publicación.
+
+**e2e, la batería entera sobre el código final:** Android, 636 en verde y 0 fallos. Chromium y Firefox, 979 en verde y 9 fallos, los nueve en Chromium y por tiempo agotado, mientras el equipo borraba las carpetas de la prueba de actualización. Se repitieron solos los cinco archivos de esos fallos: 62 en verde y 0 fallos.
+
+### «Simple» contra la 0.9.9
+
+Los dos sitios compilados, lado a lado en Chromium: las páginas de los campos, los grupos, Button y `/docs/states`, en `sm`, `md` y `lg`, en claro y en oscuro.
+
+- **Estilos calculados:** mismos altos, anchos, radios, colores, letra y rellenos. Solo cambia cómo se escribe lo que no se ve: sombras transparentes, el color de un borde de 0 px en Toggle Group y el radio «infinito» de Pagination (9999 px en vez de 33 554 400).
+- **Píxeles:** ninguna diferencia de forma ni de color. Las que hay son del suavizado del texto y de las esquinas, porque el control cae en otra fracción de píxel de la página.
+- **Sin comparar por estilos:** `/docs/states` y la página de Button en claro (solo por píxeles). Los botones «Acción» de la página de Button, en oscuro, solo por estilos.
+
+### Actualización real (0.9.9 → 0.10.0)
+
+Proyecto nuevo de Angular 22.3 en `C:\t`, con `@mimi-ng/cli@0.9.9` de npm, 14 componentes (y los que traen) y una pantalla que los usa. Se actualizó con el `.tgz` de esta rama (`npm pack`: 227 archivos, sin pruebas, rutas personales ni correos). Tailwind fijado a 4.3.3, como pide `release.md`.
+
+| Caso                                                | Qué hizo la CLI                                                                                 | `ng build` | En Chromium                                                         |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------- |
+| Nada modificado                                     | Actualizó todo y agregó `light`, `pill`, `list-pill` y `simple`                                 | Bien       | El estilo nuevo: Button, Input y Select, 44 px y radio 16,72        |
+| Button modificado                                   | Se detuvo sin cambiar ningún archivo (comparados uno por uno) y mostró las tres salidas         | Bien       | Sigue en la 0.9.9                                                   |
+| Button modificado, con `--partial`                  | Dejó Button, Pagination y Data Table en la 0.9.9, y lo dijo                                     | Bien       | Mezcla los dos aspectos: Button con radio 16 y los campos con 16,72 |
+| Tema modificado, con `--partial` (el tema de antes) | Sin la opción se detuvo sin cambiar nada; con ella, actualizó los componentes y no tocó el tema | Bien       | Igual que la 0.9.9 en altos, radios y bordes                        |
+
+Sin errores en la consola en ningún caso. El único aviso de `ng build` es el presupuesto de 500 kB del proyecto nuevo, que ya salía con la 0.9.9. La carpeta se borró al terminar.
+
+### Bundle
+
+|                    | 0.9.9     | Antes del arreglo | Ahora         |
+| ------------------ | --------- | ----------------- | ------------- |
+| JS inicial (crudo) | 306,49 kB | 307,77 kB         | 307,77 kB     |
+| JS inicial (gzip)  | 98,95 kB  | 99,50 kB          | 99,50 kB      |
+| CSS global (crudo) | 166,37 kB | 178,83 kB         | **179,29 kB** |
+| CSS global (gzip)  | 23,77 kB  | 25,84 kB          | **25,95 kB**  |
+
+### Alertas
+
+- **Quedan 0,71 kB para el aviso de 180 kB.** La próxima tanda que agregue clases al CSS global lo pasa: conviene decidir antes qué sale.
+- **En `sm`, Toggle Group mide 38 px y Tabs en píldora 40**, no 34 como los campos. El encargo pedía solo el radio: los altos no cambian.
+- **No siguen el radio nuevo** la X redonda de Select y Combobox, el prefijo de Input Mask, Input OTP ni la cápsula del rango de Data Table: no estaban en el encargo.
+
+### NO COMPROBADO
+
+- Safari y iPhone en este equipo: los cubre la CI, cuyo resultado va en el mensaje al usuario.
+- Lector de pantalla y alto contraste en un Windows real.
+- La actualización con pnpm y con yarn.
+
+### Capturas
+
+- Button, Input, Select y Toggle Group juntos en `sm`, `md` y `lg`: `C:\t\capturas\2026-12-23\cierre-0.10.0\juntos-light.png` y `juntos-dark.png`.
+- La pantalla de cada caso de la actualización: `C:\t\capturas\2026-12-23\cierre-0.10.0\actualizacion\`.
+
+### Publicar (lo hace el usuario, con `docs/proceso/release.md`)
+
+Con la CI en verde y el PR fusionado en `main`:
+
+```sh
+git switch main
+git pull
+git log -1 --oneline              # el SHA de la fusión de la 0.10.0
+npm whoami                        # si falla: npm login
+cd packages/cli
+npm publish
+npm view @mimi-ng/cli versions --prefer-online
+npm view @mimi-ng/cli dist-tags --prefer-online
+cd ../..
+git tag -a v0.10.0 -m "0.10.0" <ese SHA>
+git push origin v0.10.0
+git ls-remote --tags origin "v0.10.0*" "v0.9.9*"
+```
+
+Después, el release en GitHub: etiqueta `v0.10.0`, título «v0.10.0», la sección 0.10.0 del CHANGELOG sin su título, y «Set as the latest release». El sitio se despliega solo al fusionar.
+
+### Archivos
+
+- **ui-core:** `theme/theme-base.css`, `theme/types.ts` (comentarios), `utils/field-styles.ts` y los componentes `color-picker`, `combobox`, `date-picker`, `input`, `input-group`, `input-mask`, `number-input`, `pagination`, `password`, `select`, `tabs`, `tags-input`, `textarea`, `time-picker` y `toggle-group`.
+- **Pruebas:** `apps/docs/e2e/mimi-style.spec.ts`, `group2-tokens.spec.ts` y las de `combobox`, `pagination` y `select`.
+- **Sitio:** `component-tokens.ts` y `.en.ts`, `installation.es.ts` y `.en.ts`.
+- **Versión y documentos:** `packages/cli/package.json`, `CHANGELOG.md`, `docs/spec.md`, `docs/diseno/estilo-mimi/DISENO.md`, `docs/plan/version-1.0.md`, `docs/proceso/release.md`, `docs/auto/decisiones-por-defecto.md` y este informe.

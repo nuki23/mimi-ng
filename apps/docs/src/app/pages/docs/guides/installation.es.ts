@@ -177,7 +177,7 @@ export const INSTALLATION_ES: GuidePage = {
             },
             {
               kind: 'text',
-              text: 'Los que no tocaste se actualizan solos cuando ejecutas `ng g mimi` con una versión nueva de la CLI, y te dice cuáles («button actualizado de 0.9.8 a 0.9.9»). Si tu Prettier les dio otro formato, no cuentan como modificados.',
+              text: 'Los que no tocaste se actualizan solos cuando ejecutas `ng g mimi` con una versión nueva de la CLI, y te dice cuáles («button actualizado de 0.9.9 a 0.10.0»). Si tu Prettier les dio otro formato, no cuentan como modificados.',
             },
             {
               kind: 'text',
@@ -228,7 +228,7 @@ export const INSTALLATION_ES: GuidePage = {
                 '    "pages": "src/app/pages"',
                 '  },',
                 '  "components": {',
-                '    "button": { "version": "0.9.9" }',
+                '    "button": { "version": "0.10.0" }',
                 '  }',
                 '}',
               ].join('\n'),
