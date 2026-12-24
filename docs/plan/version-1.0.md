@@ -13,7 +13,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 **Decidido por el usuario el 02/12/2026** (después de publicar la 0.9.0):
 
 - **D1, borde de los campos:** `--mimi-input` se oscurece (opción 1 de la limitación I3 de la puerta de la 0.9.0). Es la tarea 1.0-15 de la 0.9.x (abajo).
-- **D2, versiones:** **la 1.0 se aplaza; la fecha la decide el usuario.** Después de la 0.9.9 siguen la 0.9.10, la 0.9.11, etc., con mejoras, arreglos y componentes nuevos; la 0.9.9 ya no es la candidata a 1.0. **Ninguna 0.9.x trae rupturas** (la 0.9.0 fue la última con rupturas libres, como dice su CHANGELOG). Si una mejora necesitara una ruptura, el agente para y le pregunta al usuario (la alternativa sería una 0.10.0).
+- **D2, versiones:** **la 1.0 se aplaza; la fecha la decide el usuario.** Después de la 0.9.9 siguen la 0.9.10, la 0.9.11, etc., con mejoras, arreglos y componentes nuevos; la 0.9.9 ya no es la candidata a 1.0. La 0.9.0 fue la última con rupturas libres, como dice su CHANGELOG. **Hasta la 1.0, ninguna versión trae rupturas sin la aprobación del usuario. Si un arreglo o una mejora necesita una, el agente se detiene y pregunta** (decidido por el usuario el 24/12/2026; hasta entonces decía «ninguna 0.9.x»). La que se apruebe se marca **RUPTURA** y va al CHANGELOG con cómo actualizar.
 - **D3, landing:** rediseño de la página de inicio del sitio, proyecto nuevo de la 0.9.x, sin empezar (tarea 1.0-16, abajo). Primero el usuario aprueba un diseño hecho con el sistema de diseño «Mimi»; después se programa. No toca los componentes: sigue vigente que no hay rediseño de los componentes (decidido el 14/11/2026).
 
 **Decidido por el usuario el 02/12/2026** (limpieza de los documentos, rama `auto/limpieza-docs-2026-12-02`):
@@ -49,7 +49,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 
 **Regla de la 0.9.0:** es la última versión con rupturas libres. Todo lo que cambie una API publicada va en la tanda 2 (1.0-6 a 1.0-8), con su «Cómo actualizar» en el CHANGELOG.
 
-**Regla de las 0.9.x** (D2, decidido por el usuario el 02/12/2026; reemplaza la anterior, que permitía una ruptura bloqueante aprobada por el usuario): **ninguna 0.9.x trae rupturas.** Si un arreglo o una mejora necesitara una, el agente para y le pregunta al usuario; la alternativa sería una 0.10.0.
+**Regla desde la 0.9.0 hasta la 1.0** (D2, decidido por el usuario el 24/12/2026; reemplaza la del 02/12/2026, que solo hablaba de las 0.9.x): **ninguna versión trae rupturas sin la aprobación del usuario.** Si un arreglo o una mejora necesita una, el agente se detiene y pregunta.
 
 ## 0.9.0 (publicada)
 

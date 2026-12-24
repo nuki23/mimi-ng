@@ -24,7 +24,7 @@ Crea el componente **$ARGUMENTS** de Mimi. Sigue el protocolo de `CLAUDE.md`, «
 - **Base técnica (spec 4, «Base técnica»):** si el componente necesita teclado, foco y ARIA de un patrón (listbox, menú, tabs, toolbar…), usa `@angular/aria`; para posicionar popups y para diálogos, `@angular/cdk` (`overlay`, `dialog`, `a11y`). Se usan **solo por dentro**: la API pública de Mimi (selectores, entradas, salidas y tipos) es propia y nunca expone directivas ni tipos de aria o cdk. Nunca uses los entry points `private` de aria ni de cdk. Declara `@angular/aria` y `@angular/cdk` en las `peerDependencies` del ítem del registro.
 - Formularios: `CLAUDE.md`, Angular 10 (formularios: `FormValueControl` / `FormCheckboxControl`, nunca `ControlValueAccessor`), y spec 8. Además: un campo nativo pinta el error con `controlInvalidStyles`; un control propio se prueba con `[formField]`, `formControlName` y `[(ngModel)]`.
 - Si es un control, reutiliza `utils/control-styles.ts`: `buttonFocusStyles`, `fieldFocusStyles`, `controlDisabledStyles`, `controlInvalidStyles` y `controlPressStyles` (este último solo en botones).
-- Si es un control de formulario, usa las piezas de `utils/field-styles.ts` (borde, hover, foco, clic, deshabilitado, solo lectura y error; spec, «`field-styles.ts`») y agrégale su fila en `/docs/states` (`ROWS` de `apps/docs/src/app/pages/docs/states/states-page.ts`): la prueba de esa página falla si falta.
+- Si es un control de formulario, usa las piezas de `utils/field-styles.ts` (borde, hover, foco, clic, deshabilitado, solo lectura y error; spec, «`field-styles.ts`») y agrégale su fila en `/docs/states` (`ROWS` de `apps/docs/src/app/pages/docs/states/states-grid.ts`): la prueba de esa página falla si falta.
 - Cascada de tokens (spec 6.2): `var(--mimi-<prefijo>-<prop>, var(--mimi-<compartida>, <respaldo>))`.
 - **Tokens del componente (obligatorio, spec 13):** usa los de su tabla en la spec, sección 13; regístralos en `theme/types.ts` (`MimiComponentTokens`, con su interfaz `Mimi<Nombre>Tokens`) y el prefijo en `COMPONENT_PREFIX` de `theme/provider.ts`, con prueba en `provider.spec.ts` (el preset genera `--mimi-<prefijo>-<propiedad>`), y agrégalos a `apps/docs/src/app/code/component-tokens.ts` (la única lista de variables; de ahí sale la tabla «Variables CSS» de la página y `component-tokens.spec.ts` la compara con el código). Es el contrato público del tema: sin tokens registrados, el componente no se puede personalizar con el preset. Si el componente no tiene tabla todavía, pregúntame antes de inventar tokens.
 - Si agregas una sombra, un radio o una utilidad propia en `theme-base.css`, regístrala en `utils/cn.ts` (`extendTailwindMerge`) con su prueba en `cn.spec.ts`, y en la spec 6.1.
@@ -39,11 +39,11 @@ Crea el componente **$ARGUMENTS** de Mimi. Sigue el protocolo de `CLAUDE.md`, «
 
 Lee `docs/spec/plantilla-pagina.md` antes de escribirla.
 
-- `$ARGUMENTS.page.ts`: la configuración `DocPage` (nombre, frase de cabecera, demo principal, `install`, `usage`, ejemplos por categoría con su frase, `accessibility`, `api`, `texts` y `tokens`). `$ARGUMENTS-page.ts` solo pinta `<app-doc-page [page]="page" />`. No hay `$ARGUMENTS-page.html`.
+- `$ARGUMENTS.page.ts`: la configuración `DocPage` (nombre, frase de cabecera, demo principal, `install`, `usage`, ejemplos por categoría con su frase, `accessibility`, `api`, `texts` y `tokens`). `$ARGUMENTS.page.en.ts`: su traducción al inglés, completa y solo con los textos (`doc-pages.spec.ts` falla si falta). `$ARGUMENTS-page.ts` las mezcla con `injectLocalized(ES, EN)` y solo pinta `<app-doc-page [page]="page" />`. No hay `$ARGUMENTS-page.html`.
 - Ruta `/docs/components/$ARGUMENTS` en `apps/docs/src/app/pages/docs/docs.routes.ts`, lazy, con `title: '<Nombre> · Mimi'`, y el ítem de `docs-nav.ts` en `status: 'ready'`. El nombre de `DocPage.name` es el mismo que el del menú.
 - Ejemplos: los de «Ejemplos del showcase» de la tarea, cada uno en su categoría (tamaños, variantes, estados, formularios, avanzados, `class`, alternativas). Los de formularios son las pestañas de R.13 (`FORMS_SPECS`); un ejemplo vivo de formularios solo si el control valida algo propio.
 - **Paso obligatorio, antes del informe:** `pnpm ng test docs --include='**/doc-page/doc-pages.spec.ts'` en verde, sin añadir la página a ninguna lista de excepciones. En el informe, la salida de esa prueba es la evidencia del criterio «página con la plantilla».
-- Cada ejemplo es un componente propio en `examples/$ARGUMENTS-<caso>.example.ts` y se muestra con `CodePreview`, importado **también como texto**, así el código mostrado es el real:
+- Cada ejemplo es un componente propio en `examples/$ARGUMENTS-<caso>.example.ts`. La configuración lo importa dos veces, como componente (`component`) y **como texto** (`source`), así el código mostrado es el real:
 
   ```ts
   import { ButtonVariantsExample } from './examples/button-variants.example';
@@ -51,13 +51,7 @@ Lee `docs/spec/plantilla-pagina.md` antes de escribirla.
   import buttonVariantsSource from './examples/button-variants.example' with { loader: 'text' };
   ```
 
-  ```html
-  <app-code-preview [code]="buttonVariantsSource">
-    <app-button-variants-example />
-  </app-code-preview>
-  ```
-
-  Nunca escribas el código de un ejemplo dos veces. Para fragmentos sueltos (comandos, `mimi.json`, CSS) usa `CodeBlock`.
+  Nunca escribas el código de un ejemplo dos veces.
 
 ## 4. Al terminar (además del protocolo, pasos e–h)
 
