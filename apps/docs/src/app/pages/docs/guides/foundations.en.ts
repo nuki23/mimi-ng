@@ -256,7 +256,7 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
       title: 'Compatibility and updates',
       blocks: [
         {
-          text: 'Mimi is at 0.x: until it reaches 1.0, the API can change between minor versions, and what changes, changes in that version, without old transition names. The CHANGELOG says in each version what breaks and how to update. It works with Angular 22 or later and Tailwind CSS 4.',
+          text: 'Mimi is at 0.x. Since 0.9.0, updating should not break your code: until 1.0, a breaking change only goes in when there is no other way, and the CHANGELOG marks it with how to update. It works with Angular 22 or later and Tailwind CSS 4.',
         },
         {
           text: 'To update a component, first update `@mimi-ng/cli` and run `ng g mimi <name>` again. It updates the component, what it needs and the theme, if you did not modify them. The unit is the component: if you modified any of its files, none of them is updated (nor the components that depend on it), and a warning tells you why and what to do; `--overwrite` replaces them.',

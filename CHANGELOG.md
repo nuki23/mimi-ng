@@ -1,6 +1,6 @@
 # Cambios
 
-Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
+Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): desde la 0.9.0 y hasta la 1.0, un cambio incompatible solo entra si es imprescindible, y va marcado como ruptura con cómo actualizar (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
 ## 0.10.0 (24/12/2026): el estilo nuevo de Mimi, e Input Group
 

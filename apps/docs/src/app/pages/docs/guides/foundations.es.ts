@@ -264,7 +264,7 @@ export const FOUNDATIONS_ES: GuidePage = {
       blocks: [
         {
           kind: 'text',
-          text: 'Mimi está en 0.x: mientras no llegue a la 1.0, la API puede cambiar entre versiones menores, y lo que cambia cambia en esa versión, sin nombres viejos de transición. El CHANGELOG dice en cada versión qué se rompe y cómo actualizar. Funciona con Angular 22 o superior y Tailwind CSS 4.',
+          text: 'Mimi está en 0.x. Desde la 0.9.0, actualizar no debería romper tu código: mientras no llegue la 1.0, un cambio incompatible solo entra si no hay otra salida, y el CHANGELOG lo marca con cómo actualizar. Funciona con Angular 22 o superior y Tailwind CSS 4.',
         },
         {
           kind: 'text',
