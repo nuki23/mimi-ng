@@ -24,6 +24,8 @@ export function blockTexts(block: GuideBlock): string[] {
         c.text,
         ...(c.path ? [`[${c.title}](${c.path})`] : []),
       ]);
+    case 'catalog':
+      return block.items.flatMap((i) => [i.title, i.text, `[${i.title}](${i.path})`]);
     case 'steps':
       return block.steps.flatMap((s) => [s.title, s.text]);
     case 'links':

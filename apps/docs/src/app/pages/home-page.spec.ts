@@ -55,7 +55,7 @@ describe('HomePage: el primer bloque', () => {
     const links = Array.from(el.querySelectorAll('a[mimiBtn]'));
     expect(links.map((a) => [text(a), a.getAttribute('href')])).toEqual([
       ['Empezar', '/docs/installation'],
-      ['Ver los componentes', '/docs/components/button'],
+      ['Ver los componentes', '/docs/components'],
     ]);
   });
 

@@ -4,9 +4,14 @@
   @for (section of sections(); track section.title; let i = $index) {
     <div class="flex flex-col gap-px" [attr.data-section]="section.title">
       <!-- No es un encabezado: iban antes del h1 de la página (M5). Nombra su lista. -->
+      <!-- El de las listas («Todos los componentes») no se ve: su único enlace ya lo dice. -->
       <div
         [id]="uid + '-' + i"
-        class="px-2.5 pb-1.5 text-[0.75rem] font-medium text-muted-foreground"
+        [class]="
+          section.kind === 'index'
+            ? 'sr-only'
+            : 'px-2.5 pb-1.5 text-[0.75rem] font-medium text-muted-foreground'
+        "
       >
         {{ section.title }}
       </div>
@@ -22,7 +27,7 @@
                   ariaCurrentWhenActive="page"
                   [class]="link"
                 >
-                  {{ item.title }}
+                  {{ all[item.path] ?? item.title }}
                   @if (item.hint && item.hint !== item.title) {
                     <span class="font-mono text-[0.6875rem] text-muted-foreground">{{
                       item.hint

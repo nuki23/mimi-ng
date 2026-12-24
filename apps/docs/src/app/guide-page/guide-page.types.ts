@@ -1,5 +1,6 @@
 import type { Type } from '@angular/core';
 import type { CodeLang } from '../code/highlighter.service';
+import type { CatalogItem } from '../doc-page/catalog-grid';
 
 /**
  * Plantilla de las guías de «Primeros pasos» (tanda 3 de la 0.9.0; `docs/spec/plantilla-pagina.md`,
@@ -28,6 +29,8 @@ export interface GuideSection {
   step?: number;
   /** Una etiqueta junto al título: ya se puede usar («Disponible») o llega después («Pronto»). */
   status?: 'available' | 'soon';
+  /** Cuántas piezas hay en la sección (listas de componentes y de Blocks). */
+  count?: number;
   blocks: readonly GuideBlock[];
 }
 
@@ -74,6 +77,12 @@ export type GuideBlock =
   | { kind: 'steps'; steps: readonly { title: string; text: string }[] }
   /** Plantilla nueva: enlaces en forma de botón pequeño. */
   | { kind: 'links'; label: string; links: readonly GuideLink[] }
+  /**
+   * Las tarjetas de las listas de componentes y de Blocks: miniatura, nombre y una frase
+   * (`doc-page/catalog-grid.ts`). `wide`: más anchas y con el id (Blocks). Necesita la hoja de
+   * componentes, como `example`.
+   */
+  | { kind: 'catalog'; wide: boolean; items: readonly CatalogItem[] }
   /**
    * Una pieza viva de la página (1.0-20, segunda parte): lo interactivo de Tema, Tamaños o
    * Estados, que no es texto. `label` dice qué es (lo usa «Copiar como Markdown»). Sus textos, si

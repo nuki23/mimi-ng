@@ -305,6 +305,12 @@ function guideBlockMarkdown(block: GuideBlock, t: SiteText): string {
             `- ${card.path ? `[${card.title}](${base}${card.path})` : `**${card.title}**`}: ${plainText(card.text)}`,
         )
         .join('\n');
+    case 'catalog':
+      return block.items
+        .map(
+          (i) => `- [${i.title}](${base}${i.path})${block.wide ? ` (\`${i.id}\`)` : ''}: ${i.text}`,
+        )
+        .join('\n');
     case 'steps':
       return block.steps.map((s, i) => `${i + 1}. **${s.title}:** ${md(s.text)}`).join('\n');
     case 'links':

@@ -8,6 +8,7 @@ export const NAV_TITLES_EN: Readonly<Record<string, string>> = {
   Empezar: 'Get started',
   Guías: 'Guides',
   'Para IA': 'For AI',
+  Explorar: 'Explore',
   Formularios: 'Forms',
   'Acciones y menús': 'Actions and menus',
   'Ventanas y avisos': 'Overlays and notices',
@@ -38,7 +39,9 @@ export const NAV_TITLES_EN: Readonly<Record<string, string>> = {
   'Comandos /mimi': '/mimi commands',
   'mimi:check': 'mimi:check',
   MCP: 'MCP',
+  Componentes: 'Components',
   // Blocks
+  Blocks: 'Blocks',
   'Inicio de sesión': 'Sign in',
   'Inicio dividido': 'Split sign in',
   Registro: 'Sign up',

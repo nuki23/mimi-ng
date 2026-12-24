@@ -10,7 +10,40 @@ const PAGES = [
   '/docs/blocks/login-01',
   '/docs/installation',
   '/docs/introduction',
+  '/docs/components',
+  '/docs/blocks',
 ];
+
+for (const theme of ['Mimi', 'Simple']) {
+  test(`listas de componentes y de Blocks: las miniaturas con los colores del tema, y se abre la página (${theme})`, async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      (value) => localStorage.setItem('mimi-docs-preset', value),
+      theme.toLowerCase(),
+    );
+    for (const [path, name, target] of [
+      ['/docs/components', 'Button', /\/docs\/components\/button$/],
+      ['/docs/blocks', 'Inicio de sesión', /\/docs\/blocks\/login-01$/],
+    ] as const) {
+      await openDoc(page, path);
+      // Una variable sin valor deja la figura en negro (pasó en «Simple» con `--mimi-primary-solid`).
+      const black = await page
+        .locator('[data-slot="catalog"] svg :is(rect, text)')
+        .evaluateAll(
+          (els) => els.filter((e) => getComputedStyle(e).fill === 'rgb(0, 0, 0)').length,
+        );
+      expect(black, path).toBe(0);
+      const card = page
+        .locator('[data-slot="catalog"] a')
+        .filter({ has: page.getByText(name, { exact: true }) })
+        .first();
+      await card.click();
+      await expect(page).toHaveURL(target);
+      await expect(page.locator('h1')).toContainText(name);
+    }
+  });
+}
 
 test('las flechas navegan dentro del sitio y se actualizan con la página', async ({ page }) => {
   await openDoc(page, '/docs/introduction');

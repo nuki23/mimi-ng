@@ -27,9 +27,14 @@ export interface DocsNavItem {
 
 /**
  * Qué agrupa cada sección: `start` (Empezar), `guides`, `ai` (Para IA), `components` (una
- * categoría de componentes) o `blocks` (un grupo de Blocks).
+ * categoría de componentes), `blocks` (un grupo de Blocks) o `index` (las listas de componentes y de
+ * Blocks).
  */
-export type DocsNavKind = 'start' | 'guides' | 'ai' | 'components' | 'blocks';
+export type DocsNavKind = 'start' | 'guides' | 'ai' | 'index' | 'components' | 'blocks';
+
+/** Las dos listas (`pages/docs/catalog/`): la primera entrada de su menú. */
+export const COMPONENTS_INDEX = '/docs/components';
+export const BLOCKS_INDEX = '/docs/blocks';
 
 export interface DocsNavSection {
   title: string;
@@ -84,6 +89,12 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       soon('mimi:check', '/docs/ai/check'),
       soon('MCP', '/docs/ai/mcp'),
     ],
+  },
+  // Cada una sale solo en su menú (`docsNavFor`).
+  {
+    title: 'Explorar',
+    kind: 'index',
+    items: [ready('Componentes', COMPONENTS_INDEX), ready('Blocks', BLOCKS_INDEX)],
   },
   // Los componentes por categoría, como en el diseño. Calendar, Menu y Chip no tienen página propia.
   {
@@ -241,10 +252,19 @@ export function blockRouteTitle(id: string, nav = DOCS_NAV): string {
   return `${blockTitle(id, nav)} (${id}) · Blocks · Mimi`;
 }
 
-/** El menú de una página: el de los Blocks en sus páginas; el de la documentación en el resto. */
+/**
+ * El menú de una página: el de los Blocks en sus páginas; el de la documentación en el resto. Cada
+ * uno con su lista (`index`) delante de sus grupos.
+ */
 export function docsNavFor(url: string, nav = DOCS_NAV): DocsNavSection[] {
-  const blocks = url.split(/[?#]/)[0].startsWith('/docs/blocks');
-  return nav.filter((s) => (s.kind === 'blocks') === blocks);
+  const blocks = url.split(/[?#]/)[0].startsWith(BLOCKS_INDEX);
+  return nav
+    .map((s) =>
+      s.kind === 'index'
+        ? { ...s, items: s.items.filter((i) => (i.path === BLOCKS_INDEX) === blocks) }
+        : s,
+    )
+    .filter((s) => (s.kind === 'index' ? s.items.length > 0 : (s.kind === 'blocks') === blocks));
 }
 
 /** Sección y página de una ruta (para las migas). Ignora el fragmento y la query. */

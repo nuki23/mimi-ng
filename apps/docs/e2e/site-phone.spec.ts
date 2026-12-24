@@ -246,7 +246,7 @@ test('menú: se cierra al elegir un enlace, también el de la página actual', a
   await button.click();
   await settled(frame(page));
   await frame(page).getByRole('link', { name: 'Componentes' }).click();
-  await expect(page).toHaveURL(/\/docs\/components\/button$/);
+  await expect(page).toHaveURL(/\/docs\/components$/);
   await expect(frame(page)).toHaveCount(0);
 });
 

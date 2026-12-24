@@ -228,7 +228,7 @@
         [heading]="t.blocks.title"
         [lead]="t.blocks.lead"
       />
-      <a mimiBtn variant="outline" routerLink="/docs/blocks/login-01">
+      <a mimiBtn variant="outline" routerLink="/docs/blocks">
         {{ t.blocks.link }}
         <svg appHomeIcon="arrow-right"></svg>
       </a>
@@ -279,9 +279,7 @@
     <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
       <app-home-command [command]="command" [label]="t.start.copy" />
       <a mimiBtn routerLink="/docs/installation">{{ t.closing.guide }}</a>
-      <a mimiBtn variant="outline" routerLink="/docs/components/button">{{
-        t.closing.components
-      }}</a>
+      <a mimiBtn variant="outline" routerLink="/docs/components">{{ t.closing.components }}</a>
     </div>
   </div>
 </section>

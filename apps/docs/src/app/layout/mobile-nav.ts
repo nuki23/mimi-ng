@@ -39,7 +39,8 @@ export class MobileNav {
   protected readonly nav = inject(MobileNavService);
   /** La navegación principal de la cabecera (Docs · Componentes · Blocks) y GitHub. */
   protected readonly links = SITE_SECTIONS;
-  protected readonly sections = DOCS_NAV;
+  /** Sin las listas de componentes y de Blocks: ya están arriba, en la navegación principal. */
+  protected readonly sections = DOCS_NAV.filter((section) => section.kind !== 'index');
   protected readonly site = SITE;
   protected readonly t = injectShellText();
   protected readonly linkClass = `flex min-h-11 items-center px-3 text-[0.9375rem] font-medium ${navLinkStyles}`;

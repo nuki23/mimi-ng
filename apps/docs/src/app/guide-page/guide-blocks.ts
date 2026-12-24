@@ -4,6 +4,7 @@ import { MimiTabsImports } from '@/components/ui/tabs';
 import { GuideLive } from './guide-live';
 import { CodeBlock } from '../code/code-block';
 import { ScrollRegion } from '../core/scroll-region';
+import { CatalogGrid } from '../doc-page/catalog-grid';
 import { DocText } from '../doc-page/doc-text';
 import { SITE_LOCALE } from '../i18n/locale';
 import { injectSiteText } from '../i18n/site-text';
@@ -37,7 +38,7 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
  */
 @Component({
   selector: 'app-guide-blocks',
-  imports: [CodeBlock, DocText, GuideLive, MimiTabsImports, RouterLink, ScrollRegion],
+  imports: [CatalogGrid, CodeBlock, DocText, GuideLive, MimiTabsImports, RouterLink, ScrollRegion],
   template: `
     @for (item of items(); track $index) {
       @if (item.kind === 'details') {
@@ -213,6 +214,9 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
                 </li>
               }
             </ul>
+          }
+          @case ('catalog') {
+            <app-catalog-grid [items]="block.items" [wide]="block.wide" />
           }
           @case ('live') {
             <div data-slot="live" class="contents">

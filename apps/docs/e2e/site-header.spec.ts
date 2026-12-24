@@ -33,7 +33,7 @@ test('navegación principal: la sección actual con aria-current', async ({ page
   const nav = page.getByRole('navigation', { name: 'Principal' });
   await expect(nav.getByRole('link', { name: 'Docs' })).toHaveAttribute('aria-current', 'true');
   await nav.getByRole('link', { name: 'Componentes' }).click();
-  await expect(page).toHaveURL(/\/docs\/components\/button$/);
+  await expect(page).toHaveURL(/\/docs\/components$/);
   await expect(nav.getByRole('link', { name: 'Componentes' })).toHaveAttribute(
     'aria-current',
     'true',

@@ -1,5 +1,8 @@
+<!-- Las listas de componentes y de Blocks, a todo el ancho y sin «En esta página» (diseño del
+     24/12/2026, `Componentes.dc.html`). -->
 <div
-  class="mx-auto grid max-w-[1440px] gap-7 px-6 lg:grid-cols-[220px_minmax(0,1fr)] min-[1100px]:gap-12 xl:grid-cols-[220px_minmax(0,1fr)_200px]"
+  class="mx-auto grid max-w-[1440px] gap-7 px-6 lg:grid-cols-[220px_minmax(0,1fr)] min-[1100px]:gap-12"
+  [class]="wide() ? '' : 'xl:grid-cols-[220px_minmax(0,1fr)_200px]'"
 >
   <aside
     class="sticky top-15 hidden max-h-[calc(100vh-60px)] self-start overflow-y-auto py-8 lg:block"
@@ -13,11 +16,14 @@
       #content
       data-page-content
       tabindex="-1"
-      class="flex max-w-[820px] flex-col gap-5 outline-none"
+      class="flex flex-col gap-5 outline-none"
+      [class]="wide() ? '' : 'max-w-[820px]'"
     >
       <router-outlet />
     </div>
   </div>
 
-  <app-docs-toc class="hidden xl:block" [content]="content" [resources]="resources()" />
+  @if (!wide()) {
+    <app-docs-toc class="hidden xl:block" [content]="content" [resources]="resources()" />
+  }
 </div>

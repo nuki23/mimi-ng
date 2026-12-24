@@ -115,3 +115,36 @@ Punto de partida del bundle: JS inicial 307,67 kB (99,24 kB gzip) y CSS global 1
 **Capturas:** `C:\t\capturas\2026-12-24\sitio\tarea-4\`.
 
 **Archivos:** `apps/docs/src/app/guide-page/guide-blocks.ts`, `apps/docs/src/app/code/{code-block.html,code-block.ts,copy-button.ts}`, `apps/docs/src/app/pages/docs/theme/theme-live.ts`, `apps/docs/e2e/page-v2.spec.ts`.
+
+## 5. Blocks y listas
+
+**Plan breve.** La lista de componentes y la de Blocks no existían: se hacen como dos guías que salen del menú, para no escribir HTML propio. En la página de cada Block, los controles y la vista previa pasan a una sola tarjeta.
+
+**Criterios**
+
+- `/docs/components`: 54 componentes en 6 grupos, con su número, y cada tarjeta con miniatura, nombre y una frase. `/docs/blocks`: los 9 Blocks en 3 grupos, con su id. En español y en inglés. Las tarjetas no llevan la luz.
+- Ninguna pieza del menú se queda sin frase ni miniatura (`catalog.spec.ts`), y las miniaturas toman los colores del tema en «Mimi» y en «Simple» (prueba nueva en `page-v2.spec.ts`).
+- «Componentes» y «Blocks», en la cabecera, la portada y el pie, llevan ahora a su lista. En el menú lateral, la lista es la primera entrada: «Todos los componentes» o «Todos los Blocks». También salen en el Ctrl K, y tienen su `.md` y su línea en `llms.txt`.
+- Página de un Block: controles dentro de la tarjeta, componentes en píldora suave y tabla de API como la de los componentes. Siguen el modo claro u oscuro, los estados, «Abrir en una pestaña» y todas las secciones.
+- Playwright (`page-v2`, `site-header`, `site-phone`, `layout`, `touch-targets`, `english`, `axe` y `pages`), en Chrome y Android: 1227 pasan, 205 se saltan por ser del otro tamaño y 2 fallaron porque esperaban el destino antiguo de «Componentes» (`site-phone.spec.ts`). Actualizada esa prueba, pasa.
+- `pnpm format:check`, `pnpm build` y `pnpm test`: en 0 (1145, 1494 y 245 pruebas).
+
+**Error corregido de paso:** en «Simple», las miniaturas salían en negro, porque ese tema no tiene `--mimi-primary-solid`. Se vio en la captura; ahora hay una prueba.
+
+**Bundle.** JS inicial 308,07 kB (99,41 kB gzip); CSS global 166,92 kB (25,72 kB gzip): 0,1 kB y 0,7 kB más que en la tarea 4. Las miniaturas solo se cargan en las listas.
+
+**Distinto del diseño, y por qué**
+
+- Las miniaturas de los Blocks son dibujos sencillos, no la pantalla real en pequeño: no cargan nueve Blocks de golpe y siguen al tema.
+- La lista de componentes tiene 5 columnas a 1440 px y no 4, y conserva el menú lateral, como las demás páginas.
+- El comando de la lista de Blocks va debajo de la descripción, no a su derecha.
+- «Vista previa / Código» no son pestañas en la página de un Block: el código tiene su propia sección, con cada archivo.
+- El enlace del menú dice «Todos los Blocks», sin la flecha.
+
+**NO COMPROBADO:** Safari, iPhone y Firefox (los prueba la CI) y un lector de pantalla real (manual, usuario).
+
+**Capturas:** `C:\t\capturas\2026-12-24\sitio\tarea-5\`.
+
+**Archivos nuevos:** `apps/docs/src/app/doc-page/{catalog-grid,catalog-thumbs}.ts`, `apps/docs/src/app/pages/docs/catalog/{blocks-page,catalog.en,catalog.es,catalog.pages,catalog.spec,components-page}.ts`.
+
+**Archivos modificados:** `apps/docs/src/app/guide-page/{guide-blocks,guide-page,guide-page.rules,guide-page.types,guide-pages.spec}.ts`, `apps/docs/src/app/i18n/en/nav.ts`, `apps/docs/src/app/layout/{docs-layout.html,docs-layout.ts,docs-nav.ts,docs-sidebar.html,docs-sidebar.ts,docs-sidebar.spec.ts,mobile-nav.ts,shell-text.ts,site-header.spec.ts,site-sections.ts}`, `apps/docs/src/app/llms/content.ts`, `apps/docs/src/app/page-v2/{markdown,section-menu}.ts`, `apps/docs/src/app/pages/docs/blocks/{block-doc,block-frame}.ts`, `apps/docs/src/app/pages/docs/docs.routes.ts`, `apps/docs/src/app/pages/{home-page.html,home-page.spec.ts}`, `apps/docs/src/app/pages/home/{home-sections.html,sections-text.ts}`, `apps/docs/e2e/{page-v2,site-header,site-phone}.spec.ts`, `docs/spec.md`, `docs/spec/plantilla-pagina.md`.
