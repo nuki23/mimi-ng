@@ -63,15 +63,19 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
     changes:
       'Alto 22 / 26 / 30 px y texto 12 / 13 / 14 px. Dentro de un Combobox o Tags Input toma su tamaño.',
   },
-  { component: 'Tabs', changes: 'Pestaña subrayada 36 / 44 / 52 px; píldora 30 / 34 / 40 px.' },
+  {
+    component: 'Tabs',
+    changes: 'Alto 34 / 44 / 50 px, el de un campo; pestaña en píldora 24 / 34 / 40 px.',
+  },
   {
     component: 'Toggle Group',
-    changes: 'Alto del botón 28 / 34 / 40 px, relleno y texto (12,5 / 13,5 / 13,5 px).',
+    changes:
+      'Alto 34 / 44 / 50 px, el de un campo; botón 24 / 34 / 40 px, relleno y texto (12,5 / 13,5 / 13,5 px).',
   },
   {
     component: 'Pagination, Progress',
     changes:
-      'Pagination: botón 24 / 34 / 40 px e ícono 16 / 18 / 20 px (en el pie de Data Table, `sm`). Progress: barra de 4 / 8 / 12 px y círculo de 44 / 76 / 96 px.',
+      'Pagination: alto 34 / 44 / 50 px, el de un campo; botón 24 / 34 / 40 px e ícono 16 / 18 / 20 px (en el pie de Data Table, `sm`). Progress: barra de 4 / 8 / 12 px y círculo de 44 / 76 / 96 px.',
   },
   {
     component: 'Toast',
@@ -94,7 +98,8 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   },
   {
     component: 'Input OTP',
-    changes: 'Casilla 40×46 / 44×48 / 52×62 px, texto 18 / 18 / 26 px y hueco 6 / 8 / 10 px.',
+    changes:
+      'Casilla 34 / 44 / 50 px, el alto de un campo; texto 16 / 18 / 20 px y hueco 6 / 8 / 10 px.',
   },
   {
     component: 'File Upload',
@@ -103,7 +108,10 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   },
   { component: 'Slider', changes: 'Pista 4 / 8 / 8 px y pulgar 16 / 24 / 24 px.' },
   { component: 'Rating', changes: 'Estrella 16 / 20 / 24 px.' },
-  { component: 'Toolbar', changes: 'Botón 32 / 40 / 48 px e ícono 16 / 18 / 20 px.' },
+  {
+    component: 'Toolbar',
+    changes: 'Alto 34 / 44 / 50 px, el de un campo; botón 24 / 34 / 40 px e ícono 16 / 18 / 20 px.',
+  },
   {
     component: 'Calendar, Date Picker, Date Range',
     changes: 'Celda del día 32 / 36 / 40 px y botones de navegación 28 / 30 / 34 px.',

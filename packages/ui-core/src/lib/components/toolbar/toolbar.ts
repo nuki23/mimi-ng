@@ -46,7 +46,7 @@ export type MimiToolbarItemKind = 'tool' | 'toggle' | 'action';
 
 const toolbarVariants = cva(
   [
-    'inline-flex items-center gap-[6px] rounded-full border-[length:var(--mimi-border-width,1px)] p-[6px] font-sans',
+    'inline-flex items-center gap-[6px] rounded-full border-[length:var(--mimi-border-width,1px)] p-[var(--mimi-group-p,6px)] font-sans',
     'border-[color:var(--mimi-toolbar-border,var(--mimi-glass-border))] bg-[color:var(--mimi-toolbar-bg,var(--mimi-glass))]',
     'backdrop-blur-[var(--mimi-toolbar-blur,var(--mimi-glass-blur))] backdrop-saturate-[1.4]',
     'shadow-[shadow:var(--mimi-toolbar-shadow,var(--mimi-shadow-popover))]',

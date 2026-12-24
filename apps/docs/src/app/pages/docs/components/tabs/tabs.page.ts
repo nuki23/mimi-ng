@@ -81,8 +81,7 @@ export const TABS_PAGE: DocPage = {
       {
         id: 'sizes',
         title: 'Tamaños',
-        sentence:
-          '`sm`, `md` y `lg`: la pestaña subrayada mide 36, 44 o 52 px de alto; la píldora, 30, 34 o 40 px.',
+        sentence: '`sm`, `md` y `lg`: 34, 44 o 50 px de alto, como un campo, en las dos variantes.',
         component: TabsSizesExample,
         source: sizesSource as string,
       },

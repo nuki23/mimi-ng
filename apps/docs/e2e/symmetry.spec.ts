@@ -80,7 +80,9 @@ for (const [name, trigger, row] of [
 ]) {
   test(`${name}: el radio del panel es el de sus filas más el relleno y el borde`, async ({
     page,
+    isMobile,
   }) => {
+    test.skip(isMobile, 'en el teléfono, la lista abre en una hoja');
     await openRows(page, 'own');
     for (const size of SIZES) {
       await piece(page, size, name).locator(trigger).first().click();

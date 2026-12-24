@@ -124,3 +124,33 @@ const next = files.map((file) => {
 for (const [file, text] of next) writeFileSync(base + file, text);
 console.log(`${next.length} archivos`);
 ```
+
+## T3b. El mismo alto, uno al lado del otro
+
+**Plan breve:** medir todo en una página interna (`/preview/sizes`); que los grupos saquen su alto del de un campo, con tres variables internas; y una prueba que compare alto, arriba y centro del texto.
+
+| Criterio                                                 | Estado | Evidencia                                                                                                                                                                                                                 |
+| -------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 34 / 44 / 50 px por fuera en las 23 piezas de la fila    | Hecho  | `same-height.spec.ts`: alto y parte de arriba con 0,5 px de margen; el texto, a menos de 1 px del centro                                                                                                                  |
+| Con `size` propio, con el del contenedor y con el global | Hecho  | La misma prueba, en los tres modos y los tres tamaños (9 casos)                                                                                                                                                           |
+| Falla con la 0.10.0                                      | Hecho  | Los 9 fallan con el código anterior                                                                                                                                                                                       |
+| En el teléfono, el alto táctil es igual para todos       | Hecho  | La prueba pasa en Android y en Firefox. En WebKit y iPhone no se corrió aquí (no están instalados): la CI. `md` ya mide 44 px; `sm` conserva 34 px a la vista y crece solo el área que se toca (`mimi-touch`), como antes |
+| «Simple» no cambia                                       | Hecho  | Los altos salen de `--mimi-group-inset` y `--mimi-rim-width`, que ahí no valen: cada pieza usa el suyo. 168 vistas de 9 páginas en `sm`, `md` y `lg` frente a la 0.10.0, 0 distintas                                      |
+
+**Altos que cambian, en px (antes → ahora).** El resto (Button, Button Group, Input, Input Mask, Password, Number Input, Input Group, Select, Combobox, Textarea, Date Picker, Date Range, Time Picker y Color Picker) ya medía 34 / 44 / 50.
+
+| Pieza                 | `sm`    | `md`    | `lg`    |
+| --------------------- | ------- | ------- | ------- |
+| Toggle Group          | 38 → 34 | 44      | 50      |
+| Tabs en píldora       | 40 → 34 | 44      | 50      |
+| Tabs con línea        | 37 → 34 | 45 → 44 | 53 → 50 |
+| Pagination            | 32 → 34 | 44      | 52 → 50 |
+| Toolbar               | 46 → 34 | 54 → 44 | 62 → 50 |
+| Input OTP (alto)      | 46 → 34 | 48 → 44 | 62 → 50 |
+| Tags Input (una fila) | 40 → 34 | 44      | 50      |
+
+- **Input OTP** pasa a casillas cuadradas, con el texto en 16 / 18 / 20 px (antes 18 / 18 / 26). El radio se queda en el 36 %: con la mitad serían círculos.
+- **Toolbar:** sus botones miden 24 / 34 / 40 (antes 32 / 40 / 48). Con el dedo, el área sigue siendo de 44 px.
+- **`--mimi-tabs-height`, `--mimi-toggle-group-item-height`, `--mimi-group-item-height`, `--mimi-toolbar-item-size`, `--mimi-otp-width`, `--mimi-otp-height`, `--mimi-code-width` y `--mimi-code-height`** siguen ganando si el usuario las puso (en `md`, como antes).
+- **Bundle:** JS inicial 307,94 / 99,38 kB (igual); CSS global 154,12 / 24,13 kB (+1,06 / +0,43).
+- **Capturas:** `t3b-altos-light.png` y `t3b-altos-dark.png`.
