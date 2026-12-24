@@ -110,7 +110,7 @@ const SEPARATOR_CLASSES =
 @Component({
   selector: 'mimi-input-otp',
   imports: [MimiOtpOutlet],
-  // `size`: casillas 40×46 / 46×54 / 52×62 px, texto 18 / 22 / 26 px y hueco 6 / 8 / 10 px.
+  // `size`: casillas 40×46 / 44×48 / 52×62 px, texto 18 / 18 / 26 px y hueco 6 / 8 / 10 px.
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   template: `
     @for (box of boxes(); track $index) {

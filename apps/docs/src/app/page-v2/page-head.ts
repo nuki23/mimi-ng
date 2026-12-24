@@ -43,7 +43,7 @@ import { SectionMenu } from './section-menu';
             >
           }
         </h1>
-        <div class="flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             mimiBtn

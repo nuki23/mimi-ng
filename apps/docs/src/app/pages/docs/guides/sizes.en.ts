@@ -13,32 +13,32 @@ const SCALE_WHAT_EN: Readonly<Record<string, string>> = {
 
 /** «Qué cambia» de cada componente, en inglés, por componente (`sizes.data.ts`). */
 const COMPONENT_CHANGES_EN: Readonly<Record<string, string>> = {
-  'Button, Input, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Time Picker, Color Picker':
-    'Height 32 / 40 / 48 px (Textarea, its minimum height): they line up to the pixel. Button also changes the padding and the text; Input and Password, the text (13 / 14 / 15 px). The rest, 13 px text in sm and 14 px in md and lg.',
+  'Button, Input, Input Group, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Time Picker, Color Picker':
+    'Height 34 / 44 / 50 px (Textarea, its minimum height): they line up to the pixel. Text of 13.5 / 14.5 / 16 px. Button also changes the padding (14 / 18 / 24 px).',
   Avatar: 'Diameter 32 / 40 / 56 px and the initials’ text.',
-  Switch: 'Track 32×18 / 36×20 / 44×24 px.',
-  Checkbox: 'Box 14 / 16 / 20 px.',
+  Switch: 'Track 32×18 / 38×22 / 44×26 px.',
+  Checkbox: 'Box 18 / 22 / 26 px.',
   Badge: 'Height 18 / 22 / 26 px, padding and text (11 / 12 / 12 px).',
   Chip: 'Height 22 / 26 / 30 px and text 12 / 13 / 14 px. Inside a Combobox or Tags Input it takes their size.',
   Tabs: 'Underlined tab 36 / 44 / 52 px; pill 30 / 34 / 40 px.',
-  'Toggle Group': 'Button height 28 / 32 / 40 px, padding and text (12.5 / 13.5 / 13.5 px).',
+  'Toggle Group': 'Button height 28 / 34 / 40 px, padding and text (12.5 / 13.5 / 13.5 px).',
   'Pagination, Progress':
-    'Pagination: button 32 / 40 / 48 px and icon 16 / 18 / 20 px (in the Data Table footer, `sm`). Progress: 4 / 8 / 12 px bar and 44 / 76 / 96 px circle.',
+    'Pagination: button 24 / 34 / 40 px and icon 16 / 18 / 20 px (in the Data Table footer, `sm`). Progress: 4 / 8 / 12 px bar and 44 / 76 / 96 px circle.',
   Toast:
     'Width 288 / 340 / 400 px and minimum height. `provideMimiToast({ size })` for all, `size` per toast.',
   Dialog: 'Width 360 / 420 / 560 px (`size` in `service.open` and in `mimi-dialog`).',
   Confirm:
     'The Dialog widths, with `sm` by default (`size` in the options). `--mimi-confirm-width` wins if you define it.',
   Card: 'Padding of the parts 16 / 24 / 32 px and gap between them 12 / 16 / 20 px; the controls inside take the same size.',
-  'Input OTP': 'Box 40×46 / 46×54 / 52×62 px, text 18 / 22 / 26 px and gap 6 / 8 / 10 px.',
+  'Input OTP': 'Box 40×46 / 44×48 / 52×62 px, text 18 / 18 / 26 px and gap 6 / 8 / 10 px.',
   'File Upload':
     'Zone: minimum height 136 / 176 / 216 px, padding 12 / 16 / 24 px, icon 36 / 44 / 52 px and texts (title 13 / 14 / 15 px, help 12 / 12.5 / 13.5 px). The file list does not change.',
-  Slider: 'Track 4 / 6 / 8 px and thumb 16 / 20 / 24 px.',
+  Slider: 'Track 4 / 8 / 8 px and thumb 16 / 24 / 24 px.',
   Rating: 'Star 16 / 20 / 24 px.',
   Toolbar: 'Button 32 / 40 / 48 px and icon 16 / 18 / 20 px.',
   'Calendar, Date Picker, Date Range':
     'Day cell 32 / 36 / 40 px and navigation buttons 28 / 30 / 34 px.',
-  'Dropdown Menu, Context Menu': 'Item height 28 / 32 / 36 px and text 13 / 14 / 15 px.',
+  'Dropdown Menu, Context Menu': 'Item height 34 / 40 / 46 px and text 13 / 14 / 15 px.',
   Command: 'Search box 44 / 52 / 60 px, item 34 / 40 / 46 px and text 14 / 15 / 16 px.',
   Tree: 'Row 28 / 32 / 36 px and text 12.5 / 13.5 / 14.5 px.',
   'Sortable List': 'Minimum item height 44 / 56 / 68 px and spacing 6 / 8 / 10 px.',
@@ -56,7 +56,7 @@ const COMPONENT_CHANGES_EN: Readonly<Record<string, string>> = {
     'Circle 28 / 32 / 40 px, number 12 / 13 / 15 px, title 12.5 / 13 / 15 px and text below 11 / 11.5 / 13 px.',
   Empty:
     'Padding 24 / 32 / 48 px, icon circle 36 / 44 / 52 px, title 15 / 16 / 18 px and text 13 / 14 / 15 px.',
-  'Radio Group': 'Circle 14 / 16 / 20 px (the Checkbox one) and text 13 / 14 / 15 px.',
+  'Radio Group': 'Circle 18 / 22 / 26 px (the Checkbox one) and text 13 / 14 / 15 px.',
 };
 
 /** Tamaños en inglés (1.0-22): solo los textos, con la forma de `sizes.es.ts`. */
@@ -91,7 +91,7 @@ export const SIZES_EN: Translation<typeof SIZES_ES> = {
       title: 'The scale',
       blocks: [
         {
-          text: 'They are the `--mimi-size-*` variables in `theme-base.css`, declared per `[data-size]`. Each component derives its own from them.',
+          text: 'They are the `--mimi-size-*` variables in `theme-base.css`, declared per `[data-size]`. Each component derives its own from them. These are the measurements of the Mimi theme; the Simple theme keeps those of 0.9.',
         },
         {
           table: {

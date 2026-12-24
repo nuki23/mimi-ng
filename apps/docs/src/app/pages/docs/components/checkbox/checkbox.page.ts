@@ -32,7 +32,7 @@ const INPUTS: ApiRow[] = [
     name: 'size',
     type: "'sm' | 'md' | 'lg'",
     default: "'md' (o el del contenedor con mimiSize)",
-    description: 'Casilla de 14, 16 o 20 px, con el texto al tamaño de la escala.',
+    description: 'Casilla de 18, 22 o 26 px, con el texto al tamaño de la escala.',
   },
   {
     name: 'disabled',

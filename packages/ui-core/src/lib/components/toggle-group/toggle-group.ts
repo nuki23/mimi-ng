@@ -23,6 +23,8 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import { cva } from 'class-variance-authority';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight, lightStyles } from '@/components/ui/utils/light';
+import { pillStyles } from '@/components/ui/utils/pill';
 import { MimiSized } from '@/components/ui/utils/size';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 
@@ -43,10 +45,17 @@ export type MimiToggleGroupVariant = 'default' | 'solid';
 
 const groupVariants = cva(
   [
-    'relative isolate items-stretch align-middle font-sans',
+    // `mimi-shape`: el radio de las piezas sale del alto del tamaño; el de la caja, 4 px más.
+    'relative isolate mimi-shape items-stretch align-middle font-sans',
     'gap-[var(--mimi-toggle-group-gap,2px)] p-[var(--mimi-toggle-group-padding,3px)]',
-    'rounded-[calc(var(--mimi-toggle-group-radius,var(--mimi-radius))_+_var(--mimi-toggle-group-padding,3px))]',
-    'bg-[color:var(--mimi-toggle-group-bg,var(--mimi-muted))] mimi-transition',
+    'rounded-[calc(var(--mimi-toggle-group-radius,var(--mimi-group-piece-radius,var(--mimi-radius)))_+_var(--mimi-toggle-group-padding,3px))]',
+    'bg-[color:var(--mimi-toggle-group-bg,var(--mimi-soft-bg,var(--mimi-muted)))] mimi-transition',
+    'border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] shadow-[shadow:var(--mimi-top-light,0_0_transparent)]',
+    lightStyles,
+    // Recorta lo que la píldora se pasa al llegar, menos con el dedo (el área táctil sobresale). El
+    // margen de 1px deja ver el borde de luz. «Simple» no recorta: la píldora no se pasa, y su sombra
+    // sale de la caja.
+    '[overflow-clip-margin:1px] pointer-fine:[overflow:var(--mimi-group-overflow,visible)]',
     // Deshabilitado: el grupo entero (el diseño no tiene ítems deshabilitados de a uno).
     'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
     // Error del formulario: un filo de 1px como el borde de Input (el grupo
@@ -71,16 +80,19 @@ const groupVariants = cva(
  * geometría del indicador va en `style`: el mismo aspecto con menos CSS global (spec 10).
  */
 
-/** Fondo y sombra del elegido: el indicador (simple) o cada botón (múltiple). */
+/**
+ * Fondo y sombra del elegido: el indicador (simple) o cada botón (múltiple). En alto contraste el
+ * navegador quita los dos: un borde.
+ */
 const SELECTED_SURFACE: Record<MimiToggleGroupVariant, string> = {
   default:
-    'bg-[color:var(--mimi-toggle-group-indicator,var(--mimi-card))] shadow-[shadow:var(--mimi-toggle-group-indicator-shadow,var(--mimi-shadow-neutral))]',
-  solid: 'bg-primary shadow-primary',
+    'forced-colors:border-[length:var(--mimi-border-width,1px)] forced-colors:border-[color:Highlight] bg-[color:var(--mimi-toggle-group-indicator,var(--mimi-selected-bg,var(--mimi-card)))] shadow-[shadow:var(--mimi-toggle-group-indicator-shadow,var(--mimi-selected-shadow,var(--mimi-shadow-neutral)))]',
+  solid:
+    'forced-colors:border-[length:var(--mimi-border-width,1px)] forced-colors:border-[color:Highlight] bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary))]',
 };
 
 /** El indicador de la selección simple (su posición y su ancho van en `style`). */
-const INDICATOR_CLASSES =
-  'pointer-events-none absolute -z-1 rounded-[var(--mimi-toggle-group-radius,var(--mimi-radius))] transition-[translate,background-color] duration-[450ms] motion-reduce:transition-none';
+const INDICATOR_CLASSES = `${pillStyles} -z-1 rounded-[var(--mimi-toggle-group-radius,var(--mimi-group-piece-radius,var(--mimi-radius)))] [--mimi-pill-ease:var(--mimi-toggle-group-spring)]`;
 
 /**
  * Posición del indicador: a un relleno del borde; ancho de una columna, (100% − 2 × relleno −
@@ -93,19 +105,18 @@ const INDICATOR_STYLE = {
   bottom: PAD,
   start: PAD,
   width: `calc((100% - 2 * ${PAD} - (var(--mimi-toggle-group-count) - 1) * ${GAP}) / var(--mimi-toggle-group-count))`,
-  easing: 'var(--mimi-toggle-group-spring, cubic-bezier(.3, 1.35, .5, 1))',
 } as const;
 
 const ITEM_CLASSES = cn(
   'relative mimi-touch inline-flex min-w-[var(--mimi-toggle-group-icon-width,44px)] cursor-pointer items-center justify-center gap-1.5 border-0 bg-transparent whitespace-nowrap',
   'h-[var(--mimi-toggle-group-h,var(--mimi-toggle-group-item-height,32px))] px-[var(--mimi-toggle-group-px,var(--mimi-toggle-group-item-px,12px))]',
-  'rounded-[var(--mimi-toggle-group-radius,var(--mimi-radius))]',
-  'text-[length:var(--mimi-toggle-group-font-size,var(--mimi-toggle-group-text,0.84375rem))] font-medium text-[color:var(--mimi-toggle-group-fg,var(--mimi-muted-foreground))]',
+  'rounded-[var(--mimi-toggle-group-radius,var(--mimi-group-piece-radius,var(--mimi-radius)))]',
+  'text-[length:var(--mimi-toggle-group-font-size,var(--mimi-toggle-group-text,0.84375rem))] font-[weight:var(--mimi-group-font-weight,500)] text-[color:var(--mimi-toggle-group-fg,var(--mimi-muted-foreground))]',
   '[&_svg]:size-4 [&_svg]:shrink-0',
   // Hover y clic, no en solo lectura (el grupo lleva data-readonly).
-  'mimi-transition enabled:not-in-data-readonly:hover:text-[color:var(--mimi-toggle-group-active-fg,var(--mimi-foreground))]',
+  'mimi-transition enabled:not-in-data-readonly:data-[state=off]:hover:text-[color:var(--mimi-toggle-group-active-fg,var(--mimi-foreground))]',
   // La opción no elegida, además, un fondo suave (13/11/2026); la elegida ya tiene el indicador.
-  'enabled:not-in-data-readonly:data-[state=off]:hover:bg-[color:color-mix(in_oklab,var(--mimi-foreground)_6%,transparent)]',
+  'enabled:not-in-data-readonly:data-[state=off]:hover:bg-[color:var(--mimi-group-hover,color-mix(in_oklab,var(--mimi-foreground)_6%,transparent))]',
   // Clic: se hunde poco y le crece el halo, como Button (utils/field-styles, profundidad B).
   'enabled:not-in-data-readonly:active:scale-(--mimi-press-scale-sm) enabled:not-in-data-readonly:active:ring-[length:var(--mimi-focus-ring-width,3px)] enabled:not-in-data-readonly:active:ring-ring-soft',
   'disabled:cursor-not-allowed in-data-readonly:cursor-default',
@@ -114,8 +125,11 @@ const ITEM_CLASSES = cn(
 
 /** Elegido: más peso y el color activo; en `solid`, el texto sobre primary. */
 const ON_TEXT: Record<MimiToggleGroupVariant, string> = {
-  default: 'font-semibold text-[color:var(--mimi-toggle-group-active-fg,var(--mimi-foreground))]',
-  solid: 'font-semibold text-primary-foreground enabled:hover:text-primary-foreground',
+  default:
+    'font-semibold text-[color:var(--mimi-toggle-group-active-fg,var(--mimi-selected-fg,var(--mimi-foreground)))]',
+  // El foco va por dentro: del color del texto, o no se vería sobre el relleno.
+  solid:
+    'font-semibold text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] focus-visible:outline-[color:var(--mimi-button-focus-solid,var(--mimi-ring))]',
 };
 
 /**
@@ -195,7 +209,7 @@ export class MimiToggleGroupItem implements FocusableOption {
  */
 @Component({
   selector: 'mimi-toggle-group',
-  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
+  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }, MimiLight],
   template: `
     @if (!multiple()) {
       <span
@@ -206,7 +220,6 @@ export class MimiToggleGroupItem implements FocusableOption {
         [style.bottom]="indicatorStyle.bottom"
         [style.inset-inline-start]="indicatorStyle.start"
         [style.width]="indicatorStyle.width"
-        [style.transition-timing-function]="indicatorStyle.easing"
         [style.translate]="indicatorTranslate()"
         [attr.data-variant]="variant()"
         [hidden]="paintedIndex() < 0"

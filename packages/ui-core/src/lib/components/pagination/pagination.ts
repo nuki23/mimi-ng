@@ -17,6 +17,7 @@ import { cva } from 'class-variance-authority';
 import { MimiButton } from '@/components/ui/button';
 import { MimiInput } from '@/components/ui/input';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight, lightStyles } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import { MimiPaginationPageSize } from './pagination-page-size';
 import { MIMI_PAGINATION_TEXT } from './pagination-texts';
@@ -39,8 +40,9 @@ export interface MimiPaginationEvent {
 
 const paginationVariants = cva(
   [
-    'inline-flex max-w-full items-center rounded-full border-[length:var(--mimi-border-width,1px)] font-sans text-foreground',
-    'border-[color:var(--mimi-pagination-border,var(--mimi-glass-border))] bg-[color:var(--mimi-pagination-bg,var(--mimi-glass))]',
+    lightStyles,
+    // Un grupo, como Tabs: el radio de fuera es el de las piezas más la separación.
+    'mimi-shape inline-flex max-w-full items-center rounded-[calc(var(--mimi-group-piece-radius,9999px)_+_4px)] border-[length:var(--mimi-border-width,1px)] font-sans text-foreground',
     'backdrop-blur-[var(--mimi-pagination-blur,var(--mimi-glass-blur))] backdrop-saturate-[1.4]',
   ],
   {
@@ -52,8 +54,11 @@ const paginationVariants = cva(
       },
       // La flotante solo cambia la sombra; la posición se da con `class`.
       variant: {
-        inline: 'shadow-neutral',
-        floating: 'shadow-[shadow:var(--mimi-pagination-shadow,var(--mimi-shadow-popover))]',
+        inline:
+          'border-[color:var(--mimi-pagination-border,var(--mimi-rim,var(--mimi-glass-border)))] bg-[color:var(--mimi-pagination-bg,var(--mimi-soft-bg,var(--mimi-glass)))] shadow-[shadow:var(--mimi-top-light,var(--mimi-shadow-neutral))]',
+        // Vidrio: flota sobre el contenido.
+        floating:
+          'border-[color:var(--mimi-pagination-border,var(--mimi-glass-border))] bg-[color:var(--mimi-pagination-bg,var(--mimi-glass))] shadow-[shadow:var(--mimi-pagination-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
       },
     },
     defaultVariants: { size: 'md', variant: 'inline' },
@@ -62,12 +67,14 @@ const paginationVariants = cva(
 
 // La escala vive en el tema (`[data-size]` en el anfitrión): alto del botón e ícono (16/18/20 px).
 const ARROW_CLASSES =
-  'relative mimi-touch size-[var(--mimi-pagination-item-size,var(--mimi-size-height,2rem))] rounded-full [&_svg]:size-[calc(var(--mimi-size-icon,0.875rem)_+_0.125rem)]';
+  'relative mimi-touch size-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] rounded-[var(--mimi-group-piece-radius,9999px)] [&_svg]:size-[calc(var(--mimi-size-icon,0.875rem)_+_0.125rem)]';
 // 0,9 (la escala pequeña del tema); deshabilitado, sin escala (también con Espacio).
 const ARROW_PRESS = 'active:scale-(--mimi-press-scale-sm) aria-disabled:active:scale-100';
 
 const INPUT_CLASSES = cn(
-  'rounded-full px-1 text-center font-semibold tabular-nums read-only:cursor-default',
+  // La página actual es la pieza elegida del grupo: fondo suave y texto en su color.
+  'h-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] rounded-[var(--mimi-group-piece-radius,9999px)] [--mimi-input-bg:var(--mimi-selected-bg)]',
+  'px-1 text-center font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] tabular-nums read-only:cursor-default',
   'hover:not-aria-invalid:border-input-hover',
   'aria-invalid:border-[color:var(--mimi-pagination-error,var(--mimi-destructive))] aria-invalid:focus-visible:border-[color:var(--mimi-pagination-error,var(--mimi-destructive))]',
   'aria-invalid:ring-[length:var(--mimi-focus-ring-width,3px)] aria-invalid:ring-destructive-ring',
@@ -218,7 +225,7 @@ let warnedSize = false;
     }
   `,
   // El tamaño con `MimiSized`, como el resto (hereda el de un `[mimiSize]` de arriba).
-  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
+  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }, MimiLight],
   host: {
     role: 'navigation',
     '[attr.aria-label]': 'ariaLabel() || text.label',
@@ -242,9 +249,9 @@ export class MimiPagination {
   /** Tamaños para elegir. Vacío (por defecto), sin selector. */
   readonly pageSizeOptions = input<readonly number[]>([]);
   /**
-   * Tamaño (`size`, de `MimiSized`), con la escala del tema: `sm`, botones de 32px y 40px de alto
-   * en total; `md` (por defecto, o el de un `[mimiSize]` de arriba), 40 y 50px; `lg`, 48 y 60px
-   * (el total suma el relleno y el borde de la píldora). Hasta la 0.8.0, `sm` por defecto.
+   * Tamaño (`size`, de `MimiSized`), con la escala del tema: `sm`, botones de 24px y 32px de alto
+   * en total; `md` (por defecto, o el de un `[mimiSize]` de arriba), 34 y 44px; `lg`, 40 y 52px
+   * (el total suma el relleno y el borde de la píldora). Con «Simple», 32, 40 y 48px. Hasta la 0.8.0, `sm` por defecto.
    */
   private readonly sized = inject(MimiSized);
   /** El tamaño de verdad: el propio, el del contenedor `mimiSize` o `md`. */
@@ -324,8 +331,8 @@ export class MimiPagination {
   protected readonly errorClasses = ERROR_CLASSES;
   protected readonly placeholderClasses = computed(() =>
     cn(
-      'inline-flex items-center gap-1 rounded-full pr-2 pl-2.5 font-semibold whitespace-nowrap tabular-nums',
-      'h-[var(--mimi-pagination-item-size,var(--mimi-size-height,2rem))] text-[length:var(--mimi-size-text,0.8125rem)]',
+      'inline-flex items-center gap-1 rounded-[var(--mimi-group-piece-radius,9999px)] pr-2 pl-2.5 font-semibold whitespace-nowrap tabular-nums',
+      'h-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] text-[length:var(--mimi-size-text,0.8125rem)]',
     ),
   );
 

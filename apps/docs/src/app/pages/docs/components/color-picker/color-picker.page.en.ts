@@ -26,7 +26,7 @@ export const COLOR_PICKER_PAGE_EN: Translation<typeof COLOR_PICKER_PAGE> = {
       {
         title: 'Sizes',
         sentence:
-          'With `size` on the trigger: a height of 32, 40 or 48 px, like Input and Button; the panel picker takes the same size.',
+          'With `size` on the trigger: a height of 34, 44 or 50 px, like Input and Button; the panel picker takes the same size.',
       },
     ],
     states: [

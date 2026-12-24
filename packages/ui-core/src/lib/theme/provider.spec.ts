@@ -8,12 +8,25 @@ import {
   provideMimiTheme,
 } from './provider';
 import { MIMI_THEME_NEUTRAL } from './neutral';
+import { MIMI_THEME_SIMPLE } from './simple';
 import type { MimiCardTokens, MimiThemePreset } from './types';
 
 // Política de rupturas (16/11/2026): los tokens de relleno por pieza de Card (sin efecto desde la
 // R.19) se quitaron en la 0.7.0, sin obsoleto de transición. Si vuelven, esto no compila.
 // @ts-expect-error `paddingHeader` se quitó en la 0.7.0.
 export const OLD_CARD_TOKENS: MimiCardTokens = { paddingHeader: '1rem' };
+
+/** Lo que se añade cuando un preset cambia el color de un tono y no el de su botón sólido. */
+const FOLLOW = (tone: string) =>
+  `  --mimi-${tone}-solid: var(--mimi-${tone});\n` +
+  `  --mimi-${tone}-solid-foreground: var(--mimi-${tone}-foreground);\n`;
+
+const themeNode = (
+  globalThis as unknown as { process: { cwd(): string; getBuiltinModule(id: string): unknown } }
+).process;
+const themeBaseCss = (
+  themeNode.getBuiltinModule('node:fs') as { readFileSync(p: string, e: 'utf8'): string }
+).readFileSync(`${themeNode.cwd()}/packages/ui-core/src/lib/theme/theme-base.css`, 'utf8');
 
 describe('mimiThemeToCss', () => {
   it('devuelve cadena vacía con un preset vacío', () => {
@@ -30,8 +43,110 @@ describe('mimiThemeToCss', () => {
       ':root:not(.dark) {\n' +
         '  --mimi-primary: oklch(0.5 0.2 290);\n' +
         '  --mimi-primary-foreground: white;\n' +
+        FOLLOW('primary') +
         '}\n',
     );
+  });
+
+  it('un preset que cambia el color de un tono cambia también su botón sólido (0.10.0)', () => {
+    const css = mimiThemeToCss({ darkColors: { warning: 'gold' } });
+    expect(css).toBe(`.dark {\n  --mimi-warning: gold;\n${FOLLOW('warning')}}\n`);
+    // Con su propio color de botón, manda ese.
+    expect(mimiThemeToCss({ colors: { warning: 'gold', warningSolid: 'brown' } })).toBe(
+      ':root:not(.dark) {\n  --mimi-warning: gold;\n  --mimi-warning-solid: brown;\n}\n',
+    );
+  });
+
+  it('variables sueltas: a :root y a .dark, y las propiedades del preset les ganan', () => {
+    const css = mimiThemeToCss({
+      variables: { '--mimi-rim': 'initial', '--mimi-radius': '1px' },
+      darkVariables: { '--mimi-rim': 'red' },
+      radius: '2px',
+    });
+    expect(css).toBe(
+      ':root {\n  --mimi-rim: initial;\n  --mimi-radius: 1px;\n  --mimi-radius: 2px;\n}\n' +
+        '.dark {\n  --mimi-rim: red;\n}\n',
+    );
+  });
+
+  it('effects: luz, píldora, hundido y movimiento, apagados o con su valor', () => {
+    const REDUCED = '@media (prefers-reduced-motion: reduce) {\n  :root {\n';
+    expect(
+      mimiThemeToCss({
+        effects: { glow: false, highlightSlide: false, press: false, motion: false },
+      }),
+    ).toBe(
+      ':root {\n  --mimi-glow-strength: 0;\n  --mimi-highlight-motion: 0s;\n' +
+        '  --mimi-press-scale: 1;\n  --mimi-motion-scale: 0;\n}\n' +
+        `${REDUCED}    --mimi-press-scale: 1;\n    --mimi-press-scale-sm: 1;\n    --mimi-lift: 0;\n` +
+        '    --mimi-glow-strength: 0;\n    --mimi-highlight-motion: 0s;\n' +
+        '    --mimi-motion-scale: 0;\n  }\n}\n',
+    );
+    const on = mimiThemeToCss({
+      effects: { glow: 0.5, highlightSlide: '0.2s', press: 0.95, motion: true },
+    });
+    for (const line of [
+      '  --mimi-glow-strength: 0.5;',
+      '  --mimi-highlight-motion: 0.2s;',
+      '  --mimi-press-scale: 0.95;',
+      '  --mimi-motion-scale: 1;',
+    ]) {
+      expect(on).toContain(line);
+    }
+    // «Reducir movimiento» gana siempre: su bloque va al final.
+    expect(on.trimEnd().endsWith('    --mimi-motion-scale: 0;\n  }\n}')).toBe(true);
+    expect(mimiThemeToCss({ effects: { glow: 0.5 } })).not.toContain('--mimi-press-scale');
+  });
+
+  it('Simple: sin luz ni deslizamiento, y con los radios y los altos de la 0.9.8', () => {
+    const css = mimiThemeToCss(MIMI_THEME_SIMPLE);
+    for (const line of [
+      '--mimi-glow-strength: 0;',
+      '--mimi-highlight-motion: 0s;',
+      '--mimi-radius: 0.75rem;',
+      '--mimi-control-height: var(--mimi-control-height-touch, 2.5rem);',
+      '--mimi-control-height-sm: 2rem;',
+      '--mimi-control-height-lg: 3rem;',
+      '--mimi-focus-offset: 2px;',
+      '--mimi-input: oklch(0.65 0.014 292);',
+    ]) {
+      expect(css).toContain(line);
+    }
+    // Todo lo que apaga existe en el tema base (si se renombra una variable, falla aquí).
+    for (const name of [
+      ...Object.keys(MIMI_THEME_SIMPLE.variables ?? {}),
+      ...Object.keys(MIMI_THEME_SIMPLE.darkVariables ?? {}),
+    ]) {
+      // Las de la píldora son del componente: el tema Mimi no las define (`pill-dark.spec.ts`).
+      if (/^--mimi-(tabs-pill|toggle-group-indicator)/.test(name)) continue;
+      expect(themeBaseCss, name).toContain(`${name}:`);
+    }
+  });
+
+  it('Simple: partir de él con otros grupos no trae de vuelta el estilo Mimi', () => {
+    const css = mimiThemeToCss({
+      ...MIMI_THEME_SIMPLE,
+      colors: { primary: 'red' },
+      controls: { height: '2.25rem' },
+      effects: { overlayBlur: '4px' },
+    });
+    for (const line of [
+      '--mimi-input: oklch(0.65 0.014 292);',
+      '--mimi-control-height-sm: 2rem;',
+      '--mimi-control-height-lg: 3rem;',
+      '--mimi-focus-offset: 2px;',
+      '--mimi-glow-strength: 0;',
+      '--mimi-highlight-motion: 0s;',
+    ]) {
+      expect(css).toContain(line);
+    }
+    // Lo que pone el preset va después: gana.
+    expect(css.indexOf('--mimi-control-height: 2.25rem;')).toBeGreaterThan(
+      css.indexOf('--mimi-control-height: var(--mimi-control-height-touch, 2.5rem);'),
+    );
+    // El borde de los campos en oscuro es el del tema base, que no cambió.
+    const dark = /\.dark \{[\s\S]*?--mimi-input: ([^;]+);/;
+    expect(dark.exec(css)?.[1]).toBe(dark.exec(themeBaseCss)?.[1]);
   });
 
   it('pone darkColors en .dark, después del modo claro', () => {
@@ -40,9 +155,9 @@ describe('mimiThemeToCss', () => {
       darkColors: { primary: 'pink' },
     });
     expect(css).toContain(
-      ':root:not(.dark) {\n  --mimi-primary: red;\n  --mimi-input-background: white;\n}',
+      `:root:not(.dark) {\n  --mimi-primary: red;\n  --mimi-input-background: white;\n${FOLLOW('primary')}}`,
     );
-    expect(css).toContain('.dark {\n  --mimi-primary: pink;\n}');
+    expect(css).toContain(`.dark {\n  --mimi-primary: pink;\n${FOLLOW('primary')}}`);
     expect(css.indexOf(':root:not(.dark)')).toBeLessThan(css.indexOf('.dark {'));
   });
 
@@ -144,7 +259,7 @@ describe('mimiThemeToCss', () => {
       expect(css).toContain(line);
     }
     expect(css).toContain(
-      '.dark {\n  --mimi-success: lime;\n  --mimi-soft-mix: 20%;\n  --mimi-tooltip: white;\n}',
+      `.dark {\n  --mimi-success: lime;\n  --mimi-soft-mix: 20%;\n  --mimi-tooltip: white;\n${FOLLOW('success')}}`,
     );
   });
 

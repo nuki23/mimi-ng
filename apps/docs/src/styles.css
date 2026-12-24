@@ -32,7 +32,12 @@
 /* La app de ejemplo de la portada (1.0-16): también en components.css, que llega después del
    título; usa Calendar, Table, Pagination y otros que no están en esta hoja. */
 @source not './app/pages/home/live';
-@source not '../../../packages/ui-core/src/lib/components/{accordion,button-group,calendar,chip,color-picker,combobox,command,context-menu,data-table,date-picker,date-range,empty,file-upload,image-preview,input-mask,input-otp,loading,number-input,pagination,password,progress,radio-group,rating,scroll-area,separator,sidebar,skeleton,slider,sortable-list,stepper,table,tags-input,textarea,time-picker,timeline,toolbar,tooltip,tree}';
+/* Desde la 0.10.0, también fuera: Avatar, Checkbox, Confirm, Dialog, Popover y Switch (solo los usan
+   páginas de /docs que piden components.css) y las páginas «Estados» y «Tema». */
+@source not './app/pages/docs/states';
+@source not './app/pages/docs/theme';
+@source not '../../../packages/ui-core/src/lib/components/{avatar,checkbox,confirm,dialog,popover,switch}';
+@source not '../../../packages/ui-core/src/lib/components/{accordion,button-group,calendar,chip,color-picker,combobox,command,context-menu,data-table,date-picker,date-range,empty,file-upload,image-preview,input-group,input-mask,input-otp,loading,number-input,pagination,password,progress,radio-group,rating,scroll-area,separator,sidebar,skeleton,slider,sortable-list,stepper,table,tags-input,textarea,time-picker,timeline,toolbar,tooltip,tree}';
 
 /* Shiki en modo dual: los colores del código vienen de los temas github-light / github-dark
    (variables --shiki-*); el fondo es bg-muted. Cambiar a .dark no vuelve a resaltar. */

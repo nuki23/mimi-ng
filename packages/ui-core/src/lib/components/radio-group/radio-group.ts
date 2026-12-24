@@ -88,9 +88,10 @@ const CIRCLE =
 const CIRCLE_OFF =
   'border-[color:var(--mimi-radio-group-border,var(--mimi-input))] bg-input-background';
 const CIRCLE_ON =
-  'border-[color:var(--mimi-radio-group-checked,var(--mimi-primary))] bg-[color:var(--mimi-radio-group-checked,var(--mimi-primary))] shadow-primary';
+  'border-[color:color-mix(in_srgb,var(--mimi-radio-group-checked,var(--mimi-primary))_var(--mimi-choice-edge,100%),transparent)] bg-[color:color-mix(in_srgb,var(--mimi-radio-group-checked,var(--mimi-primary))_var(--mimi-choice-tint,100%),var(--mimi-card))] shadow-[shadow:var(--mimi-choice-on-shadow,var(--mimi-shadow-primary))]';
+/** El borde de hover de los campos y un halo suave alrededor (0.10.0). */
 const CIRCLE_HOVER =
-  'group-hover/radio:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]';
+  'group-hover/radio:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))] group-hover/radio:[--tw-inset-shadow:var(--mimi-choice-halo,0_0_transparent)]';
 const CIRCLE_INVALID = 'border-[color:var(--mimi-input-error,var(--mimi-destructive))]';
 /** Presionar la opción hunde el círculo y le crece el halo, como la casilla de Checkbox. */
 const CIRCLE_PRESS =
@@ -100,7 +101,7 @@ const CIRCLE_PRESS =
  * transparente solo se ve en alto contraste, donde el navegador quita el fondo.
  */
 const DOT =
-  'size-[40%] rounded-full border-[length:var(--mimi-border-width,1px)] border-transparent bg-[color:var(--mimi-radio-group-dot,var(--mimi-primary-foreground))] mimi-transition';
+  'size-[var(--mimi-choice-dot-size,40%)] rounded-full border-[length:var(--mimi-border-width,1px)] border-transparent bg-[color:var(--mimi-radio-group-dot,color-mix(in_srgb,var(--mimi-radio-group-checked,var(--mimi-primary))_var(--mimi-choice-dot-mix,0%),var(--mimi-primary-foreground)))] mimi-transition';
 const CIRCLE_FOCUS =
   'group-focus-visible/radio:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] group-focus-visible/radio:outline-offset-2 group-focus-visible/radio:outline-ring';
 

@@ -16,6 +16,7 @@ import { MimiChip } from '@/components/ui/chip';
 import { injectMimiChipAnnouncer } from '@/components/ui/chip/chip';
 import { cn } from '@/components/ui/utils/cn';
 import { fieldBoxStyles } from '@/components/ui/utils/field-styles';
+import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_FIELD_CONTROL,
@@ -33,7 +34,7 @@ import { MIMI_TAGS_INPUT_TEXT } from './tags-input-texts';
 
 const BOX_CLASSES = cn(
   'relative flex w-full min-w-0 cursor-text flex-wrap items-center font-sans text-foreground mimi-transition',
-  'min-h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))]',
+  'min-h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   'gap-[var(--mimi-tags-input-gap,6px)] p-[var(--mimi-tags-input-padding,5px_10px_5px_6px)]',
   // Los estados de todos los campos (utils/field-styles); el límite lleno, encima.
   fieldBoxStyles,
@@ -58,9 +59,10 @@ const trim = (tag: string): string => tag.trim();
 @Component({
   selector: 'mimi-tags-input',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
-  imports: [MimiChip],
+  imports: [MimiChip, MimiLight],
   template: `
     <div
+      mimiLight
       data-slot="box"
       [class]="boxClasses()"
       [attr.data-invalid]="invalidShown() ? '' : null"

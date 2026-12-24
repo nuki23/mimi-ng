@@ -1,5 +1,6 @@
 import { Directive, booleanAttribute, computed, input } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight, lightStyles } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 
 /*
@@ -41,7 +42,7 @@ const SURFACE = {
 const INTERACTIVE = cn(
   'cursor-pointer text-start no-underline mimi-transition',
   'hover:border-[color:var(--mimi-card-border-hover,var(--mimi-input-hover))] hover:shadow-[shadow:var(--mimi-card-shadow-hover,var(--mimi-shadow-neutral-hover))]',
-  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring',
+  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
   'active:scale-(--mimi-press-scale-sm)',
   'disabled:cursor-not-allowed disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:pointer-events-none aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
 );
@@ -53,7 +54,7 @@ const INTERACTIVE = cn(
  */
 @Directive({
   selector: '[mimiCard]',
-  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
+  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }, MimiLight],
   host: {
     '[class]': 'classes()',
     '[attr.data-variant]': 'variant()',
@@ -69,6 +70,8 @@ export class MimiCard {
     cn(
       'bg-[color:var(--mimi-card-bg,var(--mimi-card))] text-[color:var(--mimi-card-fg,var(--mimi-card-foreground))]',
       'rounded-[var(--mimi-card-radius,var(--mimi-radius-card))]',
+      // La luz del puntero; `ghost` no tiene caja que iluminar.
+      this.variant() !== 'ghost' && lightStyles,
       SURFACE[this.variant()],
       this.interactive() && INTERACTIVE,
       this.userClass(),

@@ -257,7 +257,7 @@ describe('MimiCombobox', { timeout: 20_000 }, () => {
     expect(panel()).toBeNull();
     for (const cls of [
       'h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))]',
-      'rounded-[var(--mimi-combobox-radius,var(--mimi-radius,0.75rem))]',
+      'rounded-[var(--mimi-combobox-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
       // Los estados de todos los campos (utils/field-styles).
       'border-[color:var(--mimi-input-border,var(--mimi-input))]',
       'bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]',
@@ -286,9 +286,11 @@ describe('MimiCombobox', { timeout: 20_000 }, () => {
     expect(options().length).toBe(6);
     expect(option('Lima').getAttribute('aria-disabled')).toBe('true');
     expect(option('Bogotá').textContent).toContain('Colombia');
-    expect(option('Bogotá').classList).toContain('min-h-[var(--mimi-combobox-option-height,34px)]');
+    expect(option('Bogotá').classList).toContain(
+      'min-h-[var(--mimi-combobox-option-height,var(--mimi-list-item-height,34px))]',
+    );
     expect(panel()!.classList).toContain(
-      'shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-shadow-popover))]',
+      'shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
     );
     expect(listbox().classList).toContain('max-h-[var(--mimi-combobox-menu-max-height,228px)]');
   });
@@ -587,7 +589,7 @@ describe('MimiCombobox', { timeout: 20_000 }, () => {
       expect(listbox().getAttribute('aria-multiselectable')).toBe('true');
       expect(option('Angular').getAttribute('aria-selected')).toBe('true');
       expect(option('Angular').querySelector('[data-slot="checkbox"]')!.classList).toContain(
-        'bg-primary',
+        'bg-[color:var(--mimi-primary-solid,var(--mimi-primary))]',
       );
       expect(option('React').getAttribute('aria-selected')).toBe('false');
       expect(option('React').querySelector('[data-slot="checkbox"] svg')).toBeNull();

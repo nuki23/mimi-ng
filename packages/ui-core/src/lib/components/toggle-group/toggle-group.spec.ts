@@ -251,7 +251,7 @@ describe('MimiToggleGroup', () => {
   it('el indicador no se anima con movimiento reducido y usa la curva de su token', async () => {
     const { indicator } = await setup();
     expect(indicator().className).toContain('motion-reduce:transition-none');
-    expect(indicator().style.transitionTimingFunction).toContain('--mimi-toggle-group-spring');
+    expect(indicator().className).toContain('[--mimi-pill-ease:var(--mimi-toggle-group-spring)]');
   });
 
   it('el indicador mide una columna y se desplaza un ancho más una separación por ítem', async () => {
@@ -317,10 +317,12 @@ describe('MimiToggleGroup', () => {
     expect(group('single').getAttribute('data-variant')).toBe('solid');
     expect(indicator().getAttribute('data-variant')).toBe('solid');
     expect(item('s').getAttribute('data-variant')).toBe('solid');
-    expect(indicator().className).toContain('bg-primary');
-    expect(indicator().className).toContain('shadow-primary');
-    expect(item('s').className).toContain('text-primary-foreground');
-    expect(item('d').className).not.toContain('text-primary-foreground');
+    expect(indicator().className).toContain('bg-[color:var(--mimi-primary-solid,');
+    expect(indicator().className).toContain('shadow-[shadow:var(--mimi-button-solid-shadow,');
+    expect(item('s').className).toContain('text-[color:var(--mimi-primary-solid-foreground,');
+    expect(item('d').className).not.toContain('--mimi-primary-solid-foreground');
+    // El foco va por dentro: sobre el relleno, del color del texto.
+    expect(item('s').className).toContain('var(--mimi-button-focus-solid,var(--mimi-ring))');
   });
 
   it('class del usuario: gana en el grupo y en el ítem (cn con tipo en los var())', async () => {

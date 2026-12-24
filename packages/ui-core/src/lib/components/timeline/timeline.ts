@@ -67,7 +67,8 @@ const DOT_BASE =
 const STEP = 'size-[var(--mimi-timeline-marker,1.75rem)]';
 const DOT: Record<MimiTimelineStatus | 'event', string> = {
   done: `${STEP} border-[color:var(--mimi-timeline-done,var(--mimi-primary))] bg-[color:var(--mimi-timeline-done,var(--mimi-primary))] text-[color:var(--mimi-timeline-done-foreground,var(--mimi-primary-foreground))]`,
-  current: `${STEP} border-[color:var(--mimi-timeline-done,var(--mimi-primary))] bg-card text-[color:var(--mimi-timeline-done,var(--mimi-primary))] ring-[length:var(--mimi-timeline-halo,4px)] ring-[color:var(--mimi-timeline-halo-color,var(--mimi-ring-soft))]`,
+  // Lo actual, como lo elegido: violeta suave con borde.
+  current: `${STEP} border-[color:var(--mimi-timeline-done,var(--mimi-primary))] bg-[color:var(--mimi-mark-bg,var(--mimi-card))] text-[color:var(--mimi-timeline-done,var(--mimi-selected-fg,var(--mimi-primary)))] ring-[length:var(--mimi-timeline-halo,4px)] ring-[color:var(--mimi-timeline-halo-color,var(--mimi-ring-soft))]`,
   upcoming: `${STEP} border-[color:var(--mimi-timeline-upcoming,var(--mimi-input))] bg-card`,
   // Un evento de actividad sin marca propia: un punto pequeño, centrado en la columna.
   event:

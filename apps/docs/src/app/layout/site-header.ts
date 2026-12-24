@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, DOCUMENT, computed, inject } from '
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { SitePresetService } from '../core/site-preset.service';
 import { SiteSizeService } from '../core/site-size.service';
 import { ThemeService } from '../core/theme.service';
 import { SITE } from '../site';
@@ -27,6 +28,7 @@ import { SITE_SECTIONS, siteSection } from './site-sections';
 })
 export class SiteHeader {
   protected readonly theme = inject(ThemeService);
+  protected readonly preset = inject(SitePresetService);
   protected readonly mobileNav = inject(MobileNavService);
   protected readonly site = SITE;
   protected readonly links = SITE_SECTIONS;

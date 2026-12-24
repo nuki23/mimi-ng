@@ -27,7 +27,7 @@ export const COMBOBOX_PAGE_EN: Translation<typeof COMBOBOX_PAGE> = {
       {
         title: 'Sizes',
         sentence:
-          '`sm`, `md` and `lg` change the field height (32, 40 and 48 px), aligned with Input and Button.',
+          '`sm`, `md` and `lg` change the field height (34, 44 and 50 px), aligned with Input and Button.',
       },
     ],
     states: [

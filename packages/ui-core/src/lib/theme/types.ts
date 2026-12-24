@@ -59,6 +59,35 @@ export interface MimiColorTokens {
   /** Fondo translúcido de las píldoras flotantes (mimi-toolbar, Pagination). */
   glass?: string;
   glassBorder?: string;
+  /**
+   * Fondo de los botones sólidos de cada tono y su texto. Si el preset cambia el color del tono
+   * (`primary`) y no el suyo (`primarySolid`), el botón usa el del tono, como hasta la 0.9.9.
+   */
+  primarySolid?: string;
+  primarySolidForeground?: string;
+  successSolid?: string;
+  successSolidForeground?: string;
+  warningSolid?: string;
+  warningSolidForeground?: string;
+  infoSolid?: string;
+  infoSolidForeground?: string;
+  destructiveSolid?: string;
+  destructiveSolidForeground?: string;
+  /** Borde de botones, grupos y paneles, y con el puntero encima. */
+  rim?: string;
+  rimHover?: string;
+  /** La luz que sigue al puntero: el brillo de dentro y el del borde. */
+  glowColor?: string;
+  glowEdge?: string;
+  /** Lo elegido (pestaña, opción, página…): fondo, texto y borde. */
+  selectedBg?: string;
+  selectedFg?: string;
+  selectedBorder?: string;
+  /** Lo resaltado con el puntero o el teclado. */
+  highlightBg?: string;
+  highlightBorder?: string;
+  /** Banda de un rango o de las filas elegidas. */
+  rangeBg?: string;
 }
 
 /** Sombras (`box-shadow` completo). `shadows` en claro y `darkShadows` en oscuro. */
@@ -131,11 +160,34 @@ export interface MimiSharedTokens extends MimiControlSizeTokens {
   iconSizeSm?: string;
 }
 
+/** Variables CSS de Mimi por su nombre completo. */
+export type MimiThemeVariables = Readonly<Record<`--mimi-${string}`, string | number>>;
+
 /**
- * Efectos que no son movimiento ni controles: desenfoques (y, más adelante, los de Mimi
- * Effects). Iguales en claro y oscuro.
+ * Efectos: la luz, la píldora deslizante, el hundido, el movimiento y los desenfoques. Iguales en
+ * claro y oscuro. «Reducir movimiento» del sistema siempre gana.
  */
 export interface MimiEffectTokens {
+  /**
+   * Fuerza de la luz que sigue al puntero, de 0 a 1 (`--mimi-glow-strength`). `false` (o 0) la
+   * apaga: los componentes ni escuchan el puntero. `true`, 1.
+   */
+  glow?: number | boolean;
+  /**
+   * La píldora de lo elegido o resaltado se desliza (`--mimi-highlight-motion`). `false`: cambia
+   * de sitio sin moverse. Un texto es la duración: `'0.3s'`.
+   */
+  highlightSlide?: boolean | string;
+  /**
+   * Escala al presionar botones (`--mimi-press-scale`: 0.975 se hunde un poco); los campos la
+   * siguen, algo menos. `false` (o 1): no se hunden.
+   */
+  press?: number | false;
+  /**
+   * Escala de las duraciones de los resortes y las entradas (`--mimi-motion-scale`): 1, normal;
+   * 0.5, el doble de rápido; `false` (o 0), sin movimiento.
+   */
+  motion?: number | boolean;
   /** Desenfoque del fondo detrás de Dialog y Sheet. */
   overlayBlur?: string;
   /** Desenfoque de las píldoras translúcidas. */
@@ -374,7 +426,7 @@ export interface MimiPaginationTokens {
  * `-fg`, `-active-fg`, `-indicator`, `-indicator-shadow`).
  */
 export interface MimiToggleGroupTokens {
-  /** Radio de cada ítem y del indicador (el global `radius`); el del grupo es radio + relleno. */
+  /** Radio de cada ítem y del indicador (sale del alto); el del grupo es radio + relleno. */
   radius?: string;
   /** Relleno del grupo (3px). */
   padding?: string;
@@ -411,13 +463,13 @@ export interface MimiProgressTokens {
 export interface MimiNumberInputTokens {
   /** Altura (el alto de control). */
   height?: string;
-  /** Radio de la caja (el global `radius`). */
+  /** Radio de la caja (el alto × 0,38, como Button). */
   radius?: string;
   /** Relleno horizontal de la caja (4px). */
   px?: string;
   /** Tamaño de los botones − y + (30px). */
   buttonSize?: string;
-  /** Radio de los botones (el global `radius-sm`). */
+  /** Radio de los botones (el de la caja − 4px). */
   buttonRadius?: string;
 }
 
@@ -429,7 +481,7 @@ export interface MimiNumberInputTokens {
 export interface MimiPasswordTokens {
   /** Botón de mostrar u ocultar (32px). */
   toggleSize?: string;
-  /** Radio del botón (el global `radius-sm`). */
+  /** Radio del botón (el del campo − 4px). */
   toggleRadius?: string;
   /** Alto de cada barra del medidor (6px). */
   meterHeight?: string;
@@ -880,6 +932,13 @@ export interface MimiLoadingTokens {
 export interface MimiThemePreset {
   /** Solo informativo: no genera CSS. */
   name?: string;
+  /**
+   * Variables sueltas, con su nombre completo (`'--mimi-rim': 'initial'`), para lo que no tiene
+   * propiedad propia. `variables` va a `:root` (antes que el resto del preset, que le gana) y
+   * `darkVariables` a `.dark`. `initial` devuelve al componente su valor de respaldo.
+   */
+  variables?: MimiThemeVariables;
+  darkVariables?: MimiThemeVariables;
   /** --mimi-radius */
   radius?: string;
   radii?: MimiRadiusTokens;

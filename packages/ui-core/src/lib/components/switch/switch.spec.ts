@@ -73,9 +73,9 @@ describe('MimiSwitch', () => {
     for (const cls of [
       'h-[var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))]',
       'w-[var(--mimi-switch-w,var(--mimi-switch-width,2.25rem))]',
-      // 2 px hasta el pulgar: el borde (solo se ve en alto contraste) y el resto, de padding.
+      // 2 px hasta el pulgar: el borde (con «Simple», transparente) y el resto, de padding.
       'border-[length:var(--mimi-border-width,1px)]',
-      'border-transparent',
+      'border-[color:var(--mimi-choice-switch-border,transparent)]',
       'p-[calc(0.125rem_-_var(--mimi-border-width,1px))]',
       'rounded-full',
       'bg-[color:var(--mimi-switch-track-off,var(--mimi-switch-off))]',
@@ -92,14 +92,16 @@ describe('MimiSwitch', () => {
     expect(btn.classList).toContain('aria-invalid:ring-[length:var(--mimi-border-width,1px)]');
     expect(btn.classList).toContain('focus-visible:outline-ring');
     expect(btn.classList).toContain(
-      'data-[state=checked]:bg-[color:var(--mimi-switch-track-on,var(--mimi-primary))]',
+      'data-[state=checked]:bg-[color:color-mix(in_srgb,var(--mimi-switch-track-on,var(--mimi-primary))_var(--mimi-choice-tint,100%),var(--mimi-card))]',
     );
-    expect(btn.classList).toContain('data-[state=checked]:shadow-primary');
+    expect(btn.classList).toContain(
+      'data-[state=checked]:shadow-[shadow:var(--mimi-choice-on-shadow,var(--mimi-shadow-primary))]',
+    );
     const thumb = btn.querySelector('span')!;
     for (const cls of [
       'size-[calc(var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))_-_0.25rem)]',
       'rounded-full',
-      'bg-[color:var(--mimi-switch-thumb,var(--mimi-background))]',
+      'bg-[color:var(--mimi-switch-thumb,var(--mimi-choice-thumb,var(--mimi-background)))]',
       'shadow-thumb',
       'mimi-transition',
     ]) {

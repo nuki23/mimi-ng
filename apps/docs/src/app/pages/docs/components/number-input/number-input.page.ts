@@ -60,7 +60,7 @@ export const NUMBER_INPUT_PAGE: DocPage = {
         id: 'sizes',
         title: 'Tamaños',
         sentence:
-          '`size` cambia el alto de la caja: 32, 40 o 48 px, alineada con Input y Button. El texto sigue en 14 px.',
+          '`size` cambia el texto y el alto de la caja: 34, 44 o 50 px, alineada con Input y Button.',
         component: NumberInputSizesExample,
         source: sizesSource as string,
       },

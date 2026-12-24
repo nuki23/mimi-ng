@@ -27,7 +27,7 @@ export const SLIDER_PAGE_EN: Translation<typeof SLIDER_PAGE> = {
       {
         title: 'Sizes',
         sentence:
-          '`sm`, `md` (default) and `lg`: the track is 4, 6 or 8 px tall and the thumb, 16, 20 or 24 px.',
+          'In `sm`, a 4 px track and a 16 px thumb; in `md` (default) and `lg`, 8 and 24 px.',
       },
     ],
     states: [
@@ -76,7 +76,7 @@ export const SLIDER_PAGE_EN: Translation<typeof SLIDER_PAGE> = {
       { description: 'The bubble: while dragging and on focus, always or never.' },
       {
         default: "'md' (or the container’s, with mimiSize)",
-        description: 'Track of 4, 6 or 8 px and thumb of 16, 20 or 24 px.',
+        description: 'Track of 4 px and thumb of 16 px in `sm`; 8 and 24 px in `md` and `lg`.',
       },
       { description: 'Does not move or take focus. Forms set it automatically.' },
       { description: 'The value shows and the thumb takes focus, but does not move.' },

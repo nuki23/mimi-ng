@@ -82,6 +82,8 @@ import { SHEET_PAGE } from '../pages/docs/components/sheet/sheet.page';
 import { SHEET_PAGE_EN } from '../pages/docs/components/sheet/sheet.page.en';
 import { SKELETON_PAGE } from '../pages/docs/components/skeleton/skeleton.page';
 import { SKELETON_PAGE_EN } from '../pages/docs/components/skeleton/skeleton.page.en';
+import { INPUT_GROUP_PAGE } from '../pages/docs/components/input-group/input-group.page';
+import { INPUT_GROUP_PAGE_EN } from '../pages/docs/components/input-group/input-group.page.en';
 import { BUTTON_GROUP_PAGE } from '../pages/docs/components/button-group/button-group.page';
 import { BUTTON_GROUP_PAGE_EN } from '../pages/docs/components/button-group/button-group.page.en';
 import { RATING_PAGE } from '../pages/docs/components/rating/rating.page';
@@ -221,6 +223,7 @@ export const CONTENT_ES: readonly ContentEntry[] = [
       [DROPDOWN_MENU_PAGE, DROPDOWN_MENU_PAGE_EN],
       [FILE_UPLOAD_PAGE, FILE_UPLOAD_PAGE_EN],
       [FORM_FIELD_PAGE, FORM_FIELD_PAGE_EN],
+      [INPUT_GROUP_PAGE, INPUT_GROUP_PAGE_EN],
       [INPUT_MASK_PAGE, INPUT_MASK_PAGE_EN],
       [INPUT_OTP_PAGE, INPUT_OTP_PAGE_EN],
       [INPUT_PAGE, INPUT_PAGE_EN],

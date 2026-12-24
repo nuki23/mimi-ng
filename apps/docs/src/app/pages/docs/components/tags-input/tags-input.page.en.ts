@@ -24,7 +24,7 @@ export const TAGS_INPUT_PAGE_EN: Translation<typeof TAGS_INPUT_PAGE> = {
       {
         title: 'Sizes',
         sentence:
-          '`sm`, `md` and `lg` change the minimum height of the box (32, 40 and 48 px); the text stays at 14 px.',
+          '`sm`, `md` and `lg` change the minimum height of the box (34, 44 and 50 px) and its text.',
       },
     ],
     states: [

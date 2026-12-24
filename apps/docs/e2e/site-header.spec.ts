@@ -15,7 +15,7 @@ async function open(page: import('@playwright/test').Page, path: string) {
   await page.locator('app-site-header-menus').waitFor({ state: 'attached', timeout: 15_000 });
 }
 
-test('sin elección: oscuro y sm en todo el sitio (un Button sin size mide 32 px)', async ({
+test('sin elección: oscuro y sm en todo el sitio (un Button sin size mide 34 px)', async ({
   page,
 }, info) => {
   test.skip(isPhone(info.project.name), 'con el dedo, el área táctil cambia la medida');
@@ -24,7 +24,7 @@ test('sin elección: oscuro y sm en todo el sitio (un Button sin size mide 32 px
   await expect(html).toHaveClass(/\bdark\b/);
   await expect(html).toHaveAttribute('data-size', 'sm');
   const button = page.locator('[data-slot="doc-page"] [data-slot="example"] button').first();
-  await expect.poll(async () => (await button.boundingBox())!.height).toBe(32);
+  await expect.poll(async () => (await button.boundingBox())!.height).toBe(34);
 });
 
 test('navegación principal: la sección actual con aria-current', async ({ page }, info) => {
@@ -59,7 +59,8 @@ test('menú Tema con el teclado: md cambia el tamaño de todo el sitio y se recu
   await menu.getByRole('menuitemradio', { name: 'md' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-size', 'md');
   const button = page.locator('[data-slot="doc-page"] [data-slot="example"] button').first();
-  await expect.poll(async () => (await button.boundingBox())!.height).toBe(40);
+  // Firefox redondea la posición: 43,99997.
+  await expect.poll(async () => (await button.boundingBox())!.height).toBeCloseTo(44, 1);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-size', 'md');
   // Escape cierra el menú y el foco vuelve al disparador.
@@ -82,7 +83,10 @@ test('menú Tema como el diseño: texto a la izquierda, sm · md · lg en una fi
   await expect(mimi).toHaveAttribute('aria-checked', 'true');
   // Las tres franjas y la descripción en muted.
   await expect(mimi.locator('[data-slot="swatch"] > span')).toHaveCount(3);
-  await expect(mimi).toContainText('El de siempre');
+  await expect(mimi).toContainText('Borde de luz');
+  // En «Mimi», lo elegido va en violeta suave: ni el punto del radio ni el check.
+  await expect(mimi.locator('[data-slot="menu-mark"]')).toBeHidden();
+  await expect(mimi.locator('[data-slot="check"]')).toBeHidden();
   for (const align of await menu
     .locator('[role^="menuitem"], [role="presentation"]')
     .evaluateAll((els) => els.map((el) => getComputedStyle(el).textAlign))) {
@@ -105,6 +109,31 @@ test('menú Tema como el diseño: texto a la izquierda, sm · md · lg en una fi
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();
   await expect(page.getByRole('button', { name: 'Tema: Mimi' })).toBeFocused();
+});
+
+test('menú Tema: «Simple» cambia todo el sitio, se recuerda y se puede volver a «Mimi»', async ({
+  page,
+}) => {
+  await open(page, '/docs/components/button');
+  const radius = () =>
+    page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue('--mimi-radius').trim(),
+    );
+  // El radio, y no la luz: las pruebas piden movimiento reducido, que ya la apaga.
+  expect(await radius()).toBe('1rem');
+  await page.getByRole('button', { name: 'Tema: Mimi' }).click();
+  await page.getByRole('menuitemradio', { name: /^Simple/ }).click();
+  await expect(page.getByRole('button', { name: 'Tema: Simple' })).toBeVisible();
+  await expect.poll(radius).toBe('0.75rem');
+  await page.reload();
+  await expect.poll(radius).toBe('0.75rem');
+  await page.locator('app-site-header-menus').waitFor({ state: 'attached' });
+  await page.getByRole('button', { name: 'Tema: Simple' }).click();
+  const simple = page.getByRole('menuitemradio', { name: /^Simple/ });
+  await expect(simple).toHaveAttribute('aria-checked', 'true');
+  await expect(simple.locator('[data-slot="check"]')).toBeVisible();
+  await page.getByRole('menuitemradio', { name: /^Mimi/ }).click();
+  await expect.poll(radius).toBe('1rem');
 });
 
 test('menú Idioma con el teclado (1.0-22): English abre la misma página en inglés y se recuerda', async ({

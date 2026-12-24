@@ -5,6 +5,7 @@ export {
   type MimiTableDensity,
   type MimiTableFilterOption,
   type MimiTableFilters,
+  type MimiTablePaginationPosition,
   type MimiTableRowContext,
   type MimiTableSort,
   MimiDataTable,

@@ -308,6 +308,12 @@ export const DOCS_ROUTES: Routes = [
     loadComponent: () => import('./components/empty/empty-page').then((m) => m.EmptyPage),
   },
   {
+    path: 'components/input-group',
+    title: 'Input Group · Mimi',
+    loadComponent: () =>
+      import('./components/input-group/input-group-page').then((m) => m.InputGroupPage),
+  },
+  {
     path: 'components/button-group',
     title: 'Button Group · Mimi',
     loadComponent: () =>

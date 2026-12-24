@@ -113,7 +113,7 @@
         <button
           type="button"
           appIconBtn="text"
-          [attr.aria-label]="t.themeName"
+          [attr.aria-label]="t.theme + ': ' + preset.name()"
           aria-haspopup="menu"
           class="max-lg:size-11 max-lg:px-0"
         >
@@ -121,7 +121,7 @@
             aria-hidden="true"
             class="size-4 rounded-full border border-input bg-primary lg:size-2.5"
           ></span>
-          <span aria-hidden="true" class="max-lg:hidden">{{ t.themeName }}</span>
+          <span aria-hidden="true" class="max-lg:hidden">{{ t.theme }}: {{ preset.name() }}</span>
           <svg
             class="max-lg:hidden"
             viewBox="0 0 24 24"

@@ -122,12 +122,16 @@ describe('MimiButton', () => {
     expect(button.dataset['variant']).toBe('solid');
     expect(button.dataset['tone']).toBe('primary');
     expect(button.dataset['size']).toBe('md');
-    expect(button.classList).toContain('bg-primary');
-    expect(button.classList).toContain('shadow-primary');
+    expect(button.classList).toContain('bg-[color:var(--mimi-primary-solid,var(--mimi-primary))]');
+    expect(button.classList).toContain(
+      'shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary))]',
+    );
     expect(button.classList).toContain(
       'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]',
     );
-    expect(button.classList).toContain('focus-visible:outline-ring');
+    expect(button.classList).toContain(
+      'focus-visible:outline-[color:var(--mimi-button-focus-solid,var(--mimi-ring))]',
+    );
     expect(button.classList).toContain(
       'active:not-aria-busy:scale-[var(--mimi-button-press-scale,var(--mimi-press-scale))]',
     );
@@ -138,39 +142,41 @@ describe('MimiButton', () => {
   // Una clase representativa de cada variante con cada tono (button.variants.ts, TONE_CLASSES).
   const EXPECTED: Record<MimiButtonVariant, Record<MimiButtonTone, string>> = {
     solid: {
-      primary: 'bg-primary',
-      secondary: 'bg-secondary',
-      success: 'bg-success',
-      warning: 'bg-warning',
-      info: 'bg-info',
-      danger: 'bg-destructive',
+      primary: 'bg-[color:var(--mimi-primary-solid,var(--mimi-primary))]',
+      secondary: 'bg-[color:var(--mimi-soft-bg,var(--mimi-secondary))]',
+      success: 'bg-[color:var(--mimi-success-solid,var(--mimi-success))]',
+      warning: 'bg-[color:var(--mimi-warning-solid,var(--mimi-warning))]',
+      info: 'bg-[color:var(--mimi-info-solid,var(--mimi-info))]',
+      danger: 'bg-[color:var(--mimi-destructive-solid,var(--mimi-destructive))]',
     },
     soft: {
-      primary: 'hover:not-disabled:not-aria-busy:bg-primary-soft-hover',
-      secondary: 'bg-muted',
-      success: 'bg-success-soft',
-      warning: 'bg-warning-soft',
-      info: 'bg-info-soft',
-      danger: 'bg-destructive-soft',
+      primary: 'bg-[color:var(--mimi-soft-bg,var(--mimi-secondary))]',
+      secondary: 'bg-[color:var(--mimi-soft-bg,var(--mimi-muted))]',
+      success: 'bg-[color:var(--mimi-soft-bg,var(--mimi-success-soft))]',
+      warning: 'bg-[color:var(--mimi-soft-bg,var(--mimi-warning-soft))]',
+      info: 'bg-[color:var(--mimi-soft-bg,var(--mimi-info-soft))]',
+      danger: 'bg-[color:var(--mimi-soft-bg,var(--mimi-destructive-soft))]',
     },
     outline: {
-      primary: 'border-primary-border',
-      secondary: 'border-border',
+      primary: 'border-[color:var(--mimi-rim,var(--mimi-primary-border))]',
+      secondary: 'border-[color:var(--mimi-rim,var(--mimi-border))]',
       success: 'border-success-border',
       warning: 'border-warning-border',
       info: 'border-info-border',
       danger: 'border-destructive-border',
     },
     ghost: {
-      primary: 'hover:not-disabled:not-aria-busy:bg-accent',
-      secondary: 'hover:not-disabled:not-aria-busy:bg-accent',
+      primary:
+        'hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))]',
+      secondary:
+        'hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))]',
       success: 'hover:not-disabled:not-aria-busy:bg-success-soft',
       warning: 'hover:not-disabled:not-aria-busy:bg-warning-soft',
       info: 'hover:not-disabled:not-aria-busy:bg-info-soft',
       danger: 'hover:not-disabled:not-aria-busy:bg-destructive-soft',
     },
     link: {
-      primary: 'text-primary',
+      primary: 'text-[color:var(--mimi-selected-fg,var(--mimi-primary))]',
       secondary: 'text-foreground',
       success: 'text-success-soft-foreground',
       warning: 'text-warning-soft-foreground',
@@ -211,12 +217,11 @@ describe('MimiButton', () => {
     const { host, button, update } = await setup();
     await update(() => host.variant.set('outline'));
     for (const cls of [
-      'border-border',
-      'bg-card',
+      'border-[color:var(--mimi-rim,var(--mimi-border))]',
+      'bg-[color:var(--mimi-button-outline-bg,var(--mimi-card))]',
       'text-foreground',
-      'shadow-neutral',
-      'hover:not-disabled:not-aria-busy:bg-accent',
-      'hover:not-disabled:not-aria-busy:shadow-neutral-hover',
+      'shadow-[shadow:var(--mimi-button-outline-shadow,var(--mimi-shadow-neutral))]',
+      'hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))]',
       'active:not-aria-busy:ring-ring-soft',
     ]) {
       expect(button.classList).toContain(cls);
@@ -225,10 +230,25 @@ describe('MimiButton', () => {
     for (const cls of [
       'bg-transparent',
       'text-foreground',
-      'hover:not-disabled:not-aria-busy:bg-accent',
+      'hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))]',
     ]) {
       expect(button.classList).toContain(cls);
     }
+  });
+
+  it('la luz: blanca en los sólidos de color, la del tema en los demás, y ninguna en link', async () => {
+    const { host, button, update } = await setup();
+    const WHITE = '[--mimi-light-in:var(--mimi-glow-solid)]';
+    expect(button.classList).toContain('mimi-light');
+    expect(button.classList).toContain(WHITE);
+    // El foco va por dentro: sobre el color, del color del texto.
+    expect(button.classList).toContain(
+      'focus-visible:outline-[color:var(--mimi-button-focus-solid,var(--mimi-ring))]',
+    );
+    await update(() => host.tone.set('secondary'));
+    expect(button.classList).not.toContain(WHITE);
+    await update(() => host.variant.set('link'));
+    expect(button.classList).toContain('[--mimi-glow-strength:0]');
   });
 
   it('los atajos de la 0.1.x ya no existen: un valor así no tiene clases de color (M.28)', async () => {

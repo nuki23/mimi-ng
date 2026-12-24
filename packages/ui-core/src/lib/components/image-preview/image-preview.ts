@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import { MimiDialogService, type MimiDialogRef } from '@/components/ui/dialog';
 import { cn } from '@/components/ui/utils/cn';
-import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
+import { buttonFocusOutsideStyles } from '@/components/ui/utils/control-styles';
 import { MIMI_IMAGE_PREVIEW_TEXT } from './image-preview-texts';
 
 /** Una imagen de la galería. */
@@ -433,9 +433,9 @@ export class MimiImagePreview {
   protected readonly galleryClasses = computed(() =>
     cn('m-0 grid list-none grid-cols-3 gap-2 p-0', this.galleryClass()),
   );
-  protected readonly thumbClasses = cn(THUMB, buttonFocusStyles);
-  protected readonly toolClasses = cn(TOOL, buttonFocusStyles, TOOL_FOCUS);
-  protected readonly stripClasses = cn(buttonFocusStyles, STRIP_THUMB);
+  protected readonly thumbClasses = cn(THUMB, buttonFocusOutsideStyles);
+  protected readonly toolClasses = cn(TOOL, buttonFocusOutsideStyles, TOOL_FOCUS);
+  protected readonly stripClasses = cn(buttonFocusOutsideStyles, STRIP_THUMB);
 
   private readonly strip = viewChild<ElementRef<HTMLElement>>('strip');
 

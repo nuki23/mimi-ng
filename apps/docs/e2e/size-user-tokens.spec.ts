@@ -78,13 +78,13 @@ const FIELDS = [
 ];
 
 for (const name of FIELDS) {
-  test(`${name}: en md y lg, letra 14 px y alto de línea 20 px, como con text-sm`, async ({
+  test(`${name}: letra de 14,5 px en md y 16 px en lg, con alto de línea de 20 px`, async ({
     page,
   }) => {
     await openDoc(page, `/docs/components/${name}`);
     const selector = '[class*="mimi-field-text"]';
     const [, ...mdLg] = (await inEachSize(page, selector, 'fontSize')) ?? [];
-    expect(mdLg).toEqual(['14px', '14px']);
+    expect(mdLg).toEqual(['14.5px', '16px']);
     const [, ...lineHeights] = (await inEachSize(page, selector, 'lineHeight')) ?? [];
     expect(lineHeights).toEqual(['20px', '20px']);
   });

@@ -98,9 +98,11 @@ describe('MimiCheckbox', () => {
     expect(btn.classList).toContain('focus-visible:outline-ring');
     expect(btn.classList).toContain('data-[state=unchecked]:focus-visible:border-ring');
     expect(btn.classList).toContain(
-      'data-[state=checked]:bg-[color:var(--mimi-checkbox-checked-bg,var(--mimi-primary))]',
+      'not-data-[state=unchecked]:bg-[color:var(--mimi-checkbox-checked-bg,var(--mimi-primary-solid,var(--mimi-primary)))]',
     );
-    expect(btn.classList).toContain('data-[state=checked]:shadow-primary');
+    expect(btn.classList).toContain(
+      'not-data-[state=unchecked]:shadow-[shadow:var(--mimi-choice-check-shadow,var(--mimi-shadow-primary))]',
+    );
     expect(btn.querySelector('svg')).toBeNull();
     expect(host('plain').classList).toContain('gap-2.5');
   });
@@ -135,7 +137,7 @@ describe('MimiCheckbox', () => {
     expect(btn.dataset['state']).toBe('indeterminate');
     expect(btn.querySelector('path')!.getAttribute('d')).toBe('M5 12h14');
     expect(btn.classList).toContain(
-      'data-[state=indeterminate]:bg-[color:var(--mimi-checkbox-checked-bg,var(--mimi-primary))]',
+      'not-data-[state=unchecked]:bg-[color:var(--mimi-checkbox-checked-bg,var(--mimi-primary-solid,var(--mimi-primary)))]',
     );
 
     btn.click();
@@ -197,7 +199,7 @@ describe('MimiCheckbox', () => {
     );
     // También marcada: la misma forma del error que los campos.
     expect(btn.classList).toContain(
-      'data-[state=checked]:aria-invalid:border-[color:var(--mimi-input-error,var(--mimi-destructive))]',
+      'not-data-[state=unchecked]:aria-invalid:border-[color:var(--mimi-input-error,var(--mimi-destructive))]',
     );
     expect(btn.hasAttribute('aria-invalid')).toBe(false);
     btn.dispatchEvent(new Event('blur'));

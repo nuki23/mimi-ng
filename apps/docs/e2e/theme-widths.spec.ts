@@ -59,8 +59,12 @@ test('Input: borde, anillo de foco y sombra de los campos salen del tema', async
     .locator('main :is(app-code-preview, [data-slot="example-preview"]) input[mimiInput]')
     .first();
   expect(await style(input, 'border-top-width')).toBe('1px');
-  // Sin foco, sin sombra visible.
-  expect(await style(input, 'box-shadow')).not.toMatch(/\d+px \d+px \d+px [1-9]|0px [1-9]px/);
+  // Sin foco, ninguna sombra por fuera (la línea de luz de arriba va por dentro: `inset`).
+  const outside = (await style(input, 'box-shadow'))
+    .split(/,\s*(?=rgba?\(|oklch\(|oklab\(|color\()/)
+    .filter((shadow) => !shadow.endsWith('inset'))
+    .join();
+  expect(outside).not.toMatch(/\d+px \d+px \d+px [1-9]|0px [1-9]px/);
   await input.focus();
   await expect.poll(() => style(input, 'box-shadow')).toContain('0px 0px 0px 3px');
   await setTheme(page);

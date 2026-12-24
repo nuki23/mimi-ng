@@ -26,6 +26,7 @@ export const INTRODUCTION_COMPONENTS: readonly { id: string; name: string; page:
   { id: 'form-field', name: 'FormField', page: true },
   { id: 'image-preview', name: 'Image Preview', page: true },
   { id: 'input', name: 'Input', page: true },
+  { id: 'input-group', name: 'Input Group', page: true },
   { id: 'input-mask', name: 'Input Mask', page: true },
   { id: 'input-otp', name: 'Input OTP', page: true },
   { id: 'loading', name: 'Loading', page: true },

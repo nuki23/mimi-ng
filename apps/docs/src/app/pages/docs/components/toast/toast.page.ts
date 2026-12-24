@@ -187,7 +187,7 @@ export const TOAST_PAGE: DocPage = {
         type: "'neutral' | 'outline' | 'solid'",
         default: "'outline'",
         description:
-          '`outline`: contorno y fondo suave del tono; `neutral`: solo el ícono de color; `solid`: fondo del tono.',
+          '`outline` y `neutral`: solo el ícono de color; `solid`: fondo del tono. En el tema Simple, `outline` tiñe el toast.',
       },
       {
         name: 'id',

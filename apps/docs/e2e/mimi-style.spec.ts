@@ -1,0 +1,427 @@
+import type { Locator, Page } from '@playwright/test';
+import { expect, openDoc, test } from './fixtures';
+
+/**
+ * El estilo Mimi (0.10.0) en el navegador: lo que jsdom no puede medir (altos, luz, foco).
+ */
+test.beforeEach(({}, testInfo) => {
+  test.skip(testInfo.project.name !== 'chromium', 'medidas y estilos calculados, en Chromium');
+});
+
+const box = async (locator: Locator) => (await locator.boundingBox())!;
+
+test('Button e Input quedan alineados al píxel: 34, 44 y 50', async ({ page }) => {
+  await openDoc(page, '/docs/sizes');
+  for (const [size, height] of [
+    ['sm', 34],
+    ['md', 44],
+    ['lg', 50],
+  ] as const) {
+    const row = page.locator(`[data-test="demo-${size}"]`);
+    const button = await box(row.getByRole('button', { name: 'Guardar' }));
+    const input = await box(row.getByRole('textbox'));
+    expect(button.height, `Button ${size}`).toBe(height);
+    expect(input.height, `Input ${size}`).toBe(height);
+    expect(button.y, `alineados en ${size}`).toBe(input.y);
+  }
+});
+
+const radius = async (locator: Locator) =>
+  parseFloat(await locator.evaluate((el) => getComputedStyle(el).borderTopLeftRadius));
+
+/** Alto y radio de los campos en cada tamaño; el radio es el alto × 0,38. */
+const FIELD_SIZES = [
+  ['sm', 34, 13],
+  ['md', 44, 17],
+  ['lg', 50, 19],
+] as const;
+
+test('Button, Input y Select: el mismo alto y el mismo radio en sm, md y lg', async ({ page }) => {
+  const measured: Record<string, number[]> = {};
+  const measure = async (name: string, size: string, el: Locator) => {
+    (measured[size] ??= []).push((await box(el)).height, await radius(el));
+    expect(Math.round(await radius(el)), `${name} ${size}`).toBe(
+      FIELD_SIZES.find(([s]) => s === size)![2],
+    );
+  };
+  await openDoc(page, '/docs/sizes');
+  for (const [size] of FIELD_SIZES) {
+    const row = page.locator(`[data-test="demo-${size}"]`);
+    await measure('Button', size, row.getByRole('button', { name: 'Guardar' }));
+    await measure('Input', size, row.getByRole('textbox'));
+  }
+  await openDoc(page, '/docs/components/select');
+  const select = page.locator('main mimi-select .mimi-shape:visible').first();
+  for (const [size] of FIELD_SIZES) {
+    await select.evaluate((el, s) => el.setAttribute('data-size', s), size);
+    await measure('Select', size, select);
+  }
+  for (const [size, height] of FIELD_SIZES) {
+    const [, r] = measured[size];
+    expect(measured[size], size).toEqual([height, r, height, r, height, r]);
+  }
+});
+
+test('los demás campos llevan el radio de su tamaño, aunque crezcan', async ({ page }) => {
+  await openDoc(page, '/docs/states');
+  const main = page.locator('main');
+  for (const [size, , r] of FIELD_SIZES) {
+    await main.evaluate((el, s) => el.setAttribute('data-size', s), size);
+    for (const field of [
+      'textarea',
+      '[mimiInputGroup]',
+      'mimi-combobox',
+      'mimi-tags-input',
+      'mimi-number-input',
+      'mimi-input-mask',
+      'mimi-password',
+      'button.mimi-shape',
+    ]) {
+      // La caja es el anfitrión o está dentro.
+      const el = main.locator(`:is(${field}, ${field} *).mimi-shape:visible`).first();
+      expect(Math.round(await radius(el)), `${field} ${size}`).toBe(r);
+    }
+    // El radio sale del tamaño, no del alto real.
+    const area = main.locator('textarea:visible').first();
+    await area.evaluate((el) => (el.style.height = '200px'));
+    expect(Math.round(await radius(area)), `Textarea alto ${size}`).toBe(r);
+    // Un botón de dentro: el del campo menos los 4 px de separación.
+    for (const inner of ['mimi-number-input button', 'mimi-password button'])
+      expect(
+        Math.round(await radius(main.locator(`${inner}:visible`).first())),
+        `${inner} ${size}`,
+      ).toBe(r - 4);
+  }
+});
+
+for (const [path, group, piece] of [
+  ['toggle-group', 'mimi-toggle-group', 'button'],
+  ['tabs', 'mimi-tabs [data-slot="list"][data-variant="pill"]', '[role="tab"]'],
+  ['pagination', 'mimi-pagination', 'button'],
+]) {
+  test(`${path}: el radio de la caja es el de su pieza más 4 px`, async ({ page }) => {
+    await openDoc(page, `/docs/components/${path}`);
+    const caja = page.locator(`main ${group}:visible`).first();
+    for (const [size, outer] of [
+      ['sm', 14],
+      ['md', 18],
+      ['lg', 20],
+    ] as const) {
+      await caja.evaluate((el, s) => el.setAttribute('data-size', s), size);
+      const item = caja.locator(piece).first();
+      const [out, inside] = [await radius(caja), await radius(item)];
+      expect(Math.round(out), `${path} ${size}`).toBe(outer);
+      expect(out - inside, `la pieza de ${path} en ${size}`).toBeCloseTo(4, 1);
+    }
+  });
+}
+
+test('la píldora de Toggle Group encaja en su caja: 4 px y el borde por lado', async ({ page }) => {
+  await openDoc(page, '/docs/components/toggle-group');
+  const group = page.locator('main mimi-toggle-group:visible').first();
+  const pill = group.locator('[data-slot="indicator"]');
+  for (const size of ['sm', 'md', 'lg']) {
+    await group.evaluate((el, s) => el.setAttribute('data-size', s), size);
+    const [g, p] = [await box(group), await box(pill)];
+    expect([p.y - g.y, g.y + g.height - p.y - p.height], size).toEqual([5, 5]);
+    expect(await radius(pill), size).toBe(await radius(group.locator('button').first()));
+  }
+});
+
+test('el radio de un campo sigue al del tema y a su variable propia, que gana', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/components/input');
+  const input = page.locator('main input[mimiInput]:visible').first();
+  const set = (name: string, value: string) =>
+    input.evaluate((el, [n, v]) => el.parentElement!.style.setProperty(n, v), [name, value]);
+  await set('--mimi-radius', '0px');
+  expect(await radius(input), 'esquinas rectas').toBe(0);
+  await set('--mimi-input-radius', '5px');
+  expect(await radius(input), 'la variable propia').toBe(5);
+});
+
+test('Input Group mide como Input y sus piezas van a 4 px del borde', async ({ page }) => {
+  await openDoc(page, '/docs/components/input-group');
+  const groups = page
+    .locator('main [data-slot="example"]')
+    .filter({ has: page.getByRole('textbox', { name: 'Buscar, tamaño md' }) })
+    .locator('[mimiInputGroup]');
+  for (const [index, height] of [34, 44, 50].entries()) {
+    const group = await box(groups.nth(index));
+    const button = await box(groups.nth(index).getByRole('button'));
+    expect(group.height).toBe(height);
+    // El borde de 1 px y 4 de separación.
+    expect(button.height).toBe(height - 10);
+    expect(Math.round(group.x + group.width - button.x - button.width)).toBe(5);
+    await expect(groups.nth(index).getByRole('textbox')).toHaveCSS('border-top-width', '0px');
+  }
+  // Un botón con solo un ícono es cuadrado.
+  const clear = await box(page.getByRole('button', { name: 'Borrar la ciudad' }));
+  expect([clear.width, clear.height]).toEqual([34, 34]);
+});
+
+test('los controles de elegir miden 22 px', async ({ page }) => {
+  await openDoc(page, '/docs/components/checkbox');
+  const checkbox = await box(page.locator('main button[role="checkbox"]').first());
+  expect([checkbox.width, checkbox.height]).toEqual([22, 22]);
+  await openDoc(page, '/docs/components/switch');
+  expect((await box(page.locator('main button[role="switch"]').first())).height).toBe(22);
+});
+
+/** Las coordenadas de la luz de un elemento, o `null` si está apagada. */
+const light = (locator: Locator) =>
+  locator.evaluate((el: HTMLElement) =>
+    el.hasAttribute('data-light')
+      ? [el.style.getPropertyValue('--mimi-mx'), el.style.getPropertyValue('--mimi-my')]
+      : null,
+  );
+
+async function hover(page: Page, target: Locator) {
+  await target.scrollIntoViewIfNeeded();
+  const b = await box(target);
+  await page.mouse.move(b.x - 6, b.y - 6);
+  await page.mouse.move(b.x + 10, b.y + 8);
+  await page.mouse.move(b.x + 20, b.y + 12);
+}
+
+test('Toggle Group mide 44 px y su píldora solo se mueve al elegir', async ({ page }) => {
+  await openDoc(page, '/docs/components/toggle-group');
+  const group = page.locator('main mimi-toggle-group').first();
+  expect((await box(group)).height).toBe(44);
+  const pill = group.locator('[data-slot="indicator"]');
+  const items = group.locator('button');
+  const before = (await box(pill)).x;
+  await items.last().hover();
+  await page.waitForTimeout(300);
+  expect((await box(pill)).x, 'con el puntero encima no se mueve').toBe(before);
+  await items.last().click();
+  await expect
+    .poll(async () => Math.round((await box(pill)).x - (await box(items.last())).x))
+    .toBe(0);
+});
+
+test('el tooltip sale con resorte y su flecha apunta al centro del botón', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/components/tooltip');
+  const trigger = page.locator('main [data-slot="example"] [data-tooltip-state]').first();
+  await trigger.scrollIntoViewIfNeeded();
+  await trigger.hover();
+  const tooltip = page.getByRole('tooltip');
+  await expect(tooltip).toBeVisible();
+  expect(await tooltip.evaluate((el) => getComputedStyle(el).animationName)).toContain(
+    'mimi-overlay-spring',
+  );
+  await expect.poll(() => tooltip.evaluate((el) => el.getAnimations().length)).toBe(0);
+  const arrow = await box(tooltip.locator('span[aria-hidden="true"]'));
+  const button = await box(trigger);
+  // La caja se mide sin el encogido del resorte: si no, la flecha quedaría corrida.
+  expect(Math.abs(arrow.x + arrow.width / 2 - (button.x + button.width / 2))).toBeLessThanOrEqual(
+    1.5,
+  );
+});
+
+/** Cuánto separa la píldora de una lista del ítem (0 = encima), o `null` si no se ve. */
+const pillGap = async (list: Locator, item: Locator) => {
+  const pill = list.locator(':scope > [data-slot="pill"]');
+  if ((await pill.evaluate((el) => getComputedStyle(el).opacity)) !== '1') return null;
+  const [a, b] = [await box(pill), await box(item)];
+  return Math.round(Math.abs(a.x - b.x) + Math.abs(a.y - b.y) + Math.abs(a.height - b.height));
+};
+
+test('Select: la píldora sigue al puntero y al teclado, y vuelve a lo elegido', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/components/select');
+  const trigger = page.locator('main [data-slot="example"] [role="combobox"]').first();
+  await trigger.click();
+  const list = page.getByRole('listbox');
+  const options = list.getByRole('option');
+  await options.nth(1).click();
+  await trigger.click();
+  await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await expect.poll(() => pillGap(list, options.nth(1))).toBe(0);
+  await options.nth(0).hover();
+  await expect.poll(() => pillGap(list, options.nth(0))).toBe(0);
+  await page.mouse.move(2, 2);
+  await expect.poll(() => pillGap(list, options.nth(1)), 'vuelve al salir').toBe(0);
+  await page.keyboard.press('End');
+  await expect(options.last()).toHaveAttribute('data-active', 'true');
+  await expect.poll(() => pillGap(list, options.last()), 'sigue al teclado').toBe(0);
+  // Sin chulito: lo dicen el color, el peso y `aria-selected`.
+  await expect(options.nth(1).locator('[data-slot="check"]')).toBeHidden();
+});
+
+test('Dropdown Menu: la píldora se desvanece al salir', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/components/dropdown-menu');
+  await page.locator('main [data-slot="example"] [aria-haspopup="menu"]').first().click();
+  const menu = page.getByRole('menu');
+  const items = menu.getByRole('menuitem');
+  await items.nth(1).hover();
+  await expect.poll(() => pillGap(menu, items.nth(1))).toBe(0);
+  await page.mouse.move(2, 2);
+  await expect.poll(() => pillGap(menu, items.nth(1))).toBeNull();
+});
+
+test('con movimiento reducido no hay píldora: pinta la opción', async ({ page }) => {
+  await openDoc(page, '/docs/components/select');
+  await page.locator('main [data-slot="example"] [role="combobox"]').first().click();
+  const list = page.getByRole('listbox');
+  const option = list.getByRole('option').nth(1);
+  await option.hover();
+  await expect(list.locator('[data-slot="pill"]')).toHaveCount(0);
+  await expect
+    .poll(() => option.evaluate((el) => getComputedStyle(el).backgroundColor))
+    .not.toBe('rgba(0, 0, 0, 0)');
+});
+
+test('Data Table: la paginación flota abajo al centro', async ({ page }) => {
+  await openDoc(page, '/docs/components/data-table');
+  const table = page.locator('main mimi-data-table').first();
+  const footer = table.locator('[data-slot="footer"]');
+  await footer.scrollIntoViewIfNeeded();
+  expect(await footer.evaluate((el) => getComputedStyle(el).position)).toBe('sticky');
+  const [t, first, last] = [
+    await box(table),
+    await box(footer.locator('[data-slot="range"]')),
+    await box(footer.locator('mimi-pagination')),
+  ];
+  const center = (first.x + last.x + last.width) / 2;
+  expect(Math.abs(center - (t.x + t.width / 2))).toBeLessThanOrEqual(1.5);
+});
+
+test('un campo dentro de otra caja no se hunde aparte: se hunde la caja', async ({ page }) => {
+  for (const [path, group] of [
+    ['input-group', '[mimiInputGroup]'],
+    ['password', 'mimi-password > [data-slot="box"]'],
+  ]) {
+    await openDoc(page, `/docs/components/${path}`);
+    // Con movimiento reducido las escalas valen 1: se pone una que se note.
+    await page.addStyleTag({
+      content: ':root { --mimi-press-scale: 0.9; --mimi-press-scale-field: 0.9 }',
+    });
+    const field = page
+      .locator(`main ${group}:not([data-readonly], [data-disabled]):visible`)
+      .first();
+    const input = field.locator('input');
+    await input.scrollIntoViewIfNeeded();
+    const b = await box(input);
+    await page.mouse.move(b.x + 10, b.y + b.height / 2);
+    await page.mouse.down();
+    await expect(field, path).toHaveCSS('scale', '0.9');
+    expect(await input.evaluate((el) => getComputedStyle(el).scale), path).toMatch(/^(1|none)$/);
+    await page.mouse.up();
+  }
+});
+
+test('el Checkbox sm conserva la forma: su radio es proporcional', async ({ page }) => {
+  await openDoc(page, '/docs/components/checkbox');
+  const ratios = await page
+    .locator('main mimi-checkbox')
+    .first()
+    .evaluate((host) =>
+      ['sm', 'md'].map((size) => {
+        host.setAttribute('data-size', size);
+        const button = host.querySelector('button')!;
+        // Chromium lo da como `8px` o como `min(8px, 36.4%)`.
+        const radius = getComputedStyle(button).borderTopLeftRadius;
+        const width = button.offsetWidth;
+        const values = [...radius.matchAll(/([\d.]+)(px|%)/g)].map(([, value, unit]) =>
+          unit === '%' ? Number(value) / 100 : Number(value) / width,
+        );
+        return Math.min(...values);
+      }),
+    );
+  // 0,5 sería un círculo, como un Radio.
+  expect(ratios[0]).toBeGreaterThan(0);
+  expect(ratios[0]).toBeLessThanOrEqual(ratios[1] + 0.01);
+});
+
+test.describe('la luz', () => {
+  test('no cambia el tamaño de una tarjeta con desplazamiento propio', async ({ page }) => {
+    for (const preset of ['mimi', 'simple']) {
+      await page.addInitScript((p) => localStorage.setItem('mimi-docs-preset', p), preset);
+      await openDoc(page, '/docs/components/card');
+      const card = page.locator('main [mimiCard][data-variant="outline"]:visible').first();
+      const extra = await card.evaluate((el: HTMLElement) => {
+        el.style.overflow = 'auto';
+        return [el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight];
+      });
+      expect(extra, preset).toEqual([0, 0]);
+    }
+  });
+
+  test.describe('con movimiento', () => {
+    test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'no-preference' }));
+
+    test('una tarjeta con desplazamiento propio se enciende sin el borde', async ({ page }) => {
+      await openDoc(page, '/docs/components/card');
+      const card = page.locator('main [mimiCard][data-variant="outline"]:visible').first();
+      await card.evaluate((el: HTMLElement) => (el.style.overflow = 'auto'));
+      await hover(page, card);
+      expect(await light(card)).not.toBeNull();
+      expect(await card.evaluate((el) => [el.scrollWidth - el.clientWidth, el.scrollTop])).toEqual([
+        0, 0,
+      ]);
+    });
+
+    test('se apaga si el botón se deshabilita con el puntero encima', async ({ page }) => {
+      await openDoc(page, '/docs/components/button');
+      const button = page.locator('main button[mimiBtn][data-variant="solid"]:visible').first();
+      await hover(page, button);
+      const edge = () =>
+        button.evaluate((el) => {
+          const after = getComputedStyle(el, '::after');
+          return after.display === 'none' ? 0 : Number(after.opacity);
+        });
+      await expect.poll(edge).toBeCloseTo(0.9);
+      await button.evaluate((el: HTMLButtonElement) => (el.disabled = true));
+      await expect.poll(edge).toBe(0);
+    });
+
+    test('sigue al puntero en un campo y se apaga al salir', async ({ page }) => {
+      await openDoc(page, '/docs/components/input');
+      const input = page.locator('main input[mimiInput]:enabled').first();
+      await hover(page, input);
+      expect(await light(input)).toEqual(['20px', '12px']);
+      await page.mouse.move(2, 2);
+      expect(await light(input)).toBeNull();
+    });
+
+    test('una tarjeta también la lleva', async ({ page }) => {
+      await openDoc(page, '/docs/components/card');
+      const card = page.locator('main [mimiCard][data-variant="outline"]:visible').first();
+      await hover(page, card);
+      expect(await light(card)).toEqual(['20px', '12px']);
+    });
+
+    test('un sólido la lleva blanca; con la luz en 0 no se enciende', async ({ page }) => {
+      await openDoc(page, '/docs/components/button');
+      const button = page.locator('main button[mimiBtn][data-variant="solid"]:visible').first();
+      await hover(page, button);
+      expect(await light(button)).not.toBeNull();
+      const white = await button.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return (
+          style.getPropertyValue('--mimi-light-in') === style.getPropertyValue('--mimi-glow-solid')
+        );
+      });
+      expect(white).toBe(true);
+      await page.mouse.move(2, 2);
+      await page.evaluate(() =>
+        document.documentElement.style.setProperty('--mimi-glow-strength', '0'),
+      );
+      await hover(page, button);
+      expect(await light(button)).toBeNull();
+    });
+  });
+
+  test('con movimiento reducido no se enciende', async ({ page }) => {
+    await openDoc(page, '/docs/components/input');
+    const input = page.locator('main input[mimiInput]:enabled').first();
+    await hover(page, input);
+    expect(await light(input)).toBeNull();
+  });
+});

@@ -63,7 +63,7 @@ export const INPUT_OTP_PAGE: DocPage = {
         id: 'sizes',
         title: 'Tamaños',
         sentence:
-          'Con `size`, casillas de 40×46, 46×54 o 52×62 px, con el texto y el hueco a juego.',
+          'Con `size`, casillas de 40×46, 44×48 o 52×62 px, con el texto y el hueco a juego.',
         component: InputOtpSizesExample,
         source: sizesSource as string,
       },

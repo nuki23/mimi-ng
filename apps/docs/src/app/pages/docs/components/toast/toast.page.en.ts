@@ -98,7 +98,7 @@ export const TOAST_PAGE_EN: Translation<typeof TOAST_PAGE> = {
       },
       {
         description:
-          '`outline`: border and soft tone background; `neutral`: only the colored icon; `solid`: tone background.',
+          '`outline` and `neutral`: only the colored icon; `solid`: tone background. In the Simple theme, `outline` tints the toast.',
       },
       { description: 'Replaces the open toast with that id.' },
       { description: 'Classes for the toast, merged with `cn()`: your classes win.' },

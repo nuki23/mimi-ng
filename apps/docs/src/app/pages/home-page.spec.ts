@@ -85,7 +85,7 @@ describe('HomePage: el primer bloque', () => {
 });
 
 describe('los números y los datos de la portada', () => {
-  it('53 componentes y 9 Blocks son los del menú', () => {
+  it('54 componentes y 9 Blocks son los del menú', () => {
     const ready = (kind: string) =>
       DOCS_NAV.filter((s) => s.kind === kind)
         .flatMap((s) => s.items)
@@ -105,9 +105,9 @@ describe('los números y los datos de la portada', () => {
     expect(value('border')).toBe(THEME_VALUES.border);
     expect(value('radius')).toBe(THEME_VALUES.radius);
     expect(value('border-width')).toBe(THEME_VALUES.borderWidth);
-    // «…y unas 230 variables más»: las que define el archivo, menos las seis que se ven.
+    // «…y unas 350 variables más»: las que define el archivo, menos las seis que se ven.
     const names = new Set(Array.from(css.matchAll(/^\s+(--mimi-[\w-]+):/gm), (m) => m[1]));
-    expect(Math.abs(names.size - 6 - 230)).toBeLessThanOrEqual(15);
+    expect(Math.abs(names.size - 6 - 350)).toBeLessThanOrEqual(15);
   });
 
   it('el ejemplo de código importa componentes que existen', () => {

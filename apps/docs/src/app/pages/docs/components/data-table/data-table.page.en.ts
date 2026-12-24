@@ -107,6 +107,11 @@ export const DATA_TABLE_PAGE_EN: Translation<typeof DATA_TABLE_PAGE> = {
       { description: 'Skeleton rows and `aria-busy`.' },
       { description: 'Server mode: `data` is already the page and the table only emits changes.' },
       { description: 'The page sizes the footer offers.' },
+      {
+        default: 'the one from the theme',
+        description:
+          'The pagination floats over the rows, bottom center (Mimi theme), or sits in a bar below (Simple theme).',
+      },
       { description: 'Search box text (and name).' },
       {
         default: "'md' (or the one from `mimiSize`)",

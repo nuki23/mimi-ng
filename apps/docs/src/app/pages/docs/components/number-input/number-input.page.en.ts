@@ -27,7 +27,7 @@ export const NUMBER_INPUT_PAGE_EN: Translation<typeof NUMBER_INPUT_PAGE> = {
       {
         title: 'Sizes',
         sentence:
-          '`size` changes the box height: 32, 40 or 48 px, aligned with Input and Button. The text stays at 14 px.',
+          '`size` changes the text and the box height: 34, 44 or 50 px, aligned with Input and Button.',
       },
     ],
     states: [

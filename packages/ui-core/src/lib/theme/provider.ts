@@ -60,9 +60,27 @@ const GROUPS: readonly {
   { key: 'radii', scope: 'any', name: (k) => RADII[k] ?? `radius-${kebab(k)}` },
   { key: 'fonts', scope: 'any', name: (k) => `font-${kebab(k)}` },
   { key: 'motion', scope: 'any', name: kebab },
-  { key: 'effects', scope: 'any', name: kebab },
+  { key: 'effects', scope: 'any', name: (k) => EFFECT_NAMES[k] ?? kebab(k) },
   { key: 'controls', scope: 'any', name: controlName },
 ];
+
+/** `effects`: las cuatro llaves de la 0.10.0 y su variable; los desenfoques, con su nombre. */
+const EFFECT_NAMES: Record<string, string> = {
+  glow: 'glow-strength',
+  highlightSlide: 'highlight-motion',
+  press: 'press-scale',
+  motion: 'motion-scale',
+};
+/** Lo que vale cada llave con `true` y con `false`. */
+const EFFECT_SWITCH: Record<string, readonly [on: string, off: string]> = {
+  glow: ['1', '0'],
+  highlightSlide: ['0.4s', '0s'],
+  press: ['0.975', '1'],
+  motion: ['1', '0'],
+};
+
+/** Tonos cuyo botón sólido tiene su propio color (`--mimi-<tono>-solid`). */
+const SOLID_TONES = ['primary', 'success', 'warning', 'info', 'destructive'];
 
 /**
  * Prefijo de las variables de cada componente: button.fontWeight → --mimi-button-font-weight.
@@ -151,12 +169,35 @@ export function mimiThemeToCss(preset: MimiThemePreset): string {
     declarations[scope].push(`  --mimi-${name}: ${text};`);
   };
 
+  // Las variables sueltas van primero: las propiedades del preset les ganan.
+  for (const [name, value] of Object.entries(preset.variables ?? {})) {
+    add('any', name.replace(/^--mimi-/, ''), value);
+  }
+  for (const [name, value] of Object.entries(preset.darkVariables ?? {})) {
+    add('dark', name.replace(/^--mimi-/, ''), value);
+  }
+
   add('any', 'radius', preset.radius);
 
   for (const group of GROUPS) {
-    const tokens = preset[group.key] as TokenGroup | undefined;
+    const tokens = preset[group.key] as Record<string, TokenValue | boolean> | undefined;
     for (const [key, value] of Object.entries(tokens ?? {})) {
-      add(group.scope, group.name(key), value);
+      const text = typeof value === 'boolean' ? EFFECT_SWITCH[key]?.[value ? 0 : 1] : value;
+      add(group.scope, group.name(key), text);
+    }
+  }
+
+  // Un preset que cambia el color de un tono y no el de su botón sólido: el botón lo sigue.
+  for (const [colors, scope] of [
+    [preset.colors, 'light'],
+    [preset.darkColors, 'dark'],
+  ] as const) {
+    const tokens = (colors ?? {}) as TokenGroup;
+    for (const tone of SOLID_TONES) {
+      const own = declarations[scope].some((d) => d.startsWith(`  --mimi-${tone}:`));
+      if (!own || tokens[`${tone}Solid`]) continue;
+      add(scope, `${tone}-solid`, `var(--mimi-${tone})`);
+      add(scope, `${tone}-solid-foreground`, `var(--mimi-${tone}-foreground)`);
     }
   }
 
@@ -178,13 +219,18 @@ export function mimiThemeToCss(preset: MimiThemePreset): string {
   const hasMotion = declarations.any.some((d) =>
     /--mimi-(press-scale|press-scale-sm|lift|transition|button-press-scale):/.test(d),
   );
-  if (hasMotion) {
-    const btnScale = declarations.any.some((d) => d.startsWith('  --mimi-button-press-scale:'))
-      ? '\n    --mimi-button-press-scale: 1;'
-      : '';
-    blocks.push(
-      `@media (prefers-reduced-motion: reduce) {\n  :root {\n    --mimi-press-scale: 1;\n    --mimi-press-scale-sm: 1;\n    --mimi-lift: 0;${btnScale}\n  }\n}`,
-    );
+  // Lo mismo con cada efecto que ponga el preset (la luz, el deslizamiento, la escala del tiempo).
+  const has = (name: string) => declarations.any.some((d) => d.startsWith(`  --mimi-${name}:`));
+  const reduced = [
+    ...(hasMotion ? ['press-scale: 1', 'press-scale-sm: 1', 'lift: 0'] : []),
+    ...(has('button-press-scale') ? ['button-press-scale: 1'] : []),
+    ...(has('glow-strength') ? ['glow-strength: 0'] : []),
+    ...(has('highlight-motion') ? ['highlight-motion: 0s'] : []),
+    ...(has('motion-scale') ? ['motion-scale: 0'] : []),
+  ];
+  if (reduced.length > 0) {
+    const lines = reduced.map((line) => `    --mimi-${line};`).join('\n');
+    blocks.push(`@media (prefers-reduced-motion: reduce) {\n  :root {\n${lines}\n  }\n}`);
   }
 
   return blocks.length > 0 ? `${blocks.join('\n')}\n` : '';

@@ -51,6 +51,8 @@ import {
 import { cn } from '@/components/ui/utils/cn';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 import { fieldBoxStyles } from '@/components/ui/utils/field-styles';
+import { MimiLight } from '@/components/ui/utils/light';
+import { listItemActiveStyles } from '@/components/ui/utils/list-pill';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_FIELD_CONTROL,
@@ -116,7 +118,7 @@ const ICON = {
 
 const BOX_CLASSES = cn(
   'group/combobox relative flex w-full min-w-0 cursor-text items-center pr-2.5 font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
-  'rounded-[var(--mimi-combobox-radius,var(--mimi-radius,0.75rem))]',
+  'rounded-[var(--mimi-combobox-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   // Los estados de todos los campos (utils/field-styles): el foco está en el <input> de dentro.
   fieldBoxStyles,
 );
@@ -124,7 +126,7 @@ const BOX_CLASSES = cn(
 /** Simple: el alto de los controles. Múltiple: la caja de Tags Input, que crece con los chips. */
 const BOX_MODE_CLASSES = {
   single:
-    'h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] gap-2 pl-3',
+    'h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] gap-2 pl-[var(--mimi-input-px,0.75rem)]',
   multiple:
     'min-h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] flex-wrap gap-1.5 py-[5px] pl-1.5 in-data-[size=sm]:py-[3px]',
 } as const;
@@ -138,15 +140,18 @@ const INPUT_MODE_CLASSES = {
 } as const;
 
 const PANEL_CLASSES =
-  'w-full overflow-hidden rounded-[var(--mimi-combobox-radius,var(--mimi-radius,0.75rem))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-combobox-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-shadow-popover))] outline-none';
+  'w-full overflow-hidden rounded-[var(--mimi-combobox-radius,var(--mimi-radius-panel,var(--mimi-radius,0.75rem)))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-combobox-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
 
-const LIST_CLASSES = 'max-h-[var(--mimi-combobox-menu-max-height,228px)]';
+const LIST_CLASSES = cn(
+  'max-h-[var(--mimi-combobox-menu-max-height,228px)]',
+  '[--mimi-pill-bg:var(--mimi-combobox-option-hover,var(--mimi-highlight-bg,var(--mimi-accent)))]',
+);
 
 const OPTION_CLASSES = cn(
-  'flex min-h-[var(--mimi-combobox-option-height,34px)] shrink-0 cursor-pointer items-center gap-2 px-2 text-sm select-none',
-  'rounded-[var(--mimi-combobox-option-radius,var(--mimi-radius-sm))]',
+  'flex min-h-[var(--mimi-combobox-option-height,var(--mimi-list-item-height,34px))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-item-px,0.5rem)] text-sm select-none',
+  'rounded-[var(--mimi-combobox-option-radius,var(--mimi-radius-option,var(--mimi-radius-sm)))]',
   'transition-[background-color] duration-120 ease-[ease] active:scale-(--mimi-press-scale)',
-  'data-[active=true]:bg-[color:var(--mimi-combobox-option-hover,var(--mimi-accent))]',
+  listItemActiveStyles,
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:active:scale-100',
 );
 /** En el múltiple, la casilla va a 10px del texto (diseño). */
@@ -158,11 +163,11 @@ const OPTION_MULTIPLE_CLASSES = cn(OPTION_CLASSES, 'gap-2.5');
  */
 const SHEET_SEARCH_CLASSES = cn(
   'mx-4 mb-2 flex h-11 shrink-0 items-center px-3 font-sans text-sm text-foreground',
-  'rounded-[var(--mimi-combobox-radius,var(--mimi-radius,0.75rem))]',
+  'rounded-[var(--mimi-combobox-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   fieldBoxStyles,
 );
 const SHEET_INPUT_CLASSES = cn(INPUT_BASE, 'h-full p-0');
-const SHEET_LIST_CLASSES = 'max-h-none min-h-0 flex-1 px-3 pb-3';
+const SHEET_LIST_CLASSES = cn(LIST_CLASSES, 'max-h-none min-h-0 flex-1 px-3 pb-3');
 const SHEET_OPTION_CLASSES = cn(OPTION_CLASSES, 'min-h-11');
 const SHEET_OPTION_MULTIPLE_CLASSES = cn(OPTION_MULTIPLE_CLASSES, 'min-h-11');
 
@@ -223,6 +228,7 @@ export class MimiComboboxOption {
   selector: 'mimi-combobox',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   imports: [
+    MimiLight,
     Combobox,
     ComboboxPopup,
     CdkConnectedOverlay,
@@ -235,6 +241,7 @@ export class MimiComboboxOption {
   template: `
     <div
       #box
+      mimiLight
       data-slot="box"
       [class]="classes()"
       [attr.data-state]="open() ? 'open' : 'closed'"
@@ -375,6 +382,7 @@ export class MimiComboboxOption {
         <div
           #panel
           data-mimi-overlay-panel
+          data-mimi-spring
           [class]="panelClasses()"
           [attr.data-state]="state()"
           [attr.data-side]="placedSide()"
@@ -396,6 +404,7 @@ export class MimiComboboxOption {
             [label]="panelLabel()"
             [listClass]="listClasses"
             [optionClass]="multiple() ? optionMultipleClasses : optionClasses"
+            pill="return"
             [multi]="multiple()"
             (pick)="pick($event)"
           />
@@ -464,6 +473,7 @@ export class MimiComboboxOption {
             [label]="panelLabel()"
             [listClass]="sheetListClasses"
             [optionClass]="multiple() ? sheetOptionMultipleClasses : sheetOptionClasses"
+            pill="return"
             [multi]="multiple()"
             (pick)="pick($event)"
           />

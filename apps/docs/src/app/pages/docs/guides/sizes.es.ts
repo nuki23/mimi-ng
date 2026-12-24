@@ -44,7 +44,7 @@ export const SIZES_ES: GuidePage = {
       blocks: [
         {
           kind: 'text',
-          text: 'Son las variables `--mimi-size-*` de `theme-base.css`, declaradas por `[data-size]`. Cada componente deriva de ellas las suyas.',
+          text: 'Son las variables `--mimi-size-*` de `theme-base.css`, declaradas por `[data-size]`. Cada componente deriva de ellas las suyas. Son las medidas del tema Mimi; el tema Simple conserva las de la 0.9.',
         },
         {
           kind: 'table',

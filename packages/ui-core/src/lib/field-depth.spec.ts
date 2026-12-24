@@ -24,7 +24,8 @@ function depthConstant(name: string): string {
 }
 
 // `active:` o, en la caja del Select (el botón está dentro), `has-[[role=combobox]:active]:`.
-const DEPTH_SINK = /active\]?:scale-\(--mimi-press-scale(-sm)?\)/;
+const DEPTH_SINK =
+  /active\]?:scale-(\(--mimi-press-scale(-sm)?\)|\[var\(--mimi-press-scale-field,var\(--mimi-press-scale\)\)\])/;
 const DEPTH_HALO =
   /active\]?:ring-\[length:var\((--mimi-input-focus-ring-width,var\()?--mimi-focus-ring-width,3px\)\)?\]/;
 
@@ -43,9 +44,11 @@ describe('Profundidad B al hacer clic', () => {
       expect(classes, name).toMatch(DEPTH_SINK);
       expect(classes, name).toMatch(DEPTH_HALO);
     }
-    // Las de escribir llevan la escala de Button (no la pequeña de Checkbox y Switch).
+    // Las de escribir llevan la escala de los campos (no la pequeña de Checkbox y Switch).
     for (const name of ['fieldBoxStyles', 'fieldNativeStyles']) {
-      expect(depthConstant(name), name).toContain('active:scale-(--mimi-press-scale)');
+      expect(depthConstant(name), name).toContain(
+        'active:scale-[var(--mimi-press-scale-field,var(--mimi-press-scale))]',
+      );
       // La transición anima `scale` (spec 6.6): sin ella, el hundimiento sería un salto.
       expect(depthConstant(name), name).toContain('mimi-transition');
     }

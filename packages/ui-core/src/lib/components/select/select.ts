@@ -30,6 +30,8 @@ import {
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight } from '@/components/ui/utils/light';
+import { listItemActiveStyles } from '@/components/ui/utils/list-pill';
 import { MimiSized } from '@/components/ui/utils/size';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 import { fieldTriggerBoxStyles } from '@/components/ui/utils/field-styles';
@@ -208,19 +210,20 @@ export class MimiSelectOutlet {
 }
 
 /** La lista (la de `option-list`): 280px de alto como máximo, como el diseño. */
-const LIST_CLASSES = 'max-h-[280px]';
-/** Cada opción: 34px, con la altura, el radio y el hover propios de Select. */
+const LIST_CLASSES =
+  'max-h-[280px] [--mimi-pill-bg:var(--mimi-select-option-hover,var(--mimi-highlight-bg,var(--mimi-accent)))]';
+/** Cada opción: con la altura, el radio y el hover propios de Select. */
 const OPTION_CLASSES = cn(
-  'flex h-[var(--mimi-select-option-height,34px)] shrink-0 cursor-pointer items-center gap-2 px-2 text-sm select-none',
-  'rounded-[var(--mimi-select-option-radius,var(--mimi-radius-sm))]',
+  'flex h-[var(--mimi-select-option-height,var(--mimi-list-item-height,34px))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-item-px,0.5rem)] text-sm select-none',
+  'rounded-[var(--mimi-select-option-radius,var(--mimi-radius-option,var(--mimi-radius-sm)))]',
   'transition-[background-color] duration-120 ease-[ease] active:scale-(--mimi-press-scale)',
-  'data-[active=true]:bg-[color:var(--mimi-select-option-hover,var(--mimi-accent))]',
+  listItemActiveStyles,
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:active:scale-100',
 );
 
 const TRIGGER_CLASSES = cn(
-  'group/select relative flex w-full min-w-0 items-center gap-2 pr-2.5 pl-3 font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
-  'h-[var(--mimi-select-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))]',
+  'group/select relative flex w-full min-w-0 items-center gap-2 pr-2.5 pl-[var(--mimi-input-px,0.75rem)] font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
+  'h-[var(--mimi-select-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-select-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   // Borde, hover, foco (solo con el teclado: `data-focus-visible`, origen del FocusMonitor),
   // clic (se hunde y crece el halo), error, deshabilitado y solo lectura: los de todos los campos
   // (utils/field-styles). El borde y el fondo en reposo siguen leyendo los tokens del Select.
@@ -250,13 +253,13 @@ const CHEVRON_WITH_CLEAR_CLASSES = cn(
 );
 
 const PANEL_CLASSES =
-  'w-full max-w-[calc(100vw_-_16px)] overflow-hidden rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-select-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-shadow-popover))] outline-none';
+  'w-full max-w-[calc(100vw_-_16px)] overflow-hidden rounded-[var(--mimi-select-radius,var(--mimi-radius-panel,var(--mimi-radius,0.75rem)))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-select-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
 
 /** La barra del buscador; en la hoja, sin el borde de abajo y como un campo. */
 const SEARCH_BAR_CLASSES =
   'flex h-10 shrink-0 items-center gap-2 border-b-[length:var(--mimi-border-width,1px)] border-border px-3 text-muted-foreground';
 const SHEET_SEARCH_BAR_CLASSES =
-  'mx-3 mb-2 flex h-11 shrink-0 items-center gap-2 rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-select-border,var(--mimi-input-border,var(--mimi-input)))] px-3 text-muted-foreground focus-within:border-ring';
+  'mimi-shape mx-3 mb-2 flex h-11 shrink-0 items-center gap-2 rounded-[var(--mimi-select-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-select-border,var(--mimi-input-border,var(--mimi-input)))] px-3 text-muted-foreground focus-within:border-ring';
 /**
  * En la hoja, la lista ocupa lo que quede y se desplaza sola (el título y el buscador quedan
  * arriba), con la señal de que sigue más abajo; cada opción mide 44 px (objetivo táctil).
@@ -290,6 +293,7 @@ const SEARCH_INPUT_CLASSES =
   selector: 'mimi-select',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   imports: [
+    MimiLight,
     Combobox,
     ComboboxPopup,
     ComboboxWidget,
@@ -306,6 +310,7 @@ const SEARCH_INPUT_CLASSES =
   template: `
     <div
       #box
+      mimiLight
       [class]="classes()"
       [attr.data-state]="open() ? 'open' : 'closed'"
       [attr.data-invalid]="showInvalid() ? '' : null"
@@ -443,6 +448,7 @@ const SEARCH_INPUT_CLASSES =
             ngComboboxWidget
             #panel
             data-mimi-overlay-panel
+            data-mimi-spring
             role="dialog"
             [class]="panelClasses()"
             [attr.aria-label]="ariaLabelledby() ? null : panelLabel() || null"
@@ -458,6 +464,7 @@ const SEARCH_INPUT_CLASSES =
           <div
             #panel
             data-mimi-overlay-panel
+            data-mimi-spring
             [class]="panelClasses()"
             [attr.data-state]="state()"
             [attr.data-side]="placedSide()"
@@ -477,6 +484,7 @@ const SEARCH_INPUT_CLASSES =
               [labelledBy]="ariaLabelledby()"
               [listClass]="listClasses"
               [optionClass]="optionClasses"
+              pill="return"
               (pick)="pick($event)"
             />
           </div>
@@ -536,6 +544,7 @@ const SEARCH_INPUT_CLASSES =
           [labelledBy]="ariaLabelledby()"
           [listClass]="sheetOpen() ? sheetListClasses : listClasses"
           [optionClass]="sheetOpen() ? sheetOptionClasses : optionClasses"
+          pill="return"
           (pick)="pick($event)"
         />
       </ng-template>

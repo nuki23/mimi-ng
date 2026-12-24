@@ -16,6 +16,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from '@/components/ui/utils/cn';
 import { fieldBoxStyles, fieldButtonHoverStyles } from '@/components/ui/utils/field-styles';
+import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_FIELD_CONTROL,
@@ -48,7 +49,7 @@ const decimals = (n: number): number => {
 
 const BOX_CLASSES = cn(
   'relative flex w-full min-w-0 items-center gap-0.5 font-sans text-foreground mimi-transition',
-  'h-[var(--mimi-number-input-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-number-input-radius,var(--mimi-radius,0.75rem))] px-[var(--mimi-number-input-px,4px)]',
+  'h-[var(--mimi-number-input-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-number-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))] px-[var(--mimi-number-input-px,4px)]',
   // Borde, hover, foco, error y deshabilitado: los de Input, con sus tokens (utils/control-styles).
   fieldBoxStyles,
 );
@@ -59,7 +60,7 @@ const INPUT_CLASSES =
 const BUTTON_CLASSES = cn(
   'relative mimi-touch-y inline-flex shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 mimi-transition',
   fieldButtonHoverStyles,
-  'size-[var(--mimi-number-input-button-size,30px)] rounded-[var(--mimi-number-input-button-radius,var(--mimi-radius-sm))]',
+  'size-[var(--mimi-number-input-button-size,30px)] rounded-[var(--mimi-number-input-button-radius,var(--mimi-field-piece-radius,var(--mimi-radius-sm)))]',
   '[&_svg]:size-[15px] [&_svg]:shrink-0',
   // Al hacer clic se hunde la caja entera (field-styles, profundidad B), no el botón aparte.
   'not-aria-disabled:hover:bg-[color:var(--mimi-number-input-button-hover,var(--mimi-accent))]',
@@ -85,7 +86,7 @@ const REPEAT_EVERY = 80;
  */
 @Component({
   selector: 'mimi-number-input',
-  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
+  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }, MimiLight],
   template: `
     <button
       type="button"

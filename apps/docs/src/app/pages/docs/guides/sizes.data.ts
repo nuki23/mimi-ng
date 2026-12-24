@@ -15,7 +15,13 @@ export interface SizeScaleRow {
  * `sizes-page.spec.ts`: si el tema cambia y esto no, la prueba falla.
  */
 export const SIZE_SCALE: readonly SizeScaleRow[] = [
-  { variable: 'size-height', what: 'Alto de un control', sm: '2rem', md: '2.5rem', lg: '3rem' },
+  {
+    variable: 'size-height',
+    what: 'Alto de un control',
+    sm: '2.125rem',
+    md: '2.75rem',
+    lg: '3.125rem',
+  },
   { variable: 'size-px', what: 'Relleno horizontal', sm: '0.75rem', md: '1rem', lg: '1.5rem' },
   {
     variable: 'size-text',
@@ -44,13 +50,13 @@ export interface SizeComponentRow {
 export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   {
     component:
-      'Button, Input, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Time Picker, Color Picker',
+      'Button, Input, Input Group, Textarea, Select, Combobox, Number Input, Password, Input Mask, Tags Input, Date Picker, Date Range, Time Picker, Color Picker',
     changes:
-      'Alto 32 / 40 / 48 px (Textarea, su alto mínimo): quedan alineados al píxel. Button cambia además el relleno y el texto; Input y Password, el texto (13 / 14 / 15 px). Los demás, texto de 13 px en sm y de 14 px en md y lg.',
+      'Alto 34 / 44 / 50 px (Textarea, su alto mínimo): quedan alineados al píxel. Texto de 13,5 / 14,5 / 16 px. Button cambia además el relleno (14 / 18 / 24 px).',
   },
   { component: 'Avatar', changes: 'Diámetro 32 / 40 / 56 px y texto de las iniciales.' },
-  { component: 'Switch', changes: 'Pista 32×18 / 36×20 / 44×24 px.' },
-  { component: 'Checkbox', changes: 'Casilla 14 / 16 / 20 px.' },
+  { component: 'Switch', changes: 'Pista 32×18 / 38×22 / 44×26 px.' },
+  { component: 'Checkbox', changes: 'Casilla 18 / 22 / 26 px.' },
   { component: 'Badge', changes: 'Alto 18 / 22 / 26 px, relleno y texto (11 / 12 / 12 px).' },
   {
     component: 'Chip',
@@ -60,12 +66,12 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   { component: 'Tabs', changes: 'Pestaña subrayada 36 / 44 / 52 px; píldora 30 / 34 / 40 px.' },
   {
     component: 'Toggle Group',
-    changes: 'Alto del botón 28 / 32 / 40 px, relleno y texto (12,5 / 13,5 / 13,5 px).',
+    changes: 'Alto del botón 28 / 34 / 40 px, relleno y texto (12,5 / 13,5 / 13,5 px).',
   },
   {
     component: 'Pagination, Progress',
     changes:
-      'Pagination: botón 32 / 40 / 48 px e ícono 16 / 18 / 20 px (en el pie de Data Table, `sm`). Progress: barra de 4 / 8 / 12 px y círculo de 44 / 76 / 96 px.',
+      'Pagination: botón 24 / 34 / 40 px e ícono 16 / 18 / 20 px (en el pie de Data Table, `sm`). Progress: barra de 4 / 8 / 12 px y círculo de 44 / 76 / 96 px.',
   },
   {
     component: 'Toast',
@@ -88,14 +94,14 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   },
   {
     component: 'Input OTP',
-    changes: 'Casilla 40×46 / 46×54 / 52×62 px, texto 18 / 22 / 26 px y hueco 6 / 8 / 10 px.',
+    changes: 'Casilla 40×46 / 44×48 / 52×62 px, texto 18 / 18 / 26 px y hueco 6 / 8 / 10 px.',
   },
   {
     component: 'File Upload',
     changes:
       'Zona: alto mínimo 136 / 176 / 216 px, relleno 12 / 16 / 24 px, ícono 36 / 44 / 52 px y textos (título 13 / 14 / 15 px, ayuda 12 / 12,5 / 13,5 px). La lista de archivos no cambia.',
   },
-  { component: 'Slider', changes: 'Pista 4 / 6 / 8 px y pulgar 16 / 20 / 24 px.' },
+  { component: 'Slider', changes: 'Pista 4 / 8 / 8 px y pulgar 16 / 24 / 24 px.' },
   { component: 'Rating', changes: 'Estrella 16 / 20 / 24 px.' },
   { component: 'Toolbar', changes: 'Botón 32 / 40 / 48 px e ícono 16 / 18 / 20 px.' },
   {
@@ -104,7 +110,7 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   },
   {
     component: 'Dropdown Menu, Context Menu',
-    changes: 'Alto del ítem 28 / 32 / 36 px y texto 13 / 14 / 15 px.',
+    changes: 'Alto del ítem 34 / 40 / 46 px y texto 13 / 14 / 15 px.',
   },
   {
     component: 'Command',
@@ -153,7 +159,7 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   },
   {
     component: 'Radio Group',
-    changes: 'Círculo 14 / 16 / 20 px (el de Checkbox) y texto 13 / 14 / 15 px.',
+    changes: 'Círculo 18 / 22 / 26 px (el de Checkbox) y texto 13 / 14 / 15 px.',
   },
 ];
 

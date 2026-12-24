@@ -88,12 +88,14 @@ describe('mimi (alias ui)', () => {
         'theme/index.ts',
         'theme/neutral.ts',
         'theme/provider.ts',
+        'theme/simple.ts',
         'theme/theme-base.css',
         'theme/types.ts',
         'utils/cn.ts',
         'utils/control-styles.ts',
         'utils/field-state.ts',
         'utils/field-styles.ts',
+        'utils/light.ts',
         'utils/size.ts',
       ].sort(),
     );
@@ -856,6 +858,7 @@ const THEME = [
   'theme/types.ts',
   'theme/provider.ts',
   'theme/neutral.ts',
+  'theme/simple.ts',
   'theme/index.ts',
 ];
 const CONFIRM = ['confirm/confirm.ts', 'confirm/confirm-texts.ts', 'confirm/index.ts'];
@@ -1165,6 +1168,7 @@ describe('ng g mimi: todo o nada por componente', () => {
       'theme/types.ts',
       'theme/provider.ts',
       'theme/neutral.ts',
+      'theme/simple.ts',
       'theme/index.ts',
     ];
 

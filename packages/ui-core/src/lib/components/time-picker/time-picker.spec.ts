@@ -241,7 +241,7 @@ describe('MimiTimePicker', { timeout: 20_000 }, () => {
     // El anillo de foco de la elegida contrasta con su fondo primary (revisión de accesibilidad,
     // H2: con el color de anillo de siempre, en oscuro era del mismo color que el fondo).
     expect(option('hours', 9).classList).toContain(
-      'focus-visible:outline-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-primary-foreground))]',
+      'focus-visible:outline-[color:var(--mimi-time-picker-selected-foreground,var(--mimi-selected-fg,var(--mimi-primary-foreground)))]',
     );
     expect(option('hours', 9).classList).not.toContain('focus-visible:outline-ring');
     expect(option('hours', 10).classList).toContain('focus-visible:outline-ring');

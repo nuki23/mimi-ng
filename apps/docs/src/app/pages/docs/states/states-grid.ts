@@ -16,6 +16,7 @@ import { MimiDatePicker } from '@/components/ui/date-picker';
 import { MimiDateRangePicker } from '@/components/ui/date-range';
 import { MimiFileUpload } from '@/components/ui/file-upload';
 import { MimiInput } from '@/components/ui/input';
+import { MimiInputGroupImports } from '@/components/ui/input-group';
 import { MimiInputMask } from '@/components/ui/input-mask';
 import { MimiInputOtp } from '@/components/ui/input-otp';
 import { MimiNumberInput } from '@/components/ui/number-input';
@@ -104,6 +105,7 @@ interface ControlRow {
 /** Filas: todos los controles de formulario y parecidos (Radio no existe en Mimi). */
 export const ROWS: ControlRow[] = [
   { id: 'input', name: 'Input', source: 'input', kind: 'write', target: 'input' },
+  { id: 'group', name: 'Input Group', source: 'input-group', kind: 'write', target: 'input' },
   { id: 'textarea', name: 'Textarea', source: 'textarea', kind: 'write', target: 'textarea' },
   {
     id: 'select',
@@ -212,6 +214,7 @@ const TREE: MimiTreeNode[] = [
     MimiDateRangePicker,
     MimiFileUpload,
     MimiInput,
+    MimiInputGroupImports,
     MimiInputMask,
     MimiInputOtp,
     MimiNumberInput,

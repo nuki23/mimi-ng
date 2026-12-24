@@ -2,7 +2,84 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): mientras sea `0.x`, la API puede cambiar entre versiones menores (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
-## 0.9.9 (20/12/2026): el manifiesto para tu asistente de IA
+## 0.10.0 (24/12/2026): el estilo nuevo de Mimi, e Input Group
+
+**Cambia el aspecto por defecto de todos los componentes. Tu código no cambia:** los selectores, las entradas, las salidas y los atributos `data-*` son los mismos. El aspecto de antes sigue disponible como tema «Simple».
+
+### Volver al aspecto de antes: el tema «Simple»
+
+```ts
+// app.config.ts
+import { provideMimiTheme } from '@/components/ui/theme/provider';
+import { MIMI_THEME_SIMPLE } from '@/components/ui/theme/simple';
+
+providers: [provideMimiTheme(MIMI_THEME_SIMPLE)];
+```
+
+Para cambiarle algo, parte de él: `provideMimiTheme({ ...MIMI_THEME_SIMPLE, colors: { … } })`. Una diferencia: en «Simple», la píldora de Tabs y Toggle Group cambia de sitio sin deslizarse; para que se deslice, `effects: { highlightSlide: true }`.
+
+**Límite conocido:** en «Simple», el Switch apagado se ve igual que en la 0.9.8, y su contraste con el fondo no llega a 3:1 (1,53:1 en claro y 1,84:1 en oscuro). Para darle un borde que sí llega, pon `--mimi-choice-switch-border` en claro y en oscuro:
+
+```ts
+const switchBorder = { '--mimi-choice-switch-border': 'var(--mimi-input)' } as const;
+
+provideMimiTheme({
+  ...MIMI_THEME_SIMPLE,
+  variables: { ...MIMI_THEME_SIMPLE.variables, ...switchBorder },
+  darkVariables: { ...MIMI_THEME_SIMPLE.darkVariables, ...switchBorder },
+});
+```
+
+### Cómo actualizar desde la 0.9.9
+
+Instala la 0.10.0 (`npm i -D @mimi-ng/cli@0.10.0`, o con tu gestor) y ejecuta `ng g mimi` con **todos** tus componentes, para que no convivan los dos aspectos; con `--dry-run` ves antes lo que haría. Cambian el tema, las utilidades y casi todos los componentes.
+
+- **No modificaste nada:** se actualiza solo.
+- **Modificaste el tema o un componente:** la CLI no cambia nada y muestra el aviso de siempre, con sus tres salidas (`--overwrite`, adaptar a mano o `--partial`). Con `--partial`, los componentes nuevos sobre tu tema de antes se ven como antes: cada variable nueva tiene de respaldo su valor anterior.
+
+Revisa esto en tu app:
+
+- **Altos:** un control `md` pasa de 40 a 44 px, `sm` de 32 a 34 y `lg` de 48 a 50. Para los de antes en botones y campos, `controls: { height: 'var(--mimi-control-height-touch, 2.5rem)', heightSm: '2rem', heightLg: '3rem' }` en tu preset (así, con el dedo siguen en 44). Tabs, Toggle Group y las opciones de las listas tienen sus propias medidas: para todas, el tema «Simple».
+- **Radio:** `--mimi-radius` pasa de 12 a 16 px. En botones y campos, el radio sale además del alto (13, 17 y 19 px en `sm`, `md` y `lg`), así que un campo y el botón de al lado coinciden. Tus variables (`--mimi-radius`, `--mimi-input-radius`, `--mimi-select-radius`…) siguen mandando.
+- **Un color propio en oscuro, escrito en tu CSS:** los botones sólidos usan ahora `--mimi-primary-solid`. Si cambias `--mimi-primary` dentro de `.dark`, pon también `--mimi-primary-solid` y `--mimi-primary-solid-foreground`. Con `provideMimiTheme` no hace falta.
+- **Card** es ahora `relative isolate`: un elemento con `z-index` dentro de una tarjeta ya no se compara con los de fuera. Y con `overflow-hidden` en la tarjeta, la luz del borde no se ve.
+- **Data Table:** la paginación flota abajo al centro. Para la barra de antes, `paginationPosition="bar"`.
+- **Chip** ya no sigue a `--mimi-badge-radius`: usa `--mimi-radius-mark` (o `--mimi-chip-radius`).
+- **`--mimi-table-bg`** en Data Table pinta las filas, y no la caja de fuera.
+
+### Componentes
+
+**Nuevo:**
+
+- **Input Group** (`ng g mimi input-group`): íconos, textos y botones dentro de la caja de un Input. El valor y el formulario siguen en tu `<input mimiInput>`.
+- **Data Table:** la entrada opcional `paginationPosition` (`floating` o `bar`).
+
+**Aspecto nuevo:**
+
+- **Una luz sigue al puntero** en el borde de botones, campos y tarjetas. No aparece con el dedo ni si el sistema pide reducir el movimiento.
+- **Lo elegido se ve igual en todas partes:** violeta suave con borde, en Tabs, Toggle Group, Pagination, listas y calendarios. Lo resaltado, en gris. En Select y Combobox, lo elegido va en negrita y sin chulito (vuelve en alto contraste).
+- **La píldora se desliza** hasta lo elegido y, en las listas y los menús, sigue al puntero y al teclado.
+- **Botones:** los de color, sólidos y con texto blanco; los demás, con el fondo suave de los campos. Botones y campos se hunden un poco al presionar.
+- **Checkbox, Radio Group y Switch**, más grandes (22 px en `md`).
+- **Tooltip**, una tarjeta pequeña con borde; **Toast**, neutro, con el color solo en el ícono; **Data Table** y **Accordion**, una caja con tarjetas dentro.
+
+**Arreglado:**
+
+- **Alto contraste** (los colores forzados de Windows): se ve la opción activa con el teclado en Select, Combobox y los menús, y lo elegido en Tabs y Toggle Group.
+- **Pagination:** el foco de «Registros por página» se ve con un contorno; antes solo tenía un halo muy suave.
+
+### Tema
+
+- **`effects`** en el preset: `glow`, `highlightSlide`, `press` y `motion`, para apagar o graduar la luz, el deslizamiento, el hundido y los resortes.
+- **`MIMI_THEME_SIMPLE`**, y las variables nuevas (`--mimi-glow-*`, `--mimi-selected-*`, `--mimi-highlight-*`, `--mimi-<tono>-solid` y los radios por pieza).
+- **Utilidades nuevas:** `utils/light.ts`, `utils/pill.ts` y `utils/list-pill.ts`; la CLI las copia con los componentes que las usan.
+
+### Documentación
+
+- El menú «Tema» del sitio deja elegir entre Mimi y Simple.
+- Página nueva de Input Group, y las medidas de todas las páginas al día.
+
+## 0.9.9 (22/12/2026): el manifiesto para tu asistente de IA
 
 Sin rupturas (spec 12): ningún nombre público, entrada, salida ni valor por defecto cambia ni se quita.
 

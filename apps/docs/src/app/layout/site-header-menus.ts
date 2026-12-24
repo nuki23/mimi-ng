@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MimiBadge } from '@/components/ui/badge';
 import { MimiDropdownMenuImports } from '@/components/ui/dropdown-menu';
 import type { MimiSize } from '@/components/ui/utils/size';
+import { SITE_PRESETS, SitePresetService } from '../core/site-preset.service';
 import { SiteSizeService } from '../core/site-size.service';
 import { LANGUAGES, SITE_LOCALE } from '../i18n/locale';
 import { SiteLocaleService } from '../i18n/site-locale.service';
@@ -9,9 +10,6 @@ import { SiteIconButton } from './icon-button';
 import { injectShellText } from './shell-text';
 
 const SIZES: readonly MimiSize[] = ['sm', 'md', 'lg'];
-
-/** Los temas del sitio: hoy, Mimi; los otros cuatro llegan con la 1.0-21. Su frase, en `t.themes`. */
-const THEMES = [{ id: 'mimi', name: 'Mimi' }] as const;
 
 /**
  * Los menús «Idioma» y «Tema» de la cabecera (diseño nuevo, 08/12/2026; D11), con el Dropdown Menu
@@ -21,7 +19,7 @@ const THEMES = [{ id: 'mimi', name: 'Mimi' }] as const;
  *
  * - **Idioma:** Español e English (1.0-22): el actual marcado; el otro abre la misma página en ese
  *   idioma, recargando (`switchLocale`).
- * - **Tema:** los temas que tiene el sitio (hoy, Mimi; los otros cuatro son la 1.0-21), el tamaño
+ * - **Tema:** los temas que tiene el sitio (Mimi y Simple; los otros son la 1.0-21), el tamaño
  *   de los componentes (`sm · md · lg`, todo el sitio) y «Crea el tuyo · Próximamente».
  */
 @Component({
@@ -79,14 +77,14 @@ const THEMES = [{ id: 'mimi', name: 'Mimi' }] as const;
         type="button"
         appIconBtn="text"
         mimiDropdownMenuTrigger
-        [attr.aria-label]="t.themeName"
+        [attr.aria-label]="t.theme + ': ' + preset.name()"
         class="max-lg:size-11 max-lg:px-0"
       >
         <span
           aria-hidden="true"
           class="size-4 rounded-full border border-input bg-primary lg:size-2.5"
         ></span>
-        <span aria-hidden="true" class="max-lg:hidden">{{ t.themeName }}</span>
+        <span aria-hidden="true" class="max-lg:hidden">{{ t.theme }}: {{ preset.name() }}</span>
         <svg
           class="max-lg:hidden"
           viewBox="0 0 24 24"
@@ -102,7 +100,11 @@ const THEMES = [{ id: 'mimi', name: 'Mimi' }] as const;
       </button>
       <!-- Diseño del 08/12/2026 (docs/diseno/sitio-nuevo.md, «Cabecera»; Button.dc.html). -->
       <ng-template mimiDropdownMenuContent>
-        <mimi-menu-radio-group value="mimi" [aria-label]="t.theme">
+        <mimi-menu-radio-group
+          [value]="preset.preset()"
+          (valueChange)="pickPreset($event)"
+          [aria-label]="t.theme"
+        >
           @for (theme of themes; track theme.id) {
             <mimi-menu-radio-item [value]="theme.id" [textValue]="theme.name" [class]="themeItem">
               <span class="flex min-w-0 flex-1 items-center gap-2.5 text-left">
@@ -114,13 +116,14 @@ const THEMES = [{ id: 'mimi', name: 'Mimi' }] as const;
                 </span>
                 <span class="flex min-w-0 flex-1 flex-col">
                   <span class="text-sm font-semibold">{{ theme.name }}</span>
-                  <span class="text-xs whitespace-normal text-muted-foreground">{{
-                    t.themes[theme.id]
-                  }}</span>
+                  <span
+                    class="text-xs whitespace-normal text-[color:var(--mimi-highlight-muted,var(--mimi-muted-foreground))]"
+                    >{{ t.themes[theme.id] }}</span
+                  >
                 </span>
                 <svg
                   data-slot="check"
-                  class="size-4 shrink-0 text-primary"
+                  class="size-4 shrink-0 text-primary [display:var(--mimi-list-check,block)] forced-colors:block"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -178,7 +181,8 @@ const THEMES = [{ id: 'mimi', name: 'Mimi' }] as const;
 export class SiteHeaderMenus {
   protected readonly size = inject(SiteSizeService);
   protected readonly sizes = SIZES;
-  protected readonly themes = THEMES;
+  protected readonly preset = inject(SitePresetService);
+  protected readonly themes = SITE_PRESETS;
   protected readonly t = injectShellText();
   protected readonly locale = inject(SITE_LOCALE);
   protected readonly languages = LANGUAGES;
@@ -188,12 +192,20 @@ export class SiteHeaderMenus {
     const option = LANGUAGES.find((l) => l.locale === value);
     if (option) this.siteLocale.switchTo(option.locale);
   }
-  /** Fila de un tema: alta, sin el punto del radio (la marca es el check de la derecha). */
+  /**
+   * Fila de un tema: alta, sin el punto del radio. El elegido, en violeta suave con borde; en
+   * «Simple» y en alto contraste, con el check de la derecha.
+   */
   protected readonly themeItem =
-    'h-auto! min-h-12 py-2 [&>[data-slot=menu-mark]]:hidden [&:not([aria-checked=true])_[data-slot=check]]:invisible';
-  /** Un botón del control segmentado: el elegido, con fondo y sombra; en mono, centrado. */
+    'h-auto! min-h-12 py-2 aria-checked:bg-[color:var(--mimi-selected-bg,transparent)] aria-checked:text-[color:var(--mimi-selected-fg,inherit)] aria-checked:shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)] [&>[data-slot=menu-mark]]:hidden [&:not([aria-checked=true])_[data-slot=check]]:invisible';
+  /** Un botón del control segmentado: el elegido, como el tema elegido; en mono, centrado. */
   protected readonly sizeItem =
-    'h-8 flex-1 justify-center px-0 font-mono text-[0.8125rem] text-muted-foreground [&>[data-slot=menu-mark]]:hidden [&>span]:flex-none aria-checked:bg-background aria-checked:text-foreground aria-checked:shadow-sm';
+    'h-8 flex-1 justify-center px-0 font-mono text-[0.8125rem] text-muted-foreground [&>[data-slot=menu-mark]]:hidden [&>span]:flex-none aria-checked:bg-[color:var(--mimi-selected-bg,var(--mimi-background))] aria-checked:text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] aria-checked:shadow-[shadow:var(--mimi-selected-shadow,0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1))]';
+
+  protected pickPreset(value: unknown): void {
+    const option = SITE_PRESETS.find((p) => p.id === value);
+    if (option) void this.preset.set(option.id);
+  }
 
   protected pickSize(value: unknown): void {
     if (SIZES.includes(value as MimiSize)) this.size.set(value as MimiSize);

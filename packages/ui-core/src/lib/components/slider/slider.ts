@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from '@/components/ui/utils/cn';
-import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
+import { buttonFocusOutsideStyles } from '@/components/ui/utils/control-styles';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_FIELD_CONTROL,
@@ -57,7 +57,7 @@ const THUMB_BASE = cn(
   'not-aria-disabled:not-aria-readonly:active:shadow-[shadow:var(--mimi-slider-thumb-active-shadow,0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]',
   // Deshabilitado y solo lectura como los demás campos (utils/field-styles): sin hover.
   'aria-disabled:cursor-not-allowed aria-readonly:cursor-default',
-  buttonFocusStyles,
+  buttonFocusOutsideStyles,
 );
 const DRAGGING =
   'scale-[1.12] cursor-grabbing shadow-[shadow:var(--mimi-slider-thumb-active-shadow,0_0_0_8px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]';
@@ -150,10 +150,10 @@ const FILL = {
           <span
             aria-hidden="true"
             data-slot="bubble"
-            class="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-[7px] bg-tooltip px-2 py-1 text-xs font-semibold whitespace-nowrap text-tooltip-foreground tabular-nums forced-colors:border-[length:var(--mimi-border-width,1px)]"
+            class="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-[var(--mimi-tooltip-radius,7px)] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-tooltip px-2 py-1 text-xs font-semibold whitespace-nowrap text-tooltip-foreground tabular-nums shadow-[shadow:var(--mimi-float-shadow,0_0_transparent)] forced-colors:border-[length:var(--mimi-border-width,1px)]"
             >{{ thumb.text
             }}<span
-              class="absolute -bottom-[3px] left-1/2 -ml-[3.5px] size-[7px] rotate-45 bg-tooltip forced-colors:-bottom-[4px] forced-colors:border-r-[length:var(--mimi-border-width,1px)] forced-colors:border-b-[length:var(--mimi-border-width,1px)]"
+              class="absolute -bottom-[3px] left-1/2 -ml-[3.5px] size-[7px] rotate-45 border-r-[length:var(--mimi-rim-width,0px)] border-b-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-tooltip forced-colors:-bottom-[4px] forced-colors:border-r-[length:var(--mimi-border-width,1px)] forced-colors:border-b-[length:var(--mimi-border-width,1px)]"
             ></span
           ></span>
         }

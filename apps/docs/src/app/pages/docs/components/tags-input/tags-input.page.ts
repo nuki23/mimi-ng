@@ -64,7 +64,7 @@ export const TAGS_INPUT_PAGE: DocPage = {
         id: 'sizes',
         title: 'Tamaños',
         sentence:
-          '`sm`, `md` y `lg` cambian el alto mínimo de la caja (32, 40 y 48 px); el texto queda en 14 px.',
+          '`sm`, `md` y `lg` cambian el alto mínimo de la caja (34, 44 y 50 px) y su texto.',
         component: TagsInputSizesExample,
         source: sizesSource as string,
       },

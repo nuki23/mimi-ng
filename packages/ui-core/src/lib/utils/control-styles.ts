@@ -5,10 +5,16 @@
  */
 
 /**
- * Foco de botones: contorno del color de anillo, separado 2px. Su grosor es un píxel menos que
- * `--mimi-focus-ring-width` (2px con el tema por defecto).
+ * Foco de botones: contorno del color de anillo, por dentro del elemento (`--mimi-focus-offset`,
+ * -2px; con «Simple», separado 2px). Su grosor es un píxel menos que `--mimi-focus-ring-width` (2px
+ * con el tema por defecto). Lo que lleva el color primario de fondo (o cualquier color, como una
+ * muestra) usa `buttonFocusOutsideStyles`: por dentro, el violeta no se vería.
  */
 export const buttonFocusStyles =
+  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring';
+
+/** El mismo contorno, siempre separado 2px. */
+export const buttonFocusOutsideStyles =
   'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring';
 
 /** Foco de Input y Textarea: borde de anillo y halo ring-soft de `--mimi-focus-ring-width`. */

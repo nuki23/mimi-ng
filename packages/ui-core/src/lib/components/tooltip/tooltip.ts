@@ -91,6 +91,7 @@ function normalizeName(value: string): string {
   template: `
     <div
       data-mimi-overlay-panel
+      data-mimi-spring
       role="tooltip"
       [id]="panelId()"
       [class]="classes()"
@@ -130,7 +131,8 @@ export class MimiTooltipPanel {
     cn(
       'relative flex w-max max-w-[calc(100vw_-_16px)] items-center gap-2 px-[var(--mimi-tooltip-px,10px)] py-1.5',
       'rounded-[var(--mimi-tooltip-radius,8px)] bg-[color:var(--mimi-tooltip-bg,var(--mimi-tooltip))] text-[color:var(--mimi-tooltip-fg,var(--mimi-tooltip-foreground))]',
-      'text-[length:var(--mimi-tooltip-text,var(--mimi-tooltip-font-size,0.78125rem))] font-medium shadow-[shadow:var(--mimi-shadow-neutral)]',
+      'text-[length:var(--mimi-tooltip-text,var(--mimi-tooltip-font-size,0.78125rem))] font-[weight:var(--mimi-tooltip-font-weight,500)] shadow-[shadow:var(--mimi-float-shadow,var(--mimi-shadow-neutral))]',
+      'border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)]',
       // Puente invisible sobre la separación: el puntero pasa del trigger al tooltip sin salir.
       "before:absolute before:content-['']",
       'data-[side=top]:before:inset-x-0 data-[side=top]:before:top-full data-[side=top]:before:h-[10px]',
@@ -143,6 +145,12 @@ export class MimiTooltipPanel {
 
   protected readonly arrowClasses = cn(
     'pointer-events-none absolute size-[var(--mimi-tooltip-arrow,8px)] rotate-45 rounded-[1px] bg-[color:var(--mimi-tooltip-bg,var(--mimi-tooltip))]',
+    // El borde del tooltip sigue por los dos lados de la flecha que quedan fuera.
+    'border-[color:var(--mimi-rim,transparent)]',
+    'data-[side=top]:border-r-[length:var(--mimi-rim-width,0px)] data-[side=top]:border-b-[length:var(--mimi-rim-width,0px)]',
+    'data-[side=bottom]:border-t-[length:var(--mimi-rim-width,0px)] data-[side=bottom]:border-l-[length:var(--mimi-rim-width,0px)]',
+    'data-[side=left]:border-t-[length:var(--mimi-rim-width,0px)] data-[side=left]:border-r-[length:var(--mimi-rim-width,0px)]',
+    'data-[side=right]:border-b-[length:var(--mimi-rim-width,0px)] data-[side=right]:border-l-[length:var(--mimi-rim-width,0px)]',
     'data-[side=top]:bottom-[calc(var(--mimi-tooltip-arrow,8px)/-2)] data-[side=top]:left-[var(--mimi-tooltip-arrow-offset,50%)] data-[side=top]:-translate-x-1/2',
     'data-[side=bottom]:top-[calc(var(--mimi-tooltip-arrow,8px)/-2)] data-[side=bottom]:left-[var(--mimi-tooltip-arrow-offset,50%)] data-[side=bottom]:-translate-x-1/2',
     'data-[side=left]:right-[calc(var(--mimi-tooltip-arrow,8px)/-2)] data-[side=left]:top-[var(--mimi-tooltip-arrow-offset,50%)] data-[side=left]:-translate-y-1/2',
@@ -366,7 +374,9 @@ export class MimiTooltip {
     strategy.positionChanges.subscribe(({ connectionPair }) => {
       const side = mimiPlacedSide(connectionPair);
       this.placedSide.set(side);
-      const panel = this.panelRef?.location.nativeElement.firstElementChild as HTMLElement | null;
+      const inner = this.panelRef?.location.nativeElement.firstElementChild as HTMLElement | null;
+      // Se mide el contenedor del overlay: el tooltip empieza encogido (el resorte) y daría otra caja.
+      const panel = inner?.closest<HTMLElement>('.cdk-overlay-pane') ?? inner;
       this.arrowOffset.set(
         panel
           ? mimiArrowOffset(

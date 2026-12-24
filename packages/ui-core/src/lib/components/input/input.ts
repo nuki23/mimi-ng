@@ -5,6 +5,7 @@ import {
   type MimiFieldControl,
   injectFieldState,
 } from '@/components/ui/utils/field-state';
+import { MimiLight } from '@/components/ui/utils/light';
 import { injectMimiSize } from '@/components/ui/utils/size';
 import { type MimiInputSize, mimiInputVariants } from './input.variants';
 
@@ -20,6 +21,7 @@ import { type MimiInputSize, mimiInputVariants } from './input.variants';
   // mimi-form-field lo encuentra por este token (utils/field-state.ts).
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiInput }],
   exportAs: 'mimiInput',
+  hostDirectives: [MimiLight],
   host: {
     '[class]': 'classes()',
     '[attr.aria-invalid]': 'showInvalid() ? "true" : null',

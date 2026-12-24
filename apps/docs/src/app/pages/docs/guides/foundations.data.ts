@@ -24,6 +24,7 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   'image-preview': ['cdk'],
   sidebar: ['cdk'],
   input: ['forms'],
+  'input-group': ['forms'],
   textarea: ['forms'],
   switch: ['forms'],
   checkbox: ['forms'],
@@ -362,7 +363,7 @@ export class FoundationData {
     },
     {
       packages: '@angular/forms (ya está en tu proyecto)',
-      components: 'Input, Textarea, Switch, Checkbox y FormField',
+      components: 'Input, Input Group, Textarea, Switch, Checkbox y FormField',
     },
     {
       packages: '@angular/cdk',

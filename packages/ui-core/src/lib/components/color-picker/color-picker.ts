@@ -18,9 +18,10 @@ import type { FormValueControl } from '@angular/forms/signals';
 import { MimiInput } from '@/components/ui/input';
 import { MimiPopover, MimiPopoverContent, MimiPopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import type { MimiOverlayPresentation } from '@/components/ui/utils/overlay-config';
-import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
+import { buttonFocusOutsideStyles } from '@/components/ui/utils/control-styles';
 import { fieldTriggerStyles } from '@/components/ui/utils/field-styles';
 import {
   MIMI_FIELD_CONTROL,
@@ -56,10 +57,10 @@ const SPECTRUM =
 const THUMB =
   'pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-[length:calc(var(--mimi-border-width,1px)*2)] border-[color:var(--mimi-color-picker-thumb-border,oklch(1_0_0))] shadow-[shadow:var(--mimi-color-picker-thumb-shadow,0_0_0_1px_oklch(0_0_0/.25),0_2px_4px_oklch(0_0_0/.3))]';
 /** El foco del área y del tono: el contorno de los botones (separado 2px). */
-const SLIDER_FOCUS = buttonFocusStyles;
+const SLIDER_FOCUS = buttonFocusOutsideStyles;
 const SWATCH_BASE = cn(
   'size-full cursor-pointer border-0 shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-color-picker-swatch-border,oklch(0_0_0/.1))] mimi-transition hover:scale-[1.12] active:scale-(--mimi-press-scale-sm)',
-  buttonFocusStyles,
+  buttonFocusOutsideStyles,
 );
 const SWATCH = {
   palette: cn(SWATCH_BASE, 'aspect-square rounded-full'),
@@ -79,12 +80,12 @@ const FORMAT = {
   on: cn(
     FORMAT_ITEM,
     'bg-background text-foreground shadow-[shadow:var(--mimi-color-picker-format-shadow,0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1))]',
-    buttonFocusStyles,
+    buttonFocusOutsideStyles,
   ),
   off: cn(
     FORMAT_ITEM,
     'bg-transparent text-muted-foreground hover:text-foreground',
-    buttonFocusStyles,
+    buttonFocusOutsideStyles,
   ),
 } as const;
 const SECTION_TITLE =
@@ -625,8 +626,8 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
 
 /** El disparador: la caja de Input con la muestra y el valor. */
 const TRIGGER_CLASSES = cn(
-  'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-3 text-left font-mono text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground',
-  'rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))]',
+  'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-[var(--mimi-input-px,0.75rem)] text-left font-mono text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground',
+  'rounded-[var(--mimi-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   // Los estados de todos los campos (utils/field-styles), como el disparador de Date Picker.
   fieldTriggerStyles,
 );
@@ -644,9 +645,9 @@ let nextInputId = 0;
  */
 @Component({
   selector: 'mimi-color-input',
-  imports: [MimiPopover, MimiPopoverTrigger, MimiPopoverContent, MimiColorPicker],
+  imports: [MimiLight, MimiPopover, MimiPopoverTrigger, MimiPopoverContent, MimiColorPicker],
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiColorInput }],
-  // `size`: el alto del disparador (32 / 40 / 48 px, como Input) y el selector del panel,
+  // `size`: el alto del disparador (34 / 44 / 50 px, como Input) y el selector del panel,
   // que se pinta en un overlay y por eso recibe el tamaño de verdad (`effective()`).
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   template: `
@@ -666,6 +667,7 @@ let nextInputId = 0;
         #trigger
         type="button"
         mimiPopoverTrigger
+        mimiLight
         [id]="controlId()"
         [class]="classes()"
         [disabled]="disabled()"

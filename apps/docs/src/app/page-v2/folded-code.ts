@@ -56,7 +56,7 @@ let nextId = 0;
       } @else {
         <div
           data-slot="fade"
-          class="absolute inset-x-0 bottom-0 flex h-16 items-end justify-center bg-linear-to-b from-transparent to-muted to-70% pb-2.5"
+          class="absolute inset-x-0 bottom-0 flex h-16 items-end justify-center bg-linear-to-b from-transparent to-muted to-70% pb-2"
         >
           <button
             type="button"

@@ -1,5 +1,6 @@
 import { Directive, ElementRef, computed, inject, input } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_FIELD_CONTROL,
@@ -15,7 +16,7 @@ import { mimiTextareaVariants } from './textarea.variants';
  */
 @Directive({
   selector: 'textarea[mimiTextarea]',
-  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
+  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }, MimiLight],
   // mimi-form-field lo encuentra por este token (utils/field-state.ts).
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiTextarea }],
   exportAs: 'mimiTextarea',

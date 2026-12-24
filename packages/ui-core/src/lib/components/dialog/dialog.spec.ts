@@ -183,9 +183,9 @@ describe('MimiDialog', { timeout: 20_000 }, () => {
       'w-[var(--mimi-dialog-width,420px)]',
       'max-w-[calc(100vw_-_32px)]',
       'max-h-[calc(100dvh_-_32px)]',
-      'rounded-[var(--mimi-dialog-radius,var(--mimi-radius-card))]',
+      'rounded-[var(--mimi-dialog-radius,var(--mimi-radius-table,var(--mimi-radius-card)))]',
       'bg-[color:var(--mimi-dialog-bg,var(--mimi-popover))]',
-      'shadow-[shadow:var(--mimi-dialog-shadow,var(--mimi-shadow-popover))]',
+      'shadow-[shadow:var(--mimi-dialog-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
       'text-popover-foreground',
     ]) {
       expect(panel()!.classList).toContain(cls);

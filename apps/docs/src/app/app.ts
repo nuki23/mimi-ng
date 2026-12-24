@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { SitePresetService } from './core/site-preset.service';
 import { MobileNav } from './layout/mobile-nav';
 import { MobileNavService } from './layout/mobile-nav.service';
 import { SiteHeader } from './layout/site-header';
@@ -43,6 +44,8 @@ export class App {
   protected readonly navigation = inject(Router).currentNavigation;
 
   constructor() {
+    // El tema elegido, también en la vista previa de los Blocks, que no tiene cabecera.
+    inject(SitePresetService);
     const injector = inject(Injector);
     const destroyRef = inject(DestroyRef);
     let preload = true;

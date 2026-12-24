@@ -67,6 +67,18 @@ async function enter(page: Page, selector: string, how: string) {
   await page.waitForTimeout(400);
 }
 
+/**
+ * Espera a que terminen las transiciones, no un tiempo fijo: en la CI de la 0.10.0, WebKit leyó el
+ * fondo del botón a mitad de camino a los 400 ms (la transición es más corta, pero con el equipo
+ * cargado aún no había terminado).
+ */
+const settled = (el: Locator) =>
+  expect
+    .poll(() =>
+      el.evaluate((node) => node.getAnimations().filter((a) => a instanceof CSSTransition).length),
+    )
+    .toBe(0);
+
 /** Todos los estilos calculados del elemento (menos los del fondo sin imagen). */
 const computed = (el: Locator) =>
   el.evaluate(
@@ -98,10 +110,12 @@ for (const [path, selector, how] of CASES) {
     const classes = await el.getAttribute('class');
     expect(classes, 'el componente lleva las clases nuevas').toMatch(/focus-lift|hover-lift/);
     await enter(page, selector, how);
+    await settled(el);
     const withNew = await computed(el);
     const shotWith = await el.screenshot({ animations: 'disabled', caret: 'hide' });
     await stripNew(el);
     await page.waitForTimeout(400);
+    await settled(el);
     const withoutNew = await computed(el);
     const shotWithout = await el.screenshot({ animations: 'disabled', caret: 'hide' });
     expect(withNew).toEqual(withoutNew);

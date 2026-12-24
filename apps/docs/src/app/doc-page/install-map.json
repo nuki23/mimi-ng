@@ -2,10 +2,14 @@
   "accordion": { "items": ["utils/size"], "packages": [], "css": [] },
   "avatar": { "items": ["utils/size"], "packages": [], "css": [] },
   "badge": { "items": ["utils/size"], "packages": [], "css": [] },
-  "button": { "items": ["utils/size"], "packages": [], "css": [] },
+  "button": { "items": ["utils/light", "utils/size"], "packages": [], "css": [] },
   "button-group": { "items": ["utils/size"], "packages": [], "css": [] },
-  "calendar": { "items": ["utils/size"], "packages": ["@angular/cdk"], "css": [] },
-  "card": { "items": ["utils/size"], "packages": [], "css": [] },
+  "calendar": {
+    "items": ["utils/list-pill", "utils/pill", "utils/size"],
+    "packages": ["@angular/cdk"],
+    "css": []
+  },
+  "card": { "items": ["utils/light", "utils/size"], "packages": [], "css": [] },
   "checkbox": {
     "items": ["utils/field-state", "utils/field-styles", "utils/size"],
     "packages": ["@angular/forms"],
@@ -17,6 +21,7 @@
       "popover",
       "utils/field-state",
       "utils/field-styles",
+      "utils/light",
       "utils/overlay",
       "utils/overlay-config",
       "utils/sheet",
@@ -31,8 +36,11 @@
       "option-list",
       "utils/field-state",
       "utils/field-styles",
+      "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -40,17 +48,33 @@
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "command": {
-    "items": ["dialog", "option-list", "utils/overlay", "utils/overlay-config", "utils/size"],
+    "items": [
+      "dialog",
+      "option-list",
+      "utils/list-pill",
+      "utils/overlay",
+      "utils/overlay-config",
+      "utils/pill",
+      "utils/size"
+    ],
     "packages": ["@angular/aria", "@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "confirm": {
-    "items": ["button", "dialog", "utils/overlay", "utils/size"],
+    "items": ["button", "dialog", "utils/light", "utils/overlay", "utils/size"],
     "packages": ["@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "context-menu": {
-    "items": ["menu", "utils/overlay", "utils/overlay-config", "utils/sheet", "utils/size"],
+    "items": [
+      "menu",
+      "utils/list-pill",
+      "utils/overlay",
+      "utils/overlay-config",
+      "utils/pill",
+      "utils/sheet",
+      "utils/size"
+    ],
     "packages": ["@angular/aria", "@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
@@ -70,8 +94,11 @@
       "toggle-group",
       "utils/field-state",
       "utils/field-styles",
+      "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -84,8 +111,11 @@
       "popover",
       "utils/field-state",
       "utils/field-styles",
+      "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -99,8 +129,11 @@
       "popover",
       "utils/field-state",
       "utils/field-styles",
+      "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -113,13 +146,21 @@
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "dropdown-menu": {
-    "items": ["menu", "utils/overlay", "utils/overlay-config", "utils/sheet", "utils/size"],
+    "items": [
+      "menu",
+      "utils/list-pill",
+      "utils/overlay",
+      "utils/overlay-config",
+      "utils/pill",
+      "utils/sheet",
+      "utils/size"
+    ],
     "packages": ["@angular/aria", "@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "empty": { "items": ["utils/size"], "packages": [], "css": [] },
   "file-upload": {
-    "items": ["button", "progress", "utils/field-state", "utils/size"],
+    "items": ["button", "progress", "utils/field-state", "utils/light", "utils/size"],
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   },
@@ -130,12 +171,17 @@
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "input": {
-    "items": ["utils/field-state", "utils/field-styles", "utils/size"],
+    "items": ["utils/field-state", "utils/field-styles", "utils/light", "utils/size"],
+    "packages": ["@angular/forms"],
+    "css": []
+  },
+  "input-group": {
+    "items": ["input", "utils/field-state", "utils/field-styles", "utils/light", "utils/size"],
     "packages": ["@angular/forms"],
     "css": []
   },
   "input-mask": {
-    "items": ["utils/field-state", "utils/field-styles", "utils/size"],
+    "items": ["utils/field-state", "utils/field-styles", "utils/light", "utils/size"],
     "packages": ["@angular/forms"],
     "css": []
   },
@@ -146,7 +192,7 @@
   },
   "loading": { "items": ["utils/size"], "packages": ["@angular/cdk"], "css": [] },
   "number-input": {
-    "items": ["utils/field-state", "utils/field-styles", "utils/size"],
+    "items": ["utils/field-state", "utils/field-styles", "utils/light", "utils/size"],
     "packages": ["@angular/forms"],
     "css": []
   },
@@ -158,8 +204,11 @@
       "select",
       "utils/field-state",
       "utils/field-styles",
+      "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -167,7 +216,7 @@
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "password": {
-    "items": ["input", "utils/field-state", "utils/field-styles", "utils/size"],
+    "items": ["input", "utils/field-state", "utils/field-styles", "utils/light", "utils/size"],
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   },
@@ -193,8 +242,11 @@
       "option-list",
       "utils/field-state",
       "utils/field-styles",
+      "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -212,6 +264,7 @@
       "button",
       "sheet",
       "tooltip",
+      "utils/light",
       "utils/overlay",
       "utils/overlay-config",
       "utils/sheet",
@@ -234,14 +287,18 @@
     "css": []
   },
   "table": { "items": ["utils/size"], "packages": [], "css": [] },
-  "tabs": { "items": ["utils/size"], "packages": ["@angular/aria"], "css": [] },
+  "tabs": {
+    "items": ["utils/light", "utils/pill", "utils/size"],
+    "packages": ["@angular/aria"],
+    "css": []
+  },
   "tags-input": {
-    "items": ["chip", "utils/field-state", "utils/field-styles", "utils/size"],
+    "items": ["chip", "utils/field-state", "utils/field-styles", "utils/light", "utils/size"],
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   },
   "textarea": {
-    "items": ["utils/field-state", "utils/field-styles", "utils/size"],
+    "items": ["utils/field-state", "utils/field-styles", "utils/light", "utils/size"],
     "packages": ["@angular/forms"],
     "css": []
   },
@@ -250,8 +307,11 @@
       "popover",
       "utils/field-state",
       "utils/field-styles",
+      "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -260,12 +320,12 @@
   },
   "timeline": { "items": [], "packages": [], "css": [] },
   "toast": {
-    "items": ["button", "utils/overlay", "utils/size"],
+    "items": ["button", "utils/light", "utils/overlay", "utils/size"],
     "packages": ["@angular/cdk"],
     "css": []
   },
   "toggle-group": {
-    "items": ["utils/size"],
+    "items": ["utils/light", "utils/pill", "utils/size"],
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   },

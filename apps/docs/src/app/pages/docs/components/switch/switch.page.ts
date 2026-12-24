@@ -28,7 +28,7 @@ const INPUTS: ApiRow[] = [
     name: 'size',
     type: "'sm' | 'md' | 'lg'",
     default: "'md' (o el del contenedor con mimiSize)",
-    description: 'Pista de 32×18, 36×20 o 44×24 px, con el texto al tamaño de la escala.',
+    description: 'Pista de 32×18, 38×22 o 44×26 px, con el texto al tamaño de la escala.',
   },
   {
     name: 'disabled',
@@ -118,7 +118,7 @@ export const SWITCH_PAGE: DocPage = {
         id: 'sizes',
         title: 'Tamaños',
         sentence:
-          '`sm` (32×18 px), `md` (36×20 px) y `lg` (44×24 px). Para todo un formulario, ponlo una vez en el contenedor con `mimiSize`.',
+          '`sm` (32×18 px), `md` (38×22 px) y `lg` (44×26 px). Para todo un formulario, ponlo una vez en el contenedor con `mimiSize`.',
         component: SwitchSizesExample,
         source: sizesSource as string,
       },

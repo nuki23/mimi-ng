@@ -17,7 +17,7 @@ const SIZE_SCALE =
 
 export const mimiInputVariants = cva(
   [
-    'w-full min-w-0 rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))]',
+    'w-full min-w-0 rounded-[var(--mimi-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
     'shadow-[shadow:var(--mimi-shadow-field,0_0_transparent)] border-[length:var(--mimi-input-border-width,var(--mimi-border-width,1px))] border-[color:var(--mimi-input-border,var(--mimi-input))] bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]',
     'px-[var(--mimi-input-px,0.75rem)] font-sans text-[color:var(--mimi-input-fg,var(--mimi-foreground))] mimi-transition',
     'placeholder:text-[color:var(--mimi-input-placeholder,var(--mimi-muted-foreground))]',

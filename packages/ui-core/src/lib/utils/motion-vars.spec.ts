@@ -1,4 +1,5 @@
 import { mimiThemeToCss } from '@/components/ui/theme/provider';
+import { MIMI_THEME_SIMPLE } from '@/components/ui/theme/simple';
 import { mimiButtonVariants } from '@/components/ui/button';
 import { cn } from '@/components/ui/utils/cn';
 import {
@@ -112,7 +113,11 @@ describe('Variables de movimiento para temas (1.0-23)', () => {
       (m) => m[1],
     );
     expect(normal.replace(/\s+/g, ' ').trim()).toBe(
-      'background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease, scale 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.15s cubic-bezier(0.2, 0.8, 0.2, 1)',
+      'background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease, scale var(--mimi-move), translate var(--mimi-move)',
+    );
+    // Desde la 0.10.0, lo que se mueve lleva resorte; el tema «Simple» conserva el de la 0.9.2.
+    expect(MIMI_THEME_SIMPLE.variables?.['--mimi-move']).toBe(
+      '0.15s cubic-bezier(0.2, 0.8, 0.2, 1)',
     );
     expect(reduced).not.toContain('background-size');
   });

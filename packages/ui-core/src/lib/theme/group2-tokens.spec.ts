@@ -1,3 +1,5 @@
+import { MIMI_THEME_SIMPLE } from './simple';
+
 /**
  * Globales del Grupo 2 en theme-base.css (plan, G2.0b; spec 13, «Otros globales del diseño»).
  *
@@ -170,6 +172,26 @@ describe('compatibilidad con un tema sin los globales del Grupo 2 (G2.0b)', () =
   it('ningún respaldo es transparente (el componente quedaría invisible)', () => {
     const found = files.flatMap(([f, src]) =>
       [...src.matchAll(transparent)].map((m) => `${f}: ${m[0]}`),
+    );
+    expect(found).toEqual([]);
+  });
+
+  // Con `ng g mimi --partial`, los componentes nuevos quedan sobre el tema de antes: lo que agregó la
+  // 0.10.0 lleva su respaldo en la clase (el del tema nuevo no existe ahí). Las variables son las que
+  // «Simple» apaga y las de `mimi-shape`. `[--mimi-x:var(--mimi-y)]` no cuenta: el respaldo lo pone quien lee `--mimi-x`.
+  it('ningún componente usa una variable o un color de la 0.10.0 sin valor de respaldo', () => {
+    const added = Object.entries(MIMI_THEME_SIMPLE.variables ?? {})
+      .filter(([, value]) => value === 'initial')
+      .map(([name]) => name.replace('--mimi-', ''))
+      .concat('press-scale-field', 'field-radius', 'field-piece-radius', 'group-piece-radius')
+      .sort((a, b) => b.length - a.length)
+      .join('|');
+    const noFallback = new RegExp(
+      String.raw`(?<!\[--[\w-]+:)(?:var|-)\(--mimi-(?:${added})\)|(?<![\w-])(?:bg|text|border|shadow|ring|outline)-(?:primary|success|warning|info|destructive)-solid[\w-]*`,
+      'g',
+    );
+    const found = files.flatMap(([f, src]) =>
+      [...src.matchAll(noFallback)].map((m) => `${f}: ${m[0]}`),
     );
     expect(found).toEqual([]);
   });

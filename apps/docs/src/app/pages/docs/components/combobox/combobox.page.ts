@@ -84,7 +84,7 @@ export const COMBOBOX_PAGE: DocPage = {
         id: 'sizes',
         title: 'Tamaños',
         sentence:
-          '`sm`, `md` y `lg` cambian el alto del campo (32, 40 y 48 px), alineado con Input y Button.',
+          '`sm`, `md` y `lg` cambian el alto del campo (34, 44 y 50 px), alineado con Input y Button.',
         component: ComboboxSizesExample,
         source: sizesSource as string,
       },

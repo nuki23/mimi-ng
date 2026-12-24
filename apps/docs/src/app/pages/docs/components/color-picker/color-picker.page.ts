@@ -60,7 +60,7 @@ export const COLOR_PICKER_PAGE: DocPage = {
         id: 'sizes',
         title: 'Tamaños',
         sentence:
-          'Con `size` en el disparador: alto de 32, 40 o 48 px, como Input y Button; el selector del panel toma el mismo tamaño.',
+          'Con `size` en el disparador: alto de 34, 44 o 50 px, como Input y Button; el selector del panel toma el mismo tamaño.',
         component: ColorPickerSizesExample,
         source: sizesSource as string,
       },

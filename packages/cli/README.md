@@ -181,6 +181,7 @@ export class App {}
 - **FormField**: `ng g mimi form-field` · [documentación](https://ng.mimiworks.dev/docs/components/form-field)
 - **Image Preview**: `ng g mimi image-preview` · [documentación](https://ng.mimiworks.dev/docs/components/image-preview)
 - **Input**: `ng g mimi input` · [documentación](https://ng.mimiworks.dev/docs/components/input)
+- **Input Group**: `ng g mimi input-group` · [documentación](https://ng.mimiworks.dev/docs/components/input-group)
 - **Input Mask**: `ng g mimi input-mask` · [documentación](https://ng.mimiworks.dev/docs/components/input-mask)
 - **Input OTP**: `ng g mimi input-otp` · [documentación](https://ng.mimiworks.dev/docs/components/input-otp)
 - **Loading**: `ng g mimi loading` · [documentación](https://ng.mimiworks.dev/docs/components/loading)

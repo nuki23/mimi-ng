@@ -65,7 +65,7 @@ export const CHECKBOX_PAGE_EN: Translation<typeof CHECKBOX_PAGE> = {
       },
       {
         default: "'md' (or the container’s, with mimiSize)",
-        description: 'A 14, 16 or 20 px box, with the text at the scale size.',
+        description: 'An 18, 22 or 26 px box, with the text at the scale size.',
       },
       { description: 'Disables the control. With a form, the form sets it.' },
       { description: 'Read-only: visible and focusable, but it does not change.' },

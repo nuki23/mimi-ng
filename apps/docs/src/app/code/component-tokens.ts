@@ -196,10 +196,52 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-button-radius',
-      default: '0.75rem',
+      default: '— (el alto × 0,38)',
       inherits: '--mimi-radius',
       preset: true,
-      description: 'Radio.',
+      description: 'Radio fijo, en lugar del que sale del alto.',
+    },
+    {
+      name: '--mimi-button-radius-ratio',
+      default: '0.38',
+      preset: false,
+      description: 'Qué parte del alto es el radio; también en los campos y los grupos.',
+    },
+    {
+      name: '--mimi-button-radius-max',
+      default: '1.2',
+      preset: false,
+      description: 'Tope del radio: veces el radio del tema; también en los campos y los grupos.',
+    },
+    {
+      name: '--mimi-button-outline-bg',
+      default: 'transparent',
+      preset: false,
+      description: 'Fondo de outline neutro.',
+    },
+    {
+      name: '--mimi-button-solid-shadow',
+      default: 'inset 0 1px 0 oklch(1 0 0 / 16%)',
+      preset: false,
+      description: 'Línea de luz de los sólidos de color.',
+    },
+    {
+      name: '--mimi-button-outline-shadow',
+      default: '0 0 transparent',
+      preset: false,
+      description: 'Sombra de outline neutro.',
+    },
+    {
+      name: '--mimi-button-press-ring',
+      default: '0px',
+      preset: false,
+      description: 'Grosor del halo al presionar.',
+    },
+    {
+      name: '--mimi-button-focus-solid',
+      default: 'currentColor',
+      preset: false,
+      description: 'Contorno de foco de los sólidos de color.',
     },
     {
       name: '--mimi-button-px',
@@ -221,7 +263,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-button-font-weight',
-      default: '500',
+      default: '600',
       preset: true,
       description: 'Peso de la letra.',
     },
@@ -430,7 +472,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-input-radius',
-      default: '0.75rem',
+      default: '— (el alto × 0,38)',
       inherits: '--mimi-radius',
       preset: true,
       description: 'Radio.',
@@ -620,7 +662,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   textarea: [
     {
       name: '--mimi-textarea-radius',
-      default: '0.75rem',
+      default: '— (el de Input en su tamaño)',
       inherits: '--mimi-input-radius',
       preset: true,
       description: 'Radio.',
@@ -662,8 +704,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   popover: [
     {
       name: '--mimi-popover-radius',
-      default: 'radius',
-      inherits: '--mimi-radius',
+      default: 'radius-table-body',
+      inherits: '--mimi-radius-table-body',
       preset: true,
       description: 'Radio del panel.',
     },
@@ -688,21 +730,27 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-popover-border',
-      default: 'border',
-      inherits: '--mimi-border',
+      default: 'rim',
+      inherits: '--mimi-rim',
       preset: false,
       description: 'Color del borde del panel y de la flecha.',
     },
     {
       name: '--mimi-popover-shadow',
-      default: 'shadow-popover',
-      inherits: '--mimi-shadow-popover',
+      default: 'float-shadow',
+      inherits: '--mimi-float-shadow',
       preset: false,
       description: 'Sombra (cambia entre claro y oscuro).',
     },
   ],
   tooltip: [
-    { name: '--mimi-tooltip-radius', default: '8px', preset: true, description: 'Radio.' },
+    { name: '--mimi-tooltip-radius', default: '12px', preset: true, description: 'Radio.' },
+    {
+      name: '--mimi-tooltip-font-weight',
+      default: '600',
+      preset: false,
+      description: 'Peso del texto.',
+    },
     {
       name: '--mimi-tooltip-font-size',
       default: '12.5px',
@@ -711,7 +759,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-tooltip-arrow',
-      default: '8px',
+      default: '9px',
       preset: true,
       description: 'Lado de la flecha.',
     },
@@ -739,15 +787,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   menu: [
     {
       name: '--mimi-menu-radius',
-      default: 'radius',
-      inherits: '--mimi-radius',
+      default: 'radius-panel',
+      inherits: '--mimi-radius-panel',
       preset: true,
       description: 'Radio del panel y del submenú.',
     },
     { name: '--mimi-menu-width', default: '240px', preset: true, description: 'Ancho del panel.' },
     {
       name: '--mimi-menu-item-height',
-      default: '32px',
+      default: '40px',
       preset: true,
       description: 'Alto de cada ítem.',
     },
@@ -774,8 +822,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-menu-shadow',
-      default: 'shadow-popover',
-      inherits: '--mimi-shadow-popover',
+      default: 'float-shadow',
+      inherits: '--mimi-float-shadow',
       preset: false,
       description: 'Sombra (cambia entre claro y oscuro).',
     },
@@ -788,8 +836,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-menu-shortcut',
-      default: 'muted-foreground',
-      inherits: '--mimi-muted-foreground',
+      default: 'highlight-muted',
+      inherits: '--mimi-highlight-muted',
       preset: false,
       description: 'Color del atajo.',
     },
@@ -811,7 +859,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   select: [
     {
       name: '--mimi-select-radius',
-      default: 'radius',
+      default: '— (el alto × 0,38)',
       inherits: '--mimi-radius',
       preset: true,
       description: 'Radio del disparador y del panel.',
@@ -825,7 +873,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-select-option-height',
-      default: '34px',
+      default: '40px',
       preset: true,
       description: 'Alto de cada opción.',
     },
@@ -859,15 +907,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-select-menu-shadow',
-      default: 'shadow-popover',
-      inherits: '--mimi-shadow-popover',
+      default: 'float-shadow',
+      inherits: '--mimi-float-shadow',
       preset: false,
       description: 'Sombra del panel (cambia entre claro y oscuro).',
     },
     {
       name: '--mimi-select-option-hover',
-      default: 'accent',
-      inherits: '--mimi-accent',
+      default: 'highlight-bg',
+      inherits: '--mimi-highlight-bg',
       preset: false,
       description: 'Fondo de la opción activa (puntero o teclado).',
     },
@@ -875,8 +923,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   dialog: [
     {
       name: '--mimi-dialog-radius',
-      default: 'radius-card',
-      inherits: '--mimi-radius-card',
+      default: 'radius-table',
+      inherits: '--mimi-radius-table',
       preset: true,
       description: 'Radio del panel.',
     },
@@ -921,8 +969,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-dialog-shadow',
-      default: 'shadow-popover',
-      inherits: '--mimi-shadow-popover',
+      default: 'float-shadow',
+      inherits: '--mimi-float-shadow',
       preset: false,
       description: 'Sombra del panel (cambia entre claro y oscuro).',
     },
@@ -952,8 +1000,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   toast: [
     {
       name: '--mimi-toast-radius',
-      default: 'radius',
-      inherits: '--mimi-radius',
+      default: '20px',
       preset: true,
       description: 'Radio de cada toast.',
     },
@@ -996,6 +1043,33 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       preset: false,
       description: 'Sombra de la tarjeta (cambia entre claro y oscuro).',
     },
+    {
+      name: '--mimi-toast-tone-bg',
+      default: 'popover',
+      inherits: '--mimi-popover',
+      preset: false,
+      description: 'Fondo con tono (con «initial», el suave del tono).',
+    },
+    {
+      name: '--mimi-toast-tone-border',
+      default: 'border',
+      inherits: '--mimi-border',
+      preset: false,
+      description: 'Borde con tono (con «initial», el del tono).',
+    },
+    {
+      name: '--mimi-toast-icon-box',
+      default: '30px',
+      preset: false,
+      description: 'Lado de la cajita del ícono.',
+    },
+    {
+      name: '--mimi-toast-icon-bg',
+      default: 'muted',
+      inherits: '--mimi-muted',
+      preset: false,
+      description: 'Fondo de la cajita del ícono.',
+    },
   ],
   tabs: [
     {
@@ -1033,26 +1107,24 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-tabs-pill-bg',
-      default: 'muted',
-      inherits: '--mimi-muted',
+      default: 'soft-bg',
+      inherits: '--mimi-soft-bg',
       preset: false,
       description: 'Fondo de la píldora.',
     },
     {
       name: '--mimi-tabs-pill-active',
-      default: 'card',
-      inherits: '--mimi-card',
+      default: 'selected-bg',
+      inherits: '--mimi-selected-bg',
       preset: false,
-      description:
-        'Fondo de la pestaña elegida en la píldora (en oscuro, más claro que el contenedor).',
+      description: 'Fondo de la pestaña elegida en la píldora.',
     },
     {
       name: '--mimi-tabs-pill-shadow',
-      default: 'shadow-neutral',
-      inherits: '--mimi-shadow-neutral',
+      default: 'selected-shadow',
+      inherits: '--mimi-selected-shadow',
       preset: false,
-      description:
-        'Sombra de la pestaña elegida en la píldora (en oscuro, corta: no sale del margen del contenedor).',
+      description: 'Borde interior o sombra de la pestaña elegida en la píldora.',
     },
   ],
   toolbar: [
@@ -1140,8 +1212,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   pagination: [
     {
       name: '--mimi-pagination-item-size',
-      default: 'control-height-sm (md: control-height)',
-      inherits: '--mimi-control-height-sm',
+      default: '24px (md: 34px)',
       preset: true,
       description: 'Tamaño de ← y → y alto del selector de registros.',
     },
@@ -1160,24 +1231,24 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-pagination-bg',
-      default: 'glass',
-      inherits: '--mimi-glass',
+      default: 'soft-bg (floating: glass)',
+      inherits: '--mimi-soft-bg',
       preset: false,
-      description: 'Fondo translúcido de la píldora.',
+      description: 'Fondo del grupo.',
     },
     {
       name: '--mimi-pagination-border',
-      default: 'glass-border',
-      inherits: '--mimi-glass-border',
+      default: 'rim (floating: glass-border)',
+      inherits: '--mimi-rim',
       preset: false,
       description: 'Borde de la píldora.',
     },
     {
       name: '--mimi-pagination-shadow',
-      default: 'shadow-popover',
-      inherits: '--mimi-shadow-popover',
+      default: 'float-shadow',
+      inherits: '--mimi-float-shadow',
       preset: false,
-      description: 'Sombra de la variante flotante (la en línea usa shadow-neutral).',
+      description: 'Sombra de la variante flotante.',
     },
     {
       name: '--mimi-pagination-error',
@@ -1190,14 +1261,14 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   toggleGroup: [
     {
       name: '--mimi-toggle-group-radius',
-      default: 'radius',
+      default: '— (el del campo − 3px)',
       inherits: '--mimi-radius',
       preset: true,
       description: 'Radio de cada botón y del indicador; el del grupo es radio + relleno.',
     },
     {
       name: '--mimi-toggle-group-padding',
-      default: '3px',
+      default: '4px',
       preset: true,
       description: 'Relleno del grupo.',
     },
@@ -1209,7 +1280,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-toggle-group-item-height',
-      default: '32px',
+      default: '34px',
       preset: true,
       description: 'Alto de cada botón.',
     },
@@ -1260,15 +1331,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-toggle-group-indicator',
-      default: 'card',
-      inherits: '--mimi-card',
+      default: 'selected-bg',
+      inherits: '--mimi-selected-bg',
       preset: false,
       description: 'Fondo del indicador (simple) y de cada elegido (múltiple).',
     },
     {
       name: '--mimi-toggle-group-indicator-shadow',
-      default: 'shadow-neutral',
-      inherits: '--mimi-shadow-neutral',
+      default: 'selected-shadow',
+      inherits: '--mimi-selected-shadow',
       preset: false,
       description: 'Sombra del indicador y de cada elegido.',
     },
@@ -1317,7 +1388,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-number-input-radius',
-      default: 'radius',
+      default: '— (el alto × 0,38)',
       inherits: '--mimi-radius',
       preset: true,
       description: 'Radio de la caja.',
@@ -1336,8 +1407,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-number-input-button-radius',
-      default: 'radius-sm',
-      inherits: '--mimi-radius-sm',
+      default: '— (el del campo − 4px)',
+      inherits: '--mimi-radius',
       preset: true,
       description: 'Radio de los botones.',
     },
@@ -1358,8 +1429,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-password-toggle-radius',
-      default: 'radius-sm',
-      inherits: '--mimi-radius-sm',
+      default: '— (el del campo − 4px)',
+      inherits: '--mimi-radius',
       preset: true,
       description: 'Radio del botón.',
     },
@@ -1428,13 +1499,13 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   inputOtp: [
     {
       name: '--mimi-otp-width',
-      default: '46px',
+      default: '44px',
       preset: true,
       description: 'Ancho de la casilla.',
     },
     {
       name: '--mimi-otp-height',
-      default: '54px',
+      default: '48px',
       preset: true,
       description: 'Alto de la casilla.',
     },
@@ -1453,7 +1524,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-otp-font-size',
-      default: '22px',
+      default: '18px',
       preset: true,
       description: 'Tamaño del carácter.',
     },
@@ -1490,8 +1561,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     { name: '--mimi-chip-height', default: '26px', preset: true, description: 'Alto.' },
     {
       name: '--mimi-chip-radius',
-      default: 'badge-radius',
-      inherits: '--mimi-badge-radius',
+      default: 'radius-mark',
+      inherits: '--mimi-radius-mark',
       preset: true,
       description: 'Radio.',
     },
@@ -1570,13 +1641,13 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-slider-height',
-      default: '6px',
+      default: '8px',
       preset: true,
       description: 'Grosor de la pista.',
     },
     {
       name: '--mimi-slider-thumb-size',
-      default: '20px',
+      default: '24px',
       preset: true,
       description: 'Tamaño del pulgar.',
     },
@@ -1619,7 +1690,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-combobox-radius',
-      default: 'radius',
+      default: '— (el alto × 0,38)',
       inherits: '--mimi-radius',
       preset: true,
       description: 'Radio del campo y del panel.',
@@ -1633,8 +1704,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-combobox-menu-shadow',
-      default: 'shadow-popover',
-      inherits: '--mimi-shadow-popover',
+      default: 'float-shadow',
+      inherits: '--mimi-float-shadow',
       preset: false,
       description: 'Sombra del panel.',
     },
@@ -1646,7 +1717,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-combobox-option-height',
-      default: '34px',
+      default: '40px',
       preset: true,
       description: 'Alto mínimo de cada opción.',
     },
@@ -1659,8 +1730,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-combobox-option-hover',
-      default: 'accent',
-      inherits: '--mimi-accent',
+      default: 'highlight-bg',
+      inherits: '--mimi-highlight-bg',
       preset: false,
       description: 'Opción activa.',
     },
@@ -1688,22 +1759,22 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-calendar-selected-bg',
-      default: 'primary',
-      inherits: '--mimi-primary',
+      default: 'selected-bg',
+      inherits: '--mimi-selected-bg',
       preset: false,
       description: 'Día elegido.',
     },
     {
       name: '--mimi-calendar-selected-fg',
-      default: 'primary-foreground',
-      inherits: '--mimi-primary-foreground',
+      default: 'selected-fg',
+      inherits: '--mimi-selected-fg',
       preset: false,
       description: 'Texto del día elegido.',
     },
     {
       name: '--mimi-calendar-range',
-      default: 'range',
-      inherits: '--mimi-range',
+      default: 'range-bg',
+      inherits: '--mimi-range-bg',
       preset: false,
       description: 'Banda del rango.',
     },
@@ -2139,8 +2210,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   accordion: [
     {
       name: '--mimi-accordion-radius',
-      default: 'radius-card',
-      inherits: '--mimi-radius-card',
+      default: 'radius-table',
+      inherits: '--mimi-radius-table',
       preset: true,
       description: 'Radio del contenedor.',
     },
@@ -2165,8 +2236,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-accordion-bg',
-      default: 'card',
-      inherits: '--mimi-card',
+      default: 'box-bg',
+      inherits: '--mimi-box-bg',
       preset: false,
       description: 'Fondo del acordeón.',
     },
@@ -2179,8 +2250,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-accordion-hover',
-      default: 'accent',
-      inherits: '--mimi-accent',
+      default: 'highlight-bg',
+      inherits: '--mimi-highlight-bg',
       preset: false,
       description: 'Fondo de la cabecera con el puntero encima.',
     },
@@ -2398,15 +2469,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-empty-radius',
-      default: 'radius-card',
-      inherits: '--mimi-radius-card',
+      default: 'radius-panel',
+      inherits: '--mimi-radius-panel',
       preset: true,
       description: 'Radio del borde punteado.',
     },
     {
       name: '--mimi-empty-border',
-      default: 'border',
-      inherits: '--mimi-border',
+      default: 'rim',
+      inherits: '--mimi-rim',
       preset: false,
       description: 'Color del borde punteado.',
     },
@@ -2582,15 +2653,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-time-picker-selected',
-      default: 'primary',
-      inherits: '--mimi-primary',
+      default: 'selected-bg',
+      inherits: '--mimi-selected-bg',
       preset: false,
       description: 'Fondo de la opción elegida.',
     },
     {
       name: '--mimi-time-picker-selected-foreground',
-      default: 'primary-foreground',
-      inherits: '--mimi-primary-foreground',
+      default: 'selected-fg',
+      inherits: '--mimi-selected-fg',
       preset: false,
       description: 'Texto de la opción elegida.',
     },

@@ -91,6 +91,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
     kind: 'components',
     items: [
       component('Input', 'input'),
+      component('Input Group', 'input-group'),
       component('Textarea', 'textarea'),
       component('Password', 'password'),
       component('Number Input', 'number-input'),

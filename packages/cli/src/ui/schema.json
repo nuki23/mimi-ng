@@ -112,6 +112,10 @@
             "label": "input"
           },
           {
+            "value": "input-group",
+            "label": "input-group"
+          },
+          {
             "value": "input-mask",
             "label": "input-mask"
           },

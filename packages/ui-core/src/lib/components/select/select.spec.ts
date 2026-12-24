@@ -231,7 +231,7 @@ describe('MimiSelect', { timeout: 20_000 }, () => {
     expect(panel()).toBeNull();
     for (const cls of [
       'h-[var(--mimi-select-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))]',
-      'rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))]',
+      'rounded-[var(--mimi-select-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
       // Sus tokens, con respaldo en los de Input; los estados de todos los campos (field-styles).
       'border-[color:var(--mimi-select-border,var(--mimi-input-border,var(--mimi-input)))]',
       'bg-[color:var(--mimi-select-trigger-bg,var(--mimi-input-bg,var(--mimi-input-background)))]',
@@ -272,9 +272,11 @@ describe('MimiSelect', { timeout: 20_000 }, () => {
     expect(option('Chile').querySelector('svg')).not.toBeNull();
     expect(option('Brasil').getAttribute('aria-selected')).toBe('false');
     expect(active(btn)).toBe('Chile');
-    expect(option('Chile').classList).toContain('h-[var(--mimi-select-option-height,34px)]');
+    expect(option('Chile').classList).toContain(
+      'h-[var(--mimi-select-option-height,var(--mimi-list-item-height,34px))]',
+    );
     expect(panel()!.classList).toContain(
-      'shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-shadow-popover))]',
+      'shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
     );
   });
 
@@ -418,7 +420,9 @@ describe('MimiSelect', { timeout: 20_000 }, () => {
     expect(panel()!.querySelector('mimi-option-list')).not.toBeNull();
     expect(panel()!.querySelector('mimi-select-list')).toBeNull();
     expect(panel()!.querySelector('[role="listbox"]')!.classList).toContain('max-h-[280px]');
-    expect(options()[0].classList).toContain('h-[var(--mimi-select-option-height,34px)]');
+    expect(options()[0].classList).toContain(
+      'h-[var(--mimi-select-option-height,var(--mimi-list-item-height,34px))]',
+    );
   });
 
   it('cargando: spinner en el disparador y, en el panel, aria-busy sin opciones', async () => {
@@ -754,7 +758,7 @@ describe('MimiSelect', { timeout: 20_000 }, () => {
       'h-[var(--mimi-select-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))]',
     );
     expect(box('plain').classList).not.toContain(
-      'rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))]',
+      'rounded-[var(--mimi-select-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
     );
     await open('plain');
     expect(panel()!.classList).toContain('rounded-none');

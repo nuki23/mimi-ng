@@ -86,6 +86,13 @@ describe('utils/overlay', () => {
   it('animación con los valores de --mimi-transition y sin ella con movimiento reducido', () => {
     expect(MIMI_OVERLAY_ANIMATION).toContain('0.15s cubic-bezier(0.2, 0.8, 0.2, 1)');
     expect(MIMI_OVERLAY_ANIMATION).toContain('scale: var(--mimi-press-scale)');
+    // Lo que sale de un botón, con el resorte del tema; sin él («Simple»), la entrada de siempre.
+    expect(MIMI_OVERLAY_ANIMATION).toContain(
+      'mimi-overlay-spring var(--mimi-spring, 0.15s cubic-bezier(0.2, 0.8, 0.2, 1))',
+    );
+    expect(MIMI_OVERLAY_ANIMATION).toContain(
+      'scale: var(--mimi-spring-from, var(--mimi-press-scale))',
+    );
     expect(MIMI_OVERLAY_ANIMATION).toMatch(/prefers-reduced-motion: reduce[\s\S]*animation: none/);
   });
 
