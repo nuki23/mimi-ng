@@ -233,6 +233,8 @@ console.log(`${next.length} archivos`);
 
 **La batería entera, antes de los arreglos:** 859 en verde y 10 fallos en Chromium. Los diez salieron mientras corrían a la vez otras pruebas que borran la misma carpeta de resultados. Repetidos solos sobre el código final: los de `mimi-style` y `site-header`, en verde; los de `image-preview` y `motion-vars` (4) quedan para la CI.
 
+**La CI del primer push (51598578691):** la batería entera pasó en Chromium, Firefox y WebKit. En Android y iPhone falló una sola prueba, la del menú «Tema» con el texto al 200 %: en la hoja del teléfono, «Próximamente» se salía de la fila. El arreglo de esa fila solo servía en la computadora. Ahora la insignia baja a otra línea y la fila crece. Comprobado aquí en Android y Chromium; va en un commit aparte y en un segundo push.
+
 ### Actualización real (0.10.0 → 0.10.1)
 
 Proyecto nuevo de Angular 22 en `C:\t`, con `@mimi-ng/cli@0.10.0` de npm, 17 componentes (y los que traen), Tailwind 4.3.3 y una pantalla que los usa en los tres tamaños. Se actualizó con el `.tgz` de esta rama (`npm pack`: 227 archivos, sin pruebas, rutas personales ni correos).
@@ -279,9 +281,9 @@ Arreglado, con prueba: «Próximamente» se recortaba con el texto al 200 % (WCA
 |                    | 0.10.0    | 0.10.1        |
 | ------------------ | --------- | ------------- |
 | JS inicial (crudo) | 307,77 kB | 307,67 kB     |
-| JS inicial (gzip)  | 99,50 kB  | 99,25 kB      |
-| CSS global (crudo) | 179,29 kB | **158,45 kB** |
-| CSS global (gzip)  | 25,95 kB  | **24,70 kB**  |
+| JS inicial (gzip)  | 99,50 kB  | 99,24 kB      |
+| CSS global (crudo) | 179,29 kB | **158,68 kB** |
+| CSS global (gzip)  | 25,95 kB  | **24,74 kB**  |
 
 ### Edición idéntica en 11 archivos, con script
 

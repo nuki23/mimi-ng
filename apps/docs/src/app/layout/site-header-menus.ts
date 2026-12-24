@@ -164,7 +164,12 @@ const SWATCH =
           }
         </mimi-menu-radio-group>
         <mimi-menu-separator class="mx-1.5 my-2" />
-        <mimi-menu-item disabled [textValue]="t.create">
+        <!-- Con el texto ampliado, la insignia baja a otra línea y la fila crece (1.4.4). -->
+        <mimi-menu-item
+          disabled
+          [textValue]="t.create"
+          class="h-auto min-h-[var(--mimi-menu-item-h,var(--mimi-menu-item-height,32px))] py-1 [&>span]:whitespace-normal"
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -175,7 +180,7 @@ const SWATCH =
           >
             <path d="M12 5v14M5 12h14" />
           </svg>
-          <span class="flex w-full items-center gap-2">
+          <span class="flex w-full flex-wrap items-center gap-x-2 gap-y-1">
             {{ t.create }}
             <span mimiBadge variant="outline" size="sm" class="ml-auto">{{ t.comingSoon }}</span>
           </span>
