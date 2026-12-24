@@ -148,3 +148,18 @@ Punto de partida del bundle: JS inicial 307,67 kB (99,24 kB gzip) y CSS global 1
 **Archivos nuevos:** `apps/docs/src/app/doc-page/{catalog-grid,catalog-thumbs}.ts`, `apps/docs/src/app/pages/docs/catalog/{blocks-page,catalog.en,catalog.es,catalog.pages,catalog.spec,components-page}.ts`.
 
 **Archivos modificados:** `apps/docs/src/app/guide-page/{guide-blocks,guide-page,guide-page.rules,guide-page.types,guide-pages.spec}.ts`, `apps/docs/src/app/i18n/en/nav.ts`, `apps/docs/src/app/layout/{docs-layout.html,docs-layout.ts,docs-nav.ts,docs-sidebar.html,docs-sidebar.ts,docs-sidebar.spec.ts,mobile-nav.ts,shell-text.ts,site-header.spec.ts,site-sections.ts}`, `apps/docs/src/app/llms/content.ts`, `apps/docs/src/app/page-v2/{markdown,section-menu}.ts`, `apps/docs/src/app/pages/docs/blocks/{block-doc,block-frame}.ts`, `apps/docs/src/app/pages/docs/docs.routes.ts`, `apps/docs/src/app/pages/{home-page.html,home-page.spec.ts}`, `apps/docs/src/app/pages/home/{home-sections.html,sections-text.ts}`, `apps/docs/e2e/{page-v2,site-header,site-phone}.spec.ts`, `docs/spec.md`, `docs/spec/plantilla-pagina.md`.
+
+## 6. Pasada en teléfono y computadora
+
+**Plan breve.** Ocho vistas (portada, Button, Instalación, Inicio de sesión, lista de componentes, lista de Blocks, Tema y Ctrl K) a 1440 y 390 px, en claro y en oscuro, con «Mimi» y con «Simple»: 64 capturas.
+
+**Criterios**
+
+- Ninguna de las 64 se desborda a lo ancho ni deja errores en la consola (lo mide el mismo guion).
+- Revisadas a ojo diez de ellas, repartidas entre los dos anchos, los dos modos y los dos temas: sin arreglos. Las demás solo pasaron la medida automática.
+
+**Alerta (no es de esta tanda):** en la página de Tema, la opción de color «Neutro» sale elegida y con un punto negro, pero es el tema de fábrica, que hoy es violeta. No se cambió, porque el encargo pedía solo el aspecto. Está en las decisiones para el usuario.
+
+**Bundle.** Igual que en la tarea 5: no cambió código.
+
+**Capturas:** `C:\t\capturas\2026-12-24\sitio\tarea-6\` (`<vista>-<ancho>-<modo>-<tema>.png`).
