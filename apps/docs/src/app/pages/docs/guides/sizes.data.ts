@@ -118,7 +118,12 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   },
   {
     component: 'Dropdown Menu, Context Menu',
-    changes: 'Alto del ítem 34 / 40 / 46 px y texto 13 / 14 / 15 px.',
+    changes: 'Alto del ítem 34 / 40 / 46 px y texto 13,5 / 14,5 / 16 px.',
+  },
+  {
+    component: 'Select, Combobox, Time Picker, Date Range',
+    changes:
+      'En su lista: alto de la opción, del buscador y del atajo 34 / 40 / 46 px, texto 13,5 / 14,5 / 16 px e ícono 14 / 16 / 18 px. En la hoja del teléfono, 44 px como mínimo.',
   },
   {
     component: 'Command',

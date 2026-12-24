@@ -27,7 +27,7 @@ import { MIMI_PAGINATION_TEXT } from './pagination-texts';
       [(value)]="selected"
       [aria-label]="text.pageSize"
       [class]="triggerClasses()"
-      panelClass="min-w-[120px] [--mimi-select-option-height:var(--mimi-list-item-height-sm,30px)]"
+      panelClass="min-w-[120px] [--mimi-select-option-height:var(--mimi-list-h,30px)]"
       (valueChange)="onChange($event)"
     />
   `,

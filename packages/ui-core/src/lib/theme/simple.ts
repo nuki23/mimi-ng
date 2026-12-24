@@ -142,6 +142,7 @@ export const MIMI_THEME_SIMPLE: MimiThemePreset = {
     '--mimi-spring-blur': 'initial',
     '--mimi-spring': 'initial',
     // Listas, menús y Accordion.
+    '--mimi-list-icon-scale': 'initial',
     '--mimi-list-item-height': 'initial',
     '--mimi-list-item-height-sm': 'initial',
     '--mimi-list-item-height-lg': 'initial',

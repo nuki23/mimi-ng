@@ -795,7 +795,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     { name: '--mimi-menu-width', default: '240px', preset: true, description: 'Ancho del panel.' },
     {
       name: '--mimi-menu-item-height',
-      default: '40px',
+      default: '— (34 / 40 / 46px)',
       preset: true,
       description: 'Alto de cada ítem.',
     },
@@ -873,7 +873,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-select-option-height',
-      default: '40px',
+      default: '— (34 / 40 / 46px)',
       preset: true,
       description: 'Alto de cada opción.',
     },
@@ -1717,7 +1717,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-combobox-option-height',
-      default: '40px',
+      default: '— (34 / 40 / 46px)',
       preset: true,
       description: 'Alto mínimo de cada opción.',
     },
@@ -1807,7 +1807,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-date-range-presets-width',
-      default: '130px',
+      default: '— (143 / 168 / 193px)',
       preset: true,
       description: 'Columna de atajos (Date Range).',
     },
@@ -1909,8 +1909,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-color-picker-radius',
-      default: 'radius',
-      inherits: '--mimi-radius',
+      default: 'radius-table',
+      inherits: '--mimi-radius-table',
       preset: true,
       description: 'Radio del panel.',
     },
@@ -1934,8 +1934,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-color-picker-area-radius',
-      default: 'radius-sm',
-      inherits: '--mimi-radius-sm',
+      default: 'radius-group-item',
+      inherits: '--mimi-radius-group-item',
       preset: true,
       description: 'Radio del área.',
     },
@@ -2647,7 +2647,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-time-picker-option-height',
-      default: '2rem',
+      default: '— (34 / 40 / 46px)',
       preset: true,
       description: 'Alto de cada opción.',
     },

@@ -302,8 +302,9 @@ export function menuItemVariants({ tone }: { tone?: MimiMenuItemTone } = {}): st
   return cn(MENU_ITEM_BASE, tone === 'danger' ? DANGER : NO_TONE);
 }
 
-/** Columna de ícono de 16px. El check del checkbox va en `foreground`; los íconos, en muted. */
-const ICON_COLUMN = 'inline-flex w-4 shrink-0 justify-center [&_svg]:size-4 [&_svg]:shrink-0';
+/** Columna de ícono (14 / 16 / 18 px). El check del checkbox va en `foreground`; los íconos, en muted. */
+const ICON_COLUMN =
+  'inline-flex w-[var(--mimi-list-icon,1rem)] shrink-0 justify-center [&_svg]:size-[var(--mimi-list-icon,1rem)] [&_svg]:shrink-0';
 const ICON_TONE = {
   muted: 'text-muted-foreground',
   checked: 'text-foreground',

@@ -214,7 +214,7 @@ const LIST_CLASSES =
   'max-h-[280px] [--mimi-pill-bg:var(--mimi-select-option-hover,var(--mimi-highlight-bg,var(--mimi-accent)))]';
 /** Cada opción: con la altura, el radio y el hover propios de Select. */
 const OPTION_CLASSES = cn(
-  'flex h-[var(--mimi-select-option-height,var(--mimi-list-h,var(--mimi-list-item-height,34px)))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-px,var(--mimi-list-item-px,0.5rem))] text-sm select-none',
+  'flex h-[var(--mimi-select-option-height,var(--mimi-list-h,var(--mimi-list-item-height,34px)))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-px,var(--mimi-list-item-px,0.5rem))] text-[length:var(--mimi-list-text,0.875rem)] leading-5 select-none',
   'rounded-[var(--mimi-select-option-radius,var(--mimi-radius-option,var(--mimi-list-radius,var(--mimi-radius-sm))))]',
   'transition-[background-color] duration-120 ease-[ease] active:scale-(--mimi-press-scale)',
   listItemActiveStyles,
@@ -255,23 +255,26 @@ const CHEVRON_WITH_CLEAR_CLASSES = cn(
 const PANEL_CLASSES =
   'mimi-list-shape w-full max-w-[calc(100vw_-_16px)] overflow-hidden rounded-[var(--mimi-select-radius,var(--mimi-radius-panel,var(--mimi-list-panel-radius,var(--mimi-radius,0.75rem))))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-select-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
 
-/** La barra del buscador; en la hoja, sin el borde de abajo y como un campo. */
+/**
+ * La barra del buscador: del alto de una opción y con el ícono donde empieza su texto. En la hoja,
+ * sin el borde de abajo y como un campo.
+ */
 const SEARCH_BAR_CLASSES =
-  'flex h-10 shrink-0 items-center gap-2 border-b-[length:var(--mimi-border-width,1px)] border-border px-3 text-muted-foreground';
+  'flex h-[var(--mimi-list-h,2.5rem)] shrink-0 items-center gap-2 border-b-[length:var(--mimi-border-width,1px)] border-border px-[calc(var(--mimi-list-px,0.5rem)_+_var(--mimi-list-padding,0.25rem))] text-muted-foreground';
 const SHEET_SEARCH_BAR_CLASSES =
-  'mimi-shape mx-3 mb-2 flex h-11 shrink-0 items-center gap-2 rounded-[var(--mimi-select-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-select-border,var(--mimi-input-border,var(--mimi-input)))] px-3 text-muted-foreground focus-within:border-ring';
+  'mimi-shape mx-3 mb-2 flex h-11 shrink-0 items-center gap-2 rounded-[var(--mimi-select-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-select-border,var(--mimi-input-border,var(--mimi-input)))] px-[var(--mimi-input-px-s,0.75rem)] text-muted-foreground focus-within:border-ring';
 /**
  * En la hoja, la lista ocupa lo que quede y se desplaza sola (el título y el buscador quedan
  * arriba), con la señal de que sigue más abajo; cada opción mide 44 px (objetivo táctil).
  */
 const SHEET_LIST_CLASSES = cn(
-  'mimi-list-shape max-h-none min-h-0 flex-1 overscroll-contain px-2 pb-2',
+  'mimi-list-shape [--mimi-list-h:2.75rem]! max-h-none min-h-0 flex-1 overscroll-contain px-2 pb-2',
   MIMI_SHEET_SCROLL_HINT_CLASSES,
 );
 const SHEET_OPTION_CLASSES = cn(OPTION_CLASSES, MIMI_SHEET_ITEM_CLASSES);
 
 const SEARCH_INPUT_CLASSES =
-  'h-full min-w-0 flex-1 border-0 bg-transparent font-sans text-sm text-foreground outline-none placeholder:text-muted-foreground';
+  'h-full min-w-0 flex-1 border-0 bg-transparent font-sans text-[length:var(--mimi-list-text,0.875rem)] text-foreground outline-none placeholder:text-muted-foreground';
 
 /**
  * Lista desplegable de una sola opción:
@@ -455,6 +458,7 @@ const SEARCH_INPUT_CLASSES =
             [attr.aria-labelledby]="ariaLabelledby() || null"
             [attr.data-state]="state()"
             [attr.data-side]="placedSide()"
+            [attr.data-size]="sized.effective()"
             [attr.inert]="state() === 'closed' ? '' : null"
             (mousedown)="onPanelMousedown($event)"
           >
@@ -468,6 +472,7 @@ const SEARCH_INPUT_CLASSES =
             [class]="panelClasses()"
             [attr.data-state]="state()"
             [attr.data-side]="placedSide()"
+            [attr.data-size]="sized.effective()"
             [attr.inert]="state() === 'closed' ? '' : null"
             (mousedown)="onPanelMousedown($event)"
           >

@@ -60,7 +60,7 @@ const DEFAULT_FORMAT: Intl.DateTimeFormatOptions = {
 };
 
 const PRESET_BASE = cn(
-  'h-8 cursor-pointer rounded-[var(--mimi-radius-group-item,var(--mimi-radius-sm))] border-0 px-2 text-left text-[0.8125rem] text-foreground mimi-transition hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] active:scale-(--mimi-press-scale)',
+  'mimi-list-shape h-[var(--mimi-list-h,2rem)] cursor-pointer rounded-[var(--mimi-list-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] border-0 px-[var(--mimi-list-px,0.5rem)] text-left text-[length:var(--mimi-list-text,0.8125rem)] text-foreground mimi-transition hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] active:scale-(--mimi-press-scale)',
   buttonFocusStyles,
 );
 const PRESET = {
@@ -296,7 +296,7 @@ export class MimiDateRangePicker
       ? // En la hoja, una sola fila que se desliza de lado (el alto es del calendario; antes, con
         // flex-wrap, los atajos ocupaban dos o tres filas). Sin borde: la hoja ya separa.
         'flex w-full shrink-0 flex-row flex-nowrap gap-1.5 overflow-x-auto overscroll-x-contain px-[var(--mimi-date-picker-padding,12px)] pb-1 [scrollbar-width:none]'
-      : 'flex w-[var(--mimi-date-range-presets-width,130px)] shrink-0 flex-col gap-0.5 border-e-[length:var(--mimi-border-width,1px)] border-border p-2',
+      : 'flex w-[var(--mimi-date-range-presets-width,max(130px,var(--mimi-list-h,0px)*4.2))] shrink-0 flex-col gap-0.5 border-e-[length:var(--mimi-border-width,1px)] border-border p-2',
   );
   readonly fieldState = injectFieldState();
   get controlElement(): HTMLElement {
@@ -325,14 +325,14 @@ export class MimiDateRangePicker
   protected readonly startPick = signal<MimiDate | null>(null);
   protected readonly presetOn = PRESET.on;
   protected readonly presetOff = PRESET.off;
-  /** En la fila de la pantalla completa, cada atajo con borde y 36px de alto (para el dedo). */
+  /** En la fila de la hoja, cada atajo con borde y el alto de una opción (44 con el dedo). */
   protected readonly sheetPresetOn = cn(
     PRESET.on,
-    'h-9 shrink-0 border-[length:var(--mimi-border-width,1px)] border-border px-3',
+    'h-[var(--mimi-list-h,2.25rem)] shrink-0 border-[length:var(--mimi-border-width,1px)] border-border px-3',
   );
   protected readonly sheetPresetOff = cn(
     PRESET.off,
-    'h-9 shrink-0 border-[length:var(--mimi-border-width,1px)] border-border px-3',
+    'h-[var(--mimi-list-h,2.25rem)] shrink-0 border-[length:var(--mimi-border-width,1px)] border-border px-3',
   );
 
   protected readonly lang = computed(() => this.locale() || this.defaultLocale);

@@ -118,3 +118,15 @@ Cada uno hereda de una pieza que sí sale en la vista. La tanda no inventa nada 
 - **La luz es de los componentes, no del sitio** (pedido del usuario, 20/12/2026): en el sitio solo la llevan los botones, los campos y las tarjetas que forman parte de un ejemplo. No la llevan el marco del ejemplo, las tarjetas de las secciones, los bloques de código, los paneles (Ctrl K, menús, hojas) ni la caja de la tabla. La luz nunca se ve fuera del componente.
 - Ctrl K (Command) en Mimi: panel de vidrio de radio 22 con borde rim, campo de búsqueda redondo arriba (16) y opciones de radio 14 con la píldora gris; una sola píldora a la vez (la del mouse, o la del teclado si el mouse no está encima).
 - La barrita de progreso del cambio automático de vista no se muestra en Mimi: la pestaña en violeta suave ya dice cuál es.
+
+### Ajustes 0.10.1 (24/12/2026, manda sobre lo anterior)
+
+Vista: `vistas/Ajustes.dc.html`. Pedido del usuario al probar la 0.10.0. El usuario eligió la forma de píldora.
+
+- **La luz es un foco pequeño que se mueve.** Botones que no son sólidos: 70 px por dentro (color de luz al 15 %) y 62 en el borde (al 60 %). Campos: 100 y 90. Tarjetas: 150 y 120, como antes. Si el foco es más grande que la pieza, pinta todo el borde y parece un borde fijo.
+- **Los sólidos vuelven a brillar por dentro, pero solo en una banda pegada al borde** (inset de 8 px, blanco al 68 %, con un foco de 64 px) y la luz del borde va encima del propio borde (1 px, blanco al 75 %). El borde en reposo es el color del botón con 10 % de blanco: nunca un contorno más oscuro, que con la luz se ve como una doble línea (pedido del usuario). El fondo detrás del texto no cambia: 4,63:1 como mínimo en la vista.
+- **Forma de píldora en «Mimi»** (elegida por el usuario): radio = mitad del alto (17, 22 y 25 px). Lo de varias líneas conserva ese radio aunque crezca. Tarjetas y paneles sin filas: 26 px.
+- **Mismo alto para lo que se pone uno al lado del otro** (pedido del usuario): 34, 44 y 50 px por fuera, en botones, campos, Select, Combobox, Date y Time Picker, Color Picker, Toggle Group, Tabs, Pagination, Toolbar y OTP. Una prueba lo vigila.
+- **Simetría:** en una caja con piezas, radio de fuera = radio de dentro + relleno + borde. Los grupos tienen por fuera el alto y el radio de un campo de su tamaño.
+- **Las listas siguen el tamaño del campo:** opciones de 34, 40 y 46 px, letra de 13,5, 14,5 y 16 px.
+- **Menú de temas:** filas de 40 px con 4 entre ellas, solo el nombre (las descripciones van en la página de temas, pedido del usuario), dos círculos de color y el segmentado de tamaño de 38 px.

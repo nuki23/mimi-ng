@@ -154,3 +154,34 @@ console.log(`${next.length} archivos`);
 - **`--mimi-tabs-height`, `--mimi-toggle-group-item-height`, `--mimi-group-item-height`, `--mimi-toolbar-item-size`, `--mimi-otp-width`, `--mimi-otp-height`, `--mimi-code-width` y `--mimi-code-height`** siguen ganando si el usuario las puso (en `md`, como antes).
 - **Bundle:** JS inicial 307,94 / 99,38 kB (igual); CSS global 154,12 / 24,13 kB (+1,06 / +0,43).
 - **Capturas:** `t3b-altos-light.png` y `t3b-altos-dark.png`.
+
+## T4. Las listas siguen el tamaño del campo
+
+**Plan breve:** una escala interna por tamaño (alto, relleno, letra e ícono) que se lee dentro del panel, y que cada panel lleve el tamaño de su campo.
+
+| Criterio                                                     | Estado | Evidencia                                                                                                                                         |
+| ------------------------------------------------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Opción y buscador 34 / 40 / 46 px; letra 13,5 / 14,5 / 16 px | Hecho  | `list-sizes.spec.ts` abre siete listas en los tres tamaños y las mide                                                                             |
+| Falla con la 0.10.0                                          | Hecho  | Con el código anterior fallan las siete (la de los atajos, porque la página de prueba de entonces no los tenía)                                   |
+| En la hoja del teléfono, 44 px como mínimo                   | Hecho  | La misma prueba en Android, en `sm`, `md` y `lg`                                                                                                  |
+| El panel toma el tamaño del campo aunque viva en un overlay  | Hecho  | `size-inherit.spec.ts` y `list-sizes.spec.ts`. **Había un error:** un Date Range `sm` dentro de un contenedor `lg` abría un panel `lg`; arreglado |
+| «Simple» no cambia                                           | Hecho  | Con los paneles abiertos: 33 vistas en escritorio y 12 en el teléfono frente a la 0.10.0, 0 distintas                                             |
+
+**Qué seguía cada lista al campo y qué sigue ahora** (`sm` / `md` / `lg`, en px):
+
+| Pieza                            | Antes                                                | Ahora                                                              |
+| -------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------ |
+| Select                           | Nada: opción 40 y letra 14 en los tres               | Opción 34 / 40 / 46, letra 13,5 / 14,5 / 16, ícono, radio, relleno |
+| Buscador de Select               | Nada: 40 en los tres                                 | 34 / 40 / 46, con la lupa donde empieza el texto de las opciones   |
+| Combobox (y Option List)         | Nada: opción 40 y letra 14                           | Como Select                                                        |
+| Dropdown Menu y Context Menu     | El alto (34 / 40 / 46); letra 13 / 14 / 15, ícono 16 | También la letra (13,5 / 14,5 / 16) y el ícono (14 / 16 / 18)      |
+| Time Picker                      | Solo la letra; opción 32 en los tres                 | Opción 34 / 40 / 46 y su radio; el panel, paralelo a la opción     |
+| Date Range, atajos               | Nada: 32 y letra 13                                  | 34 / 40 / 46 y la letra del campo                                  |
+| Date Picker, calendario          | Todo (celda 32 / 36 / 40)                            | Igual                                                              |
+| Color Picker, formato y valor    | Nada: 32 en los tres                                 | 34 / 40 / 46; panel de radio 26, como los demás sin filas          |
+| Pagination, registros por página | Nada: opción 34                                      | 34 / 40 / 46                                                       |
+
+- **Bundle:** JS inicial 307,94 / 99,38 kB (igual); CSS global 155,10 / 24,29 kB (+0,98 / +0,16).
+- **Efecto a anotar en el CHANGELOG:** `--mimi-list-item-height` puesta sola cambia solo `md`; para los otros están `-sm` y `-lg`. `--mimi-select-option-height`, `--mimi-combobox-option-height`, `--mimi-menu-item-height` y `--mimi-time-picker-option-height` siguen ganando.
+- **Desviaciones:** el panel de Date Range se queda en 26 px de radio (es casi todo calendario); la columna de atajos crece con el tamaño para que quepa el texto (143 / 168 / 193 px, antes 130).
+- **Capturas:** `t4-listas-light.png` y `t4-listas-dark.png`.

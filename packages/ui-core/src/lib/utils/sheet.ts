@@ -63,11 +63,12 @@ export const MIMI_SHEET_EDGE_CLASSES =
   '[--mimi-sheet-inset:0px] rounded-b-none border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)]';
 
 /**
- * Una opción de Select en la hoja: 44 px (objetivo táctil), padding de 8 px a los lados, 14 px y
- * el texto a la izquierda. Los ítems de los menús en la hoja (abajo) se ven igual.
+ * Una opción de Select en la hoja: 44 px (objetivo táctil) en todos los tamaños, con el relleno y el
+ * texto del suyo, a la izquierda. Los ítems de los menús en la hoja (abajo) se ven igual.
  * @internal No forma parte de la API de Mimi.
  */
-export const MIMI_SHEET_ITEM_CLASSES = 'h-11 px-2 text-sm text-left';
+export const MIMI_SHEET_ITEM_CLASSES =
+  'h-11 px-[var(--mimi-list-px,0.5rem)] text-[length:var(--mimi-list-text,0.875rem)] leading-5 text-left';
 
 /**
  * El menú en la hoja: sin su caja (la pone la hoja), con los ítems como las opciones de Select
@@ -76,8 +77,9 @@ export const MIMI_SHEET_ITEM_CLASSES = 'h-11 px-2 text-sm text-left';
  * @internal No forma parte de la API de Mimi.
  */
 export const MIMI_SHEET_MENU_CLASSES = [
-  'w-auto max-w-none rounded-none border-0 bg-transparent px-2 pt-0 pb-2 shadow-none',
-  '[&_[role^=menuitem]]:h-11 [&_[role^=menuitem]]:px-2 [&_[role^=menuitem]]:text-sm [&_[role^=menuitem]]:text-left',
+  // El radio de las filas sale de sus 44 px, no del alto de la lista (`mimi-list-shape`).
+  '[--mimi-list-h:2.75rem]! w-auto max-w-none rounded-none border-0 bg-transparent px-2 pt-0 pb-2 shadow-none',
+  '[&_[role^=menuitem]]:h-11 [&_[role^=menuitem]]:px-[var(--mimi-list-px,0.5rem)] [&_[role^=menuitem]]:text-[length:var(--mimi-list-text,0.875rem)] [&_[role^=menuitem]]:leading-5 [&_[role^=menuitem]]:text-left',
   '[&_[data-slot=menu-mark]]:order-last',
   '[&:not(:has([data-slot=menu-icon]:not(:empty)))_[data-slot=menu-icon]]:hidden',
 ].join(' ');

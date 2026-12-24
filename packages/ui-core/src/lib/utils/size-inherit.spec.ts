@@ -12,6 +12,7 @@ import { MimiSelect } from '@/components/ui/select';
 import { MimiSwitch } from '@/components/ui/switch';
 import { MimiTabs } from '@/components/ui/tabs';
 import { MimiTextarea } from '@/components/ui/textarea';
+import { MimiSizeScope } from './size';
 
 /**
  * Un control sin `size` propio NO escribe `data-size`: el `md` vive en el tema (`:root`) y cada
@@ -59,6 +60,14 @@ import { MimiTextarea } from '@/components/ui/textarea';
 })
 class Host {}
 
+/** Un campo con su `size` dentro de un contenedor con otro. */
+@Component({
+  imports: [MimiSizeScope, MimiDatePicker],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ` <form mimiSize="lg"><mimi-date-picker aria-label="d" size="sm" /></form> `,
+})
+class SizedField {}
+
 describe('herencia del tamaño por la cascada (MimiSized)', () => {
   async function setup() {
     const fixture = TestBed.createComponent(Host);
@@ -99,5 +108,16 @@ describe('herencia del tamaño por la cascada (MimiSized)', () => {
     await new Promise((r) => setTimeout(r, 30));
     const panel = document.querySelector('[role="dialog"][data-mimi-overlay-panel]');
     expect(panel?.getAttribute('data-size')).toBe('sm');
+  });
+
+  it('el panel de un campo con size propio lleva el del campo, no el de mimiSize', async () => {
+    const fixture = TestBed.createComponent(SizedField);
+    document.body.appendChild(fixture.nativeElement);
+    await fixture.whenStable();
+    (fixture.nativeElement as HTMLElement).querySelector('button')!.click();
+    await fixture.whenStable();
+    await new Promise((r) => setTimeout(r, 30));
+    const panels = [...document.querySelectorAll<HTMLElement>('[data-mimi-overlay-panel]')];
+    expect(panels.map((panel) => panel.dataset['size'])).toEqual(['sm']);
   });
 });

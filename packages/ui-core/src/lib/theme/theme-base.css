@@ -384,7 +384,10 @@
   --mimi-code-text-sm: 1rem;
   --mimi-code-text-lg: 1.25rem;
   /* Listas y menús: alto y relleno de una opción, relleno del panel y cómo se ve lo elegido (en
-     negrita y sin marca; el fondo lo pone la píldora). */
+     negrita y sin marca; el fondo lo pone la píldora). `-touch`, el alto mínimo (44 con el dedo);
+     `-icon-scale`, el ícono de una opción, respecto al de su tamaño. */
+  --mimi-list-touch: 0px;
+  --mimi-list-icon-scale: 1;
   --mimi-list-item-height: 40px;
   --mimi-list-item-height-sm: 34px;
   --mimi-list-item-height-lg: 46px;
@@ -555,11 +558,14 @@
   --mimi-toolbar-icon: 18px;
   --mimi-calendar-cell: var(--mimi-calendar-cell-size, 36px);
   --mimi-calendar-nav: 30px;
-  --mimi-menu-item-h: var(--mimi-menu-item-height, var(--mimi-list-item-height, 32px));
-  --mimi-menu-text: 0.875rem;
-  /* Listas: el alto de una opción (de él sale su radio: `mimi-list-shape`) y su relleno. */
-  --mimi-list-h: var(--mimi-list-item-height);
+  --mimi-menu-item-h: var(--mimi-menu-item-height, var(--mimi-list-h, 32px));
+  --mimi-menu-text: var(--mimi-list-text, 0.875rem);
+  /* Listas, siempre del tamaño del campo que las abre: el alto de una opción (de él sale su radio:
+     `mimi-list-shape`), su relleno, su texto y su ícono. En «Simple» solo vale el relleno. */
+  --mimi-list-h: max(var(--mimi-list-item-height), var(--mimi-list-touch));
   --mimi-list-px: var(--mimi-list-item-px, 18px);
+  --mimi-list-text: var(--mimi-control-text);
+  --mimi-list-icon: calc(var(--mimi-size-icon) * var(--mimi-list-icon-scale));
   /* Campos: el relleno de los lados y, en Select y Combobox, el de la derecha (el chevron). */
   --mimi-input-px-s: var(--mimi-input-px, 18px);
   --mimi-input-pe-s: var(--mimi-input-pe, var(--mimi-input-px-s));
@@ -663,10 +669,12 @@
   --mimi-toolbar-icon: 16px;
   --mimi-calendar-cell: 32px;
   --mimi-calendar-nav: 28px;
-  --mimi-menu-item-h: var(--mimi-list-item-height-sm, 28px);
-  --mimi-menu-text: 0.8125rem;
-  --mimi-list-h: var(--mimi-list-item-height-sm);
+  --mimi-menu-item-h: var(--mimi-list-h, 28px);
+  --mimi-menu-text: var(--mimi-list-text, 0.8125rem);
+  --mimi-list-h: max(var(--mimi-list-item-height-sm), var(--mimi-list-touch));
   --mimi-list-px: var(--mimi-list-item-px, 14px);
+  --mimi-list-text: var(--mimi-control-text-sm);
+  --mimi-list-icon: calc(var(--mimi-size-icon) * var(--mimi-list-icon-scale));
   --mimi-input-px-s: var(--mimi-input-px, 14px);
   --mimi-input-pe-s: var(--mimi-input-pe, var(--mimi-input-px-s));
   --mimi-group-piece-h: calc(var(--mimi-size-height) - var(--mimi-group-inset));
@@ -758,10 +766,12 @@
   --mimi-toolbar-icon: 20px;
   --mimi-calendar-cell: 40px;
   --mimi-calendar-nav: 34px;
-  --mimi-menu-item-h: var(--mimi-list-item-height-lg, 36px);
-  --mimi-menu-text: 0.9375rem;
-  --mimi-list-h: var(--mimi-list-item-height-lg);
+  --mimi-menu-item-h: var(--mimi-list-h, 36px);
+  --mimi-menu-text: var(--mimi-list-text, 0.9375rem);
+  --mimi-list-h: max(var(--mimi-list-item-height-lg), var(--mimi-list-touch));
   --mimi-list-px: var(--mimi-list-item-px, 22px);
+  --mimi-list-text: var(--mimi-control-text-lg);
+  --mimi-list-icon: calc(var(--mimi-size-icon) * var(--mimi-list-icon-scale));
   --mimi-input-px-s: var(--mimi-input-px, 22px);
   --mimi-input-pe-s: var(--mimi-input-pe, var(--mimi-input-px-s));
   --mimi-group-piece-h: calc(var(--mimi-size-height) - var(--mimi-group-inset));
@@ -1425,6 +1435,8 @@
     --mimi-control-height: 2.75rem;
     /* Para un tema con otro alto (Simple): `var(--mimi-control-height-touch, 2.5rem)`. */
     --mimi-control-height-touch: 2.75rem;
+    /* Las filas de las listas del tema Mimi, también en `sm`. */
+    --mimi-list-touch: 2.75rem;
   }
 }
 

@@ -148,7 +148,7 @@ const LIST_CLASSES = cn(
 );
 
 const OPTION_CLASSES = cn(
-  'flex min-h-[var(--mimi-combobox-option-height,var(--mimi-list-h,var(--mimi-list-item-height,34px)))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-px,var(--mimi-list-item-px,0.5rem))] text-sm select-none',
+  'flex min-h-[var(--mimi-combobox-option-height,var(--mimi-list-h,var(--mimi-list-item-height,34px)))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-px,var(--mimi-list-item-px,0.5rem))] text-[length:var(--mimi-list-text,0.875rem)] leading-5 select-none',
   'rounded-[var(--mimi-combobox-option-radius,var(--mimi-radius-option,var(--mimi-list-radius,var(--mimi-radius-sm))))]',
   'transition-[background-color] duration-120 ease-[ease] active:scale-(--mimi-press-scale)',
   listItemActiveStyles,
@@ -162,12 +162,15 @@ const OPTION_MULTIPLE_CLASSES = cn(OPTION_CLASSES, 'gap-2.5');
  * lo que quede y cada opción mide 44 px (objetivo táctil).
  */
 const SHEET_SEARCH_CLASSES = cn(
-  'mx-4 mb-2 flex h-11 shrink-0 items-center px-3 font-sans text-sm text-foreground',
+  'mx-4 mb-2 flex h-11 shrink-0 items-center px-[var(--mimi-input-px-s,0.75rem)] font-sans text-sm text-foreground',
   'rounded-[var(--mimi-combobox-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   fieldBoxStyles,
 );
 const SHEET_INPUT_CLASSES = cn(INPUT_BASE, 'h-full p-0');
-const SHEET_LIST_CLASSES = cn(LIST_CLASSES, 'mimi-list-shape max-h-none min-h-0 flex-1 px-3 pb-3');
+const SHEET_LIST_CLASSES = cn(
+  LIST_CLASSES,
+  'mimi-list-shape [--mimi-list-h:2.75rem]! max-h-none min-h-0 flex-1 px-3 pb-3',
+);
 const SHEET_OPTION_CLASSES = cn(OPTION_CLASSES, 'min-h-11');
 const SHEET_OPTION_MULTIPLE_CLASSES = cn(OPTION_MULTIPLE_CLASSES, 'min-h-11');
 
@@ -386,6 +389,7 @@ export class MimiComboboxOption {
           [class]="panelClasses()"
           [attr.data-state]="state()"
           [attr.data-side]="placedSide()"
+          [attr.data-size]="sized.effective()"
           [attr.inert]="state() === 'closed' ? '' : null"
           (mousedown)="$event.preventDefault()"
         >

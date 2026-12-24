@@ -117,6 +117,7 @@ import { type MimiSize, MimiSizeScope } from '@/components/ui/utils/size';
       aria-label="Trip"
       locale="en"
       [value]="trip"
+      [presets]="presets"
     />
     <mimi-time-picker
       data-piece-name="time-picker"
@@ -209,6 +210,10 @@ export class SizeRow {
   readonly size = input<MimiSize>();
   protected readonly tags = ['Angular'];
   protected readonly trip = { start: '2026-10-05', end: '2026-10-11' };
+  protected readonly presets = [
+    { label: 'This week', range: this.trip },
+    { label: 'Next week', range: { start: '2026-10-12', end: '2026-10-18' } },
+  ];
 }
 
 /**
