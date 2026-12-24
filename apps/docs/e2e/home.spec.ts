@@ -215,6 +215,70 @@ test.describe('portada', () => {
 test.describe('portada con los valores del sitio', () => {
   test.use({ siteDefaults: true });
 
+  for (const [path, project, done, summary] of [
+    ['/', 'Proyecto', 'Hecho', '7 tareas · 2 en curso'],
+    ['/en', 'Project', 'Done', '7 tasks · 2 in progress'],
+  ] as const) {
+    test(`el tablero del ejemplo se arrastra con el puntero y las cuentas cambian: ${path}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1440, height: 1250 });
+      await openDoc(page, path);
+      await page.locator('app-home-demo').getByRole('tab', { name: project }).click();
+      const board = page.locator('app-demo-project');
+      await expect(board).toContainText(summary);
+      const badges = board.locator('[mimiSortableHeader] [mimiBadge]');
+      await expect(badges).toHaveText(['2', '2', '2', '1']);
+      const handle = (await board.locator('[data-slot="handle"]').first().boundingBox())!;
+      const target = (await board.getByRole('list', { name: done }).boundingBox())!;
+      await page.mouse.move(handle.x + 10, handle.y + 10);
+      await page.mouse.down();
+      await page.mouse.move(handle.x + 60, handle.y + 60, { steps: 5 });
+      // Al fondo de la columna: el hueco también recibe la tarjeta.
+      await page.mouse.move(target.x + 80, target.y + target.height - 40, { steps: 10 });
+      // La copia que sigue al puntero va en el body: con las clases de la tarjeta.
+      const preview = page.locator('.cdk-drag-preview > div');
+      await expect(preview).toHaveCSS('display', 'flex');
+      await page.mouse.up();
+      await expect(badges).toHaveText(['1', '2', '2', '2']);
+      // Con el teclado: la primera tarjeta que queda, una columna a la derecha.
+      await board.locator('[data-slot="handle"]').first().focus();
+      await page.keyboard.press('Space');
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('Space');
+      await expect(badges).toHaveText(['0', '3', '2', '2']);
+    });
+  }
+
+  test('las tarjetas de las secciones no llevan la luz; las del ejemplo, sí', async ({ page }) => {
+    await openHome(page, '/');
+    // Lo que se ve de la luz, aunque el puntero esté encima, sale de estas dos variables.
+    const light = (selector: string) =>
+      page.locator(selector).evaluateAll((all) =>
+        all.map((el) => {
+          const style = getComputedStyle(el);
+          return ['', '-edge'].map((part) =>
+            style.getPropertyValue(`--mimi-light${part}-opacity`).trim(),
+          );
+        }),
+      );
+    const sections = await light('app-home-sections [mimiCard]:not(app-theme-card *)');
+    expect(sections.length).toBeGreaterThan(8);
+    for (const card of sections) expect(card).toEqual(['0', '0']);
+    for (const card of await light('app-demo-panel [mimiCard]')) expect(card).not.toContain('0');
+  });
+
+  test('las cinco vistas llenan el mismo marco de 660 px', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 1250 });
+    await openDoc(page, '/');
+    const tabs = page.locator('app-home-demo [role="tablist"]').first().getByRole('tab');
+    const panel = page.locator('app-home-demo [role="tabpanel"]:visible').first();
+    for (let i = 0; i < 5; i++) {
+      await tabs.nth(i).click();
+      await expect.poll(async () => Math.round((await panel.boundingBox())!.height)).toBe(660);
+    }
+  });
+
   test('el hueco de la demo mide lo mismo que la demo: nada salta al llegar', async ({ page }) => {
     // El alto en cada cuadro: un salto de un solo cuadro también cuenta.
     await page.addInitScript(() => {

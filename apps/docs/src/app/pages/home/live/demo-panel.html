@@ -76,7 +76,8 @@
   }
 </div>
 
-<div class="mt-4 grid gap-4 md:grid-cols-[1.25fr_1fr]">
+<!-- Lo que queda del alto: la gráfica crece con él. En el teléfono, cuatro pedidos. -->
+<div class="mt-4 grid flex-1 gap-4 md:grid-cols-[1.25fr_1fr]">
   <div mimiCard class="flex min-w-0 flex-col gap-3 p-4 shadow-none">
     <p class="flex items-center justify-between gap-2 text-[13px] font-semibold">
       {{ t.chart }}
@@ -108,7 +109,7 @@
       </thead>
       <tbody mimiTbody>
         @for (order of orders(); track order.who) {
-          <tr mimiTr>
+          <tr mimiTr class="max-md:nth-[n+5]:hidden">
             <td mimiTd class="font-medium">{{ order.who }}</td>
             <td mimiTd>
               <span mimiBadge variant="soft" [tone]="tones[order.state]">{{

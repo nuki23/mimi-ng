@@ -25,6 +25,9 @@ const ORDERS: readonly { who: string; state: OrderState; total: string }[] = [
   { who: 'Diego R.', state: 'pending', total: '$ 48' },
   { who: 'Sofía P.', state: 'paid', total: '$ 310' },
   { who: 'Andrés T.', state: 'draft', total: '$ 75' },
+  { who: 'Camila R.', state: 'paid', total: '$ 92' },
+  { who: 'Mateo G.', state: 'pending', total: '$ 164' },
+  { who: 'Valentina C.', state: 'paid', total: '$ 58' },
 ];
 
 const TONES: Readonly<Record<OrderState, MimiBadgeTone>> = {
@@ -34,7 +37,7 @@ const TONES: Readonly<Record<OrderState, MimiBadgeTone>> = {
 };
 
 /** Compara sin tildes ni mayúsculas: «sofia» encuentra a «Sofía». */
-export const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 /** Vista «Panel» de la app de ejemplo: cifras, barras y los pedidos recientes. */
 @Component({
@@ -50,7 +53,7 @@ export const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, 
     HomeIcon,
   ],
   templateUrl: './demo-panel.html',
-  host: { class: 'block' },
+  host: { class: 'flex flex-col' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DemoPanel {

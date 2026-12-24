@@ -47,7 +47,9 @@ export class HomeSections {
   protected readonly columns =
     'mx-auto grid max-w-[1120px] items-center gap-10 md:grid-cols-2 md:gap-[72px]';
   protected readonly cards = 'mx-auto grid max-w-[880px] gap-4 md:grid-cols-2';
-  protected readonly card = 'flex flex-col gap-2 p-[22px] shadow-none';
+  /** Sin la luz: en el sitio la llevan los botones, los campos y los ejemplos, no las secciones. */
+  protected readonly card =
+    'flex flex-col gap-2 p-[22px] shadow-none [--mimi-light-opacity:0] [--mimi-light-edge-opacity:0]';
   protected readonly code = 'font-mono text-xs text-brand-text wrap-anywhere';
   protected readonly link =
     'inline-flex min-h-6 items-center rounded-sm text-muted-foreground mimi-transition hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';

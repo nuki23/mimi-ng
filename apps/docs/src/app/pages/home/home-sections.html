@@ -24,7 +24,7 @@
     />
     <div class="grid gap-4 md:grid-cols-2">
       @for (path of t.learn.cards; track path.title; let first = $first) {
-        <div mimiCard class="flex flex-col gap-2.5 p-6 shadow-none">
+        <div mimiCard [class]="card + ' gap-2.5 p-6'">
           <p [class]="code">{{ path.code }}</p>
           <h3 class="text-[17px] leading-snug font-semibold">{{ path.title }}</h3>
           <p class="text-[13.5px] leading-[1.6] text-pretty text-muted-foreground">
@@ -127,7 +127,10 @@
         }
       </ul>
     </div>
-    <div mimiCard class="min-h-[220px] px-6 pt-10 pb-7 shadow-none">
+    <div
+      mimiCard
+      class="min-h-[220px] px-6 pt-10 pb-7 shadow-none [--mimi-light-edge-opacity:0] [--mimi-light-opacity:0]"
+    >
       @defer (on viewport) {
         <app-keyboard-card />
       } @placeholder {
@@ -263,7 +266,7 @@
 <section data-section="closing" [class]="section">
   <div
     mimiCard
-    class="mx-auto flex max-w-[1120px] flex-col items-center gap-3.5 bg-muted px-5 py-10 text-center shadow-none md:px-6 md:py-16"
+    class="mx-auto flex max-w-[1120px] flex-col items-center gap-3.5 bg-muted px-5 py-10 text-center shadow-none [--mimi-light-edge-opacity:0] [--mimi-light-opacity:0] md:px-6 md:py-16"
   >
     <h2
       class="text-[26px] leading-[1.12] font-semibold tracking-[-0.025em] text-balance md:text-4xl md:leading-[1.12]"

@@ -103,7 +103,7 @@ describe('HomeDemo', () => {
   it('Panel: busca pedidos sin tildes', async () => {
     const { fixture, el } = await setup();
     const rows = () => Array.from(el.querySelectorAll('app-demo-panel tbody tr')).map(text);
-    expect(rows().length).toBe(4);
+    expect(rows().length).toBe(7);
     const search = el.querySelector<HTMLInputElement>('app-demo-panel input[type="search"]')!;
     search.value = 'sofia';
     search.dispatchEvent(new Event('input', { bubbles: true }));
@@ -114,8 +114,9 @@ describe('HomeDemo', () => {
   it('Proyecto: agrega una tarea y filtra las urgentes', async () => {
     const { fixture, el, open, button } = await setup();
     await open(1);
-    const tasks = () => el.querySelectorAll('app-demo-project li').length;
+    const tasks = () => el.querySelectorAll('app-demo-project li[data-index]').length;
     expect(tasks()).toBe(7);
+    expect(el.querySelector('app-demo-project')!.textContent).toContain('7 tareas · 2 en curso');
     button('Nueva tarea').click();
     await fixture.whenStable();
     expect(tasks()).toBe(8);
@@ -123,6 +124,32 @@ describe('HomeDemo', () => {
     await fixture.whenStable();
     expect(button('Solo urgentes').getAttribute('aria-pressed')).toBe('true');
     expect(tasks()).toBe(2);
+  });
+
+  it('Proyecto: una tarjeta pasa de columna con el teclado, cambian las cuentas y la demo se queda', async () => {
+    const { fixture, el, open, toggle, bar, button } = await setup();
+    await open(1);
+    toggle().click(); // vuelve a cambiar sola
+    await fixture.whenStable();
+    expect(bar()).not.toBeNull();
+    const counts = () =>
+      Array.from(el.querySelectorAll('app-demo-project [mimiSortableHeader] [mimiBadge]')).map(
+        text,
+      );
+    // «Página de precios» (P2) queda oculta con el filtro, y tiene que seguir en su columna.
+    button('Solo urgentes').click();
+    await fixture.whenStable();
+    expect(counts()).toEqual(['2', '2', '2', '1']);
+    const handle = () =>
+      el.querySelector<HTMLElement>('[aria-label="Reordenar Menú inferior en el teléfono"]')!;
+    for (const key of [' ', 'ArrowRight', ' ']) {
+      handle().focus();
+      handle().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      await fixture.whenStable();
+    }
+    expect(counts()).toEqual(['2', '1', '3', '1']);
+    expect(el.querySelector('app-demo-project')!.textContent).toContain('7 tareas · 3 en curso');
+    expect(bar()).toBeNull();
   });
 
   it('Calendario: catorce reuniones, cuatro el día 9, y agrega otra', async () => {
@@ -143,18 +170,23 @@ describe('HomeDemo', () => {
     const view = el.querySelector('app-demo-team')!;
     const rows = () => view.querySelectorAll('tbody tr').length;
     expect(view.textContent).toContain('2 seleccionadas');
-    expect(rows()).toBe(5);
+    expect(rows()).toBe(8);
     view.querySelector<HTMLElement>('thead [role="checkbox"]')!.click();
     await fixture.whenStable();
-    expect(view.textContent).toContain('5 seleccionadas');
+    expect(view.textContent).toContain('8 seleccionadas');
+    // La paginación, con sus textos en español y flotando.
+    expect(view.querySelector('[data-slot="footer"]')!.getAttribute('data-position')).toBe(
+      'floating',
+    );
+    expect(text(view.querySelector('[data-slot="range"]'))).toBe('1–8 de 12');
     view.querySelector<HTMLElement>('mimi-pagination button:last-of-type')!.click();
     await fixture.whenStable();
-    expect(rows()).toBe(3);
+    expect(rows()).toBe(4);
     Array.from(view.querySelectorAll<HTMLButtonElement>('[role="radio"]'))
       .find((b) => text(b).startsWith('Desarrollo'))!
       .click();
     await fixture.whenStable();
-    expect(rows()).toBe(4);
+    expect(rows()).toBe(5);
   });
 
   it('Ajustes: «Cancelar» devuelve lo que había', async () => {
@@ -178,6 +210,8 @@ describe('HomeDemo', () => {
       'Toggle Group': 'mimi-toggle-group',
       'Date Range': 'mimi-date-range-picker',
       Table: 'table[mimiTable]',
+      'Data Table': 'mimi-data-table',
+      'Sortable List': 'mimi-sortable-list',
       Chip: 'mimi-chip',
       Avatar: 'mimi-avatar',
       Calendar: 'mimi-calendar',

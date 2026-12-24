@@ -31,3 +31,31 @@ Punto de partida del bundle: JS inicial 307,67 kB (99,24 kB gzip) y CSS global 1
 **Capturas:** `C:\t\capturas\2026-12-24\sitio\tarea-1\`.
 
 **Archivos:** `apps/docs/src/app/layout/{icon-button,site-header-menus,site-search,site-search-trigger}.ts`, `apps/docs/e2e/site-header.spec.ts`.
+
+## 2. Portada
+
+**Plan breve.** Marco de 660 px que las cinco vistas llenan; el tablero, con Sortable List; la tabla de Equipo, con Data Table y la paginación flotando; las secciones, sin la luz; todo en español y en inglés.
+
+**Criterios**
+
+- Marco de 660 px: las cinco vistas miden 660 px a 1440 px de ancho (prueba nueva en `home.spec.ts`). En el teléfono (390 px) miden 960 px, y Panel 964. Sin desborde horizontal.
+- Nada salta al llegar la app: el hueco mide como ella (prueba que ya existía, con el alto nuevo).
+- Tablero: se arrastra con el puntero y con el teclado, y cambian las cuentas de las columnas y el resumen, en `/` y en `/en` (dos pruebas nuevas de Playwright y una unitaria). Al usarlo, la app deja de cambiar de vista sola. Las tarjetas que oculta «Solo urgentes» no se pierden al mover otra.
+- Tabla de Equipo: Data Table con marco, selección y paginación flotante; ahora son 12 personas, 8 por página.
+- Solo componentes de Mimi: el pie nombra también Data Table y Sortable List (la prueba comprueba que estén todos).
+- Las tarjetas de las secciones no llevan la luz; las de la app de ejemplo, sí (prueba nueva).
+- axe, en claro y en oscuro, con las cinco vistas, a 390 y a 1280 px: sin violaciones. Encontró el número de la pestaña elegida por debajo de 4,5:1, ya corregido.
+- Playwright (`home`, Chrome): 23 pasan.
+
+**Bundle.** JS inicial 307,97 kB (99,23 kB gzip); CSS global 163,60 kB (25,28 kB gzip). Sin cambio apreciable: la app de ejemplo se carga aparte.
+
+**Distinto del diseño, y por qué**
+
+- La barra que marca el cambio de vista no se ve en «Mimi», como en el diseño; sigue contando el tiempo.
+- La tarjeta del tablero se arrastra por su asa, no por toda la tarjeta: así funciona Sortable List.
+- El botón «Pruébalo sin instalar» y los enlaces de «Aprende» siguen como estaban («Pronto»): esas páginas no existen.
+- Los temas de la sección «Temas» siguen siendo los que existen, no los seis del diseño.
+
+**Capturas:** `C:\t\capturas\2026-12-24\sitio\tarea-2\`.
+
+**Archivos:** `apps/docs/src/app/pages/home-page.html`, `apps/docs/src/app/pages/home/{home-sections.html,home-sections.ts,practices-cards.ts}`, `apps/docs/src/app/pages/home/live/{demo-panel.html,demo-panel.ts,demo-project.ts,demo-team.html,demo-team.ts,demo-text.ts,home-demo.html,home-demo.ts,home-demo.spec.ts}`, `apps/docs/src/components.css`, `apps/docs/e2e/home.spec.ts`, `docs/spec.md`.

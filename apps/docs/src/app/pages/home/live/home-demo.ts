@@ -15,6 +15,11 @@ import {
   provideMimiCalendarText,
 } from '@/components/ui/calendar/calendar-texts';
 import {
+  MIMI_DATA_TABLE_TEXT_EN,
+  MIMI_DATA_TABLE_TEXT_ES,
+  provideMimiDataTableText,
+} from '@/components/ui/data-table/data-table-texts';
+import {
   MIMI_PAGINATION_TEXT_EN,
   MIMI_PAGINATION_TEXT_ES,
   provideMimiPaginationText,
@@ -24,8 +29,14 @@ import {
   MIMI_SELECT_TEXT_ES,
   provideMimiSelectText,
 } from '@/components/ui/select/select-texts';
+import {
+  MIMI_SORTABLE_TEXT_EN,
+  MIMI_SORTABLE_TEXT_ES,
+  provideMimiSortableText,
+} from '@/components/ui/sortable-list/sortable-list-texts';
 import { MimiTabsImports } from '@/components/ui/tabs';
 import { injectComponentsStyled } from '../../../core/components-styled';
+import { SitePresetService } from '../../../core/site-preset.service';
 import { SiteSizeService } from '../../../core/site-size.service';
 import { byLocale } from '../../../i18n/locale';
 import { HomeIcon, type HomeIconName } from '../home-icon';
@@ -44,6 +55,8 @@ export const DEMO_COMPONENTS = [
   'Toggle Group',
   'Date Range',
   'Table',
+  'Data Table',
+  'Sortable List',
   'Chip',
   'Avatar',
   'Calendar',
@@ -89,6 +102,8 @@ const ICONS: Readonly<Record<DemoView, HomeIconName>> = {
   ],
   providers: [
     provideMimiCalendarText(byLocale(MIMI_CALENDAR_TEXT_ES, MIMI_CALENDAR_TEXT_EN)),
+    provideMimiDataTableText(byLocale(MIMI_DATA_TABLE_TEXT_ES, MIMI_DATA_TABLE_TEXT_EN)),
+    provideMimiSortableText(byLocale(MIMI_SORTABLE_TEXT_ES, MIMI_SORTABLE_TEXT_EN)),
     provideMimiPaginationText(byLocale(MIMI_PAGINATION_TEXT_ES, MIMI_PAGINATION_TEXT_EN)),
     provideMimiSelectText(byLocale(MIMI_SELECT_TEXT_ES, MIMI_SELECT_TEXT_EN)),
   ],
@@ -99,6 +114,8 @@ const ICONS: Readonly<Record<DemoView, HomeIconName>> = {
 export class HomeDemo {
   protected readonly t = injectDemoText();
   protected readonly size = inject(SiteSizeService).size;
+  /** En «Mimi», la barra que marca el cambio de vista no se ve (sigue contando). */
+  protected readonly preset = inject(SitePresetService).preset;
   protected readonly views = DEMO_VIEWS;
   protected readonly icons = ICONS;
   protected readonly names = DEMO_COMPONENTS.slice(0, -1).join(', ');

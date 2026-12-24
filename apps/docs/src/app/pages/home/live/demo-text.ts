@@ -73,7 +73,8 @@ const ES = {
   },
   project: {
     title: 'Lanzamiento de la app',
-    text: '12 tareas · 3 en curso · 1 bloqueada',
+    summary: (total: number, doing: number) =>
+      `${total} ${total === 1 ? 'tarea' : 'tareas'} · ${doing} en curso`,
     filter: 'Solo urgentes',
     add: 'Nueva tarea',
     added: 'Tarea nueva',
@@ -81,7 +82,6 @@ const ES = {
     columns: [
       {
         name: 'Ideas',
-        count: 3,
         tasks: [
           {
             tags: ['diseño', 'web'],
@@ -101,7 +101,6 @@ const ES = {
       },
       {
         name: 'En diseño',
-        count: 2,
         tasks: [
           {
             tags: ['móvil'],
@@ -121,7 +120,6 @@ const ES = {
       },
       {
         name: 'En curso',
-        count: 3,
         tasks: [
           {
             tags: ['pagos', 'web'],
@@ -141,7 +139,6 @@ const ES = {
       },
       {
         name: 'Hecho',
-        count: 4,
         tasks: [
           {
             tags: ['web'],
@@ -152,7 +149,7 @@ const ES = {
           },
         ],
       },
-    ] as readonly { name: string; count: number; tasks: readonly DemoTask[] }[],
+    ] as readonly { name: string; tasks: readonly DemoTask[] }[],
   },
   calendar: {
     title: 'Agenda del equipo',
@@ -202,7 +199,7 @@ const ES = {
   },
   team: {
     title: 'Equipo',
-    text: '8 personas · 2 invitaciones pendientes',
+    text: '12 personas · 2 invitaciones pendientes',
     export: 'Exportar',
     exported: 'Lista exportada',
     invite: 'Invitar',
@@ -211,14 +208,10 @@ const ES = {
     roleFilter: 'Filtrar por rol',
     everyone: 'Todos',
     selected: ['seleccionada', 'seleccionadas'],
-    selectAll: 'Seleccionar las personas de esta página',
-    select: 'Seleccionar a',
     person: 'Persona',
     role: 'Rol',
     state: 'Estado',
     last: 'Última vez',
-    pages: 'Páginas del equipo',
-    none: 'Nadie con ese nombre.',
     people: [
       ['Laura Martínez', 'laura', 'Diseño', 'active', 'Activa', 'hace 5 min'],
       ['Diego Rojas', 'diego', 'Desarrollo', 'active', 'Activo', 'hace 1 h'],
@@ -228,6 +221,10 @@ const ES = {
       ['Mateo Gil', 'mateo', 'Desarrollo', 'invited', 'Invitado', '—'],
       ['Valentina Cruz', 'valentina', 'Desarrollo', 'active', 'Activa', 'hace 2 h'],
       ['Julián Soto', 'julian', 'Diseño', 'active', 'Activo', 'hace 4 h'],
+      ['Paula Vega', 'paula', 'Ventas', 'active', 'Activa', 'hace 6 h'],
+      ['Tomás Leal', 'tomas', 'Diseño', 'away', 'Ausente', 'ayer'],
+      ['Lucía Mora', 'lucia', 'Ventas', 'active', 'Activa', 'hace 20 min'],
+      ['Samuel Ortiz', 'samuel', 'Desarrollo', 'active', 'Activo', 'hace 1 h'],
     ] as readonly (readonly [string, string, string, MemberState, string, string])[],
   },
   settings: {
@@ -313,7 +310,7 @@ const EN: DemoText = {
   },
   project: {
     title: 'App launch',
-    text: '12 tasks · 3 in progress · 1 blocked',
+    summary: (total, doing) => `${total} ${total === 1 ? 'task' : 'tasks'} · ${doing} in progress`,
     filter: 'Urgent only',
     add: 'New task',
     added: 'New task',
@@ -321,7 +318,6 @@ const EN: DemoText = {
     columns: [
       {
         name: 'Ideas',
-        count: 3,
         tasks: [
           {
             tags: ['design', 'web'],
@@ -341,7 +337,6 @@ const EN: DemoText = {
       },
       {
         name: 'In design',
-        count: 2,
         tasks: [
           {
             tags: ['mobile'],
@@ -361,7 +356,6 @@ const EN: DemoText = {
       },
       {
         name: 'In progress',
-        count: 3,
         tasks: [
           {
             tags: ['payments', 'web'],
@@ -381,7 +375,6 @@ const EN: DemoText = {
       },
       {
         name: 'Done',
-        count: 4,
         tasks: [
           {
             tags: ['web'],
@@ -442,7 +435,7 @@ const EN: DemoText = {
   },
   team: {
     title: 'Team',
-    text: '8 people · 2 pending invitations',
+    text: '12 people · 2 pending invitations',
     export: 'Export',
     exported: 'List exported',
     invite: 'Invite',
@@ -451,14 +444,10 @@ const EN: DemoText = {
     roleFilter: 'Filter by role',
     everyone: 'Everyone',
     selected: ['selected', 'selected'],
-    selectAll: 'Select the people on this page',
-    select: 'Select',
     person: 'Person',
     role: 'Role',
     state: 'Status',
     last: 'Last seen',
-    pages: 'Team pages',
-    none: 'Nobody with that name.',
     people: [
       ['Laura Martínez', 'laura', 'Design', 'active', 'Active', '5 min ago'],
       ['Diego Rojas', 'diego', 'Engineering', 'active', 'Active', '1 h ago'],
@@ -468,6 +457,10 @@ const EN: DemoText = {
       ['Mateo Gil', 'mateo', 'Engineering', 'invited', 'Invited', '—'],
       ['Valentina Cruz', 'valentina', 'Engineering', 'active', 'Active', '2 h ago'],
       ['Julián Soto', 'julian', 'Design', 'active', 'Active', '4 h ago'],
+      ['Paula Vega', 'paula', 'Sales', 'active', 'Active', '6 h ago'],
+      ['Tomás Leal', 'tomas', 'Design', 'away', 'Away', 'yesterday'],
+      ['Lucía Mora', 'lucia', 'Sales', 'active', 'Active', '20 min ago'],
+      ['Samuel Ortiz', 'samuel', 'Engineering', 'active', 'Active', '1 h ago'],
     ],
   },
   settings: {

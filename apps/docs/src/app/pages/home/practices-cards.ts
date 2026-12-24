@@ -37,7 +37,10 @@ const TEXT = {
   template: `
     <ul class="grid grid-cols-2 gap-3">
       @for (item of t.items; track item.kind) {
-        <li mimiCard class="flex flex-col gap-3 p-4 shadow-none">
+        <li
+          mimiCard
+          class="flex flex-col gap-3 p-4 shadow-none [--mimi-light-edge-opacity:0] [--mimi-light-opacity:0]"
+        >
           <div
             inert
             class="relative grid h-[72px] place-items-center overflow-hidden rounded-lg bg-background"

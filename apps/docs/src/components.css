@@ -34,7 +34,9 @@
 @source not '../../../packages/ui-core/src/**/*.spec.ts';
 @source not './app/**/*.spec.ts';
 
-@scope (article, [data-components-scope], .cdk-overlay-container) {
+/* `.cdk-drag-preview`: la copia que sigue al puntero en un tablero (Sortable List en un grupo) va
+   en el body, fuera de lo demás. */
+@scope (article, [data-components-scope], .cdk-overlay-container, .cdk-drag-preview) {
   @layer utilities {
     @tailwind utilities source(none);
   }
