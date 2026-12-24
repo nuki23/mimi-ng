@@ -256,6 +256,59 @@ test('menú Idioma con el teclado (1.0-22): English abre la misma página en ing
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
 });
 
+test('menú Idioma: la misma píldora que Tema, sin punto ni check, y los botones separados', async ({
+  page,
+}, info) => {
+  test.skip(isPhone(info.project.name), 'en el teléfono el idioma va en el menú');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await open(page, '/docs/introduction');
+  const trigger = page.getByRole('button', { name: /^ES ?, idioma: Español$/ });
+  // La cabecera separa los dos botones también cuando ya cargaron los menús.
+  const [a, b] = [
+    (await trigger.boundingBox())!,
+    (await page.getByRole('button', { name: 'Tema: Mimi' }).boundingBox())!,
+  ];
+  expect(b.x - a.x - a.width).toBeGreaterThanOrEqual(8);
+  await trigger.click();
+  const group = page.getByRole('menu').getByRole('group', { name: 'Idioma' });
+  const spanish = group.getByRole('menuitemradio', { name: 'Español' });
+  const english = group.getByRole('menuitemradio', { name: 'English' });
+  await expect(spanish.locator('[data-slot="menu-mark"]')).toBeHidden();
+  await expect(spanish.locator('[data-slot="check"]')).toBeHidden();
+  const pill = group.locator('> [data-slot="pill"]');
+  const over = (row: typeof spanish) =>
+    expect
+      .poll(async () =>
+        Math.round(Math.abs((await pill.boundingBox())!.y - (await row.boundingBox())!.y)),
+      )
+      .toBe(0);
+  await over(spanish);
+  await expect(pill).toHaveAttribute('data-selected');
+  await english.hover();
+  await over(english);
+  await expect(pill).not.toHaveAttribute('data-selected');
+  await page.mouse.move(2, 400);
+  await over(spanish);
+});
+
+test('buscador: en «Mimi», panel de vidrio con el campo redondo; en «Simple», el de siempre', async ({
+  page,
+}, info) => {
+  test.skip(isPhone(info.project.name), 'el diálogo es de escritorio');
+  await open(page, '/docs/introduction');
+  const field = page.locator('.cdk-overlay-container [data-slot="search"]');
+  await page.locator('[data-slot="search-field"]').click();
+  await expect(field).toHaveCSS('border-top-left-radius', '16px');
+  // La luz es de los componentes, no del sitio: ni el panel ni el campo la llevan.
+  await expect(page.locator('.cdk-overlay-container .mimi-light')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(field).toHaveCount(0);
+  await page.getByRole('button', { name: 'Tema: Mimi' }).click();
+  await page.getByRole('menuitemradio', { name: /^Simple/ }).click();
+  await page.locator('[data-slot="search-field"]').click();
+  await expect(field).toHaveCSS('border-top-left-radius', '0px');
+});
+
 test('modo: el botón pasa a claro y se recuerda', async ({ page }) => {
   await open(page, '/docs/introduction');
   await page.getByRole('button', { name: 'Cambiar a modo claro' }).click();
