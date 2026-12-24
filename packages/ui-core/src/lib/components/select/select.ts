@@ -214,15 +214,15 @@ const LIST_CLASSES =
   'max-h-[280px] [--mimi-pill-bg:var(--mimi-select-option-hover,var(--mimi-highlight-bg,var(--mimi-accent)))]';
 /** Cada opción: con la altura, el radio y el hover propios de Select. */
 const OPTION_CLASSES = cn(
-  'flex h-[var(--mimi-select-option-height,var(--mimi-list-item-height,34px))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-item-px,0.5rem)] text-sm select-none',
-  'rounded-[var(--mimi-select-option-radius,var(--mimi-radius-option,var(--mimi-radius-sm)))]',
+  'flex h-[var(--mimi-select-option-height,var(--mimi-list-h,var(--mimi-list-item-height,34px)))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-px,var(--mimi-list-item-px,0.5rem))] text-sm select-none',
+  'rounded-[var(--mimi-select-option-radius,var(--mimi-radius-option,var(--mimi-list-radius,var(--mimi-radius-sm))))]',
   'transition-[background-color] duration-120 ease-[ease] active:scale-(--mimi-press-scale)',
   listItemActiveStyles,
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:active:scale-100',
 );
 
 const TRIGGER_CLASSES = cn(
-  'group/select relative flex w-full min-w-0 items-center gap-2 pr-2.5 pl-[var(--mimi-input-px,0.75rem)] font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
+  'group/select relative flex w-full min-w-0 items-center gap-2 pr-[var(--mimi-input-pe-s,0.625rem)] pl-[var(--mimi-input-px-s,var(--mimi-input-px,0.75rem))] font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
   'h-[var(--mimi-select-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-select-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   // Borde, hover, foco (solo con el teclado: `data-focus-visible`, origen del FocusMonitor),
   // clic (se hunde y crece el halo), error, deshabilitado y solo lectura: los de todos los campos
@@ -253,7 +253,7 @@ const CHEVRON_WITH_CLEAR_CLASSES = cn(
 );
 
 const PANEL_CLASSES =
-  'w-full max-w-[calc(100vw_-_16px)] overflow-hidden rounded-[var(--mimi-select-radius,var(--mimi-radius-panel,var(--mimi-radius,0.75rem)))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-select-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
+  'mimi-list-shape w-full max-w-[calc(100vw_-_16px)] overflow-hidden rounded-[var(--mimi-select-radius,var(--mimi-radius-panel,var(--mimi-list-panel-radius,var(--mimi-radius,0.75rem))))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-select-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
 
 /** La barra del buscador; en la hoja, sin el borde de abajo y como un campo. */
 const SEARCH_BAR_CLASSES =
@@ -265,7 +265,7 @@ const SHEET_SEARCH_BAR_CLASSES =
  * arriba), con la señal de que sigue más abajo; cada opción mide 44 px (objetivo táctil).
  */
 const SHEET_LIST_CLASSES = cn(
-  'max-h-none min-h-0 flex-1 overscroll-contain px-2 pb-2',
+  'mimi-list-shape max-h-none min-h-0 flex-1 overscroll-contain px-2 pb-2',
   MIMI_SHEET_SCROLL_HINT_CLASSES,
 );
 const SHEET_OPTION_CLASSES = cn(OPTION_CLASSES, MIMI_SHEET_ITEM_CLASSES);

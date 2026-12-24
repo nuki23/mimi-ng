@@ -1496,16 +1496,22 @@ providers: [provideMimiTheme(MIMI_THEME_SIMPLE)];
 | `--mimi-press-scale`, `--mimi-press-scale-field`                                                            | Cuánto se hunden al presionar los botones (0,975) y los campos (0,982)                                                                                |
 | `--mimi-<tono>-solid`, `-solid-foreground`, `-solid-hover`, `-solid-border`                                 | Los botones sólidos de cada tono                                                                                                                      |
 | `--mimi-radius-panel`, `-option`, `-group-item`, `-mark`, `-table`, `-table-body`, `--mimi-checkbox-radius` | Los radios nuevos (22, 16, 14, 10, 26, 20 y 8 px): salen de `--mimi-radius` (16 px). `-group-item` es el de los días y las horas                      |
-| `--mimi-button-radius-ratio`, `-max`                                                                        | El radio de botones, campos y grupos: el alto × 0,38, sin pasar de 1,2 × `--mimi-radius`                                                              |
+| `--mimi-button-radius-ratio`, `-max`                                                                        | El radio de botones, campos, grupos y opciones de lista: el alto × 0,5 (píldora), sin pasar de 1,6 × `--mimi-radius` (0,38 y 1,2 en la 0.10.0)        |
 | `--mimi-box-*`, `--mimi-list-*`, `--mimi-group-*`, `--mimi-choice-*`, `--mimi-mark-*`, `--mimi-code-*`      | Medidas y colores de una familia: cajas con tarjetas, listas, grupos, controles de elegir, avance y casillas                                          |
 
-**El radio sigue al alto (23/12/2026).** Button lo calcula en su clase. Los campos y los grupos llevan la utilidad `mimi-shape` (`theme-base.css`; en los campos, dentro de `field-styles.ts`), que da tres variables a partir del alto del **tamaño**, no del real (un Textarea o un Tags Input alto conserva el suyo):
+**Píldora: el radio es la mitad del alto (0.10.1, 24/12/2026).** Button lo calcula en su clase. Los campos y los grupos llevan la utilidad `mimi-shape` y los paneles con filas, `mimi-list-shape` (`theme-base.css`; en los campos, dentro de `field-styles.ts`). Las dos parten del alto del **tamaño**, no del real (un Textarea o un Tags Input alto conserva el de una línea):
 
-| Variable                    | `sm` / `md` / `lg` | Quién la usa                                                                               |
-| --------------------------- | ------------------ | ------------------------------------------------------------------------------------------ |
-| `--mimi-field-radius`       | 13 / 17 / 19 px    | Todos los campos y la caja de Input Group; sus piezas, 4 px menos                          |
-| `--mimi-field-piece-radius` | 9 / 13 / 15 px     | Los botones − y + de Number Input y el ojo de Password                                     |
-| `--mimi-group-piece-radius` | 10 / 14 / 16 px    | Las piezas de Toggle Group, Tabs en píldora y Pagination; su caja, 4 px más (14 / 18 / 20) |
+| Variable                    | `sm` / `md` / `lg` | Quién la usa                                                                                |
+| --------------------------- | ------------------ | ------------------------------------------------------------------------------------------- |
+| `--mimi-field-radius`       | 17 / 22 / 25 px    | Todos los campos y la caja de Input Group; sus piezas, 5 px menos                           |
+| `--mimi-field-piece-radius` | 12 / 17 / 20 px    | Los botones − y + de Number Input y el ojo de Password                                      |
+| `--mimi-group-piece-radius` | 12 / 17 / 20 px    | Las piezas de Toggle Group, Tabs en píldora y Pagination; su caja, 5 px más (17 / 22 / 25)  |
+| `--mimi-list-radius`        | 17 / 20 / 23 px    | Las opciones de Select, Combobox y menús; en Command y Tree, la mitad del alto de sus filas |
+| `--mimi-list-panel-radius`  | 24 / 27 / 30 px    | El panel de esas listas: el de la opción + `--mimi-list-padding` (6 px) + el borde          |
+
+**La regla de la simetría:** el radio de una caja es el de su pieza más el relleno y el borde, para que las dos curvas sean paralelas. Lo mide `e2e/symmetry.spec.ts` en las tres medidas (1 px de margen). Las cajas sin piezas pegadas al borde (Card, Dialog, Popover) llevan 26 px. Con esquinas de píldora, el relleno de los lados también va por tamaño: 14 / 18 / 22 px en campos (`--mimi-input-px-s`, `--mimi-input-pe-s`) y en opciones (`--mimi-list-px`); `--mimi-input-px`, `--mimi-input-pe` y `--mimi-list-item-px`, si se ponen, valen en los tres.
+
+**Con otro `--mimi-radius`:** el tope es 1,6 × el radio. Con 16 px (el del tema) todo es píldora; con 12 px, `md` y `lg` se quedan en 19,2 px; con 8 px, en 12,8; con 0, esquinas rectas. **Para volver al redondeo de la 0.10.0:** `--mimi-button-radius-ratio: 0.38` y `--mimi-button-radius-max: 1.2`.
 
 Se calculan en cada elemento, así que siguen a un `--mimi-radius` puesto en un contenedor. La variable propia de cada componente gana (`--mimi-input-radius`, `--mimi-select-radius`, `--mimi-toggle-group-radius`…). En «Simple», `--mimi-button-radius-ratio` y `-max` están en `initial`: las tres no valen y cada componente usa su respaldo de la 0.9.8. Lo mide `e2e/mimi-style.spec.ts`. La X redonda de Select y Combobox y el prefijo de Input Mask no cambian.
 

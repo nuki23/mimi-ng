@@ -41,16 +41,16 @@ export interface MimiPaginationEvent {
 const paginationVariants = cva(
   [
     lightStyles,
-    // Un grupo, como Tabs: el radio de fuera es el de las piezas más la separación.
-    'mimi-shape inline-flex max-w-full items-center rounded-[calc(var(--mimi-group-piece-radius,9999px)_+_4px)] border-[length:var(--mimi-border-width,1px)] font-sans text-foreground',
+    // Un grupo, como Tabs: el radio de fuera es el de las piezas más la separación y el borde.
+    'mimi-shape inline-flex max-w-full items-center rounded-[calc(var(--mimi-group-piece-radius,9999px)_+_5px)] border-[length:var(--mimi-border-width,1px)] font-sans text-foreground',
     'backdrop-blur-[var(--mimi-pagination-blur,var(--mimi-glass-blur))] backdrop-saturate-[1.4]',
   ],
   {
     variants: {
       size: {
-        sm: 'gap-[4px] p-[3px] text-[length:var(--mimi-size-text,0.8125rem)]',
-        md: 'gap-[6px] p-[4px] text-[length:var(--mimi-size-text,0.875rem)]',
-        lg: 'gap-[8px] p-[5px] text-[length:var(--mimi-size-text,0.9375rem)]',
+        sm: 'gap-[4px] p-[var(--mimi-group-p,3px)] text-[length:var(--mimi-size-text,0.8125rem)]',
+        md: 'gap-[6px] p-[var(--mimi-group-p,4px)] text-[length:var(--mimi-size-text,0.875rem)]',
+        lg: 'gap-[8px] p-[var(--mimi-group-p,5px)] text-[length:var(--mimi-size-text,0.9375rem)]',
       },
       // La flotante solo cambia la sombra; la posición se da con `class`.
       variant: {

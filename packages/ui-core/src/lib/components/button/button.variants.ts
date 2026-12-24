@@ -96,8 +96,8 @@ export const mimiButtonVariants = cva(
   [
     'inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap select-none',
     lightStyles,
-    // Radio: el alto × 0,38, sin pasar de 1,2 × el radio del tema (0 da esquinas rectas); con un
-    // radio grande lo sigue (hasta la píldora). Sin esas dos variables, el radio del tema.
+    // Radio: la mitad del alto, sin pasar de 1,6 × el radio del tema (0 da esquinas rectas). Sin
+    // esas dos variables, el radio del tema.
     'rounded-[var(--mimi-button-radius,max(min(calc(var(--mimi-button-h,2.5rem)*var(--mimi-button-radius-ratio,1)),calc(var(--mimi-radius,0.75rem)*var(--mimi-button-radius-max,1))),calc(var(--mimi-radius,0.75rem)_-_0.5rem)))]',
     'border-[length:var(--mimi-button-border-width,var(--mimi-border-width,1px))] border-transparent',
     'font-sans leading-none font-[weight:var(--mimi-button-font-weight,500)] tracking-[var(--mimi-button-letter-spacing,normal)]',

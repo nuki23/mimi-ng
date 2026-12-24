@@ -30,6 +30,13 @@ export const routes: Routes = [
     title: 'Block preview · Mimi',
     loadComponent: () => import('./preview/block-preview-page').then((m) => m.BlockPreviewPage),
   },
+  // Los controles que van en una fila, juntos: la miden las pruebas (e2e/sizes.spec.ts). Sin enlaces.
+  {
+    path: 'preview/sizes',
+    title: 'Size preview · Mimi',
+    canActivate: [loadComponentsStyles],
+    loadComponent: () => import('./preview/size-row-page').then((m) => m.SizeRowPage),
+  },
   // Uso interno, solo en desarrollo: no aparecen en el menú (dev/dev.routes.ts).
   ...DEV_ROUTES,
   {

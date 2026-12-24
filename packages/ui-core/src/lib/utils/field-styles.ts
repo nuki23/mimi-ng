@@ -44,7 +44,7 @@
  *   desaparecía).
  *   La subida no tiene respaldo (sin la variable, `translate: none`) y la sombra tiene de respaldo
  *   la del campo.
- * - Radio: `mimi-shape` (theme-base.css) da `--mimi-field-radius`, el alto del tamaño × 0,38, como
+ * - Radio: `mimi-shape` (theme-base.css) da `--mimi-field-radius`, la mitad del alto del tamaño, como
  *   Button. Cada campo la lee detrás de su variable propia.
  */
 

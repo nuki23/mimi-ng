@@ -45,10 +45,10 @@ export type MimiToggleGroupVariant = 'default' | 'solid';
 
 const groupVariants = cva(
   [
-    // `mimi-shape`: el radio de las piezas sale del alto del tamaño; el de la caja, 4 px más.
+    // `mimi-shape`: el radio de las piezas sale del alto; el de la caja, eso más relleno y borde.
     'relative isolate mimi-shape items-stretch align-middle font-sans',
     'gap-[var(--mimi-toggle-group-gap,2px)] p-[var(--mimi-toggle-group-padding,3px)]',
-    'rounded-[calc(var(--mimi-toggle-group-radius,var(--mimi-group-piece-radius,var(--mimi-radius)))_+_var(--mimi-toggle-group-padding,3px))]',
+    'rounded-[calc(var(--mimi-toggle-group-radius,var(--mimi-group-piece-radius,var(--mimi-radius)))_+_var(--mimi-toggle-group-padding,3px)_+_var(--mimi-rim-width,0px))]',
     'bg-[color:var(--mimi-toggle-group-bg,var(--mimi-soft-bg,var(--mimi-muted)))] mimi-transition',
     'border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] shadow-[shadow:var(--mimi-top-light,0_0_transparent)]',
     lightStyles,

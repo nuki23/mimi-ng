@@ -171,7 +171,10 @@ const ICON = {
 
 const HOST_CLASSES = cn(
   'flex w-full min-w-0 flex-col overflow-hidden font-sans text-popover-foreground',
-  'rounded-[var(--mimi-radius-card)] border-[length:var(--mimi-border-width,1px)] border-border bg-popover',
+  // Las filas son píldoras y el radio de la caja sale de ellas (`mimi-list-shape`). Con `!`:
+  // `[data-size]` del tema pone el alto de las listas en este mismo elemento.
+  'mimi-list-shape [--mimi-list-h:var(--mimi-command-item-h)]!',
+  'rounded-[var(--mimi-list-panel-radius,var(--mimi-radius-card))] border-[length:var(--mimi-border-width,1px)] border-border bg-popover',
   'shadow-[shadow:var(--mimi-shadow-popover)]',
 );
 
@@ -193,8 +196,8 @@ const FOOTER_KBD_CLASSES =
 const LIST_CLASSES = 'max-h-[var(--mimi-command-list-height,332px)] p-1.5';
 
 const OPTION_CLASSES = cn(
-  'group/command-item flex h-[var(--mimi-command-item-h,var(--mimi-command-item-height,40px))] shrink-0 cursor-pointer items-center gap-2.5 px-2.5 text-sm select-none',
-  'rounded-[var(--mimi-command-item-radius,var(--mimi-radius-sm))]',
+  'group/command-item flex h-[var(--mimi-command-item-h,var(--mimi-command-item-height,40px))] shrink-0 cursor-pointer items-center gap-2.5 px-[max(0.625rem,var(--mimi-list-px,0px))] text-sm select-none',
+  'rounded-[var(--mimi-command-item-radius,var(--mimi-list-radius,var(--mimi-radius-sm)))]',
   'transition-[background-color] duration-100 ease-[ease] active:scale-(--mimi-press-scale)',
   'data-[active=true]:bg-[color:var(--mimi-command-active,var(--mimi-accent))]',
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',

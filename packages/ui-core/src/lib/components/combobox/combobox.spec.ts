@@ -287,7 +287,7 @@ describe('MimiCombobox', { timeout: 20_000 }, () => {
     expect(option('Lima').getAttribute('aria-disabled')).toBe('true');
     expect(option('Bogotá').textContent).toContain('Colombia');
     expect(option('Bogotá').classList).toContain(
-      'min-h-[var(--mimi-combobox-option-height,var(--mimi-list-item-height,34px))]',
+      'min-h-[var(--mimi-combobox-option-height,var(--mimi-list-h,var(--mimi-list-item-height,34px)))]',
     );
     expect(panel()!.classList).toContain(
       'shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',

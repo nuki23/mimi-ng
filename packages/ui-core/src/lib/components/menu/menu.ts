@@ -89,7 +89,7 @@ export class MimiMenuOutlet {
  * Panel del menú y del submenú: fondo, borde, radio y sombra de la spec 13.
  * @internal No está en el índice; no forma parte de la API de Mimi.
  */
-export const MIMI_MENU_PANEL_CLASSES = `${listPillStyles} flex flex-col p-[var(--mimi-list-padding,0.25rem)] outline-none rounded-[var(--mimi-menu-radius,var(--mimi-radius-panel,var(--mimi-radius)))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-menu-border,var(--mimi-border))] bg-[color:var(--mimi-menu-bg,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] [--mimi-pill-bg:var(--mimi-menu-item-hover,var(--mimi-highlight-bg,var(--mimi-accent)))]`;
+export const MIMI_MENU_PANEL_CLASSES = `${listPillStyles} mimi-list-shape flex flex-col p-[var(--mimi-list-padding,0.25rem)] outline-none rounded-[var(--mimi-menu-radius,var(--mimi-radius-panel,var(--mimi-list-panel-radius,var(--mimi-radius))))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-menu-border,var(--mimi-border))] bg-[color:var(--mimi-menu-bg,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] [--mimi-pill-bg:var(--mimi-menu-item-hover,var(--mimi-highlight-bg,var(--mimi-accent)))]`;
 
 /**
  * Uso interno de Dropdown Menu y Context Menu (no está en los Imports): el `ngMenu` raíz con el
@@ -281,8 +281,8 @@ const DANGER = [
 ];
 
 const MENU_ITEM_BASE = [
-  'relative flex h-[var(--mimi-menu-item-h,var(--mimi-menu-item-height,32px))] cursor-pointer items-center gap-2 px-[var(--mimi-list-item-px,0.5rem)] text-[length:var(--mimi-menu-text,0.875rem)] outline-none select-none',
-  'rounded-[var(--mimi-menu-item-radius,var(--mimi-radius-option,var(--mimi-radius-sm)))]',
+  'relative flex h-[var(--mimi-menu-item-h,var(--mimi-menu-item-height,32px))] cursor-pointer items-center gap-2 px-[var(--mimi-list-px,var(--mimi-list-item-px,0.5rem))] text-[length:var(--mimi-menu-text,0.875rem)] outline-none select-none',
+  'rounded-[var(--mimi-menu-item-radius,var(--mimi-radius-option,var(--mimi-list-radius,var(--mimi-radius-sm))))]',
   'transition-[background-color] duration-120 ease-[ease] active:scale-(--mimi-press-scale)',
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:active:scale-100',
   // El ítem con el foco de teclado (22/11/2026): un anillo interior con el color del foco, además
@@ -529,7 +529,7 @@ export class MimiMenuLabel {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'block px-[var(--mimi-list-item-px,0.5rem)] pt-1.5 pb-1 text-[0.6875rem] font-semibold tracking-[.05em] text-muted-foreground uppercase',
+      'block px-[var(--mimi-list-px,var(--mimi-list-item-px,0.5rem))] pt-1.5 pb-1 text-[0.6875rem] font-semibold tracking-[.05em] text-muted-foreground uppercase',
       this.userClass(),
     ),
   );
@@ -687,7 +687,8 @@ export class MimiMenuSub {
   protected readonly panelClasses = computed(() =>
     cn(
       MIMI_MENU_PANEL_CLASSES,
-      'absolute top-[-5px] z-10 w-[200px] cursor-default',
+      // El primer ítem, a la altura del que lo abre: el relleno del panel y su borde, hacia arriba.
+      'absolute top-[calc(var(--mimi-list-padding,0.25rem)_*_-1_-_1px)] z-10 w-[200px] cursor-default',
       'data-[side=right]:left-[calc(100%_+_10px)] data-[side=left]:right-[calc(100%_+_10px)]',
       this.userClass(),
       this.inSheet() && [

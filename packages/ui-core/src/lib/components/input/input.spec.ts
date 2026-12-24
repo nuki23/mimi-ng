@@ -70,7 +70,7 @@ describe('MimiInput', () => {
     );
     expect(el.classList).toContain('border-[color:var(--mimi-input-border,var(--mimi-input))]');
     expect(el.classList).toContain('bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]');
-    expect(el.classList).toContain('px-[var(--mimi-input-px,0.75rem)]');
+    expect(el.classList).toContain('px-[var(--mimi-input-px-s,var(--mimi-input-px,0.75rem))]');
     expect(el.classList).toContain('focus-visible:ring-ring-soft');
     expect(el.classList).toContain(
       'aria-invalid:border-[color:var(--mimi-input-error,var(--mimi-destructive))]',

@@ -28,6 +28,7 @@ const COMPONENTS_PREFIXES = [
   '/docs/ai',
   '/docs/theme',
   '/docs/sizes',
+  '/preview/sizes',
 ];
 
 /** Las hojas pedidas que todavía no llegan. */

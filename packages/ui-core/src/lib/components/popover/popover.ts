@@ -251,7 +251,7 @@ export class MimiPopover {
   protected readonly panelClasses = computed(() =>
     cn(
       'relative flex w-[var(--mimi-popover-w,300px)] max-w-[calc(100vw_-_16px)] flex-col gap-3 outline-none',
-      'rounded-[var(--mimi-popover-radius,var(--mimi-radius-table-body,var(--mimi-radius)))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-popover-border,var(--mimi-rim,var(--mimi-border)))]',
+      'rounded-[var(--mimi-popover-radius,var(--mimi-radius-table,var(--mimi-radius)))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-popover-border,var(--mimi-rim,var(--mimi-border)))]',
       'bg-[color:var(--mimi-popover-bg,var(--mimi-popover))] text-popover-foreground',
       'p-[var(--mimi-popover-padding,16px)] shadow-[shadow:var(--mimi-popover-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
       this.userClass(),

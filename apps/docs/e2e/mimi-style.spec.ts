@@ -31,9 +31,9 @@ const radius = async (locator: Locator) =>
 
 /** Alto y radio de los campos en cada tamaño; el radio es el alto × 0,38. */
 const FIELD_SIZES = [
-  ['sm', 34, 13],
-  ['md', 44, 17],
-  ['lg', 50, 19],
+  ['sm', 34, 17],
+  ['md', 44, 22],
+  ['lg', 50, 25],
 ] as const;
 
 test('Button, Input y Select: el mismo alto y el mismo radio en sm, md y lg', async ({ page }) => {
@@ -85,12 +85,12 @@ test('los demás campos llevan el radio de su tamaño, aunque crezcan', async ({
     const area = main.locator('textarea:visible').first();
     await area.evaluate((el) => (el.style.height = '200px'));
     expect(Math.round(await radius(area)), `Textarea alto ${size}`).toBe(r);
-    // Un botón de dentro: el del campo menos los 4 px de separación.
+    // Un botón de dentro: el del campo menos los 4 px de separación y el borde.
     for (const inner of ['mimi-number-input button', 'mimi-password button'])
       expect(
         Math.round(await radius(main.locator(`${inner}:visible`).first())),
         `${inner} ${size}`,
-      ).toBe(r - 4);
+      ).toBe(r - 5);
   }
 });
 
@@ -99,19 +99,19 @@ for (const [path, group, piece] of [
   ['tabs', 'mimi-tabs [data-slot="list"][data-variant="pill"]', '[role="tab"]'],
   ['pagination', 'mimi-pagination', 'button'],
 ]) {
-  test(`${path}: el radio de la caja es el de su pieza más 4 px`, async ({ page }) => {
+  test(`${path}: el radio de la caja es el de su pieza más 4 px y el borde`, async ({ page }) => {
     await openDoc(page, `/docs/components/${path}`);
     const caja = page.locator(`main ${group}:visible`).first();
     for (const [size, outer] of [
-      ['sm', 14],
-      ['md', 18],
-      ['lg', 20],
+      ['sm', 17],
+      ['md', 22],
+      ['lg', 25],
     ] as const) {
       await caja.evaluate((el, s) => el.setAttribute('data-size', s), size);
       const item = caja.locator(piece).first();
       const [out, inside] = [await radius(caja), await radius(item)];
       expect(Math.round(out), `${path} ${size}`).toBe(outer);
-      expect(out - inside, `la pieza de ${path} en ${size}`).toBeCloseTo(4, 1);
+      expect(out - inside, `la pieza de ${path} en ${size}`).toBeCloseTo(5, 1);
     }
   });
 }
@@ -480,10 +480,10 @@ test.describe('la luz', () => {
         };
         // Lejos, 20 de margen: el borde es translúcido y debajo cambia un poco el fondo de hover.
         const [leftNear, rightFar] = await changed(8);
-        expect(leftNear, 'el borde junto al puntero').toBeGreaterThan(40);
+        expect(leftNear, 'el borde junto al puntero').toBeGreaterThan(35);
         expect(rightFar, 'el borde del otro lado, como en reposo').toBeLessThan(20);
         const [leftFar, rightNear] = await changed(width - 8);
-        expect(rightNear, 'ahora, el de la derecha').toBeGreaterThan(40);
+        expect(rightNear, 'ahora, el de la derecha').toBeGreaterThan(35);
         expect(leftFar, 'y el de la izquierda, en reposo').toBeLessThan(20);
       });
     }

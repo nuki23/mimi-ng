@@ -117,7 +117,7 @@ const ICON = {
 } as const;
 
 const BOX_CLASSES = cn(
-  'group/combobox relative flex w-full min-w-0 cursor-text items-center pr-2.5 font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
+  'group/combobox relative flex w-full min-w-0 cursor-text items-center pr-[var(--mimi-input-pe-s,0.625rem)] font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
   'rounded-[var(--mimi-combobox-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   // Los estados de todos los campos (utils/field-styles): el foco está en el <input> de dentro.
   fieldBoxStyles,
@@ -126,7 +126,7 @@ const BOX_CLASSES = cn(
 /** Simple: el alto de los controles. Múltiple: la caja de Tags Input, que crece con los chips. */
 const BOX_MODE_CLASSES = {
   single:
-    'h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] gap-2 pl-[var(--mimi-input-px,0.75rem)]',
+    'h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] gap-2 pl-[var(--mimi-input-px-s,var(--mimi-input-px,0.75rem))]',
   multiple:
     'min-h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] flex-wrap gap-1.5 py-[5px] pl-1.5 in-data-[size=sm]:py-[3px]',
 } as const;
@@ -140,7 +140,7 @@ const INPUT_MODE_CLASSES = {
 } as const;
 
 const PANEL_CLASSES =
-  'w-full overflow-hidden rounded-[var(--mimi-combobox-radius,var(--mimi-radius-panel,var(--mimi-radius,0.75rem)))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-combobox-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
+  'mimi-list-shape w-full overflow-hidden rounded-[var(--mimi-combobox-radius,var(--mimi-radius-panel,var(--mimi-list-panel-radius,var(--mimi-radius,0.75rem))))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-combobox-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
 
 const LIST_CLASSES = cn(
   'max-h-[var(--mimi-combobox-menu-max-height,228px)]',
@@ -148,8 +148,8 @@ const LIST_CLASSES = cn(
 );
 
 const OPTION_CLASSES = cn(
-  'flex min-h-[var(--mimi-combobox-option-height,var(--mimi-list-item-height,34px))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-item-px,0.5rem)] text-sm select-none',
-  'rounded-[var(--mimi-combobox-option-radius,var(--mimi-radius-option,var(--mimi-radius-sm)))]',
+  'flex min-h-[var(--mimi-combobox-option-height,var(--mimi-list-h,var(--mimi-list-item-height,34px)))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-px,var(--mimi-list-item-px,0.5rem))] text-sm select-none',
+  'rounded-[var(--mimi-combobox-option-radius,var(--mimi-radius-option,var(--mimi-list-radius,var(--mimi-radius-sm))))]',
   'transition-[background-color] duration-120 ease-[ease] active:scale-(--mimi-press-scale)',
   listItemActiveStyles,
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:active:scale-100',
@@ -167,7 +167,7 @@ const SHEET_SEARCH_CLASSES = cn(
   fieldBoxStyles,
 );
 const SHEET_INPUT_CLASSES = cn(INPUT_BASE, 'h-full p-0');
-const SHEET_LIST_CLASSES = cn(LIST_CLASSES, 'max-h-none min-h-0 flex-1 px-3 pb-3');
+const SHEET_LIST_CLASSES = cn(LIST_CLASSES, 'mimi-list-shape max-h-none min-h-0 flex-1 px-3 pb-3');
 const SHEET_OPTION_CLASSES = cn(OPTION_CLASSES, 'min-h-11');
 const SHEET_OPTION_MULTIPLE_CLASSES = cn(OPTION_MULTIPLE_CLASSES, 'min-h-11');
 

@@ -61,3 +61,66 @@ Rama `auto/ajustes-0.10.1-2026-12-24`, desde `main` en `322bd766` (la 0.10.0). M
 
 - **Capturas:** `t2-boton-solid-*` y `t2-boton-outline-*` (0, en reposo; 1 y 2, con el puntero a la izquierda y a la derecha).
 - **También cambia:** la píldora del Toggle Group sólido, que usa la misma sombra, pierde la raya de luz de arriba.
+- **Corregido en T3:** al pasar a píldora, en `sm` la banda sí llegaba al texto (4,45:1). Ahí mide 6 px en vez de 8 (`--mimi-glow-band`) y vuelve a pasar de 4,5:1.
+
+## T3. Píldora y simetría
+
+**Plan breve:** los dos números del radio en el tema; una utilidad para los paneles con filas; el relleno de los lados por tamaño; y una prueba que mide las dos curvas en el navegador.
+
+| Criterio                                             | Estado | Evidencia                                                                                                                                                                                                                                                                         |
+| ---------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Botones y campos, la mitad del alto (17 / 22 / 25)   | Hecho  | `--mimi-button-radius-ratio: 0.5` y `-max: 1.6` en `theme-base.css`; `mimi-style.spec.ts`, «el mismo alto y el mismo radio»                                                                                                                                                       |
+| Lo de varias líneas conserva el radio de una         | Hecho  | El radio sale del alto del tamaño, no del real. La misma prueba estira un Textarea a 200 px y sigue en 17 / 22 / 25                                                                                                                                                               |
+| Fuera = dentro + relleno + borde, con 1 px de margen | Hecho  | `symmetry.spec.ts`, en tres medidas: Toggle Group, Tabs, Pagination, Input Group, Number Input, Password, Select, Combobox, Dropdown Menu, Command y Tree. **Con el código anterior fallan 8 de las 11**                                                                          |
+| Las opciones de las listas, también píldora          | Hecho  | 17 / 20 / 23. Para que cuadre en `lg`, el alto de las opciones de Select y Combobox ya sigue aquí al tamaño (el resto de las listas, en T4)                                                                                                                                       |
+| Tarjetas, diálogos y paneles sin filas, 26 px        | Hecho  | `--mimi-radius-card` = 1,625 × el radio; Popover usa `--mimi-radius-table`, que vale lo mismo                                                                                                                                                                                     |
+| Relleno lateral de 14 / 18 / 22 en campos y listas   | Hecho  | `--mimi-input-px-s`, `--mimi-input-pe-s` y `--mimi-list-px`, por tamaño. Quien cambió `--mimi-input-px` conserva su valor en los tres                                                                                                                                             |
+| «Simple» no cambia                                   | Hecho  | Los dos números siguen en `initial` y los rellenos nuevos, en su valor de la 0.10.0 (`simple.ts`). Capturas de la 0.10.0 frente a las de ahora: 155 vistas de 25 páginas y `/docs/states`, 0 distintas; 33 con las listas y los paneles abiertos en los tres tamaños, 0 distintas |
+
+**Radios medidos en el navegador, en px (caja / pieza / separación):**
+
+| Pieza                                                              | `sm`        | `md`        | `lg`        |
+| ------------------------------------------------------------------ | ----------- | ----------- | ----------- |
+| Button, Input, Select, Textarea y los demás campos                 | 17          | 22          | 25          |
+| Toggle Group, Tabs en píldora, Pagination                          | 17 / 12 / 5 | 22 / 17 / 5 | 25 / 20 / 5 |
+| Input Group, Number Input, Password                                | 17 / 12 / 5 | 22 / 17 / 5 | 25 / 20 / 5 |
+| Paneles de Select, Combobox, menús y Command                       | 24 / 17 / 7 | 27 / 20 / 7 | 30 / 23 / 7 |
+| Tree                                                               | 21 / 14 / 7 | 23 / 16 / 7 | 25 / 18 / 7 |
+| Card, Dialog, Popover sin filas, caja de Data Table y de Accordion | 26          | 26          | 26          |
+
+- **Con un `--mimi-radius` más pequeño** queda menos redondo: con 12 px, `md` y `lg` se quedan en 19,2 px; con 8 px, en 12,8; con 0, esquinas rectas. Va en el CHANGELOG con la forma de volver a lo anterior.
+- **Command y Tree** no tienen diseño nuevo; solo reciben la regla general (filas en píldora y su caja en paralelo).
+- **Piezas pequeñas revisadas, sin cambiar** (propuesta para el usuario): Badge ya es píldora. Checkbox (8 px en 22) está bien: más redonda parece un Radio. **Chip** (10 px en 26) se ve más cuadrado que un botón: propongo píldora. **Tooltip** (8 px): propongo 12. **Las teclas** de Command (5 px en 20): propongo 7.
+- **Un umbral de una prueba baja:** en «se mueve», el borde junto al puntero cambia ahora 40 niveles en un Select (antes, más de 40), porque a 8 px del lado empieza la curva y el punto medido queda más lejos de la luz. El mínimo pasa de 40 a 35; el del lado lejano sigue en menos de 20.
+- **Portada:** el texto «unas 350 variables más» pasa a 380, que es lo que tiene ahora el tema (lo comprueba su prueba).
+- **Bundle:** JS inicial 307,94 / 99,38 kB (+0,15 / −0,11: la ruta de la página interna de medidas); CSS global 153,06 / 23,70 kB (+1,64 / +0,24).
+
+**Edición por script** (excepción de `CLAUDE.md`: el mismo cambio en diez archivos). Cambia `var(--mimi-input-px,0.75rem)` por `var(--mimi-input-px-s,var(--mimi-input-px,0.75rem))` en `color-picker/color-picker.ts`, `combobox/combobox.ts`, `date-picker/date-picker.ts`, `input/input.variants.ts`, `input-group/input-group.ts`, `input-mask/input-mask.ts`, `password/password.ts`, `select/select.ts`, `textarea/textarea.variants.ts` y `time-picker/time-picker.ts`. `git diff --stat` antes de Prettier: 10 archivos, 19 inserciones y 16 eliminaciones; después: 10 archivos, 16 y 16 (Combobox y Select, 8 líneas cada uno porque ya tenían ediciones a mano; los demás, 2). El texto completo:
+
+```js
+// El mismo cambio en los diez campos: el relleno lateral sale de la escala por tamaño.
+import { readFileSync, writeFileSync } from 'node:fs';
+const base = 'C:/Dev/mimi-ng/packages/ui-core/src/lib/components/';
+const files = [
+  'color-picker/color-picker.ts',
+  'combobox/combobox.ts',
+  'date-picker/date-picker.ts',
+  'input/input.variants.ts',
+  'input-group/input-group.ts',
+  'input-mask/input-mask.ts',
+  'password/password.ts',
+  'select/select.ts',
+  'textarea/textarea.variants.ts',
+  'time-picker/time-picker.ts',
+];
+const from = 'var(--mimi-input-px,0.75rem)';
+const to = 'var(--mimi-input-px-s,var(--mimi-input-px,0.75rem))';
+const next = files.map((file) => {
+  const text = readFileSync(base + file, 'utf8');
+  const count = text.split(from).length - 1;
+  if (count !== 1) throw new Error(`${file}: ${count} coincidencias, se esperaba 1`);
+  return [file, text.replace(from, () => to)];
+});
+for (const [file, text] of next) writeFileSync(base + file, text);
+console.log(`${next.length} archivos`);
+```
