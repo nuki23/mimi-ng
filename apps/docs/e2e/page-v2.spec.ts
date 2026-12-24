@@ -25,6 +25,31 @@ test('las flechas navegan dentro del sitio y se actualizan con la página', asyn
   await expect(pager.getByRole('link')).toHaveCount(2);
 });
 
+test('guía: el comando con Copiar redondo y centrado, y «Más detalles» abierto en violeta', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/installation');
+  const block = page.locator('app-code-block').first();
+  const button = block.getByRole('button', { name: 'Copiar código' });
+  const [b, c] = [(await block.boundingBox())!, (await button.boundingBox())!];
+  expect(b.height).toBeLessThanOrEqual(52);
+  expect(Math.abs(b.y + b.height / 2 - (c.y + c.height / 2))).toBeLessThanOrEqual(1);
+  const radius = await button.evaluate((el) => parseFloat(getComputedStyle(el).borderRadius));
+  expect(radius).toBeGreaterThanOrEqual(c.height / 2);
+
+  const summary = page.locator('[data-slot="details-group"] summary').first();
+  const color = () => summary.evaluate((el) => getComputedStyle(el).color);
+  const closed = await color();
+  await summary.click();
+  await page.mouse.move(0, 0);
+  await expect.poll(color).not.toBe(closed);
+
+  // Una opción de la CLI no se parte en dos líneas, tampoco en el teléfono.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const option = page.getByRole('rowheader', { name: '--overwrite' }).first().locator('code');
+  expect(await option.evaluate((el) => el.getClientRects().length)).toBe(1);
+});
+
 test('menú lateral: una píldora sigue al puntero y al teclado y vuelve a la página actual', async ({
   page,
 }, info) => {

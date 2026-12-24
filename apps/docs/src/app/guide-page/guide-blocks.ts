@@ -45,11 +45,11 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
           @for (details of item.items; track $index; let first = $first) {
             <details class="group" [class.border-t]="!first">
               <summary
-                class="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 text-[0.875rem] font-medium mimi-transition hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden"
+                class="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 text-[0.875rem] font-medium mimi-transition group-open:text-[color:var(--mimi-selected-fg,inherit)] hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-muted))] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden"
               >
                 {{ details.summary }}
                 <svg
-                  class="ms-auto size-4 shrink-0 text-muted-foreground transition-[rotate] group-open:rotate-180"
+                  class="ms-auto size-4 shrink-0 text-muted-foreground transition-[rotate] group-open:rotate-180 motion-reduce:transition-none"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -129,7 +129,14 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
                     <tr class="border-t align-top">
                       @for (cell of row; track $index) {
                         @if ($first) {
-                          <th scope="row" class="px-4 py-2.5 text-start leading-normal font-medium">
+                          <!-- El código de la primera columna, sin caja; una opción, en violeta. -->
+                          <th
+                            scope="row"
+                            class="px-4 py-2.5 text-start leading-normal font-medium [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-[0.75rem]"
+                            [class]="
+                              cell.startsWith('\`--') ? 'whitespace-nowrap text-brand-text' : ''
+                            "
+                          >
                             <app-doc-text [text]="cell" />
                           </th>
                         } @else {
@@ -194,12 +201,12 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
                   @if (link.path) {
                     <a
                       [routerLink]="link.path"
-                      class="inline-flex h-[var(--mimi-button-h,2rem)] items-center rounded-[var(--mimi-radius)] border border-input px-3 text-[0.8125rem] font-medium mimi-transition hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      class="mimi-shape inline-flex h-[var(--mimi-button-h,2rem)] items-center rounded-[var(--mimi-field-radius,var(--mimi-radius))] border border-input bg-[color:var(--mimi-soft-bg,transparent)] px-3.5 text-[0.8125rem] font-medium mimi-transition hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-muted))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                       >{{ link.label }}</a
                     >
                   } @else {
                     <span
-                      class="inline-flex h-[var(--mimi-button-h,2rem)] items-center rounded-[var(--mimi-radius)] border border-dashed px-3 text-[0.8125rem] text-muted-foreground"
+                      class="mimi-shape inline-flex h-[var(--mimi-button-h,2rem)] items-center rounded-[var(--mimi-field-radius,var(--mimi-radius))] border border-dashed px-3.5 text-[0.8125rem] text-muted-foreground"
                       >{{ link.label }}</span
                     >
                   }
@@ -225,8 +232,10 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
               <div class="border-t">
                 <mimi-tabs
                   preserveContent
+                  variant="pill"
                   [aria-label]="site.forms.kind"
-                  class="ms-3 w-full max-w-md border-b-0"
+                  class="m-2.5 w-[calc(100%-1.25rem)] max-w-md"
+                  panelClass="border-t p-0 focus-visible:-outline-offset-2"
                   style="gap: 0"
                 >
                   @for (tab of block.tabs; track tab.name) {

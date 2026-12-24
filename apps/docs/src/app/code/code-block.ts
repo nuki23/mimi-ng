@@ -58,7 +58,9 @@ export class CodeBlock {
     if (this.roomy()) return `${base} min-h-[260px] px-6 py-5 leading-[1.75]`;
     const left = this.prompt() ? '' : 'pl-5';
     const right = this.copyable() ? '' : 'pr-5';
-    return `${base} py-4 leading-[1.7] ${left} ${right}`;
+    // Un comando de una línea, más bajo (46 px, diseño «Instalación»).
+    const y = this.prompt() ? 'py-3' : 'py-4';
+    return `${base} ${y} leading-[1.7] ${left} ${right}`;
   });
 
   private readonly highlight = effect((onCleanup) => {

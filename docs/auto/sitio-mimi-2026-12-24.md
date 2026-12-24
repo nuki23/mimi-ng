@@ -91,3 +91,27 @@ Punto de partida del bundle: JS inicial 307,67 kB (99,24 kB gzip) y CSS global 1
 **Archivos nuevos:** `apps/docs/src/app/doc-page/when-to-use.ts`, `apps/docs/src/app/layout/nav-pill.ts`.
 
 **Archivos modificados:** `apps/docs/src/app/code/{css-variables.ts,css-variables.spec.ts,forms-tabs.ts,install-command.html,install-command.ts}`, `apps/docs/src/app/doc-page/{api-table.ts,doc-page-v2.html,doc-page-v2.ts,doc-page.rules.ts,doc-page.spec.ts,doc-pages.spec.ts,more.ts,piece-guide.ts}`, `apps/docs/src/app/i18n/{es,en}/site.ts`, `apps/docs/src/app/layout/{docs-sidebar.html,docs-sidebar.ts,mobile-nav.html,mobile-nav.ts,mobile-nav.spec.ts}`, `apps/docs/src/app/page-v2/markdown.ts`, `apps/docs/src/app/pages/docs/components/form-field/form-field-page.spec.ts`, `apps/docs/e2e/{page-v2,pages,site-phone}.spec.ts`, `docs/spec/plantilla-pagina.md`.
+
+## 4. Plantilla de las guías
+
+**Plan breve.** Acercar los bloques de `app-guide-page` a `Instalacion.dc.html`, que ya se parecían mucho; como la plantilla es una sola, el cambio llega a todas las guías. En la página de Tema, solo el aspecto de lo que ya hay.
+
+**Criterios**
+
+- Las 14 guías usan la misma plantilla y tienen su captura, sin desborde a 1440 px (tres de ellas, también a 390 px).
+- Comandos más bajos (de 54 a 48 px), con «Copiar» redondo y centrado; «Más detalles» en violeta al abrir y en gris al pasar; las opciones de la CLI, en violeta y sin partirse; las pestañas de los formularios, en píldora. Prueba nueva en `page-v2.spec.ts`.
+- Página de Tema: los controles van en una tarjeta, el color propio es redondo y la vista previa queda centrada.
+- `page-v2`, `pages`, `for-ai`, `theme-primary-scroll` y `touch-targets`, en Chrome: 273 pasan y 23 se saltan. axe de las guías, en claro y en oscuro: 20 pasan.
+- `pnpm format:check`, `pnpm build` y `pnpm test`: en 0 (1130, 1494 y 245 pruebas).
+
+**Bundle.** JS inicial 307,97 kB (99,23 kB gzip); CSS global 166,18 kB (25,55 kB gzip): 0,6 kB más que en la tarea 3.
+
+**Distinto del diseño, y por qué**
+
+- «En esta página» no numera los pasos («1. Requisitos»): el número ya está junto al título.
+- El enlace «Versión en Markdown (.md)» no se agregó: «Copiar como Markdown» ya da ese texto.
+- El editor de temas del diseño (niveles, lienzo con zoom, tipografía) es una función nueva y no se tocó, como pedía el encargo.
+
+**Capturas:** `C:\t\capturas\2026-12-24\sitio\tarea-4\`.
+
+**Archivos:** `apps/docs/src/app/guide-page/guide-blocks.ts`, `apps/docs/src/app/code/{code-block.html,code-block.ts,copy-button.ts}`, `apps/docs/src/app/pages/docs/theme/theme-live.ts`, `apps/docs/e2e/page-v2.spec.ts`.

@@ -88,7 +88,7 @@ import { injectIsEnglish, injectThemeText } from './theme-text';
         <label class="inline-flex items-center gap-2 text-[0.875rem]">
           <input
             type="color"
-            class="size-8 cursor-pointer rounded-md border bg-transparent p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            class="mimi-shape size-8 cursor-pointer rounded-[var(--mimi-field-radius,6px)] border border-input bg-transparent p-1 [&::-moz-color-swatch]:rounded-full [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch-wrapper]:p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             [value]="t.custom()"
             (input)="t.pickCustom($event)"
           />
@@ -115,7 +115,8 @@ import { injectIsEnglish, injectThemeText } from './theme-text';
       </div>
     </div>
   `,
-  host: { class: 'flex flex-col gap-5' },
+  // Los controles, en una tarjeta del sitio (sin la luz), como el panel del diseño del editor.
+  host: { class: 'flex flex-col gap-5 rounded-card border bg-card p-4 sm:p-5' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeCustomize {
@@ -170,17 +171,17 @@ export class ThemeCustomize {
         {{ tx.siteDark }}
       </p>
     } @else {
-      <mimi-toggle-group [aria-label]="tx.previewMode" [(value)]="t.previewMode">
+      <mimi-toggle-group class="max-w-xs" [aria-label]="tx.previewMode" [(value)]="t.previewMode">
         <button mimiToggleGroupItem="light">{{ tx.light }}</button>
         <button mimiToggleGroupItem="dark">{{ tx.dark }}</button>
       </mimi-toggle-group>
     }
     <div
       data-slot="theme-preview"
-      class="rounded-card border bg-background p-6 text-foreground"
+      class="rounded-card border bg-background p-4 text-foreground sm:p-6"
       [class.dark]="t.previewDark()"
     >
-      <div mimiCard class="flex max-w-md flex-col">
+      <div mimiCard class="mx-auto flex max-w-md flex-col">
         <div mimiCardHeader>
           <h3 mimiCardTitle>{{ tx.card.title }}</h3>
           <p mimiCardDescription>{{ tx.card.description }}</p>
