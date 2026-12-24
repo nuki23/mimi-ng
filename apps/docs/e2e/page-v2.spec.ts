@@ -182,14 +182,20 @@ test('retroceder con Mayús+Tab no deja el foco detrás de la cabecera', async (
   const hidden: string[] = [];
   for (let i = 0; i < 70; i++) {
     await page.keyboard.press('Shift+Tab');
-    const covered = await page.evaluate(() => {
+    const covered = await page.evaluate(async () => {
       const el = document.activeElement as HTMLElement;
       const header = document.querySelector('app-site-header header')!;
       if (el === document.body || header.contains(el) || !el.closest('main')) return null;
-      const box = el.getBoundingClientRect();
-      return box.height > 0 && box.bottom <= header.getBoundingClientRect().bottom
-        ? (el.textContent ?? '').trim() || el.outerHTML.slice(0, 80)
-        : null;
+      const behind = () => {
+        const box = el.getBoundingClientRect();
+        return box.height > 0 && box.bottom <= header.getBoundingClientRect().bottom;
+      };
+      // El desplazamiento puede llegar unos cuadros después del foco (WebKit): se espera medio
+      // segundo, y si sigue detrás es que se queda ahí.
+      const limit = performance.now() + 500;
+      while (behind() && performance.now() < limit)
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      return behind() ? (el.textContent ?? '').trim() || el.outerHTML.slice(0, 80) : null;
     });
     if (covered) hidden.push(covered);
   }
