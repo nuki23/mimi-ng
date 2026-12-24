@@ -32,6 +32,8 @@ const PILL =
   '-z-10 bg-[color:var(--mimi-pill-bg,var(--mimi-highlight-bg,var(--mimi-accent)))] shadow-[shadow:var(--mimi-highlight-shadow,0_0_transparent)] data-[selected]:bg-[color:var(--mimi-selected-bg,var(--mimi-accent))] data-[selected]:shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]';
 
 const ITEM = '[role="option"], [role^="menuitem"], [role="gridcell"]';
+/** Lo elegido: en una lista, `aria-selected`; en un grupo de radios de un menú, `aria-checked`. */
+const SELECTED = '[aria-selected="true"], [role="menuitemradio"][aria-checked="true"]';
 
 /** `return`: al salir vuelve a lo elegido. `fade`: se desvanece (acciones). */
 export type MimiListPillMode = 'return' | 'fade';
@@ -86,6 +88,7 @@ export class MimiListPill {
                 'data-active',
                 'data-nav',
                 'aria-selected',
+                'aria-checked',
                 'aria-expanded',
                 'hidden',
               ],
@@ -142,8 +145,7 @@ export class MimiListPill {
       if (focused?.matches(':focus-visible')) return focused;
     }
     return (
-      this.find('[aria-expanded="true"]') ??
-      (this.mode() === 'return' ? this.find('[aria-selected="true"]') : null)
+      this.find('[aria-expanded="true"]') ?? (this.mode() === 'return' ? this.find(SELECTED) : null)
     );
   }
 
@@ -188,10 +190,7 @@ export class MimiListPill {
     pill.style.height = `${target.offsetHeight}px`;
     pill.style.borderRadius = style.borderRadius;
     pill.style.setProperty('--mimi-pill-bg', style.getPropertyValue('--mimi-pill-bg'));
-    pill.toggleAttribute(
-      'data-selected',
-      this.mode() === 'return' && target.getAttribute('aria-selected') === 'true',
-    );
+    pill.toggleAttribute('data-selected', this.mode() === 'return' && target.matches(SELECTED));
     if (jump) {
       // Aparece en su sitio: solo se anima la opacidad.
       void pill.offsetWidth;

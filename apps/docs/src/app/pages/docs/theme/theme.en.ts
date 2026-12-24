@@ -13,6 +13,28 @@ export const THEME_EN: Translation<typeof THEME_ES> = {
   ],
   sections: [
     {
+      title: 'The Mimi themes',
+      blocks: [
+        {
+          table: {
+            label: 'The Mimi themes and what each one looks like',
+            columns: ['Theme', 'What it looks like'],
+            rows: [
+              [
+                'Mimi',
+                'A border of light that follows the mouse and sliding pills. On by default.',
+              ],
+              ['Simple', 'Flat, with no light or sliding: the look of 0.9.8.'],
+            ],
+          },
+        },
+        {
+          text: 'To use Simple in your project, set it in `app.config.ts`. Here, on the site, you change it in the Theme menu in the header.',
+        },
+        { label: 'app.config.ts' },
+      ],
+    },
+    {
       title: 'Customize',
       blocks: [{ label: 'Color, radius and density' }],
     },

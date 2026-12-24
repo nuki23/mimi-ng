@@ -81,9 +81,9 @@ test('menú Tema como el diseño: texto a la izquierda, sm · md · lg en una fi
   const mimi = menu.getByRole('menuitemradio', { name: /^Mimi/ });
   await expect(mimi).toBeVisible();
   await expect(mimi).toHaveAttribute('aria-checked', 'true');
-  // Las tres franjas y la descripción en muted.
-  await expect(mimi.locator('[data-slot="swatch"] > span')).toHaveCount(3);
-  await expect(mimi).toContainText('Borde de luz');
+  // Los dos círculos y solo el nombre (0.10.1): cómo es cada tema lo dice la página «Tema».
+  await expect(mimi.locator('[data-slot="swatch"] > span')).toHaveCount(2);
+  expect((await mimi.innerText()).trim()).toBe('Mimi');
   // En «Mimi», lo elegido va en violeta suave: ni el punto del radio ni el check.
   await expect(mimi.locator('[data-slot="menu-mark"]')).toBeHidden();
   await expect(mimi.locator('[data-slot="check"]')).toBeHidden();
@@ -109,6 +109,73 @@ test('menú Tema como el diseño: texto a la izquierda, sm · md · lg en una fi
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();
   await expect(page.getByRole('button', { name: 'Tema: Mimi' })).toBeFocused();
+});
+
+test('menú Tema: filas de 40 px (44 en la hoja) y el tamaño con las esquinas paralelas', async ({
+  page,
+}, info) => {
+  const phone = isPhone(info.project.name);
+  await open(page, '/docs/components/button');
+  await page.getByRole('button', { name: 'Tema: Mimi' }).click();
+  const themes = page.getByRole('menu').getByRole('group', { name: 'Tema' });
+  const rows = themes.getByRole('menuitemradio');
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first()).toBeVisible();
+  const layout = (el: Element) => {
+    const { offsetTop: top, offsetHeight: height } = el as HTMLElement;
+    return { top, height, radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) };
+  };
+  const [a, b] = [await rows.first().evaluate(layout), await rows.last().evaluate(layout)];
+  expect([a.height, b.height]).toEqual(phone ? [44, 44] : [40, 40]);
+  expect(b.top - a.top - a.height).toBe(4);
+  // El control segmentado: por fuera, el radio de la pieza más los 4 px y el borde.
+  const sizes = page.locator('[data-slot="size-segmented"]');
+  const [box, piece] = [
+    await sizes.evaluate(layout),
+    await sizes.getByRole('menuitemradio', { name: 'sm' }).evaluate(layout),
+  ];
+  expect([box.height, piece.height]).toEqual(phone ? [54, 44] : [38, 28]);
+  expect(box.radius - piece.radius).toBeCloseTo(5, 1);
+});
+
+test('menú Tema: una sola píldora, gris al pasar y violeta en lo elegido, que vuelve al salir', async ({
+  page,
+}, info) => {
+  test.skip(isPhone(info.project.name), 'sin puntero no hay a dónde seguirlo');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await open(page, '/docs/components/button');
+  await page.getByRole('button', { name: 'Tema: Mimi' }).click();
+  const themes = page.getByRole('menu').getByRole('group', { name: 'Tema' });
+  const [mimi, simple] = [
+    themes.getByRole('menuitemradio', { name: 'Mimi' }),
+    themes.getByRole('menuitemradio', { name: 'Simple' }),
+  ];
+  const pill = themes.locator('> [data-slot="pill"]');
+  const over = (row: typeof mimi) =>
+    expect
+      .poll(async () => {
+        const [p, r] = [await pill.boundingBox(), await row.boundingBox()];
+        return Math.round(Math.abs(p!.y - r!.y) + Math.abs(p!.height - r!.height));
+      })
+      .toBe(0);
+  await over(mimi);
+  await expect(pill).toHaveAttribute('data-selected');
+  await simple.hover();
+  await over(simple);
+  await expect(pill).not.toHaveAttribute('data-selected');
+  // Solo pinta la píldora: ninguna fila tiene fondo propio, y la del panel no se ve.
+  for (const row of [mimi, simple])
+    await expect(row).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(page.locator('[role="menu"] > [data-slot="pill"]')).toHaveCSS('opacity', '0');
+  await page.mouse.move(2, 400);
+  await over(mimi);
+  await expect(pill).toHaveAttribute('data-selected');
+  // Con el teclado, el anillo del foco también en lo elegido (no solo su borde de 1 px).
+  await page.keyboard.press('Home');
+  await expect(mimi).toBeFocused();
+  await expect(mimi).toHaveCSS('box-shadow', /0px 0px 0px 2px inset/);
+  await page.keyboard.press('ArrowDown');
+  await over(simple);
 });
 
 test('menú Tema: «Simple» cambia todo el sitio, se recuerda y se puede volver a «Mimi»', async ({

@@ -19,6 +19,20 @@ class ListHost {
   readonly mode = signal<MimiListPillMode | null>('return');
 }
 
+/** Un grupo de radios de un menú: lo elegido lo dice `aria-checked`. */
+@Component({
+  imports: [MimiListPill],
+  template: `
+    <div role="group" mimiListPill="return">
+      <button id="a" role="menuitemradio" [attr.aria-checked]="value() === 'a'">A</button>
+      <button id="b" role="menuitemradio" [attr.aria-checked]="value() === 'b'">B</button>
+    </div>
+  `,
+})
+class RadioHost {
+  readonly value = signal('a');
+}
+
 const TOP: Record<string, number> = { a: 0, b: 40, c: 80, inner: 0 };
 
 describe('MimiListPill: la píldora de una lista', () => {
@@ -113,6 +127,20 @@ describe('MimiListPill: la píldora de una lista', () => {
     fire(item('a'), 'pointerover');
     expect(pill()).toBeNull();
     expect(list.style.getPropertyValue('--mimi-pill-paint')).toBe('');
+  });
+
+  it('en un grupo de radios de un menú, lo elegido es lo marcado (`aria-checked`)', async () => {
+    const fixture = TestBed.createComponent(RadioHost);
+    const root = fixture.nativeElement as HTMLElement;
+    measure(root);
+    await fixture.whenStable();
+    const pill = root.querySelector<HTMLElement>('[data-slot="pill"]')!;
+    expect(pill.style.translate).toBe('0px 0px');
+    expect(pill.hasAttribute('data-selected')).toBe(true);
+    fixture.componentInstance.value.set('b');
+    await fixture.whenStable();
+    await vi.waitFor(() => expect(pill.style.translate).toBe('0px 40px'));
+    expect(pill.hasAttribute('data-selected')).toBe(true);
   });
 
   it('con `null` se quita y los ítems vuelven a pintar', async () => {

@@ -56,14 +56,19 @@ describe('HomeDemo', () => {
     expect(selected()).toBe('Panel');
   });
 
-  it('al terminar la barra pasa a la siguiente, y de la última a la primera', async () => {
-    const { fixture, selected, bar } = await setup();
-    for (const next of ['Proyecto', 'Calendario', 'Equipo', 'Ajustes', 'Panel']) {
-      bar()!.dispatchEvent(new Event('animationend'));
-      await fixture.whenStable();
-      expect(selected()).toBe(next);
-    }
-  });
+  // Con más tiempo: crea las cinco vistas, y con toda la batería a la vez se acerca a los 5 s.
+  it(
+    'al terminar la barra pasa a la siguiente, y de la última a la primera',
+    { timeout: 20_000 },
+    async () => {
+      const { fixture, selected, bar } = await setup();
+      for (const next of ['Proyecto', 'Calendario', 'Equipo', 'Ajustes', 'Panel']) {
+        bar()!.dispatchEvent(new Event('animationend'));
+        await fixture.whenStable();
+        expect(selected()).toBe(next);
+      }
+    },
+  );
 
   it('«Pausar» detiene la barra y «Reanudar» la sigue', async () => {
     const { fixture, bar, toggle } = await setup();

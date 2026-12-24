@@ -185,3 +185,31 @@ console.log(`${next.length} archivos`);
 - **Efecto a anotar en el CHANGELOG:** `--mimi-list-item-height` puesta sola cambia solo `md`; para los otros están `-sm` y `-lg`. `--mimi-select-option-height`, `--mimi-combobox-option-height`, `--mimi-menu-item-height` y `--mimi-time-picker-option-height` siguen ganando.
 - **Desviaciones:** el panel de Date Range se queda en 26 px de radio (es casi todo calendario); la columna de atajos crece con el tamaño para que quepa el texto (143 / 168 / 193 px, antes 130).
 - **Capturas:** `t4-listas-light.png` y `t4-listas-dark.png`.
+
+## T5. El menú de temas del sitio
+
+**Plan breve:** filas con solo el nombre; la píldora compartida, que también entienda un grupo de radios; el segmentado con el radio de `mimi-shape`; y las descripciones, en la página «Tema».
+
+| Criterio                                                                             | Estado | Evidencia                                                                                                                     |
+| ------------------------------------------------------------------------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Dos filas de 40 px con 4 entre ellas, dos círculos de 18 px y solo el nombre         | Hecho  | `site-header.spec.ts` (Chromium, Firefox y Android)                                                                           |
+| Las descripciones y cómo activar «Simple», en `/docs/theme` y `/en/docs/theme`       | Hecho  | Sección nueva «Los temas de Mimi»; `guide-pages.spec.ts` comprueba los límites y que no falte nada en inglés                  |
+| Una sola píldora: gris sobre lo no elegido, violeta en lo elegido, y vuelve al salir | Hecho  | `site-header.spec.ts` sigue la píldora y comprueba que ninguna fila pinta otro fondo; `list-pill.spec.ts`, el grupo de radios |
+| Segmentado de 38 px con las esquinas que encajan                                     | Hecho  | 38 px por fuera, piezas de 28; el radio de fuera es el de dentro más 5 px (4 de relleno y 1 de borde), medido                 |
+| Hoja del teléfono, filas de 44 px o más                                              | Hecho  | Filas y piezas de 44 px, medidas en Android                                                                                   |
+
+- **Encontrado al revisar:** con el teclado, la fila elegida no mostraba el anillo del foco (su borde violeta lo tapaba; ya pasaba en la 0.10.0). Arreglado y con prueba. Select, Combobox y Time Picker no lo tenían.
+- **«Crea el tuyo · Próximamente»** se queda: la vista no lo dibuja, pero el prompt no pide quitarlo.
+- **Cambio en `ui-core`:** `utils/list-pill.ts` reconoce `aria-checked` en `menuitemradio`. Los menús de la librería usan el modo que se desvanece, así que no cambian.
+- **Bundle:** JS inicial 307,68 / 99,26 kB (−0,25 / −0,12, por los textos que salieron de la cabecera); CSS global 158,18 / 24,66 kB (+3,1 / +0,4 frente a T4): las clases del menú, que solo usa el sitio.
+- **Captura:** `t5-menu-temas.png` (claro y oscuro, «Mimi» y «Simple»: abierto, con el mouse, con el teclado y en el teléfono).
+
+## T6. La regla de rupturas
+
+| Dónde                                                                                  | Estado                                                                                                                 |
+| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `CLAUDE.md`, `docs/plan/version-1.0.md` y la spec 12                                   | Ya decían «hasta la 1.0, ninguna versión trae rupturas sin la aprobación del usuario»                                  |
+| `docs/plan/decisiones.md` (dos líneas) y `docs/plan.md` (D2 y el resumen)              | Corregido: hablaban solo de las 0.9.x y daban la 0.10.0 como salida                                                    |
+| `.claude/agents/revisor.md`                                                            | Corregido: las rupturas las pasa al CHANGELOG la preparación de la versión, y el revisor comprueba que estén aprobadas |
+| `CHANGELOG.md` (la cabecera), `packages/cli/README.md` y la guía Fundamentos (es y en) | Corregido: decían «la API puede cambiar entre versiones menores», la regla de antes                                    |
+| `docs/plan/version-1.0.md`, tabla y las tareas 1.0-12 y 1.0-14, D9                     | Sin cambio: dicen «sin rupturas (D2)», que sigue siendo cierto                                                         |
