@@ -956,7 +956,7 @@
   --mimi-rim-hover: oklch(1 0 0 / 85%);
   --mimi-top-light: inset 0 1px 0 oklch(1 0 0 / 14%);
   --mimi-soft-hover: color-mix(in srgb, var(--mimi-foreground) 8%, transparent);
-  --mimi-glow-color: oklch(1 0 0 / 14%);
+  --mimi-glow-color: oklch(1 0 0 / 15%);
   --mimi-glow-edge: oklch(1 0 0);
   --mimi-selected-bg: color-mix(in srgb, var(--mimi-primary) 12%, transparent);
   --mimi-selected-fg: color-mix(in srgb, var(--mimi-primary) 75%, #fff);
@@ -1149,10 +1149,46 @@
 /*
  * Borde de luz (0.10.0; utils/light.ts pone `data-light` y las coordenadas del puntero): un brillo
  * por dentro (`::before`, bajo el contenido) y otro en el borde (`::after`, con una máscara que deja
- * solo 1 px). Solo con un puntero fino: con el dedo, el `::after` es de `mimi-touch`. Lo que cambia
- * cada pieza: `--mimi-light-in`, `--mimi-light-edge` y `--mimi-light-opacity`.
+ * solo 1 px). Solo con un puntero fino: con el dedo, el `::after` es de `mimi-touch`.
+ *
+ * El foco tiene que ser más pequeño que la pieza (0.10.1): si la cubre, pinta todo el borde y no se
+ * ve que se mueve. Cada pieza pone lo suyo; sin nada, lo de un botón:
+ *
+ * - `--mimi-light-spot` y `--mimi-light-spot-edge`: el radio por dentro y en el borde (70 y 62 px;
+ *   los campos, 100 y 90; las tarjetas, 150 y 120).
+ * - `--mimi-light-end`: en qué punto del radio termina (90 %).
+ * - `--mimi-light-in` y `--mimi-light-edge`: los colores.
+ * - `--mimi-light-opacity` y `--mimi-light-edge-opacity`: cuánto se ven (1 y 0,6).
+ *
+ * Los valores de partida van en cada pieza y con `:where` (especificidad 0): un botón dentro de una
+ * tarjeta no hereda el foco grande de la tarjeta, y cualquier clase los cambia.
  */
 @utility mimi-light {
+  :where(&) {
+    --mimi-light-spot: 70px;
+    --mimi-light-spot-edge: 62px;
+    --mimi-light-end: 90%;
+    --mimi-light-in: var(--mimi-glow-color);
+    --mimi-light-edge: var(--mimi-glow-edge);
+    --mimi-light-opacity: 1;
+    --mimi-light-edge-opacity: 0.6;
+  }
+
+  /* Los campos y los grupos (`mimi-shape`) son más anchos que un botón. */
+  :where(&.mimi-shape) {
+    --mimi-light-spot: 100px;
+    --mimi-light-spot-edge: 90px;
+  }
+
+  /* Encendida, el borde se queda en el color de reposo y lo pinta la luz: con el de hover en toda la
+     pieza, no se vería que se mueve. Sin luz (movimiento reducido, fuerza 0), sigue el de hover. */
+  &[data-light] {
+    --mimi-rim-hover: var(--mimi-rim);
+  }
+  &.mimi-shape[data-light] {
+    --mimi-input-hover: var(--mimi-input-border, var(--mimi-input));
+  }
+
   &:is([data-invalid], [aria-invalid='true']) {
     --mimi-light-in: color-mix(in srgb, var(--mimi-destructive) 16%, transparent);
     --mimi-light-edge: var(--mimi-destructive);
@@ -1176,13 +1212,15 @@
     }
 
     &:not(input, textarea)::before {
-      inset: 0;
+      inset: var(--mimi-light-inset, 0);
       z-index: -1;
       background: radial-gradient(
-        150px circle at var(--mimi-mx) var(--mimi-my),
-        var(--mimi-light-in, var(--mimi-glow-color)),
-        transparent 70%
+        var(--mimi-light-spot) circle at var(--mimi-mx) var(--mimi-my),
+        var(--mimi-light-in),
+        transparent var(--mimi-light-end)
       );
+      box-shadow: var(--mimi-light-band, none);
+      mask: var(--mimi-light-mask, none);
     }
 
     /* Sobresale 1 px: apagada no existe, para no dar desplazamiento a una caja con `overflow`. */
@@ -1197,9 +1235,9 @@
         display 0.35s allow-discrete;
       padding: 1px;
       background: radial-gradient(
-        120px circle at var(--mimi-mx) var(--mimi-my),
-        var(--mimi-light-edge, var(--mimi-glow-edge)),
-        transparent 72%
+        var(--mimi-light-spot-edge) circle at var(--mimi-mx) var(--mimi-my),
+        var(--mimi-light-edge),
+        transparent var(--mimi-light-end)
       );
       mask:
         linear-gradient(#000 0 0) content-box exclude,
@@ -1207,11 +1245,11 @@
     }
 
     &[data-light]::before {
-      opacity: calc(var(--mimi-light-opacity, 0.5) * var(--mimi-glow-strength));
+      opacity: calc(var(--mimi-light-opacity) * var(--mimi-glow-strength));
     }
 
     &[data-light]::after {
-      opacity: calc(0.9 * var(--mimi-glow-strength));
+      opacity: calc(var(--mimi-light-edge-opacity) * var(--mimi-glow-strength));
 
       @starting-style {
         opacity: 0;
@@ -1221,28 +1259,34 @@
     /* Un `<input>` no admite `::before`: el brillo es un fondo y, donde se puede, también el borde. */
     &:is(input, textarea)[data-light] {
       --mimi-light-field: radial-gradient(
-        150px circle at var(--mimi-mx) var(--mimi-my),
+        var(--mimi-light-spot) circle at var(--mimi-mx) var(--mimi-my),
         color-mix(
           in srgb,
-          var(--mimi-light-in, var(--mimi-glow-color)) calc(50% * var(--mimi-glow-strength)),
+          var(--mimi-light-in) calc(100% * var(--mimi-light-opacity) * var(--mimi-glow-strength)),
           transparent
         ),
-        transparent 70%
+        transparent var(--mimi-light-end)
       );
       background-image: var(--mimi-light-field);
 
       @supports (background-clip: border-area) {
         &:not(:focus-visible) {
-          border-color: transparent;
+          /* Gana a la clase de hover: si no, el borde se pinta dos veces. */
+          border-color: transparent !important;
           background-image:
             radial-gradient(
-              120px circle at var(--mimi-mx) var(--mimi-my),
-              var(--mimi-light-edge, var(--mimi-glow-edge)),
-              transparent 72%
+              var(--mimi-light-spot-edge) circle at var(--mimi-mx) var(--mimi-my),
+              color-mix(
+                in srgb,
+                var(--mimi-light-edge)
+                  calc(100% * var(--mimi-light-edge-opacity) * var(--mimi-glow-strength)),
+                transparent
+              ),
+              transparent var(--mimi-light-end)
             ),
             linear-gradient(
-              var(--mimi-light-rest, var(--mimi-input)),
-              var(--mimi-light-rest, var(--mimi-input))
+              var(--mimi-light-rest, var(--mimi-input-hover)),
+              var(--mimi-light-rest, var(--mimi-input-hover))
             ),
             var(--mimi-light-field);
           background-origin: border-box, border-box, padding-box;
@@ -1251,6 +1295,26 @@
       }
     }
   }
+}
+
+/*
+ * La luz de un botón sólido (0.10.1), con `mimi-light`: por dentro, una banda blanca pegada al borde
+ * (nunca detrás del texto, que bajaría de 4,5:1), y en el borde, encima del suyo. Las dos se ven
+ * solo cerca del puntero. Los colores: `--mimi-glow-solid` y `--mimi-glow-solid-edge`.
+ */
+@utility mimi-light-solid {
+  --mimi-light-in: transparent;
+  --mimi-light-edge: var(--mimi-glow-solid-edge);
+  --mimi-light-edge-opacity: 1;
+  --mimi-light-spot-edge: 64px;
+  --mimi-light-end: 92%;
+  --mimi-light-inset: -1px;
+  --mimi-light-band: inset 0 0 8px 1px var(--mimi-glow-solid);
+  --mimi-light-mask: radial-gradient(
+    64px circle at var(--mimi-mx) var(--mimi-my),
+    #000,
+    transparent 92%
+  );
 }
 
 /*

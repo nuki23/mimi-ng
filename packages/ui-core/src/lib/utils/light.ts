@@ -3,13 +3,16 @@ import { DestroyRef, Directive, ElementRef, NgZone, inject } from '@angular/core
 /**
  * Las clases de la luz para la caja que la lleva: `mimi-light` (theme-base.css) pinta el brillo
  * (`::before`) y el borde (`::after`); `relative isolate` los deja dentro del elemento y debajo de
- * su contenido. Van aparte de la utilidad para que la clase del usuario (`absolute`) las gane.
+ * su contenido. Van aparte de la utilidad para que la clase del usuario (`absolute`) las gane. El
+ * foco es el de un botón; con `mimi-shape` (los campos y los grupos), más ancho.
  */
 export const lightStyles = 'relative isolate mimi-light';
 
-/** La luz de un botón sólido: blanca, en el borde (por dentro bajaría el contraste de su texto). */
-export const lightSolidStyles =
-  '[--mimi-light-in:var(--mimi-glow-solid)] [--mimi-light-edge:var(--mimi-glow-solid-edge)]';
+/**
+ * La luz de un botón sólido, blanca: por dentro, una banda pegada al borde, y encima de su borde.
+ * Nunca detrás del texto, que bajaría de 4,5:1 (`mimi-light-solid`, theme-base.css).
+ */
+export const lightSolidStyles = 'mimi-light-solid';
 
 /** Una pieza que no la enciende (un botón con aspecto de enlace). */
 export const lightOffStyles = '[--mimi-glow-strength:0]';

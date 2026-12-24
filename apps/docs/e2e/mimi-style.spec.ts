@@ -177,6 +177,31 @@ const light = (locator: Locator) =>
       : null,
   );
 
+/** Los píxeles de una captura de `clip`, tal como se ven: `at(x, y)` da el color. */
+async function pixels(page: Page, clip: { x: number; y: number; width: number; height: number }) {
+  const shot = (await page.screenshot({ clip })).toString('base64');
+  const { data, width } = await page.evaluate(async (src) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${src}`;
+    await image.decode();
+    const context = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+    context.drawImage(image, 0, 0);
+    const { data } = context.getImageData(0, 0, image.width, image.height);
+    return { data: Array.from(data), width: image.width };
+  }, shot);
+  return {
+    at: (x: number, y: number) => data.slice((y * width + x) * 4, (y * width + x) * 4 + 3),
+  };
+}
+
+/** El color del borde a media altura, a la izquierda y a la derecha. */
+async function sideColors(page: Page, target: Locator) {
+  const b = await box(target);
+  const image = await pixels(page, b);
+  const middle = Math.floor(b.height / 2);
+  return [image.at(0, middle), image.at(Math.floor(b.width) - 1, middle)];
+}
+
 async function hover(page: Page, target: Locator) {
   await target.scrollIntoViewIfNeeded();
   const b = await box(target);
@@ -376,7 +401,7 @@ test.describe('la luz', () => {
           const after = getComputedStyle(el, '::after');
           return after.display === 'none' ? 0 : Number(after.opacity);
         });
-      await expect.poll(edge).toBeCloseTo(0.9);
+      await expect.poll(edge).toBe(1);
       await button.evaluate((el: HTMLButtonElement) => (el.disabled = true));
       await expect.poll(edge).toBe(0);
     });
@@ -389,6 +414,44 @@ test.describe('la luz', () => {
       await page.mouse.move(2, 2);
       expect(await light(input)).toBeNull();
     });
+
+    // 0.10.1: con un foco más grande que el botón se pintaba todo el borde y parecía fijo.
+    for (const [name, path, selector, width] of [
+      ['un botón', 'button', 'button[mimiBtn][data-variant="outline"]', 110],
+      ['un botón suave', 'button', 'button[mimiBtn][data-variant="soft"]', 110],
+      ['un campo', 'input', 'input[mimiInput]:enabled', 200],
+      ['un Select', 'select', 'mimi-select .mimi-shape', 200],
+    ] as const) {
+      test(`se mueve: en ${name}, el borde solo cambia cerca del puntero`, async ({ page }) => {
+        await openDoc(page, `/docs/components/${path}`);
+        const target = page
+          .locator(`main [data-slot="example-preview"] ${selector}:visible`)
+          .first();
+        // En un píxel entero: a medias, el borde se reparte entre dos y su color no se puede medir.
+        await target.evaluate(
+          (el: HTMLElement, w) =>
+            Object.assign(el.style, { position: 'fixed', top: '200px', left: '400px', width: w }),
+          `${width}px`,
+        );
+        const { x, y, height } = await box(target);
+        await page.mouse.move(2, 2);
+        const rest = await sideColors(page, target);
+        const changed = async (px: number) => {
+          await page.mouse.move(x + px, y + height / 2);
+          // La luz tarda 0,35 s en encenderse.
+          await page.waitForTimeout(500);
+          const now = await sideColors(page, target);
+          return now.map((rgb, i) => Math.max(...rgb.map((v, c) => Math.abs(v - rest[i][c]))));
+        };
+        // Lejos, 20 de margen: el borde es translúcido y debajo cambia un poco el fondo de hover.
+        const [leftNear, rightFar] = await changed(8);
+        expect(leftNear, 'el borde junto al puntero').toBeGreaterThan(40);
+        expect(rightFar, 'el borde del otro lado, como en reposo').toBeLessThan(20);
+        const [leftFar, rightNear] = await changed(width - 8);
+        expect(rightNear, 'ahora, el de la derecha').toBeGreaterThan(40);
+        expect(leftFar, 'y el de la izquierda, en reposo').toBeLessThan(20);
+      });
+    }
 
     test('una tarjeta también la lleva', async ({ page }) => {
       await openDoc(page, '/docs/components/card');
@@ -405,7 +468,8 @@ test.describe('la luz', () => {
       const white = await button.evaluate((el) => {
         const style = getComputedStyle(el);
         return (
-          style.getPropertyValue('--mimi-light-in') === style.getPropertyValue('--mimi-glow-solid')
+          style.getPropertyValue('--mimi-light-edge') ===
+          style.getPropertyValue('--mimi-glow-solid-edge')
         );
       });
       expect(white).toBe(true);

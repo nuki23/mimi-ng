@@ -20,3 +20,20 @@ Rama `auto/ajustes-0.10.1-2026-12-24`, desde `main` en `322bd766` (la 0.10.0). M
 - **Toast se queda.** Lo saqué y el aviso salió con ancho 0: se monta en el `body`, y una regla de `@scope` no alcanza a la raíz de su ámbito. Lo cubre una prueba nueva en `home.spec.ts`.
 - **Bundle:** JS inicial 307,79 / 99,50 kB (+0,02 / 0); CSS global 149,76 / 23,17 kB. `components.css` pasa de 246,00 a 265,17 kB y `blocks.css` de 247,63 a 265,35 kB (las dos son diferidas).
 - **Alerta:** con todos los procesos en paralelo, 9 pruebas de Playwright agotaron el tiempo al cargar la página; con `--workers=2` pasan las 9. Desde aquí se corren con dos.
+
+## T1. La luz se ve moverse
+
+**Plan breve:** el tamaño del foco, en variables de `mimi-light` que cada pieza cambia; los porcentajes del diseño; y una prueba que mide el color de los dos bordes.
+
+| Criterio                                    | Estado | Evidencia                                                                                                                                                                                                                                                    |
+| ------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Botones 70 y 62 px; campos 100 y 90         | Hecho  | `mimi-light` (`theme-base.css`): `--mimi-light-spot` y `--mimi-light-spot-edge`, con el color al 15 % y al 60 % y el final en el 90 % del radio                                                                                                              |
+| Tarjetas, 150 y 120 como antes              | Hecho  | `card.ts`, sin exportación nueva (la API está congelada). El final del borde pasa del 72 al 70 % (una sola variable para los dos)                                                                                                                            |
+| No se copia la utilidad                     | Hecho  | `shared-effects.spec.ts`, sin cambios                                                                                                                                                                                                                        |
+| El borde lejano conserva su color de reposo | Hecho  | `mimi-style.spec.ts`, «se mueve», en un botón de contorno, uno suave, un campo y un Select: el lado del puntero cambia más de 40 niveles y el otro menos de 20; al mover el puntero, al revés. **Falla con la 0.10.0** (137, 141, 78 y 35 en el lado lejano) |
+
+- **La causa de fondo era otra:** además del foco grande, el borde de hover (`--mimi-rim-hover`) pintaba la pieza entera de violeta. Mientras la luz está encendida, el borde se queda en su color de reposo; sin luz (movimiento reducido o fuerza 0), el hover sigue como antes.
+- **Efecto para quien cambió `--mimi-rim-hover` o `--mimi-input-hover`:** con la luz encendida no se ve ese color. Va en el CHANGELOG.
+- **Corregido de paso:** en un `<input>` encendido, el borde se pintaba dos veces (la clase de hover le ganaba a `transparent`).
+- **Los grupos** (Toggle Group, Tabs y Pagination) llevan el foco de los campos.
+- **Bundle:** JS inicial 307,79 / 99,49 kB; CSS global 151,43 / 23,46 kB (+1,67 / +0,29).
