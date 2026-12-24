@@ -42,7 +42,7 @@ const paginationVariants = cva(
   [
     lightStyles,
     // Un grupo, como Tabs: el radio de fuera es el de las piezas más la separación.
-    'inline-flex max-w-full items-center rounded-[calc(var(--mimi-radius-group-item,9999px)_+_4px)] border-[length:var(--mimi-border-width,1px)] font-sans text-foreground',
+    'mimi-shape inline-flex max-w-full items-center rounded-[calc(var(--mimi-group-piece-radius,9999px)_+_4px)] border-[length:var(--mimi-border-width,1px)] font-sans text-foreground',
     'backdrop-blur-[var(--mimi-pagination-blur,var(--mimi-glass-blur))] backdrop-saturate-[1.4]',
   ],
   {
@@ -67,13 +67,13 @@ const paginationVariants = cva(
 
 // La escala vive en el tema (`[data-size]` en el anfitrión): alto del botón e ícono (16/18/20 px).
 const ARROW_CLASSES =
-  'relative mimi-touch size-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] rounded-[var(--mimi-radius-group-item,9999px)] [&_svg]:size-[calc(var(--mimi-size-icon,0.875rem)_+_0.125rem)]';
+  'relative mimi-touch size-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] rounded-[var(--mimi-group-piece-radius,9999px)] [&_svg]:size-[calc(var(--mimi-size-icon,0.875rem)_+_0.125rem)]';
 // 0,9 (la escala pequeña del tema); deshabilitado, sin escala (también con Espacio).
 const ARROW_PRESS = 'active:scale-(--mimi-press-scale-sm) aria-disabled:active:scale-100';
 
 const INPUT_CLASSES = cn(
   // La página actual es la pieza elegida del grupo: fondo suave y texto en su color.
-  'h-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] rounded-[var(--mimi-radius-group-item,9999px)] [--mimi-input-bg:var(--mimi-selected-bg)]',
+  'h-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] rounded-[var(--mimi-group-piece-radius,9999px)] [--mimi-input-bg:var(--mimi-selected-bg)]',
   'px-1 text-center font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] tabular-nums read-only:cursor-default',
   'hover:not-aria-invalid:border-input-hover',
   'aria-invalid:border-[color:var(--mimi-pagination-error,var(--mimi-destructive))] aria-invalid:focus-visible:border-[color:var(--mimi-pagination-error,var(--mimi-destructive))]',
@@ -331,7 +331,7 @@ export class MimiPagination {
   protected readonly errorClasses = ERROR_CLASSES;
   protected readonly placeholderClasses = computed(() =>
     cn(
-      'inline-flex items-center gap-1 rounded-[var(--mimi-radius-group-item,9999px)] pr-2 pl-2.5 font-semibold whitespace-nowrap tabular-nums',
+      'inline-flex items-center gap-1 rounded-[var(--mimi-group-piece-radius,9999px)] pr-2 pl-2.5 font-semibold whitespace-nowrap tabular-nums',
       'h-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] text-[length:var(--mimi-size-text,0.8125rem)]',
     ),
   );

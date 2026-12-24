@@ -426,7 +426,7 @@ export interface MimiPaginationTokens {
  * `-fg`, `-active-fg`, `-indicator`, `-indicator-shadow`).
  */
 export interface MimiToggleGroupTokens {
-  /** Radio de cada ítem y del indicador (el global `radius`); el del grupo es radio + relleno. */
+  /** Radio de cada ítem y del indicador (sale del alto); el del grupo es radio + relleno. */
   radius?: string;
   /** Relleno del grupo (3px). */
   padding?: string;
@@ -463,13 +463,13 @@ export interface MimiProgressTokens {
 export interface MimiNumberInputTokens {
   /** Altura (el alto de control). */
   height?: string;
-  /** Radio de la caja (el global `radius`). */
+  /** Radio de la caja (el alto × 0,38, como Button). */
   radius?: string;
   /** Relleno horizontal de la caja (4px). */
   px?: string;
   /** Tamaño de los botones − y + (30px). */
   buttonSize?: string;
-  /** Radio de los botones (el global `radius-sm`). */
+  /** Radio de los botones (el de la caja − 4px). */
   buttonRadius?: string;
 }
 
@@ -481,7 +481,7 @@ export interface MimiNumberInputTokens {
 export interface MimiPasswordTokens {
   /** Botón de mostrar u ocultar (32px). */
   toggleSize?: string;
-  /** Radio del botón (el global `radius-sm`). */
+  /** Radio del botón (el del campo − 4px). */
   toggleRadius?: string;
   /** Alto de cada barra del medidor (6px). */
   meterHeight?: string;

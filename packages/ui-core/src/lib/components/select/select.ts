@@ -223,7 +223,7 @@ const OPTION_CLASSES = cn(
 
 const TRIGGER_CLASSES = cn(
   'group/select relative flex w-full min-w-0 items-center gap-2 pr-2.5 pl-[var(--mimi-input-px,0.75rem)] font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
-  'h-[var(--mimi-select-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))]',
+  'h-[var(--mimi-select-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-select-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   // Borde, hover, foco (solo con el teclado: `data-focus-visible`, origen del FocusMonitor),
   // clic (se hunde y crece el halo), error, deshabilitado y solo lectura: los de todos los campos
   // (utils/field-styles). El borde y el fondo en reposo siguen leyendo los tokens del Select.
@@ -259,7 +259,7 @@ const PANEL_CLASSES =
 const SEARCH_BAR_CLASSES =
   'flex h-10 shrink-0 items-center gap-2 border-b-[length:var(--mimi-border-width,1px)] border-border px-3 text-muted-foreground';
 const SHEET_SEARCH_BAR_CLASSES =
-  'mx-3 mb-2 flex h-11 shrink-0 items-center gap-2 rounded-[var(--mimi-select-radius,var(--mimi-radius,0.75rem))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-select-border,var(--mimi-input-border,var(--mimi-input)))] px-3 text-muted-foreground focus-within:border-ring';
+  'mimi-shape mx-3 mb-2 flex h-11 shrink-0 items-center gap-2 rounded-[var(--mimi-select-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-select-border,var(--mimi-input-border,var(--mimi-input)))] px-3 text-muted-foreground focus-within:border-ring';
 /**
  * En la hoja, la lista ocupa lo que quede y se desplaza sola (el título y el buscador quedan
  * arriba), con la señal de que sigue más abajo; cada opción mide 44 px (objetivo táctil).

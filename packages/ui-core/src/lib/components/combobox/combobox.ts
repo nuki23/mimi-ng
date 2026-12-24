@@ -118,7 +118,7 @@ const ICON = {
 
 const BOX_CLASSES = cn(
   'group/combobox relative flex w-full min-w-0 cursor-text items-center pr-2.5 font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
-  'rounded-[var(--mimi-combobox-radius,var(--mimi-radius,0.75rem))]',
+  'rounded-[var(--mimi-combobox-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   // Los estados de todos los campos (utils/field-styles): el foco está en el <input> de dentro.
   fieldBoxStyles,
 );
@@ -163,7 +163,7 @@ const OPTION_MULTIPLE_CLASSES = cn(OPTION_CLASSES, 'gap-2.5');
  */
 const SHEET_SEARCH_CLASSES = cn(
   'mx-4 mb-2 flex h-11 shrink-0 items-center px-3 font-sans text-sm text-foreground',
-  'rounded-[var(--mimi-combobox-radius,var(--mimi-radius,0.75rem))]',
+  'rounded-[var(--mimi-combobox-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   fieldBoxStyles,
 );
 const SHEET_INPUT_CLASSES = cn(INPUT_BASE, 'h-full p-0');

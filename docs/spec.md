@@ -249,7 +249,7 @@ Tanda A (formularios), en la rama `auto/componentes-a-2026-12-14`. Sin diseño a
 | ----------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Input Group | `[mimiInputGroup]`, `[mimiInputGroupText]`, `button[mimiInputGroupButton]` | Íconos, textos y botones dentro de la caja de un `<input mimiInput>`. `size` en el grupo; `variant` del texto: `plain` o `filled`; del botón: `soft` o `solid`. |
 
-Tres directivas sobre los elementos del usuario. El valor, el formulario, los errores y el nombre siguen en el `<input mimiInput>` nativo: el grupo lee su estado y pinta la caja con los estilos y los tokens de Input (`fieldBoxStyles`, `--mimi-input-*`), sin tokens propios. Mide lo mismo que Input (34 / 44 / 50) y las piezas van a 4 px del borde. Un clic en un texto o un ícono enfoca el campo. Un botón de dentro es `type="button"` si no se escribe otro y, solo con ícono, necesita `aria-label`. El grupo no lleva `role="group"`: el texto de al lado no se anuncia, así que lo que cambie el significado va en el nombre del campo. Para − y +, Number Input; para la contraseña, Password.
+Tres directivas sobre los elementos del usuario. El valor, el formulario, los errores y el nombre siguen en el `<input mimiInput>` nativo: el grupo lee su estado y pinta la caja con los estilos y los tokens de Input (`fieldBoxStyles`, `--mimi-input-*`), sin tokens propios. Mide lo mismo que Input (34 / 44 / 50, con radio 13 / 17 / 19) y las piezas van a 4 px del borde, con el radio de la caja menos 4 px. Un clic en un texto o un ícono enfoca el campo. Un botón de dentro es `type="button"` si no se escribe otro y, solo con ícono, necesita `aria-label`. El grupo no lleva `role="group"`: el texto de al lado no se anuncia, así que lo que cambie el significado va en el nombre del campo. Para − y +, Number Input; para la contraseña, Password.
 
 ### Archivos por componente (para `registry.json`, Fase 3)
 
@@ -1495,8 +1495,21 @@ providers: [provideMimiTheme(MIMI_THEME_SIMPLE)];
 | `--mimi-motion-scale`                                                                                       | Escala de las duraciones de los resortes                                                                                                              |
 | `--mimi-press-scale`, `--mimi-press-scale-field`                                                            | Cuánto se hunden al presionar los botones (0,975) y los campos (0,982)                                                                                |
 | `--mimi-<tono>-solid`, `-solid-foreground`, `-solid-hover`, `-solid-border`                                 | Los botones sólidos de cada tono                                                                                                                      |
-| `--mimi-radius-panel`, `-option`, `-group-item`, `-mark`, `-table`, `-table-body`, `--mimi-checkbox-radius` | Los radios nuevos (22, 16, 14, 10, 26, 20 y 8 px): salen de `--mimi-radius` (16 px)                                                                   |
+| `--mimi-radius-panel`, `-option`, `-group-item`, `-mark`, `-table`, `-table-body`, `--mimi-checkbox-radius` | Los radios nuevos (22, 16, 14, 10, 26, 20 y 8 px): salen de `--mimi-radius` (16 px). `-group-item` es el de los días y las horas                      |
+| `--mimi-button-radius-ratio`, `-max`                                                                        | El radio de botones, campos y grupos: el alto × 0,38, sin pasar de 1,2 × `--mimi-radius`                                                              |
 | `--mimi-box-*`, `--mimi-list-*`, `--mimi-group-*`, `--mimi-choice-*`, `--mimi-mark-*`, `--mimi-code-*`      | Medidas y colores de una familia: cajas con tarjetas, listas, grupos, controles de elegir, avance y casillas                                          |
+
+**El radio sigue al alto (23/12/2026).** Button lo calcula en su clase. Los campos y los grupos llevan la utilidad `mimi-shape` (`theme-base.css`; en los campos, dentro de `field-styles.ts`), que da tres variables a partir del alto del **tamaño**, no del real (un Textarea o un Tags Input alto conserva el suyo):
+
+| Variable                    | `sm` / `md` / `lg` | Quién la usa                                                                               |
+| --------------------------- | ------------------ | ------------------------------------------------------------------------------------------ |
+| `--mimi-field-radius`       | 13 / 17 / 19 px    | Todos los campos y la caja de Input Group; sus piezas, 4 px menos                          |
+| `--mimi-field-piece-radius` | 9 / 13 / 15 px     | Los botones − y + de Number Input y el ojo de Password                                     |
+| `--mimi-group-piece-radius` | 10 / 14 / 16 px    | Las piezas de Toggle Group, Tabs en píldora y Pagination; su caja, 4 px más (14 / 18 / 20) |
+
+Se calculan en cada elemento, así que siguen a un `--mimi-radius` puesto en un contenedor. La variable propia de cada componente gana (`--mimi-input-radius`, `--mimi-select-radius`, `--mimi-toggle-group-radius`…). En «Simple», `--mimi-button-radius-ratio` y `-max` están en `initial`: las tres no valen y cada componente usa su respaldo de la 0.9.8. Lo mide `e2e/mimi-style.spec.ts`. La X redonda de Select y Combobox y el prefijo de Input Mask no cambian.
+
+**Límite conocido de «Simple» (decidido por el usuario el 23/12/2026):** el Switch apagado se queda como en la 0.9.8 y no llega a 3:1 con el fondo (1,53:1 en claro y 1,84:1 en oscuro). Quien necesite el borde pone `--mimi-choice-switch-border: var(--mimi-input)` en `variables` y en `darkVariables` (el ejemplo está en el CHANGELOG de la 0.10.0).
 
 **Opción tipada** (`effects` del preset): `glow` (0 a 1, o `false`), `highlightSlide` (`false` o una duración), `press` (la escala, o `false`) y `motion` (la escala, o `false`). «Reducir movimiento» del sistema gana siempre: `mimiThemeToCss` escribe su bloque al final.
 
@@ -1968,7 +1981,7 @@ Catálogo de los tokens del tema Mimi en tres niveles (tarea T.0). Va al final p
 
 **Cobertura:** la hoja cubre 21 componentes: los 11 de la 0.1.0 y los del Grupo 1. Los 12 del Grupo 2 (y el chip compartido) tienen su tabla desde la G2.0 (04/11/2026), sacada de los diseños de la Fase 3 y de `F5 Estructura` (la hoja no los tiene): 33 componentes en total. Los 4 del Grupo 3 (Tree, Sortable List, Command y Data Table) tienen su tabla desde la G3.0 (07/11/2026), sacada de `F4 Command Tree Sortable` y de `Data Table`: 37 en total. Los Grupos 4 y 5 agregan sus tokens (y su tabla aquí) en su tarea de catálogo (`G<n>.0`), antes de construirlos: a partir de los tokens compartidos del tema y, como referencia de forma, de sus diseños ya hechos (`F5 Estructura`, `F5 Dashboard y Media`); sin tandas de diseño nuevas.
 
-**Desde la 0.10.0** los valores por defecto de forma, altos, sombras y selección son los de la sección 6.7. Donde una tabla de esta sección da otro valor, es el de la 0.9.8, que conserva el tema «Simple».
+**Desde la 0.10.0** los valores por defecto de forma, altos, sombras y selección son los de la sección 6.7. Donde una tabla de esta sección da otro valor, es el de la 0.9.8, que conserva el tema «Simple»; en especial, los radios de campos, Toggle Group, Tabs y Pagination que aquí dicen `--mimi-radius` o `--mimi-radius-sm` salen del alto (6.7, «El radio sigue al alto»).
 
 ### Niveles
 

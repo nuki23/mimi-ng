@@ -178,12 +178,12 @@ describe('compatibilidad con un tema sin los globales del Grupo 2 (G2.0b)', () =
 
   // Con `ng g mimi --partial`, los componentes nuevos quedan sobre el tema de antes: lo que agregó la
   // 0.10.0 lleva su respaldo en la clase (el del tema nuevo no existe ahí). Las variables son las que
-  // «Simple» apaga. `[--mimi-x:var(--mimi-y)]` no cuenta: el respaldo lo pone quien lee `--mimi-x`.
+  // «Simple» apaga y las de `mimi-shape`. `[--mimi-x:var(--mimi-y)]` no cuenta: el respaldo lo pone quien lee `--mimi-x`.
   it('ningún componente usa una variable o un color de la 0.10.0 sin valor de respaldo', () => {
     const added = Object.entries(MIMI_THEME_SIMPLE.variables ?? {})
       .filter(([, value]) => value === 'initial')
       .map(([name]) => name.replace('--mimi-', ''))
-      .concat('press-scale-field')
+      .concat('press-scale-field', 'field-radius', 'field-piece-radius', 'group-piece-radius')
       .sort((a, b) => b.length - a.length)
       .join('|');
     const noFallback = new RegExp(

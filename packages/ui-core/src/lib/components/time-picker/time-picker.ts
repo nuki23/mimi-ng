@@ -48,7 +48,7 @@ import {
 /** El disparador: el mismo de Date Picker (la caja de Input con un botón). */
 const TRIGGER = cn(
   'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-[var(--mimi-input-px,0.75rem)] text-left font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground',
-  'rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))] [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground',
+  'rounded-[var(--mimi-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))] [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground',
   fieldTriggerStyles,
 );
 

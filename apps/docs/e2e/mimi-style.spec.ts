@@ -26,6 +26,121 @@ test('Button e Input quedan alineados al píxel: 34, 44 y 50', async ({ page }) 
   }
 });
 
+const radius = async (locator: Locator) =>
+  parseFloat(await locator.evaluate((el) => getComputedStyle(el).borderTopLeftRadius));
+
+/** Alto y radio de los campos en cada tamaño; el radio es el alto × 0,38. */
+const FIELD_SIZES = [
+  ['sm', 34, 13],
+  ['md', 44, 17],
+  ['lg', 50, 19],
+] as const;
+
+test('Button, Input y Select: el mismo alto y el mismo radio en sm, md y lg', async ({ page }) => {
+  const measured: Record<string, number[]> = {};
+  const measure = async (name: string, size: string, el: Locator) => {
+    (measured[size] ??= []).push((await box(el)).height, await radius(el));
+    expect(Math.round(await radius(el)), `${name} ${size}`).toBe(
+      FIELD_SIZES.find(([s]) => s === size)![2],
+    );
+  };
+  await openDoc(page, '/docs/sizes');
+  for (const [size] of FIELD_SIZES) {
+    const row = page.locator(`[data-test="demo-${size}"]`);
+    await measure('Button', size, row.getByRole('button', { name: 'Guardar' }));
+    await measure('Input', size, row.getByRole('textbox'));
+  }
+  await openDoc(page, '/docs/components/select');
+  const select = page.locator('main mimi-select .mimi-shape:visible').first();
+  for (const [size] of FIELD_SIZES) {
+    await select.evaluate((el, s) => el.setAttribute('data-size', s), size);
+    await measure('Select', size, select);
+  }
+  for (const [size, height] of FIELD_SIZES) {
+    const [, r] = measured[size];
+    expect(measured[size], size).toEqual([height, r, height, r, height, r]);
+  }
+});
+
+test('los demás campos llevan el radio de su tamaño, aunque crezcan', async ({ page }) => {
+  await openDoc(page, '/docs/states');
+  const main = page.locator('main');
+  for (const [size, , r] of FIELD_SIZES) {
+    await main.evaluate((el, s) => el.setAttribute('data-size', s), size);
+    for (const field of [
+      'textarea',
+      '[mimiInputGroup]',
+      'mimi-combobox',
+      'mimi-tags-input',
+      'mimi-number-input',
+      'mimi-input-mask',
+      'mimi-password',
+      'button.mimi-shape',
+    ]) {
+      // La caja es el anfitrión o está dentro.
+      const el = main.locator(`:is(${field}, ${field} *).mimi-shape:visible`).first();
+      expect(Math.round(await radius(el)), `${field} ${size}`).toBe(r);
+    }
+    // El radio sale del tamaño, no del alto real.
+    const area = main.locator('textarea:visible').first();
+    await area.evaluate((el) => (el.style.height = '200px'));
+    expect(Math.round(await radius(area)), `Textarea alto ${size}`).toBe(r);
+    // Un botón de dentro: el del campo menos los 4 px de separación.
+    for (const inner of ['mimi-number-input button', 'mimi-password button'])
+      expect(
+        Math.round(await radius(main.locator(`${inner}:visible`).first())),
+        `${inner} ${size}`,
+      ).toBe(r - 4);
+  }
+});
+
+for (const [path, group, piece] of [
+  ['toggle-group', 'mimi-toggle-group', 'button'],
+  ['tabs', 'mimi-tabs [data-slot="list"][data-variant="pill"]', '[role="tab"]'],
+  ['pagination', 'mimi-pagination', 'button'],
+]) {
+  test(`${path}: el radio de la caja es el de su pieza más 4 px`, async ({ page }) => {
+    await openDoc(page, `/docs/components/${path}`);
+    const caja = page.locator(`main ${group}:visible`).first();
+    for (const [size, outer] of [
+      ['sm', 14],
+      ['md', 18],
+      ['lg', 20],
+    ] as const) {
+      await caja.evaluate((el, s) => el.setAttribute('data-size', s), size);
+      const item = caja.locator(piece).first();
+      const [out, inside] = [await radius(caja), await radius(item)];
+      expect(Math.round(out), `${path} ${size}`).toBe(outer);
+      expect(out - inside, `la pieza de ${path} en ${size}`).toBeCloseTo(4, 1);
+    }
+  });
+}
+
+test('la píldora de Toggle Group encaja en su caja: 4 px y el borde por lado', async ({ page }) => {
+  await openDoc(page, '/docs/components/toggle-group');
+  const group = page.locator('main mimi-toggle-group:visible').first();
+  const pill = group.locator('[data-slot="indicator"]');
+  for (const size of ['sm', 'md', 'lg']) {
+    await group.evaluate((el, s) => el.setAttribute('data-size', s), size);
+    const [g, p] = [await box(group), await box(pill)];
+    expect([p.y - g.y, g.y + g.height - p.y - p.height], size).toEqual([5, 5]);
+    expect(await radius(pill), size).toBe(await radius(group.locator('button').first()));
+  }
+});
+
+test('el radio de un campo sigue al del tema y a su variable propia, que gana', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/components/input');
+  const input = page.locator('main input[mimiInput]:visible').first();
+  const set = (name: string, value: string) =>
+    input.evaluate((el, [n, v]) => el.parentElement!.style.setProperty(n, v), [name, value]);
+  await set('--mimi-radius', '0px');
+  expect(await radius(input), 'esquinas rectas').toBe(0);
+  await set('--mimi-input-radius', '5px');
+  expect(await radius(input), 'la variable propia').toBe(5);
+});
+
 test('Input Group mide como Input y sus piezas van a 4 px del borde', async ({ page }) => {
   await openDoc(page, '/docs/components/input-group');
   const groups = page

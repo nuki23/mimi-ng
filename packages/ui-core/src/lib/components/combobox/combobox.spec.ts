@@ -257,7 +257,7 @@ describe('MimiCombobox', { timeout: 20_000 }, () => {
     expect(panel()).toBeNull();
     for (const cls of [
       'h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))]',
-      'rounded-[var(--mimi-combobox-radius,var(--mimi-radius,0.75rem))]',
+      'rounded-[var(--mimi-combobox-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
       // Los estados de todos los campos (utils/field-styles).
       'border-[color:var(--mimi-input-border,var(--mimi-input))]',
       'bg-[color:var(--mimi-input-bg,var(--mimi-input-background))]',

@@ -71,7 +71,7 @@ function caretAfterDigits(masked: string, count: number): number {
  */
 const BOX_CLASSES = cn(
   'relative flex w-full min-w-0 cursor-text items-center gap-[var(--mimi-mask-gap,8px)] px-[var(--mimi-input-px,0.75rem)] font-sans text-foreground mimi-transition',
-  'h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-input-radius,var(--mimi-radius,0.75rem))]',
+  'h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   // Los estados de todos los campos (utils/field-styles).
   fieldBoxStyles,
 );

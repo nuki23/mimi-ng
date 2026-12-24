@@ -205,13 +205,13 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
       name: '--mimi-button-radius-ratio',
       default: '0.38',
       preset: false,
-      description: 'Qué parte del alto es el radio.',
+      description: 'Qué parte del alto es el radio; también en los campos y los grupos.',
     },
     {
       name: '--mimi-button-radius-max',
       default: '1.2',
       preset: false,
-      description: 'Tope del radio: veces el radio del tema.',
+      description: 'Tope del radio: veces el radio del tema; también en los campos y los grupos.',
     },
     {
       name: '--mimi-button-outline-bg',
@@ -472,7 +472,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-input-radius',
-      default: '0.75rem',
+      default: '— (el alto × 0,38)',
       inherits: '--mimi-radius',
       preset: true,
       description: 'Radio.',
@@ -662,7 +662,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   textarea: [
     {
       name: '--mimi-textarea-radius',
-      default: '0.75rem',
+      default: '— (el de Input en su tamaño)',
       inherits: '--mimi-input-radius',
       preset: true,
       description: 'Radio.',
@@ -859,7 +859,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   select: [
     {
       name: '--mimi-select-radius',
-      default: 'radius',
+      default: '— (el alto × 0,38)',
       inherits: '--mimi-radius',
       preset: true,
       description: 'Radio del disparador y del panel.',
@@ -1261,8 +1261,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   toggleGroup: [
     {
       name: '--mimi-toggle-group-radius',
-      default: 'radius-group-item',
-      inherits: '--mimi-radius-group-item',
+      default: '— (el del campo − 3px)',
+      inherits: '--mimi-radius',
       preset: true,
       description: 'Radio de cada botón y del indicador; el del grupo es radio + relleno.',
     },
@@ -1388,7 +1388,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-number-input-radius',
-      default: 'radius',
+      default: '— (el alto × 0,38)',
       inherits: '--mimi-radius',
       preset: true,
       description: 'Radio de la caja.',
@@ -1407,8 +1407,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-number-input-button-radius',
-      default: 'radius-sm',
-      inherits: '--mimi-radius-sm',
+      default: '— (el del campo − 4px)',
+      inherits: '--mimi-radius',
       preset: true,
       description: 'Radio de los botones.',
     },
@@ -1429,8 +1429,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-password-toggle-radius',
-      default: 'radius-sm',
-      inherits: '--mimi-radius-sm',
+      default: '— (el del campo − 4px)',
+      inherits: '--mimi-radius',
       preset: true,
       description: 'Radio del botón.',
     },
@@ -1690,7 +1690,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-combobox-radius',
-      default: 'radius',
+      default: '— (el alto × 0,38)',
       inherits: '--mimi-radius',
       preset: true,
       description: 'Radio del campo y del panel.',

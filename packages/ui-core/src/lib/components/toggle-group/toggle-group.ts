@@ -45,9 +45,10 @@ export type MimiToggleGroupVariant = 'default' | 'solid';
 
 const groupVariants = cva(
   [
-    'relative isolate items-stretch align-middle font-sans',
+    // `mimi-shape`: el radio de las piezas sale del alto del tamaño; el de la caja, 4 px más.
+    'relative isolate mimi-shape items-stretch align-middle font-sans',
     'gap-[var(--mimi-toggle-group-gap,2px)] p-[var(--mimi-toggle-group-padding,3px)]',
-    'rounded-[calc(var(--mimi-toggle-group-radius,var(--mimi-radius-group-item,var(--mimi-radius)))_+_var(--mimi-toggle-group-padding,3px))]',
+    'rounded-[calc(var(--mimi-toggle-group-radius,var(--mimi-group-piece-radius,var(--mimi-radius)))_+_var(--mimi-toggle-group-padding,3px))]',
     'bg-[color:var(--mimi-toggle-group-bg,var(--mimi-soft-bg,var(--mimi-muted)))] mimi-transition',
     'border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] shadow-[shadow:var(--mimi-top-light,0_0_transparent)]',
     lightStyles,
@@ -91,7 +92,7 @@ const SELECTED_SURFACE: Record<MimiToggleGroupVariant, string> = {
 };
 
 /** El indicador de la selección simple (su posición y su ancho van en `style`). */
-const INDICATOR_CLASSES = `${pillStyles} -z-1 rounded-[var(--mimi-toggle-group-radius,var(--mimi-radius-group-item,var(--mimi-radius)))] [--mimi-pill-ease:var(--mimi-toggle-group-spring)]`;
+const INDICATOR_CLASSES = `${pillStyles} -z-1 rounded-[var(--mimi-toggle-group-radius,var(--mimi-group-piece-radius,var(--mimi-radius)))] [--mimi-pill-ease:var(--mimi-toggle-group-spring)]`;
 
 /**
  * Posición del indicador: a un relleno del borde; ancho de una columna, (100% − 2 × relleno −
@@ -109,7 +110,7 @@ const INDICATOR_STYLE = {
 const ITEM_CLASSES = cn(
   'relative mimi-touch inline-flex min-w-[var(--mimi-toggle-group-icon-width,44px)] cursor-pointer items-center justify-center gap-1.5 border-0 bg-transparent whitespace-nowrap',
   'h-[var(--mimi-toggle-group-h,var(--mimi-toggle-group-item-height,32px))] px-[var(--mimi-toggle-group-px,var(--mimi-toggle-group-item-px,12px))]',
-  'rounded-[var(--mimi-toggle-group-radius,var(--mimi-radius-group-item,var(--mimi-radius)))]',
+  'rounded-[var(--mimi-toggle-group-radius,var(--mimi-group-piece-radius,var(--mimi-radius)))]',
   'text-[length:var(--mimi-toggle-group-font-size,var(--mimi-toggle-group-text,0.84375rem))] font-[weight:var(--mimi-group-font-weight,500)] text-[color:var(--mimi-toggle-group-fg,var(--mimi-muted-foreground))]',
   '[&_svg]:size-4 [&_svg]:shrink-0',
   // Hover y clic, no en solo lectura (el grupo lleva data-readonly).

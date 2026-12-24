@@ -93,9 +93,10 @@
 
   /* Forma y tamaños */
   /* Radios anidados (0.10.0): interior = exterior − separación. Con 16: paneles y tarjetas 22,
-     opciones 16, piezas de un grupo 14 (el grupo, 18 con 4 de separación), casillas 8 y la tabla
-     26 por fuera y 20 por dentro. Todos siguen a `--mimi-radius`. El de Button es su alto × 0,38,
-     sin pasar de 1,2 × el radio (así un tema de esquinas rectas las deja rectas). */
+     opciones 16, días y horas 14, casillas 8 y la tabla 26 por fuera y 20 por dentro. Todos
+     siguen a `--mimi-radius`. El de los botones es su alto × 0,38, sin pasar de 1,2 × el radio (así
+     un tema de esquinas rectas las deja rectas); el de los campos y los grupos sale de los mismos
+     dos números (`mimi-shape`, abajo). */
   --mimi-radius: 1rem;
   --mimi-radius-sm: min(calc(var(--mimi-radius) / 2), 6px);
   --mimi-radius-card: min(calc(var(--mimi-radius) * 1.375), 28px);
@@ -1123,6 +1124,26 @@
 
 @utility mimi-transition {
   transition: var(--mimi-transition);
+}
+
+/*
+ * El radio de los campos y de los grupos (0.10.0), con la cuenta de Button: el alto del tamaño ×
+ * 0,38 (13, 17 y 19 px). Un botón dentro de un campo, 4 px menos; la pieza de un grupo, 3 menos (10,
+ * 14 y 16), y su caja, la pieza más sus 4 de separación. Sale del alto del tamaño, no del real: un
+ * Textarea alto no cambia de radio. Se calcula en cada elemento, para seguir a un `--mimi-radius`
+ * puesto en un contenedor. En «Simple» las dos variables de Button están en `initial`: estas no
+ * valen y cada componente usa el respaldo de su clase.
+ */
+@utility mimi-shape {
+  --mimi-field-radius: max(
+    min(
+      calc(var(--mimi-input-h) * var(--mimi-button-radius-ratio)),
+      calc(var(--mimi-radius) * var(--mimi-button-radius-max))
+    ),
+    calc(var(--mimi-radius) - 0.5rem)
+  );
+  --mimi-field-piece-radius: max(calc(var(--mimi-field-radius) - 4px), 0px);
+  --mimi-group-piece-radius: max(calc(var(--mimi-field-radius) - 3px), 0px);
 }
 
 /*

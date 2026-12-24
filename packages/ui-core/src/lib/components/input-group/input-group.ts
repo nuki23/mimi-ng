@@ -29,9 +29,9 @@ export type MimiInputGroupButtonVariant = 'soft' | 'solid';
 
 /** El radio de fuera, y el de una pieza: el de fuera menos los 4 px de separación. */
 const RADIUS =
-  'rounded-[var(--mimi-input-radius,calc(var(--mimi-radius-group-item,calc(var(--mimi-radius)_-_4px))_+_4px))]';
+  'rounded-[var(--mimi-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]';
 const PIECE_RADIUS =
-  'rounded-[calc(var(--mimi-input-radius,calc(var(--mimi-radius-group-item,calc(var(--mimi-radius)_-_4px))_+_4px))_-_4px)]';
+  'rounded-[calc(var(--mimi-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))_-_4px)]';
 
 const GROUP_CLASSES = cn(
   'flex w-full min-w-0 items-center gap-2.5 font-sans text-foreground',

@@ -205,7 +205,7 @@ const containerVariants = cva('relative font-sans', {
       // Con un margen de 1px, para no recortar el borde de luz.
       pill: [
         lightStyles,
-        'rounded-[calc(var(--mimi-radius-group-item,var(--mimi-radius))_+_4px)] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-soft-bg,var(--mimi-muted)))] p-[4px] shadow-[shadow:var(--mimi-top-light,0_0_transparent)] [overflow-clip-margin:1px] pointer-fine:[overflow:var(--mimi-group-overflow,visible)]',
+        'mimi-shape rounded-[calc(var(--mimi-group-piece-radius,var(--mimi-radius))_+_4px)] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-soft-bg,var(--mimi-muted)))] p-[4px] shadow-[shadow:var(--mimi-top-light,0_0_transparent)] [overflow-clip-margin:1px] pointer-fine:[overflow:var(--mimi-group-overflow,visible)]',
       ],
     },
     orientation: { horizontal: '', vertical: 'self-start' },
@@ -242,7 +242,7 @@ const indicatorVariants = cva(
     variants: {
       variant: {
         underline: 'rounded-[2px] bg-[color:var(--mimi-tabs-indicator,var(--mimi-foreground))]',
-        pill: 'rounded-[var(--mimi-radius-group-item,var(--mimi-radius))] bg-[color:var(--mimi-tabs-pill-active,var(--mimi-selected-bg,var(--mimi-card)))] shadow-[shadow:var(--mimi-tabs-pill-shadow,var(--mimi-selected-shadow,var(--mimi-shadow-neutral)))]',
+        pill: 'rounded-[var(--mimi-group-piece-radius,var(--mimi-radius))] bg-[color:var(--mimi-tabs-pill-active,var(--mimi-selected-bg,var(--mimi-card)))] shadow-[shadow:var(--mimi-tabs-pill-shadow,var(--mimi-selected-shadow,var(--mimi-shadow-neutral)))]',
       },
       orientation: {
         horizontal:
@@ -293,7 +293,7 @@ const tabVariants = cva(
         underline:
           'h-[var(--mimi-tabs-h-u,var(--mimi-tabs-height,44px))] gap-2 font-medium aria-selected:text-[color:var(--mimi-tabs-active-fg,var(--mimi-foreground))] text-[length:var(--mimi-size-text,0.875rem)]',
         // 34px sin token (el token de alto es el de la subrayada; spec 13).
-        pill: 'h-[var(--mimi-tabs-h-p,34px)] gap-1.5 rounded-[var(--mimi-radius-group-item,var(--mimi-radius))] font-[weight:var(--mimi-group-font-weight,500)] aria-selected:text-[color:var(--mimi-tabs-active-fg,var(--mimi-selected-fg,var(--mimi-foreground)))] text-[length:var(--mimi-tabs-text-p,0.84375rem)] [&_svg]:size-[15px] [&_svg]:shrink-0',
+        pill: 'h-[var(--mimi-tabs-h-p,34px)] gap-1.5 rounded-[var(--mimi-group-piece-radius,var(--mimi-radius))] font-[weight:var(--mimi-group-font-weight,500)] aria-selected:text-[color:var(--mimi-tabs-active-fg,var(--mimi-selected-fg,var(--mimi-foreground)))] text-[length:var(--mimi-tabs-text-p,0.84375rem)] [&_svg]:size-[15px] [&_svg]:shrink-0',
       },
       // En vertical, el texto al inicio, como una navegación lateral.
       orientation: { horizontal: '', vertical: 'justify-start px-3 text-start' },

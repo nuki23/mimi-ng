@@ -53,7 +53,7 @@ export class MimiPaginationPageSize {
   protected readonly triggerClasses = computed(() =>
     [
       // El botón «10 / pág.» del diseño: sin borde, transparente, redondo y del alto de los demás.
-      'w-auto gap-1 rounded-[var(--mimi-radius-group-item,9999px)] border-0 bg-transparent pr-2 pl-2.5 font-semibold tabular-nums',
+      'w-auto gap-1 rounded-[var(--mimi-group-piece-radius,9999px)] border-0 bg-transparent pr-2 pl-2.5 font-semibold tabular-nums',
       'hover:bg-accent data-[state=open]:bg-accent has-[[role=combobox]:active]:scale-95',
       // Sin borde, el foco no puede ser solo el halo (1,5:1): el contorno de los botones.
       'data-[focus-visible]:[outline:2px_solid_var(--mimi-ring)] data-[focus-visible]:outline-offset-[-2px]',
