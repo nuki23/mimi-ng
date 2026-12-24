@@ -1,0 +1,22 @@
+# Ajustes de la 0.10.1 — 24/12/2026
+
+Rama `auto/ajustes-0.10.1-2026-12-24`, desde `main` en `322bd766` (la 0.10.0). Modo autónomo, un commit por tarea y **un solo push al terminar** (A5). El diseño es la sección «Ajustes 0.10.1» de `docs/diseno/estilo-mimi/DISENO.md`. No se publica nada.
+
+**Bundle de partida (0.10.0):** JS inicial 307,77 kB crudo / 99,50 kB gzip; CSS global 179,29 kB crudo / 25,95 kB gzip.
+
+**Capturas:** `C:\t\capturas\2026-12-24\ajustes\`.
+
+## T0. Espacio en el CSS global
+
+**Plan breve:** medir qué pesa, y pasar a `components.css` lo que la primera pantalla no usa.
+
+| Criterio                             | Estado | Evidencia                                                                                                                                                                                                                                                           |
+| ------------------------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CSS global por debajo de 170 kB      | Hecho  | 149,76 kB crudo / 23,17 kB gzip (−29,5 / −2,8)                                                                                                                                                                                                                      |
+| Nada cambia de aspecto               | Hecho  | El sitio de la 0.10.0 frente al nuevo, en claro y oscuro: 92 vistas de portada, estados, tamaños, guías y páginas de campos, 0 distintas. Los 9 Blocks a 1280 y 390 px: como mucho 50 píxeles con 4 niveles de diferencia, menos que el sitio viejo contra sí mismo |
+| La red lenta no deja ver sin estilos | Hecho  | `header-styles.spec.ts`; las dos tarjetas de la portada esperan a la hoja (`injectComponentsStyled`) en su hueco de siempre                                                                                                                                         |
+
+- **Salen del CSS global:** Input, Select, Form Field, Option List, Toggle Group, `utils/field-styles.ts`, el panel de «Uso» y la tarjeta de los ejemplos. Las páginas de los Blocks piden ahora `components.css` (su vista previa usa Toggle Group).
+- **Toast se queda.** Lo saqué y el aviso salió con ancho 0: se monta en el `body`, y una regla de `@scope` no alcanza a la raíz de su ámbito. Lo cubre una prueba nueva en `home.spec.ts`.
+- **Bundle:** JS inicial 307,79 / 99,50 kB (+0,02 / 0); CSS global 149,76 / 23,17 kB. `components.css` pasa de 246,00 a 265,17 kB y `blocks.css` de 247,63 a 265,35 kB (las dos son diferidas).
+- **Alerta:** con todos los procesos en paralelo, 9 pruebas de Playwright agotaron el tiempo al cargar la página; con `--workers=2` pasan las 9. Desde aquí se corren con dos.

@@ -6,6 +6,7 @@ import {
   MIMI_SELECT_TEXT_ES,
   provideMimiSelectText,
 } from '@/components/ui/select/select-texts';
+import { injectComponentsStyled } from '../../core/components-styled';
 import { SITE_LOCALE, byLocale } from '../../i18n/locale';
 
 const TEXT = {
@@ -35,23 +36,25 @@ const KEYS = [
   imports: [MimiFormField, MimiSelect],
   providers: [provideMimiSelectText(byLocale(MIMI_SELECT_TEXT_ES, MIMI_SELECT_TEXT_EN))],
   template: `
-    <div data-slot="live" class="flex flex-col items-center gap-10">
-      <mimi-form-field class="w-full max-w-60" [label]="t.label" [description]="t.hint">
-        <mimi-select [options]="options" [(value)]="country" />
-      </mimi-form-field>
-      <div aria-hidden="true" class="flex flex-wrap justify-center gap-1.5">
-        @for (item of keys; track item.key) {
-          <kbd
-            [attr.data-state]="pressed() === item.key ? 'active' : 'inactive'"
-            class="grid h-7 min-w-8 place-items-center rounded-[6px] border bg-card px-2 font-mono text-[11px] text-muted-foreground data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
-            >{{ item.text }}</kbd
-          >
-        }
+    @if (styled()) {
+      <div data-slot="live" data-components-scope class="flex flex-col items-center gap-10">
+        <mimi-form-field class="w-full max-w-60" [label]="t.label" [description]="t.hint">
+          <mimi-select [options]="options" [(value)]="country" />
+        </mimi-form-field>
+        <div aria-hidden="true" class="flex flex-wrap justify-center gap-1.5">
+          @for (item of keys; track item.key) {
+            <kbd
+              [attr.data-state]="pressed() === item.key ? 'active' : 'inactive'"
+              class="grid h-7 min-w-8 place-items-center rounded-[6px] border bg-card px-2 font-mono text-[11px] text-muted-foreground data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              >{{ item.text }}</kbd
+            >
+          }
+        </div>
       </div>
-    </div>
+    }
   `,
   host: {
-    class: 'block',
+    class: 'block min-h-[150px]',
     '(document:keydown)': 'pressed.set($any($event).key)',
     '(document:keyup)': 'pressed.set(null)',
   },
@@ -59,6 +62,8 @@ const KEYS = [
 })
 export class KeyboardCard {
   protected readonly t = TEXT[inject(SITE_LOCALE)];
+  /** Select y Form Field tienen sus clases en `components.css`, no en el CSS global (0.10.1). */
+  protected readonly styled = injectComponentsStyled();
   protected readonly keys = KEYS;
   protected readonly options = this.t.countries.map((label) => ({ label, value: label }));
   protected readonly country = signal<string | null>('Colombia');

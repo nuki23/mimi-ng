@@ -3,7 +3,7 @@
    (styles.css las excluye con @source not). La pide el guardián de /docs (core/components-styles.ts;
    angular.json: inject false) antes de pintar la primera página de componentes.
 
-   Va dentro de `@scope (article, .cdk-overlay-container)`: sus utilidades solo valen dentro del
+   Va dentro de `@scope (article, .cdk-overlay-container…)`: sus utilidades solo valen dentro del
    artículo de una página de componentes y en los overlays (los paneles de Tooltip, menús,
    Combobox…, que el CDK monta fuera del artículo). Así una clase como `.hidden` de esta hoja no
    pisa a `.lg:block` del CSS global en el menú ni en la cabecera: el orden de las utilidades de
@@ -24,6 +24,13 @@
 /* Las utilidades con clases (la hoja común, `utils/sheet.ts`, 22/11/2026): esta hoja va después
    de la global; si trae `size-[30px]` (de Dialog) sin el `max-sm:size-10` de la hoja, lo pisa. */
 @source '../../../packages/ui-core/src/lib/utils/sheet.ts';
+/* Los estados de los campos, y el panel de «Uso» con su tarjeta (0.10.1): ya no van en la global. */
+@source '../../../packages/ui-core/src/lib/utils/field-styles.ts';
+@source './app/page-v2/example-card.ts';
+@source './app/page-v2/playground.ts';
+/* Las dos tarjetas de la portada con campos (0.10.1). */
+@source './app/pages/home/keyboard-card.ts';
+@source './app/pages/home/theme-card.ts';
 @source not '../../../packages/ui-core/src/**/*.spec.ts';
 @source not './app/**/*.spec.ts';
 

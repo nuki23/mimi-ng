@@ -17,10 +17,12 @@ export const COMPONENTS_STYLES_WAIT_MS = new InjectionToken<number>('COMPONENTS_
 /**
  * Páginas que necesitan la hoja: las de componentes, «Estados» (todos los controles juntos),
  * «Formularios» (ejemplos vivos con Combobox, Radio Group…), «Para IA» (sus piezas) y, desde la
- * 0.10.0, «Tema» y «Tamaños» (Checkbox, Switch y Avatar ya no van en el CSS global).
+ * 0.10.0, «Tema» y «Tamaños» (Checkbox, Switch y Avatar ya no van en el CSS global). Los Blocks,
+ * desde la 0.10.1: su vista previa usa Toggle Group.
  */
 const COMPONENTS_PREFIXES = [
   '/docs/components',
+  '/docs/blocks',
   '/docs/states',
   '/docs/forms',
   '/docs/ai',

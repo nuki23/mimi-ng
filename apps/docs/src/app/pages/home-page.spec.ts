@@ -1,6 +1,7 @@
 import type { Type } from '@angular/core';
 import { DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { COMPONENTS_STYLES_WAIT_MS } from '../core/components-styles';
 import { SITE_LOCALE, type SiteLocale } from '../i18n/locale';
 import { DOCS_NAV } from '../layout/docs-nav';
 import { SITE } from '../site';
@@ -25,7 +26,11 @@ const text = (node: Element | null | undefined) =>
 async function setup<T>(component: Type<T>, locale: SiteLocale = 'es') {
   TestBed.configureTestingModule({
     deferBlockBehavior: DeferBlockBehavior.Manual,
-    providers: [provideRouter([]), { provide: SITE_LOCALE, useValue: locale }],
+    providers: [
+      provideRouter([]),
+      { provide: SITE_LOCALE, useValue: locale },
+      { provide: COMPONENTS_STYLES_WAIT_MS, useValue: 0 },
+    ],
   });
   const fixture = TestBed.createComponent(component);
   await fixture.whenStable();

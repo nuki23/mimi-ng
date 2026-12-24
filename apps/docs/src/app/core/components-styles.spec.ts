@@ -23,7 +23,7 @@ describe('hoja de las páginas de componentes (M.23)', () => {
 
   it('el resto de /docs no la pide', () => {
     expect(run('/docs/introduction')).toBe(true);
-    expect(run('/docs/blocks/login-01')).toBe(true);
+    expect(run('/docs/installation')).toBe(true);
     expect(document.head.querySelector('link[data-mimi-components]')).toBeNull();
   });
 
@@ -73,8 +73,8 @@ describe('hoja de las páginas de componentes (M.23)', () => {
     await expect(pending).resolves.toBe(true);
   });
 
-  it.each(['/docs/theme', '/docs/sizes'])(
-    '%s también la pide: Checkbox, Switch y Avatar no van en el CSS global (0.10.0)',
+  it.each(['/docs/theme', '/docs/sizes', '/docs/blocks/login-01'])(
+    '%s también la pide: Checkbox, Switch, Avatar y Toggle Group no van en el CSS global',
     async (url) => {
       const pending = run(url) as Promise<boolean>;
       const link = document.head.querySelector<HTMLLinkElement>('link[data-mimi-components]')!;
