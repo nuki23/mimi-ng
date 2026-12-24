@@ -58,7 +58,8 @@ describe('MobileNav', () => {
     expect(current()).toEqual([]);
     await goTo('/docs/components/card');
     expect(current()).toEqual(['Componentes']);
-    expect(links()[0].className).toContain('aria-[current=true]:bg-muted');
+    // Todos con las clases del menú (el violeta suave de la actual sale de `aria-current`).
+    for (const link of links()) expect(link.className).toContain('aria-[current]:font-semibold');
     await goTo('/docs/theme');
     expect(current()).toEqual(['Docs']);
   });

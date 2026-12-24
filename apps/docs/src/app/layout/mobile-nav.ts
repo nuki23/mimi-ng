@@ -10,6 +10,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 import { MimiSheetImports } from '@/components/ui/sheet';
+import { SitePresetService } from '../core/site-preset.service';
 import { LANGUAGES, SITE_LOCALE, type SiteLocale } from '../i18n/locale';
 import { SiteLocaleService } from '../i18n/site-locale.service';
 import { SITE } from '../site';
@@ -17,6 +18,7 @@ import { DOCS_NAV } from './docs-nav';
 import { DocsSidebar } from './docs-sidebar';
 import { SiteIconButton } from './icon-button';
 import { MobileNavService } from './mobile-nav.service';
+import { NavPill, navLinkStyles } from './nav-pill';
 import { injectShellText } from './shell-text';
 import { SITE_SECTIONS, siteSection } from './site-sections';
 
@@ -29,7 +31,7 @@ import { SITE_SECTIONS, siteSection } from './site-sections';
  */
 @Component({
   selector: 'app-mobile-nav',
-  imports: [DocsSidebar, MimiSheetImports, SiteIconButton, RouterLink],
+  imports: [DocsSidebar, MimiSheetImports, NavPill, SiteIconButton, RouterLink],
   templateUrl: './mobile-nav.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -40,6 +42,8 @@ export class MobileNav {
   protected readonly sections = DOCS_NAV;
   protected readonly site = SITE;
   protected readonly t = injectShellText();
+  protected readonly linkClass = `flex min-h-11 items-center px-3 text-[0.9375rem] font-medium ${navLinkStyles}`;
+  protected readonly preset = inject(SitePresetService).preset;
   protected readonly locale = inject(SITE_LOCALE);
   /** Cada idioma con su nombre en ese idioma. */
   protected readonly languages = LANGUAGES;

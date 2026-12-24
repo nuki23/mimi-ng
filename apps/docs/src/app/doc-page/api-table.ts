@@ -57,8 +57,8 @@ function columnsFor(c: SiteText['columns']): Record<Kind, Column[]> {
       role="region"
       [attr.aria-label]="regionLabel()"
     >
-      <table class="w-full text-left text-sm" [attr.data-kind]="kind()">
-        <thead class="bg-muted text-muted-foreground">
+      <table class="w-full text-left text-[0.8125rem] leading-normal" [attr.data-kind]="kind()">
+        <thead class="bg-muted text-xs text-muted-foreground">
           <tr>
             @for (col of columns(); track col.key) {
               <th scope="col" class="px-4 py-2.5 font-medium">{{ col.label }}</th>
@@ -71,7 +71,8 @@ function columnsFor(c: SiteText['columns']): Record<Kind, Column[]> {
               @for (col of columns(); track col.key) {
                 @if (col.mono) {
                   <td
-                    class="px-4 py-2.5 font-mono text-[0.8125rem]"
+                    class="px-4 py-2.5 font-mono text-xs"
+                    [class.text-brand-text]="col.key === 'name'"
                     [class.text-muted-foreground]="col.muted"
                   >
                     {{ cell(row, col.key) }}

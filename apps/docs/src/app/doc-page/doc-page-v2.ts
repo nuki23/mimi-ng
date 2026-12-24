@@ -21,14 +21,15 @@ import {
 import { docTextsCode, docTextsSentence } from './doc-texts';
 import { InstallExtrasView } from './install-extras';
 import { More } from './more';
+import { WhenToUse } from './when-to-use';
 
 type ExampleBlock = { kind: 'example'; example: DocExample } | { kind: 'forms'; spec: string };
 
 /**
  * La plantilla de componente (1.0-20; diseño, «Plantilla de componente»): cabecera con «Copiar
- * como Markdown» y flechas, Uso (la demo grande con el código plegado y sus controles),
- * Instalación, Ejemplos por tipo (cada uno con su código plegado), Personalización, API (con
- * «Textos»), Accesibilidad, Relacionados y anterior/siguiente. La pinta siempre `<app-doc-page>`:
+ * como Markdown» y flechas, «Cuándo usarlo» y «Cuándo no» (estilo Mimi, 24/12/2026), Uso (la demo
+ * grande con el código plegado y sus controles), Instalación, Ejemplos por tipo (cada uno con su
+ * código plegado), Personalización, API (con «Textos»), Accesibilidad, Relacionados y anterior/siguiente. La pinta siempre `<app-doc-page>`:
  * la página sigue siendo solo `<app-doc-page>`.
  */
 @Component({
@@ -46,6 +47,7 @@ type ExampleBlock = { kind: 'example'; example: DocExample } | { kind: 'forms'; 
     PageHead,
     PagePager,
     RouterLink,
+    WhenToUse,
   ],
   templateUrl: './doc-page-v2.html',
   host: { class: 'contents' },

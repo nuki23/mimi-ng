@@ -59,3 +59,35 @@ Punto de partida del bundle: JS inicial 307,67 kB (99,24 kB gzip) y CSS global 1
 **Capturas:** `C:\t\capturas\2026-12-24\sitio\tarea-2\`.
 
 **Archivos:** `apps/docs/src/app/pages/home-page.html`, `apps/docs/src/app/pages/home/{home-sections.html,home-sections.ts,practices-cards.ts}`, `apps/docs/src/app/pages/home/live/{demo-panel.html,demo-panel.ts,demo-project.ts,demo-team.html,demo-team.ts,demo-text.ts,home-demo.html,home-demo.ts,home-demo.spec.ts}`, `apps/docs/src/components.css`, `apps/docs/e2e/home.spec.ts`, `docs/spec.md`.
+
+## 3. Plantilla de las páginas de componentes
+
+**Plan breve.** «Cuándo usarlo» y «Cuándo no» debajo de la descripción, con lo que ya tenía el manifiesto; el menú lateral con la píldora; las tablas y las pestañas de instalación y formularios como `Button.dc.html`.
+
+**Criterios**
+
+- «Cuándo usarlo / Cuándo no»: sale en todas las páginas de componentes, entre la descripción y «Uso», y cada «cuándo no» enlaza a la pieza que conviene. Lo comprueba `doc-pages.spec.ts` en cada página; los límites no cambiaron y ahora estas frases cuentan en las 400 palabras.
+- Todas las páginas de componentes con Playwright, en Chrome: el orden de las secciones, sin textos cortados y sin desborde. `page-v2`, `pages` y `navigation`: 247 pasan y 2 se saltan.
+- Menú lateral y menú del teléfono: lo elegido en violeta suave con borde y una sola píldora que sigue al puntero y al teclado y vuelve (prueba nueva). Con movimiento reducido y en «Simple», sin píldora.
+- `site-phone`, `site-header`, `page-v2`, `english` y `forced-colors`, en Chrome y Android, con axe en claro y en oscuro: 623 pasan y 103 se saltan por ser del otro tamaño de pantalla.
+- `pnpm format:check`, `pnpm build` y `pnpm test`: en 0 (1130, 1494 y 245 pruebas).
+
+**Errores corregidos de paso**
+
+- Tablas de «Personalización»: una variable que no es un color, como `--mimi-button-radius-ratio`, mostraba un color de ejemplo. Ahora muestra un valor del suyo (con prueba).
+
+**Bundle.** JS inicial 307,97 kB (99,24 kB gzip); CSS global 165,59 kB (25,48 kB gzip): 2 kB más que en la tarea 2, por la píldora de los menús.
+
+**Distinto del diseño, y por qué**
+
+- Las tarjetas de ejemplo tienen el radio de tarjeta de DISENO.md (26 px) y no los 22 px de la vista.
+- «Instalación» conserva la pestaña «Forma larga», y la tabla de «Personalización», sus cuatro columnas: la vista enseña menos, pero son datos que ya se daban.
+- Las páginas de los Blocks no muestran «Cuándo usarlo»: su vista no lo tiene.
+
+**NO COMPROBADO:** Safari y Firefox (los prueba la CI) y un lector de pantalla real (manual, usuario).
+
+**Capturas:** `C:\t\capturas\2026-12-24\sitio\tarea-3\`.
+
+**Archivos nuevos:** `apps/docs/src/app/doc-page/when-to-use.ts`, `apps/docs/src/app/layout/nav-pill.ts`.
+
+**Archivos modificados:** `apps/docs/src/app/code/{css-variables.ts,css-variables.spec.ts,forms-tabs.ts,install-command.html,install-command.ts}`, `apps/docs/src/app/doc-page/{api-table.ts,doc-page-v2.html,doc-page-v2.ts,doc-page.rules.ts,doc-page.spec.ts,doc-pages.spec.ts,more.ts,piece-guide.ts}`, `apps/docs/src/app/i18n/{es,en}/site.ts`, `apps/docs/src/app/layout/{docs-sidebar.html,docs-sidebar.ts,mobile-nav.html,mobile-nav.ts,mobile-nav.spec.ts}`, `apps/docs/src/app/page-v2/markdown.ts`, `apps/docs/src/app/pages/docs/components/form-field/form-field-page.spec.ts`, `apps/docs/e2e/{page-v2,pages,site-phone}.spec.ts`, `docs/spec/plantilla-pagina.md`.

@@ -14,6 +14,22 @@ for (const path of PAGES) {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(overflow, 'la página no se desplaza de lado').toBeLessThanOrEqual(0);
+    if (path.startsWith('/docs/components/')) {
+      // «Cuándo usarlo» y «Cuándo no»: entre la descripción y «Uso», sin que nada se corte.
+      const when = page.locator('[data-slot="when-to-use"]');
+      const tops = await Promise.all(
+        [page.locator('[data-slot="lead"]'), when, page.locator('#usage')].map(
+          async (part) => (await part.boundingBox())!.y,
+        ),
+      );
+      expect(tops).toEqual([...tops].sort((a, b) => a - b));
+      expect(
+        await when
+          .locator('[data-kind], li')
+          .evaluateAll((all) => all.every((el) => el.scrollWidth <= el.clientWidth + 1)),
+        'un texto se sale de su caja',
+      ).toBe(true);
+    }
     expect(errors).toEqual([]);
   });
 

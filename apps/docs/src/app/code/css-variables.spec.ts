@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { CssVariables } from './css-variables';
-import type { TokenComponent } from './component-tokens';
+import { CssVariables, isColor } from './css-variables';
+import { COMPONENT_TOKENS, type TokenComponent } from './component-tokens';
 import { HighlighterService } from './highlighter.service';
 
 @Component({
@@ -50,6 +50,17 @@ describe('CssVariables', () => {
     const code = el.querySelector('app-code-block pre')?.textContent ?? '';
     expect(code).toContain(':root {\n  --mimi-card-bg:');
     expect(code).toContain('.dark {\n  --mimi-card-bg:');
+  });
+
+  it('el ejemplo usa un color, no la primera variable que solo va en CSS', async () => {
+    // Button: antes salía `--mimi-button-radius-ratio: oklch(…)`.
+    const code = (await setup('button')).querySelector('app-code-block pre')?.textContent ?? '';
+    expect(code).toContain(':root {\n  --mimi-button-outline-bg:');
+    for (const [component, tokens] of Object.entries(COMPONENT_TOKENS)) {
+      const color = tokens.find(isColor);
+      if (color)
+        expect(color.name, component).not.toMatch(/-(shadow|ratio|max|weight|text|shift)$/);
+    }
   });
 
   it('sin colores (Badge: los pone el tono) no muestra el ejemplo', async () => {

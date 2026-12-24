@@ -8,9 +8,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 @Component({
   selector: 'app-more',
   template: `
-    <details class="group rounded-card border bg-card" data-slot="more">
+    <details class="group overflow-hidden rounded-card border bg-card" data-slot="more">
       <summary
-        class="flex cursor-pointer list-none items-center gap-2 rounded-card px-4 py-2.5 text-sm font-medium select-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden"
+        class="flex cursor-pointer list-none items-center gap-2 rounded-card px-4 py-2.5 text-sm font-medium mimi-transition select-none group-open:text-[color:var(--mimi-selected-fg,inherit)] hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-muted))] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden"
       >
         <svg
           aria-hidden="true"

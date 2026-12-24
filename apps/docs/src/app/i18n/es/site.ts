@@ -85,6 +85,8 @@ export const SITE_TEXT_ES = {
     components: 'Componentes que usa',
     code: 'Código',
   },
+  /** Las dos cajas de debajo de la descripción de un componente (`doc-page/when-to-use.ts`). */
+  when: { use: 'Cuándo usarlo', not: 'Cuándo no' },
   /** La frase de «Personalización», encima de las tablas de variables. */
   customization: (name: string) =>
     `Cambia estas variables en tu CSS para ajustar todos los ${name} sin tocar su código. También puedes editar sus archivos: son tuyos.`,

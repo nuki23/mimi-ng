@@ -25,6 +25,48 @@ test('las flechas navegan dentro del sitio y se actualizan con la página', asyn
   await expect(pager.getByRole('link')).toHaveCount(2);
 });
 
+test('menú lateral: una píldora sigue al puntero y al teclado y vuelve a la página actual', async ({
+  page,
+}, info) => {
+  test.skip(/android|iphone/i.test(info.project.name), 'el menú lateral es de pantallas anchas');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/installation');
+  const nav = page.locator('aside app-docs-sidebar nav');
+  const link = (name: string) => nav.getByRole('link', { name, exact: true });
+  const pill = nav.locator('> [data-slot="nav-pill"]');
+  const over = (name: string) =>
+    expect
+      .poll(async () => {
+        const [p, r] = [await pill.boundingBox(), await link(name).boundingBox()];
+        return Math.round(Math.abs(p!.y - r!.y) + Math.abs(p!.height - r!.height));
+      })
+      .toBe(0);
+  await over('Instalación');
+  await expect(pill).toHaveAttribute('data-current');
+  await link('Tema').hover();
+  await over('Tema');
+  await expect(pill).not.toHaveAttribute('data-current');
+  // Solo pinta la píldora.
+  for (const name of ['Tema', 'Instalación'])
+    await expect(link(name)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await page.mouse.move(700, 500);
+  await over('Instalación');
+  await link('Instalación').focus();
+  await page.keyboard.press('Shift+Tab');
+  await over('Introducción');
+  // Al cambiar de página, la píldora va a la nueva.
+  await page.keyboard.press('Enter');
+  await expect(link('Introducción')).toHaveAttribute('aria-current', 'page');
+  await expect(pill).toHaveAttribute('data-current');
+  // Con el movimiento reducido no hay píldora: el enlace actual pinta su fondo.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.mouse.move(700, 400);
+  await link('Tema').hover();
+  await expect(pill).toHaveCount(0);
+  await expect(link('Introducción')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+});
+
 test('código plegado: el desvanecido del diseño y «Ver código» no tapa líneas legibles', async ({
   page,
 }) => {

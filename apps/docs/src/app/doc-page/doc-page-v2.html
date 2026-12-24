@@ -3,7 +3,10 @@
 <!-- Las clases van en el div: components.css vale dentro de @scope (article), no en el article. -->
 <article data-slot="doc-page">
   <div class="flex flex-col gap-16">
-    <app-page-head [title]="p.name" [lead]="p.lead" [markdown]="markdown()" />
+    <div class="flex flex-col gap-4.5">
+      <app-page-head [title]="p.name" [lead]="p.lead" [markdown]="markdown()" />
+      <app-when-to-use [guide]="p" />
+    </div>
 
     <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="usage">
       <h2 id="usage" [class]="h2">{{ text.sections.usage }}</h2>

@@ -16,8 +16,10 @@ import { FORMS_KINDS, FORMS_SPECS, formsSnippet } from './forms-snippets';
     <div class="overflow-hidden rounded-card border bg-card">
       <mimi-tabs
         preserveContent
+        variant="pill"
         [aria-label]="t.forms.kind"
-        class="ms-3 w-full max-w-md border-b-0"
+        class="m-2.5 w-[calc(100%-1.25rem)] max-w-md"
+        panelClass="border-t p-0 focus-visible:-outline-offset-2"
         style="gap: 0"
       >
         @for (tab of tabs(); track tab.id) {

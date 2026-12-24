@@ -53,17 +53,17 @@ Las clases de `doc-page/` van en `components.css` (no en el CSS global): solo la
 
 ## Límites de la variante A (`DOC_PAGE_LIMITS`)
 
-| Qué                                                             | Límite       |
-| --------------------------------------------------------------- | ------------ |
-| Ejemplos vivos (sin la demo; los de un desplegable cuentan)     | 8            |
-| Palabras de la frase de cabecera                                | de 12 a 25   |
-| Palabras de la frase de cada ejemplo                            | 25           |
-| Palabras de la nota de «Uso» y de cada descripción de la API    | 20           |
-| Frases de la nota de «Uso»                                      | 2            |
-| Líneas de la plantilla del bloque «Uso»                         | 12           |
-| Líneas del archivo de cada ejemplo / de la demo                 | 80 / 60      |
-| Viñetas visibles de «Accesibilidad y teclado» (al menos una)    | 6            |
-| Prosa visible fuera de la API (cabecera, nota, frases, viñetas) | 400 palabras |
+| Qué                                                                       | Límite       |
+| ------------------------------------------------------------------------- | ------------ |
+| Ejemplos vivos (sin la demo; los de un desplegable cuentan)               | 8            |
+| Palabras de la frase de cabecera                                          | de 12 a 25   |
+| Palabras de la frase de cada ejemplo                                      | 25           |
+| Palabras de la nota de «Uso» y de cada descripción de la API              | 20           |
+| Frases de la nota de «Uso»                                                | 2            |
+| Líneas de la plantilla del bloque «Uso»                                   | 12           |
+| Líneas del archivo de cada ejemplo / de la demo                           | 80 / 60      |
+| Viñetas visibles de «Accesibilidad y teclado» (al menos una)              | 6            |
+| Prosa visible fuera de la API (cabecera, «Cuándo», nota, frases, viñetas) | 400 palabras |
 
 ## Cómo se escribe una página
 
@@ -111,7 +111,7 @@ keywords: ['lista desplegable', 'elegir', 'opciones', …],
 - **`whenNotToUse` siempre nombra en `use` la pieza de Mimi que sí conviene**, por su id. Si ninguna conviene, el caso no se escribe.
 - **Cortos y concretos:** `purpose`, 20 palabras; cada caso, 22, y cuatro como máximo; de 4 a 10 palabras clave, en minúsculas, como las buscaría alguien que no sabe el nombre. Sin punto final.
 - **El inglés** (`.en.ts`) lleva `purpose`, `whenToUse`, `keywords` y solo el `when` de cada «cuándo no»: `use` no se traduce.
-- **No se pintan en la página:** necesitarían una sección nueva, y las secciones y su orden son los del diseño aprobado (lo comprueba `doc-pages.spec.ts`). Por palabras sí cabrían: medido el 20/12/2026, ninguna página pasaría de 400. Van al `.md` (y a «Copiar como Markdown»), a `llms.txt` y al manifiesto (spec 5, «El manifiesto para IA»).
+- **Dónde salen:** los cuatro van al `.md` (y a «Copiar como Markdown»), a `llms.txt` y al manifiesto (spec 5, «El manifiesto para IA»). Desde el estilo Mimi (24/12/2026), `whenToUse` y `whenNotToUse` se ven también en la página del componente, en «Cuándo usarlo» y «Cuándo no» (abajo, «Componente»), y cuentan en las 400 palabras de prosa. La página de un Block no los muestra: su diseño aprobado no los tiene.
 - Los comprueba `llms/manifest.spec.ts`: falla si falta uno en cualquiera de los dos idiomas, si un «cuándo no» no nombra ninguna pieza o si nombra una que no existe.
 
 ## Excepciones aprobadas
@@ -158,6 +158,7 @@ Diseño aprobado por el usuario el 08/12/2026: `docs/diseno/sitio-nuevo.md` («P
 - **Piezas** (`apps/docs/src/app/page-v2/`): `page-head.ts` (la etiqueta del grupo en las guías, el h1, «Copiar como Markdown» y las flechas redondas a la página anterior y la siguiente del menú, con `aria-label` «Anterior: X» / «Siguiente: X»; el aviso de copiado va en un `role="status"`), `page-pager.ts` (el pie, un `nav` con nombre), `folded-code.ts` (el código plegado: unas líneas con un difuminado y «Ver código», con `aria-expanded` y `aria-controls`; abierto, «Copiar» y «Ocultar»; el código está siempre entero en la página; el difuminado es el `.fade` del diseño, 64 px, de transparente al fondo del bloque, sólido desde el 70 %, con el botón abajo y centrado; plegado mide 102 px —el relleno, una línea entera y el difuminado—, y no 84 px como el lienzo, para que el botón no tape una línea que todavía se lee, 08/12/2026), `section-menu.ts` (por debajo de `lg`, encima del título: «Componentes · Button», «Blocks · Inicio de sesión» o «Docs · Instalación»; `ButtonMovil.dc.html`, 08/12/2026). Abre una hoja inferior de borde a borde con el Command de Mimi: «Filtrar…» con el foco, la lista de la sección con la página actual marcada («Actual», el `shortcut` de Command) y a la vista, y los Blocks también por su id (`keywords`). Elegir otra página navega. Escape borra el texto, y con el campo vacío cierra la hoja y devuelve el foco al botón. Command corta la propagación de Escape, así que la directiva `EmptyEscape` lo escucha en la fase de captura. El botón, cada opción y el campo miden 44 px, `example-card.ts` (la tarjeta de un ejemplo: la vista previa y su código plegado) y `markdown.ts` (lo que copia «Copiar como Markdown»: la **página entera**, el mismo texto que su `.md`; ver «`llms.txt` y el `.md` de cada página», abajo).
 - **`llms.txt` y el `.md` de cada página** (1.0-18, 14/12/2026; D-6): `pnpm build:docs`, después de `ng build`, corre `apps/docs/scripts/llms.mjs`, que escribe en `dist/docs/browser` `llms.txt` (el índice, con el formato de llmstxt.org: una sección por grupo del menú y una línea por página con su frase de cabecera; desde la IA.1, la línea de un componente o un Block lleva para qué sirve y, debajo, cuándo usarlo, cuándo no y sus palabras clave), `llms-full.txt` (todas las páginas, en el orden del menú, separadas por `---`) y un `.md` por página (`/docs/components/button.md`). El script lee las configuraciones (`DocPage`, `GuidePage`, `BlockPage`) con un cargador propio: `typescript` transpila cada archivo a CommonJS, los alias de `tsconfig.base.json` se resuelven a mano y los imports `with { loader: 'text' }` se leen como texto; `@angular/compiler` se carga primero porque `@lucide/angular` viene compilado en parcial. Desde la IA.1, los componentes de los ejemplos y los íconos no se cargan de verdad (solo hace falta su texto): pasó de 60 s a unos 10 s, con la misma salida. Escribe también el manifiesto, `mimi.json`; y con `--catalog <carpeta>`, solo el de la CLI. Sin dependencias nuevas. La lista de páginas está en `apps/docs/src/app/llms/content.ts` (no la importa la app) y los archivos los arma `llms/llms.ts`, con las funciones de `markdown.ts`: el `.md` y «Copiar como Markdown» son el mismo texto. El `.md` de un componente lleva la página entera salvo lo visual (la demo y los controles de «Uso»): uso, instalación, cada ejemplo con su código, Formularios, Personalización (las variables CSS), la API, Accesibilidad y Relacionados; el de un Block, también sus archivos. `PageHead` pone en el `<head>` `<link rel="alternate" type="text/markdown">` y `<link rel="describedby">` al `.md` de la página y los quita al salir: sin prerender (la 5.14, que decide el usuario: trae `@angular/ssr`) solo los ven los navegadores y los agentes que ejecutan JavaScript. Lo comprueba `llms/llms.spec.ts`: cada página del menú tiene su `.md` y su línea, «Copiar como Markdown» copia el mismo texto (un componente, una guía y un Block) y no hay rutas personales, correos reales ni referencias internas del repo (números de tarea o de decisión).
 - **Componente** (`doc-page/doc-page-v2.*`), en este orden:
+  - «Cuándo usarlo» y «Cuándo no» (estilo Mimi, 24/12/2026; `when-to-use.ts`): dos cajas justo debajo de la descripción, con `whenToUse` y `whenNotToUse`; cada «cuándo no» enlaza a la pieza que conviene. Sus títulos son h2 sin `id`: «En esta página» empieza en «Uso»;
   - Uso: la demo y sus controles;
   - Instalación;
   - Ejemplos: por tipo, cada uno con su h3, su frase y su tarjeta;
@@ -183,6 +184,7 @@ Diseño aprobado por el usuario el 08/12/2026: `docs/diseno/sitio-nuevo.md` («P
   - **Las pruebas:** cada página tiene su traducción completa (`missingTranslations`, en `doc-pages.spec.ts`, `guide-pages.spec.ts` y `block-pages.spec.ts`), y la versión en inglés cumple **los mismos límites** de palabras y líneas (`validateDocPage` y `validateGuidePage`): si no cabe, se acorta el texto. `e2e/english.spec.ts` abre cada página en `/en` y busca palabras del español en la plantilla.
   - **El marco** (cabecera, menú lateral, buscador, títulos del menú y de las pestañas) está en `layout/shell-text.ts` y `i18n/en/nav.ts`, en `main`; los textos de las páginas, en los chunks de cada página.
 - **Texto en `rem`** (lo que quedaba de M4): las páginas no usan tamaños de letra en px.
+- **La página actual en los menús** (estilo Mimi, 24/12/2026; `layout/nav-pill.ts`): en violeta suave con borde. Una píldora sigue al puntero y al teclado y vuelve a ella, en el menú lateral y en el del teléfono. Con movimiento reducido, o en «Simple», no hay píldora: cada enlace pinta su fondo.
 - **Menú lateral** (`layout/docs-nav.ts`): grupos Empezar (con CLI, Versiones y Buenas prácticas «Pronto»), Guías, Para IA (las páginas `/docs/ai` y, desde la IA.1, `mimi.json`, `/docs/ai/manifest`; y `ng g mimi-ai`, Comandos /mimi, `mimi:check` y MCP, «Pronto»; 1.0-25) y los componentes por tipo; en las páginas de Blocks, solo los Blocks (Autenticación, Aplicación, Marketing). `docsNavNeighbors(url)` da la página anterior y la siguiente dentro de su menú.
 - **Pruebas:**
   - `doc-page/doc-pages.spec.ts` (`expectPageV2`, en las 44 páginas), `guide-page/guide-pages.spec.ts`, `pages/docs/blocks/block-pages.spec.ts`, `page-v2/page-v2.spec.ts`, `page-v2/playground.spec.ts` y `page-v2/section-menu.spec.ts`.

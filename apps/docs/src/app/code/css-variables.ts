@@ -25,6 +25,18 @@ export function componentTokens(locale: 'es' | 'en'): typeof COMPONENT_TOKENS {
 }
 
 /**
+ * Un color: «solo en CSS» y con el color del tema del que hereda (o transparente). También son
+ * «solo en CSS» las sombras, las proporciones y algún peso de letra: no son colores.
+ */
+export function isColor(token: CssVariable): boolean {
+  return (
+    !token.preset &&
+    (!!token.inherits || token.default === 'transparent') &&
+    !token.name.endsWith('-shadow')
+  );
+}
+
+/**
  * Tabla «Variables CSS» de un componente, desde component-tokens.ts. Si el componente tiene
  * colores, muestra cómo cambiarlos en styles.css, en claro y en oscuro (spec 6.2).
  */
@@ -32,7 +44,7 @@ export function componentTokens(locale: 'es' | 'en'): typeof COMPONENT_TOKENS {
   selector: 'app-css-variables',
   imports: [CodeBlock, ScrollRegion],
   template: `
-    <p class="text-pretty">
+    <p class="text-[0.875rem] text-pretty text-muted-foreground">
       {{ t.tokens.before
       }}<code class="rounded-[6px] bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem]"
         >components.{{ component() }}</code
@@ -44,8 +56,8 @@ export function componentTokens(locale: 'es' | 'en'): typeof COMPONENT_TOKENS {
       role="region"
       [attr.aria-label]="t.api.tokens"
     >
-      <table class="w-full text-left text-sm">
-        <thead class="bg-muted text-muted-foreground">
+      <table class="w-full text-left text-[0.8125rem] leading-normal">
+        <thead class="bg-muted text-xs text-muted-foreground">
           <tr>
             <th scope="col" class="px-4 py-2.5 font-medium">{{ t.columns.variable }}</th>
             <th scope="col" class="px-4 py-2.5 font-medium">{{ t.columns.default }}</th>
@@ -56,11 +68,11 @@ export function componentTokens(locale: 'es' | 'en'): typeof COMPONENT_TOKENS {
         <tbody>
           @for (token of tokens(); track token.name) {
             <tr class="border-t align-top">
-              <td class="px-4 py-2.5 font-mono text-[0.8125rem] whitespace-nowrap">
+              <td class="px-4 py-2.5 font-mono text-xs whitespace-nowrap text-brand-text">
                 {{ token.name }}
               </td>
-              <td class="px-4 py-2.5 font-mono text-[0.8125rem]">{{ token.default }}</td>
-              <td class="px-4 py-2.5 font-mono text-[0.8125rem] text-muted-foreground">
+              <td class="px-4 py-2.5 font-mono text-xs">{{ token.default }}</td>
+              <td class="px-4 py-2.5 font-mono text-xs text-muted-foreground">
                 {{ token.inherits ?? '—' }}
               </td>
               <td class="px-4 py-2.5 text-pretty">
@@ -91,7 +103,7 @@ export class CssVariables {
 
   /** Ejemplo con el primer color del componente (solo CSS), en claro y en oscuro. */
   protected readonly colorExample = computed(() => {
-    const color = this.tokens().find((t) => !t.preset);
+    const color = this.tokens().find(isColor);
     if (!color) return null;
     return [
       '/* styles.css */',

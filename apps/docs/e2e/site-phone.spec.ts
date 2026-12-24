@@ -185,6 +185,19 @@ test('menú: el Sheet de Mimi desde la izquierda, separado de los bordes', async
   await expect(
     dialog.getByRole('navigation', { name: 'Principal' }).locator('[aria-current="true"]'),
   ).toHaveText('Componentes');
+  // Lo elegido (la sección y el idioma), con el mismo alto y el mismo violeta suave.
+  const section = dialog.getByRole('navigation', { name: 'Principal' }).getByRole('link');
+  for (const link of await section.all())
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const paint = (el: Element) => {
+    const style = getComputedStyle(el);
+    return [style.backgroundColor, style.color];
+  };
+  const chosen = await dialog.locator('[aria-current="true"]').evaluate(paint);
+  expect(chosen[0]).not.toBe('rgba(0, 0, 0, 0)');
+  expect(await dialog.getByRole('group', { name: 'Idioma' }).locator('p').evaluate(paint)).toEqual(
+    chosen,
+  );
   await expect(dialog.getByRole('group', { name: 'Idioma' })).toContainText('Español');
   await expect(
     dialog.getByRole('navigation', { name: 'Documentación' }).locator('[aria-current="page"]'),
