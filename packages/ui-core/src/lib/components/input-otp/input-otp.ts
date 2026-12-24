@@ -149,7 +149,7 @@ const SEPARATOR_CLASSES =
     <input
       #field
       type="text"
-      class="absolute inset-0 h-full w-full cursor-text border-0 bg-transparent p-0 text-base text-transparent caret-transparent opacity-0 outline-none disabled:cursor-not-allowed"
+      class="absolute inset-0 h-full w-full pointer-coarse:top-1/2 pointer-coarse:h-[max(100%,2.75rem)] pointer-coarse:-translate-y-1/2 cursor-text border-0 bg-transparent p-0 text-base text-transparent caret-transparent opacity-0 outline-none disabled:cursor-not-allowed"
       [id]="controlId()"
       [value]="value() ?? ''"
       [disabled]="disabled()"

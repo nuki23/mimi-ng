@@ -46,7 +46,8 @@ export type MimiToolbarItemKind = 'tool' | 'toggle' | 'action';
 
 const toolbarVariants = cva(
   [
-    'inline-flex items-center gap-[6px] rounded-full border-[length:var(--mimi-border-width,1px)] p-[var(--mimi-group-p,6px)] font-sans',
+    // Con el dedo, el área de 44 px de un botón (`mimi-touch`) no llega al de al lado.
+    'inline-flex items-center gap-[6px] pointer-coarse:gap-[max(6px,calc((2.75rem_-_var(--mimi-toolbar-item-s,40px))/2_+_1px))] rounded-full border-[length:var(--mimi-border-width,1px)] p-[var(--mimi-group-p,6px)] font-sans',
     'border-[color:var(--mimi-toolbar-border,var(--mimi-glass-border))] bg-[color:var(--mimi-toolbar-bg,var(--mimi-glass))]',
     'backdrop-blur-[var(--mimi-toolbar-blur,var(--mimi-glass-blur))] backdrop-saturate-[1.4]',
     'shadow-[shadow:var(--mimi-toolbar-shadow,var(--mimi-shadow-popover))]',

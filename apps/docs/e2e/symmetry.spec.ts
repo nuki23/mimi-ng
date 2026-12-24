@@ -77,6 +77,7 @@ for (const [name, trigger, row] of [
   ['select', 'button', '[role="option"]'],
   ['combobox', 'input', '[role="option"]'],
   ['dropdown-menu', 'button', '[role="menuitem"]'],
+  ['time-picker', 'button', '[role="option"]'],
 ]) {
   test(`${name}: el radio del panel es el de sus filas más el relleno y el borde`, async ({
     page,

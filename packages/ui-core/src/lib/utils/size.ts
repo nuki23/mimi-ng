@@ -66,10 +66,11 @@ export class MimiSized {
   effective(): MimiSize {
     const own = this.own();
     if (own) return own;
-    // Se lee siempre: si el contenedor cambia de tamaño, el panel se vuelve a pintar.
-    const scoped = this.scope?.size();
+    // Se lee solo para volver a pintar el panel si el contenedor cambia. Su valor no cuenta: dentro
+    // de un Dialog abierto desde un `mimiSize`, la cascada no llega y el campo se ve en `md`.
+    this.scope?.size();
     const near = this.element.parentElement?.closest<HTMLElement>('[data-size]')?.dataset['size'];
-    return near === 'sm' || near === 'lg' || near === 'md' ? near : (scoped ?? 'md');
+    return near === 'sm' || near === 'lg' ? near : 'md';
   }
 }
 

@@ -214,7 +214,7 @@ const LIST_CLASSES =
   'max-h-[280px] [--mimi-pill-bg:var(--mimi-select-option-hover,var(--mimi-highlight-bg,var(--mimi-accent)))]';
 /** Cada opción: con la altura, el radio y el hover propios de Select. */
 const OPTION_CLASSES = cn(
-  'flex h-[var(--mimi-select-option-height,var(--mimi-list-h,var(--mimi-list-item-height,34px)))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-px,var(--mimi-list-item-px,0.5rem))] text-[length:var(--mimi-list-text,0.875rem)] leading-5 select-none',
+  'flex h-[var(--mimi-select-option-height,var(--mimi-list-h,var(--mimi-list-item-height,34px)))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] text-[length:var(--mimi-list-text,0.875rem)] leading-5 select-none',
   'rounded-[var(--mimi-select-option-radius,var(--mimi-radius-option,var(--mimi-list-radius,var(--mimi-radius-sm))))]',
   'transition-[background-color] duration-120 ease-[ease] active:scale-(--mimi-press-scale)',
   listItemActiveStyles,
@@ -222,7 +222,7 @@ const OPTION_CLASSES = cn(
 );
 
 const TRIGGER_CLASSES = cn(
-  'group/select relative flex w-full min-w-0 items-center gap-2 pr-[var(--mimi-input-pe-s,0.625rem)] pl-[var(--mimi-input-px-s,var(--mimi-input-px,0.75rem))] font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
+  'group/select relative flex w-full min-w-0 items-center gap-2 pr-[var(--mimi-input-pe,var(--mimi-input-px,var(--mimi-input-pe-s,0.625rem)))] pl-[var(--mimi-input-px,var(--mimi-input-px-s,0.75rem))] font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground mimi-transition',
   'h-[var(--mimi-select-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-select-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   // Borde, hover, foco (solo con el teclado: `data-focus-visible`, origen del FocusMonitor),
   // clic (se hunde y crece el halo), error, deshabilitado y solo lectura: los de todos los campos

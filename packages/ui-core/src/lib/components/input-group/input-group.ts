@@ -38,7 +38,7 @@ const GROUP_CLASSES = cn(
   'h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))] text-[length:var(--mimi-input-text,var(--mimi-input-font-size,0.875rem))]',
   RADIUS,
   // El relleno de Input; una pieza con caja (botón o texto `filled`) va a 4 px del borde.
-  'px-[var(--mimi-input-px-s,var(--mimi-input-px,0.75rem))] has-[>[data-piece]:first-child]:ps-1 has-[>[data-piece]:last-child]:pe-1',
+  'px-[var(--mimi-input-px,var(--mimi-input-px-s,0.75rem))] has-[>[data-piece]:first-child]:ps-1 has-[>[data-piece]:last-child]:pe-1',
   fieldBoxStyles,
   // El grupo se hunde al presionar el campo; al presionar un botón de dentro, solo el botón.
   'has-[[data-piece]:active]:scale-100!',

@@ -1215,8 +1215,10 @@
     ),
     calc(var(--mimi-radius) - 0.5rem)
   );
-  --mimi-list-panel-radius: calc(
-    var(--mimi-list-radius) + var(--mimi-list-padding) + var(--mimi-rim-width)
+  /* Con las opciones rectas (`--mimi-radius: 0`), el panel también: 0 × 100. */
+  --mimi-list-panel-radius: min(
+    calc(var(--mimi-list-radius) + var(--mimi-list-padding) + var(--mimi-rim-width)),
+    calc(var(--mimi-list-radius) * 100)
   );
 }
 
@@ -1345,8 +1347,9 @@
 
       @supports (background-clip: border-area) {
         &:not(:focus-visible) {
-          /* Gana a la clase de hover: si no, el borde se pinta dos veces. */
-          border-color: transparent !important;
+          /* El borde lo pinta el fondo: el de la clase de hover, transparente, o saldría dos veces.
+             Un color de borde del usuario se sigue pintando encima. */
+          --mimi-input-hover: transparent;
           background-image:
             radial-gradient(
               var(--mimi-light-spot-edge) circle at var(--mimi-mx) var(--mimi-my),
@@ -1359,8 +1362,8 @@
               transparent var(--mimi-light-end)
             ),
             linear-gradient(
-              var(--mimi-light-rest, var(--mimi-input-hover)),
-              var(--mimi-light-rest, var(--mimi-input-hover))
+              var(--mimi-light-rest, var(--mimi-input-border, var(--mimi-input))),
+              var(--mimi-light-rest, var(--mimi-input-border, var(--mimi-input)))
             ),
             var(--mimi-light-field);
           background-origin: border-box, border-box, padding-box;

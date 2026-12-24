@@ -2,6 +2,61 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): desde la 0.9.0 y hasta la 1.0, un cambio incompatible solo entra si es imprescindible, y va marcado como ruptura con cómo actualizar (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
+## 0.10.1 (24/12/2026): botones en píldora y todo del mismo alto
+
+Ningún selector, entrada, salida, atributo `data-*` ni nombre de variable cambia ni se quita. Cambian **valores por defecto** del tema «Mimi» y, si personalizaste algunas variables, qué piezas las siguen: mira «Si usas variables del tema», abajo. Cambia el aspecto del tema «Mimi»; **el tema «Simple» se ve igual que en la 0.10.0.**
+
+### Cómo actualizar desde la 0.10.0
+
+Instala la 0.10.1 (`npm i -D @mimi-ng/cli@0.10.1`, o con tu gestor) y ejecuta `ng g mimi` con **todos** tus componentes, para que no convivan las dos formas; con `--dry-run` ves antes lo que haría. Cambian el tema, las utilidades y casi todos los campos, grupos y listas.
+
+**Para volver al redondeo de la 0.10.0 en botones, campos, grupos y opciones de lista,** pon estas dos variables en tu preset, o en `:root` después del tema:
+
+```ts
+provideMimiTheme({
+  variables: { '--mimi-button-radius-ratio': '0.38', '--mimi-button-radius-max': '1.2' },
+});
+```
+
+Las cajas tienen las suyas: `--mimi-radius-card: 22px` (tarjetas, ahora 26), `--mimi-radius-panel: 22px` y `--mimi-radius-option: 16px` (paneles y opciones de Select, Combobox y menús), `--mimi-popover-radius: 20px` (ahora 26) y `--mimi-color-picker-radius: 16px` (ahora 26).
+
+Revisa esto en tu app:
+
+- **Redondeo:** botones, campos y opciones de lista son una píldora: 17, 22 y 25 px de radio en `sm`, `md` y `lg`. Lo de varias líneas (Textarea) usa el radio de su tamaño, no el de su alto. Con un `--mimi-radius` propio más pequeño quedan menos redondos: con 12 px, hasta 19,2; con 8, hasta 12,8; con 0, rectos.
+- **Altos:** lo que va en una fila mide lo mismo, 34, 44 y 50 px. Cambian, en `sm` y `lg` sobre todo, Toggle Group, Tabs, Pagination, Tags Input, Toolbar (de 46, 54 y 62 a 34, 44 y 50) e Input OTP (casillas cuadradas de 34, 44 y 50).
+- **Tus variables siguen mandando:** `--mimi-button-radius`, `--mimi-select-option-height`, `--mimi-combobox-option-height`, `--mimi-toolbar-item-size`, `--mimi-otp-width`, `--mimi-input-px`… Las excepciones, en «Si usas variables del tema».
+
+### Si usas variables del tema
+
+Si no tocaste ninguna de estas, no tienes que hacer nada.
+
+- **Siete variables están ahora vacías en «Mimi»,** porque su valor sale del tamaño: `--mimi-radius-panel`, `--mimi-radius-option`, `--mimi-input-px`, `--mimi-list-item-px`, `--mimi-group-item-height`, `--mimi-code-width` y `--mimi-code-height`. Si les das un valor, manda en los tres tamaños, como antes. Si las **lees** en tu CSS, pon un respaldo con el valor de la 0.10.0: `var(--mimi-radius-panel, 22px)`, `var(--mimi-radius-option, 16px)`, `var(--mimi-input-px, 14px)`, `var(--mimi-list-item-px, 12px)`, `var(--mimi-group-item-height, 34px)`, `var(--mimi-code-width, 44px)` y `var(--mimi-code-height, 48px)`.
+- **`--mimi-radius-card` ya no cambia Command ni Tree,** y **`--mimi-radius-group-item` ya no cambia las horas de Time Picker ni los atajos de Date Range:** su radio sale de sus filas. Para otro, `class="rounded-[…]"` en Command y Tree, o `--mimi-command-item-radius` y `--mimi-tree-row-radius` en sus filas.
+- **`--mimi-list-item-height`** cambia solo las listas `md` de Select y Combobox (antes, las tres); para las otras están `--mimi-list-item-height-sm` y `-lg`.
+- **`--mimi-input-px`** mueve también el lado del chevron de Select y Combobox (antes, fijo en 10 px); para uno distinto, `--mimi-input-pe`.
+- **`--mimi-rim-hover` y `--mimi-input-hover`** no se ven mientras la luz está encendida: el borde se queda en su color y solo se ilumina la parte cercana al puntero. Con la luz apagada (`effects: { glow: false }`) se ven como antes.
+- **La luz:** `--mimi-glow-solid` es ahora una banda pegada al borde de los botones sólidos (antes, todo el fondo, y venía transparente). Las variables `--mimi-light-*` se ponen en la pieza, no en `:root` ni en un contenedor.
+
+### Componentes
+
+- **La luz se ve moverse:** es un foco pequeño que ilumina solo el tramo del borde junto al puntero. Antes, el borde entero cambiaba de color.
+- **Los botones sólidos brillan por dentro,** pegado al borde, sin perder contraste: el texto queda siempre en 4,5:1 o más.
+- **Las cajas van en paralelo con lo que llevan dentro:** en Toggle Group, Tabs, Pagination, Input Group, las listas y los menús, la curva de fuera sigue la de dentro.
+- **Las listas siguen el tamaño del campo que las abre:** opciones y buscador de 34, 40 y 46 px, con su letra y su ícono, en Select, Combobox, los menús, Time Picker, los atajos de Date Range, Color Picker y «Registros por página» de Pagination. En la hoja del teléfono, 44 px como mínimo.
+- **Relleno lateral** de campos y opciones por tamaño: 14, 18 y 22 px.
+
+**Arreglado:**
+
+- **El panel toma el tamaño de su campo.** Un Date Range o una Pagination con `size` propio, dentro de un contenedor con otro `mimiSize`, abría el panel con el tamaño del contenedor.
+- **Input:** con la luz encendida, el borde se pintaba dos veces.
+- **Select en alto contraste:** el foco del teclado no se veía.
+- **Con `--mimi-radius: 0`,** los paneles de las listas quedan rectos.
+
+### Documentación
+
+- **Tema:** los dos temas de Mimi, qué los distingue y cómo activar «Simple». El menú «Tema» del sitio muestra solo el nombre.
+- **La política de cambios,** al día: desde la 0.9.0, un cambio incompatible solo entra si es imprescindible.
+
 ## 0.10.0 (24/12/2026): el estilo nuevo de Mimi, e Input Group
 
 **Cambia el aspecto por defecto de todos los componentes. Tu código no cambia:** los selectores, las entradas, las salidas y los atributos `data-*` son los mismos. El aspecto de antes sigue disponible como tema «Simple».

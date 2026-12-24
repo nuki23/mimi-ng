@@ -129,13 +129,13 @@ console.log(`${next.length} archivos`);
 
 **Plan breve:** medir todo en una página interna (`/preview/sizes`); que los grupos saquen su alto del de un campo, con tres variables internas; y una prueba que compare alto, arriba y centro del texto.
 
-| Criterio                                                 | Estado | Evidencia                                                                                                                                                                                                                 |
-| -------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 34 / 44 / 50 px por fuera en las 23 piezas de la fila    | Hecho  | `same-height.spec.ts`: alto y parte de arriba con 0,5 px de margen; el texto, a menos de 1 px del centro                                                                                                                  |
-| Con `size` propio, con el del contenedor y con el global | Hecho  | La misma prueba, en los tres modos y los tres tamaños (9 casos)                                                                                                                                                           |
-| Falla con la 0.10.0                                      | Hecho  | Los 9 fallan con el código anterior                                                                                                                                                                                       |
-| En el teléfono, el alto táctil es igual para todos       | Hecho  | La prueba pasa en Android y en Firefox. En WebKit y iPhone no se corrió aquí (no están instalados): la CI. `md` ya mide 44 px; `sm` conserva 34 px a la vista y crece solo el área que se toca (`mimi-touch`), como antes |
-| «Simple» no cambia                                       | Hecho  | Los altos salen de `--mimi-group-inset` y `--mimi-rim-width`, que ahí no valen: cada pieza usa el suyo. 168 vistas de 9 páginas en `sm`, `md` y `lg` frente a la 0.10.0, 0 distintas                                      |
+| Criterio                                                 | Estado | Evidencia                                                                                                                                                                                                                           |
+| -------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 34 / 44 / 50 px por fuera en las 23 piezas de la fila    | Hecho  | `same-height.spec.ts`: alto y parte de arriba con 0,5 px de margen; el texto, a menos de 1 px del centro (el valor de un `<input>` no se puede medir así: en Input, Number Input, Password, Input Mask e Input Group, solo la caja) |
+| Con `size` propio, con el del contenedor y con el global | Hecho  | La misma prueba, en los tres modos y los tres tamaños (9 casos)                                                                                                                                                                     |
+| Falla con la 0.10.0                                      | Hecho  | Los 9 fallan con el código anterior                                                                                                                                                                                                 |
+| En el teléfono, el alto táctil es igual para todos       | Hecho  | La prueba pasa en Android y en Firefox. En WebKit y iPhone no se corrió aquí (no están instalados): la CI. `md` ya mide 44 px; `sm` conserva 34 px a la vista y crece solo el área que se toca (`mimi-touch`), como antes           |
+| «Simple» no cambia                                       | Hecho  | Los altos salen de `--mimi-group-inset` y `--mimi-rim-width`, que ahí no valen: cada pieza usa el suyo. 168 vistas de 9 páginas en `sm`, `md` y `lg` frente a la 0.10.0, 0 distintas                                                |
 
 **Altos que cambian, en px (antes → ahora).** El resto (Button, Button Group, Input, Input Mask, Password, Number Input, Input Group, Select, Combobox, Textarea, Date Picker, Date Range, Time Picker y Color Picker) ya medía 34 / 44 / 50.
 
@@ -213,3 +213,138 @@ console.log(`${next.length} archivos`);
 | `.claude/agents/revisor.md`                                                            | Corregido: las rupturas las pasa al CHANGELOG la preparación de la versión, y el revisor comprueba que estén aprobadas |
 | `CHANGELOG.md` (la cabecera), `packages/cli/README.md` y la guía Fundamentos (es y en) | Corregido: decían «la API puede cambiar entre versiones menores», la regla de antes                                    |
 | `docs/plan/version-1.0.md`, tabla y las tareas 1.0-12 y 1.0-14, D9                     | Sin cambio: dicen «sin rupturas (D2)», que sigue siendo cierto                                                         |
+
+## T7. Cierre
+
+**Para decidir antes de publicar (lo primero que hay que leer):** la revisión encontró dos cambios que pueden afectar a quien personalizó variables. No hay forma de cumplir el diseño y evitarlos, así que están en el CHANGELOG («Si usas variables del tema») con cómo actualizar. Son los puntos 1 y 2 de «Decisiones para el usuario».
+
+### Criterios
+
+| Criterio                                                | Estado  | Evidencia                                                                                                                                                                            |
+| ------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Spec, CHANGELOG 0.10.1 (24/12/2026) y versión de la CLI | Hecho   | `docs/spec.md`, `CHANGELOG.md`, `packages/cli/package.json`                                                                                                                          |
+| Cómo volver al redondeo anterior                        | Hecho   | En el CHANGELOG: las dos variables de los botones, campos, grupos y opciones, y las de cada caja                                                                                     |
+| Actualización real desde la 0.10.0                      | Hecho   | Abajo, cinco casos                                                                                                                                                                   |
+| Revisión independiente y de accesibilidad               | Hecho   | Abajo; lo aceptado, arreglado con una prueba que fallaba antes                                                                                                                       |
+| «Simple» igual que la 0.10.0                            | Hecho   | Estilos calculados de Select, Dropdown Menu, Time Picker, Color Picker, Tree y Pagination, en `sm` y `lg`: iguales, salvo el radio «infinito» de Pagination (10003 → 10004 px)       |
+| Presupuestos sin subir                                  | Hecho   | Abajo                                                                                                                                                                                |
+| `pnpm build`, `pnpm test`, `pnpm format:check`          | Hecho   | Los tres en 0, sin tuberías: 1127 pruebas de `docs`, 1494 de `ui-core` y 245 de la CLI                                                                                               |
+| Playwright                                              | Parcial | Sobre el código final: los archivos afectados, en Chromium (99), Android (56) y Firefox (17), en verde. La batería entera no se repitió aquí después de los arreglos: la corre la CI |
+
+**La batería entera, antes de los arreglos:** 859 en verde y 10 fallos en Chromium. Los diez salieron mientras corrían a la vez otras pruebas que borran la misma carpeta de resultados. Repetidos solos sobre el código final: los de `mimi-style` y `site-header`, en verde; los de `image-preview` y `motion-vars` (4) quedan para la CI.
+
+### Actualización real (0.10.0 → 0.10.1)
+
+Proyecto nuevo de Angular 22 en `C:\t`, con `@mimi-ng/cli@0.10.0` de npm, 17 componentes (y los que traen), Tailwind 4.3.3 y una pantalla que los usa en los tres tamaños. Se actualizó con el `.tgz` de esta rama (`npm pack`: 227 archivos, sin pruebas, rutas personales ni correos).
+
+| Caso                           | Qué hizo la CLI                                                      | `ng build` | En Chromium (alto y radio de Button, Input y Select)                                      |
+| ------------------------------ | -------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------- |
+| Nada modificado                | Actualizó 29 archivos                                                | Bien       | 34/17, 44/22 y 50/25; Toggle Group igual; Toolbar 34, 44 y 50 (antes, 46, 54 y 62)        |
+| Button modificado              | Se detuvo sin cambiar ningún archivo y mostró las tres salidas       | Bien       | Igual que la 0.10.0                                                                       |
+| Button modificado, `--partial` | Dejó Button y Pagination en la 0.10.0, y lo dijo; actualizó el resto | Bien       | El tema nuevo da la píldora también al Button de antes: 34/17, 44/22 y 50/25              |
+| Tema modificado                | Se detuvo sin cambiar nada                                           | Bien       | Igual que antes                                                                           |
+| Tema modificado, `--partial`   | Actualizó los componentes y no tocó el tema                          | Bien       | Altos y radios de la 0.10.0 con el radio propio (8 px); la caja de Toggle Group, 1 px más |
+
+Sin errores en la consola. La carpeta se borró al terminar.
+
+### Revisión independiente (`revisor`): «con arreglos»
+
+| Hallazgo                                                                                              | Qué se hizo                                                                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--mimi-input-px` y `--mimi-list-item-px` puestas en un contenedor no valían                          | **Arreglado:** la variable del usuario va primero. `user-variables.spec.ts`                                                                                                   |
+| Siete variables quedaron vacías en `:root`                                                            | **Sin arreglo posible sin perder el diseño** (su valor depende del tamaño). CHANGELOG, con el respaldo de cada una                                                            |
+| `--mimi-radius-card` ya no cambia Command ni Tree; `--mimi-radius-group-item`, ni las horas ni atajos | **Sin arreglo posible** (una caja paralela a sus filas no puede salir de otra variable). CHANGELOG                                                                            |
+| Con `--mimi-radius: 0`, los paneles no quedaban rectos (7 y 11 px)                                    | **Arreglado.** La caja de Toggle Group, Tabs y Pagination queda en 5 px (4 en la 0.10.0)                                                                                      |
+| El color de borde del usuario en un Input desaparecía con el puntero encima                           | **Arreglado:** sin `!important`                                                                                                                                               |
+| Con un alto propio de 32 px, los botones de Number Input y Password se salían 1 px                    | **Arreglado:** `max-h-full`                                                                                                                                                   |
+| Un Select dentro de un Dialog abierto desde un `mimiSize="sm"` abría la lista en `sm`                 | **Arreglado:** `size-inherit.spec.ts`                                                                                                                                         |
+| Toolbar `sm` con el dedo: el área de un botón tapaba 5 px del anterior                                | **Arreglado:** más hueco con el dedo (11 px en `sm`). `touch-targets.spec.ts`                                                                                                 |
+| El CHANGELOG decía que no cambia ningún valor y que la receta devuelve todo                           | **Corregido**                                                                                                                                                                 |
+| Pruebas más débiles de lo que decía este informe                                                      | Time Picker, en `symmetry.spec.ts`; texto de T3b, corregido. **Siguen sin medir:** los íconos de las listas y el formato y el valor de Color Picker (se ven en `t7-listas-*`) |
+
+### Accesibilidad (`accesibilidad`)
+
+Arreglado, con prueba: «Próximamente» se recortaba con el texto al 200 % (WCAG 1.4.4); Input OTP `sm` medía 34 px para el dedo (ahora 44); el foco del teclado de Select no se veía en alto contraste (WCAG 2.4.7; ya pasaba en la 0.10.0). Sin prueba propia: el texto del tamaño enfocado del menú «Tema», de 4,13:1 a más de 4,5:1 en «Simple» claro.
+
+**De antes de esta rama, sin tocar (para una tarea propia):**
+
+- **Color Picker en alto contraste:** desaparecen el área, el tono y las muestras (WCAG 1.4.1 y 1.4.11). Lo más serio de esta lista.
+- **Alto contraste:** lo elegido de un Date Range y el tamaño elegido del menú «Tema» solo se distinguen por la negrita.
+- **Contraste del borde del día elegido:** 2,96:1 en claro y 2,87:1 en oscuro (el texto, 5,4:1 o más).
+- **La página al 200 % y 1280 px:** 128 px de desplazamiento lateral.
+- **Pagination `sm` con el dedo:** el campo de la página mide 24 px de alto.
+
+### Bundle
+
+|                    | 0.10.0    | 0.10.1        |
+| ------------------ | --------- | ------------- |
+| JS inicial (crudo) | 307,77 kB | 307,67 kB     |
+| JS inicial (gzip)  | 99,50 kB  | 99,25 kB      |
+| CSS global (crudo) | 179,29 kB | **158,45 kB** |
+| CSS global (gzip)  | 25,95 kB  | **24,70 kB**  |
+
+### Edición idéntica en 11 archivos, con script
+
+`var(--mimi-input-px-s,var(--mimi-input-px,0.75rem))` pasó a `var(--mimi-input-px,var(--mimi-input-px-s,0.75rem))`, una vez en cada uno. `git diff --stat` tras el script: 11 archivos, 11 líneas nuevas y 11 quitadas. Prettier no cambió ninguno (16 archivos, 24 y 21, antes y después, ya con las demás ediciones de la tarea). Archivos: los de la lista del script, copiado tal cual:
+
+```js
+// La variable pública del usuario, antes que la de la escala del tamaño (una vez en cada archivo).
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const ROOT = 'C:/Dev/mimi-ng/packages/ui-core/src/lib/components/';
+const FILES = [
+  'color-picker/color-picker.ts',
+  'combobox/combobox.ts',
+  'date-picker/date-picker.ts',
+  'input/input.spec.ts',
+  'input/input.variants.ts',
+  'input-group/input-group.ts',
+  'input-mask/input-mask.ts',
+  'password/password.ts',
+  'select/select.ts',
+  'textarea/textarea.variants.ts',
+  'time-picker/time-picker.ts',
+];
+const FROM = 'var(--mimi-input-px-s,var(--mimi-input-px,0.75rem))';
+const TO = 'var(--mimi-input-px,var(--mimi-input-px-s,0.75rem))';
+
+const sources = FILES.map((file) => [file, readFileSync(ROOT + file, 'utf8')]);
+for (const [file, text] of sources) {
+  const found = text.split(FROM).length - 1;
+  if (found !== 1)
+    throw new Error(`${file}: ${found} apariciones, se esperaba 1. No se escribe nada.`);
+}
+for (const [file, text] of sources) writeFileSync(ROOT + file, text.replace(FROM, TO));
+console.log(`${FILES.length} archivos`);
+```
+
+### Capturas (`C:\t\capturas\2026-12-24\ajustes\`)
+
+- `t7-altos-<tema>-<modo>.png`: todos los controles en fila (Button, Toggle Group, Tabs…), en los tres tamaños.
+- `t7-listas-<tema>-<modo>.png`: Select y las demás listas abiertas, en los tres tamaños.
+- `t7-menu-temas.png`: el menú «Tema». `t2-boton-*.png`: la luz de los botones.
+
+### NO COMPROBADO
+
+- Safari y iPhone: solo en la CI.
+- Lector de pantalla, teléfono y alto contraste de Windows reales (manual, usuario).
+- La actualización con pnpm o yarn.
+
+### Decisiones para el usuario
+
+1. **Siete variables vacías en «Mimi»** (`--mimi-radius-panel`, `--mimi-input-px`…): rompe solo a quien las **lee** en su CSS sin respaldo. Hecho: declarado en el CHANGELOG. ¿Vale así, o prefieres que la versión sea la 0.11.0?
+2. **`--mimi-radius-card` ya no mueve Command ni Tree, y `--mimi-radius-group-item` ya no mueve las horas ni los atajos.** Mismo caso.
+3. **Relleno de las opciones:** 14 / 18 / 22 px, como el encargo; la vista dibuja 12 / 16 / 20.
+4. **Input OTP:** casillas de 34 / 44 / 50 px con radio al 36 %, porque con la mitad del alto serían círculos.
+5. **Toolbar:** piezas de 24 / 34 / 40 px para que la barra mida 34 / 44 / 50.
+6. **Panel de Date Range:** 26 px, no paralelo a sus atajos.
+7. **«Crea el tuyo · Próximamente»** sigue en el menú «Tema»; la vista no lo dibuja.
+8. **Propuestas sin hacer:** Chip en píldora, Tooltip con 12 px y Kbd con 7 px.
+
+### Archivos
+
+`CHANGELOG.md`, `docs/spec.md`, `docs/plan.md`, `docs/plan/version-1.0.md`, `docs/auto/` (este informe, `noche-2026-12-24.md` y `decisiones-por-defecto.md`), `packages/cli/package.json`; en `packages/ui-core/src/lib`: `theme/theme-base.css`, `utils/field-styles.ts`, `utils/size.ts`, `utils/size-inherit.spec.ts` y los componentes Color Picker, Combobox, Date Picker, Input, Input Group, Input Mask, Input OTP, Menu, Number Input, Option List, Password, Select, Textarea, Time Picker y Toolbar; en `apps/docs`: `layout/site-header-menus.ts` y, en `e2e/`, `user-variables` (nuevo), `forced-colors`, `mimi-style`, `site-header`, `symmetry` y `touch-targets`.
+
+### Para publicar (lo hace el usuario)
+
+Fusionar esta rama y seguir `docs/proceso/release.md` con la versión `0.10.1`. Si se publica otro día, corregir la fecha del CHANGELOG.

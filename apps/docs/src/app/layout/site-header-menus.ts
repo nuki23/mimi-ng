@@ -76,7 +76,7 @@ const SWATCH =
       align="end"
       [aria-label]="t.theme"
       [sheetTitle]="t.theme"
-      class="w-[250px] p-1.5 sm:[--mimi-list-h:2.5rem]!"
+      class="w-[15.625rem] max-w-[calc(100vw_-_1rem)] p-1.5 sm:[--mimi-list-h:2.5rem]!"
     >
       <!-- Un solo disparador: con texto desde lg; en el teléfono, el punto en un botón de 44 px. -->
       <button
@@ -228,7 +228,7 @@ export class SiteHeaderMenus {
     'border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-soft-bg,var(--mimi-muted))]',
   ].join(' ');
   protected readonly sizeItem = [
-    'h-7 flex-1 justify-center px-0 text-[0.8125rem] font-medium text-muted-foreground hover:text-foreground rounded-[var(--mimi-group-piece-radius,var(--mimi-radius))]',
+    'h-7 flex-1 justify-center px-0 text-[0.8125rem] font-medium text-muted-foreground hover:text-foreground focus-visible:text-foreground rounded-[var(--mimi-group-piece-radius,var(--mimi-radius))]',
     '[--mimi-pill-bg:var(--mimi-group-hover,color-mix(in_oklab,var(--mimi-foreground)_6%,transparent))] [&>[data-slot=menu-mark]]:hidden [&>span]:flex-none',
     'aria-checked:font-semibold aria-checked:text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] aria-checked:bg-[color:var(--mimi-selected-bg,var(--mimi-background))] aria-checked:[--mimi-pill-bg:var(--mimi-selected-bg,var(--mimi-background))]',
     'aria-checked:shadow-[shadow:var(--mimi-selected-shadow,0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1))]',

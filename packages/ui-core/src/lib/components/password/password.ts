@@ -57,7 +57,7 @@ export function mimiPasswordLevel(
 
 const BOX_CLASSES = cn(
   'relative flex w-full min-w-0 items-center gap-1.5 font-sans text-foreground mimi-transition',
-  'h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))] ps-[var(--mimi-input-px-s,var(--mimi-input-px,0.75rem))] pe-1',
+  'h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))] rounded-[var(--mimi-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))] ps-[var(--mimi-input-px,var(--mimi-input-px-s,0.75rem))] pe-1',
   // Borde, hover, foco, error y deshabilitado: los de Input, con sus tokens (utils/control-styles).
   fieldBoxStyles,
   // El input del usuario (mimiInput) va sin su caja: la caja es esta. Sin el ojo de Edge.
@@ -71,7 +71,8 @@ const BOX_CLASSES = cn(
 const TOGGLE_CLASSES = cn(
   'relative mimi-touch inline-flex shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 mimi-transition',
   fieldButtonHoverStyles,
-  'size-[var(--mimi-password-toggle-size,var(--mimi-group-piece-h,32px))] rounded-[var(--mimi-password-toggle-radius,var(--mimi-field-piece-radius,var(--mimi-radius-sm)))]',
+  // `max-h-full`: con un alto propio más pequeño, el ojo no se sale de la caja.
+  'max-h-full size-[var(--mimi-password-toggle-size,var(--mimi-group-piece-h,32px))] rounded-[var(--mimi-password-toggle-radius,var(--mimi-field-piece-radius,var(--mimi-radius-sm)))]',
   '[&_svg]:size-4 [&_svg]:shrink-0',
   // Al hacer clic se hunde la caja entera (field-styles, profundidad B), no el ojo aparte.
   'enabled:hover:bg-[color:var(--mimi-password-toggle-hover,var(--mimi-accent))] enabled:hover:text-foreground',

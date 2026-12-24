@@ -29,7 +29,7 @@ test('Button e Input quedan alineados al píxel: 34, 44 y 50', async ({ page }) 
 const radius = async (locator: Locator) =>
   parseFloat(await locator.evaluate((el) => getComputedStyle(el).borderTopLeftRadius));
 
-/** Alto y radio de los campos en cada tamaño; el radio es el alto × 0,38. */
+/** Alto y radio de los campos en cada tamaño; el radio es la mitad del alto. */
 const FIELD_SIZES = [
   ['sm', 34, 17],
   ['md', 44, 22],

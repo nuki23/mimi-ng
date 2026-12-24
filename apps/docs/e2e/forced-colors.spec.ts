@@ -21,6 +21,15 @@ const marked = (target: Locator) =>
     );
   });
 
+test('Select: el foco del teclado se ve', async ({ page }) => {
+  await openDoc(page, '/docs/components/select');
+  const box = page.locator('[data-slot="example"] mimi-select [class*="group/select"]').first();
+  await page.keyboard.press('Tab');
+  await box.locator('[role="combobox"]').focus();
+  await expect(box).toHaveAttribute('data-focus-visible', '');
+  expect(await box.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
+});
+
 test('Radio Group: el punto de la opción elegida se ve', async ({ page }) => {
   await openDoc(page, '/docs/components/radio-group');
   const radio = page.locator('[data-slot="example"] [role="radio"]').first();

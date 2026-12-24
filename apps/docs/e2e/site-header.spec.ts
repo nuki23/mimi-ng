@@ -138,6 +138,17 @@ test('menú Tema: filas de 40 px (44 en la hoja) y el tamaño con las esquinas p
   expect(box.radius - piece.radius).toBeCloseTo(5, 1);
 });
 
+test('menú Tema con el texto al 200 %: «Próximamente» no se recorta', async ({ page }) => {
+  await open(page, '/docs/components/button');
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  await page.getByRole('button', { name: 'Tema: Mimi' }).click();
+  const item = page.getByRole('menu').getByRole('menuitem', { name: /Crea el tuyo/ });
+  await expect(item).toBeVisible();
+  const [row, badge] = [await item.boundingBox(), await item.locator('[mimiBadge]').boundingBox()];
+  expect(badge!.width).toBeGreaterThan(20);
+  expect(badge!.x + badge!.width).toBeLessThanOrEqual(row!.x + row!.width);
+});
+
 test('menú Tema: una sola píldora, gris al pasar y violeta en lo elegido, que vuelve al salir', async ({
   page,
 }, info) => {
