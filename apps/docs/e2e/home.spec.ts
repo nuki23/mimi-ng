@@ -276,24 +276,37 @@ test.describe('portada con los valores del sitio', () => {
   ]) {
     test(`las cinco vistas llenan el mismo marco (${size})`, async ({ page }) => {
       await page.addInitScript((s) => localStorage.setItem('mimi-docs-size', s), size);
+      await openDoc(page, '/');
       for (const width of [360, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 1250 });
-        await openDoc(page, '/');
-        const demo = page.locator('app-home-demo');
-        const tabs = demo.locator('[role="tablist"]').first().getByRole('tab');
-        const panel = demo.locator('[role="tabpanel"]:visible').first();
-        const total = Math.round((await demo.boundingBox())!.height);
-        for (let i = 0; i < 5; i++) {
-          await tabs.nth(i).click();
-          await expect
-            .poll(async () => Math.round((await panel.boundingBox())!.height), {
-              message: `vista ${i} a ${width} px`,
-            })
-            .toBe(width < 768 ? phone : wide);
-          expect(Math.round((await demo.boundingBox())!.height), `la app a ${width} px`).toBe(
-            total,
-          );
-        }
+        // Los clics, dentro de la página: son veinte, y así tarda menos.
+        const { names, frames, totals } = await page
+          .locator('app-home-demo')
+          .evaluate(async (demo) => {
+            const heights = {
+              names: [] as string[],
+              frames: [] as number[],
+              totals: [] as number[],
+            };
+            const tabs = demo
+              .querySelector('[role="tablist"]')!
+              .querySelectorAll<HTMLElement>(':scope > [role="tab"]');
+            for (const tab of tabs) {
+              tab.click();
+              for (let i = 0; i < 4; i++) await new Promise((r) => requestAnimationFrame(r));
+              const panel = Array.from(
+                demo.querySelectorAll<HTMLElement>('[role="tabpanel"]'),
+              ).find((p) => p.offsetHeight > 0)!;
+              heights.names.push(panel.querySelector('[class*="flex-1"]')!.localName);
+              heights.frames.push(Math.round(panel.getBoundingClientRect().height));
+              heights.totals.push(Math.round(demo.getBoundingClientRect().height));
+            }
+            return heights;
+          });
+        const frame = width < 768 ? phone : wide;
+        expect(new Set(names).size, 'las cinco vistas se ven').toBe(5);
+        expect(frames, `el marco a ${width} px`).toEqual(Array(5).fill(frame));
+        expect(new Set(totals).size, `la app a ${width} px`).toBe(1);
       }
     });
   }

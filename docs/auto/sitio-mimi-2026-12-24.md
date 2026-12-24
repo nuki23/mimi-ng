@@ -204,7 +204,7 @@ Sin prueba propia:
 
 - `pnpm format:check`, `pnpm build` y `pnpm test`: en 0 (1148, 1494 y 245 pruebas).
 - Playwright sobre la compilación final, en Chrome y Android: la portada, las páginas, la cabecera, el teléfono, la navegación y el tamaño de los botones, 337 pasan y 109 se saltan por ser del otro tamaño de pantalla. axe en claro y en oscuro, el sitio en inglés, el alto contraste y todas las páginas: 1020 pasan y 198 se saltan.
-- Safari, iPhone y Firefox: los prueba la CI, después del push.
+- **La CI del primer push (51661571493):** formato, compilación, pruebas y Playwright en Safari, iPhone, Firefox y Android, en verde. Chrome no terminó: llegó al tope de 20 minutos con 844 pruebas en verde y ninguna en rojo. Las mismas pruebas tardaron un 25 % más que en la CI de los ajustes 0.10.1 (16 min 51 s), mientras que las de Android tardaron igual; parece una máquina más lenta. Se aligeró una prueba nueva y va en un segundo push.
 
 **Bundle.** JS inicial 308,07 kB (99,41 kB gzip) y CSS global 167,90 kB (25,94 kB gzip): 1 kB más de CSS que en la tarea 5. **En toda la rama:** JS +0,4 kB (+0,17 gzip) y CSS +9,2 kB (+1,2 gzip). No se subió ningún presupuesto.
 
@@ -231,6 +231,7 @@ Está en cada tarea, con su motivo. Lo que más se nota:
 4. **Lista de componentes:** 5 columnas y menú lateral. ¿Vale así, o la dejo en 4 como el diseño?
 5. **Página de un Block:** no lleva «Cuándo usarlo», porque la vista no lo dibuja. ¿Lo agrego?
 6. **Pestañas estrechas a 360 px y anillo de las opciones deshabilitadas:** son de los componentes. ¿Los sumo a la siguiente tanda de `ui-core`?
+7. **Tope de la CI en Chrome:** 20 minutos, y la batería ya tarda unos 17 en una máquina normal. Conviene subirlo a 30 o repartir Chrome en dos (`.github/workflows/ci.yml`, línea 104). Los workflows los cambias tú.
 
 ## Pendiente del usuario (NO COMPROBADO)
 
