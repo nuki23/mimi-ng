@@ -21,6 +21,7 @@ import type { MimiButtonTone, MimiButtonVariant } from '@/components/ui/button';
       </div>
     </div>
   `,
+  host: { class: 'block w-full min-w-0' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonMatrixExample {

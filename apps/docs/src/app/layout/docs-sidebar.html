@@ -29,9 +29,10 @@
                 >
                   {{ all[item.path] ?? item.title }}
                   @if (item.hint && item.hint !== item.title) {
-                    <span class="font-mono text-[0.6875rem] text-muted-foreground">{{
-                      item.hint
-                    }}</span>
+                    <span
+                      class="font-mono text-[0.6875rem] text-muted-foreground in-[a:is(:hover,:focus-visible)]:text-current"
+                      >{{ item.hint }}</span
+                    >
                   }
                 </a>
               }

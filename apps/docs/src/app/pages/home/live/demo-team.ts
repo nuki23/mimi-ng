@@ -11,6 +11,7 @@ import { MimiInput } from '@/components/ui/input';
 import { injectMimiToast } from '@/components/ui/toast';
 import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
 import { HomeIcon } from '../home-icon';
+import { plain } from './demo-panel';
 import { type MemberState, injectDemoText } from './demo-text';
 
 const PAGE_SIZE = 8;
@@ -90,14 +91,26 @@ export class DemoTeam {
   protected readonly page = signal(1);
   protected readonly selected = signal<unknown[]>(this.people.slice(0, 2).map(this.email));
 
+  /** Lo que se anuncia al buscar o filtrar: cuántas personas quedan. */
+  protected readonly news = signal('');
+
   protected search(query: string): void {
     this.query.set(query);
-    this.page.set(1);
+    this.changed();
   }
 
   protected filter(role: string | null): void {
     this.filters.set(role ? { role: [role] } : {});
+    this.changed();
+  }
+
+  private changed(): void {
     this.page.set(1);
+    const [role, query] = [this.role(), plain(this.query().trim())];
+    const n = this.people.filter(
+      (person) => (!role || person.role === role) && plain(person.name).includes(query),
+    ).length;
+    this.news.set(`${n} ${this.t.found[n === 1 ? 0 : 1]}`);
   }
 
   protected tone(person: Person): MimiBadgeTone {

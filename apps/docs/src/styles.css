@@ -47,6 +47,12 @@
 @source not './app/page-v2/{example-card,playground}.ts';
 @source not '../../../packages/ui-core/src/lib/components/{accordion,button-group,calendar,chip,color-picker,combobox,command,context-menu,data-table,date-picker,date-range,empty,file-upload,image-preview,input-group,input-mask,input-otp,loading,number-input,pagination,password,progress,radio-group,rating,scroll-area,separator,sidebar,skeleton,slider,sortable-list,stepper,table,tags-input,textarea,time-picker,timeline,toolbar,tooltip,tree}';
 
+/* El alto de la cabecera fija y un poco más: lo que recibe el foco (Mayús+Tab) o es el destino de
+   un enlace no queda detrás de ella (WCAG 2.4.11). */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
 /* Shiki en modo dual: los colores del código vienen de los temas github-light / github-dark
    (variables --shiki-*); el fondo es bg-muted. Cambiar a .dark no vuelve a resaltar. */
 .shiki-code span[style] {

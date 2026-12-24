@@ -37,7 +37,7 @@ import type { GuidePage } from './guide-page.types';
         <app-guide-blocks [blocks]="p.intro!" />
       }
       @for (section of p.sections; track section.id) {
-        <section class="flex scroll-mt-18 flex-col gap-3.5" [attr.aria-labelledby]="section.id">
+        <section class="flex flex-col gap-3.5" [attr.aria-labelledby]="section.id">
           <h2
             [id]="section.id"
             [attr.data-toc]="section.title"

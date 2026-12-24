@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { MimiBadge } from '@/components/ui/badge';
 import { MimiButton } from '@/components/ui/button';
 import { MimiCalendar, type MimiDate } from '@/components/ui/calendar';
@@ -59,8 +69,18 @@ const COLORS = ['bg-primary', 'bg-warning', 'bg-success', 'bg-info'] as const;
         <mimi-calendar [(value)]="date" [locale]="locale" [weekStart]="weekStart" />
       </div>
       <div mimiCard class="min-w-0 p-0 shadow-none">
-        <p class="flex items-center justify-between gap-2 border-b px-4 py-3.5">
-          <span class="text-[13px] font-semibold first-letter:uppercase">{{ heading() }}</span>
+        <!-- Se anuncia al cambiar de día o de reuniones; recibe el foco al mover una. -->
+        <p
+          role="status"
+          data-slot="news"
+          class="flex items-center justify-between gap-2 border-b px-4 py-3.5"
+        >
+          <span
+            #day
+            tabindex="-1"
+            class="rounded-sm text-[13px] font-semibold outline-none first-letter:uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >{{ heading() }}</span
+          >
           <span mimiBadge variant="soft"
             >{{ events().length }} {{ events().length === 1 ? t.count[0] : t.count[1] }}</span
           >
@@ -133,6 +153,8 @@ export class DemoCalendar {
   protected readonly locale = this.text.locale;
   protected readonly weekStart = this.text.weekStart;
   protected readonly toast = injectMimiToast();
+  private readonly injector = inject(Injector);
+  private readonly day = viewChild.required<ElementRef<HTMLElement>>('day');
 
   protected readonly date = signal<MimiDate | null>(TODAY);
   protected readonly team = signal<string | null>('');
@@ -191,5 +213,7 @@ export class DemoCalendar {
     const date = next.toISOString().slice(0, 10) as MimiDate;
     this.all.update((all) => all.map((item) => (item.id === event.id ? { ...item, date } : item)));
     this.toast.success(this.t.moved);
+    // El botón que abrió los detalles se fue con la reunión: sin esto, el foco se pierde.
+    afterNextRender(() => this.day().nativeElement.focus(), { injector: this.injector });
   }
 }

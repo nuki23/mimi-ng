@@ -268,15 +268,48 @@ test.describe('portada con los valores del sitio', () => {
     for (const card of await light('app-demo-panel [mimiCard]')) expect(card).not.toContain('0');
   });
 
-  test('las cinco vistas llenan el mismo marco de 660 px', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 1250 });
+  // El marco de cada tamaño del sitio: en el teléfono y desde 768 px (`home-page.html`).
+  for (const { size, phone, wide } of [
+    { size: 'sm', phone: 990, wide: 660 },
+    { size: 'md', phone: 1060, wide: 680 },
+    { size: 'lg', phone: 1130, wide: 720 },
+  ]) {
+    test(`las cinco vistas llenan el mismo marco (${size})`, async ({ page }) => {
+      await page.addInitScript((s) => localStorage.setItem('mimi-docs-size', s), size);
+      for (const width of [360, 390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 1250 });
+        await openDoc(page, '/');
+        const demo = page.locator('app-home-demo');
+        const tabs = demo.locator('[role="tablist"]').first().getByRole('tab');
+        const panel = demo.locator('[role="tabpanel"]:visible').first();
+        const total = Math.round((await demo.boundingBox())!.height);
+        for (let i = 0; i < 5; i++) {
+          await tabs.nth(i).click();
+          await expect
+            .poll(async () => Math.round((await panel.boundingBox())!.height), {
+              message: `vista ${i} a ${width} px`,
+            })
+            .toBe(width < 768 ? phone : wide);
+          expect(Math.round((await demo.boundingBox())!.height), `la app a ${width} px`).toBe(
+            total,
+          );
+        }
+      }
+    });
+  }
+
+  test('Equipo: marcar una fila se anuncia una sola vez', async ({ page }) => {
     await openDoc(page, '/');
-    const tabs = page.locator('app-home-demo [role="tablist"]').first().getByRole('tab');
-    const panel = page.locator('app-home-demo [role="tabpanel"]:visible').first();
-    for (let i = 0; i < 5; i++) {
-      await tabs.nth(i).click();
-      await expect.poll(async () => Math.round((await panel.boundingBox())!.height)).toBe(660);
-    }
+    const demo = page.locator('app-home-demo');
+    await demo.locator('[role="tablist"]').first().getByRole('tab').nth(3).click();
+    await demo
+      .locator('app-demo-team tbody [role="checkbox"][aria-checked="false"]')
+      .first()
+      .click();
+    const live = demo
+      .locator('app-demo-team :is([aria-live="polite"], [role="status"])')
+      .filter({ hasText: '3 seleccionadas' });
+    await expect(live).toHaveCount(1);
   });
 
   test('el hueco de la demo mide lo mismo que la demo: nada salta al llegar', async ({ page }) => {
@@ -305,7 +338,7 @@ test.describe('portada con los valores del sitio', () => {
         return { min: Math.min(...heights), max: Math.max(...heights) };
       });
       expect(min, `a ${width} px`).toBeGreaterThan(500);
-      expect(max - min, `a ${width} px`).toBeLessThanOrEqual(24);
+      expect(max - min, `a ${width} px`).toBeLessThanOrEqual(1);
       await page.unroute('**/components.css*');
     }
   });

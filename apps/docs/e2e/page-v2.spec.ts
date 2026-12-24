@@ -125,6 +125,104 @@ test('menú lateral: una píldora sigue al puntero y al teclado y vuelve a la p�
   await expect(link('Introducción')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
+test('menú lateral: el enlace con el foco del teclado se lee (4,5:1) y su anillo se ve (3:1)', async ({
+  page,
+}, info) => {
+  test.skip(/android|iphone/i.test(info.project.name), 'el menú lateral es de pantallas anchas');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/installation');
+  const nav = page.locator('aside app-docs-sidebar nav');
+  await nav.getByRole('link', { name: 'Instalación', exact: true }).focus();
+  for (const [key, name] of [
+    ['Tab', 'Tema'],
+    ['Shift+Tab', 'Instalación'],
+  ]) {
+    await page.keyboard.press(key);
+    const link = nav.getByRole('link', { name, exact: true });
+    await expect(link).toBeFocused();
+    // Cuando la píldora llega, y con el fondo de la página debajo.
+    await page.waitForTimeout(600);
+    const { text, ring } = await link.evaluate((el) => {
+      const context = document.createElement('canvas').getContext('2d')!;
+      const paint = (...colors: string[]) => {
+        context.clearRect(0, 0, 1, 1);
+        for (const color of colors) {
+          context.fillStyle = color;
+          context.fillRect(0, 0, 1, 1);
+        }
+        const [r, g, b] = Array.from(context.getImageData(0, 0, 1, 1).data, (v) => {
+          const c = v / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const pill = el.closest('nav')!.querySelector('[data-slot="nav-pill"]')!;
+      const under = [
+        getComputedStyle(document.body).backgroundColor,
+        getComputedStyle(pill).backgroundColor,
+      ];
+      const back = paint(...under);
+      const ratio = (color: string) => {
+        const front = paint(...under, color);
+        return (Math.max(front, back) + 0.05) / (Math.min(front, back) + 0.05);
+      };
+      const style = getComputedStyle(el);
+      return { text: ratio(style.color), ring: ratio(style.outlineColor) };
+    });
+    expect(text, name).toBeGreaterThanOrEqual(4.5);
+    expect(ring, name).toBeGreaterThanOrEqual(3);
+  }
+});
+
+test('retroceder con Mayús+Tab no deja el foco detrás de la cabecera', async ({ page }) => {
+  await openDoc(page, '/docs/components/button');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.locator('main a').last().focus();
+  const hidden: string[] = [];
+  for (let i = 0; i < 70; i++) {
+    await page.keyboard.press('Shift+Tab');
+    const covered = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement;
+      const header = document.querySelector('app-site-header header')!;
+      if (el === document.body || header.contains(el) || !el.closest('main')) return null;
+      const box = el.getBoundingClientRect();
+      return box.height > 0 && box.bottom <= header.getBoundingClientRect().bottom
+        ? (el.textContent ?? '').trim() || el.outerHTML.slice(0, 80)
+        : null;
+    });
+    if (covered) hidden.push(covered);
+  }
+  expect(hidden).toEqual([]);
+});
+
+test('Button: la matriz de variantes se desplaza en un teléfono estrecho', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await openDoc(page, '/docs/components/button');
+  const matrix = page.locator('app-button-matrix-example');
+  await page.getByText('Ver la matriz variante × tono').first().click();
+  await expect(matrix).toBeVisible();
+  const { host, box, scrolls } = await matrix.evaluate((el) => {
+    const area = el.querySelector('.overflow-x-auto')!;
+    return {
+      host: el.getBoundingClientRect().right,
+      box: el.closest('[data-slot="example-preview"]')!.getBoundingClientRect().right,
+      scrolls: area.scrollWidth > area.clientWidth,
+    };
+  });
+  expect(host).toBeLessThanOrEqual(box);
+  expect(scrolls).toBe(true);
+});
+
+test('Block: la vista «Móvil» cabe en un teléfono estrecho', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await openDoc(page, '/docs/blocks/login-01');
+  await page.getByRole('radio', { name: /375/ }).click();
+  const frame = (await page.locator('app-block-frame iframe').boundingBox())!;
+  const card = (await page.locator('app-block-frame').boundingBox())!;
+  expect(frame.x + frame.width).toBeLessThanOrEqual(card.x + card.width);
+});
+
 test('código plegado: el desvanecido del diseño y «Ver código» no tapa líneas legibles', async ({
   page,
 }) => {

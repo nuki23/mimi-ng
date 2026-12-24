@@ -36,10 +36,7 @@ import { pageInfo } from './page-code';
   ],
   template: `
     @let b = block();
-    <article
-      class="flex flex-col gap-5 [&>h2]:mt-11 [&>h2]:scroll-mt-18 [&>h3]:scroll-mt-18"
-      data-slot="block-doc"
-    >
+    <article class="flex flex-col gap-5 [&>h2]:mt-11" data-slot="block-doc">
       <app-page-head
         [title]="title()"
         [id]="b.name"

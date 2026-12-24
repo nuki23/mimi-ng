@@ -66,12 +66,12 @@ export const MOBILE_WIDTH = 375;
     </div>
     <div class="bg-muted sm:p-4" [attr.data-width]="width()">
       <div
-        class="mx-auto overflow-hidden sm:rounded-[var(--mimi-radius)] sm:border"
+        class="mx-auto max-w-full overflow-hidden sm:rounded-[var(--mimi-radius)] sm:border"
         [class.w-fit]="width() === 'mobile'"
       >
         <iframe
           #frame
-          class="mx-auto block h-[760px] border-0 bg-background"
+          class="mx-auto block h-[760px] max-w-full border-0 bg-background"
           [class.w-full]="width() !== 'mobile'"
           [style.width.px]="width() === 'mobile' ? mobileWidth : null"
           [src]="src()"

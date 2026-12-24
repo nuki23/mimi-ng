@@ -44,7 +44,9 @@
       }
     </mimi-toggle-group>
   </div>
-  <span class="ms-auto text-xs text-muted-foreground" aria-live="polite">
+  <span role="status" data-slot="news" class="sr-only">{{ news() }}</span>
+  <!-- Sin `aria-live`: Data Table ya anuncia la selección. -->
+  <span class="ms-auto text-xs text-muted-foreground">
     {{ selected().length }} {{ selected().length === 1 ? t.selected[0] : t.selected[1] }}
   </span>
 </div>

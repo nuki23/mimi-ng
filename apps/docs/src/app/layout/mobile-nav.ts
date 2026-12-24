@@ -10,7 +10,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 import { MimiSheetImports } from '@/components/ui/sheet';
-import { SitePresetService } from '../core/site-preset.service';
 import { LANGUAGES, SITE_LOCALE, type SiteLocale } from '../i18n/locale';
 import { SiteLocaleService } from '../i18n/site-locale.service';
 import { SITE } from '../site';
@@ -44,7 +43,6 @@ export class MobileNav {
   protected readonly site = SITE;
   protected readonly t = injectShellText();
   protected readonly linkClass = `flex min-h-11 items-center px-3 text-[0.9375rem] font-medium ${navLinkStyles}`;
-  protected readonly preset = inject(SitePresetService).preset;
   protected readonly locale = inject(SITE_LOCALE);
   /** Cada idioma con su nombre en ese idioma. */
   protected readonly languages = LANGUAGES;

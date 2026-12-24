@@ -20,6 +20,7 @@ Punto de partida del bundle: JS inicial 307,67 kB (99,24 kB gzip) y CSS global 1
 - Los botones «ES» y «Tema» se pegaban al terminar de cargar los menús; ahora guardan la misma separación que mientras cargan (con prueba).
 - Pie: ya coincidía con `Main.dc.html`; no se tocó.
 - Playwright (`site-header`, `header-styles`, Chrome): 19 pasan y 5 se saltan por ser de teléfono.
+- `pnpm format:check`, `pnpm build` y `pnpm test`: en 0 antes del commit.
 
 **Bundle.** JS inicial 307,97 kB (99,22 kB gzip); CSS global 163,49 kB (25,27 kB gzip). El CSS sube 4,8 kB (0,5 kB gzip) por las clases del buscador y de los botones.
 
@@ -38,7 +39,7 @@ Punto de partida del bundle: JS inicial 307,67 kB (99,24 kB gzip) y CSS global 1
 
 **Criterios**
 
-- Marco de 660 px: las cinco vistas miden 660 px a 1440 px de ancho (prueba nueva en `home.spec.ts`). En el teléfono (390 px) miden 960 px, y Panel 964. Sin desborde horizontal.
+- Marco de 660 px: las cinco vistas miden 660 px a 1440 px de ancho (prueba nueva en `home.spec.ts`). En el teléfono (390 px) miden 960 px, y Panel 964. Sin desborde horizontal. (La revisión final encontró saltos a 360 px y con otros tamaños del sitio: ver la sección 7.)
 - Nada salta al llegar la app: el hueco mide como ella (prueba que ya existía, con el alto nuevo).
 - Tablero: se arrastra con el puntero y con el teclado, y cambian las cuentas de las columnas y el resumen, en `/` y en `/en` (dos pruebas nuevas de Playwright y una unitaria). Al usarlo, la app deja de cambiar de vista sola. Las tarjetas que oculta «Solo urgentes» no se pierden al mover otra.
 - Tabla de Equipo: Data Table con marco, selección y paginación flotante; ahora son 12 personas, 8 por página.
@@ -46,6 +47,7 @@ Punto de partida del bundle: JS inicial 307,67 kB (99,24 kB gzip) y CSS global 1
 - Las tarjetas de las secciones no llevan la luz; las de la app de ejemplo, sí (prueba nueva).
 - axe, en claro y en oscuro, con las cinco vistas, a 390 y a 1280 px: sin violaciones. Encontró el número de la pestaña elegida por debajo de 4,5:1, ya corregido.
 - Playwright (`home`, Chrome): 23 pasan.
+- `pnpm format:check`, `pnpm build` y `pnpm test`: en 0 antes del commit (1128, 1494 y 245 pruebas).
 
 **Bundle.** JS inicial 307,97 kB (99,23 kB gzip); CSS global 163,60 kB (25,28 kB gzip). Sin cambio apreciable: la app de ejemplo se carga aparte.
 
@@ -124,7 +126,7 @@ Punto de partida del bundle: JS inicial 307,67 kB (99,24 kB gzip) y CSS global 1
 
 - `/docs/components`: 54 componentes en 6 grupos, con su número, y cada tarjeta con miniatura, nombre y una frase. `/docs/blocks`: los 9 Blocks en 3 grupos, con su id. En español y en inglés. Las tarjetas no llevan la luz.
 - Ninguna pieza del menú se queda sin frase ni miniatura (`catalog.spec.ts`), y las miniaturas toman los colores del tema en «Mimi» y en «Simple» (prueba nueva en `page-v2.spec.ts`).
-- «Componentes» y «Blocks», en la cabecera, la portada y el pie, llevan ahora a su lista. En el menú lateral, la lista es la primera entrada: «Todos los componentes» o «Todos los Blocks». También salen en el Ctrl K, y tienen su `.md` y su línea en `llms.txt`.
+- «Componentes» y «Blocks», en la cabecera, la portada y el pie, llevan ahora a su lista. En el menú lateral, la lista tiene su entrada: «Todos los componentes» o «Todos los Blocks». También salen en el Ctrl K, y tienen su `.md` y su línea en `llms.txt`.
 - Página de un Block: controles dentro de la tarjeta, componentes en píldora suave y tabla de API como la de los componentes. Siguen el modo claro u oscuro, los estados, «Abrir en una pestaña» y todas las secciones.
 - Playwright (`page-v2`, `site-header`, `site-phone`, `layout`, `touch-targets`, `english`, `axe` y `pages`), en Chrome y Android: 1227 pasan, 205 se saltan por ser del otro tamaño y 2 fallaron porque esperaban el destino antiguo de «Componentes» (`site-phone.spec.ts`). Actualizada esa prueba, pasa.
 - `pnpm format:check`, `pnpm build` y `pnpm test`: en 0 (1145, 1494 y 245 pruebas).
@@ -158,8 +160,78 @@ Punto de partida del bundle: JS inicial 307,67 kB (99,24 kB gzip) y CSS global 1
 - Ninguna de las 64 se desborda a lo ancho ni deja errores en la consola (lo mide el mismo guion).
 - Revisadas a ojo diez de ellas, repartidas entre los dos anchos, los dos modos y los dos temas: sin arreglos. Las demás solo pasaron la medida automática.
 
-**Alerta (no es de esta tanda):** en la página de Tema, la opción de color «Neutro» sale elegida y con un punto negro, pero es el tema de fábrica, que hoy es violeta. No se cambió, porque el encargo pedía solo el aspecto. Está en las decisiones para el usuario.
+**Alerta (no es de esta tanda):** en la página de Tema, la opción de color «Neutro» sale elegida y con un punto negro, pero es el tema de fábrica, que hoy es violeta. No se cambió, porque el encargo pedía solo el aspecto. Está en «Decisiones para el usuario», al final.
 
 **Bundle.** Igual que en la tarea 5: no cambió código.
 
 **Capturas:** `C:\t\capturas\2026-12-24\sitio\tarea-6\` (`<vista>-<ancho>-<modo>-<tema>.png`).
+
+## 7. Cierre
+
+**Plan breve.** Dos revisiones independientes, de código y de accesibilidad; una prueba que falle antes de cada arreglo que se pueda medir; spec al día; un solo push y la CI.
+
+**Resultado de las revisiones.** Ninguna encontró algo que impida fusionar. Confirmaron que no se tocó nada fuera del sitio, y axe no encontró violaciones de WCAG en las 8 páginas ni en las 5 vistas de la app de ejemplo.
+
+### Arreglado
+
+Con una prueba que falló antes del arreglo:
+
+- **La portada saltaba al cambiar de vista:** 77 px en un teléfono de 360 px, y 124 px en la computadora con el tamaño `lg`. Ahora cada tamaño del sitio tiene su alto y las cinco vistas miden lo mismo a 360, 390, 768 y 1440 px. Para que quepan, en el teléfono cada tarjeta del tablero enseña solo su primera etiqueta, y en la computadora Panel enseña seis pedidos en `md` y cuatro en `lg`.
+- **El foco quedaba detrás de la cabecera** al retroceder con Mayús+Tab, en todo el sitio (venía de antes).
+- **Menú lateral, en claro:** con el foco del teclado, el texto daba 4,34:1 y el anillo 2,99:1. Ahora pasan de 4,5 y de 3.
+- **«Mover» una reunión** perdía el foco; ahora va al título del día (venía de antes).
+- **La app de ejemplo anuncia lo que cambia** al buscar, filtrar o agregar, y ya no anuncia dos veces la selección de Equipo. «Nueva tarea» quita el filtro «Solo urgentes», porque la tarea nueva quedaba oculta.
+- **Al usarla con el teclado,** la app también deja de cambiar de vista sola.
+- **Alto contraste:** vuelve la marca del idioma en el menú del teléfono, y la página actual y el tamaño elegido van subrayados.
+- **Teléfonos estrechos:** la vista «Móvil» de un Block ya no se corta, y la matriz de Button se desplaza (los dos venían de antes).
+
+Sin prueba propia:
+
+- «Solo urgentes» no se veía pulsado en «Mimi» claro: ahora lleva los colores de lo elegido (`proyecto-1440-sm-light-mimi.png`).
+- «Cuándo usarlo» ya no da su nombre a la caja «Cuándo no».
+- «Todos los componentes» sube en el menú lateral, después de «Empezar», como en el diseño: antes quedaba fuera de la pantalla.
+- La spec describe la cabecera y el Ctrl K nuevos, y las secciones 1 y 2 de este informe, las comprobaciones que les faltaban.
+
+### Sin arreglar, y por qué
+
+- **El tablero vuelve a empezar** al cambiar de vista y regresar: es una demo, y guardar su estado no lo pedía el encargo.
+- **A 360 px, los nombres de las pestañas de la app se tocan** («Calendario» y «Equipo»). Ya pasaba en la 0.10.0: Tabs reparte columnas iguales, y es de `packages/ui-core`.
+- **Con la letra del navegador al doble, en un teléfono de 360 px la cabecera se sale** y «Abrir menú» queda fuera de la pantalla. No consta que lo cause esta rama, y pide rehacer la cabecera estrecha.
+- **Al abrir un componente desde la lista,** el foco vuelve al principio y nada se anuncia, aunque el título cambia.
+- **Dropdown Menu** (`packages/ui-core`): el anillo de una opción deshabilitada se ve atenuado.
+
+### Comprobaciones
+
+- `pnpm format:check`, `pnpm build` y `pnpm test`: en 0 (1148, 1494 y 245 pruebas).
+- Playwright sobre la compilación final, en Chrome y Android: la portada, las páginas, la cabecera, el teléfono, la navegación y el tamaño de los botones, 337 pasan y 109 se saltan por ser del otro tamaño de pantalla. axe en claro y en oscuro, el sitio en inglés, el alto contraste y todas las páginas: 1020 pasan y 198 se saltan.
+- Safari, iPhone y Firefox: los prueba la CI, después del push.
+
+**Bundle.** JS inicial 308,07 kB (99,41 kB gzip) y CSS global 167,90 kB (25,94 kB gzip): 1 kB más de CSS que en la tarea 5. **En toda la rama:** JS +0,4 kB (+0,17 gzip) y CSS +9,2 kB (+1,2 gzip). No se subió ningún presupuesto.
+
+**Capturas:** `C:\t\capturas\2026-12-24\sitio\tarea-7\`; las de las revisiones, en `revision\` y `accesibilidad\`.
+
+**Archivos:** en `apps/docs/src`, `styles.css`, `app/doc-page/{doc-page-v2.html,when-to-use.ts}`, `app/guide-page/guide-page.ts`, `app/layout/{docs-nav.ts,docs-sidebar.html,docs-sidebar.spec.ts,mobile-nav.html,mobile-nav.ts,nav-pill.ts,site-header-menus.ts}`, `app/pages/docs/blocks/{block-doc,block-frame}.ts`, `app/pages/docs/components/button/examples/button-matrix.example.ts`, `app/pages/home-page.html` y `app/pages/home/live/{demo-calendar.ts,demo-panel.html,demo-panel.ts,demo-project.ts,demo-team.html,demo-team.ts,demo-text.ts,home-demo.html,home-demo.spec.ts}`; en `apps/docs/e2e`, `{forced-colors,home,page-v2}.spec.ts`; y `docs/spec.md`, `docs/spec/plantilla-pagina.md` y `docs/auto/{sitio-mimi-2026-12-24,noche-2026-12-24,decisiones-por-defecto}.md`.
+
+## Distinto del diseño
+
+Está en cada tarea, con su motivo. Lo que más se nota:
+
+- El vidrio del Ctrl K va al 92 % y su resaltado no se desliza.
+- Las tarjetas del tablero se arrastran por su asa.
+- Las tarjetas de ejemplo tienen 26 px de radio, no 22.
+- La lista de componentes tiene 5 columnas y conserva el menú lateral.
+- Las miniaturas son dibujos, no pantallas reales.
+- El editor de temas nuevo no se hizo.
+
+## Decisiones para el usuario
+
+1. **«Neutro» en la página de Tema:** es el tema de fábrica, que hoy es violeta. ¿Le cambio el nombre a «De fábrica», con el punto violeta? No se tocó.
+2. **Ctrl K:** vidrio al 92 % para que se lea en claro. ¿Vale así?
+3. **Miniaturas de los Blocks:** dibujos sencillos. ¿Vale así, o prefieres capturas reales?
+4. **Lista de componentes:** 5 columnas y menú lateral. ¿Vale así, o la dejo en 4 como el diseño?
+5. **Página de un Block:** no lleva «Cuándo usarlo», porque la vista no lo dibuja. ¿Lo agrego?
+6. **Pestañas estrechas a 360 px y anillo de las opciones deshabilitadas:** son de los componentes. ¿Los sumo a la siguiente tanda de `ui-core`?
+
+## Pendiente del usuario (NO COMPROBADO)
+
+- Un lector de pantalla real (NVDA, VoiceOver), un teléfono real y el alto contraste de Windows.

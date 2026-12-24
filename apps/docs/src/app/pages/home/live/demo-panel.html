@@ -21,8 +21,9 @@
         class="ps-8"
         [placeholder]="t.search"
         [attr.aria-label]="t.search"
-        (input)="query.set($any($event.target).value)"
+        (input)="search($any($event.target).value)"
       />
+      <span role="status" data-slot="news" class="sr-only">{{ news() }}</span>
     </span>
     <button
       mimiBtn
@@ -76,7 +77,8 @@
   }
 </div>
 
-<!-- Lo que queda del alto: la gráfica crece con él. En el teléfono, cuatro pedidos. -->
+<!-- Lo que queda del alto: la gráfica crece con él. Los pedidos que caben: siete en `sm`, seis en
+     `md` y cuatro en `lg` y en el teléfono. -->
 <div class="mt-4 grid flex-1 gap-4 md:grid-cols-[1.25fr_1fr]">
   <div mimiCard class="flex min-w-0 flex-col gap-3 p-4 shadow-none">
     <p class="flex items-center justify-between gap-2 text-[13px] font-semibold">
@@ -109,7 +111,10 @@
       </thead>
       <tbody mimiTbody>
         @for (order of orders(); track order.who) {
-          <tr mimiTr class="max-md:nth-[n+5]:hidden">
+          <tr
+            mimiTr
+            class="max-md:nth-[n+5]:hidden md:in-data-[size=lg]:nth-[n+5]:hidden md:in-data-[size=md]:nth-[n+7]:hidden"
+          >
             <td mimiTd class="font-medium">{{ order.who }}</td>
             <td mimiTd>
               <span mimiBadge variant="soft" [tone]="tones[order.state]">{{

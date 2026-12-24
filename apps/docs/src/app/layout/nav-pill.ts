@@ -8,10 +8,12 @@ const CURRENT =
 /**
  * Las clases de un enlace de un menú del sitio con `aria-current`: el actual, en violeta suave con
  * borde. El fondo sale de `--nav-pill-paint` y de `--nav-pill-edge`: con la píldora puesta son
- * transparentes (lo pinta ella); sin deslizamiento, cada enlace pinta el suyo.
+ * transparentes (lo pinta ella); sin deslizamiento, cada enlace pinta el suyo. Con el foco del
+ * teclado, el texto como con el puntero, y el anillo del color de lo elegido: el de siempre, encima
+ * de la píldora, no llegaba a 3:1. En alto contraste, el actual va subrayado.
  */
 export const navLinkStyles =
-  'rounded-[var(--mimi-radius-group-item,calc(var(--mimi-radius)-2px))] mimi-transition hover:bg-[color:var(--nav-pill-paint,var(--mimi-highlight-bg,var(--mimi-accent)))] hover:text-accent-foreground aria-[current]:bg-[color:var(--nav-pill-paint,var(--mimi-selected-bg,var(--mimi-muted)))] aria-[current]:font-semibold aria-[current]:text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] aria-[current]:shadow-[shadow:var(--nav-pill-edge,var(--mimi-selected-shadow,0_0_transparent))] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring';
+  'rounded-[var(--mimi-radius-group-item,calc(var(--mimi-radius)-2px))] mimi-transition hover:bg-[color:var(--nav-pill-paint,var(--mimi-highlight-bg,var(--mimi-accent)))] hover:text-accent-foreground focus-visible:text-accent-foreground aria-[current]:bg-[color:var(--nav-pill-paint,var(--mimi-selected-bg,var(--mimi-muted)))] aria-[current]:font-semibold aria-[current]:text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] aria-[current]:shadow-[shadow:var(--nav-pill-edge,var(--mimi-selected-shadow,0_0_transparent))] forced-colors:aria-[current]:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--mimi-selected-fg,var(--mimi-ring))]';
 
 /**
  * La píldora de un menú de enlaces del sitio: sigue al puntero y al teclado y, al salir, vuelve a

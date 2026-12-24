@@ -37,7 +37,7 @@ const TONES: Readonly<Record<OrderState, MimiBadgeTone>> = {
 };
 
 /** Compara sin tildes ni mayúsculas: «sofia» encuentra a «Sofía». */
-const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+export const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 /** Vista «Panel» de la app de ejemplo: cifras, barras y los pedidos recientes. */
 @Component({
@@ -89,4 +89,12 @@ export class DemoPanel {
   protected readonly orders = computed(() =>
     ORDERS.filter((order) => plain(order.who).includes(plain(this.query().trim()))),
   );
+  /** Lo que se anuncia al buscar. */
+  protected readonly news = signal('');
+
+  protected search(query: string): void {
+    this.query.set(query);
+    const n = this.orders().length;
+    this.news.set(n ? `${n} ${this.t.found[n === 1 ? 0 : 1]}` : this.t.none);
+  }
 }

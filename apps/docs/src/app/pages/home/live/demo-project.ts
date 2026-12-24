@@ -44,9 +44,10 @@ const DOING = 2;
         <button
           mimiBtn
           type="button"
-          [variant]="urgent() ? 'soft' : 'outline'"
+          variant="outline"
+          class="aria-pressed:bg-[color:var(--mimi-selected-bg,var(--mimi-primary))] aria-pressed:text-[color:var(--mimi-selected-fg,var(--mimi-primary-foreground))] aria-pressed:shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)] forced-colors:aria-pressed:underline"
           [attr.aria-pressed]="urgent()"
-          (click)="urgent.set(!urgent())"
+          (click)="toggleUrgent()"
         >
           {{ t.filter }}
         </button>
@@ -56,6 +57,8 @@ const DOING = 2;
         </button>
       </div>
     </div>
+
+    <p role="status" data-slot="news" class="sr-only">{{ news() }}</p>
 
     <mimi-sortable-group
       class="mt-4 grid flex-1 grid-cols-2 gap-3 md:grid-cols-4 md:gap-4"
@@ -89,7 +92,8 @@ const DOING = 2;
             <div class="flex min-w-0 flex-1 flex-col gap-2 py-2.5">
               <span class="flex flex-wrap gap-1">
                 @for (tag of task.tags; track tag) {
-                  <mimi-chip size="sm">{{ tag }}</mimi-chip>
+                  <!-- En el teléfono, solo la primera: dos no caben en una línea. -->
+                  <mimi-chip size="sm" class="max-md:nth-[n+2]:hidden">{{ tag }}</mimi-chip>
                 }
               </span>
               <span class="text-[13px] leading-[1.35] font-semibold">{{ task.title }}</span>
@@ -126,6 +130,8 @@ export class DemoProject {
 
   /** Solo las tareas P1. */
   protected readonly urgent = signal(false);
+  /** Lo que se anuncia al filtrar o agregar. */
+  protected readonly news = signal('');
   private added = 0;
   /** Las tareas de cada columna, en su orden. */
   private readonly board = signal<readonly (readonly DemoTask[])[]>(
@@ -162,7 +168,14 @@ export class DemoProject {
     );
   }
 
+  protected toggleUrgent(): void {
+    this.urgent.update((urgent) => !urgent);
+    this.news.set(this.t.shown(this.columns().reduce((n, column) => n + column.tasks.length, 0)));
+  }
+
   protected add(): void {
+    // La nueva no es urgente: con el filtro puesto no se vería.
+    this.urgent.set(false);
     const n = this.added++;
     const task: DemoTask = {
       tags: [this.t.addedTag],
@@ -172,6 +185,7 @@ export class DemoProject {
       who: 'LM',
     };
     this.board.update(([first, ...rest]) => [[task, ...first], ...rest]);
+    this.news.set(this.t.addedTo(task.title, this.t.columns[0].name));
   }
 
   protected tone(task: DemoTask): MimiBadgeTone {

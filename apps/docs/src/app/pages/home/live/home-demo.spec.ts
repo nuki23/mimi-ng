@@ -152,6 +152,75 @@ describe('HomeDemo', () => {
     expect(bar()).toBeNull();
   });
 
+  it('cada vista anuncia lo que cambia al usarla', async () => {
+    const { fixture, el, open, button } = await setup();
+    const status = (view: string) =>
+      text(el.querySelector(`app-demo-${view} [role="status"][data-slot="news"]`));
+    const type = async (view: string, value: string) => {
+      const input = el.querySelector<HTMLInputElement>(`app-demo-${view} input[type="search"]`)!;
+      input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await fixture.whenStable();
+    };
+    await type('panel', 'sofia');
+    expect(status('panel')).toBe('1 pedido');
+    await type('panel', 'zzz');
+    expect(status('panel')).toBe('Ningún pedido con ese nombre.');
+
+    await open(1);
+    button('Solo urgentes').click();
+    await fixture.whenStable();
+    expect(status('project')).toBe('2 tareas a la vista');
+    // La tarea nueva no es urgente: se quita el filtro para que se vea.
+    button('Nueva tarea').click();
+    await fixture.whenStable();
+    expect(status('project')).toBe('Tarea nueva, en Ideas');
+    expect(button('Solo urgentes').getAttribute('aria-pressed')).toBe('false');
+    expect(el.querySelector('app-demo-project')!.textContent).toContain('Tarea nueva');
+
+    await open(2);
+    button('Reunión').click();
+    await fixture.whenStable();
+    expect(status('calendar')).toContain('5 eventos');
+
+    await open(3);
+    const view = el.querySelector('app-demo-team')!;
+    Array.from(view.querySelectorAll<HTMLButtonElement>('[role="radio"]'))
+      .find((b) => text(b).startsWith('Ventas'))!
+      .click();
+    await fixture.whenStable();
+    expect(status('team')).toBe('3 personas');
+    await type('team', 'lucia');
+    expect(status('team')).toBe('1 persona');
+  });
+
+  it('Calendario: al mover una reunión, el foco se queda en la vista', async () => {
+    const { fixture, el, open, button } = await setup();
+    await open(2);
+    button('Revisión de diseño').click();
+    await fixture.whenStable();
+    const move = Array.from(document.querySelectorAll<HTMLButtonElement>('button')).find(
+      (b) => text(b) === 'Mover',
+    )!;
+    move.focus();
+    move.click();
+    await fixture.whenStable();
+    await expect
+      .poll(() => el.querySelector('app-demo-calendar')!.contains(document.activeElement))
+      .toBe(true);
+    expect(text(document.activeElement)).toContain('9 de diciembre');
+  });
+
+  it('usarla con el teclado también detiene el cambio de vista', async () => {
+    const { fixture, el, bar } = await setup();
+    expect(bar()).not.toBeNull();
+    el.querySelector('app-demo-panel button')!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
+    );
+    await fixture.whenStable();
+    expect(bar()).toBeNull();
+  });
+
   it('Calendario: catorce reuniones, cuatro el día 9, y agrega otra', async () => {
     const { fixture, el, open, button } = await setup();
     await open(2);

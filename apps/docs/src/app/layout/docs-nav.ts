@@ -32,7 +32,7 @@ export interface DocsNavItem {
  */
 export type DocsNavKind = 'start' | 'guides' | 'ai' | 'index' | 'components' | 'blocks';
 
-/** Las dos listas (`pages/docs/catalog/`): la primera entrada de su menú. */
+/** Las dos listas (`pages/docs/catalog/`): después de «Empezar», o la primera en los Blocks. */
 export const COMPONENTS_INDEX = '/docs/components';
 export const BLOCKS_INDEX = '/docs/blocks';
 
@@ -62,6 +62,12 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       soon('Buenas prácticas', '/docs/best-practices'),
     ],
   },
+  // Después de «Empezar», como en el diseño. Cada una sale solo en su menú (`docsNavFor`).
+  {
+    title: 'Explorar',
+    kind: 'index',
+    items: [ready('Componentes', COMPONENTS_INDEX), ready('Blocks', BLOCKS_INDEX)],
+  },
   {
     title: 'Guías',
     kind: 'guides',
@@ -89,12 +95,6 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       soon('mimi:check', '/docs/ai/check'),
       soon('MCP', '/docs/ai/mcp'),
     ],
-  },
-  // Cada una sale solo en su menú (`docsNavFor`).
-  {
-    title: 'Explorar',
-    kind: 'index',
-    items: [ready('Componentes', COMPONENTS_INDEX), ready('Blocks', BLOCKS_INDEX)],
   },
   // Los componentes por categoría, como en el diseño. Calendar, Menu y Chip no tienen página propia.
   {
@@ -254,7 +254,7 @@ export function blockRouteTitle(id: string, nav = DOCS_NAV): string {
 
 /**
  * El menú de una página: el de los Blocks en sus páginas; el de la documentación en el resto. Cada
- * uno con su lista (`index`) delante de sus grupos.
+ * uno, con su lista (`index`).
  */
 export function docsNavFor(url: string, nav = DOCS_NAV): DocsNavSection[] {
   const blocks = url.split(/[?#]/)[0].startsWith(BLOCKS_INDEX);

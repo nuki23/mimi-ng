@@ -260,7 +260,7 @@ export class SiteHeaderMenus {
   protected readonly sizeItem = [
     'h-7 flex-1 justify-center px-0 text-[0.8125rem] font-medium text-muted-foreground hover:text-foreground focus-visible:text-foreground rounded-[var(--mimi-group-piece-radius,var(--mimi-radius))]',
     '[--mimi-pill-bg:var(--mimi-group-hover,color-mix(in_oklab,var(--mimi-foreground)_6%,transparent))] [&>[data-slot=menu-mark]]:hidden [&>span]:flex-none',
-    'aria-checked:font-semibold aria-checked:text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] aria-checked:bg-[color:var(--mimi-selected-bg,var(--mimi-background))] aria-checked:[--mimi-pill-bg:var(--mimi-selected-bg,var(--mimi-background))]',
+    'forced-colors:aria-checked:underline aria-checked:font-semibold aria-checked:text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] aria-checked:bg-[color:var(--mimi-selected-bg,var(--mimi-background))] aria-checked:[--mimi-pill-bg:var(--mimi-selected-bg,var(--mimi-background))]',
     'aria-checked:shadow-[shadow:var(--mimi-selected-shadow,0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1))]',
     CHECKED_RING,
   ].join(' ');

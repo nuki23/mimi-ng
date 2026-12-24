@@ -94,9 +94,12 @@
               [attr.lang]="option.locale"
             >
               {{ option.name }} <span class="sr-only">{{ t.current }}</span>
-              @if (preset() !== 'mimi') {
-                <span aria-hidden="true" class="font-bold text-brand-text">✓</span>
-              }
+              <!-- Como en el menú de la cabecera: en «Mimi» lo dice el fondo, salvo en alto contraste. -->
+              <span
+                aria-hidden="true"
+                class="font-bold text-brand-text [display:var(--mimi-list-check,block)] forced-colors:block"
+                >✓</span
+              >
             </p>
           } @else {
             <button

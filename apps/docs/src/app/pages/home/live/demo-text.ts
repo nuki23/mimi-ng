@@ -70,14 +70,17 @@ const ES = {
       string
     >,
     none: 'Ningún pedido con ese nombre.',
+    found: ['pedido', 'pedidos'],
   },
   project: {
     title: 'Lanzamiento de la app',
     summary: (total: number, doing: number) =>
       `${total} ${total === 1 ? 'tarea' : 'tareas'} · ${doing} en curso`,
     filter: 'Solo urgentes',
+    shown: (n: number) => `${n} ${n === 1 ? 'tarea' : 'tareas'} a la vista`,
     add: 'Nueva tarea',
     added: 'Tarea nueva',
+    addedTo: (task: string, column: string) => `${task}, en ${column}`,
     addedTag: 'idea',
     columns: [
       {
@@ -208,6 +211,7 @@ const ES = {
     roleFilter: 'Filtrar por rol',
     everyone: 'Todos',
     selected: ['seleccionada', 'seleccionadas'],
+    found: ['persona', 'personas'],
     person: 'Persona',
     role: 'Rol',
     state: 'Estado',
@@ -307,13 +311,16 @@ const EN: DemoText = {
     total: 'Total',
     states: { paid: 'Paid', pending: 'Pending', draft: 'Draft' },
     none: 'No orders with that name.',
+    found: ['order', 'orders'],
   },
   project: {
     title: 'App launch',
     summary: (total, doing) => `${total} ${total === 1 ? 'task' : 'tasks'} · ${doing} in progress`,
     filter: 'Urgent only',
+    shown: (n) => `${n} ${n === 1 ? 'task' : 'tasks'} shown`,
     add: 'New task',
     added: 'New task',
+    addedTo: (task, column) => `${task}, in ${column}`,
     addedTag: 'idea',
     columns: [
       {
@@ -444,6 +451,7 @@ const EN: DemoText = {
     roleFilter: 'Filter by role',
     everyone: 'Everyone',
     selected: ['selected', 'selected'],
+    found: ['person', 'people'],
     person: 'Person',
     role: 'Role',
     state: 'Status',

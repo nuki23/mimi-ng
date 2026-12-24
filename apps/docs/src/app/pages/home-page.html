@@ -31,17 +31,21 @@
   </div>
 </section>
 
-<!-- La app de ejemplo: el hueco mide como ella para que nada salte al llegar. -->
+<!--
+  La app de ejemplo: el hueco mide como ella para que nada salte al llegar. `--demo-frame` es el
+  alto del marco en cada tamaño del sitio (en él caben las cinco vistas) y `--demo-rest`, lo más que
+  ocupan las pestañas y el pie.
+-->
 <section
   data-section="demo"
   [attr.aria-label]="t.demo"
-  class="mx-auto max-w-[1320px] px-3 pb-20 md:px-6"
+  class="mx-auto max-w-[1320px] px-3 pb-20 [--demo-frame:990px] [--demo-rest:182px] in-data-[size=lg]:[--demo-frame:1130px] in-data-[size=md]:[--demo-frame:1060px] md:px-6 md:[--demo-frame:660px] md:[--demo-rest:142px] md:in-data-[size=lg]:[--demo-frame:720px] md:in-data-[size=md]:[--demo-frame:680px] lg:[--demo-rest:122px]"
 >
   @defer (on viewport) {
     <!-- El mismo alto que el hueco: en su primer cuadro todavía está vacía. -->
-    <app-home-demo class="min-h-[1120px] md:min-h-[767px]" />
+    <app-home-demo class="min-h-[calc(var(--demo-frame)+var(--demo-rest))]" />
   } @placeholder {
-    <div class="min-h-[1120px] md:min-h-[767px]"></div>
+    <div class="min-h-[calc(var(--demo-frame)+var(--demo-rest))]"></div>
   }
 </section>
 

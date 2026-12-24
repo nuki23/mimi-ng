@@ -30,10 +30,8 @@ export function whenNotSentence({ when, use }: WhenNotToUse, locale: string): st
   imports: [DocText],
   template: `
     <div
-      role="group"
       data-slot="when-to-use"
       class="grid grid-cols-[repeat(auto-fit,minmax(min(16.25rem,100%),1fr))] gap-2.5"
-      [attr.aria-label]="t.when.use"
     >
       @for (column of columns(); track column.kind) {
         <div
