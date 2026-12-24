@@ -194,6 +194,41 @@ async function pixels(page: Page, clip: { x: number; y: number; width: number; h
   };
 }
 
+/** El peor contraste del color del texto con los píxeles de su caja (WCAG). */
+async function worstContrast(
+  page: Page,
+  text: { color: string; x: number; y: number; width: number; height: number },
+) {
+  const { color, ...clip } = text;
+  const shot = (await page.screenshot({ clip })).toString('base64');
+  return page.evaluate(
+    async ([src, textColor]) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${src}`;
+      await image.decode();
+      const context = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+      const luminance = (d: Uint8ClampedArray, i: number) => {
+        const [r, g, b] = [d[i], d[i + 1], d[i + 2]]
+          .map((v) => v / 255)
+          .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      context.fillStyle = textColor;
+      context.fillRect(0, 0, 1, 1);
+      const front = luminance(context.getImageData(0, 0, 1, 1).data, 0);
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, image.width, image.height);
+      let worst = Infinity;
+      for (let i = 0; i < data.length; i += 4) {
+        const [hi, lo] = [luminance(data, i), front].sort((p, q) => q - p);
+        worst = Math.min(worst, (hi + 0.05) / (lo + 0.05));
+      }
+      return worst;
+    },
+    [shot, color] as const,
+  );
+}
+
 /** El color del borde a media altura, a la izquierda y a la derecha. */
 async function sideColors(page: Page, target: Locator) {
   const b = await box(target);
@@ -458,6 +493,94 @@ test.describe('la luz', () => {
       const card = page.locator('main [mimiCard][data-variant="outline"]:visible').first();
       await hover(page, card);
       expect(await light(card)).toEqual(['20px', '12px']);
+    });
+
+    // Se mide el fondo que queda detrás del texto (o del ícono), con el texto invisible.
+    for (const scheme of ['light', 'dark'] as const) {
+      test(`la luz de un sólido no baja el contraste de su texto (${scheme})`, async ({ page }) => {
+        test.slow();
+        await openDoc(page, '/docs/components/button', scheme);
+        // La luz, encendida del todo al instante.
+        await page.addStyleTag({ content: '*::before, *::after { transition: none !important; }' });
+        const rows: string[] = [];
+        for (const tone of ['primary', 'success', 'warning', 'info', 'danger']) {
+          const button = page
+            // El ejemplo que tiene todos los tonos: botones solo con texto.
+            .locator('[data-slot="example-preview"]:has(button[data-tone="warning"])')
+            .first()
+            .locator(`button[mimiBtn][data-variant="solid"][data-tone="${tone}"]`)
+            .first();
+          for (const size of ['sm', 'md', 'lg', 'icon'] as const) {
+            const text = await button.evaluate((el: HTMLElement, s) => {
+              const icon = s === 'icon';
+              el.dataset['size'] = icon ? 'md' : s;
+              if (icon) {
+                el.innerHTML = '<svg viewBox="0 0 16 16"></svg>';
+                Object.assign(el.style, { width: `${el.offsetHeight}px`, padding: '0' });
+              }
+              // Sin transición: si no, el color se lee a medias. La de la luz es de `::before`.
+              Object.assign(el.style, {
+                position: 'fixed',
+                top: '200px',
+                left: '400px',
+                transition: 'none',
+                color: '',
+              });
+              const color = getComputedStyle(el).color;
+              el.style.color = 'transparent';
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              const r = range.getBoundingClientRect();
+              return { color, x: r.x, y: r.y, width: r.width, height: r.height };
+            }, size);
+            const { x, y, width, height } = await box(button);
+            const ratios: number[] = [];
+            for (const [px, py] of [
+              [width / 2, 2],
+              [width / 2, height / 2],
+              [2, height / 2],
+              [width - 2, height / 2],
+              [width / 2, height - 2],
+            ]) {
+              await page.mouse.move(x + px, y + py);
+              await expect(button).toHaveAttribute('data-light', '');
+              ratios.push(await worstContrast(page, text));
+            }
+            const worst = Math.min(...ratios);
+            rows.push(`${tone} ${size}: ${worst.toFixed(2)}`);
+            expect.soft(worst, `${tone} ${size}`).toBeGreaterThanOrEqual(size === 'icon' ? 3 : 4.5);
+          }
+          // El siguiente va en el mismo sitio.
+          await button.evaluate((el: HTMLElement) => (el.style.top = '-200px'));
+        }
+        await test.info().attach('contraste', { body: rows.join('\n') });
+        if (process.env['MIMI_E2E_TABLES']) console.log(rows.join('\n'));
+      });
+    }
+
+    test('la luz de un sólido se ve por dentro, junto al borde, y no en el otro lado', async ({
+      page,
+    }) => {
+      await openDoc(page, '/docs/components/button');
+      const button = page
+        .locator('main [data-slot="example-preview"] button[mimiBtn][data-tone="primary"]:visible')
+        .first();
+      await button.evaluate((el: HTMLElement) =>
+        Object.assign(el.style, { position: 'fixed', top: '200px', left: '400px', width: '130px' }),
+      );
+      const b = await box(button);
+      const middle = Math.round(b.height / 2);
+      const near = async () => {
+        const image = await pixels(page, b);
+        return [image.at(3, middle), image.at(b.width - 4, middle)].map((rgb) => rgb[1]);
+      };
+      await page.mouse.move(2, 2);
+      const rest = await near();
+      await page.mouse.move(b.x + 6, b.y + middle);
+      await page.waitForTimeout(500);
+      const lit = await near();
+      expect(lit[0] - rest[0], 'junto al puntero').toBeGreaterThan(40);
+      expect(lit[1] - rest[1], 'al otro lado').toBeLessThan(12);
     });
 
     test('un sólido la lleva blanca; con la luz en 0 no se enciende', async ({ page }) => {

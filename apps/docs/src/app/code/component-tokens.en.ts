@@ -22,7 +22,7 @@ export const TOKEN_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
   '--mimi-button-radius-ratio': 'How much of the height the radius is; also in fields and groups.',
   '--mimi-button-radius-max': 'Radius limit: times the theme radius; also in fields and groups.',
   '--mimi-button-outline-bg': 'Background of the neutral outline.',
-  '--mimi-button-solid-shadow': 'Light line of the solid color buttons.',
+  '--mimi-button-solid-shadow': 'Shadow of the solid color buttons.',
   '--mimi-button-outline-shadow': 'Shadow of the neutral outline.',
   '--mimi-button-press-ring': 'Width of the halo when pressed.',
   '--mimi-button-focus-solid': 'Focus outline of the solid color buttons.',

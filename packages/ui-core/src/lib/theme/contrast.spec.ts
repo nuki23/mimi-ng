@@ -250,17 +250,16 @@ describe('Contraste AA de los tokens (theme-base.css)', () => {
     });
   }
 
-  it('estilo Mimi: con la luz encima, el texto de un botón sólido sigue en ≥ 4,5:1', () => {
+  it('estilo Mimi: el borde de un sólido, nunca más oscuro que su fondo (con la luz, doble línea)', () => {
+    // La luz blanca de dentro es una banda pegada al borde, que no llega al texto: su contraste se
+    // mide en el navegador (apps/docs/e2e/mimi-style.spec.ts).
     for (const mode of [light, dark]) {
       const { color } = contrastResolver(mode);
-      const glow = color('var(--mimi-glow-solid)');
+      const page = color('var(--mimi-background)');
       for (const tone of ['primary', 'success', 'warning', 'info', 'destructive']) {
-        const under = color(`var(--mimi-${tone}-solid-hover)`);
-        // La luz de un botón se pinta al 80 % (`--mimi-light-opacity`, button.variants.ts).
-        const lit = luminance({ ...glow, alpha: glow.alpha * 0.8 }, under);
-        const text = luminance(color(`var(--mimi-${tone}-solid-foreground)`), under);
-        const ratio = (Math.max(lit, text) + 0.05) / (Math.min(lit, text) + 0.05);
-        expect(ratio, `${tone}: ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+        const border = luminance(color(`var(--mimi-${tone}-solid-border)`), page);
+        const fill = luminance(color(`var(--mimi-${tone}-solid)`), page);
+        expect(border, tone).toBeGreaterThan(fill);
       }
     }
   });

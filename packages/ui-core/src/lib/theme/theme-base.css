@@ -331,13 +331,13 @@
   --mimi-soft-hover: color-mix(in srgb, var(--mimi-foreground) 3%, var(--mimi-input-background));
 
   /* Luz que sigue al puntero (utils/light.ts): color de dentro, color del borde y fuerza (0 la
-     apaga y nada escucha el puntero). `-solid`: sobre los botones de color; por dentro no se ve,
-     porque el texto bajaría de 4,5:1. */
+     apaga y nada escucha el puntero). `-solid`: sobre los botones de color, blanca; por dentro, solo
+     en una banda pegada al borde: detrás del texto bajaría de 4,5:1. */
   --mimi-glow-color: color-mix(in srgb, var(--mimi-primary) 15%, transparent);
   --mimi-glow-edge: var(--mimi-primary);
   --mimi-glow-strength: 1;
-  --mimi-glow-solid: oklch(1 0 0 / 0%);
-  --mimi-glow-solid-edge: oklch(1 0 0 / 85%);
+  --mimi-glow-solid: oklch(1 0 0 / 68%);
+  --mimi-glow-solid-edge: oklch(1 0 0 / 75%);
 
   /* Una sola regla de selección: violeta suave con borde = elegido; gris = resaltado (puntero o
      teclado); banda = rango o filas elegidas. */
@@ -415,7 +415,8 @@
   --mimi-info-solid-foreground: oklch(1 0 0);
   --mimi-destructive-solid: oklch(0.577 0.215 27.3);
   --mimi-destructive-solid-foreground: oklch(1 0 0);
-  --mimi-button-solid-shadow: inset 0 1px 0 oklch(1 0 0 / 16%);
+  /* Sin línea de luz ni contorno más oscuro: con la luz del borde se verían como una doble línea. */
+  --mimi-button-solid-shadow: 0 0 transparent;
   /* Los demás botones: el contorno, transparente y sin sombra; la letra, 600; sin halo al
      presionar (solo se hunden). */
   --mimi-button-outline-bg: transparent;
@@ -431,19 +432,19 @@
 }
 
 /* Derivados de los sólidos, para los dos modos (se resuelven en el elemento que lleva `.dark`). El
-   hover aclara solo lo que deja el texto ≥ 4,5:1. */
+   hover aclara solo lo que deja el texto ≥ 4,5:1; el borde, un 10 %. */
 .dark,
 :root {
   --mimi-primary-solid-hover: color-mix(in srgb, var(--mimi-primary-solid) 96%, #fff);
-  --mimi-primary-solid-border: color-mix(in srgb, var(--mimi-primary-solid) 80%, #000);
+  --mimi-primary-solid-border: color-mix(in srgb, var(--mimi-primary-solid) 90%, #fff);
   --mimi-success-solid-hover: color-mix(in srgb, var(--mimi-success-solid) 98%, #fff);
-  --mimi-success-solid-border: color-mix(in srgb, var(--mimi-success-solid) 80%, #000);
+  --mimi-success-solid-border: color-mix(in srgb, var(--mimi-success-solid) 90%, #fff);
   --mimi-warning-solid-hover: color-mix(in srgb, var(--mimi-warning-solid) 96%, #fff);
-  --mimi-warning-solid-border: color-mix(in srgb, var(--mimi-warning-solid) 80%, #000);
+  --mimi-warning-solid-border: color-mix(in srgb, var(--mimi-warning-solid) 90%, #fff);
   --mimi-info-solid-hover: color-mix(in srgb, var(--mimi-info-solid) 96%, #fff);
-  --mimi-info-solid-border: color-mix(in srgb, var(--mimi-info-solid) 80%, #000);
+  --mimi-info-solid-border: color-mix(in srgb, var(--mimi-info-solid) 90%, #fff);
   --mimi-destructive-solid-hover: color-mix(in srgb, var(--mimi-destructive-solid) 99%, #fff);
-  --mimi-destructive-solid-border: color-mix(in srgb, var(--mimi-destructive-solid) 80%, #000);
+  --mimi-destructive-solid-border: color-mix(in srgb, var(--mimi-destructive-solid) 90%, #fff);
 
   /* Fondo suave de los botones (el de los campos) y línea de luz de los campos. */
   --mimi-soft-bg: var(--mimi-input-background);

@@ -37,3 +37,27 @@ Rama `auto/ajustes-0.10.1-2026-12-24`, desde `main` en `322bd766` (la 0.10.0). M
 - **Corregido de paso:** en un `<input>` encendido, el borde se pintaba dos veces (la clase de hover le ganaba a `transparent`).
 - **Los grupos** (Toggle Group, Tabs y Pagination) llevan el foco de los campos.
 - **Bundle:** JS inicial 307,79 / 99,49 kB; CSS global 151,43 / 23,46 kB (+1,67 / +0,29).
+
+## T2. El brillo de los botones sólidos
+
+**Plan breve:** una utilidad del tema, `mimi-light-solid`, con la banda blanca y su máscara; el borde un 10 % más claro que el botón; y el contraste medido en el navegador, no calculado.
+
+| Criterio                                          | Estado | Evidencia                                                                                                                                                                |
+| ------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Banda pegada al borde que sigue al puntero        | Hecho  | `inset 0 0 8px 1px` blanca al 68 %, con máscara de 64 px (transparente en el 92 %). `mimi-style.spec.ts`: se ve junto al puntero y no en el otro lado                    |
+| Luz encima del borde, sin contorno más oscuro     | Hecho  | 1 px blanco al 75 %, foco de 64 px. En reposo, el color del botón con un 10 % de blanco y sin raya arriba. `contrast.spec.ts`: el borde nunca es más oscuro que el fondo |
+| Texto ≥ 4,5:1 en 3 tamaños, 5 colores y dos modos | Hecho  | `mimi-style.spec.ts`, con el puntero arriba, abajo, al centro y a los lados. **Mínimo, 4,53:1.** En `sm` la banda no toca el texto: no hizo falta estrecharla            |
+| Botones de solo ícono ≥ 3:1                       | Hecho  | La misma prueba. Mínimo, 4,59:1                                                                                                                                          |
+
+**Contraste mínimo del texto, con la luz encendida (claro / oscuro):**
+
+| Color     | sm          | md          | lg          | Solo ícono  |
+| --------- | ----------- | ----------- | ----------- | ----------- |
+| `primary` | 4,94 / 4,66 | 5,08 / 4,80 | 5,08 / 4,80 | 5,08 / 4,80 |
+| `success` | 4,53 / 4,73 | 4,66 / 4,87 | 4,66 / 4,87 | 4,66 / 4,87 |
+| `warning` | 4,55 / 4,55 | 4,68 / 4,68 | 4,68 / 4,68 | 4,68 / 4,68 |
+| `info`    | 4,72 / 4,72 | 4,83 / 4,83 | 4,83 / 4,83 | 4,83 / 4,83 |
+| `danger`  | 4,73 / 4,53 | 4,80 / 4,59 | 4,80 / 4,59 | 4,80 / 4,59 |
+
+- **Capturas:** `t2-boton-solid-*` y `t2-boton-outline-*` (0, en reposo; 1 y 2, con el puntero a la izquierda y a la derecha).
+- **También cambia:** la píldora del Toggle Group sólido, que usa la misma sombra, pierde la raya de luz de arriba.

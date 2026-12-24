@@ -221,9 +221,9 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-button-solid-shadow',
-      default: 'inset 0 1px 0 oklch(1 0 0 / 16%)',
+      default: '0 0 transparent',
       preset: false,
-      description: 'Línea de luz de los sólidos de color.',
+      description: 'Sombra de los sólidos de color.',
     },
     {
       name: '--mimi-button-outline-shadow',

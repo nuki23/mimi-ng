@@ -12,8 +12,8 @@ export type MimiButtonTone = 'primary' | 'secondary' | 'success' | 'warning' | '
  * Colores de cada tono en cada variante: una fila por tono, una entrada por variante. Todas las
  * clases van completas y literales para que Tailwind las detecte.
  *
- * Sólidos: `<tono>-solid` (con texto claro y una línea de luz arriba). El secundario y los suaves
- * llevan el fondo de los campos, borde fino y la misma línea. El contorno es transparente. Lo que
+ * Sólidos: `<tono>-solid` (con texto claro y un borde un poco más claro). El secundario y los suaves
+ * llevan el fondo de los campos, borde fino y una línea de luz. El contorno es transparente. Lo que
  * va después de la coma en cada `var()` es lo que se ve con el tema «Simple» o con uno anterior.
  */
 const TONE_CLASSES = {
