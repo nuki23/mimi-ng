@@ -508,6 +508,18 @@
   --mimi-section-text: 0.75rem;
   --mimi-section-case: none;
   --mimi-section-tracking: normal;
+  /* Sidebar (0.11.1): 4 px más ancha que antes, por la letra y el relleno de sus filas; plegada, la
+     fila es un círculo (`--mimi-sidebar-fold-w`, por tamaño, sale de su alto). */
+  --mimi-row-icon: 18px;
+  --mimi-sidebar-w: 14.75rem;
+  --mimi-sidebar-p: 10px;
+  --mimi-sidebar-gap: 12px;
+  --mimi-sidebar-fg: var(--mimi-muted-foreground);
+  --mimi-sidebar-fg-hover: var(--mimi-foreground);
+  --mimi-sidebar-weight: 500;
+  --mimi-sidebar-badge-h: 20px;
+  --mimi-sidebar-badge-text: 0.71875rem;
+  --mimi-sidebar-motion: calc(0.45s * var(--mimi-motion-scale)) var(--mimi-ease-glide);
   /* Hoja (0.11.1): abajo, el radio de una opción de 44 px más 8 de margen y su borde (31); la
      entrada, sin rebote; y lo redondo que va suelto (su X), que con el radio en 0 queda recto. */
   --mimi-sheet-bottom-radius: min(
@@ -618,10 +630,17 @@
   /* La luz de un sólido, por dentro: en `sm`, más estrecha, o tocaría el texto. */
   --mimi-glow-band: 8px;
   /* Command: el buscador es un campo de su tamaño y las filas, las de una lista (`-list-row`). El
-     relleno del buscador deja su ícono en la vertical de los de las filas. */
+     relleno del buscador deja su ícono en la vertical de los de las filas. Sidebar y Tree, con las
+     mismas filas y medio píxel menos de letra (`-row-text`); `-row-px` centra el ícono en ellas. */
   --mimi-list-row: max(var(--mimi-list-item-height), var(--mimi-list-touch));
   --mimi-command-input-h: var(--mimi-command-input-height, var(--mimi-group-h, 52px));
   --mimi-command-item-h: var(--mimi-command-item-height, var(--mimi-list-row, 40px));
+  --mimi-row-text: calc(var(--mimi-control-text) - 0.5px);
+  --mimi-row-px: calc((var(--mimi-list-row) - var(--mimi-row-icon)) / 2);
+  --mimi-sidebar-fold-w: calc(
+    var(--mimi-sidebar-item-height, var(--mimi-list-row)) +
+      var(--mimi-sidebar-padding, var(--mimi-sidebar-p)) * 2 + var(--mimi-rim-width)
+  );
   --mimi-command-text: var(--mimi-command-input-font-size, var(--mimi-control-text, 0.9375rem));
   --mimi-panel-field-px: calc(var(--mimi-list-px) - var(--mimi-panel-field-width));
   --mimi-tree-row-h: var(--mimi-tree-row-height, 32px);
@@ -726,6 +745,12 @@
   --mimi-list-row: max(var(--mimi-list-item-height-sm), var(--mimi-list-touch));
   --mimi-command-input-h: var(--mimi-group-h, 44px);
   --mimi-command-item-h: var(--mimi-list-row, 34px);
+  --mimi-row-text: calc(var(--mimi-control-text-sm) - 0.5px);
+  --mimi-row-px: calc((var(--mimi-list-row) - var(--mimi-row-icon)) / 2);
+  --mimi-sidebar-fold-w: calc(
+    var(--mimi-sidebar-item-height, var(--mimi-list-row)) +
+      var(--mimi-sidebar-padding, var(--mimi-sidebar-p)) * 2 + var(--mimi-rim-width)
+  );
   --mimi-command-text: var(--mimi-control-text-sm, 0.875rem);
   --mimi-tree-row-h: 28px;
   --mimi-tree-text: 0.78125rem;
@@ -824,6 +849,12 @@
   --mimi-list-row: max(var(--mimi-list-item-height-lg), var(--mimi-list-touch));
   --mimi-command-input-h: var(--mimi-group-h, 60px);
   --mimi-command-item-h: var(--mimi-list-row, 46px);
+  --mimi-row-text: calc(var(--mimi-control-text-lg) - 0.5px);
+  --mimi-row-px: calc((var(--mimi-list-row) - var(--mimi-row-icon)) / 2);
+  --mimi-sidebar-fold-w: calc(
+    var(--mimi-sidebar-item-height, var(--mimi-list-row)) +
+      var(--mimi-sidebar-padding, var(--mimi-sidebar-p)) * 2 + var(--mimi-rim-width)
+  );
   --mimi-command-text: var(--mimi-control-text-lg, 1rem);
   --mimi-tree-row-h: 36px;
   --mimi-tree-text: 0.90625rem;

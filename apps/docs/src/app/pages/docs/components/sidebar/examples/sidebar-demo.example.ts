@@ -11,7 +11,7 @@ import { MimiSidebarImports } from '@/components/ui/sidebar';
     <div class="flex h-[26rem] w-full overflow-hidden rounded-[var(--mimi-radius-card)] border">
       <mimi-sidebar #bar="mimiSidebar" aria-label="Menú de la app">
         <div mimiSidebarHeader>
-          <span class="size-[26px] shrink-0 rounded-[var(--mimi-radius-sm)] bg-primary"></span>
+          <span class="size-[34px] shrink-0 rounded-full bg-primary"></span>
           <button mimiSidebarCollapse></button>
         </div>
         <div mimiSidebarContent>

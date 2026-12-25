@@ -117,10 +117,14 @@ describe('MimiSidebar', { timeout: 20_000 }, () => {
 
   it('plegada, el ancho es el de los íconos y vuelve al desplegar', async () => {
     const { bar, collapse, settle } = await setup();
-    expect(bar().className).toContain('w-[var(--mimi-sidebar-width,14.5rem)]');
+    expect(bar().className).toContain(
+      'w-[var(--mimi-sidebar-width,var(--mimi-sidebar-w,14.5rem))]',
+    );
     collapse().click();
     await settle();
-    expect(bar().className).toContain('w-[var(--mimi-sidebar-width-collapsed,3.75rem)]');
+    expect(bar().className).toContain(
+      'w-[var(--mimi-sidebar-width-collapsed,var(--mimi-sidebar-fold-w,3.75rem))]',
+    );
     expect(bar().className).toContain('motion-reduce:transition-none');
   });
 

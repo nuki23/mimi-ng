@@ -2789,15 +2789,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   sidebar: [
     {
       name: '--mimi-sidebar-width',
-      default: '14.5rem',
+      default: '14.75rem',
       preset: true,
       description: 'Ancho abierta.',
     },
     {
       name: '--mimi-sidebar-width-collapsed',
-      default: '3.75rem',
+      default: '61px',
       preset: true,
-      description: 'Ancho plegada, solo con los íconos.',
+      description: 'Ancho plegada, solo con los íconos (el alto de un ítem más 21px).',
     },
     {
       name: '--mimi-sidebar-sheet-width',
@@ -2807,19 +2807,19 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-sidebar-padding',
-      default: '0.5rem',
+      default: '10px',
       preset: true,
       description: 'Relleno de la barra.',
     },
     {
       name: '--mimi-sidebar-item-height',
-      default: '2.125rem',
+      default: '— (34 / 40 / 46px)',
       preset: true,
       description: 'Alto de cada ítem.',
     },
     {
       name: '--mimi-sidebar-text',
-      default: '0.8125rem',
+      default: '14px',
       preset: true,
       description: 'Tamaño del texto de los ítems.',
     },
@@ -2845,15 +2845,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-sidebar-item-hover',
-      default: 'accent',
-      inherits: '--mimi-accent',
+      default: 'highlight-bg',
+      inherits: '--mimi-highlight-bg',
       preset: false,
       description: 'Fondo de un ítem con el ratón encima.',
     },
     {
       name: '--mimi-sidebar-item-current',
-      default: 'accent',
-      inherits: '--mimi-accent',
+      default: 'selected-bg',
+      inherits: '--mimi-selected-bg',
       preset: false,
       description: 'Fondo del ítem actual.',
     },

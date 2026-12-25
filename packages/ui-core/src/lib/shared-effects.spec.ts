@@ -54,6 +54,7 @@ describe('la luz y la píldora, en una sola pieza', () => {
   /** «Los 8» (0.11.1): cada uno, con las piezas compartidas que pide su diseño. */
   const SHARED: Readonly<Record<string, readonly string[]>> = {
     command: ['utils/light', 'utils/list-pill'],
+    sidebar: ['utils/list-pill'],
   };
   for (const [name, pieces] of Object.entries(SHARED)) {
     it(`${name} usa ${pieces.join(' y ')}`, () => {

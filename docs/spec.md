@@ -2368,21 +2368,23 @@ Implementado en la G1.8. En el preset (`MimiToastTokens`): `radius`, `width`, `o
 
 #### Sidebar (`sidebar`, G5.1)
 
-| Variable                         | Qué controla                      | Hereda de               | Valor por defecto |
-| -------------------------------- | --------------------------------- | ----------------------- | ----------------- |
-| `--mimi-sidebar-width`           | Ancho abierta                     | —                       | `14.5rem`         |
-| `--mimi-sidebar-width-collapsed` | Ancho plegada                     | —                       | `3.75rem`         |
-| `--mimi-sidebar-sheet-width`     | Ancho de la hoja en el teléfono   | —                       | `18rem`           |
-| `--mimi-sidebar-padding`         | Relleno de la barra               | —                       | `0.5rem`          |
-| `--mimi-sidebar-item-height`     | Alto de cada ítem                 | —                       | `2.125rem`        |
-| `--mimi-sidebar-text`            | Tamaño del texto de los ítems     | —                       | `0.8125rem`       |
-| `--mimi-sidebar-button`          | Botones de plegar y de abrir      | —                       | `1.875rem`        |
-| `--mimi-sidebar-bg`              | Fondo de la barra                 | `--mimi-card`           | —                 |
-| `--mimi-sidebar-border`          | Borde de la barra y línea del pie | `--mimi-border`         | —                 |
-| `--mimi-sidebar-item-hover`      | Fondo de un ítem con el ratón     | `--mimi-accent`         | —                 |
-| `--mimi-sidebar-item-current`    | Fondo del ítem actual             | `--mimi-accent`         | —                 |
-| `--mimi-sidebar-badge-bg`        | Fondo de las insignias            | `--mimi-primary-subtle` | —                 |
-| `--mimi-sidebar-badge-fg`        | Texto de las insignias            | `--mimi-primary`        | —                 |
+| Variable                         | Qué controla                      | Hereda de               | Valor por defecto       |
+| -------------------------------- | --------------------------------- | ----------------------- | ----------------------- |
+| `--mimi-sidebar-width`           | Ancho abierta                     | —                       | `14.75rem`              |
+| `--mimi-sidebar-width-collapsed` | Ancho plegada                     | —                       | alto de un ítem + 21 px |
+| `--mimi-sidebar-sheet-width`     | Ancho de la hoja en el teléfono   | —                       | `18rem`                 |
+| `--mimi-sidebar-padding`         | Relleno de la barra               | —                       | `10px`                  |
+| `--mimi-sidebar-item-height`     | Alto de cada ítem                 | —                       | 34 / 40 / 46 px         |
+| `--mimi-sidebar-text`            | Tamaño del texto de los ítems     | —                       | 13 / 14 / 15,5 px       |
+| `--mimi-sidebar-button`          | Botones de plegar y de abrir      | —                       | `1.875rem`              |
+| `--mimi-sidebar-bg`              | Fondo de la barra                 | `--mimi-card`           | —                       |
+| `--mimi-sidebar-border`          | Borde de la barra y línea del pie | `--mimi-border`         | —                       |
+| `--mimi-sidebar-item-hover`      | Fondo de un ítem con el ratón     | `--mimi-highlight-bg`   | —                       |
+| `--mimi-sidebar-item-current`    | Fondo del ítem actual             | `--mimi-selected-bg`    | —                       |
+| `--mimi-sidebar-badge-bg`        | Fondo de las insignias            | `--mimi-primary-subtle` | —                       |
+| `--mimi-sidebar-badge-fg`        | Texto de las insignias            | `--mimi-primary`        | —                       |
+
+**En el estilo «Mimi» (0.11.1, 25/12/2026; diseño «Los 8»).** Los ítems son las filas de una lista: 34 / 40 / 46 px según el tamaño del contenedor (`mimiSize`; 44 como mínimo con el dedo), en píldora, con el ícono de 18 px. Una sola píldora (`MimiListPill`, en `mimiSidebarContent` y otra en `mimiSidebarFooter`) sigue al ratón y al teclado y vuelve a la página actual, en violeta suave; no hay luz. Plegada, la barra mide el alto de un ítem más 21 px: cada fila es un círculo con su ícono en el centro. Abierta mide 236 px (4 más que antes: la letra pasa de 13 a 14 y el relleno, de 8 a 11). El ítem que se mueve (al plegar) lleva la píldora pegada: solo se desliza de un ítem a otro. «Simple» apaga `--mimi-row-icon` y las `--mimi-sidebar-*` que no están en la tabla, y queda como antes: 232 / 60 px, ítems de 34 px y fondo `--mimi-accent`.
 
 **En ui-core desde la 0.9.4** (diseño aprobado el 14/12/2026). Ninguno nuevo en `theme-base.css`. En el preset (`components.sidebar`, `MimiSidebarTokens`): `width`, `widthCollapsed`, `sheetWidth`, `padding`, `itemHeight`, `text` y `button`. **Decidido por defecto (15/12/2026), pendiente de revisión del usuario:** `primary-text` del diseño, que no existe en el tema, es `--mimi-primary`.
 

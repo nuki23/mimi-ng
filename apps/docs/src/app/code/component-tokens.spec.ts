@@ -142,6 +142,18 @@ const GLOBALS = new Set([
   '--mimi-file-upload-dropzone',
   '--mimi-file-upload-dropzone-active',
   '--mimi-file-upload-dropzone-active-border',
+  // Sidebar en «Mimi» (0.11.1), que «Simple» apaga, y el alto de sus ítems.
+  '--mimi-sidebar-item-h',
+  '--mimi-sidebar-fold-w',
+  '--mimi-sidebar-w',
+  '--mimi-sidebar-p',
+  '--mimi-sidebar-gap',
+  '--mimi-sidebar-fg',
+  '--mimi-sidebar-fg-hover',
+  '--mimi-sidebar-weight',
+  '--mimi-sidebar-badge-h',
+  '--mimi-sidebar-badge-text',
+  '--mimi-sidebar-motion',
   // Lo mismo en Toggle Group (G2.1).
   '--mimi-toggle-group-count',
   '--mimi-toggle-group-index',

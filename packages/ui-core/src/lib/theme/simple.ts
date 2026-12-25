@@ -57,6 +57,17 @@ const OFF = {
   '--mimi-section-text': 'initial',
   '--mimi-section-case': 'initial',
   '--mimi-section-tracking': 'initial',
+  // Sidebar (0.11.1).
+  '--mimi-row-icon': 'initial',
+  '--mimi-sidebar-w': 'initial',
+  '--mimi-sidebar-p': 'initial',
+  '--mimi-sidebar-gap': 'initial',
+  '--mimi-sidebar-fg': 'initial',
+  '--mimi-sidebar-fg-hover': 'initial',
+  '--mimi-sidebar-weight': 'initial',
+  '--mimi-sidebar-badge-h': 'initial',
+  '--mimi-sidebar-badge-text': 'initial',
+  '--mimi-sidebar-motion': 'initial',
   // Hoja (0.11.1).
   '--mimi-sheet-bottom-radius': 'initial',
   '--mimi-sheet-enter': 'initial',

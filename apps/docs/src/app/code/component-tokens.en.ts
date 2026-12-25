@@ -382,7 +382,8 @@ export const TOKEN_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
   '--mimi-image-preview-radius': 'Corner radius of the gallery thumbnails.',
   '--mimi-image-preview-tool': 'Diameter of the round viewer buttons.',
   '--mimi-sidebar-width': 'Width when open.',
-  '--mimi-sidebar-width-collapsed': 'Width when collapsed, icons only.',
+  '--mimi-sidebar-width-collapsed':
+    'Width when collapsed, icons only (the height of an item plus 21px).',
   '--mimi-sidebar-sheet-width': 'Width of the sheet on phones.',
   '--mimi-sidebar-padding': 'Padding of the bar.',
   '--mimi-sidebar-item-height': 'Height of each item.',

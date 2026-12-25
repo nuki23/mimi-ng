@@ -803,7 +803,14 @@
         "components/sidebar/sidebar-texts.ts",
         "components/sidebar/index.ts"
       ],
-      "registryDependencies": ["button", "sheet", "tooltip", "utils/cn", "utils/sheet"]
+      "registryDependencies": [
+        "button",
+        "sheet",
+        "tooltip",
+        "utils/cn",
+        "utils/list-pill",
+        "utils/sheet"
+      ]
     },
     "image-preview": {
       "type": "component",

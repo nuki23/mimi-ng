@@ -266,8 +266,10 @@
       "sheet",
       "tooltip",
       "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
