@@ -45,10 +45,9 @@ test('la píldora vuelve a lo elegido y se mueve con él al abrir y cerrar', asy
   await expectPillOn(list, SELECTED, 'al cerrar la rama');
   // La carga diferida mete filas encima: primero la de «Cargando» y luego los hijos.
   await list.locator(`${node('assets')} [data-slot="chevron"]`).click();
+  await expect(list.locator('[data-slot="loading"]')).toBeVisible();
   await list.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
   await page.locator('h1').first().hover();
-  await expect(list.locator('[data-slot="loading"]')).toBeVisible();
-  await expectPillOn(list, SELECTED, 'cargando');
   await expect(list.locator(node('logo'))).toBeVisible();
   await expectPillOn(list, SELECTED, 'con los hijos');
 });

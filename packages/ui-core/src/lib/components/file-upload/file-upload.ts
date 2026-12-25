@@ -23,6 +23,7 @@ import type { FormValueControl } from '@angular/forms/signals';
 import { MimiButton } from '@/components/ui/button';
 import { MimiProgress } from '@/components/ui/progress';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight, lightStyles } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_FIELD_CONTROL,
@@ -89,14 +90,15 @@ export function mimiFormatFileSize(bytes: number, locale: string): string {
  * La zona es un campo que funciona como botón (utils/field-styles, 12/11/2026): foco de campo (borde
  * del anillo y halo, solo con el teclado), al hacer clic se hunde y le crece el halo, deshabilitado
  * con el token y solo lectura (`aria-disabled`: un botón no admite `aria-readonly`) con el fondo
- * de solo lectura, sin hover ni clic. Su borde punteado de 2px es el del diseño.
+ * de solo lectura, sin hover ni clic. Su borde es punteado, y desde la 0.11.1 lleva la luz.
  */
 const ZONE_BASE = cn(
-  'flex w-full cursor-pointer flex-col items-center justify-center gap-2 p-[var(--mimi-file-upload-p,1rem)] text-center font-sans text-foreground',
-  'min-h-[var(--mimi-file-upload-min-h,var(--mimi-file-upload-height,176px))] rounded-[var(--mimi-file-upload-radius,var(--mimi-radius-card,1rem))] border-[length:calc(var(--mimi-border-width,1px)*2)]',
+  lightStyles,
+  'mimi-shape flex w-full cursor-pointer flex-col items-center justify-center gap-2 p-[var(--mimi-file-upload-p,1rem)] text-center font-sans text-foreground',
+  'min-h-[var(--mimi-file-upload-min-h,var(--mimi-file-upload-height,176px))] rounded-[var(--mimi-file-upload-radius,var(--mimi-radius-card,1rem))] border-[length:var(--mimi-file-upload-line,calc(var(--mimi-border-width,1px)*2))]',
   'mimi-transition outline-none',
   'focus-visible:border-[color:var(--mimi-input-border-focus,var(--mimi-ring))] focus-visible:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] focus-visible:ring-ring-soft',
-  'not-disabled:not-aria-disabled:active:scale-(--mimi-press-scale) not-disabled:not-aria-disabled:active:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] not-disabled:not-aria-disabled:active:ring-ring-soft',
+  'not-disabled:not-aria-disabled:active:scale-[var(--mimi-press-scale-field,var(--mimi-press-scale))] not-disabled:not-aria-disabled:active:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] not-disabled:not-aria-disabled:active:ring-ring-soft',
   'disabled:cursor-not-allowed disabled:opacity-[var(--mimi-input-disabled-opacity,var(--mimi-disabled-opacity,0.5))]',
   'aria-disabled:cursor-default aria-disabled:bg-[color:var(--mimi-input-readonly)]',
 );
@@ -107,7 +109,7 @@ const ZONE = {
   ),
   over: cn(
     ZONE_BASE,
-    'scale-[1.01] border-solid border-[color:var(--mimi-file-upload-active-border,var(--mimi-file-upload-dropzone-active-border,var(--mimi-ring)))] bg-[color:var(--mimi-file-upload-active-bg,var(--mimi-file-upload-dropzone-active,var(--mimi-primary-subtle)))] shadow-[shadow:var(--mimi-file-upload-active-shadow,0_0_0_4px_var(--mimi-ring-soft))] motion-reduce:scale-100',
+    'scale-[var(--mimi-file-upload-over-scale,1.01)] [border-style:var(--mimi-file-upload-over-line,solid)] border-[color:var(--mimi-file-upload-active-border,var(--mimi-file-upload-dropzone-active-border,var(--mimi-ring)))] bg-[color:var(--mimi-file-upload-active-bg,var(--mimi-file-upload-dropzone-active,var(--mimi-primary-subtle)))] shadow-[shadow:var(--mimi-file-upload-active-shadow,0_0_0_4px_var(--mimi-ring-soft))] motion-reduce:scale-100',
   ),
   invalid: cn(
     ZONE_BASE,
@@ -115,12 +117,13 @@ const ZONE = {
   ),
 } as const;
 const ICON_BASE =
-  'inline-flex size-[var(--mimi-file-upload-icon-s,var(--mimi-file-upload-icon-size,44px))] items-center justify-center rounded-full [&_svg]:size-[var(--mimi-file-upload-svg,22px)]';
+  'inline-flex size-[var(--mimi-file-upload-icon-s,var(--mimi-file-upload-icon-size,44px))] items-center justify-center rounded-[var(--mimi-file-upload-icon-radius,9999px)] [transition:translate_var(--mimi-spring,0s),scale_var(--mimi-spring,0s),background-color_var(--mimi-spring,0s),color_var(--mimi-spring,0s)] motion-reduce:transition-none [&_svg]:size-[var(--mimi-file-upload-svg,22px)]';
 const ICON = {
   idle: cn(ICON_BASE, 'bg-muted text-foreground'),
   over: cn(
     ICON_BASE,
-    'bg-primary text-primary-foreground animate-[mimi-bob_1s_ease-in-out_infinite] motion-reduce:animate-none',
+    'bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] animate-[var(--mimi-file-upload-over-animation,mimi-bob_1s_ease-in-out_infinite)] motion-reduce:animate-none',
+    'motion-safe:[translate:var(--mimi-file-upload-icon-lift,none)] motion-safe:[scale:var(--mimi-file-upload-icon-grow,none)]',
   ),
 } as const;
 
@@ -143,9 +146,11 @@ let nextId = 0;
   // `size`: alto mínimo 136 / 176 / 216 px, relleno, ícono 36 / 44 / 52 px y los textos.
   // La lista de archivos (`mimi-file-item`) no cambia: su `size` es el peso del archivo.
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
+  imports: [MimiLight],
   template: `
     <button
       #zone
+      mimiLight
       type="button"
       [id]="controlId()"
       [class]="zoneClasses()"
@@ -486,8 +491,13 @@ const TYPE_ICON = {
 
 const ITEM_BASE = cn(
   'flex items-center gap-3 border-[length:var(--mimi-border-width,1px)] bg-card p-2.5 text-card-foreground shadow-[shadow:var(--mimi-shadow-neutral)]',
-  'rounded-[var(--mimi-file-upload-item-radius,var(--mimi-radius,0.75rem))]',
+  // El radio de la miniatura más el relleno; en «Simple», `--mimi-radius`, como antes.
+  'rounded-[var(--mimi-file-upload-item-radius,var(--mimi-file-upload-card,var(--mimi-radius,0.75rem)))]',
+  '[transition:opacity_var(--mimi-row-enter,0s),translate_var(--mimi-row-enter,0s)] motion-reduce:transition-none starting:[opacity:var(--mimi-row-enter-opacity,1)] starting:[translate:var(--mimi-row-enter-from,0_0)]',
 );
+/** El cuadro de la miniatura o del ícono de un archivo. */
+const THUMB =
+  'size-[var(--mimi-file-upload-thumb-size,var(--mimi-file-upload-thumb,44px))] shrink-0 rounded-[var(--mimi-file-upload-thumb-radius,var(--mimi-radius-sm))]';
 const ITEM = {
   default: cn(ITEM_BASE, 'border-border'),
   error: cn(
@@ -509,18 +519,13 @@ const ITEM = {
   imports: [MimiButton, MimiProgress],
   template: `
     @if (thumbnail(); as url) {
-      <img
-        alt=""
-        data-slot="thumbnail"
-        class="size-[var(--mimi-file-upload-thumb-size,44px)] shrink-0 rounded-[var(--mimi-radius-sm)] object-cover"
-        [src]="url"
-      />
+      <img alt="" data-slot="thumbnail" class="object-cover" [class]="thumb" [src]="url" />
     } @else {
       <span
         aria-hidden="true"
         data-slot="icon"
-        class="inline-flex size-[var(--mimi-file-upload-thumb-size,44px)] shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] [&_svg]:size-5"
-        [class]="typeIcon().tone"
+        class="inline-flex items-center justify-center [&_svg]:size-5"
+        [class]="thumb + ' ' + typeIcon().tone"
       >
         @if (customIcon()) {
           <ng-content select="[mimiFileIcon]" />
@@ -553,7 +558,7 @@ const ITEM = {
         @case ('uploading') {
           <span class="flex items-center gap-2">
             <mimi-progress
-              class="flex-1 [--mimi-progress-height:5px]"
+              class="flex-1 [--mimi-progress-height:var(--mimi-file-upload-bar,5px)]"
               [value]="progress()"
               aria-label="{{ texts.uploading(fileName()) }}"
             />
@@ -596,7 +601,7 @@ const ITEM = {
         type="button"
         variant="outline"
         size="sm"
-        class="h-[30px]"
+        class="h-[var(--mimi-file-upload-action,30px)]"
         (click)="retry.emit()"
       >
         {{ texts.retry }}
@@ -609,7 +614,7 @@ const ITEM = {
       variant="ghost"
       size="icon"
       data-slot="remove"
-      class="relative mimi-touch size-[30px] text-muted-foreground hover:bg-destructive-soft hover:text-destructive-soft-foreground [&_svg]:size-4"
+      class="relative mimi-touch size-[var(--mimi-file-upload-action,30px)] text-muted-foreground hover:bg-destructive-soft hover:text-destructive-soft-foreground [&_svg]:size-4"
       [attr.aria-label]="texts.remove(fileName())"
       (click)="onRemove()"
     >
@@ -667,6 +672,7 @@ export class MimiFileItem {
   readonly remove = output<void>();
   readonly retry = output<void>();
 
+  protected readonly thumb = THUMB;
   protected readonly customIcon = contentChild(MimiFileIcon);
   // `read: ElementRef`: en un botón con `mimiBtn` (un componente), la referencia sería el componente.
   private readonly removeButton = viewChild.required('removeButton', {

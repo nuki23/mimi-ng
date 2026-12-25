@@ -595,11 +595,11 @@ export interface MimiFileUploadTokens {
   radius?: string;
   /** Alto mínimo de la zona (176px). */
   height?: string;
-  /** Círculo del ícono (44px). */
+  /** Cuadro del ícono (48px). */
   iconSize?: string;
-  /** Radio de cada fila (el global `radius`). */
+  /** Radio de cada fila (el global `radius-card`). */
   itemRadius?: string;
-  /** Miniatura de cada fila (44px). */
+  /** Miniatura de cada fila (40px). */
   thumbSize?: string;
 }
 

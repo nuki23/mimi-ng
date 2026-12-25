@@ -520,8 +520,12 @@
   --mimi-sidebar-badge-h: 20px;
   --mimi-sidebar-badge-text: 0.71875rem;
   --mimi-sidebar-motion: calc(0.45s * var(--mimi-motion-scale)) var(--mimi-ease-glide);
-  /* Tree (0.11.1): dónde empiezan las filas, la sangría de cada nivel con su línea, la caja y el
-     giro de la flecha, y la entrada de las filas nuevas, desde arriba. */
+  /* Las filas nuevas (Tree, archivos de File Upload) entran desde arriba. */
+  --mimi-row-enter: calc(0.35s * var(--mimi-motion-scale));
+  --mimi-row-enter-from: 0 -6px;
+  --mimi-row-enter-opacity: 0;
+  /* Tree (0.11.1): dónde empiezan las filas, la sangría de cada nivel con su línea, y la caja y el
+     giro de la flecha. */
   --mimi-tree-start: 12px;
   --mimi-tree-step: 30px;
   --mimi-tree-guide: var(--mimi-border);
@@ -529,9 +533,23 @@
   --mimi-tree-turn: calc(0.45s * var(--mimi-motion-scale));
   --mimi-tree-gap: 8px;
   --mimi-tree-pe: 12px;
-  --mimi-tree-enter: calc(0.35s * var(--mimi-motion-scale));
-  --mimi-tree-enter-from: 0 -6px;
-  --mimi-tree-enter-opacity: 0;
+  /* File Upload (0.11.1): la línea de puntos; con un archivo encima, el ícono sube (sin agrandar la
+     zona ni balancearse); y cada archivo, una tarjeta con la miniatura en paralelo a su esquina. */
+  --mimi-file-upload-line: calc(var(--mimi-border-width, 1px) * 1.5);
+  --mimi-file-upload-over-scale: 1;
+  --mimi-file-upload-over-line: dashed;
+  --mimi-file-upload-over-animation: none;
+  --mimi-file-upload-icon-lift: 0 -6px;
+  --mimi-file-upload-icon-grow: 1.12;
+  --mimi-file-upload-emblem: 48px;
+  --mimi-file-upload-emblem-sm: 40px;
+  --mimi-file-upload-emblem-lg: 56px;
+  --mimi-file-upload-icon-radius: var(--mimi-radius);
+  --mimi-file-upload-card: var(--mimi-radius-card);
+  --mimi-file-upload-thumb: 40px;
+  --mimi-file-upload-thumb-radius: max(0px, calc(var(--mimi-radius-card) - 10px));
+  --mimi-file-upload-bar: 6px;
+  --mimi-file-upload-action: 34px;
   /* Hoja (0.11.1): abajo, el radio de una opción de 44 px más 8 de margen y su borde (31); la
      entrada, sin rebote; y lo redondo que va suelto (su X), que con el radio en 0 queda recto. */
   --mimi-sheet-bottom-radius: min(
@@ -672,9 +690,12 @@
   --mimi-otp-gap-s: var(--mimi-otp-gap, 8px);
   --mimi-file-upload-min-h: var(--mimi-file-upload-height, 176px);
   --mimi-file-upload-p: 1rem;
-  --mimi-file-upload-icon-s: var(--mimi-file-upload-icon-size, 44px);
+  --mimi-file-upload-icon-s: var(
+    --mimi-file-upload-icon-size,
+    var(--mimi-file-upload-emblem, 44px)
+  );
   --mimi-file-upload-svg: 22px;
-  --mimi-file-upload-title: 0.875rem;
+  --mimi-file-upload-title: var(--mimi-control-text, 0.875rem);
   --mimi-file-upload-hint: 0.78125rem;
   /* Card: el relleno de las piezas y el hueco entre dos seguidas. */
   --mimi-card-p: var(--mimi-card-padding, 1.5rem);
@@ -780,9 +801,9 @@
   --mimi-otp-gap-s: 6px;
   --mimi-file-upload-min-h: 136px;
   --mimi-file-upload-p: 0.75rem;
-  --mimi-file-upload-icon-s: 36px;
+  --mimi-file-upload-icon-s: var(--mimi-file-upload-emblem-sm, 36px);
   --mimi-file-upload-svg: 18px;
-  --mimi-file-upload-title: 0.8125rem;
+  --mimi-file-upload-title: var(--mimi-control-text-sm, 0.8125rem);
   --mimi-file-upload-hint: 0.75rem;
   --mimi-card-p: 1rem;
   --mimi-card-gap-s: 0.75rem;
@@ -884,9 +905,9 @@
   --mimi-otp-gap-s: 10px;
   --mimi-file-upload-min-h: 216px;
   --mimi-file-upload-p: 1.5rem;
-  --mimi-file-upload-icon-s: 52px;
+  --mimi-file-upload-icon-s: var(--mimi-file-upload-emblem-lg, 52px);
   --mimi-file-upload-svg: 26px;
-  --mimi-file-upload-title: 0.9375rem;
+  --mimi-file-upload-title: var(--mimi-control-text-lg, 0.9375rem);
   --mimi-file-upload-hint: 0.84375rem;
   --mimi-card-p: 2rem;
   --mimi-card-gap-s: 1.25rem;

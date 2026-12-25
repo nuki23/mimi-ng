@@ -403,8 +403,8 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
     'flex h-[var(--mimi-tree-row-h,var(--mimi-tree-row-height,32px))] cursor-pointer items-center gap-[var(--mimi-tree-gap,0.375rem)] rounded-[var(--mimi-tree-row-radius,var(--mimi-list-radius,var(--mimi-radius-sm)))] pe-[var(--mimi-tree-pe,0.5rem)] text-foreground outline-none select-none',
     // Los dos fondos: los pinta la píldora con estos colores; sin ella, la fila.
     '[--mimi-pill-bg:var(--mimi-tree-hover,var(--mimi-highlight-bg,var(--mimi-accent)))] [--mimi-pill-selected:var(--mimi-tree-selected,var(--mimi-selected-bg,var(--mimi-primary-subtle)))]',
-    // Las filas nuevas entran desde arriba en «Mimi» (`--mimi-tree-enter`).
-    'transition-[background-color,box-shadow,opacity,translate] duration-[var(--mimi-tree-enter,150ms)] motion-reduce:transition-none starting:[opacity:var(--mimi-tree-enter-opacity,1)] starting:[translate:var(--mimi-tree-enter-from,0_0)]',
+    // Las filas nuevas entran desde arriba en «Mimi» (`--mimi-row-enter`).
+    'transition-[background-color,box-shadow,opacity,translate] duration-[var(--mimi-row-enter,150ms)] motion-reduce:transition-none starting:[opacity:var(--mimi-row-enter-opacity,1)] starting:[translate:var(--mimi-row-enter-from,0_0)]',
     'not-in-data-disabled:hover:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))] in-data-disabled:cursor-not-allowed',
     'focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]',
     // Elegido (decidido por el usuario, 12/11/2026): fondo suave de la marca y texto de la marca;

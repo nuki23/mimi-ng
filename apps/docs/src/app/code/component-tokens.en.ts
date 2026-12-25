@@ -270,7 +270,7 @@ export const TOKEN_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
   '--mimi-file-upload-active-border': 'Border with files over it.',
   '--mimi-file-upload-radius': 'Zone radius.',
   '--mimi-file-upload-height': 'Zone height.',
-  '--mimi-file-upload-icon-size': 'Icon circle.',
+  '--mimi-file-upload-icon-size': 'Icon box.',
   '--mimi-file-upload-item-radius': 'Radius of each row.',
   '--mimi-file-upload-thumb-size': 'Thumbnail of each row.',
   '--mimi-color-picker-swatch-selected-shadow': 'Ring of the selected swatch.',

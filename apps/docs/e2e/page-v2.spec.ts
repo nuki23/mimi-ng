@@ -331,7 +331,9 @@ test('teléfono: «Componentes · Button» abre la lista, navega y marca la pág
   await expect(current).toBeInViewport();
   // Cada opción, área táctil de 44 px como mínimo.
   expect((await current.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-  expect((await filter.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  // El buscador es un campo (0.11.1): se mide su caja, con el borde.
+  const search = sheet.locator('[data-slot="search"]');
+  expect((await search.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   // Filtrar y elegir con el teclado.
   await filter.fill('tool');
   await expect(sheet.getByRole('option')).toHaveCount(2);

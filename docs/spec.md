@@ -2761,6 +2761,8 @@ Zona: borde de 2px (discontinuo; continuo con archivo encima), relleno 16px, sep
 
 **Implementada en la G2.11 (05/11/2026), sin cambios en la tabla.** En el preset (`MimiFileUploadTokens`): `radius`, `height`, `iconSize`, `itemRadius` y `thumbSize`. Los globales del Grupo 2 con respaldo (`var(--mimi-file-upload-dropzone,var(--mimi-muted))`, `var(--mimi-file-upload-dropzone-active,var(--mimi-primary-subtle))`, `var(--mimi-file-upload-dropzone-active-border,var(--mimi-ring))`). El error de una fila usa `destructive-soft-foreground` (no es un error de campo).
 
+**En el estilo «Mimi» (0.11.1, 25/12/2026; diseño «Los 8»).** Los valores de arriba son los de «Simple». La zona lleva la luz de los campos (`mimiLight`; en rojo con error), radio de 26 px, línea de puntos de 1,5 px y el ícono en un cuadro de 40 / 48 / 56 px con radio de 16. Con un archivo encima se pinta de violeta suave, el borde sigue siendo de puntos, la zona no crece y el ícono sube 6 px y crece un 12 % con el muelle (nada con movimiento reducido). Cada archivo es una tarjeta de radio 26 con la miniatura de 40 px y radio 16 (26 menos los 10 de relleno), el avance de 6 px y los botones «Reintentar» y quitar de 34 px, redondos; entra desde arriba (`--mimi-row-enter`, la misma entrada de Tree). El fondo de la zona sigue siendo `--mimi-file-upload-dropzone` y el color del ícono de cada archivo, el de su tipo.
+
 ##### Color Picker (`color-picker`)
 
 Diseño: `Color Picker` (y `F3 Archivos Tags Toggle Color`, §12).
