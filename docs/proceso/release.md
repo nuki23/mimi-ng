@@ -73,7 +73,7 @@ En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.10.0`) y `X.Y.W` la ant
 
 Datos de `wrangler.jsonc` (raíz del repositorio), que lee Workers Builds: el Worker sirve solo archivos estáticos de `./dist/docs/browser` (la salida de `pnpm build:docs`), en modo SPA (`not_found_handling: "single-page-application"`), y solo en el dominio propio, ng.mimiworks.dev (`workers_dev: false`, `preview_urls: false`).
 
-1. Después de fusionar, comprobar en Cloudflare (Workers & Pages → `mimi-ng-docs` → «Deployments») que el último despliegue es el del commit de la versión y que terminó bien.
+1. **Después de fusionar, no abrir el sitio todavía.** Esperar en Cloudflare (Workers & Pages → `mimi-ng-docs` → «Deployments») a que el último despliegue sea el del commit de la versión y diga que terminó bien. A mitad del despliegue, el servidor puede contestar `index.html` por un JS o CSS que todavía no tiene o ya no tiene. Desde el 25/12/2026 la página se recupera sola con una recarga o avisa con un botón «Recargar» (spec 10, «Caché»), pero mientras el despliegue no termine puede volver a fallar.
 2. Si el build falló, abrir su registro en el mismo panel, arreglar la causa en una rama (con su PR) o, si fue algo pasajero de Cloudflare, usar «Retry build».
 3. Comprobar el sitio en el navegador con **Ctrl+F5** (recarga sin caché): la versión nueva en la landing y en la página de Instalación, y una página de un componente nuevo. `index.html` no tiene caché larga, pero el navegador puede mostrar la versión anterior hasta recargar.
 

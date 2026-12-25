@@ -12,6 +12,7 @@ interface PublicNodeFs {
   mkdtempSync(prefix: string): string;
   mkdirSync(path: string, options: { recursive: true }): void;
   writeFileSync(path: string, data: string): void;
+  readFileSync(path: string, encoding: 'utf8'): string;
   rmSync(path: string, options: { recursive: true; force: true }): void;
 }
 interface PublicNodePath {
@@ -45,6 +46,25 @@ describe('archivos de apps/docs/public', () => {
     const result = check();
     expect(result.stderr).toBe('');
     expect(result.status).toBe(0);
+  });
+
+  it('_headers: ningún archivo con caché larga (un HTML mal servido quedaría guardado)', () => {
+    const headers = nodeFs.readFileSync(
+      nodePath.join(node.cwd(), 'apps', 'docs', 'public', '_headers'),
+      'utf8',
+    );
+    const lines = headers.split(/\r?\n/).filter((line) => line && !line.startsWith('#'));
+    const values = lines.filter((line) => /cache-control/i.test(line));
+    expect(lines.filter((line) => line.startsWith('/'))).toEqual([
+      '/main-*',
+      '/chunk-*',
+      '/polyfills-*',
+      '/styles-*',
+    ]);
+    expect(values).toHaveLength(4);
+    expect(new Set(values)).toEqual(
+      new Set(['  Cache-Control: public, max-age=0, must-revalidate']),
+    );
   });
 
   describe('el script', () => {
