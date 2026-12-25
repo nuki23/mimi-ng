@@ -303,6 +303,9 @@ describe('Valores por defecto de las tablas «Variables CSS»', () => {
   for (const component of Object.keys(COMPONENT_TOKENS) as TokenComponent[]) {
     it(`${component}: son los que da el tema «Mimi»`, () => {
       const code = expressions(source(component));
+      // El relleno que declara el propio panel (Color Picker): su radio sale de él.
+      const padding = /\[--mimi-panel-p:([^\]]+)\]/.exec(source(component))?.[1];
+      const own: Env = padding ? { '--mimi-panel-p': padding } : {};
       const found = new Map<string, Record<Size | 'dark', Found[]>>();
       const read = (key: Size | 'dark', env: Env) => {
         const visit = (name: string, value: Found) => {
@@ -313,8 +316,8 @@ describe('Valores por defecto de las tablas «Variables CSS»', () => {
         const short = COMPONENT_TOKENS[component].map((t) => t.name).filter((n) => n in env);
         for (const css of [...code, ...short.map((n) => `var(${n})`)]) resolve(css, env, visit);
       };
-      for (const size of SIZES) read(size, LIGHT[size]);
-      read('dark', DARK);
+      for (const size of SIZES) read(size, { ...LIGHT[size], ...own });
+      read('dark', { ...DARK, ...own });
 
       const wrong = COMPONENT_TOKENS[component]
         .filter((token) => !ELSEWHERE.has(token.name))

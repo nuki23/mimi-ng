@@ -24,6 +24,7 @@
       "utils/light",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],

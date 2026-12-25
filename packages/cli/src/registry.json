@@ -615,6 +615,7 @@
         "utils/field-styles",
         "utils/overlay-config",
         "utils/light",
+        "utils/pill",
         "utils/size"
       ]
     },

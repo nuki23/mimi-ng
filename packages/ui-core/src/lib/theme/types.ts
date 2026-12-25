@@ -609,19 +609,19 @@ export interface MimiFileUploadTokens {
  * `-swatch-border`).
  */
 export interface MimiColorPickerTokens {
-  /** Radio del panel (el global `radius`). */
+  /** Radio del panel (30 / 35 / 38px: el de sus campos más el relleno y el borde). */
   radius?: string;
-  /** Ancho del panel (280px). */
+  /** Ancho del panel (300px). */
   width?: string;
   /** Relleno y separación (12px). */
   padding?: string;
-  /** Alto del área de saturación (150px). */
+  /** Alto del área de saturación (160px). */
   areaHeight?: string;
-  /** Radio del área (el global `radius-sm`). */
+  /** Radio del área (el de Input en su tamaño). */
   areaRadius?: string;
-  /** Alto de la barra de tono (12px). */
+  /** Alto de la barra de tono (16px). */
   hueHeight?: string;
-  /** Separación de las muestras (6px). */
+  /** Separación de las muestras (7px). */
   swatchGap?: string;
 }
 

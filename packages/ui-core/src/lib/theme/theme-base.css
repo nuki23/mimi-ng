@@ -533,6 +533,32 @@
   --mimi-tree-turn: calc(0.45s * var(--mimi-motion-scale));
   --mimi-tree-gap: 8px;
   --mimi-tree-pe: 12px;
+  /* Lo elegido sobre un color o una foto (muestras, miniaturas): un anillo violeta separado 2 px, y
+     el del foco por fuera de él. */
+  --mimi-picked-ring: 0 0 0 2px var(--mimi-popover), 0 0 0 4px var(--mimi-primary);
+  --mimi-picked-focus: 5px;
+  /* Color Picker (0.11.1): el panel de 300 px, los tiradores de 24, ocho muestras de 28 por fila y
+     el formato como un segmentado, encima del valor. */
+  --mimi-color-picker-w: 300px;
+  --mimi-color-picker-area-h: 160px;
+  --mimi-color-picker-area-edge: inset 0 0 0 var(--mimi-border-width, 1px) var(--mimi-border);
+  --mimi-color-picker-hue-h: 16px;
+  --mimi-color-picker-knob: 24px;
+  --mimi-color-picker-knob-line: calc(var(--mimi-border-width, 1px) * 3);
+  --mimi-color-picker-knob-shadow: 0 0 0 1px oklch(0 0 0 / 0.45), 0 3px 8px oklch(0 0 0 / 0.35);
+  --mimi-color-picker-edge: oklch(0.6 0 0 / 0.4);
+  --mimi-color-picker-swatch-room: 7px;
+  --mimi-color-picker-row: 12px;
+  --mimi-color-picker-touch: var(--mimi-list-touch);
+  --mimi-color-picker-text: 0.84375rem;
+  --mimi-color-picker-format-w: 100%;
+  --mimi-color-picker-format-p: 4px;
+  --mimi-color-picker-format-item: auto;
+  --mimi-color-picker-format-on: transparent;
+  --mimi-color-picker-format-edge: 0 0 transparent;
+  --mimi-color-picker-pill: block;
+  --mimi-color-picker-chip: 22px;
+  --mimi-color-picker-chevron: block;
   /* File Upload (0.11.1): la línea de puntos; con un archivo encima, el ícono sube (sin agrandar la
      zona ni balancearse); y cada archivo, una tarjeta con la miniatura en paralelo a su esquina. */
   --mimi-file-upload-line: calc(var(--mimi-border-width, 1px) * 1.5);

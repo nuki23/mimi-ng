@@ -49,7 +49,7 @@ const FIXED_PATTERNS: [string, RegExp][] = [
 /** Excepciones con su razón: archivo → cuántas coincidencias se permiten. */
 const FIXED_ALLOWED: Record<string, { count: number; why: string }> = {
   'color-picker/color-picker.ts': {
-    count: 16,
+    count: 14,
     why: 'El espectro de tonos y el área de saturación son colores reales (rgb), y el pulgar blanco con sombra negra tiene que verse sobre cualquier color; todos llevan su token de Color Picker. Los hex de los comentarios documentan el formato.',
   },
   'color-picker/color.ts': {
