@@ -289,6 +289,36 @@ describe('Contraste AA de los tokens (theme-base.css)', () => {
     }
   });
 
+  it('el borde del día elegido se distingue ≥ 3:1 del panel, de la banda y de su propio fondo', () => {
+    for (const [modeName, mode] of [
+      ['claro', light],
+      ['oscuro', dark],
+    ] as const) {
+      const { color } = contrastResolver(mode);
+      const srgb = (c: Oklab) => toLinearSrgb(c).map(encode);
+      const over = (name: string, under: number[]) => {
+        const c = color(`var(--mimi-${name})`);
+        return srgb(c).map((v, i) => v * c.alpha + under[i] * (1 - c.alpha));
+      };
+      const lum = (rgb: number[]) =>
+        rgb.map(decode).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+      const ratio = (a: number[], b: number[]) => {
+        const [hi, lo] = [lum(a), lum(b)].sort((p, q) => q - p);
+        return (hi + 0.05) / (lo + 0.05);
+      };
+      const panel = srgb(color('var(--mimi-popover)'));
+      for (const [where, under] of [
+        ['el panel', panel],
+        ['la banda', over('range-bg', panel)],
+      ] as const) {
+        const fill = over('selected-bg', under);
+        const border = over('selected-border', fill);
+        expect(ratio(border, under), `${modeName}: ${where}`).toBeGreaterThanOrEqual(3);
+        expect(ratio(border, fill), `${modeName}: su fondo, en ${where}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
   it('reproduce las cifras de contraste del diseño (F2 Tokens y Tonos, en reposo)', () => {
     const { color } = contrastResolver(light);
     const ratio = (text: string, bg: string) => {

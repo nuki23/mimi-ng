@@ -1,5 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { expect, openDoc, test } from './fixtures';
+import { openRows, piece } from './size-rows';
 
 /**
  * Alto contraste (colores forzados, M.45): el navegador cambia los fondos por los del sistema, así
@@ -152,6 +153,41 @@ test('Menú del teléfono: el idioma actual lleva su marca, también en «Mimi»
   await openDoc(page, '/docs/theme');
   await page.getByRole('button', { name: 'Abrir menú' }).click();
   await expect(page.locator('mimi-sheet-frame').getByText('✓')).toBeVisible();
+});
+
+test('Date Range: los extremos, los días de en medio y el atajo se distinguen (1.0-28)', async ({
+  page,
+}) => {
+  await openRows(page, 'own');
+  await piece(page, 'md', 'date-range').locator('button').first().click();
+  const panel = page.locator('[data-mimi-overlay-panel]:visible');
+  const preset = panel.locator('[data-slot="presets"] button').nth(1);
+  await preset.click();
+  if (!(await panel.isVisible()))
+    await piece(page, 'md', 'date-range').locator('button').first().click();
+  const chosen = panel.locator('[role="gridcell"][aria-selected="true"]');
+  await expect(chosen.first()).toBeVisible();
+  for (const day of await chosen.all()) expect(await marked(day)).toBe(true);
+  expect(await marked(panel.locator('[role="gridcell"][aria-selected="false"]').first())).toBe(
+    false,
+  );
+  const lines = await panel.locator('[role="gridcell"]').evaluateAll((days) =>
+    days.map((day) => {
+      const { borderBottomWidth } = getComputedStyle(day.parentElement!);
+      return { selected: day.getAttribute('aria-selected') === 'true', line: borderBottomWidth };
+    }),
+  );
+  const first = lines.findIndex((day) => day.selected);
+  const last = lines.findLastIndex((day) => day.selected);
+  expect(last - first).toBeGreaterThan(2);
+  for (const [i, { line }] of lines.entries()) {
+    if (i > first && i < last) expect(line, `día ${i}`).toBe('2px');
+    else if (i < first || i > last) expect(line, `día ${i}`).toBe('0px');
+  }
+  const presets = panel.locator('[data-slot="presets"] button');
+  await expect
+    .poll(async () => (await Promise.all((await presets.all()).map(marked))).filter(Boolean).length)
+    .toBe(1);
 });
 
 test('Time Picker: la hora elegida se distingue de las demás', async ({ page }) => {

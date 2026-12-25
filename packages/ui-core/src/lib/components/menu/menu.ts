@@ -284,7 +284,8 @@ const MENU_ITEM_BASE = [
   'relative flex h-[var(--mimi-menu-item-h,var(--mimi-menu-item-height,32px))] cursor-pointer items-center gap-2 px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] text-[length:var(--mimi-menu-text,0.875rem)] outline-none select-none',
   'rounded-[var(--mimi-menu-item-radius,var(--mimi-radius-option,var(--mimi-list-radius,var(--mimi-radius-sm))))]',
   'transition-[background-color] duration-120 ease-[ease] active:scale-(--mimi-press-scale)',
-  'aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:active:scale-100',
+  // Deshabilitado: se atenúa lo de dentro, no el ítem: el anillo del foco se ve entero.
+  'aria-disabled:cursor-not-allowed aria-disabled:[&>span,&>mimi-menu-sub-trigger>span]:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:active:scale-100',
   // El ítem con el foco de teclado (22/11/2026): un anillo interior con el color del foco, además
   // del fondo suave (1,1:1 a 1,2:1 frente al panel; WCAG 1.4.11 y 2.4.7 piden 3:1). Los ítems
   // reciben el foco (foco itinerante): `focus-visible`, y `data-nav="keyboard"` del panel para que

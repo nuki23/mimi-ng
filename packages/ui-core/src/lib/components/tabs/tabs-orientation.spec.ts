@@ -137,7 +137,7 @@ describe('MimiTabs: orientation (B.10)', { timeout: 20_000 }, () => {
     expect(host.style.flexDirection).toBe('column');
     expect(host.style.alignItems).toBe('');
     expect(tablist().classList).toContain(
-      'grid-cols-[repeat(var(--mimi-tabs-count),minmax(0,1fr))]',
+      'grid-cols-[repeat(var(--mimi-tabs-count),minmax(max-content,1fr))]',
     );
   });
 });

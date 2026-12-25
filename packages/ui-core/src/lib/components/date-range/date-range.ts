@@ -66,7 +66,7 @@ const PRESET_BASE = cn(
 const PRESET = {
   on: cn(
     PRESET_BASE,
-    'bg-[color:var(--mimi-selected-bg,var(--mimi-accent))] font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)] hover:bg-[color:var(--mimi-selected-bg,var(--mimi-accent))]',
+    'forced-colors:border-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:border-[color:Highlight] bg-[color:var(--mimi-selected-bg,var(--mimi-accent))] font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)] hover:bg-[color:var(--mimi-selected-bg,var(--mimi-accent))]',
   ),
   off: cn(PRESET_BASE, 'bg-transparent'),
 } as const;

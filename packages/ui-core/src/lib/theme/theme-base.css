@@ -348,7 +348,8 @@
      teclado); banda = rango o filas elegidas. */
   --mimi-selected-bg: color-mix(in srgb, var(--mimi-primary) 10%, transparent);
   --mimi-selected-fg: color-mix(in srgb, var(--mimi-primary) 88%, #000);
-  --mimi-selected-border: color-mix(in srgb, var(--mimi-primary) 68%, transparent);
+  /* 3:1 con lo de fuera y con su propio fondo, también en el calendario sobre la banda (0.11.1). */
+  --mimi-selected-border: color-mix(in srgb, var(--mimi-primary) 75%, transparent);
   --mimi-highlight-bg: color-mix(in srgb, var(--mimi-primary) 5%, var(--mimi-muted));
   --mimi-highlight-border: color-mix(in srgb, var(--mimi-primary) 12%, transparent);
   --mimi-range-bg: color-mix(in srgb, var(--mimi-primary) 6%, transparent);
@@ -1016,7 +1017,7 @@
   --mimi-glow-edge: oklch(1 0 0);
   --mimi-selected-bg: color-mix(in srgb, var(--mimi-primary) 12%, transparent);
   --mimi-selected-fg: color-mix(in srgb, var(--mimi-primary) 75%, #fff);
-  --mimi-selected-border: color-mix(in srgb, var(--mimi-primary) 60%, transparent);
+  --mimi-selected-border: color-mix(in srgb, var(--mimi-primary) 73%, transparent);
   --mimi-highlight-bg: color-mix(in srgb, var(--mimi-foreground) 8%, transparent);
   --mimi-highlight-border: color-mix(in srgb, var(--mimi-foreground) 8%, transparent);
   --mimi-range-bg: color-mix(in srgb, var(--mimi-primary) 7%, transparent);
