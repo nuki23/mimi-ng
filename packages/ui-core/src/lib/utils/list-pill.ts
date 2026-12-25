@@ -31,13 +31,16 @@ export const listItemSelectedStyles =
 const PILL =
   '-z-10 bg-[color:var(--mimi-pill-bg,var(--mimi-highlight-bg,var(--mimi-accent)))] shadow-[shadow:var(--mimi-highlight-shadow,0_0_transparent)] data-[selected]:bg-[color:var(--mimi-pill-selected,var(--mimi-selected-bg,var(--mimi-accent)))] data-[selected]:shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]';
 
-const ITEM = '[role="option"], [role^="menuitem"], [role="gridcell"], [mimiSidebarItem]';
+const ITEM =
+  '[role="option"], [role^="menuitem"], [role="gridcell"], [role="treeitem"], [mimiSidebarItem]';
 /**
  * Lo elegido: en una lista, `aria-selected`; en un grupo de radios de un menú, `aria-checked`; en
- * una navegación (Sidebar), la página actual.
+ * una navegación (Sidebar), la página actual; en un árbol, también una rama con `data-selected`.
  */
 const SELECTED =
-  '[aria-selected="true"], [role="menuitemradio"][aria-checked="true"], [mimiSidebarItem]:is([aria-current="page"], [aria-current="true"])';
+  '[aria-selected="true"], [role="treeitem"][data-selected], [role="menuitemradio"][aria-checked="true"], [mimiSidebarItem]:is([aria-current="page"], [aria-current="true"])';
+/** Lo que tiene un menú abierto. En un árbol, `aria-expanded` es una rama abierta: no cuenta. */
+const OPEN = '[aria-expanded="true"]:not([role="treeitem"])';
 
 /**
  * `return`: al salir vuelve a lo elegido. `fade`: se desvanece (acciones). `active`: se queda en el
@@ -47,8 +50,8 @@ export type MimiListPillMode = 'return' | 'fade' | 'active';
 
 /**
  * La píldora de una lista: sigue al puntero y al teclado y, al salir, vuelve a lo elegido
- * (`return`) o se desvanece (`fade`). Va en el contenedor de los ítems (`option`, `menuitem*` o
- * `gridcell`, o los de Sidebar), junto con `listPillStyles`. Con `null` no hay píldora.
+ * (`return`) o se desvanece (`fade`). Va en el contenedor de los ítems (`option`, `menuitem*`,
+ * `gridcell` o `treeitem`, o los de Sidebar), junto con `listPillStyles`. Con `null` no hay píldora.
  *
  * Es solo pintura (`aria-hidden`): lo elegido y lo activo los dicen los atributos de los ítems. Si
  * `--mimi-highlight-motion` es 0 o el sistema pide reducir el movimiento no se crea, y cada ítem
@@ -97,6 +100,7 @@ export class MimiListPill {
               attributeFilter: [
                 'data-active',
                 'data-nav',
+                'data-selected',
                 'aria-selected',
                 'aria-checked',
                 'aria-current',
@@ -156,9 +160,7 @@ export class MimiListPill {
       const focused = this.itemOf(this.element.ownerDocument.activeElement);
       if (focused?.matches(':focus-visible')) return focused;
     }
-    return (
-      this.find('[aria-expanded="true"]') ?? (this.mode() === 'return' ? this.find(SELECTED) : null)
-    );
+    return this.find(OPEN) ?? (this.mode() === 'return' ? this.find(SELECTED) : null);
   }
 
   private slides(): boolean {

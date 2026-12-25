@@ -339,7 +339,14 @@
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "tree": {
-    "items": ["checkbox", "utils/field-state", "utils/field-styles", "utils/size"],
+    "items": [
+      "checkbox",
+      "utils/field-state",
+      "utils/field-styles",
+      "utils/list-pill",
+      "utils/pill",
+      "utils/size"
+    ],
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   }

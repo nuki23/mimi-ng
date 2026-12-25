@@ -855,7 +855,7 @@
         "@angular/cdk": "^22.2.4",
         "@angular/forms": "^22.0.0"
       },
-      "registryDependencies": ["checkbox", "utils/cn", "utils/size"]
+      "registryDependencies": ["checkbox", "utils/cn", "utils/list-pill", "utils/size"]
     },
     "textarea": {
       "type": "component",

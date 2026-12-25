@@ -520,6 +520,18 @@
   --mimi-sidebar-badge-h: 20px;
   --mimi-sidebar-badge-text: 0.71875rem;
   --mimi-sidebar-motion: calc(0.45s * var(--mimi-motion-scale)) var(--mimi-ease-glide);
+  /* Tree (0.11.1): dónde empiezan las filas, la sangría de cada nivel con su línea, la caja y el
+     giro de la flecha, y la entrada de las filas nuevas, desde arriba. */
+  --mimi-tree-start: 12px;
+  --mimi-tree-step: 30px;
+  --mimi-tree-guide: var(--mimi-border);
+  --mimi-tree-caret: 20px;
+  --mimi-tree-turn: calc(0.45s * var(--mimi-motion-scale));
+  --mimi-tree-gap: 8px;
+  --mimi-tree-pe: 12px;
+  --mimi-tree-enter: calc(0.35s * var(--mimi-motion-scale));
+  --mimi-tree-enter-from: 0 -6px;
+  --mimi-tree-enter-opacity: 0;
   /* Hoja (0.11.1): abajo, el radio de una opción de 44 px más 8 de margen y su borde (31); la
      entrada, sin rebote; y lo redondo que va suelto (su X), que con el radio en 0 queda recto. */
   --mimi-sheet-bottom-radius: min(
@@ -643,8 +655,8 @@
   );
   --mimi-command-text: var(--mimi-command-input-font-size, var(--mimi-control-text, 0.9375rem));
   --mimi-panel-field-px: calc(var(--mimi-list-px) - var(--mimi-panel-field-width));
-  --mimi-tree-row-h: var(--mimi-tree-row-height, 32px);
-  --mimi-tree-text: var(--mimi-tree-font-size, 0.84375rem);
+  --mimi-tree-row-h: var(--mimi-tree-row-height, var(--mimi-list-row, 32px));
+  --mimi-tree-text: var(--mimi-tree-font-size, var(--mimi-row-text, 0.84375rem));
   --mimi-sortable-item-h: var(--mimi-sortable-item-height, 56px);
   --mimi-sortable-gap-s: var(--mimi-sortable-gap, 8px);
   --mimi-table-row-h: var(--mimi-table-row-height, 42px);
@@ -752,8 +764,8 @@
       var(--mimi-sidebar-padding, var(--mimi-sidebar-p)) * 2 + var(--mimi-rim-width)
   );
   --mimi-command-text: var(--mimi-control-text-sm, 0.875rem);
-  --mimi-tree-row-h: 28px;
-  --mimi-tree-text: 0.78125rem;
+  --mimi-tree-row-h: var(--mimi-list-row, 28px);
+  --mimi-tree-text: var(--mimi-row-text, 0.78125rem);
   --mimi-sortable-item-h: 44px;
   --mimi-sortable-gap-s: 6px;
   --mimi-table-row-h: 34px;
@@ -856,8 +868,8 @@
       var(--mimi-sidebar-padding, var(--mimi-sidebar-p)) * 2 + var(--mimi-rim-width)
   );
   --mimi-command-text: var(--mimi-control-text-lg, 1rem);
-  --mimi-tree-row-h: 36px;
-  --mimi-tree-text: 0.90625rem;
+  --mimi-tree-row-h: var(--mimi-list-row, 36px);
+  --mimi-tree-text: var(--mimi-row-text, 0.90625rem);
   --mimi-sortable-item-h: 68px;
   --mimi-sortable-gap-s: 10px;
   --mimi-table-row-h: 50px;

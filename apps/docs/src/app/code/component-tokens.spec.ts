@@ -154,6 +154,18 @@ const GLOBALS = new Set([
   '--mimi-sidebar-badge-h',
   '--mimi-sidebar-badge-text',
   '--mimi-sidebar-motion',
+  // Tree (0.11.1): lo mismo; `-level` lo pone cada fila.
+  '--mimi-tree-start',
+  '--mimi-tree-step',
+  '--mimi-tree-guide',
+  '--mimi-tree-level',
+  '--mimi-tree-caret',
+  '--mimi-tree-turn',
+  '--mimi-tree-gap',
+  '--mimi-tree-pe',
+  '--mimi-tree-enter',
+  '--mimi-tree-enter-from',
+  '--mimi-tree-enter-opacity',
   // Lo mismo en Toggle Group (G2.1).
   '--mimi-toggle-group-count',
   '--mimi-toggle-group-index',

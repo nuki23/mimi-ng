@@ -68,6 +68,17 @@ const OFF = {
   '--mimi-sidebar-badge-h': 'initial',
   '--mimi-sidebar-badge-text': 'initial',
   '--mimi-sidebar-motion': 'initial',
+  // Tree (0.11.1).
+  '--mimi-tree-start': 'initial',
+  '--mimi-tree-step': 'initial',
+  '--mimi-tree-guide': 'initial',
+  '--mimi-tree-caret': 'initial',
+  '--mimi-tree-turn': 'initial',
+  '--mimi-tree-gap': 'initial',
+  '--mimi-tree-pe': 'initial',
+  '--mimi-tree-enter': 'initial',
+  '--mimi-tree-enter-from': 'initial',
+  '--mimi-tree-enter-opacity': 'initial',
   // Hoja (0.11.1).
   '--mimi-sheet-bottom-radius': 'initial',
   '--mimi-sheet-enter': 'initial',

@@ -50,15 +50,20 @@ describe('Colores de selección, arrastre y acento', () => {
     ).toBe(2);
   });
 
-  it('Tree: elegido con primary-subtle y texto primary; el anillo, solo con focus-visible', () => {
+  it('Tree: elegido con los colores de lo elegido; el anillo, solo con focus-visible', () => {
     const tree = selectionSource('components/tree/tree.ts');
+    // Con «Simple», primary-subtle y primary, como antes (0.11.1).
     expect(tree).toContain(
-      'data-[selected]:bg-[color:var(--mimi-tree-selected,var(--mimi-primary-subtle))]',
+      '[--mimi-pill-selected:var(--mimi-tree-selected,var(--mimi-selected-bg,var(--mimi-primary-subtle)))]',
     );
     expect(tree).toContain(
-      'data-[selected]:text-[color:var(--mimi-tree-selected-fg,var(--mimi-primary))]',
+      'data-[selected]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-selected))]',
     );
-    expect(tree).not.toMatch(/data-\[selected\]:(?:ring|shadow|outline)/);
+    expect(tree).toContain(
+      'data-[selected]:text-[color:var(--mimi-tree-selected-fg,var(--mimi-selected-fg,var(--mimi-primary)))]',
+    );
+    // El borde de lo elegido no tapa el anillo del foco.
+    expect(tree).not.toMatch(/(?<!not-focus-visible:)data-\[selected\]:(?:ring|shadow|outline)/);
     expect(tree).toContain(
       'focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]',
     );
