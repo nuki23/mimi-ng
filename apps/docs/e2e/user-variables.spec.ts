@@ -1,10 +1,10 @@
 import type { Locator } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { expect, openDoc, test } from './fixtures';
 import { openRows, piece, SIZES } from './size-rows';
 
 /**
  * Las variables públicas del usuario ganan a la escala de tamaños, puestas en `:root` o en un
- * contenedor (revisión de la 0.10.1), y los valores extremos no rompen las cajas.
+ * contenedor (revisión de la 0.11.0), y los valores extremos no rompen las cajas.
  */
 
 const css = (target: Locator, property: string) =>
@@ -68,6 +68,36 @@ test('con --mimi-radius: 0, los campos y los paneles quedan rectos', async ({ pa
     await page.keyboard.press('Escape');
     await expect(page.locator('[data-mimi-overlay-panel]')).toHaveCount(0);
   }
+});
+
+// CHANGELOG 0.11.0, «Rupturas»: lo que se recomienda en lugar de las variables que ya no mandan.
+test('las recetas de las rupturas de la 0.11.0 cambian el radio', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'en el teléfono, la lista abre en una hoja');
+  await openRows(page, 'own');
+  await page.addStyleTag({
+    content: `
+      [data-slot='columns'] [role='option'],
+      [data-slot='presets'] button { --mimi-list-radius: 14px; }`,
+  });
+  for (const [name, target] of [
+    ['time-picker', '[data-slot="columns"] [role="option"]'],
+    ['date-range', '[data-slot="presets"] button'],
+  ]) {
+    await piece(page, 'md', name).locator('button').first().click();
+    const item = page.locator(`[data-mimi-overlay-panel] ${target}`).first();
+    await expect(item).toBeVisible();
+    expect.soft(await css(item, 'border-top-left-radius'), name).toBe('14px');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-mimi-overlay-panel]')).toHaveCount(0);
+  }
+  await openDoc(page, '/docs/components/command');
+  await page.addStyleTag({ content: ':root { --mimi-command-item-radius: 3px; }' });
+  const command = page.locator('main mimi-command [role="option"]').first();
+  expect.soft(await css(command, 'border-top-left-radius')).toBe('3px');
+  await openDoc(page, '/docs/components/tree');
+  await page.addStyleTag({ content: ':root { --mimi-tree-row-radius: 4px; }' });
+  const row = page.locator('main [role="treeitem"]').first();
+  expect.soft(await css(row, 'border-top-left-radius')).toBe('4px');
 });
 
 test('con un alto propio más pequeño, los botones de dentro no se salen de la caja', async ({

@@ -94,7 +94,7 @@
   /* Forma y tamaños */
   /* Radios anidados: el de fuera = el de dentro + relleno + borde. Con 16: tarjetas y paneles sin
      filas 26, días y horas 14, casillas 8 y la tabla 26 por fuera y 20 por dentro. Todos siguen a
-     `--mimi-radius`. Botones, campos y opciones son píldoras (0.10.1): su alto × 0,5, sin pasar de
+     `--mimi-radius`. Botones, campos y opciones son píldoras (0.11.0): su alto × 0,5, sin pasar de
      1,6 × el radio (así un tema de esquinas rectas las deja rectas). Los grupos y los paneles con
      filas salen de los mismos dos números (`mimi-shape` y `mimi-list-shape`, abajo); `-panel` y
      `-option`, si se ponen, los cambian. */
@@ -1203,7 +1203,7 @@
 }
 
 /*
- * El radio de las listas (0.10.1), con la misma cuenta: la opción, la mitad de su alto
+ * El radio de las listas (0.11.0), con la misma cuenta: la opción, la mitad de su alto
  * (`--mimi-list-h`, por tamaño); el panel, eso más su relleno y su borde. Va en el panel; las
  * opciones lo heredan. En «Simple» no valen y cada clase usa su respaldo, como en `mimi-shape`.
  */
@@ -1227,7 +1227,7 @@
  * por dentro (`::before`, bajo el contenido) y otro en el borde (`::after`, con una máscara que deja
  * solo 1 px). Solo con un puntero fino: con el dedo, el `::after` es de `mimi-touch`.
  *
- * El foco tiene que ser más pequeño que la pieza (0.10.1): si la cubre, pinta todo el borde y no se
+ * El foco tiene que ser más pequeño que la pieza (0.11.0): si la cubre, pinta todo el borde y no se
  * ve que se mueve. Cada pieza pone lo suyo; sin nada, lo de un botón:
  *
  * - `--mimi-light-spot` y `--mimi-light-spot-edge`: el radio por dentro y en el borde (70 y 62 px;
@@ -1375,7 +1375,7 @@
 }
 
 /*
- * La luz de un botón sólido (0.10.1), con `mimi-light`: por dentro, una banda blanca pegada al borde
+ * La luz de un botón sólido (0.11.0), con `mimi-light`: por dentro, una banda blanca pegada al borde
  * (nunca detrás del texto, que bajaría de 4,5:1), y en el borde, encima del suyo. Las dos se ven
  * solo cerca del puntero. Los colores: `--mimi-glow-solid` y `--mimi-glow-solid-edge`.
  */

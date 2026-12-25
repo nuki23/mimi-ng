@@ -62,7 +62,7 @@ const KEYS = [
 })
 export class KeyboardCard {
   protected readonly t = TEXT[inject(SITE_LOCALE)];
-  /** Select y Form Field tienen sus clases en `components.css`, no en el CSS global (0.10.1). */
+  /** Select y Form Field tienen sus clases en `components.css`, no en el CSS global (0.11.0). */
   protected readonly styled = injectComponentsStyled();
   protected readonly keys = KEYS;
   protected readonly options = this.t.countries.map((label) => ({ label, value: label }));

@@ -101,7 +101,7 @@ jobs:
     name: Playwright
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     # La imagen trae los navegadores en /ms-playwright (PLAYWRIGHT_BROWSERS_PATH) y sus
     # dependencias. --user 1001 es el usuario del runner: el espacio de trabajo y HOME
     # (/github/home) son suyos, así que checkout, pnpm, su caché y tmp/e2e se escriben sin

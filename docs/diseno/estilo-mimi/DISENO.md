@@ -119,7 +119,7 @@ Cada uno hereda de una pieza que sí sale en la vista. La tanda no inventa nada 
 - Ctrl K (Command) en Mimi: panel de vidrio de radio 22 con borde rim, campo de búsqueda redondo arriba (16) y opciones de radio 14 con la píldora gris; una sola píldora a la vez (la del mouse, o la del teclado si el mouse no está encima).
 - La barrita de progreso del cambio automático de vista no se muestra en Mimi: la pestaña en violeta suave ya dice cuál es.
 
-### Ajustes 0.10.1 (24/12/2026, manda sobre lo anterior)
+### Ajustes 0.11.0 (24/12/2026, manda sobre lo anterior; se pidieron como 0.10.1)
 
 Vista: `vistas/Ajustes.dc.html`. Pedido del usuario al probar la 0.10.0. El usuario eligió la forma de píldora.
 

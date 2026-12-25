@@ -3,7 +3,7 @@ import { expect, test } from './fixtures';
 import { HEIGHTS, openRows, SIZES } from './size-rows';
 
 /**
- * Lo que se pone uno al lado del otro mide lo mismo (0.10.1): 34, 44 y 50 px por fuera, con el
+ * Lo que se pone uno al lado del otro mide lo mismo (0.11.0): 34, 44 y 50 px por fuera, con el
  * borde. Con el `size` de cada uno, con el de un contenedor y con el del sitio.
  */
 

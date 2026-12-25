@@ -217,10 +217,10 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - Sin rupturas de API (D2): mismas entradas, salidas, selectores y atributos `data-*`. Todo sale de variables `--mimi-`.
   - Partes: T1, variables y «Simple»; T2, la luz y la píldora compartidas; T3, acciones y campos; T4, navegación, avisos y capas simples; T5, listas y capas; T6, el selector de tema del sitio; T7, el cierre. Lo hecho y lo que queda, en `docs/auto/estilo-mimi-2026-12-22.md`.
   - Criterios de hecho: con «Simple», igual que la 0.9.8 (Playwright); contraste AA en claro y oscuro; «Reducir movimiento» quita la luz, los deslizamientos y los resortes; ningún presupuesto subido.
-- [x] **1.0-27** (hecha el 24/12/2026 en `auto/ajustes-0.10.1-2026-12-24`; sin publicar; pendiente de comprobación manual, con lector de pantalla y teléfono reales) Ajustes de la 0.10.1, pedidos por el usuario tras ver la 0.10.0. Diseño: la sección «Ajustes 0.10.1» de [`docs/diseno/estilo-mimi/DISENO.md`](../diseno/estilo-mimi/DISENO.md).
-  - v0.10.1 · L · Depende de: 1.0-26 · Bloquea: la tanda «Sitio en el estilo nuevo».
+- [x] **1.0-27** (hecha el 24/12/2026 en `auto/ajustes-0.10.1-2026-12-24`; sin publicar; pendiente de comprobación manual, con lector de pantalla y teléfono reales) Ajustes de la 0.11.0, pedidos por el usuario tras ver la 0.10.0. Diseño: la sección «Ajustes 0.11.0» de [`docs/diseno/estilo-mimi/DISENO.md`](../diseno/estilo-mimi/DISENO.md).
+  - v0.11.0 (número decidido por el usuario el 24/12/2026, por las dos rupturas; se preparó como 0.10.1) · L · Depende de: 1.0-26 · Bloquea: la tanda «Sitio en el estilo nuevo».
   - Botones, campos y opciones en píldora (elegido por el usuario), con las cajas en paralelo; 34 / 44 / 50 px para todo lo que va en una fila; las listas siguen el tamaño de su campo; la luz, un foco pequeño, y el brillo por dentro de los sólidos; y el menú de temas del sitio.
-  - Criterios de hecho: sin rupturas (D2); «Simple», igual que la 0.10.0; contraste AA; ningún presupuesto subido. Evidencia en `docs/auto/ajustes-0.10.1-2026-12-24.md`.
+  - Criterios de hecho: sin más rupturas que las dos que aprobó el usuario el 24/12/2026 (D2; variables del tema, en el CHANGELOG); «Simple», igual que la 0.10.0; contraste AA; ningún presupuesto subido. Evidencia en `docs/auto/ajustes-0.10.1-2026-12-24.md`.
 - También pueden salir en una 0.9.x, sin prisa y sin API nueva: la **5.12** (en `plataforma.md`; en la próxima rama, decidido por el usuario el 07/12/2026), la **5.14** (se decide al llegar a la 1.0-18), la **M.32**, la **M.33** y la **M.34** (en `mantenimiento.md`), y el **Grupo 5** (D9, [`grupo-5.md`](grupo-5.md)). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron. La M.22 se hizo el 07/12/2026.)
 
 ## Publicación de la 0.9.1 (registro)
@@ -336,7 +336,7 @@ Preparada el 20/12/2026 en `auto/ia1-2026-12-20` (la IA.1; informe `docs/auto/ia
 
 Preparada el 24/12/2026 en `auto/estilo-mimi-2026-12-22` (la 1.0-26; informe `docs/auto/estilo-mimi-2026-12-22.md`, sección «Cierre 0.10.0»). **Sin publicar:** la publica el usuario al fusionar, con `docs/proceso/release.md`. Los datos de npm y de git se anotan aquí cuando la publique.
 
-## Publicación de la 0.10.1 (pendiente)
+## Publicación de la 0.11.0 (pendiente)
 
 Preparada el 24/12/2026 en `auto/ajustes-0.10.1-2026-12-24` (la 1.0-27; informe `docs/auto/ajustes-0.10.1-2026-12-24.md`, sección «T7. Cierre»). **Sin publicar:** la publica el usuario al fusionar, con `docs/proceso/release.md`. Los datos de npm y de git se anotan aquí cuando la publique.
 

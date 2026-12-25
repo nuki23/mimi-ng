@@ -3,7 +3,7 @@ import { expect, openDoc, test } from './fixtures';
 import { SIZES, openRows, piece } from './size-rows';
 
 /**
- * En una caja con piezas dentro, las curvas van en paralelo (0.10.1): radio de fuera = radio de
+ * En una caja con piezas dentro, las curvas van en paralelo (0.11.0): radio de fuera = radio de
  * dentro + relleno + borde, con 1 px de margen. Se mide en /preview/sizes.
  */
 

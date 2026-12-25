@@ -94,7 +94,7 @@ const TEXT = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeCard {
-  /** Input y Form Field tienen sus clases en `components.css`, no en el CSS global (0.10.1). */
+  /** Input y Form Field tienen sus clases en `components.css`, no en el CSS global (0.11.0). */
   protected readonly styled = injectComponentsStyled();
   protected readonly toast = injectMimiToast();
   protected readonly t = TEXT[inject(SITE_LOCALE)];

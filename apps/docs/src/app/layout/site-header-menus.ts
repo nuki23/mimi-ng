@@ -139,7 +139,7 @@ export class MenuCheck {}
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
-      <!-- Diseño del 24/12/2026 (docs/diseno/estilo-mimi/DISENO.md, «Ajustes 0.10.1»): solo el
+      <!-- Diseño del 24/12/2026 (docs/diseno/estilo-mimi/DISENO.md, «Ajustes 0.11.0»): solo el
            nombre; cómo es cada tema lo dice la página «Tema». -->
       <ng-template mimiDropdownMenuContent>
         <!-- Una sola píldora: sigue al puntero y al teclado, y vuelve al tema elegido. -->

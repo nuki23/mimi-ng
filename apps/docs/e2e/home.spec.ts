@@ -116,7 +116,7 @@ test.describe('portada', () => {
   test('la tarjeta del tema tiene sus campos con estilo, y su aviso sale con su ancho', async ({
     page,
   }) => {
-    // Los campos van en components.css; el aviso se monta en el body, fuera de su `@scope` (0.10.1).
+    // Los campos van en components.css; el aviso se monta en el body, fuera de su `@scope` (0.11.0).
     await openHome(page, '/');
     await page.locator('#theme, [data-section="themes"]').first().scrollIntoViewIfNeeded();
     const card = page.locator('app-theme-card');
