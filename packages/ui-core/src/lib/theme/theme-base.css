@@ -508,6 +508,20 @@
   --mimi-section-text: 0.75rem;
   --mimi-section-case: none;
   --mimi-section-tracking: normal;
+  /* Hoja (0.11.1): abajo, el radio de una opción de 44 px más 8 de margen y su borde (31); la
+     entrada, sin rebote; y lo redondo que va suelto (su X), que con el radio en 0 queda recto. */
+  --mimi-sheet-bottom-radius: min(
+    calc(
+      min(
+          calc(2.75rem * var(--mimi-button-radius-ratio)),
+          calc(var(--mimi-radius) * var(--mimi-button-radius-max))
+        ) +
+        8px + var(--mimi-rim-width)
+    ),
+    calc(var(--mimi-radius) * 100)
+  );
+  --mimi-sheet-enter: calc(0.5s * var(--mimi-motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+  --mimi-round: calc(var(--mimi-radius) * var(--mimi-button-radius-max));
   /* Marcas de avance (Stepper, Timeline): lo elegido, opaco, porque la línea pasa por debajo. */
   --mimi-mark-bg: color-mix(in srgb, var(--mimi-primary) 10%, var(--mimi-background));
   /* Tooltip: una tarjeta pequeña con borde. */

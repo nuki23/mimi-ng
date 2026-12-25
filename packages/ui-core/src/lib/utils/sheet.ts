@@ -419,9 +419,10 @@ const FOCUSABLE =
 /**
  * La X y «Atrás» de la cabecera: 30px, como Dialog y el diseño; en el teléfono (menos de 640px,
  * el corte de la hoja), 40px, para el dedo (22/11/2026, pedido del usuario). El ícono no cambia.
+ * Redonda en «Mimi» (`--mimi-round`, 0.11.1).
  */
 const ICON_BUTTON_CLASSES = cn(
-  'inline-flex size-[30px] max-sm:size-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] bg-transparent text-muted-foreground',
+  'inline-flex size-[30px] max-sm:size-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-round,var(--mimi-radius-sm))] bg-transparent text-muted-foreground',
   'mimi-transition hover:bg-accent hover:text-foreground active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
 );
@@ -584,7 +585,7 @@ const ICON_BUTTON_CLASSES = cn(
       }
     }
     :host([data-state='open']) {
-      animation: mimi-sheet-in-bottom 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+      animation: mimi-sheet-in-bottom var(--mimi-sheet-enter, 0.42s cubic-bezier(0.32, 0.72, 0, 1));
     }
     :host([data-state='open'][data-side='left']) {
       animation-name: mimi-sheet-in-left;
@@ -666,8 +667,12 @@ export class MimiSheetFrame {
       'relative flex flex-col overflow-hidden font-sans text-popover-foreground outline-none',
       'bg-[color:var(--mimi-sheet-bg,var(--mimi-popover))]',
       side !== 'full' && [
-        'rounded-[var(--mimi-sheet-radius,var(--mimi-radius-card))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-sheet-border,var(--mimi-border))]',
-        'shadow-[shadow:var(--mimi-sheet-shadow,var(--mimi-shadow-popover))]',
+        // Abajo, en paralelo con sus opciones de 44 px (0.11.1); a los lados, el de una tarjeta.
+        side === 'bottom'
+          ? 'rounded-[var(--mimi-sheet-radius,var(--mimi-sheet-bottom-radius,var(--mimi-radius-card)))]'
+          : 'rounded-[var(--mimi-sheet-radius,var(--mimi-radius-card))]',
+        'border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-sheet-border,var(--mimi-rim,var(--mimi-border)))]',
+        'shadow-[shadow:var(--mimi-sheet-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
       ],
       side === 'bottom' && [
         'mx-[var(--mimi-sheet-inset,8px)] mb-[calc(var(--mimi-sheet-inset,8px)_+_var(--mimi-sheet-keyboard,0px))]',

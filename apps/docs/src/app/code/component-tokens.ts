@@ -2111,7 +2111,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   sheet: [
     {
       name: '--mimi-sheet-radius',
-      default: 'radius-card',
+      default: '26px (bottom: 31px)',
       inherits: '--mimi-radius-card',
       preset: true,
       description: 'Radio de la hoja.',
@@ -2150,15 +2150,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-sheet-border',
-      default: 'border',
-      inherits: '--mimi-border',
+      default: 'rim',
+      inherits: '--mimi-rim',
       preset: false,
       description: 'Borde de la hoja.',
     },
     {
       name: '--mimi-sheet-shadow',
-      default: 'shadow-popover',
-      inherits: '--mimi-shadow-popover',
+      default: 'float-shadow',
+      inherits: '--mimi-float-shadow',
       preset: false,
       description: 'Sombra de la hoja.',
     },

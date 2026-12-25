@@ -27,6 +27,9 @@ const GLOBALS = new Set([
   '--mimi-sheet-visible',
   '--mimi-sheet-keyboard',
   '--mimi-sheet-offset',
+  // El radio de la hoja de abajo y su entrada en «Mimi» (0.11.1); «Simple» las apaga.
+  '--mimi-sheet-bottom-radius',
+  '--mimi-sheet-enter',
   '--mimi-tooltip-foreground',
   '--mimi-tooltip-arrow-offset',
   // Dirección de la entrada y la salida del Toast (arriba o abajo), la escribe el componente.

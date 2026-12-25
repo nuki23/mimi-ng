@@ -57,6 +57,10 @@ const OFF = {
   '--mimi-section-text': 'initial',
   '--mimi-section-case': 'initial',
   '--mimi-section-tracking': 'initial',
+  // Hoja (0.11.1).
+  '--mimi-sheet-bottom-radius': 'initial',
+  '--mimi-sheet-enter': 'initial',
+  '--mimi-round': 'initial',
   // Botones sólidos: el color del tono, con su texto, su hover y su sombra.
   '--mimi-primary-solid': 'initial',
   '--mimi-primary-solid-foreground': 'initial',

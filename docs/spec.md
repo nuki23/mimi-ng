@@ -2459,7 +2459,7 @@ Implementado en la G1.8. En el preset (`MimiToastTokens`): `radius`, `width`, `o
 | Variable                    | Qué controla                             | Hereda de                 | Valor por defecto |
 | --------------------------- | ---------------------------------------- | ------------------------- | ----------------- |
 | `--mimi-sheet-bg`           | Fondo                                    | `--mimi-popover`          | —                 |
-| `--mimi-sheet-border`       | Borde                                    | `--mimi-border`           | —                 |
+| `--mimi-sheet-border`       | Borde                                    | `--mimi-rim`              | —                 |
 | `--mimi-sheet-shadow`       | Sombra                                   | `--mimi-shadow-popover`   | —                 |
 | `--mimi-sheet-handle`       | Barra de agarre (abajo)                  | `--mimi-muted-foreground` | —                 |
 | `--mimi-sheet-overlay`      | Fondo de detrás                          | `--mimi-overlay`          | —                 |
@@ -2468,6 +2468,8 @@ Implementado en la G1.8. En el preset (`MimiToastTokens`): `radius`, `width`, `o
 | `--mimi-sheet-inset`        | Separación de los bordes                 | —                         | `8px`             |
 | `--mimi-sheet-max-h`        | Alto máximo de la hoja inferior          | —                         | `85dvh`           |
 | `--mimi-sheet-w`            | Ancho lateral (`md`; sm 20rem, lg 32rem) | —                         | `24rem`           |
+
+**En el estilo «Mimi» (0.11.1, 25/12/2026; diseño «Los 8»).** Radio de 26 a los lados y de 31 abajo (`--mimi-sheet-bottom-radius`: el de una opción de 44 px, más 8 de margen y el borde, para que vayan en paralelo); `--mimi-sheet-radius`, si se pone, vale en los tres. Borde `--mimi-rim` con la línea de luz de arriba (`--mimi-float-shadow`), X y «Atrás» redondas (`--mimi-round`: 1,6 × el radio, así un tema de esquinas rectas las deja rectas) y entrada de 0,5 s que frena sin pasarse (`--mimi-sheet-enter`). Vale también para las hojas de los paneles en el teléfono. «Simple» apaga las tres variables.
 
 **En ui-core desde la 0.8.0** (`utils/sheet.ts`; el Sheet público no añade variables). En el preset (`components.sheet`, `MimiSheetTokens`): `radius`, `inset`, `maxH`, `w` y `overlayBlur`; los colores, solo en el CSS. La hoja escribe además `--mimi-sheet-visible`, `--mimi-sheet-keyboard` y `--mimi-sheet-offset` (la parte visible de la pantalla y lo que tapa el teclado): no son para el usuario.
 
