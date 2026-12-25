@@ -28,7 +28,7 @@ describe('SiteIconButton (M.25)', () => {
     const expected = cn(
       mimiButtonVariants({ variant: 'ghost', tone: 'secondary', size: 'icon' }),
       HEADER_EXTRAS,
-    ).replace(' mimi-light [--mimi-light-opacity:0.8]', '');
+    ).replace(' mimi-light', '');
     expect(SITE_ICON_BUTTON_CLASSES).toBe(expected);
   });
 

@@ -37,6 +37,14 @@
 @source not './app/pages/docs/states';
 @source not './app/pages/docs/theme';
 @source not '../../../packages/ui-core/src/lib/components/{avatar,checkbox,confirm,dialog,popover,switch}';
+/* Desde la 0.11.0, también fuera: los campos (Input, Select, Form Field, Option List y sus estados,
+   `utils/field-styles.ts`) y Toggle Group, con el panel de «Uso» y la tarjeta de los ejemplos. La
+   primera pantalla no los usa. Las dos tarjetas de la portada que sí esperan a components.css
+   (`injectComponentsStyled`), y las páginas de los Blocks la piden. Toast se queda: su contenedor
+   se monta en el body, y una regla de `@scope` no alcanza a la raíz de su ámbito. */
+@source not '../../../packages/ui-core/src/lib/components/{form-field,input,option-list,select,toggle-group}';
+@source not '../../../packages/ui-core/src/lib/utils/field-styles.ts';
+@source not './app/page-v2/{example-card,playground}.ts';
 @source not '../../../packages/ui-core/src/lib/components/{accordion,button-group,calendar,chip,color-picker,combobox,command,context-menu,data-table,date-picker,date-range,empty,file-upload,image-preview,input-group,input-mask,input-otp,loading,number-input,pagination,password,progress,radio-group,rating,scroll-area,separator,sidebar,skeleton,slider,sortable-list,stepper,table,tags-input,textarea,time-picker,timeline,toolbar,tooltip,tree}';
 
 /* Shiki en modo dual: los colores del código vienen de los temas github-light / github-dark

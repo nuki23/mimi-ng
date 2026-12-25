@@ -238,7 +238,7 @@ describe('MimiButton', () => {
 
   it('la luz: blanca en los sólidos de color, la del tema en los demás, y ninguna en link', async () => {
     const { host, button, update } = await setup();
-    const WHITE = '[--mimi-light-in:var(--mimi-glow-solid)]';
+    const WHITE = 'mimi-light-solid';
     expect(button.classList).toContain('mimi-light');
     expect(button.classList).toContain(WHITE);
     // El foco va por dentro: sobre el color, del color del texto.

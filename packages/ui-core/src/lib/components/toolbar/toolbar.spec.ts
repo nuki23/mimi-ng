@@ -308,7 +308,7 @@ describe('MimiToolbar', () => {
   it('class gana en la píldora y en el botón; tokens con respaldo', async () => {
     const { fixture, h, toolbar, item } = await setup();
     for (const cls of [
-      'p-[6px]',
+      'p-[var(--mimi-group-p,6px)]',
       'gap-[6px]',
       'rounded-full',
       'bg-[color:var(--mimi-toolbar-bg,var(--mimi-glass))]',
@@ -335,7 +335,7 @@ describe('MimiToolbar', () => {
     h.itemClass.set('size-9');
     await settle(fixture);
     expect(toolbar.classList).toContain('p-2');
-    expect(toolbar.classList).not.toContain('p-[6px]');
+    expect(toolbar.classList).not.toContain('p-[var(--mimi-group-p,6px)]');
     expect(item('left').classList).toContain('size-9');
     expect(item('left').classList).not.toContain(
       'size-[var(--mimi-toolbar-item-s,var(--mimi-toolbar-item-size,40px))]',

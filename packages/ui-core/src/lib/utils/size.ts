@@ -58,16 +58,19 @@ export class MimiSized {
   readonly resolved = injectMimiSize(this.size);
 
   /**
-   * Como `resolved`, pero mirando también el `[data-size]` más cercano en el DOM. Para lo que se
-   * pinta en un overlay (fuera del anfitrión, la cascada no llega): se llama al pintar.
+   * El tamaño que se ve: el propio o, como en la cascada de CSS, el `[data-size]` más cercano en el
+   * DOM. Para lo que se pinta en un overlay (fuera del anfitrión, la cascada no llega): se llama al
+   * pintar. El DOM va antes que `mimiSize`: entre los dos puede haber un componente con su `size`
+   * (el Popover de un Date Range `sm` dentro de un formulario `lg`).
    */
   effective(): MimiSize {
     const own = this.own();
     if (own) return own;
-    const scoped = this.scope?.size();
-    if (scoped) return scoped;
+    // Se lee solo para volver a pintar el panel si el contenedor cambia. Su valor no cuenta: dentro
+    // de un Dialog abierto desde un `mimiSize`, la cascada no llega y el campo se ve en `md`.
+    this.scope?.size();
     const near = this.element.parentElement?.closest<HTMLElement>('[data-size]')?.dataset['size'];
-    return near === 'sm' || near === 'lg' || near === 'md' ? near : 'md';
+    return near === 'sm' || near === 'lg' ? near : 'md';
   }
 }
 

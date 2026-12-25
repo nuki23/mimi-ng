@@ -233,7 +233,8 @@ describe('MimiCommand', { timeout: 20_000 }, () => {
 
   it('class del usuario con cn(); tokens de la tabla', async () => {
     const { inline, options, host, fixture } = await setup();
-    expect(inline.className).toContain('rounded-[var(--mimi-radius-card)]');
+    const radius = 'rounded-[var(--mimi-list-panel-radius,var(--mimi-radius-card))]';
+    expect(inline.className).toContain(radius);
     expect(inline.querySelector('[data-slot="search"]')!.className).toContain(
       'h-[var(--mimi-command-input-h,var(--mimi-command-input-height,52px))]',
     );
@@ -248,7 +249,7 @@ describe('MimiCommand', { timeout: 20_000 }, () => {
       'h-[var(--mimi-command-item-h,var(--mimi-command-item-height,40px))]',
     );
     expect(option.className).toContain(
-      'rounded-[var(--mimi-command-item-radius,var(--mimi-radius-sm))]',
+      'rounded-[var(--mimi-command-item-radius,var(--mimi-list-radius,var(--mimi-radius-sm)))]',
     );
     expect(option.className).toContain(
       'data-[active=true]:bg-[color:var(--mimi-command-active,var(--mimi-accent))]',
@@ -256,7 +257,7 @@ describe('MimiCommand', { timeout: 20_000 }, () => {
     host.extra.set('rounded-none shadow-none');
     await settle(fixture);
     expect(inline.className).toContain('rounded-none');
-    expect(inline.className).not.toContain('rounded-[var(--mimi-radius-card)]');
+    expect(inline.className).not.toContain(radius);
     expect(inline.className).not.toContain('shadow-[shadow:var(--mimi-shadow-popover)]');
   });
 

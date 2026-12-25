@@ -60,7 +60,8 @@ const INPUT_CLASSES =
 const BUTTON_CLASSES = cn(
   'relative mimi-touch-y inline-flex shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 mimi-transition',
   fieldButtonHoverStyles,
-  'size-[var(--mimi-number-input-button-size,30px)] rounded-[var(--mimi-number-input-button-radius,var(--mimi-field-piece-radius,var(--mimi-radius-sm)))]',
+  // `max-h-full`: con un alto propio más pequeño, el botón no se sale de la caja.
+  'max-h-full size-[var(--mimi-number-input-button-size,var(--mimi-group-piece-h,30px))] rounded-[var(--mimi-number-input-button-radius,var(--mimi-field-piece-radius,var(--mimi-radius-sm)))]',
   '[&_svg]:size-[15px] [&_svg]:shrink-0',
   // Al hacer clic se hunde la caja entera (field-styles, profundidad B), no el botón aparte.
   'not-aria-disabled:hover:bg-[color:var(--mimi-number-input-button-hover,var(--mimi-accent))]',

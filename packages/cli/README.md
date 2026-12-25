@@ -9,7 +9,7 @@
 
 Components for **Angular** and **Tailwind CSS 4** that a CLI copies into your project: from then on, the code is yours. One prefix (`mimi`), an optional typed theme, and forms with automatic errors.
 
-**0.x preview:** the API may change between minor versions until 1.0.
+**0.x preview:** since 0.9.0, breaking changes are avoided; if one is needed before 1.0, the CHANGELOG marks it with how to update.
 
 Documentation: **https://ng.mimiworks.dev/en**
 
@@ -96,7 +96,7 @@ Componentes para **Angular** y **Tailwind CSS 4** que una CLI copia a tu proyect
 
 Mimi nació como "lo mío". Su promesa es que sea tuyo.
 
-**Vista previa 0.x:** la API puede cambiar entre versiones menores hasta la 1.0.
+**Vista previa 0.x:** desde la 0.9.0 se evitan los cambios incompatibles; si hace falta uno antes de la 1.0, el CHANGELOG lo marca con cómo actualizar.
 
 Documentación: **https://ng.mimiworks.dev**
 

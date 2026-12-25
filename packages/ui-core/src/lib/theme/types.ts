@@ -463,7 +463,7 @@ export interface MimiProgressTokens {
 export interface MimiNumberInputTokens {
   /** Altura (el alto de control). */
   height?: string;
-  /** Radio de la caja (el alto × 0,38, como Button). */
+  /** Radio de la caja (la mitad del alto, como Button). */
   radius?: string;
   /** Relleno horizontal de la caja (4px). */
   px?: string;

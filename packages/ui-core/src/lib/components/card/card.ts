@@ -38,6 +38,10 @@ const SURFACE = {
     'border-[length:var(--mimi-card-border-width,var(--mimi-border-width,1px))] border-transparent bg-transparent shadow-none',
 } as const;
 
+/** La luz de una pieza grande: un foco amplio y más suave que el de un botón. */
+const CARD_LIGHT =
+  '[--mimi-light-spot:150px] [--mimi-light-spot-edge:120px] [--mimi-light-end:70%] [--mimi-light-opacity:0.5] [--mimi-light-edge-opacity:0.9]';
+
 /** Tarjeta interactiva (un `<a>` o un `<button>` entero): hover, foco visible y clic. */
 const INTERACTIVE = cn(
   'cursor-pointer text-start no-underline mimi-transition',
@@ -71,7 +75,7 @@ export class MimiCard {
       'bg-[color:var(--mimi-card-bg,var(--mimi-card))] text-[color:var(--mimi-card-fg,var(--mimi-card-foreground))]',
       'rounded-[var(--mimi-card-radius,var(--mimi-radius-card))]',
       // La luz del puntero; `ghost` no tiene caja que iluminar.
-      this.variant() !== 'ghost' && lightStyles,
+      this.variant() !== 'ghost' && [lightStyles, CARD_LIGHT],
       SURFACE[this.variant()],
       this.interactive() && INTERACTIVE,
       this.userClass(),

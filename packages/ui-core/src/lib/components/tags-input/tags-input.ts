@@ -41,8 +41,9 @@ const BOX_CLASSES = cn(
   'data-[full]:border-[color:var(--mimi-tags-input-full-border,color-mix(in_oklab,var(--mimi-warning)_70%,var(--mimi-input)))]',
 );
 
+// En sm, más bajo: con una sola fila de etiquetas, la caja mide lo que un Input.
 const INPUT_CLASSES =
-  'h-7 min-w-[var(--mimi-tags-input-input-min-width,120px)] flex-1 border-0 bg-transparent px-1 text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
+  'h-[min(1.75rem,calc(var(--mimi-group-h,2.5rem)_-_12px))] min-w-[var(--mimi-tags-input-input-min-width,120px)] flex-1 border-0 bg-transparent px-1 text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
 
 /** Por defecto, solo quita los espacios de los lados. */
 const trim = (tag: string): string => tag.trim();

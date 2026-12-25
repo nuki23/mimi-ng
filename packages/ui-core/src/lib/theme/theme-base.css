@@ -92,16 +92,17 @@
   --mimi-font-mono: 'Geist Mono', ui-monospace, monospace;
 
   /* Forma y tamaños */
-  /* Radios anidados (0.10.0): interior = exterior − separación. Con 16: paneles y tarjetas 22,
-     opciones 16, días y horas 14, casillas 8 y la tabla 26 por fuera y 20 por dentro. Todos
-     siguen a `--mimi-radius`. El de los botones es su alto × 0,38, sin pasar de 1,2 × el radio (así
-     un tema de esquinas rectas las deja rectas); el de los campos y los grupos sale de los mismos
-     dos números (`mimi-shape`, abajo). */
+  /* Radios anidados: el de fuera = el de dentro + relleno + borde. Con 16: tarjetas y paneles sin
+     filas 26, días y horas 14, casillas 8 y la tabla 26 por fuera y 20 por dentro. Todos siguen a
+     `--mimi-radius`. Botones, campos y opciones son píldoras (0.11.0): su alto × 0,5, sin pasar de
+     1,6 × el radio (así un tema de esquinas rectas las deja rectas). Los grupos y los paneles con
+     filas salen de los mismos dos números (`mimi-shape` y `mimi-list-shape`, abajo); `-panel` y
+     `-option`, si se ponen, los cambian. */
   --mimi-radius: 1rem;
   --mimi-radius-sm: min(calc(var(--mimi-radius) / 2), 6px);
-  --mimi-radius-card: min(calc(var(--mimi-radius) * 1.375), 28px);
-  --mimi-radius-panel: min(calc(var(--mimi-radius) * 1.375), 28px);
-  --mimi-radius-option: var(--mimi-radius);
+  --mimi-radius-card: min(calc(var(--mimi-radius) * 1.625), 32px);
+  --mimi-radius-panel: initial;
+  --mimi-radius-option: initial;
   --mimi-radius-group-item: calc(var(--mimi-radius) * 0.875);
   --mimi-radius-mark: calc(var(--mimi-radius) * 0.625);
   --mimi-mark-edge: 1px;
@@ -109,8 +110,8 @@
   --mimi-radius-table-body: min(calc(var(--mimi-radius) * 1.25), 26px);
   /* 8 px en la casilla de 22; en las demás, en proporción (con 8, la de 18 parecía un Radio). */
   --mimi-checkbox-radius: min(calc(var(--mimi-radius) * 0.5), 36.4%);
-  --mimi-button-radius-ratio: 0.38;
-  --mimi-button-radius-max: 1.2;
+  --mimi-button-radius-ratio: 0.5;
+  --mimi-button-radius-max: 1.6;
   --mimi-badge-radius: 999px;
   --mimi-control-height: 2.75rem;
   --mimi-control-height-sm: 2.125rem;
@@ -121,7 +122,11 @@
   --mimi-control-px: 1.125rem;
   --mimi-control-px-sm: 0.875rem;
   --mimi-control-px-lg: 1.5rem;
-  --mimi-input-px: 0.875rem;
+  /* El relleno de campos y opciones va por tamaño, en la escala (14 / 18 / 22 px): con esquinas de
+     píldora, menos lo corta la curva. Estas, si se ponen, valen en los tres (`-pe`, el lado del
+     chevron en Select y Combobox). */
+  --mimi-input-px: initial;
+  --mimi-input-pe: initial;
   /* Checkbox y Radio: 22 px (18 y 26 en sm y lg). El Switch, 22 de alto. */
   --mimi-choice-size: 1.375rem;
   --mimi-choice-size-sm: 1.125rem;
@@ -331,13 +336,13 @@
   --mimi-soft-hover: color-mix(in srgb, var(--mimi-foreground) 3%, var(--mimi-input-background));
 
   /* Luz que sigue al puntero (utils/light.ts): color de dentro, color del borde y fuerza (0 la
-     apaga y nada escucha el puntero). `-solid`: sobre los botones de color; por dentro no se ve,
-     porque el texto bajaría de 4,5:1. */
+     apaga y nada escucha el puntero). `-solid`: sobre los botones de color, blanca; por dentro, solo
+     en una banda pegada al borde: detrás del texto bajaría de 4,5:1. */
   --mimi-glow-color: color-mix(in srgb, var(--mimi-primary) 15%, transparent);
   --mimi-glow-edge: var(--mimi-primary);
   --mimi-glow-strength: 1;
-  --mimi-glow-solid: oklch(1 0 0 / 0%);
-  --mimi-glow-solid-edge: oklch(1 0 0 / 85%);
+  --mimi-glow-solid: oklch(1 0 0 / 68%);
+  --mimi-glow-solid-edge: oklch(1 0 0 / 75%);
 
   /* Una sola regla de selección: violeta suave con borde = elegido; gris = resaltado (puntero o
      teclado); banda = rango o filas elegidas. */
@@ -360,25 +365,33 @@
   --mimi-spring-blur: 3px;
   --mimi-spring: calc(0.55s * var(--mimi-motion-scale)) var(--mimi-ease-spring);
 
-  /* Grupos (Tabs en píldora, Toggle Group): 44 px en total, como un campo: 34 + 2 × 4 + el borde,
-     que también llevan los tooltips. */
+  /* Grupos (Tabs en píldora, Toggle Group): el alto de un campo de su tamaño, 34 / 44 / 50, contando
+     2 × 4 de relleno y el borde (`-inset`), que también llevan los tooltips. Lo que queda es la
+     pieza (`--mimi-group-piece-h`); `-item-height`, si se pone, es la de md. */
   --mimi-rim-width: 1px;
   --mimi-toggle-group-padding: 4px;
-  --mimi-group-item-height: 34px;
+  --mimi-group-item-height: initial;
   --mimi-group-font-weight: 600;
   --mimi-group-hover: transparent;
   --mimi-group-inset: 10px;
   --mimi-group-overflow: clip;
-  /* Input OTP: la casilla de tamaño md. */
-  --mimi-code-width: 44px;
-  --mimi-code-height: 48px;
+  /* Input OTP: la casilla es un cuadrado del alto de un campo (`--mimi-group-h`); estas dos, si se
+     ponen, son la de md. El radio no llega a la mitad: sería un círculo. */
+  --mimi-code-width: initial;
+  --mimi-code-height: initial;
+  --mimi-code-radius: min(var(--mimi-radius), 36%);
   --mimi-code-text: 1.125rem;
+  --mimi-code-text-sm: 1rem;
+  --mimi-code-text-lg: 1.25rem;
   /* Listas y menús: alto y relleno de una opción, relleno del panel y cómo se ve lo elegido (en
-     negrita y sin marca; el fondo lo pone la píldora). */
+     negrita y sin marca; el fondo lo pone la píldora). `-touch`, el alto mínimo (44 con el dedo);
+     `-icon-scale`, el ícono de una opción, respecto al de su tamaño. */
+  --mimi-list-touch: 0px;
+  --mimi-list-icon-scale: 1;
   --mimi-list-item-height: 40px;
   --mimi-list-item-height-sm: 34px;
   --mimi-list-item-height-lg: 46px;
-  --mimi-list-item-px: 12px;
+  --mimi-list-item-px: initial;
   --mimi-list-padding: 6px;
   --mimi-list-check: none;
   --mimi-selected-font-weight: 600;
@@ -415,7 +428,8 @@
   --mimi-info-solid-foreground: oklch(1 0 0);
   --mimi-destructive-solid: oklch(0.577 0.215 27.3);
   --mimi-destructive-solid-foreground: oklch(1 0 0);
-  --mimi-button-solid-shadow: inset 0 1px 0 oklch(1 0 0 / 16%);
+  /* Sin línea de luz ni contorno más oscuro: con la luz del borde se verían como una doble línea. */
+  --mimi-button-solid-shadow: 0 0 transparent;
   /* Los demás botones: el contorno, transparente y sin sombra; la letra, 600; sin halo al
      presionar (solo se hunden). */
   --mimi-button-outline-bg: transparent;
@@ -431,19 +445,19 @@
 }
 
 /* Derivados de los sólidos, para los dos modos (se resuelven en el elemento que lleva `.dark`). El
-   hover aclara solo lo que deja el texto ≥ 4,5:1. */
+   hover aclara solo lo que deja el texto ≥ 4,5:1; el borde, un 10 %. */
 .dark,
 :root {
   --mimi-primary-solid-hover: color-mix(in srgb, var(--mimi-primary-solid) 96%, #fff);
-  --mimi-primary-solid-border: color-mix(in srgb, var(--mimi-primary-solid) 80%, #000);
+  --mimi-primary-solid-border: color-mix(in srgb, var(--mimi-primary-solid) 90%, #fff);
   --mimi-success-solid-hover: color-mix(in srgb, var(--mimi-success-solid) 98%, #fff);
-  --mimi-success-solid-border: color-mix(in srgb, var(--mimi-success-solid) 80%, #000);
+  --mimi-success-solid-border: color-mix(in srgb, var(--mimi-success-solid) 90%, #fff);
   --mimi-warning-solid-hover: color-mix(in srgb, var(--mimi-warning-solid) 96%, #fff);
-  --mimi-warning-solid-border: color-mix(in srgb, var(--mimi-warning-solid) 80%, #000);
+  --mimi-warning-solid-border: color-mix(in srgb, var(--mimi-warning-solid) 90%, #fff);
   --mimi-info-solid-hover: color-mix(in srgb, var(--mimi-info-solid) 96%, #fff);
-  --mimi-info-solid-border: color-mix(in srgb, var(--mimi-info-solid) 80%, #000);
+  --mimi-info-solid-border: color-mix(in srgb, var(--mimi-info-solid) 90%, #fff);
   --mimi-destructive-solid-hover: color-mix(in srgb, var(--mimi-destructive-solid) 99%, #fff);
-  --mimi-destructive-solid-border: color-mix(in srgb, var(--mimi-destructive-solid) 80%, #000);
+  --mimi-destructive-solid-border: color-mix(in srgb, var(--mimi-destructive-solid) 90%, #fff);
 
   /* Fondo suave de los botones (el de los campos) y línea de luz de los campos. */
   --mimi-soft-bg: var(--mimi-input-background);
@@ -526,10 +540,13 @@
   --mimi-toast-circle: 34px;
   --mimi-toast-w: var(--mimi-toast-width, 340px);
   /* Tabs (alto de la pestaña subrayada y de la píldora, y texto de la píldora), Toggle Group, Badge. */
-  --mimi-tabs-h-u: var(--mimi-tabs-height, 44px);
-  --mimi-tabs-h-p: 34px;
+  --mimi-tabs-h-u: var(--mimi-tabs-height, var(--mimi-group-line-h, 44px));
+  --mimi-tabs-h-p: var(--mimi-group-piece-h, 34px);
   --mimi-tabs-text-p: 0.84375rem;
-  --mimi-toggle-group-h: var(--mimi-toggle-group-item-height, var(--mimi-group-item-height, 32px));
+  --mimi-toggle-group-h: var(
+    --mimi-toggle-group-item-height,
+    var(--mimi-group-item-height, var(--mimi-group-piece-h, 32px))
+  );
   --mimi-toggle-group-px: var(--mimi-toggle-group-item-px, 12px);
   --mimi-badge-h: var(--mimi-badge-height, 22px);
   --mimi-badge-px-s: var(--mimi-badge-px, 0.625rem);
@@ -537,12 +554,31 @@
   --mimi-chip-text: var(--mimi-chip-font-size, 0.8125rem);
   --mimi-slider-h: var(--mimi-slider-height, 6px);
   --mimi-slider-thumb-s: var(--mimi-slider-thumb-size, 20px);
-  --mimi-toolbar-item-s: var(--mimi-toolbar-item-size, 40px);
+  --mimi-toolbar-item-s: var(--mimi-toolbar-item-size, var(--mimi-group-piece-h, 40px));
   --mimi-toolbar-icon: 18px;
   --mimi-calendar-cell: var(--mimi-calendar-cell-size, 36px);
   --mimi-calendar-nav: 30px;
-  --mimi-menu-item-h: var(--mimi-menu-item-height, var(--mimi-list-item-height, 32px));
-  --mimi-menu-text: 0.875rem;
+  --mimi-menu-item-h: var(--mimi-menu-item-height, var(--mimi-list-h, 32px));
+  --mimi-menu-text: var(--mimi-list-text, 0.875rem);
+  /* Listas, siempre del tamaño del campo que las abre: el alto de una opción (de él sale su radio:
+     `mimi-list-shape`), su relleno, su texto y su ícono. En «Simple» solo vale el relleno. */
+  --mimi-list-h: max(var(--mimi-list-item-height), var(--mimi-list-touch));
+  --mimi-list-px: var(--mimi-list-item-px, 18px);
+  --mimi-list-text: var(--mimi-control-text);
+  --mimi-list-icon: calc(var(--mimi-size-icon) * var(--mimi-list-icon-scale));
+  /* Campos: el relleno de los lados y, en Select y Combobox, el de la derecha (el chevron). */
+  --mimi-input-px-s: var(--mimi-input-px, 18px);
+  --mimi-input-pe-s: var(--mimi-input-pe, var(--mimi-input-px-s));
+  /* Piezas dentro de una caja del alto de un control (un grupo, un campo con botones): lo que queda
+     sin la separación y los bordes (24 / 34 / 40), y esa separación. `-line-h`, una fila con solo el
+     borde de abajo (Tabs con línea); `--mimi-group-h`, el alto entero (Input OTP). Sin
+     `--mimi-group-inset` ni `--mimi-rim-width` («Simple») no valen: cada pieza, la suya. */
+  --mimi-group-piece-h: calc(var(--mimi-size-height) - var(--mimi-group-inset));
+  --mimi-group-line-h: calc(var(--mimi-size-height) - var(--mimi-rim-width));
+  --mimi-group-h: calc(var(--mimi-group-piece-h) + var(--mimi-group-inset));
+  --mimi-group-p: calc(var(--mimi-group-inset) / 2 - var(--mimi-rim-width));
+  /* La luz de un sólido, por dentro: en `sm`, más estrecha, o tocaría el texto. */
+  --mimi-glow-band: 8px;
   --mimi-command-input-h: var(--mimi-command-input-height, 52px);
   --mimi-command-item-h: var(--mimi-command-item-height, 40px);
   --mimi-command-text: var(--mimi-command-input-font-size, 0.9375rem);
@@ -557,8 +593,8 @@
   --mimi-tooltip-px: 10px;
   --mimi-popover-w: 300px;
   /* Input OTP y File Upload: casilla, texto y hueco; alto mínimo, relleno, ícono y textos. */
-  --mimi-otp-w: var(--mimi-otp-width, var(--mimi-code-width, 46px));
-  --mimi-otp-h: var(--mimi-otp-height, var(--mimi-code-height, 54px));
+  --mimi-otp-w: var(--mimi-otp-width, var(--mimi-code-width, var(--mimi-group-h, 46px)));
+  --mimi-otp-h: var(--mimi-otp-height, var(--mimi-code-height, var(--mimi-group-h, 54px)));
   --mimi-otp-text: var(--mimi-otp-font-size, var(--mimi-code-text, 1.375rem));
   --mimi-otp-gap-s: var(--mimi-otp-gap, 8px);
   --mimi-file-upload-min-h: var(--mimi-file-upload-height, 176px);
@@ -618,10 +654,10 @@
   --mimi-toast-icon: 16px;
   --mimi-toast-circle: 28px;
   --mimi-toast-w: 288px;
-  --mimi-tabs-h-u: 36px;
-  --mimi-tabs-h-p: 30px;
+  --mimi-tabs-h-u: var(--mimi-group-line-h, 36px);
+  --mimi-tabs-h-p: var(--mimi-group-piece-h, 30px);
   --mimi-tabs-text-p: 0.78125rem;
-  --mimi-toggle-group-h: 28px;
+  --mimi-toggle-group-h: var(--mimi-group-piece-h, 28px);
   --mimi-toggle-group-px: 10px;
   --mimi-badge-h: 18px;
   --mimi-badge-px-s: 0.5rem;
@@ -629,12 +665,22 @@
   --mimi-chip-text: 0.75rem;
   --mimi-slider-h: 4px;
   --mimi-slider-thumb-s: 16px;
-  --mimi-toolbar-item-s: 32px;
+  --mimi-toolbar-item-s: var(--mimi-group-piece-h, 32px);
   --mimi-toolbar-icon: 16px;
   --mimi-calendar-cell: 32px;
   --mimi-calendar-nav: 28px;
-  --mimi-menu-item-h: var(--mimi-list-item-height-sm, 28px);
-  --mimi-menu-text: 0.8125rem;
+  --mimi-menu-item-h: var(--mimi-list-h, 28px);
+  --mimi-menu-text: var(--mimi-list-text, 0.8125rem);
+  --mimi-list-h: max(var(--mimi-list-item-height-sm), var(--mimi-list-touch));
+  --mimi-list-px: var(--mimi-list-item-px, 14px);
+  --mimi-list-text: var(--mimi-control-text-sm);
+  --mimi-list-icon: calc(var(--mimi-size-icon) * var(--mimi-list-icon-scale));
+  --mimi-input-px-s: var(--mimi-input-px, 14px);
+  --mimi-input-pe-s: var(--mimi-input-pe, var(--mimi-input-px-s));
+  --mimi-group-piece-h: calc(var(--mimi-size-height) - var(--mimi-group-inset));
+  --mimi-group-line-h: calc(var(--mimi-size-height) - var(--mimi-rim-width));
+  --mimi-group-h: calc(var(--mimi-group-piece-h) + var(--mimi-group-inset));
+  --mimi-glow-band: 6px;
   --mimi-command-input-h: 44px;
   --mimi-command-item-h: 34px;
   --mimi-command-text: 0.875rem;
@@ -648,9 +694,9 @@
   --mimi-tooltip-text: 0.71875rem;
   --mimi-tooltip-px: 8px;
   --mimi-popover-w: 260px;
-  --mimi-otp-w: 40px;
-  --mimi-otp-h: 46px;
-  --mimi-otp-text: 1.125rem;
+  --mimi-otp-w: var(--mimi-group-h, 40px);
+  --mimi-otp-h: var(--mimi-group-h, 46px);
+  --mimi-otp-text: var(--mimi-code-text-sm, 1.125rem);
   --mimi-otp-gap-s: 6px;
   --mimi-file-upload-min-h: 136px;
   --mimi-file-upload-p: 0.75rem;
@@ -705,10 +751,10 @@
   --mimi-toast-icon: 20px;
   --mimi-toast-circle: 40px;
   --mimi-toast-w: 400px;
-  --mimi-tabs-h-u: 52px;
-  --mimi-tabs-h-p: 40px;
+  --mimi-tabs-h-u: var(--mimi-group-line-h, 52px);
+  --mimi-tabs-h-p: var(--mimi-group-piece-h, 40px);
   --mimi-tabs-text-p: 0.9375rem;
-  --mimi-toggle-group-h: 40px;
+  --mimi-toggle-group-h: var(--mimi-group-piece-h, 40px);
   --mimi-toggle-group-px: 16px;
   --mimi-badge-h: 26px;
   --mimi-badge-px-s: 0.75rem;
@@ -716,12 +762,22 @@
   --mimi-chip-text: 0.875rem;
   --mimi-slider-h: 8px;
   --mimi-slider-thumb-s: 24px;
-  --mimi-toolbar-item-s: 48px;
+  --mimi-toolbar-item-s: var(--mimi-group-piece-h, 48px);
   --mimi-toolbar-icon: 20px;
   --mimi-calendar-cell: 40px;
   --mimi-calendar-nav: 34px;
-  --mimi-menu-item-h: var(--mimi-list-item-height-lg, 36px);
-  --mimi-menu-text: 0.9375rem;
+  --mimi-menu-item-h: var(--mimi-list-h, 36px);
+  --mimi-menu-text: var(--mimi-list-text, 0.9375rem);
+  --mimi-list-h: max(var(--mimi-list-item-height-lg), var(--mimi-list-touch));
+  --mimi-list-px: var(--mimi-list-item-px, 22px);
+  --mimi-list-text: var(--mimi-control-text-lg);
+  --mimi-list-icon: calc(var(--mimi-size-icon) * var(--mimi-list-icon-scale));
+  --mimi-input-px-s: var(--mimi-input-px, 22px);
+  --mimi-input-pe-s: var(--mimi-input-pe, var(--mimi-input-px-s));
+  --mimi-group-piece-h: calc(var(--mimi-size-height) - var(--mimi-group-inset));
+  --mimi-group-line-h: calc(var(--mimi-size-height) - var(--mimi-rim-width));
+  --mimi-group-h: calc(var(--mimi-group-piece-h) + var(--mimi-group-inset));
+  --mimi-glow-band: 8px;
   --mimi-command-input-h: 60px;
   --mimi-command-item-h: 46px;
   --mimi-command-text: 1rem;
@@ -735,9 +791,9 @@
   --mimi-tooltip-text: 0.84375rem;
   --mimi-tooltip-px: 12px;
   --mimi-popover-w: 360px;
-  --mimi-otp-w: 52px;
-  --mimi-otp-h: 62px;
-  --mimi-otp-text: 1.625rem;
+  --mimi-otp-w: var(--mimi-group-h, 52px);
+  --mimi-otp-h: var(--mimi-group-h, 62px);
+  --mimi-otp-text: var(--mimi-code-text-lg, 1.625rem);
   --mimi-otp-gap-s: 10px;
   --mimi-file-upload-min-h: 216px;
   --mimi-file-upload-p: 1.5rem;
@@ -956,7 +1012,7 @@
   --mimi-rim-hover: oklch(1 0 0 / 85%);
   --mimi-top-light: inset 0 1px 0 oklch(1 0 0 / 14%);
   --mimi-soft-hover: color-mix(in srgb, var(--mimi-foreground) 8%, transparent);
-  --mimi-glow-color: oklch(1 0 0 / 14%);
+  --mimi-glow-color: oklch(1 0 0 / 15%);
   --mimi-glow-edge: oklch(1 0 0);
   --mimi-selected-bg: color-mix(in srgb, var(--mimi-primary) 12%, transparent);
   --mimi-selected-fg: color-mix(in srgb, var(--mimi-primary) 75%, #fff);
@@ -1128,8 +1184,8 @@
 
 /*
  * El radio de los campos y de los grupos (0.10.0), con la cuenta de Button: el alto del tamaño ×
- * 0,38 (13, 17 y 19 px). Un botón dentro de un campo, 4 px menos; la pieza de un grupo, 3 menos (10,
- * 14 y 16), y su caja, la pieza más sus 4 de separación. Sale del alto del tamaño, no del real: un
+ * 0,5 (17, 22 y 25 px). Un botón dentro de un campo y la pieza de un grupo, 5 menos (12,
+ * 17 y 20): sus 4 de separación y el borde. Sale del alto del tamaño, no del real: un
  * Textarea alto no cambia de radio. Se calcula en cada elemento, para seguir a un `--mimi-radius`
  * puesto en un contenedor. En «Simple» las dos variables de Button están en `initial`: estas no
  * valen y cada componente usa el respaldo de su clase.
@@ -1142,17 +1198,73 @@
     ),
     calc(var(--mimi-radius) - 0.5rem)
   );
-  --mimi-field-piece-radius: max(calc(var(--mimi-field-radius) - 4px), 0px);
-  --mimi-group-piece-radius: max(calc(var(--mimi-field-radius) - 3px), 0px);
+  --mimi-field-piece-radius: max(calc(var(--mimi-field-radius) - 5px), 0px);
+  --mimi-group-piece-radius: max(calc(var(--mimi-field-radius) - 5px), 0px);
+}
+
+/*
+ * El radio de las listas (0.11.0), con la misma cuenta: la opción, la mitad de su alto
+ * (`--mimi-list-h`, por tamaño); el panel, eso más su relleno y su borde. Va en el panel; las
+ * opciones lo heredan. En «Simple» no valen y cada clase usa su respaldo, como en `mimi-shape`.
+ */
+@utility mimi-list-shape {
+  --mimi-list-radius: max(
+    min(
+      calc(var(--mimi-list-h) * var(--mimi-button-radius-ratio)),
+      calc(var(--mimi-radius) * var(--mimi-button-radius-max))
+    ),
+    calc(var(--mimi-radius) - 0.5rem)
+  );
+  /* Con las opciones rectas (`--mimi-radius: 0`), el panel también: 0 × 100. */
+  --mimi-list-panel-radius: min(
+    calc(var(--mimi-list-radius) + var(--mimi-list-padding) + var(--mimi-rim-width)),
+    calc(var(--mimi-list-radius) * 100)
+  );
 }
 
 /*
  * Borde de luz (0.10.0; utils/light.ts pone `data-light` y las coordenadas del puntero): un brillo
  * por dentro (`::before`, bajo el contenido) y otro en el borde (`::after`, con una máscara que deja
- * solo 1 px). Solo con un puntero fino: con el dedo, el `::after` es de `mimi-touch`. Lo que cambia
- * cada pieza: `--mimi-light-in`, `--mimi-light-edge` y `--mimi-light-opacity`.
+ * solo 1 px). Solo con un puntero fino: con el dedo, el `::after` es de `mimi-touch`.
+ *
+ * El foco tiene que ser más pequeño que la pieza (0.11.0): si la cubre, pinta todo el borde y no se
+ * ve que se mueve. Cada pieza pone lo suyo; sin nada, lo de un botón:
+ *
+ * - `--mimi-light-spot` y `--mimi-light-spot-edge`: el radio por dentro y en el borde (70 y 62 px;
+ *   los campos, 100 y 90; las tarjetas, 150 y 120).
+ * - `--mimi-light-end`: en qué punto del radio termina (90 %).
+ * - `--mimi-light-in` y `--mimi-light-edge`: los colores.
+ * - `--mimi-light-opacity` y `--mimi-light-edge-opacity`: cuánto se ven (1 y 0,6).
+ *
+ * Los valores de partida van en cada pieza y con `:where` (especificidad 0): un botón dentro de una
+ * tarjeta no hereda el foco grande de la tarjeta, y cualquier clase los cambia.
  */
 @utility mimi-light {
+  :where(&) {
+    --mimi-light-spot: 70px;
+    --mimi-light-spot-edge: 62px;
+    --mimi-light-end: 90%;
+    --mimi-light-in: var(--mimi-glow-color);
+    --mimi-light-edge: var(--mimi-glow-edge);
+    --mimi-light-opacity: 1;
+    --mimi-light-edge-opacity: 0.6;
+  }
+
+  /* Los campos y los grupos (`mimi-shape`) son más anchos que un botón. */
+  :where(&.mimi-shape) {
+    --mimi-light-spot: 100px;
+    --mimi-light-spot-edge: 90px;
+  }
+
+  /* Encendida, el borde se queda en el color de reposo y lo pinta la luz: con el de hover en toda la
+     pieza, no se vería que se mueve. Sin luz (movimiento reducido, fuerza 0), sigue el de hover. */
+  &[data-light] {
+    --mimi-rim-hover: var(--mimi-rim);
+  }
+  &.mimi-shape[data-light] {
+    --mimi-input-hover: var(--mimi-input-border, var(--mimi-input));
+  }
+
   &:is([data-invalid], [aria-invalid='true']) {
     --mimi-light-in: color-mix(in srgb, var(--mimi-destructive) 16%, transparent);
     --mimi-light-edge: var(--mimi-destructive);
@@ -1176,13 +1288,15 @@
     }
 
     &:not(input, textarea)::before {
-      inset: 0;
+      inset: var(--mimi-light-inset, 0);
       z-index: -1;
       background: radial-gradient(
-        150px circle at var(--mimi-mx) var(--mimi-my),
-        var(--mimi-light-in, var(--mimi-glow-color)),
-        transparent 70%
+        var(--mimi-light-spot) circle at var(--mimi-mx) var(--mimi-my),
+        var(--mimi-light-in),
+        transparent var(--mimi-light-end)
       );
+      box-shadow: var(--mimi-light-band, none);
+      mask: var(--mimi-light-mask, none);
     }
 
     /* Sobresale 1 px: apagada no existe, para no dar desplazamiento a una caja con `overflow`. */
@@ -1197,9 +1311,9 @@
         display 0.35s allow-discrete;
       padding: 1px;
       background: radial-gradient(
-        120px circle at var(--mimi-mx) var(--mimi-my),
-        var(--mimi-light-edge, var(--mimi-glow-edge)),
-        transparent 72%
+        var(--mimi-light-spot-edge) circle at var(--mimi-mx) var(--mimi-my),
+        var(--mimi-light-edge),
+        transparent var(--mimi-light-end)
       );
       mask:
         linear-gradient(#000 0 0) content-box exclude,
@@ -1207,11 +1321,11 @@
     }
 
     &[data-light]::before {
-      opacity: calc(var(--mimi-light-opacity, 0.5) * var(--mimi-glow-strength));
+      opacity: calc(var(--mimi-light-opacity) * var(--mimi-glow-strength));
     }
 
     &[data-light]::after {
-      opacity: calc(0.9 * var(--mimi-glow-strength));
+      opacity: calc(var(--mimi-light-edge-opacity) * var(--mimi-glow-strength));
 
       @starting-style {
         opacity: 0;
@@ -1221,28 +1335,35 @@
     /* Un `<input>` no admite `::before`: el brillo es un fondo y, donde se puede, también el borde. */
     &:is(input, textarea)[data-light] {
       --mimi-light-field: radial-gradient(
-        150px circle at var(--mimi-mx) var(--mimi-my),
+        var(--mimi-light-spot) circle at var(--mimi-mx) var(--mimi-my),
         color-mix(
           in srgb,
-          var(--mimi-light-in, var(--mimi-glow-color)) calc(50% * var(--mimi-glow-strength)),
+          var(--mimi-light-in) calc(100% * var(--mimi-light-opacity) * var(--mimi-glow-strength)),
           transparent
         ),
-        transparent 70%
+        transparent var(--mimi-light-end)
       );
       background-image: var(--mimi-light-field);
 
       @supports (background-clip: border-area) {
         &:not(:focus-visible) {
-          border-color: transparent;
+          /* El borde lo pinta el fondo: el de la clase de hover, transparente, o saldría dos veces.
+             Un color de borde del usuario se sigue pintando encima. */
+          --mimi-input-hover: transparent;
           background-image:
             radial-gradient(
-              120px circle at var(--mimi-mx) var(--mimi-my),
-              var(--mimi-light-edge, var(--mimi-glow-edge)),
-              transparent 72%
+              var(--mimi-light-spot-edge) circle at var(--mimi-mx) var(--mimi-my),
+              color-mix(
+                in srgb,
+                var(--mimi-light-edge)
+                  calc(100% * var(--mimi-light-edge-opacity) * var(--mimi-glow-strength)),
+                transparent
+              ),
+              transparent var(--mimi-light-end)
             ),
             linear-gradient(
-              var(--mimi-light-rest, var(--mimi-input)),
-              var(--mimi-light-rest, var(--mimi-input))
+              var(--mimi-light-rest, var(--mimi-input-border, var(--mimi-input))),
+              var(--mimi-light-rest, var(--mimi-input-border, var(--mimi-input)))
             ),
             var(--mimi-light-field);
           background-origin: border-box, border-box, padding-box;
@@ -1251,6 +1372,26 @@
       }
     }
   }
+}
+
+/*
+ * La luz de un botón sólido (0.11.0), con `mimi-light`: por dentro, una banda blanca pegada al borde
+ * (nunca detrás del texto, que bajaría de 4,5:1), y en el borde, encima del suyo. Las dos se ven
+ * solo cerca del puntero. Los colores: `--mimi-glow-solid` y `--mimi-glow-solid-edge`.
+ */
+@utility mimi-light-solid {
+  --mimi-light-in: transparent;
+  --mimi-light-edge: var(--mimi-glow-solid-edge);
+  --mimi-light-edge-opacity: 1;
+  --mimi-light-spot-edge: 64px;
+  --mimi-light-end: 92%;
+  --mimi-light-inset: -1px;
+  --mimi-light-band: inset 0 0 var(--mimi-glow-band, 8px) 1px var(--mimi-glow-solid);
+  --mimi-light-mask: radial-gradient(
+    64px circle at var(--mimi-mx) var(--mimi-my),
+    #000,
+    transparent 92%
+  );
 }
 
 /*
@@ -1297,6 +1438,8 @@
     --mimi-control-height: 2.75rem;
     /* Para un tema con otro alto (Simple): `var(--mimi-control-height-touch, 2.5rem)`. */
     --mimi-control-height-touch: 2.75rem;
+    /* Las filas de las listas del tema Mimi, también en `sm`. */
+    --mimi-list-touch: 2.75rem;
   }
 }
 

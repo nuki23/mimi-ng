@@ -27,8 +27,7 @@ export const TABS_PAGE_EN: Translation<typeof TABS_PAGE> = {
     sizes: [
       {
         title: 'Sizes',
-        sentence:
-          '`sm`, `md` and `lg`: the underlined tab is 36, 44 or 52 px tall; the pill, 30, 34 or 40 px.',
+        sentence: '`sm`, `md` and `lg`: 34, 44 or 50 px tall, like a field, in both variants.',
       },
     ],
     variants: [

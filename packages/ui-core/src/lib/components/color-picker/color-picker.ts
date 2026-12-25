@@ -75,7 +75,7 @@ const SWATCH = {
   ),
 } as const;
 const FORMAT_ITEM =
-  'h-7 flex-1 cursor-pointer rounded-[calc(var(--mimi-radius-sm)-2px)] border-0 text-[0.71875rem] font-semibold mimi-transition';
+  'h-[calc(var(--mimi-list-h,2rem)_-_4px)] flex-1 cursor-pointer rounded-[calc(var(--mimi-list-radius,var(--mimi-radius-sm))-2px)] border-0 text-[0.71875rem] font-semibold mimi-transition';
 const FORMAT = {
   on: cn(
     FORMAT_ITEM,
@@ -122,7 +122,7 @@ let nextId = 0;
       #area
       role="group"
       data-slot="area"
-      class="relative h-[var(--mimi-color-picker-area-height,150px)] cursor-crosshair touch-none rounded-[var(--mimi-color-picker-area-radius,var(--mimi-radius-sm))] has-[:focus-visible]:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
+      class="relative h-[var(--mimi-color-picker-area-height,150px)] cursor-crosshair touch-none rounded-[var(--mimi-color-picker-area-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] has-[:focus-visible]:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
       [style.background]="areaBackground()"
       [attr.aria-label]="texts.area"
       (pointerdown)="onAreaPointer($event, true)"
@@ -213,7 +213,7 @@ let nextId = 0;
     <div class="flex items-center gap-2">
       <div
         role="radiogroup"
-        class="flex w-[104px] shrink-0 gap-0.5 rounded-[var(--mimi-radius-sm)] bg-muted p-0.5"
+        class="flex w-[104px] shrink-0 gap-0.5 rounded-[var(--mimi-list-radius,var(--mimi-radius-sm))] bg-muted p-0.5"
         [attr.aria-label]="texts.format"
         (keydown)="onFormatKeydown($event)"
       >
@@ -234,12 +234,11 @@ let nextId = 0;
       </div>
       <input
         mimiInput
-        size="sm"
         type="text"
         spellcheck="false"
         autocomplete="off"
         data-slot="value"
-        class="h-8 min-w-0 flex-1 font-mono text-xs"
+        class="h-[var(--mimi-list-h,2rem)] min-w-0 flex-1 rounded-[var(--mimi-input-radius,var(--mimi-list-radius,var(--mimi-radius,0.75rem)))] px-3 font-mono text-xs"
         [value]="draft()"
         [disabled]="disabled()"
         [readOnly]="readonly()"
@@ -375,7 +374,8 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
 
   protected readonly classes = computed(() =>
     cn(
-      'flex w-[var(--mimi-color-picker-width,280px)] max-w-full flex-col gap-[var(--mimi-color-picker-padding,12px)] font-sans text-foreground',
+      // El selector de formato y el campo del valor miden lo que una opción de lista.
+      'mimi-list-shape flex w-[var(--mimi-color-picker-width,280px)] max-w-full flex-col gap-[var(--mimi-color-picker-padding,12px)] font-sans text-foreground',
       'data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--mimi-disabled-opacity,0.5)]',
       this.userClass(),
     ),
@@ -626,7 +626,7 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
 
 /** El disparador: la caja de Input con la muestra y el valor. */
 const TRIGGER_CLASSES = cn(
-  'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-[var(--mimi-input-px,0.75rem)] text-left font-mono text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground',
+  'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-[var(--mimi-input-px,var(--mimi-input-px-s,0.75rem))] text-left font-mono text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground',
   'rounded-[var(--mimi-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))]',
   // Los estados de todos los campos (utils/field-styles), como el disparador de Date Picker.
   fieldTriggerStyles,
@@ -790,7 +790,7 @@ export class MimiColorInput implements FormValueControl<string>, MimiFieldContro
   protected readonly classes = computed(() => cn(TRIGGER_CLASSES, this.userClass()));
   protected readonly panelClasses = computed(() =>
     cn(
-      'w-[var(--mimi-color-picker-width,280px)] p-[var(--mimi-color-picker-padding,12px)] bg-[color:var(--mimi-color-picker-bg,var(--mimi-popover))] shadow-[shadow:var(--mimi-color-picker-shadow,var(--mimi-shadow-popover))] rounded-[var(--mimi-color-picker-radius,var(--mimi-radius))]',
+      'w-[var(--mimi-color-picker-width,280px)] p-[var(--mimi-color-picker-padding,12px)] bg-[color:var(--mimi-color-picker-bg,var(--mimi-popover))] shadow-[shadow:var(--mimi-color-picker-shadow,var(--mimi-shadow-popover))] rounded-[var(--mimi-color-picker-radius,var(--mimi-radius-table,var(--mimi-radius)))]',
       this.panelClass(),
     ),
   );

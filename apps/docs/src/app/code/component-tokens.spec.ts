@@ -125,6 +125,8 @@ const GLOBALS = new Set([
   '--mimi-button-px-s',
   '--mimi-input-h',
   '--mimi-input-text',
+  '--mimi-input-px-s',
+  '--mimi-input-pe-s',
   '--mimi-avatar-s',
   '--mimi-avatar-text',
   '--mimi-switch-w',

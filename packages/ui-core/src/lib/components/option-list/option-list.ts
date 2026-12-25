@@ -355,7 +355,7 @@ const ICON = {
 } as const;
 
 const GROUP_LABEL_CLASSES =
-  'px-[var(--mimi-list-item-px,0.5rem)] pt-1.5 pb-1 text-[0.6875rem] font-semibold tracking-[.05em] text-muted-foreground uppercase';
+  'px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] pt-1.5 pb-1 text-[0.6875rem] font-semibold tracking-[.05em] text-muted-foreground uppercase';
 const CREATE_CLASSES =
   'mt-[3px] border-t-[length:var(--mimi-border-width,1px)] border-border text-primary [--mimi-pill-bg:var(--mimi-primary-subtle)] data-[active=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-primary-subtle))]';
 /**
@@ -367,7 +367,7 @@ const CREATE_CLASSES =
 export const MIMI_ACTIVE_RING_CLASSES =
   'in-data-[nav=keyboard]:data-[active=true]:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)] forced-colors:in-data-[nav=keyboard]:data-[active=true]:[outline:2px_solid_Highlight] forced-colors:outline-offset-[-2px]';
 const BOX_CLASSES =
-  'inline-flex size-4 shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)] border-input text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] [&_svg]:size-3';
+  'inline-flex size-[var(--mimi-list-icon,1rem)] shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)] border-input text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] [&_svg]:size-3';
 const BOX_CHECKED_CLASSES = cn(
   BOX_CLASSES,
   'border-[color:var(--mimi-primary-solid,var(--mimi-primary))] bg-[color:var(--mimi-primary-solid,var(--mimi-primary))]',
@@ -476,7 +476,7 @@ const SKELETON_CLASSES =
                 <svg
                   aria-hidden="true"
                   data-slot="check"
-                  class="size-4 shrink-0 [display:var(--mimi-list-check,block)] forced-colors:block"
+                  class="size-[var(--mimi-list-icon,1rem)] shrink-0 [display:var(--mimi-list-check,block)] forced-colors:block"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="2"
@@ -503,7 +503,7 @@ const SKELETON_CLASSES =
         >
           <svg
             aria-hidden="true"
-            class="size-4 shrink-0"
+            class="size-[var(--mimi-list-icon,1rem)] shrink-0"
             fill="none"
             stroke="currentColor"
             stroke-width="2"

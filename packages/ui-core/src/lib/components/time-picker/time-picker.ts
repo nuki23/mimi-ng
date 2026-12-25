@@ -47,13 +47,14 @@ import {
 
 /** El disparador: el mismo de Date Picker (la caja de Input con un botón). */
 const TRIGGER = cn(
-  'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-[var(--mimi-input-px,0.75rem)] text-left font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground',
+  'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-[var(--mimi-input-px,var(--mimi-input-px-s,0.75rem))] text-left font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground',
   'rounded-[var(--mimi-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))] [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground',
   fieldTriggerStyles,
 );
 
+// El radio sale del de una opción más lo que las separa: el relleno y los 2 px de la columna.
 const PANEL =
-  'w-auto p-[var(--mimi-time-picker-padding,8px)] bg-[color:var(--mimi-time-picker-menu-bg,var(--mimi-popover))] shadow-[shadow:var(--mimi-time-picker-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]';
+  'mimi-list-shape [--mimi-list-padding:calc(var(--mimi-time-picker-padding,8px)_+_2px)] rounded-[var(--mimi-popover-radius,var(--mimi-list-panel-radius,var(--mimi-radius-table,var(--mimi-radius))))] w-auto p-[var(--mimi-time-picker-padding,8px)] bg-[color:var(--mimi-time-picker-menu-bg,var(--mimi-popover))] shadow-[shadow:var(--mimi-time-picker-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]';
 
 /*
  * Las columnas reparten el ancho del panel (en la hoja del teléfono, el de la hoja) hasta un
@@ -61,12 +62,13 @@ const PANEL =
  * visible: se desplazan con la rueda, el dedo o las flechas (una barra gris dentro de cada
  * columna las estrechaba).
  */
-const COLUMNS = 'flex w-full justify-center gap-[var(--mimi-time-picker-gap,0.5rem)]';
+const COLUMNS =
+  'mimi-list-shape flex w-full justify-center gap-[var(--mimi-time-picker-gap,0.5rem)]';
 const COLUMN =
   'relative isolate flex max-h-[var(--mimi-time-picker-column-height,14rem)] min-w-[var(--mimi-time-picker-column-width,4.5rem)] max-w-[var(--mimi-time-picker-column-max-width,7rem)] flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-0.5 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
 const OPTION = cn(
-  'flex h-[var(--mimi-time-picker-option-height,2rem)] w-full shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-group-item,var(--mimi-radius-sm))] px-2 text-[length:var(--mimi-field-text,0.875rem)] tabular-nums select-none mimi-transition',
+  'flex h-[var(--mimi-time-picker-option-height,var(--mimi-list-h,2rem))] w-full shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-list-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] px-2 text-[length:var(--mimi-field-text,0.875rem)] tabular-nums select-none mimi-transition',
   buttonFocusStyles,
   'focus-visible:outline-offset-[-2px]',
 );

@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
   DestroyRef,
   ElementRef,
   afterNextRender,
@@ -26,7 +25,7 @@ import {
   provideMimiSelectText,
 } from '@/components/ui/select/select-texts';
 import { MimiTabsImports } from '@/components/ui/tabs';
-import { COMPONENTS_STYLES_WAIT_MS, afterComponentsStyles } from '../../../core/components-styles';
+import { injectComponentsStyled } from '../../../core/components-styled';
 import { SiteSizeService } from '../../../core/site-size.service';
 import { byLocale } from '../../../i18n/locale';
 import { HomeIcon, type HomeIconName } from '../home-icon';
@@ -106,7 +105,7 @@ export class HomeDemo {
   protected readonly lastName = DEMO_COMPONENTS.at(-1);
 
   /** La hoja de los componentes ya está (o no llegó a tiempo). */
-  protected readonly styled = signal(false);
+  protected readonly styled = injectComponentsStyled();
   protected readonly view = signal<DemoView>('panel');
   /** Cambia sola hasta que alguien elige una vista o usa la demo. */
   protected readonly auto = signal(true);
@@ -117,9 +116,6 @@ export class HomeDemo {
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
-    afterComponentsStyles(inject(DOCUMENT), inject(COMPONENTS_STYLES_WAIT_MS), () =>
-      this.styled.set(true),
-    );
     afterNextRender(() => {
       if (typeof IntersectionObserver === 'undefined') return;
       const observer = new IntersectionObserver(([entry]) =>

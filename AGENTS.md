@@ -4,7 +4,7 @@ Mimi es una biblioteca de UI para Angular 22 + Tailwind CSS 4 con el modelo de c
 
 ## Léelo primero (en este orden)
 
-1. CLAUDE.md: reglas del proyecto y «Modo autónomo» (A1–A8). Aplícalas tal cual; ignora lo que sea propio de Claude Code (nombres de herramientas, .claude/settings.json) y aplica su intención con tus herramientas.
+1. CLAUDE.md: reglas del proyecto y «Modo autónomo» (A1–A11). Aplícalas tal cual; ignora lo que sea propio de Claude Code (nombres de herramientas, .claude/settings.json) y aplica su intención con tus herramientas.
 2. docs/plan.md y docs/plan/ (version-1.0.md, mantenimiento.md, decisiones.md, m20-lista.md); lo terminado, en docs/historial/.
 3. docs/auto/decisiones-por-defecto.md, docs/proceso/release.md y los informes en docs/auto/.
 
@@ -18,9 +18,9 @@ Mimi es una biblioteca de UI para Angular 22 + Tailwind CSS 4 con el modelo de c
 
 - Rama auto/<nombre>-<fecha> desde main; un commit por tarea, con pruebas; informe en docs/auto/.
 - NUNCA: publicar en npm, crear tags o releases, subir a main, fusionar PR, forzar push, `git add -A` o `git add .`, subir la versión, subir presupuestos, añadir dependencias nuevas ni usar cuentas externas. Si una tarea lo exige, detente y dilo.
-- Las decisiones «PENDIENTE DE DECIDIR» se adoptan con la Recomendación y se registran en docs/auto/decisiones-por-defecto.md, marcando RUPTURA lo que lo sea.
+- Las decisiones «PENDIENTE DE DECIDIR» se adoptan con la Recomendación solo en modo autónomo, y se registran en docs/auto/decisiones-por-defecto.md, marcando RUPTURA lo que lo sea; si no, se pregunta al usuario.
 - Edita archivos con la herramienta de edición, no con sed, node -e ni scripts sueltos (excepción: el mismo cambio en 5+ archivos, con el script fuera del repo y `git diff --stat` antes y después de Prettier).
-- Mimi es una beta con un solo usuario: no hace falta compatibilidad hacia atrás por sí sola, pero marca RUPTURA.
+- Rupturas: sigue CLAUDE.md, «Rupturas y obsoletos». Si un cambio necesitara una, detente y pregunta.
 - Privacidad: sin correos, rutas personales ni datos reales en el código, los ejemplos ni los commits.
 - Comunicación en español. Sin atribución a terceros en los commits salvo que te lo pidan.
 

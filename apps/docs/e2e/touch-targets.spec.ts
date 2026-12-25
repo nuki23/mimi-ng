@@ -1,4 +1,5 @@
 import { expect, openDoc, test } from './fixtures';
+import { openRows, piece, SIZES } from './size-rows';
 
 /**
  * Parte B, punto 7 (M.31): con el dedo, los controles principales tienen un área táctil de 44 px
@@ -62,6 +63,49 @@ test('el área táctil de una estrella no tapa a la anterior: rating', async ({ 
     }),
   );
   expect(wrong).toEqual([]);
+});
+
+// Revisiones de la 0.11.0: con las piezas de 24 px de `sm`, el área de un botón tapaba al anterior.
+test('el área táctil de un botón de Toolbar no tapa a los de al lado, en los tres tamaños', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'solo en los teléfonos');
+  await openRows(page, 'own');
+  for (const size of SIZES) {
+    const toolbar = piece(page, size, 'toolbar');
+    await toolbar.scrollIntoViewIfNeeded();
+    const wrong = await toolbar.evaluate((host) =>
+      [...host.querySelectorAll<HTMLElement>('[mimiToolbarItem]')].flatMap((item, i) => {
+        const r = item.getBoundingClientRect();
+        return [0.02, 0.5, 0.98]
+          .filter((at) => {
+            const hit = document.elementFromPoint(r.left + r.width * at, r.top + r.height / 2);
+            return !hit || !item.contains(hit);
+          })
+          .map((at) => `botón ${i + 1} al ${at * 100} %`);
+      }),
+    );
+    expect.soft(wrong, size).toEqual([]);
+  }
+});
+
+test('Input OTP: 44 px de alto para el dedo, en los tres tamaños', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'solo en los teléfonos');
+  await openRows(page, 'own');
+  for (const size of SIZES) {
+    const otp = piece(page, size, 'input-otp');
+    await otp.scrollIntoViewIfNeeded();
+    const hits = await otp.evaluate((host) => {
+      const field = host.querySelector('input')!;
+      const r = field.getBoundingClientRect();
+      return [-21, 21].map((y) => {
+        const [x, middle] = [r.left + r.width / 2, r.top + r.height / 2];
+        return document.elementFromPoint(x, middle + y) === field;
+      });
+    });
+    expect.soft(hits, size).toEqual([true, true]);
+  }
 });
 
 for (const c of CASES) {

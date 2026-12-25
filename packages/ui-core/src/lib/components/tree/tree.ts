@@ -369,7 +369,10 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
 
   protected readonly classes = computed(() =>
     cn(
-      'flex flex-col rounded-card border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-tree-bg,var(--mimi-card))] p-[var(--mimi-tree-padding,6px)] text-[length:var(--mimi-tree-text,var(--mimi-tree-font-size,0.84375rem))] text-card-foreground shadow-neutral',
+      // Las filas son píldoras y el radio de la caja sale de ellas (`mimi-list-shape`). Con `!`:
+      // `[data-size]` del tema pone el alto de las listas en este mismo elemento.
+      'mimi-list-shape [--mimi-list-h:var(--mimi-tree-row-h)]!',
+      'flex flex-col rounded-[var(--mimi-list-panel-radius,var(--mimi-radius-card))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-tree-bg,var(--mimi-card))] p-[var(--mimi-tree-padding,6px)] text-[length:var(--mimi-tree-text,var(--mimi-tree-font-size,0.84375rem))] text-card-foreground shadow-neutral',
       // Deshabilitado entero: la misma opacidad que los demás controles (field-styles, 12/11/2026).
       'data-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
       this.userClass(),
@@ -377,7 +380,7 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
   );
 
   protected readonly rowClasses = cn(
-    'flex h-[var(--mimi-tree-row-h,var(--mimi-tree-row-height,32px))] cursor-pointer items-center gap-1.5 rounded-[var(--mimi-tree-row-radius,var(--mimi-radius-sm))] pe-2 text-foreground outline-none select-none',
+    'flex h-[var(--mimi-tree-row-h,var(--mimi-tree-row-height,32px))] cursor-pointer items-center gap-1.5 rounded-[var(--mimi-tree-row-radius,var(--mimi-list-radius,var(--mimi-radius-sm)))] pe-2 text-foreground outline-none select-none',
     'transition-[background-color,box-shadow] duration-150',
     'not-in-data-disabled:hover:bg-[color:var(--mimi-tree-hover,var(--mimi-accent))] in-data-disabled:cursor-not-allowed',
     'focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]',

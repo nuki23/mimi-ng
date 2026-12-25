@@ -29,11 +29,7 @@ export const SHELL_TEXT = {
     github: 'Repositorio de Mimi en GitHub',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
-    themes: {
-      mimi: 'Borde de luz y píldoras que se deslizan',
-      simple: 'El de antes: plano, sin luz ni deslizamientos',
-    },
-    size: 'Tamaño de los componentes',
+    size: 'Tamaño',
     create: 'Crea el tuyo',
     comingSoon: 'Próximamente',
     searchDialog: {
@@ -68,11 +64,7 @@ export const SHELL_TEXT = {
     github: 'Mimi repository on GitHub',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
-    themes: {
-      mimi: 'A border of light and sliding pills',
-      simple: 'The previous one: flat, no light or sliding',
-    },
-    size: 'Component size',
+    size: 'Size',
     create: 'Create your own',
     comingSoon: 'Coming soon',
     searchDialog: {

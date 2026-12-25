@@ -152,7 +152,8 @@ describe('ThemePage', () => {
     const copy = Array.from(el.querySelectorAll('app-copy-button button')).map((b) =>
       b.getAttribute('aria-label'),
     );
-    expect(copy).toEqual(['Copiar preset', 'Copiar CSS']);
+    // El primero es el del código de «Los temas de Mimi» (cómo activar «Simple»).
+    expect(copy).toEqual(['Copiar código', 'Copiar preset', 'Copiar CSS']);
     const page = fixture.componentInstance as unknown as { css(): string; code(): string };
     expect(page.css()).toBe(mimiThemeToCss(fixture.componentInstance.preset()));
     expect(page.code()).toBe(themePresetCode(fixture.componentInstance.preset()));
@@ -223,7 +224,7 @@ describe('ThemePage', () => {
     expect(warning.textContent).toContain('4,5:1');
     // Va en «Exportar», antes de los botones de copiar.
     const exportTitle = el.querySelector('#export')!;
-    const firstCopy = el.querySelector('app-copy-button')!;
+    const firstCopy = el.querySelector('app-copy-button [aria-label="Copiar preset"]')!;
     expect(
       exportTitle.compareDocumentPosition(warning) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
@@ -288,6 +289,7 @@ describe('ThemePage', () => {
       expect(name, group.outerHTML.slice(0, 80)).toBeTruthy();
     }
     expect(Array.from(el.querySelectorAll('h2[id]')).map((h) => h.id)).toEqual([
+      'themes',
       'customize',
       'preview',
       'export',

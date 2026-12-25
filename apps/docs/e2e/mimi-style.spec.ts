@@ -29,11 +29,11 @@ test('Button e Input quedan alineados al píxel: 34, 44 y 50', async ({ page }) 
 const radius = async (locator: Locator) =>
   parseFloat(await locator.evaluate((el) => getComputedStyle(el).borderTopLeftRadius));
 
-/** Alto y radio de los campos en cada tamaño; el radio es el alto × 0,38. */
+/** Alto y radio de los campos en cada tamaño; el radio es la mitad del alto. */
 const FIELD_SIZES = [
-  ['sm', 34, 13],
-  ['md', 44, 17],
-  ['lg', 50, 19],
+  ['sm', 34, 17],
+  ['md', 44, 22],
+  ['lg', 50, 25],
 ] as const;
 
 test('Button, Input y Select: el mismo alto y el mismo radio en sm, md y lg', async ({ page }) => {
@@ -85,12 +85,12 @@ test('los demás campos llevan el radio de su tamaño, aunque crezcan', async ({
     const area = main.locator('textarea:visible').first();
     await area.evaluate((el) => (el.style.height = '200px'));
     expect(Math.round(await radius(area)), `Textarea alto ${size}`).toBe(r);
-    // Un botón de dentro: el del campo menos los 4 px de separación.
+    // Un botón de dentro: el del campo menos los 4 px de separación y el borde.
     for (const inner of ['mimi-number-input button', 'mimi-password button'])
       expect(
         Math.round(await radius(main.locator(`${inner}:visible`).first())),
         `${inner} ${size}`,
-      ).toBe(r - 4);
+      ).toBe(r - 5);
   }
 });
 
@@ -99,19 +99,19 @@ for (const [path, group, piece] of [
   ['tabs', 'mimi-tabs [data-slot="list"][data-variant="pill"]', '[role="tab"]'],
   ['pagination', 'mimi-pagination', 'button'],
 ]) {
-  test(`${path}: el radio de la caja es el de su pieza más 4 px`, async ({ page }) => {
+  test(`${path}: el radio de la caja es el de su pieza más 4 px y el borde`, async ({ page }) => {
     await openDoc(page, `/docs/components/${path}`);
     const caja = page.locator(`main ${group}:visible`).first();
     for (const [size, outer] of [
-      ['sm', 14],
-      ['md', 18],
-      ['lg', 20],
+      ['sm', 17],
+      ['md', 22],
+      ['lg', 25],
     ] as const) {
       await caja.evaluate((el, s) => el.setAttribute('data-size', s), size);
       const item = caja.locator(piece).first();
       const [out, inside] = [await radius(caja), await radius(item)];
       expect(Math.round(out), `${path} ${size}`).toBe(outer);
-      expect(out - inside, `la pieza de ${path} en ${size}`).toBeCloseTo(4, 1);
+      expect(out - inside, `la pieza de ${path} en ${size}`).toBeCloseTo(5, 1);
     }
   });
 }
@@ -176,6 +176,66 @@ const light = (locator: Locator) =>
       ? [el.style.getPropertyValue('--mimi-mx'), el.style.getPropertyValue('--mimi-my')]
       : null,
   );
+
+/** Los píxeles de una captura de `clip`, tal como se ven: `at(x, y)` da el color. */
+async function pixels(page: Page, clip: { x: number; y: number; width: number; height: number }) {
+  const shot = (await page.screenshot({ clip })).toString('base64');
+  const { data, width } = await page.evaluate(async (src) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${src}`;
+    await image.decode();
+    const context = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+    context.drawImage(image, 0, 0);
+    const { data } = context.getImageData(0, 0, image.width, image.height);
+    return { data: Array.from(data), width: image.width };
+  }, shot);
+  return {
+    at: (x: number, y: number) => data.slice((y * width + x) * 4, (y * width + x) * 4 + 3),
+  };
+}
+
+/** El peor contraste del color del texto con los píxeles de su caja (WCAG). */
+async function worstContrast(
+  page: Page,
+  text: { color: string; x: number; y: number; width: number; height: number },
+) {
+  const { color, ...clip } = text;
+  const shot = (await page.screenshot({ clip })).toString('base64');
+  return page.evaluate(
+    async ([src, textColor]) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${src}`;
+      await image.decode();
+      const context = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+      const luminance = (d: Uint8ClampedArray, i: number) => {
+        const [r, g, b] = [d[i], d[i + 1], d[i + 2]]
+          .map((v) => v / 255)
+          .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      context.fillStyle = textColor;
+      context.fillRect(0, 0, 1, 1);
+      const front = luminance(context.getImageData(0, 0, 1, 1).data, 0);
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, image.width, image.height);
+      let worst = Infinity;
+      for (let i = 0; i < data.length; i += 4) {
+        const [hi, lo] = [luminance(data, i), front].sort((p, q) => q - p);
+        worst = Math.min(worst, (hi + 0.05) / (lo + 0.05));
+      }
+      return worst;
+    },
+    [shot, color] as const,
+  );
+}
+
+/** El color del borde a media altura, a la izquierda y a la derecha. */
+async function sideColors(page: Page, target: Locator) {
+  const b = await box(target);
+  const image = await pixels(page, b);
+  const middle = Math.floor(b.height / 2);
+  return [image.at(0, middle), image.at(Math.floor(b.width) - 1, middle)];
+}
 
 async function hover(page: Page, target: Locator) {
   await target.scrollIntoViewIfNeeded();
@@ -376,7 +436,7 @@ test.describe('la luz', () => {
           const after = getComputedStyle(el, '::after');
           return after.display === 'none' ? 0 : Number(after.opacity);
         });
-      await expect.poll(edge).toBeCloseTo(0.9);
+      await expect.poll(edge).toBe(1);
       await button.evaluate((el: HTMLButtonElement) => (el.disabled = true));
       await expect.poll(edge).toBe(0);
     });
@@ -390,11 +450,137 @@ test.describe('la luz', () => {
       expect(await light(input)).toBeNull();
     });
 
+    // 0.11.0: con un foco más grande que el botón se pintaba todo el borde y parecía fijo.
+    for (const [name, path, selector, width] of [
+      ['un botón', 'button', 'button[mimiBtn][data-variant="outline"]', 110],
+      ['un botón suave', 'button', 'button[mimiBtn][data-variant="soft"]', 110],
+      ['un campo', 'input', 'input[mimiInput]:enabled', 200],
+      ['un Select', 'select', 'mimi-select .mimi-shape', 200],
+    ] as const) {
+      test(`se mueve: en ${name}, el borde solo cambia cerca del puntero`, async ({ page }) => {
+        await openDoc(page, `/docs/components/${path}`);
+        const target = page
+          .locator(`main [data-slot="example-preview"] ${selector}:visible`)
+          .first();
+        // En un píxel entero: a medias, el borde se reparte entre dos y su color no se puede medir.
+        await target.evaluate(
+          (el: HTMLElement, w) =>
+            Object.assign(el.style, { position: 'fixed', top: '200px', left: '400px', width: w }),
+          `${width}px`,
+        );
+        const { x, y, height } = await box(target);
+        await page.mouse.move(2, 2);
+        const rest = await sideColors(page, target);
+        const changed = async (px: number) => {
+          await page.mouse.move(x + px, y + height / 2);
+          // La luz tarda 0,35 s en encenderse.
+          await page.waitForTimeout(500);
+          const now = await sideColors(page, target);
+          return now.map((rgb, i) => Math.max(...rgb.map((v, c) => Math.abs(v - rest[i][c]))));
+        };
+        // Lejos, 20 de margen: el borde es translúcido y debajo cambia un poco el fondo de hover.
+        const [leftNear, rightFar] = await changed(8);
+        expect(leftNear, 'el borde junto al puntero').toBeGreaterThan(35);
+        expect(rightFar, 'el borde del otro lado, como en reposo').toBeLessThan(20);
+        const [leftFar, rightNear] = await changed(width - 8);
+        expect(rightNear, 'ahora, el de la derecha').toBeGreaterThan(35);
+        expect(leftFar, 'y el de la izquierda, en reposo').toBeLessThan(20);
+      });
+    }
+
     test('una tarjeta también la lleva', async ({ page }) => {
       await openDoc(page, '/docs/components/card');
       const card = page.locator('main [mimiCard][data-variant="outline"]:visible').first();
       await hover(page, card);
       expect(await light(card)).toEqual(['20px', '12px']);
+    });
+
+    // Se mide el fondo que queda detrás del texto (o del ícono), con el texto invisible.
+    for (const scheme of ['light', 'dark'] as const) {
+      test(`la luz de un sólido no baja el contraste de su texto (${scheme})`, async ({ page }) => {
+        test.slow();
+        await openDoc(page, '/docs/components/button', scheme);
+        // La luz, encendida del todo al instante.
+        await page.addStyleTag({ content: '*::before, *::after { transition: none !important; }' });
+        const rows: string[] = [];
+        for (const tone of ['primary', 'success', 'warning', 'info', 'danger']) {
+          const button = page
+            // El ejemplo que tiene todos los tonos: botones solo con texto.
+            .locator('[data-slot="example-preview"]:has(button[data-tone="warning"])')
+            .first()
+            .locator(`button[mimiBtn][data-variant="solid"][data-tone="${tone}"]`)
+            .first();
+          for (const size of ['sm', 'md', 'lg', 'icon'] as const) {
+            const text = await button.evaluate((el: HTMLElement, s) => {
+              const icon = s === 'icon';
+              el.dataset['size'] = icon ? 'md' : s;
+              if (icon) {
+                el.innerHTML = '<svg viewBox="0 0 16 16"></svg>';
+                Object.assign(el.style, { width: `${el.offsetHeight}px`, padding: '0' });
+              }
+              // Sin transición: si no, el color se lee a medias. La de la luz es de `::before`.
+              Object.assign(el.style, {
+                position: 'fixed',
+                top: '200px',
+                left: '400px',
+                transition: 'none',
+                color: '',
+              });
+              const color = getComputedStyle(el).color;
+              el.style.color = 'transparent';
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              const r = range.getBoundingClientRect();
+              return { color, x: r.x, y: r.y, width: r.width, height: r.height };
+            }, size);
+            const { x, y, width, height } = await box(button);
+            const ratios: number[] = [];
+            for (const [px, py] of [
+              [width / 2, 2],
+              [width / 2, height / 2],
+              [2, height / 2],
+              [width - 2, height / 2],
+              [width / 2, height - 2],
+            ]) {
+              await page.mouse.move(x + px, y + py);
+              await expect(button).toHaveAttribute('data-light', '');
+              ratios.push(await worstContrast(page, text));
+            }
+            const worst = Math.min(...ratios);
+            rows.push(`${tone} ${size}: ${worst.toFixed(2)}`);
+            expect.soft(worst, `${tone} ${size}`).toBeGreaterThanOrEqual(size === 'icon' ? 3 : 4.5);
+          }
+          // El siguiente va en el mismo sitio.
+          await button.evaluate((el: HTMLElement) => (el.style.top = '-200px'));
+        }
+        await test.info().attach('contraste', { body: rows.join('\n') });
+        if (process.env['MIMI_E2E_TABLES']) console.log(rows.join('\n'));
+      });
+    }
+
+    test('la luz de un sólido se ve por dentro, junto al borde, y no en el otro lado', async ({
+      page,
+    }) => {
+      await openDoc(page, '/docs/components/button');
+      const button = page
+        .locator('main [data-slot="example-preview"] button[mimiBtn][data-tone="primary"]:visible')
+        .first();
+      await button.evaluate((el: HTMLElement) =>
+        Object.assign(el.style, { position: 'fixed', top: '200px', left: '400px', width: '130px' }),
+      );
+      const b = await box(button);
+      const middle = Math.round(b.height / 2);
+      const near = async () => {
+        const image = await pixels(page, b);
+        return [image.at(3, middle), image.at(b.width - 4, middle)].map((rgb) => rgb[1]);
+      };
+      await page.mouse.move(2, 2);
+      const rest = await near();
+      await page.mouse.move(b.x + 6, b.y + middle);
+      await page.waitForTimeout(500);
+      const lit = await near();
+      expect(lit[0] - rest[0], 'junto al puntero').toBeGreaterThan(40);
+      expect(lit[1] - rest[1], 'al otro lado').toBeLessThan(12);
     });
 
     test('un sólido la lleva blanca; con la luz en 0 no se enciende', async ({ page }) => {
@@ -405,7 +591,8 @@ test.describe('la luz', () => {
       const white = await button.evaluate((el) => {
         const style = getComputedStyle(el);
         return (
-          style.getPropertyValue('--mimi-light-in') === style.getPropertyValue('--mimi-glow-solid')
+          style.getPropertyValue('--mimi-light-edge') ===
+          style.getPropertyValue('--mimi-glow-solid-edge')
         );
       });
       expect(white).toBe(true);

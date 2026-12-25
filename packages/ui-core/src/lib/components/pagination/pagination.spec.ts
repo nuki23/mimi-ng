@@ -314,8 +314,8 @@ describe('MimiPagination', { timeout: 20_000 }, () => {
   it('tamaños, variantes, data-* y class con cn()', async () => {
     const { fixture, h, nav, next, field } = await setup();
     for (const cls of [
-      'rounded-[calc(var(--mimi-group-piece-radius,9999px)_+_4px)]',
-      'p-[3px]',
+      'rounded-[calc(var(--mimi-group-piece-radius,9999px)_+_5px)]',
+      'p-[var(--mimi-group-p,3px)]',
       'gap-[4px]',
       'mimi-light',
       'shadow-[shadow:var(--mimi-top-light,var(--mimi-shadow-neutral))]',
@@ -345,7 +345,7 @@ describe('MimiPagination', { timeout: 20_000 }, () => {
       'shadow-[shadow:var(--mimi-pagination-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
     );
     expect(nav.classList).toContain('p-2');
-    expect(nav.classList).not.toContain('p-[4px]');
+    expect(nav.classList).not.toContain('p-[var(--mimi-group-p,4px)]');
     expect(field().classList).toContain('w-[var(--mimi-pagination-input-width,52px)]');
     // lg: tercer tamaño de la escala.
     h.size.set('lg');
@@ -360,11 +360,11 @@ describe('MimiPagination', { timeout: 20_000 }, () => {
       (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>(`[data-test="${name}"]`)!;
     // Sin size propio no escribe data-size: la escala llega por la cascada (md en :root).
     expect(nav('alone').hasAttribute('data-size')).toBe(false);
-    expect(nav('alone').classList).toContain('p-[4px]');
+    expect(nav('alone').classList).toContain('p-[var(--mimi-group-p,4px)]');
     expect(nav('alone').querySelector('input')!.classList).toContain(
       'w-[var(--mimi-pagination-input-width,52px)]',
     );
     // Dentro de mimiSize="lg", el tamaño del contenedor.
-    expect(nav('scoped').classList).toContain('p-[5px]');
+    expect(nav('scoped').classList).toContain('p-[var(--mimi-group-p,5px)]');
   });
 });

@@ -20,25 +20,28 @@ const COMPONENT_CHANGES_EN: Readonly<Record<string, string>> = {
   Checkbox: 'Box 18 / 22 / 26 px.',
   Badge: 'Height 18 / 22 / 26 px, padding and text (11 / 12 / 12 px).',
   Chip: 'Height 22 / 26 / 30 px and text 12 / 13 / 14 px. Inside a Combobox or Tags Input it takes their size.',
-  Tabs: 'Underlined tab 36 / 44 / 52 px; pill 30 / 34 / 40 px.',
-  'Toggle Group': 'Button height 28 / 34 / 40 px, padding and text (12.5 / 13.5 / 13.5 px).',
+  Tabs: 'Height 34 / 44 / 50 px, like a field; pill tab 24 / 34 / 40 px.',
+  'Toggle Group':
+    'Height 34 / 44 / 50 px, like a field; button 24 / 34 / 40 px, padding and text (12.5 / 13.5 / 13.5 px).',
   'Pagination, Progress':
-    'Pagination: button 24 / 34 / 40 px and icon 16 / 18 / 20 px (in the Data Table footer, `sm`). Progress: 4 / 8 / 12 px bar and 44 / 76 / 96 px circle.',
+    'Pagination: height 34 / 44 / 50 px, like a field; button 24 / 34 / 40 px and icon 16 / 18 / 20 px (in the Data Table footer, `sm`). Progress: 4 / 8 / 12 px bar and 44 / 76 / 96 px circle.',
   Toast:
     'Width 288 / 340 / 400 px and minimum height. `provideMimiToast({ size })` for all, `size` per toast.',
   Dialog: 'Width 360 / 420 / 560 px (`size` in `service.open` and in `mimi-dialog`).',
   Confirm:
     'The Dialog widths, with `sm` by default (`size` in the options). `--mimi-confirm-width` wins if you define it.',
   Card: 'Padding of the parts 16 / 24 / 32 px and gap between them 12 / 16 / 20 px; the controls inside take the same size.',
-  'Input OTP': 'Box 40×46 / 44×48 / 52×62 px, text 18 / 18 / 26 px and gap 6 / 8 / 10 px.',
+  'Input OTP': 'Box 34 / 44 / 50 px, like a field; text 16 / 18 / 20 px and gap 6 / 8 / 10 px.',
   'File Upload':
     'Zone: minimum height 136 / 176 / 216 px, padding 12 / 16 / 24 px, icon 36 / 44 / 52 px and texts (title 13 / 14 / 15 px, help 12 / 12.5 / 13.5 px). The file list does not change.',
   Slider: 'Track 4 / 8 / 8 px and thumb 16 / 24 / 24 px.',
   Rating: 'Star 16 / 20 / 24 px.',
-  Toolbar: 'Button 32 / 40 / 48 px and icon 16 / 18 / 20 px.',
+  Toolbar: 'Height 34 / 44 / 50 px, like a field; button 24 / 34 / 40 px and icon 16 / 18 / 20 px.',
   'Calendar, Date Picker, Date Range':
     'Day cell 32 / 36 / 40 px and navigation buttons 28 / 30 / 34 px.',
-  'Dropdown Menu, Context Menu': 'Item height 34 / 40 / 46 px and text 13 / 14 / 15 px.',
+  'Dropdown Menu, Context Menu': 'Item height 34 / 40 / 46 px and text 13.5 / 14.5 / 16 px.',
+  'Select, Combobox, Time Picker, Date Range':
+    'In their list: option, search box and preset height 34 / 40 / 46 px, text 13.5 / 14.5 / 16 px and icon 14 / 16 / 18 px. In the phone sheet, at least 44 px.',
   Command: 'Search box 44 / 52 / 60 px, item 34 / 40 / 46 px and text 14 / 15 / 16 px.',
   Tree: 'Row 28 / 32 / 36 px and text 12.5 / 13.5 / 14.5 px.',
   'Sortable List': 'Minimum item height 44 / 56 / 68 px and spacing 6 / 8 / 10 px.',

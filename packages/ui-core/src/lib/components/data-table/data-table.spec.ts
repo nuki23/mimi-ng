@@ -345,7 +345,7 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
     const { table } = await setup();
     const pagination = table.querySelector<HTMLElement>('[data-slot="footer"] mimi-pagination')!;
     expect(pagination.getAttribute('data-size')).toBe('sm');
-    expect(pagination.classList).toContain('p-[3px]');
+    expect(pagination.classList).toContain('p-[var(--mimi-group-p,3px)]');
   });
 
   it('revisión de P1: la paginación del pie lleva el nombre de la tabla; las celdas fijas suben con el foco', async () => {

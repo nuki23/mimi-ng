@@ -27,21 +27,21 @@ const at = (name: string) =>
   );
 
 describe('M.27: Input OTP y File Upload en la escala del tema', () => {
-  it('Input OTP: casilla 40×46 / 44×48 / 52×62 (46×54 con «Simple»), texto y hueco; md con sus tokens', () => {
+  it('Input OTP: casilla del alto de un campo (40×46 / 46×54 / 52×62 con «Simple»), texto y hueco; md con sus tokens', () => {
     expect(at('otp-w')).toEqual([
-      '40px',
-      'var(--mimi-otp-width, var(--mimi-code-width, 46px))',
-      '52px',
+      'var(--mimi-group-h, 40px)',
+      'var(--mimi-otp-width, var(--mimi-code-width, var(--mimi-group-h, 46px)))',
+      'var(--mimi-group-h, 52px)',
     ]);
     expect(at('otp-h')).toEqual([
-      '46px',
-      'var(--mimi-otp-height, var(--mimi-code-height, 54px))',
-      '62px',
+      'var(--mimi-group-h, 46px)',
+      'var(--mimi-otp-height, var(--mimi-code-height, var(--mimi-group-h, 54px)))',
+      'var(--mimi-group-h, 62px)',
     ]);
     expect(at('otp-text')).toEqual([
-      '1.125rem',
+      'var(--mimi-code-text-sm, 1.125rem)',
       'var(--mimi-otp-font-size, var(--mimi-code-text, 1.375rem))',
-      '1.625rem',
+      'var(--mimi-code-text-lg, 1.625rem)',
     ]);
     expect(at('otp-gap-s')).toEqual(['6px', 'var(--mimi-otp-gap, 8px)', '10px']);
   });

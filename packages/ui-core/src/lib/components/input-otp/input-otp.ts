@@ -40,7 +40,7 @@ import {
  * en la fila. Es un campo de escribir: no se hunde.
  */
 const BOX_BASE =
-  'relative flex min-w-0 shrink items-center justify-center shadow-[shadow:var(--mimi-shadow-field,0_0_transparent)] border-[length:var(--mimi-input-border-width,var(--mimi-border-width,1px))] font-semibold tabular-nums text-foreground mimi-transition w-[var(--mimi-otp-w,var(--mimi-otp-width,46px))] h-[var(--mimi-otp-h,var(--mimi-otp-height,54px))] rounded-[var(--mimi-otp-radius,var(--mimi-radius,0.75rem))] text-[length:var(--mimi-otp-text,var(--mimi-otp-font-size,1.375rem))] bg-[color:var(--mimi-otp-bg,var(--mimi-input-bg,var(--mimi-input-background)))] group-data-[readonly]/otp:bg-[color:var(--mimi-input-readonly)]';
+  'relative flex min-w-0 shrink items-center justify-center shadow-[shadow:var(--mimi-shadow-field,0_0_transparent)] border-[length:var(--mimi-input-border-width,var(--mimi-border-width,1px))] font-semibold tabular-nums text-foreground mimi-transition w-[var(--mimi-otp-w,var(--mimi-otp-width,46px))] h-[var(--mimi-otp-h,var(--mimi-otp-height,54px))] rounded-[var(--mimi-otp-radius,var(--mimi-code-radius,var(--mimi-radius,0.75rem)))] text-[length:var(--mimi-otp-text,var(--mimi-otp-font-size,1.375rem))] bg-[color:var(--mimi-otp-bg,var(--mimi-input-bg,var(--mimi-input-background)))] group-data-[readonly]/otp:bg-[color:var(--mimi-input-readonly)]';
 /**
  * Borde y anillo de cada casilla según el estado (elegidos en TypeScript: menos CSS global). El
  * error es el de todos los campos: borde rojo siempre y el halo de error solo con el foco.
@@ -110,7 +110,7 @@ const SEPARATOR_CLASSES =
 @Component({
   selector: 'mimi-input-otp',
   imports: [MimiOtpOutlet],
-  // `size`: casillas 40×46 / 44×48 / 52×62 px, texto 18 / 18 / 26 px y hueco 6 / 8 / 10 px.
+  // `size`: casillas del alto de un campo, 34 / 44 / 50 px, texto 16 / 18 / 20 y hueco 6 / 8 / 10.
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   template: `
     @for (box of boxes(); track $index) {
@@ -149,7 +149,7 @@ const SEPARATOR_CLASSES =
     <input
       #field
       type="text"
-      class="absolute inset-0 h-full w-full cursor-text border-0 bg-transparent p-0 text-base text-transparent caret-transparent opacity-0 outline-none disabled:cursor-not-allowed"
+      class="absolute inset-0 h-full w-full pointer-coarse:top-1/2 pointer-coarse:h-[max(100%,2.75rem)] pointer-coarse:-translate-y-1/2 cursor-text border-0 bg-transparent p-0 text-base text-transparent caret-transparent opacity-0 outline-none disabled:cursor-not-allowed"
       [id]="controlId()"
       [value]="value() ?? ''"
       [disabled]="disabled()"
