@@ -2390,12 +2390,14 @@ Implementado en la G1.8. En el preset (`MimiToastTokens`): `radius`, `width`, `o
 
 #### Image Preview (`image-preview`, G5.4)
 
-| Variable                      | Qué controla                               | Hereda de          | Valor por defecto |
-| ----------------------------- | ------------------------------------------ | ------------------ | ----------------- |
-| `--mimi-image-preview-radius` | Radio de las miniaturas de la galería      | `--mimi-radius-md` | —                 |
-| `--mimi-image-preview-tool`   | Diámetro de los botones redondos del visor | —                  | `36px`            |
+| Variable                      | Qué controla                               | Hereda de       | Valor por defecto |
+| ----------------------------- | ------------------------------------------ | --------------- | ----------------- |
+| `--mimi-image-preview-radius` | Radio de las miniaturas de la galería      | `--mimi-radius` | —                 |
+| `--mimi-image-preview-tool`   | Diámetro de los botones redondos del visor | —               | `36px`            |
 
 **En ui-core desde la 0.9.4** (diseño aprobado el 14/12/2026). Ninguno nuevo en `theme-base.css`. En el preset (`components.imagePreview`, `MimiImagePreviewTokens`): `radius` y `tool`. El fondo, el desenfoque y las animaciones son los de Dialog.
+
+**En el estilo «Mimi» (0.11.1, 25/12/2026; diseño «Los 8»).** Las herramientas van juntas en una barra de vidrio (`--mimi-panel-glass`), con «Cerrar» aparte tras un separador; el nombre y el contador, en otra; y cada flecha, en la suya, redonda. Las tres miden lo que un campo (34 / 44 / 50 px) y sus botones, 10 menos (24 / 34 / 40), sin disco propio. El visor sigue el `[data-size]` de donde está la galería (`MimiSized`, sin entrada `size`). La tira es una caja de vidrio de radio 25 con miniaturas de 64 × 48 px y radio 16 (16 + 8 de relleno + 1 de borde); la actual lleva el anillo violeta separado 2 px (`--mimi-picked-ring`; en alto contraste, `pickedForcedStyles` de `utils/picked.ts`, la misma pieza de Color Picker). La foto, radio de 22. **Arreglo (en los dos temas):** el radio de la galería y de la foto usaba `--mimi-radius-md`, que no existe, y salían con las esquinas rectas. Ahora: `--mimi-radius` (16 px) en «Mimi» y `--mimi-radius` menos 2 px en «Simple». En «Simple» lo demás no cambia: discos sueltos de 36 px y tira de 40 × 28.
 
 #### Timeline (`timeline`, G5.5)
 

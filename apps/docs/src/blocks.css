@@ -20,4 +20,6 @@
 @source '../../../packages/ui-core/src/lib/utils/sheet.ts';
 /* Los estados de los campos (0.11.0): ya no van en la global. */
 @source '../../../packages/ui-core/src/lib/utils/field-styles.ts';
+/* Lo elegido en alto contraste (0.11.1): tampoco. */
+@source '../../../packages/ui-core/src/lib/utils/picked.ts';
 @source not '../../../packages/ui-core/src/**/*.spec.ts';

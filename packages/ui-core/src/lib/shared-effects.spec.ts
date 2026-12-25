@@ -57,7 +57,8 @@ describe('la luz y la píldora, en una sola pieza', () => {
     sidebar: ['utils/list-pill'],
     tree: ['utils/list-pill'],
     'file-upload': ['utils/light'],
-    'color-picker': ['utils/light', 'utils/pill'],
+    'color-picker': ['utils/light', 'utils/pill', 'utils/picked'],
+    'image-preview': ['utils/picked'],
   };
   for (const [name, pieces] of Object.entries(SHARED)) {
     it(`${name} usa ${pieces.join(' y ')}`, () => {

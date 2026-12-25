@@ -783,9 +783,9 @@ export interface MimiSidebarTokens {
 
 /** Image Preview: las esquinas de las miniaturas y el tamaño de los botones del visor. */
 export interface MimiImagePreviewTokens {
-  /** Radio de las miniaturas de la galería (`--mimi-radius-md`). */
+  /** Radio de las miniaturas de la galería (el global `radius`). */
   radius?: string;
-  /** Diámetro de los botones redondos del visor (36px). */
+  /** Diámetro de los botones redondos del visor (24 / 34 / 40px: 10 menos que un campo). */
   tool?: string;
 }
 

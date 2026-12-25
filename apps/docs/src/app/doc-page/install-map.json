@@ -24,6 +24,7 @@
       "utils/light",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/picked",
       "utils/pill",
       "utils/sheet",
       "utils/size"
@@ -168,7 +169,7 @@
   },
   "form-field": { "items": ["utils/field-state"], "packages": ["@angular/forms"], "css": [] },
   "image-preview": {
-    "items": ["dialog", "utils/overlay", "utils/size"],
+    "items": ["dialog", "utils/overlay", "utils/picked", "utils/size"],
     "packages": ["@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },

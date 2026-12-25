@@ -440,7 +440,6 @@ export const TOKEN_DEFAULTS_EN: Readonly<Record<string, string>> = {
   'primary (número del actual: selected-fg)': 'primary (current number: selected-fg)',
   'primary-solid (borde: primary)': 'primary-solid (border: primary)',
   'ring (oscuro: rim-hover)': 'ring (dark: rim-hover)',
-  '— (esquinas rectas)': '— (square corners)',
   'el de Dialog en su size (sm: 360px)': 'Dialog’s, for its size (sm: 360px)',
   'el de la densidad': 'the density’s',
   'la del campo': 'the field’s',

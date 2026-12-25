@@ -171,8 +171,6 @@ const WORDS: Readonly<Record<string, readonly (readonly (string | number)[])[]>>
   '(alto mínimo − interlineado − 2 bordes) / 2': [[6, 11, 14]],
   '— (no sube)': [[NONE, NONE, NONE]],
   '— (sin línea)': [[NONE, NONE, NONE]],
-  // `--mimi-radius-md` no existe en el tema: al arreglarlo en ui-core, la tabla cambia con él.
-  '— (esquinas rectas)': [[NONE, NONE, NONE]],
   'el de Dialog en su size (sm: 360px)': [[420, 420, 420]],
   'el de la densidad': [[0, 0, 0]],
 };

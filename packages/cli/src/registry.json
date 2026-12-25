@@ -37,6 +37,10 @@
       "type": "util",
       "files": ["utils/light.ts"]
     },
+    "utils/picked": {
+      "type": "util",
+      "files": ["utils/picked.ts"]
+    },
     "utils/pill": {
       "type": "util",
       "files": ["utils/pill.ts"]
@@ -615,6 +619,7 @@
         "utils/field-styles",
         "utils/overlay-config",
         "utils/light",
+        "utils/picked",
         "utils/pill",
         "utils/size"
       ]
@@ -827,7 +832,13 @@
         "components/image-preview/image-preview-texts.ts",
         "components/image-preview/index.ts"
       ],
-      "registryDependencies": ["dialog", "utils/cn", "utils/control-styles"]
+      "registryDependencies": [
+        "dialog",
+        "utils/cn",
+        "utils/control-styles",
+        "utils/picked",
+        "utils/size"
+      ]
     },
     "switch": {
       "type": "component",

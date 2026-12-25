@@ -16,6 +16,8 @@ import {
 import { MimiDialogService, type MimiDialogRef } from '@/components/ui/dialog';
 import { cn } from '@/components/ui/utils/cn';
 import { buttonFocusOutsideStyles } from '@/components/ui/utils/control-styles';
+import { pickedForcedStyles } from '@/components/ui/utils/picked';
+import { MimiSized } from '@/components/ui/utils/size';
 import { MIMI_IMAGE_PREVIEW_TEXT } from './image-preview-texts';
 
 /** Una imagen de la galería. */
@@ -43,9 +45,6 @@ const TAP_SLOP = 24;
 /** Desde cuántos píxeles un toque ya es un arrastre. */
 const DRAG_SLOP = 6;
 
-/** El aire entre la miniatura actual y el borde de la tira, para su anillo de foco (px). */
-const STRIP_EDGE = 4;
-
 /** Un punto del visor, en píxeles. */
 interface Point {
   x: number;
@@ -66,19 +65,41 @@ const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 let nextId = 0;
 
 const THUMB =
-  'group/thumb relative block aspect-[4/3] cursor-zoom-in overflow-hidden rounded-[var(--mimi-image-preview-radius,var(--mimi-radius-md))] border-0 bg-muted p-0 mimi-transition active:scale-(--mimi-press-scale)';
-/** Los botones redondos del visor (36 px), sobre la superficie de los menús. */
+  'group/thumb relative block aspect-[4/3] cursor-zoom-in overflow-hidden rounded-[var(--mimi-image-preview-radius,var(--mimi-image-preview-thumb,calc(var(--mimi-radius)_-_2px)))] border-0 bg-muted p-0 mimi-transition active:scale-(--mimi-press-scale)';
+/** El vidrio y el borde de lo que flota sobre la imagen; en «Simple» no hay barra. */
+const GLASS =
+  'border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] [backdrop-filter:var(--mimi-panel-filter,none)]';
+/** Una barra de vidrio: las herramientas van juntas, y cada flecha, en la suya. */
+const BAR = cn(
+  GLASS,
+  'inline-flex max-w-full shrink-0 flex-wrap items-center gap-[var(--mimi-image-preview-gap,0.5rem)] rounded-full bg-[color:var(--mimi-panel-glass,transparent)] p-[var(--mimi-image-preview-bar-p,0px)] shadow-[shadow:var(--mimi-float-shadow,0_0_transparent)] pointer-coarse:gap-[max(var(--mimi-image-preview-gap,0.5rem),6px)]',
+);
+/** El nombre y el contador, en su propia cápsula, del alto de la barra. */
+const TITLE = cn(
+  GLASS,
+  'm-0 flex min-h-[var(--mimi-group-h,0px)] max-w-full min-w-0 items-center gap-2 rounded-full bg-[color:var(--mimi-panel-glass,var(--mimi-popover))] px-[var(--mimi-image-preview-px,0.75rem)] py-1.5 text-[length:var(--mimi-row-text,0.875rem)] leading-5 shadow-[shadow:var(--mimi-float-shadow,var(--mimi-shadow-popover))]',
+);
+/** Los botones redondos del visor: 10 px menos que su barra (como mucho, 40 px). */
 const TOOL =
-  'inline-flex size-[var(--mimi-image-preview-tool,36px)] shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-popover text-popover-foreground shadow-[shadow:var(--mimi-shadow-popover)] mimi-transition hover:bg-accent active:scale-(--mimi-press-scale-sm) aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:hover:bg-popover aria-disabled:active:scale-100 [&_svg]:size-[18px]';
+  'relative mimi-touch-y inline-flex size-[var(--mimi-image-preview-tool,min(var(--mimi-group-piece-h,36px),40px))] shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-[color:var(--mimi-image-preview-disc,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-image-preview-disc-shadow,var(--mimi-shadow-popover))] mimi-transition hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] active:scale-(--mimi-press-scale-sm) aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:hover:bg-[color:var(--mimi-image-preview-disc,var(--mimi-popover))] aria-disabled:active:scale-100 [&_svg]:size-[min(calc(var(--mimi-group-piece-h,36px)*0.667),18px)]';
 /** El foco de los botones del visor, dentro: sobre su superficie y no sobre el fondo oscurecido. */
 const TOOL_FOCUS = 'focus-visible:-outline-offset-4';
+/** La tira: una caja de vidrio en paralelo a sus miniaturas. */
+const STRIP = cn(
+  GLASS,
+  'mx-auto my-0 flex max-w-full shrink-0 list-none gap-[var(--mimi-image-preview-strip-gap,0.5rem)] overflow-x-auto rounded-[var(--mimi-image-preview-strip,0px)] bg-[color:var(--mimi-panel-glass,transparent)] p-[var(--mimi-image-preview-strip-p,0.25rem)] shadow-[shadow:var(--mimi-float-shadow,0_0_transparent)]',
+);
 /**
- * Las miniaturas del visor (40 × 28 px). La actual y la del foco llevan alrededor una banda de la
- * superficie y, junto a ella, una línea que contrasta (su borde o el anillo): se distinguen sobre
- * cualquier imagen y sobre el fondo oscurecido.
+ * Las miniaturas del visor. En «Mimi», la actual lleva el anillo violeta separado 2 px. En «Simple»
+ * (40 × 28 px), la actual y la del foco llevan alrededor una banda de la superficie y, junto a ella,
+ * una línea que contrasta (su borde o el anillo). Las dos se distinguen sobre cualquier imagen.
  */
 const STRIP_THUMB =
-  'h-7 w-10 shrink-0 cursor-pointer overflow-hidden rounded-[var(--mimi-radius-sm)] border-[length:calc(var(--mimi-border-width,1px)*2)] border-transparent p-0 opacity-60 ring-popover mimi-transition hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-[length:calc(var(--mimi-focus-ring-width,3px)_+_1px)] focus-visible:outline-offset-0 aria-[current=true]:border-popover-foreground aria-[current=true]:opacity-100 aria-[current=true]:ring-[length:calc(var(--mimi-focus-ring-width,3px)_+_1px)]';
+  'h-[var(--mimi-image-preview-strip-h,1.75rem)] w-[var(--mimi-image-preview-strip-w,2.5rem)] shrink-0 cursor-pointer overflow-hidden rounded-[var(--mimi-image-preview-thumb,var(--mimi-radius-sm))] border-[length:var(--mimi-image-preview-strip-line,calc(var(--mimi-border-width,1px)*2))] border-transparent p-0 opacity-[var(--mimi-image-preview-strip-opacity,0.6)] ring-popover mimi-transition hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-[length:var(--mimi-image-preview-strip-line,calc(var(--mimi-focus-ring-width,3px)_+_1px))] focus-visible:outline-offset-[var(--mimi-picked-focus,0px)] aria-[current=true]:border-popover-foreground aria-[current=true]:opacity-100 aria-[current=true]:ring-[length:var(--mimi-image-preview-strip-line,calc(var(--mimi-focus-ring-width,3px)_+_1px))]';
+const STRIP_CURRENT = cn(
+  'shadow-[shadow:var(--mimi-picked-ring,0_0_transparent)]',
+  pickedForcedStyles,
+);
 
 /**
  * Image Preview: una galería de miniaturas que abre un visor sobre Dialog.
@@ -100,6 +121,7 @@ const STRIP_THUMB =
 @Component({
   selector: 'mimi-image-preview',
   exportAs: 'mimiImagePreview',
+  hostDirectives: [MimiSized],
   template: `
     <ul data-slot="gallery" [class]="galleryClasses()">
       @for (image of images(); track image.src; let i = $index) {
@@ -127,6 +149,7 @@ const STRIP_THUMB =
       <!-- tabindex -1: un clic en un hueco deja el foco aquí, y las flechas siguen funcionando. -->
       <div
         data-slot="viewer"
+        [attr.data-size]="sized.effective()"
         tabindex="-1"
         class="flex h-full min-h-0 flex-col gap-3 p-3 text-popover-foreground outline-none"
         (keydown)="onKeydown($event)"
@@ -136,10 +159,7 @@ const STRIP_THUMB =
                herramientas, estas pasan a otra fila antes de cortarlo. Solo se corta si no cabe
                ni en una fila propia; el contador no se encoge. -->
           <div data-slot="toolbar" class="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <p
-              data-slot="title"
-              class="m-0 flex max-w-full min-w-0 items-center gap-2 rounded-full bg-popover px-3 py-1.5 text-sm shadow-[shadow:var(--mimi-shadow-popover)]"
-            >
+            <p data-slot="title" [class]="titleClasses">
               <span class="truncate font-medium">{{ name(image) }}</span>
               <span
                 data-slot="counter"
@@ -148,7 +168,7 @@ const STRIP_THUMB =
                 {{ index() + 1 }} / {{ images().length }}
               </span>
             </p>
-            <div role="group" [attr.aria-label]="text.viewer" class="ms-auto flex gap-2">
+            <div role="group" [attr.aria-label]="text.viewer" class="ms-auto" [class]="barClasses">
               <button
                 type="button"
                 data-slot="zoom-out"
@@ -237,6 +257,11 @@ const STRIP_THUMB =
                   <path d="m7 10 5 5 5-5M12 15V3" />
                 </svg>
               </a>
+              <!-- Aparta «Cerrar» de lo demás; en «Simple» no se ve. -->
+              <span
+                aria-hidden="true"
+                class="mx-1 h-5 w-px bg-[color:var(--mimi-rim,var(--mimi-border))] [display:var(--mimi-image-preview-line,none)]"
+              ></span>
               <button
                 type="button"
                 data-slot="close"
@@ -264,27 +289,28 @@ const STRIP_THUMB =
             data-slot="stage"
             class="relative flex min-h-0 flex-1 items-center justify-center gap-3"
           >
-            <button
-              type="button"
-              data-slot="previous"
-              [class]="toolClasses"
-              [attr.aria-label]="text.previous"
-              [attr.aria-disabled]="index() === 0 || null"
-              (click)="go(-1)"
-            >
-              <!-- Lucide chevron-left (ISC) -->
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+            <span [class]="barClasses"
+              ><button
+                type="button"
+                data-slot="previous"
+                [class]="toolClasses"
+                [attr.aria-label]="text.previous"
+                [attr.aria-disabled]="index() === 0 || null"
+                (click)="go(-1)"
               >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-            </button>
+                <!-- Lucide chevron-left (ISC) -->
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m15 18-6-6 6-6" />
+                </svg></button
+            ></span>
             <!-- touch-none: pellizcar y arrastrar son del visor, no del navegador. Sin el mousedown
                  por defecto, el clic no se lleva el foco y las flechas siguen llegando al visor. -->
             <div
@@ -310,41 +336,37 @@ const STRIP_THUMB =
                 [class]="imageClasses()"
               />
             </div>
-            <button
-              type="button"
-              data-slot="next"
-              [class]="toolClasses"
-              [attr.aria-label]="text.next"
-              [attr.aria-disabled]="index() === images().length - 1 || null"
-              (click)="go(1)"
-            >
-              <!-- Lucide chevron-right (ISC) -->
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+            <span [class]="barClasses"
+              ><button
+                type="button"
+                data-slot="next"
+                [class]="toolClasses"
+                [attr.aria-label]="text.next"
+                [attr.aria-disabled]="index() === images().length - 1 || null"
+                (click)="go(1)"
               >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
+                <!-- Lucide chevron-right (ISC) -->
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg></button
+            ></span>
           </div>
 
           <!-- Centrada con márgenes, no con justify-center: si no cabe, las primeras se alcanzan. -->
-          <ul
-            #strip
-            data-slot="strip"
-            [attr.aria-label]="text.thumbnails"
-            class="mx-auto my-0 flex max-w-full list-none gap-2 overflow-x-auto p-1"
-          >
+          <ul #strip data-slot="strip" [attr.aria-label]="text.thumbnails" [class]="stripClasses">
             @for (item of images(); track item.src; let i = $index) {
-              <li>
+              <li class="shrink-0 [display:var(--mimi-image-preview-cell,list-item)]">
                 <button
                   type="button"
-                  [class]="stripClasses"
+                  [class]="i === index() ? stripCurrent : stripThumb"
                   [attr.aria-label]="text.view(name(item))"
                   [attr.aria-current]="i === index() ? 'true' : null"
                   (click)="show(i)"
@@ -413,7 +435,7 @@ export class MimiImagePreview {
   protected readonly translate = computed(() => `${this.pan().x}px ${this.pan().y}px`);
   protected readonly imageClasses = computed(() =>
     cn(
-      'max-h-full max-w-full rounded-[var(--mimi-radius-md)] object-contain',
+      'max-h-full max-w-full rounded-[var(--mimi-image-preview-photo,calc(var(--mimi-radius)_-_2px))] object-contain',
       // Al arrastrar, la imagen va con el dedo: sin transición.
       this.dragging()
         ? 'transition-none'
@@ -435,7 +457,13 @@ export class MimiImagePreview {
   );
   protected readonly thumbClasses = cn(THUMB, buttonFocusOutsideStyles);
   protected readonly toolClasses = cn(TOOL, buttonFocusOutsideStyles, TOOL_FOCUS);
-  protected readonly stripClasses = cn(buttonFocusOutsideStyles, STRIP_THUMB);
+  protected readonly barClasses = BAR;
+  protected readonly titleClasses = TITLE;
+  protected readonly stripClasses = STRIP;
+  protected readonly stripThumb = cn(buttonFocusOutsideStyles, STRIP_THUMB);
+  protected readonly stripCurrent = cn(this.stripThumb, STRIP_CURRENT);
+  /** El visor va en un overlay, fuera del anfitrión: lleva su propio `data-size`. */
+  protected readonly sized = inject(MimiSized);
 
   private readonly strip = viewChild<ElementRef<HTMLElement>>('strip');
 
@@ -449,8 +477,10 @@ export class MimiImagePreview {
         if (!strip || !thumb) return;
         const box = strip.getBoundingClientRect();
         const { left, right } = thumb.getBoundingClientRect();
-        if (left < box.left) strip.scrollLeft += left - box.left - STRIP_EDGE;
-        else if (right > box.right) strip.scrollLeft += right - box.right + STRIP_EDGE;
+        // El aire hasta el borde de la tira, para el anillo: su relleno.
+        const edge = parseFloat(getComputedStyle(strip).paddingLeft) || 0;
+        if (left < box.left) strip.scrollLeft += left - box.left - edge;
+        else if (right > box.right) strip.scrollLeft += right - box.right + edge;
       },
     });
   }

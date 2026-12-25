@@ -537,6 +537,27 @@
      el del foco por fuera de él. */
   --mimi-picked-ring: 0 0 0 2px var(--mimi-popover), 0 0 0 4px var(--mimi-primary);
   --mimi-picked-focus: 5px;
+  /* Image Preview (0.11.1): las herramientas juntas en una barra de vidrio, y la tira, una caja en
+     paralelo a sus miniaturas (`--mimi-image-preview-thumb`, el radio también de la galería). */
+  --mimi-image-preview-gap: 2px;
+  --mimi-image-preview-bar-p: 4px;
+  --mimi-image-preview-px: 16px;
+  --mimi-image-preview-line: block;
+  --mimi-image-preview-disc: transparent;
+  --mimi-image-preview-disc-shadow: 0 0 transparent;
+  --mimi-image-preview-thumb: var(--mimi-radius);
+  --mimi-image-preview-photo: calc(var(--mimi-radius) * 1.375);
+  --mimi-image-preview-strip: min(
+    calc(var(--mimi-radius) + 8px + var(--mimi-rim-width)),
+    calc(var(--mimi-radius) * 100)
+  );
+  --mimi-image-preview-strip-p: 8px;
+  --mimi-image-preview-strip-gap: 10px;
+  --mimi-image-preview-strip-w: 64px;
+  --mimi-image-preview-strip-h: 48px;
+  --mimi-image-preview-strip-line: 0px;
+  --mimi-image-preview-strip-opacity: 0.75;
+  --mimi-image-preview-cell: flex;
   /* Color Picker (0.11.1): el panel de 300 px, los tiradores de 24, ocho muestras de 28 por fila y
      el formato como un segmentado, encima del valor. */
   --mimi-color-picker-w: 300px;

@@ -2773,13 +2773,14 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   imagePreview: [
     {
       name: '--mimi-image-preview-radius',
-      default: '— (esquinas rectas)',
+      default: '16px',
+      inherits: '--mimi-radius',
       preset: true,
       description: 'Radio de las miniaturas de la galería.',
     },
     {
       name: '--mimi-image-preview-tool',
-      default: '36px',
+      default: '— (el alto del campo − 10px)',
       preset: true,
       description: 'Diámetro de los botones redondos del visor.',
     },

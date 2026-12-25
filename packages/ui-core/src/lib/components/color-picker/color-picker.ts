@@ -23,6 +23,7 @@ import { pillStyles } from '@/components/ui/utils/pill';
 import { MimiSized } from '@/components/ui/utils/size';
 import type { MimiOverlayPresentation } from '@/components/ui/utils/overlay-config';
 import { buttonFocusOutsideStyles } from '@/components/ui/utils/control-styles';
+import { pickedForcedStyles } from '@/components/ui/utils/picked';
 import { fieldTriggerStyles } from '@/components/ui/utils/field-styles';
 import {
   MIMI_FIELD_CONTROL,
@@ -83,8 +84,10 @@ const SWATCH_BASE = cn(
   FORCED_FOCUS,
 );
 /** El anillo de lo elegido, separado 2 px; el del foco va por fuera, para que no lo tape. */
-const SWATCH_ON =
-  'shadow-[shadow:var(--mimi-color-picker-swatch-selected-shadow,var(--mimi-picked-ring,0_0_0_2px_var(--mimi-popover),0_0_0_4px_var(--mimi-foreground)))] focus-visible:outline-offset-[var(--mimi-picked-focus,2px)] forced-colors:shadow-[shadow:0_0_0_calc(var(--mimi-border-width,1px)*2)_Canvas,0_0_0_calc(var(--mimi-border-width,1px)*4)_CanvasText]';
+const SWATCH_ON = cn(
+  'shadow-[shadow:var(--mimi-color-picker-swatch-selected-shadow,var(--mimi-picked-ring,0_0_0_2px_var(--mimi-popover),0_0_0_4px_var(--mimi-foreground)))] focus-visible:outline-offset-[var(--mimi-picked-focus,2px)]',
+  pickedForcedStyles,
+);
 const PALETTE_SWATCH = cn(SWATCH_BASE, 'aspect-square rounded-full');
 const RECENT_SWATCH = cn(
   SWATCH_BASE,
