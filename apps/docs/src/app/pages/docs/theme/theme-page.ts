@@ -20,9 +20,9 @@ import { injectLocalized } from '../../../i18n/localized';
 import { THEME_EN } from './theme.en';
 import { THEME_ES } from './theme.es';
 
-/** Muestras de color de la página «Tema» (spec 11). `base` es el neutro. */
+/** Muestras de color de la página «Tema» (spec 11). `base` es el color de fábrica: no agrega nada. */
 export const THEME_SWATCHES: readonly { value: string; label: string }[] = [
-  { value: 'base', label: 'Neutro' },
+  { value: 'base', label: 'De fábrica' },
   { value: 'oklch(0.54 0.24 292)', label: 'Violeta' },
   { value: 'oklch(0.52 0.13 160)', label: 'Esmeralda' },
   { value: 'oklch(0.52 0.2 262)', label: 'Azul' },
@@ -48,7 +48,7 @@ export const THEME_DENSITIES: readonly { value: string; label: string; css: stri
 
 /** Los nombres de las muestras, los radios y las densidades en inglés (1.0-22). */
 const OPTION_LABELS_EN: Readonly<Record<string, string>> = {
-  Neutro: 'Neutral',
+  'De fábrica': 'Default',
   Violeta: 'Violet',
   Esmeralda: 'Emerald',
   Azul: 'Blue',
@@ -158,7 +158,7 @@ export class ThemePage implements ThemeEditor {
   );
   readonly code = computed(() => themePresetCode(this.preset()));
 
-  /** Contraste del texto sobre el principal (null con el neutro, que ya pasa en la base). */
+  /** Contraste del texto sobre el principal (null con el de fábrica, que ya pasa en la base). */
   readonly contrast = computed(() => {
     const primary = this.primary();
     return !primary || primary === 'base' ? null : bestText(primary);

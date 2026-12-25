@@ -1,72 +1,11 @@
 import { COMPONENT_TOKENS, TOKEN_PREFIX, type TokenComponent } from './component-tokens';
+import { source, themeBase } from './component-tokens.testing';
 
 /**
- * component-tokens.ts es la única fuente de las tablas «Variables CSS»: esta prueba la compara
- * con el código de ui-core, en los dos sentidos, para que no se desactualice. Las pruebas corren
- * en Node: se leen los archivos con fs, sin importarlo (ver commands.spec.ts).
+ * component-tokens.ts es la única fuente de las tablas «Variables CSS»: esta prueba compara sus
+ * nombres con el código de ui-core, en los dos sentidos, para que no se desactualice. Los valores
+ * por defecto los comprueba component-defaults.spec.ts.
  */
-const tokensNode = (
-  globalThis as unknown as { process: { cwd(): string; getBuiltinModule(id: string): unknown } }
-).process;
-const tokensFs = tokensNode.getBuiltinModule('node:fs') as {
-  readdirSync(path: string): string[];
-  readFileSync(path: string, encoding: 'utf8'): string;
-};
-const LIB = `${tokensNode.cwd()}/packages/ui-core/src/lib`;
-
-/** Carpeta del componente; una lista si la tabla es de varios (el calendario y sus campos). */
-const FOLDER: Record<TokenComponent, string | readonly string[]> = {
-  avatar: 'avatar',
-  badge: 'badge',
-  button: 'button',
-  card: 'card',
-  checkbox: 'checkbox',
-  formField: 'form-field',
-  input: 'input',
-  separator: 'separator',
-  skeleton: 'skeleton',
-  switch: 'switch',
-  textarea: 'textarea',
-  popover: 'popover',
-  tooltip: 'tooltip',
-  menu: 'menu',
-  select: 'select',
-  dialog: 'dialog',
-  confirm: 'confirm',
-  toast: 'toast',
-  tabs: 'tabs',
-  toolbar: 'toolbar',
-  pagination: 'pagination',
-  toggleGroup: 'toggle-group',
-  progress: 'progress',
-  numberInput: 'number-input',
-  password: 'password',
-  inputMask: 'input-mask',
-  inputOtp: 'input-otp',
-  chip: 'chip',
-  tagsInput: 'tags-input',
-  slider: 'slider',
-  combobox: 'combobox',
-  date: ['calendar', 'date-picker', 'date-range'],
-  fileUpload: 'file-upload',
-  colorPicker: 'color-picker',
-  tree: 'tree',
-  sortable: 'sortable-list',
-  command: 'command',
-  dataTable: 'data-table',
-  loading: 'loading',
-  sheet: 'sheet',
-  accordion: 'accordion',
-  stepper: 'stepper',
-  empty: 'empty',
-  radioGroup: 'radio-group',
-  scrollArea: 'scroll-area',
-  timePicker: 'time-picker',
-  rating: 'rating',
-  timeline: 'timeline',
-  imagePreview: 'image-preview',
-  sidebar: 'sidebar',
-};
 
 /**
  * Variables que empiezan como un prefijo de componente pero no son suyas: globales del tema y
@@ -197,35 +136,6 @@ const GLOBALS = new Set([
   '--mimi-toggle-group-count',
   '--mimi-toggle-group-index',
 ]);
-
-/**
- * Utilidades que llevan los tokens de un componente: los estados de los campos
- * (`utils/field-styles.ts`, 12/11/2026) usan los de Input en todos los campos.
- */
-const SHARED_SOURCES: Partial<Record<TokenComponent, readonly string[]>> = {
-  input: ['utils/field-styles.ts'],
-  // Las celdas y encabezados de la Data Table son los de la capa base (R.20).
-  dataTable: ['components/table/table.ts'],
-  // La hoja común (R.34): el Sheet público es una capa fina sobre ella.
-  sheet: ['utils/sheet.ts'],
-};
-
-/** Código del componente (sin pruebas). */
-function source(component: TokenComponent): string {
-  const folders = FOLDER[component];
-  const own = (typeof folders === 'string' ? [folders] : folders).flatMap((folder) => {
-    const dir = `${LIB}/components/${folder}`;
-    return tokensFs
-      .readdirSync(dir)
-      .filter((f) => f.endsWith('.ts') && !f.endsWith('.spec.ts'))
-      .map((f) => tokensFs.readFileSync(`${dir}/${f}`, 'utf8'));
-  });
-  const shared = (SHARED_SOURCES[component] ?? []).map((file) =>
-    tokensFs.readFileSync(`${LIB}/${file}`, 'utf8'),
-  );
-  return [...own, ...shared].join('\n');
-}
-const themeBase = tokensFs.readFileSync(`${LIB}/theme/theme-base.css`, 'utf8');
 
 describe('Variables CSS de cada componente (component-tokens.ts)', () => {
   for (const component of Object.keys(COMPONENT_TOKENS) as TokenComponent[]) {

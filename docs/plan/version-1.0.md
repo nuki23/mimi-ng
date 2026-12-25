@@ -221,6 +221,19 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - v0.11.0 (número decidido por el usuario el 24/12/2026, por las dos rupturas; se preparó como 0.10.1) · L · Depende de: 1.0-26 · Bloquea: la tanda «Sitio en el estilo nuevo».
   - Botones, campos y opciones en píldora (elegido por el usuario), con las cajas en paralelo; 34 / 44 / 50 px para todo lo que va en una fila; las listas siguen el tamaño de su campo; la luz, un foco pequeño, y el brillo por dentro de los sólidos; y el menú de temas del sitio.
   - Criterios de hecho: sin más rupturas que las dos que aprobó el usuario el 24/12/2026 (D2; variables del tema, en el CHANGELOG); «Simple», igual que la 0.10.0; contraste AA; ningún presupuesto subido. Evidencia en `docs/auto/ajustes-0.10.1-2026-12-24.md`.
+- [ ] **1.0-28** Próxima tanda de `packages/ui-core`: lo que dejaron las revisiones de la 0.11.0 y del sitio (anotada a pedido del usuario el 24/12/2026).
+  - v0.11.x · M · Depende de: 1.0-27 · Sin rupturas (D2): si un arreglo necesita una, se pregunta.
+  - **Tabs a 360 px:** las columnas son iguales y los nombres se tocan («Calendario» y «Equipo», en la app de la portada).
+  - **Dropdown Menu:** el anillo del foco de una opción deshabilitada se ve atenuado.
+  - **Alto contraste:** en Color Picker desaparecen el área, el tono y las muestras (WCAG 1.4.1 y 1.4.11; lo más serio de la lista); en Date Range, lo elegido solo se distingue por la negrita.
+  - **El borde del día elegido:** 2,96:1 en claro y 2,87:1 en oscuro; tiene que llegar a 3:1.
+  - **Pagination `sm` con el dedo:** el campo de la página mide 24 px de alto.
+  - **Command:** que el resaltado se deslice de una fila a otra, como en las demás listas. El Ctrl K del sitio lo usa.
+  - **Image Preview** (encontrado al comparar las tablas de variables): `--mimi-radius-md` no existe en el tema, así que las miniaturas de la galería y la imagen ampliada salen con las esquinas rectas (y también la cita del ejemplo `timeline-activity`, en el sitio). Al arreglarlo, cambia también su fila en `component-tokens.ts`; `component-defaults.spec.ts` avisa.
+  - Criterios de hecho: cada punto, con una prueba que falle antes del arreglo; contraste AA en claro y oscuro; «Simple», igual que antes salvo en lo que se arregla; ningún presupuesto subido.
+- [ ] **1.0-29** La cabecera del sitio a 360 px con la letra al doble: se sale de la pantalla y «Abrir menú» no se alcanza (WCAG 1.4.4; anotada a pedido del usuario el 24/12/2026).
+  - Solo en el sitio (`apps/docs`), sin versión · S · Depende de: —.
+  - Criterios de hecho: a 360 px y con la letra del navegador al 200 %, el logo, el buscador y «Abrir menú» quedan dentro de la pantalla y se pueden usar (Playwright); con la letra normal, la cabecera queda igual.
 - También pueden salir en una 0.9.x, sin prisa y sin API nueva: la **5.12** (en `plataforma.md`; en la próxima rama, decidido por el usuario el 07/12/2026), la **5.14** (se decide al llegar a la 1.0-18), la **M.32**, la **M.33** y la **M.34** (en `mantenimiento.md`), y el **Grupo 5** (D9, [`grupo-5.md`](grupo-5.md)). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron. La M.22 se hizo el 07/12/2026.)
 
 ## Publicación de la 0.9.1 (registro)

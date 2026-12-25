@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import type { Thumb } from '../../../doc-page/catalog-grid';
-import { BLOCK_THUMBS, COMPONENT_THUMBS } from '../../../doc-page/catalog-thumbs';
+import { BLOCK_THUMBS } from '../../../doc-page/block-thumbs';
+import { COMPONENT_THUMBS } from '../../../doc-page/catalog-thumbs';
+import type { Thumb } from '../../../doc-page/thumb';
 import { docsNavItems } from '../../../layout/docs-nav';
 import { BlocksPage } from './blocks-page';
 import { CATALOG_ES } from './catalog.es';

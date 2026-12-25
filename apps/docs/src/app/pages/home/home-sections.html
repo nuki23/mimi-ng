@@ -242,14 +242,13 @@
           >
             <span
               aria-hidden="true"
-              class="grid aspect-4/3 place-items-center rounded-card border bg-muted mimi-transition group-hover:border-input"
+              class="block aspect-[16/10] overflow-hidden rounded-card border bg-muted mimi-transition group-hover:border-input"
             >
-              <span class="flex w-[58%] flex-col gap-1.5 rounded-lg border bg-card p-3">
-                <span class="h-1.5 w-[45%] rounded-[3px] bg-foreground/60"></span>
-                <span class="h-3 rounded-[3px] border border-input"></span>
-                <span class="h-3 rounded-[3px] border border-input"></span>
-                <span class="h-3 rounded-[3px] bg-primary"></span>
-              </span>
+              @defer (on viewport) {
+                <app-home-block-thumb [block]="block.id" />
+              } @placeholder {
+                <span class="block h-full"></span>
+              }
             </span>
             <span class="flex flex-wrap items-center justify-between gap-x-2 px-0.5">
               <span class="text-[13.5px] font-semibold">{{ block.name }}</span>

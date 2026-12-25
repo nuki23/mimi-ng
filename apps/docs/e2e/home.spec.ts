@@ -40,6 +40,12 @@ async function openHome(page: Page, path: '/' | '/en', scheme: 'light' | 'dark' 
     await page.locator(`[data-section="${id}"]`).scrollIntoViewIfNeeded();
     await expect(page.locator(name)).toBeVisible();
   }
+  // Las cuatro miniaturas de los Blocks (a 390 px, en dos filas).
+  const blocks = page.locator('[data-section="blocks"] li');
+  for (const block of await blocks.all()) {
+    await block.scrollIntoViewIfNeeded();
+    await expect(block.locator('app-home-block-thumb svg')).toBeVisible();
+  }
   await page.locator('footer').scrollIntoViewIfNeeded();
 }
 

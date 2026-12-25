@@ -76,8 +76,9 @@ import { injectIsEnglish, injectThemeText } from './theme-text';
                   <span
                     aria-hidden="true"
                     class="size-3 shrink-0 rounded-full border"
-                    [class.bg-foreground]="swatch.value === 'base'"
-                    [style.background]="swatch.value === 'base' ? null : swatch.value"
+                    [style.background]="
+                      swatch.value === 'base' ? 'var(--mimi-brand-600)' : swatch.value
+                    "
                   ></span>
                   {{ swatch.label }}
                 </button>

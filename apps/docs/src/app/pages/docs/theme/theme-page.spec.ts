@@ -5,6 +5,7 @@ import { provideRouter, Router, RouterOutlet } from '@angular/router';
 import { MIMI_THEME_STYLE_ID, mimiThemeToCss } from '@/components/ui/theme/provider';
 import type { MimiThemePreset } from '@/components/ui/theme/types';
 import { HighlighterService } from '../../../code/highlighter.service';
+import { SITE_LOCALE } from '../../../i18n/locale';
 import { bestText, contrast, DARK_TEXT, LIGHT_TEXT } from './theme-color';
 import {
   THEME_DENSITIES,
@@ -134,6 +135,26 @@ describe('ThemePage', () => {
     expect(style()).toContain(':root:not(.dark) {');
     expect(style()).toContain('.dark {');
   });
+
+  for (const [locale, name] of [
+    ['es', 'De fábrica'],
+    ['en', 'Default'],
+  ] as const) {
+    it(`la primera muestra es la de fábrica, con el punto violeta de la marca (${locale})`, async () => {
+      TestBed.configureTestingModule({
+        providers: [{ provide: SITE_LOCALE, useValue: locale }],
+      });
+      const { fixture, button } = await setup();
+      const first = button('theme-primary', 'base');
+      expect(first.textContent?.trim()).toBe(name);
+      const dot = () => first.querySelector<HTMLElement>('[aria-hidden]')!.getAttribute('style');
+      expect(dot()).toContain('var(--mimi-brand-600)');
+      // Sigue violeta con otro color elegido: no es el principal del momento.
+      button('theme-primary', 'oklch(0.52 0.13 160)').click();
+      await settle(fixture);
+      expect(dot()).toContain('var(--mimi-brand-600)');
+    });
+  }
 
   it('un color propio del selector nativo es el principal', async () => {
     const { fixture, el, style } = await setup();

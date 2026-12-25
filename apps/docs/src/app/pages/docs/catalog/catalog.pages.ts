@@ -1,5 +1,6 @@
 import type { CatalogItem } from '../../../doc-page/catalog-grid';
-import { BLOCK_THUMBS, COMPONENT_THUMBS } from '../../../doc-page/catalog-thumbs';
+import { BLOCK_THUMBS } from '../../../doc-page/block-thumbs';
+import { COMPONENT_THUMBS } from '../../../doc-page/catalog-thumbs';
 import type { GuidePage, GuideSection } from '../../../guide-page/guide-page.types';
 import type { Translation } from '../../../i18n/translate';
 import { DOCS_NAV_EN, DOCS_NAV_ES, type DocsNavSection } from '../../../layout/docs-nav';

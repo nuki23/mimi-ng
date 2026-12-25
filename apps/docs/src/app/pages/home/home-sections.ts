@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { MimiBadge } from '@/components/ui/badge';
 import { MimiButton } from '@/components/ui/button';
 import { MimiCardImports } from '@/components/ui/card';
+import { HomeBlockThumb } from './block-thumb';
 import { HomeCode } from './home-code';
 import { HomeIcon } from './home-icon';
 import { HomeCommand, HomeHeading } from './home-parts';
@@ -14,7 +15,8 @@ import { ThemeCard } from './theme-card';
 /**
  * Las secciones de la portada debajo de la app de ejemplo, y el pie (1.0-16; diseño aprobado, vista
  * `Main.dc.html`). En su propio archivo: se descarga cuando el título ya está pintado. Los ejemplos
- * con componentes (la tarjeta del tema, el Select y las buenas prácticas), al llegar a ellos.
+ * con componentes (la tarjeta del tema, el Select y las buenas prácticas) y las miniaturas de los
+ * Blocks, al llegar a ellos.
  */
 @Component({
   selector: 'app-home-sections',
@@ -23,6 +25,7 @@ import { ThemeCard } from './theme-card';
     MimiBadge,
     MimiButton,
     MimiCardImports,
+    HomeBlockThumb,
     HomeCode,
     HomeCommand,
     HomeHeading,

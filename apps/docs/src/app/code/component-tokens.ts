@@ -175,21 +175,21 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   button: [
     {
       name: '--mimi-button-height',
-      default: '2.5rem',
+      default: '2.75rem',
       inherits: '--mimi-control-height',
       preset: true,
       description: 'Alto de los tamaños default e icon.',
     },
     {
       name: '--mimi-button-height-sm',
-      default: '2rem',
+      default: '2.125rem',
       inherits: '--mimi-control-height-sm',
       preset: true,
       description: 'Alto del tamaño sm.',
     },
     {
       name: '--mimi-button-height-lg',
-      default: '3rem',
+      default: '3.125rem',
       inherits: '--mimi-control-height-lg',
       preset: true,
       description: 'Alto del tamaño lg.',
@@ -245,7 +245,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-button-px',
-      default: '1rem',
+      default: '1.125rem',
+      inherits: '--mimi-control-px',
       preset: true,
       description: 'Padding horizontal del tamaño default.',
     },
@@ -257,7 +258,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-button-font-size',
-      default: '0.875rem',
+      default: '0.90625rem',
+      inherits: '--mimi-control-text',
       preset: true,
       description: 'Tamaño de letra del tamaño default.',
     },
@@ -388,14 +390,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   checkbox: [
     {
       name: '--mimi-checkbox-size',
-      default: '1rem',
+      default: '1.375rem',
+      inherits: '--mimi-choice-size',
       preset: true,
       description: 'Tamaño de la casilla.',
     },
     {
       name: '--mimi-checkbox-radius',
-      default: 'radius-sm',
-      inherits: '--mimi-radius-sm',
+      default: '8px (máximo, 36,4 % del lado)',
+      inherits: '--mimi-radius',
       preset: true,
       description: 'Radio.',
     },
@@ -408,15 +411,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-checkbox-checked-bg',
-      default: 'primary',
-      inherits: '--mimi-primary',
+      default: 'primary-solid (borde: primary)',
+      inherits: '--mimi-primary-solid',
       preset: false,
       description: 'Fondo marcada o indeterminada.',
     },
     {
       name: '--mimi-checkbox-check',
-      default: 'primary-foreground',
-      inherits: '--mimi-primary-foreground',
+      default: 'primary-solid-foreground',
+      inherits: '--mimi-primary-solid-foreground',
       preset: false,
       description: 'Color de la marca.',
     },
@@ -451,21 +454,21 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   input: [
     {
       name: '--mimi-input-height',
-      default: '2.5rem',
+      default: '2.75rem',
       inherits: '--mimi-control-height',
       preset: true,
       description: 'Alto del tamaño default.',
     },
     {
       name: '--mimi-input-height-sm',
-      default: '2rem',
+      default: '2.125rem',
       inherits: '--mimi-control-height-sm',
       preset: true,
       description: 'Alto del tamaño sm.',
     },
     {
       name: '--mimi-input-height-lg',
-      default: '3rem',
+      default: '3.125rem',
       inherits: '--mimi-control-height-lg',
       preset: true,
       description: 'Alto del tamaño lg.',
@@ -485,7 +488,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-input-font-size',
-      default: '0.875rem',
+      default: '0.90625rem',
+      inherits: '--mimi-control-text',
       preset: true,
       description: 'Tamaño de letra del tamaño default.',
     },
@@ -567,7 +571,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-input-border-focus',
-      default: 'ring',
+      default: 'ring (oscuro: rim-hover)',
       inherits: '--mimi-ring',
       preset: false,
       description: 'Color del borde con foco.',
@@ -627,13 +631,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   switch: [
     {
       name: '--mimi-switch-width',
-      default: '2.25rem',
+      default: '2.375rem',
+      inherits: '--mimi-choice-switch-width',
       preset: true,
       description: 'Ancho de la pista. El pulgar se desplaza ancho − alto.',
     },
     {
       name: '--mimi-switch-height',
-      default: '1.25rem',
+      default: '1.375rem',
+      inherits: '--mimi-choice-size',
       preset: true,
       description: 'Alto de la pista. El pulgar mide alto − 4px.',
     },
@@ -653,8 +659,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-switch-thumb',
-      default: 'background',
-      inherits: '--mimi-background',
+      default: 'choice-thumb',
+      inherits: '--mimi-choice-thumb',
       preset: false,
       description: 'Pulgar apagado.',
     },
@@ -669,7 +675,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-textarea-min-height',
-      default: '2.5rem',
+      default: '2.75rem',
       inherits: '--mimi-input-height',
       preset: true,
       description: 'Alto mínimo (una fila).',
@@ -787,7 +793,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   menu: [
     {
       name: '--mimi-menu-radius',
-      default: 'radius-panel',
+      default: '— (24 / 27 / 30px)',
       inherits: '--mimi-radius-panel',
       preset: true,
       description: 'Radio del panel y del submenú.',
@@ -829,8 +835,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-menu-item-hover',
-      default: 'accent',
-      inherits: '--mimi-accent',
+      default: 'highlight-bg',
+      inherits: '--mimi-highlight-bg',
       preset: false,
       description: 'Fondo del ítem activo (puntero o teclado) y del que tiene el submenú abierto.',
     },
@@ -866,7 +872,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-select-height',
-      default: '2.5rem',
+      default: '— (34 / 44 / 50px)',
       inherits: '--mimi-control-height',
       preset: true,
       description: 'Alto del disparador.',
@@ -1038,8 +1044,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-toast-shadow',
-      default: 'shadow-popover',
-      inherits: '--mimi-shadow-popover',
+      default: 'float-shadow',
+      inherits: '--mimi-float-shadow',
       preset: false,
       description: 'Sombra de la tarjeta (cambia entre claro y oscuro).',
     },
@@ -1074,13 +1080,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   tabs: [
     {
       name: '--mimi-tabs-height',
-      default: '44px',
+      default: '43px',
+      inherits: '--mimi-control-height',
       preset: true,
       description: 'Alto de las pestañas subrayadas.',
     },
     {
       name: '--mimi-tabs-spring',
-      default: 'cubic-bezier(.3, 1.35, .5, 1)',
+      default: 'ease-glide',
+      inherits: '--mimi-ease-glide',
       preset: true,
       description: 'Curva del indicador al deslizarse.',
     },
@@ -1093,7 +1101,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-tabs-active-fg',
-      default: 'foreground',
+      default: 'foreground (píldora: selected-fg)',
       inherits: '--mimi-foreground',
       preset: false,
       description: 'Texto de la pestaña elegida (y del hover).',
@@ -1148,7 +1156,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-toolbar-item-size',
-      default: '40px',
+      default: '34px',
+      inherits: '--mimi-control-height',
       preset: true,
       description: 'Tamaño de cada botón.',
     },
@@ -1212,7 +1221,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   pagination: [
     {
       name: '--mimi-pagination-item-size',
-      default: '24px (md: 34px)',
+      default: '— (24 / 34 / 40px)',
       preset: true,
       description: 'Tamaño de ← y → y alto del selector de registros.',
     },
@@ -1304,14 +1313,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-toggle-group-spring',
-      default: 'cubic-bezier(.3, 1.35, .5, 1)',
+      default: 'ease-glide',
+      inherits: '--mimi-ease-glide',
       preset: true,
       description: 'Curva del indicador al deslizarse (la de Tabs).',
     },
     {
       name: '--mimi-toggle-group-bg',
-      default: 'muted',
-      inherits: '--mimi-muted',
+      default: 'soft-bg',
+      inherits: '--mimi-soft-bg',
       preset: false,
       description: 'Fondo del grupo.',
     },
@@ -1324,8 +1334,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-toggle-group-active-fg',
-      default: 'foreground',
-      inherits: '--mimi-foreground',
+      default: 'selected-fg (hover: foreground)',
+      inherits: '--mimi-selected-fg',
       preset: false,
       description: 'Texto del elegido y en hover.',
     },
@@ -1505,7 +1515,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-otp-height',
-      default: '48px',
+      default: '44px',
       preset: true,
       description: 'Alto de la casilla.',
     },
@@ -1517,8 +1527,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-otp-radius',
-      default: 'radius',
-      inherits: '--mimi-radius',
+      default: 'code-radius',
+      inherits: '--mimi-code-radius',
       preset: true,
       description: 'Radio de la casilla.',
     },
@@ -1745,15 +1755,15 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-calendar-cell-radius',
-      default: 'radius-sm',
-      inherits: '--mimi-radius-sm',
+      default: 'radius-group-item',
+      inherits: '--mimi-radius-group-item',
       preset: true,
       description: 'Radio del día.',
     },
     {
       name: '--mimi-calendar-cell-hover',
-      default: 'accent',
-      inherits: '--mimi-accent',
+      default: 'highlight-bg',
+      inherits: '--mimi-highlight-bg',
       preset: false,
       description: 'Día en hover.',
     },
@@ -1794,8 +1804,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-date-picker-menu-shadow',
-      default: 'shadow-popover',
-      inherits: '--mimi-shadow-popover',
+      default: 'float-shadow',
+      inherits: '--mimi-float-shadow',
       preset: false,
       description: 'Sombra del panel.',
     },
@@ -2120,9 +2130,9 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-sheet-w',
-      default: '24rem',
+      default: '24rem (sm: 20rem, lg: 32rem)',
       preset: true,
-      description: 'Ancho de la hoja lateral (sm 20rem, lg 32rem).',
+      description: 'Ancho de la hoja lateral.',
     },
     {
       name: '--mimi-sheet-overlay-blur',
@@ -2519,8 +2529,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-radio-group-dot',
-      default: 'primary-foreground',
-      inherits: '--mimi-primary-foreground',
+      default: 'el del borde elegido',
+      inherits: '--mimi-radio-group-checked',
       preset: false,
       description: 'El punto del círculo elegido.',
     },
@@ -2616,8 +2626,8 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-time-picker-menu-shadow',
-      default: 'shadow-popover',
-      inherits: '--mimi-shadow-popover',
+      default: 'float-shadow',
+      inherits: '--mimi-float-shadow',
       preset: false,
       description: 'Sombra del panel.',
     },
@@ -2728,7 +2738,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
     },
     {
       name: '--mimi-timeline-done',
-      default: 'primary',
+      default: 'primary (número del actual: selected-fg)',
       inherits: '--mimi-primary',
       preset: false,
       description: 'Punto de un paso hecho, borde del actual y línea tras un paso hecho.',
@@ -2765,8 +2775,7 @@ export const COMPONENT_TOKENS: Record<TokenComponent, CssVariable[]> = {
   imagePreview: [
     {
       name: '--mimi-image-preview-radius',
-      default: 'radius-md',
-      inherits: '--mimi-radius-md',
+      default: '— (esquinas rectas)',
       preset: true,
       description: 'Radio de las miniaturas de la galería.',
     },

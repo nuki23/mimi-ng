@@ -213,6 +213,41 @@ Sin prueba propia:
 
 **Archivos:** en `apps/docs/src`, `styles.css`, `app/doc-page/{doc-page-v2.html,when-to-use.ts}`, `app/guide-page/guide-page.ts`, `app/layout/{docs-nav.ts,docs-sidebar.html,docs-sidebar.spec.ts,mobile-nav.html,mobile-nav.ts,nav-pill.ts,site-header-menus.ts}`, `app/pages/docs/blocks/{block-doc,block-frame}.ts`, `app/pages/docs/components/button/examples/button-matrix.example.ts`, `app/pages/home-page.html` y `app/pages/home/live/{demo-calendar.ts,demo-panel.html,demo-panel.ts,demo-project.ts,demo-team.html,demo-team.ts,demo-text.ts,home-demo.html,home-demo.spec.ts}`; en `apps/docs/e2e`, `{forced-colors,home,page-v2}.spec.ts`; y `docs/spec.md`, `docs/spec/plantilla-pagina.md` y `docs/auto/{sitio-mimi-2026-12-24,noche-2026-12-24,decisiones-por-defecto}.md`.
 
+## 8. Antes de fusionar
+
+Lo que el usuario pidió el 24/12/2026, después de leer este informe.
+
+**Plan breve.** Traer la rama de la 0.11.0 con `git merge`; las miniaturas de la lista, en la portada; una prueba que compare las tablas de variables con el tema y, con lo que ella diga, corregir las tablas; «De fábrica» en Tema; registrar lo aceptado y anotar la próxima tanda.
+
+**Portada, «Pantallas completas».** Cada Block lleva su miniatura, la misma de la lista de Blocks, y el hueco es de 16:10, como ella. Se descarga al llegar a la sección, sin que la página salte (268 × 168 px a 1440 y 171 × 107 a 390, antes y después). Para no cargar en la portada los dibujos de los componentes, los de los Blocks tienen su propio archivo, y el SVG lo pinta una sola pieza (`svg[appThumb]`) en los dos sitios.
+
+**Tablas de variables.** Estaban viejas 40 filas, no solo los altos: también la letra y el relleno de Button e Input, las medidas y los colores de Checkbox y Switch, los colores de lo elegido y de lo resaltado, tres sombras y varios radios. `component-defaults.spec.ts` calcula lo que vale cada variable en `sm`, `md` y `lg` con las variables de `theme-base.css` y el código de cada componente. Con las tablas anteriores falla en 36 filas; las otras cuatro se corrigieron al escribirla (el radio del menú, las dos curvas de la píldora y el radio de Image Preview).
+
+- **Encontrado así, sin arreglar (es de `packages/ui-core`):** `--mimi-radius-md` no existe, y las miniaturas de Image Preview salen con las esquinas rectas. La tabla dice lo que pasa hoy y el arreglo va en la 1.0-28.
+- **Las tablas de la spec 13** conservan valores de la 0.9.8, como ya avisa su introducción: no se tocaron.
+
+**Tema.** «Neutro» es «De fábrica» («Default» en inglés), con el punto en el violeta de la marca, aunque se elija otro color. **Alerta:** al lado está «Violeta», que es casi el mismo color: los dos puntos se ven iguales.
+
+| Criterio                                        | Estado | Evidencia                                                                                                                          |
+| ----------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| La rama de la 0.11.0, con `git merge`           | Hecho  | Un commit con dos padres                                                                                                           |
+| Cuatro miniaturas distintas en la portada       | Hecho  | `home-page.spec.ts`: son las de la lista y ninguna se repite; en Playwright, se ven a 390 y a 1280 px                              |
+| La primera carga no crece más de 1 kB           | Hecho  | JS inicial, igual (abajo)                                                                                                          |
+| Los valores por defecto, los del tema «Mimi»    | Hecho  | `component-defaults.spec.ts`, 53 pruebas; con las tablas viejas falla                                                              |
+| «De fábrica» y «Default», con el punto violeta  | Hecho  | `theme-page.spec.ts` en los dos idiomas; en el navegador, `oklch(0.54 0.239 292)`                                                  |
+| Las cuatro diferencias con el diseño, aceptadas | Hecho  | `decisiones-por-defecto.md`                                                                                                        |
+| La próxima tanda, anotada                       | Hecho  | 1.0-28 (`ui-core`) y 1.0-29 (la cabecera a 360 px)                                                                                 |
+| `pnpm format:check`, `pnpm build` y `pnpm test` | Hecho  | En 0: 1204, 1494 y 245 pruebas                                                                                                     |
+| Playwright de lo cambiado, en Chrome y Android  | Hecho  | La portada (26), las listas, Tema, los menús y el alto contraste (222): en verde. Todas las páginas, y axe en inglés: 565 en verde |
+
+**Sobre Playwright.** La primera corrida, de 1112 pruebas con seis procesos, llegó a su tope de 28 minutos con la máquina muy cargada: cinco pruebas de Chrome fallaron por tiempo y quedaron sin correr las páginas en Android. Repetidas con dos y tres procesos, las cinco pasan, y también todos los archivos cortados. Las páginas en Android las corre la CI.
+
+**Bundle, antes y después de esta sección.** JS inicial: 308,07 kB y 99,41 kB gzip, sin cambios. CSS global: de 167,90 a 167,57 kB (de 25,94 a 25,90 gzip). `components.css`: 275,45 kB y 28,93 gzip, sin cambios. Los dibujos de los Blocks llegan aparte, al acercarse a la sección.
+
+**Capturas:** `C:\t\capturas\2026-12-24\cierre\` (`portada-blocks-*` y `tema-*`, a 1440 y 390 px, en claro y oscuro, en español e inglés).
+
+**Archivos nuevos:** en `apps/docs/src/app`, `code/{component-defaults.spec,component-tokens.testing}.ts`, `doc-page/{thumb,block-thumbs}.ts` y `pages/home/block-thumb.ts`. **Modificados:** `code/{component-tokens,component-tokens.en,component-tokens.spec}.ts`, `doc-page/{catalog-grid,catalog-thumbs}.ts`, `pages/home-page.spec.ts`, `pages/home/{home-sections.html,home-sections.ts}`, `pages/docs/catalog/{catalog.pages,catalog.spec}.ts` y `pages/docs/theme/{theme-live,theme-page,theme-page.spec}.ts`; `apps/docs/e2e/home.spec.ts`; y `docs/plan.md`, `docs/plan/version-1.0.md`, `docs/spec.md`, `docs/spec/plantilla-pagina.md` y `docs/auto/{sitio-mimi-2026-12-24,decisiones-por-defecto}.md`.
+
 ## Distinto del diseño
 
 Está en cada tarea, con su motivo. Lo que más se nota:
@@ -226,13 +261,15 @@ Está en cada tarea, con su motivo. Lo que más se nota:
 
 ## Decisiones para el usuario
 
-1. **«Neutro» en la página de Tema:** es el tema de fábrica, que hoy es violeta. ¿Le cambio el nombre a «De fábrica», con el punto violeta? No se tocó.
-2. **Ctrl K:** vidrio al 92 % para que se lea en claro. ¿Vale así?
-3. **Miniaturas de los Blocks:** dibujos sencillos. ¿Vale así, o prefieres capturas reales?
-4. **Lista de componentes:** 5 columnas y menú lateral. ¿Vale así, o la dejo en 4 como el diseño?
-5. **Página de un Block:** no lleva «Cuándo usarlo», porque la vista no lo dibuja. ¿Lo agrego?
-6. **Pestañas estrechas a 360 px y anillo de las opciones deshabilitadas:** son de los componentes. ¿Los sumo a la siguiente tanda de `ui-core`?
-7. **Tope de la CI en Chrome:** 20 minutos, y la batería ya tarda entre 17 y 20, según la máquina. Conviene subirlo a 30 o repartir Chrome en dos (`.github/workflows/ci.yml`, línea 104). Los workflows los cambias tú.
+Las siete, resueltas por el usuario el 24/12/2026 (sección 8):
+
+1. **«Neutro» en la página de Tema:** pasa a «De fábrica», con el punto violeta.
+2. **Ctrl K:** el vidrio al 92 %, aceptado.
+3. **Miniaturas de los Blocks:** los dibujos, aceptados.
+4. **Lista de componentes:** 5 columnas y menú lateral, aceptadas.
+5. **Página de un Block:** sin «Cuándo usarlo», aceptado.
+6. **Pestañas a 360 px y anillo de las opciones deshabilitadas:** a la próxima tanda de `ui-core` (1.0-28).
+7. **Tope de la CI en Chrome:** 30 minutos, en la rama de la 0.11.0.
 
 ## Pendiente del usuario (NO COMPROBADO)
 

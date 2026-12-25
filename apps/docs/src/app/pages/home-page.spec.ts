@@ -2,6 +2,7 @@ import type { Type } from '@angular/core';
 import { DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { COMPONENTS_STYLES_WAIT_MS } from '../core/components-styles';
+import { BLOCK_THUMBS } from '../doc-page/block-thumbs';
 import { SITE_LOCALE, type SiteLocale } from '../i18n/locale';
 import { DOCS_NAV } from '../layout/docs-nav';
 import { SITE } from '../site';
@@ -208,10 +209,30 @@ describe('HomeSections', () => {
     }
   });
 
+  it('cada Block lleva su miniatura, la de la lista de Blocks, y ninguna se repite', async () => {
+    const { fixture, el } = await setup(HomeSections);
+    const cards = Array.from(el.querySelectorAll('[data-section="blocks"] li a'));
+    // Hasta llegar a la sección, el hueco del mismo tamaño y sin el dibujo.
+    expect(cards.every((card) => !card.querySelector('app-home-block-thumb'))).toBe(true);
+    for (const block of await fixture.getDeferBlocks())
+      await block.render(DeferBlockState.Complete);
+
+    const drawings = cards.map((card) => {
+      const id = card.getAttribute('href')!.split('/').pop()!;
+      const svg = card.querySelector('[aria-hidden="true"] svg')!;
+      expect(svg.getAttribute('viewBox')).toBe('0 0 320 200');
+      expect(svg.querySelectorAll('rect').length, id).toBe(BLOCK_THUMBS[id].shapes.length);
+      return svg.innerHTML;
+    });
+    expect(drawings.length).toBe(4);
+    expect(new Set(drawings).size).toBe(4);
+  });
+
   it('los ejemplos con componentes, al llegar a ellos: el tema, el Select y las prácticas', async () => {
     const { fixture, el } = await setup(HomeSections);
     const blocks = await fixture.getDeferBlocks();
-    expect(blocks.length).toBe(3);
+    // Los tres de componentes y las cuatro miniaturas de los Blocks.
+    expect(blocks.length).toBe(7);
     for (const block of blocks) await block.render(DeferBlockState.Complete);
 
     const theme = el.querySelector('app-theme-card')!;
