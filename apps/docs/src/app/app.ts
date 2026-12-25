@@ -9,7 +9,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Location } from '@angular/common';
+import { NavigationEnd, NavigationError, Router, RouterOutlet } from '@angular/router';
+import { assetRecovery } from './core/asset-recovery';
 import { SitePresetService } from './core/site-preset.service';
 import { MobileNav } from './layout/mobile-nav';
 import { MobileNavService } from './layout/mobile-nav.service';
@@ -48,9 +50,14 @@ export class App {
     inject(SitePresetService);
     const injector = inject(Injector);
     const destroyRef = inject(DestroyRef);
+    const location = inject(Location);
     let preload = true;
     inject(Router).events.subscribe((event) => {
+      if (event instanceof NavigationError) {
+        assetRecovery?.failed(event.error, location.prepareExternalUrl(event.url));
+      }
       if (!(event instanceof NavigationEnd)) return;
+      assetRecovery?.started();
       this.preview.set(isPreview(event.urlAfterRedirects));
       if (!preload || this.preview()) return;
       // Con la primera página ya pintada, la precarga de las demás (M.44), en su propio archivo.

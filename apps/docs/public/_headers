@@ -1,10 +1,15 @@
-# Cloudflare: los archivos con hash de Angular no cambian nunca (outputHashing: all).
-# index.html, avatars/ y favicon.ico mantienen la caché por defecto (revalidar siempre).
+# Cloudflare: los archivos con hash de Angular (outputHashing: all) se revalidan en cada carga; si
+# no cambiaron, con el ETag la respuesta es un 304 sin cuerpo.
+# No llevan «immutable» aunque su contenido no cambie nunca: durante un despliegue, a un archivo que
+# el servidor todavía no tiene (o ya no tiene) le contesta index.html con 200 (not_found_handling),
+# estas reglas miran solo la ruta, y el navegador guardaba ese HTML como JS o CSS durante un año.
+# Así, una respuesta equivocada se corrige en la siguiente carga (core/asset-recovery.ts).
+# index.html, avatars/ y favicon.ico ya tienen esta caché por defecto.
 /main-*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 /chunk-*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 /polyfills-*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 /styles-*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate

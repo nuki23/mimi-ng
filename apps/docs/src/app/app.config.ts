@@ -1,5 +1,6 @@
 import {
   ApplicationConfig,
+  ErrorHandler,
   inject,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
@@ -14,6 +15,7 @@ import { MIMI_TOAST_TEXT_ES, provideMimiToastText } from '@/components/ui/toast/
 import { MIMI_OVERLAY_TEXT_ES, provideMimiOverlayText } from '@/components/ui/utils/overlay-config';
 import { MIMI_SIZE } from '@/components/ui/utils/size';
 import { routes } from './app.routes';
+import { SiteErrorHandler } from './core/asset-recovery';
 import { SiteSizeService } from './core/site-size.service';
 import { SITE_LOCALE, baseHrefFor, bootLocale } from './i18n/locale';
 import { SiteLocaleService } from './i18n/site-locale.service';
@@ -27,6 +29,7 @@ const ANCHOR_OFFSET = 76;
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    { provide: ErrorHandler, useClass: SiteErrorHandler },
     provideRouter(
       routes,
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),

@@ -35,6 +35,7 @@ Lo que dejan (resultados, capturas y trazas de un fallo, el informe y la auditor
 - `panels.spec.ts`: Select, Combobox, Date Picker, Date Range, Color Picker, Dropdown Menu, Popover, Dialog y Sheet abiertos desde la demo con el teclado: en el teléfono, la hoja inferior o la pantalla completa con su X de 40 px como mínimo; axe con el panel abierto; Escape lo cierra y el foco vuelve al disparador.
 - `layout.spec.ts`: las líneas del Stepper (de círculo a círculo, mismo hueco), el Sheet (la página no se mueve ni se desplaza, el mismo margen, al cerrar nada salta) y, en los teléfonos, los estados de los Blocks que caben en su botón.
 - `audit.spec.ts` (los teléfonos; M.18): la auditoría a 360 px de cada página con `audit.ts`. Falla si algo se sale de la pantalla a lo ancho; los controles de menos de 24 px y de menos de 44 px se guardan en `tmp/e2e/audit/<proyecto>/<página>.json` (y en el adjunto de cada prueba) para revisarlos.
+- `asset-recovery.spec.ts` (25/12/2026): un JS o CSS que llega como `index.html`, como en un despliegue a medias: una sola recarga y, si sigue mal, el aviso. No usa `fixtures.ts`: necesita la caché del navegador, que `page.route` apaga, y levanta su propio servidor por prueba (`bad-deploy.ts`).
 
 ## Reglas
 
