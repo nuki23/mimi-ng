@@ -53,14 +53,14 @@
       (click)="onClick($event)"
     >
       <!-- La navegación principal y el idioma de la cabecera (diseño nuevo, 08/12/2026). -->
-      <nav [attr.aria-label]="t.main">
+      <nav appNavPill [attr.aria-label]="t.main">
         <ul class="flex flex-col gap-0.5">
           @for (link of links; track link.section) {
             <li>
               <a
                 [routerLink]="link.path"
                 [attr.aria-current]="section() === link.section ? 'true' : null"
-                class="flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-medium mimi-transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=true]:bg-muted aria-[current=true]:font-semibold"
+                [class]="linkClass"
               >
                 {{ t.sections[link.section] }}
               </a>
@@ -71,7 +71,7 @@
               [href]="site.githubUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-medium mimi-transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              [class]="linkClass"
             >
               GitHub
             </a>
@@ -90,17 +90,22 @@
         @for (option of languages; track option.locale) {
           @if (option.locale === locale) {
             <p
-              class="flex min-h-11 items-center justify-between rounded-lg bg-muted px-3 text-sm"
+              class="flex min-h-11 items-center justify-between rounded-[var(--mimi-radius-group-item,var(--mimi-radius))] bg-[color:var(--mimi-selected-bg,var(--mimi-muted))] px-3 text-sm font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]"
               [attr.lang]="option.locale"
             >
               {{ option.name }} <span class="sr-only">{{ t.current }}</span>
-              <span aria-hidden="true" class="font-bold text-brand-text">✓</span>
+              <!-- Como en el menú de la cabecera: en «Mimi» lo dice el fondo, salvo en alto contraste. -->
+              <span
+                aria-hidden="true"
+                class="font-bold text-brand-text [display:var(--mimi-list-check,block)] forced-colors:block"
+                >✓</span
+              >
             </p>
           } @else {
             <button
               type="button"
               data-slot="switch-locale"
-              class="flex min-h-11 w-full items-center rounded-lg px-3 text-start text-sm mimi-transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              class="flex min-h-11 w-full items-center rounded-[var(--mimi-radius-group-item,var(--mimi-radius))] px-3 text-start text-sm mimi-transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               [attr.lang]="option.locale"
               (click)="switchTo(option.locale)"
             >

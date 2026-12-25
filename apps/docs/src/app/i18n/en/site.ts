@@ -76,6 +76,7 @@ export const SITE_TEXT_EN: SiteText = {
     components: 'Components it uses',
     code: 'Code',
   },
+  when: { use: 'When to use it', not: 'When not to' },
   customization: (name: string) =>
     `Change these variables in your CSS to adjust every ${name} without touching its code. You can also edit its files: they are yours.`,
   tokensOf: (name: string) => `Also those of \`${name}\`, which it uses internally:`,

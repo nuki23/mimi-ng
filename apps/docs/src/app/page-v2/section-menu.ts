@@ -110,7 +110,8 @@ export class SectionMenu {
 
   protected readonly current = computed(() => {
     const entry = findDocsNavEntry(this.path(), this.nav());
-    if (!entry) return null;
+    // Las listas de componentes y de Blocks ya son ese menú.
+    if (!entry || entry.section.kind === 'index') return null;
     const key =
       entry.section.kind === 'components' || entry.section.kind === 'blocks'
         ? entry.section.kind

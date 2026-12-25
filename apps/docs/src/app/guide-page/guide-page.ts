@@ -37,7 +37,7 @@ import type { GuidePage } from './guide-page.types';
         <app-guide-blocks [blocks]="p.intro!" />
       }
       @for (section of p.sections; track section.id) {
-        <section class="flex scroll-mt-18 flex-col gap-3.5" [attr.aria-labelledby]="section.id">
+        <section class="flex flex-col gap-3.5" [attr.aria-labelledby]="section.id">
           <h2
             [id]="section.id"
             [attr.data-toc]="section.title"
@@ -51,6 +51,13 @@ import type { GuidePage } from './guide-page.types';
               ><span class="sr-only">{{ text.step(section.step) }}: </span>
             }
             {{ section.title }}
+            @if (section.count; as count) {
+              <span
+                data-slot="count"
+                class="ms-1 inline-grid h-5 min-w-5 place-items-center rounded-full border bg-muted px-1.5 align-[2px] text-[0.75rem] font-medium tracking-normal text-muted-foreground tabular-nums"
+                >{{ count }}</span
+              >
+            }
             @if (section.status; as status) {
               <span
                 mimiBadge

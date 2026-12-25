@@ -40,6 +40,12 @@ async function openHome(page: Page, path: '/' | '/en', scheme: 'light' | 'dark' 
     await page.locator(`[data-section="${id}"]`).scrollIntoViewIfNeeded();
     await expect(page.locator(name)).toBeVisible();
   }
+  // Las cuatro miniaturas de los Blocks (a 390 px, en dos filas).
+  const blocks = page.locator('[data-section="blocks"] li');
+  for (const block of await blocks.all()) {
+    await block.scrollIntoViewIfNeeded();
+    await expect(block.locator('app-home-block-thumb svg')).toBeVisible();
+  }
   await page.locator('footer').scrollIntoViewIfNeeded();
 }
 
@@ -215,6 +221,116 @@ test.describe('portada', () => {
 test.describe('portada con los valores del sitio', () => {
   test.use({ siteDefaults: true });
 
+  for (const [path, project, done, summary] of [
+    ['/', 'Proyecto', 'Hecho', '7 tareas · 2 en curso'],
+    ['/en', 'Project', 'Done', '7 tasks · 2 in progress'],
+  ] as const) {
+    test(`el tablero del ejemplo se arrastra con el puntero y las cuentas cambian: ${path}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1440, height: 1250 });
+      await openDoc(page, path);
+      await page.locator('app-home-demo').getByRole('tab', { name: project }).click();
+      const board = page.locator('app-demo-project');
+      await expect(board).toContainText(summary);
+      const badges = board.locator('[mimiSortableHeader] [mimiBadge]');
+      await expect(badges).toHaveText(['2', '2', '2', '1']);
+      const handle = (await board.locator('[data-slot="handle"]').first().boundingBox())!;
+      const target = (await board.getByRole('list', { name: done }).boundingBox())!;
+      await page.mouse.move(handle.x + 10, handle.y + 10);
+      await page.mouse.down();
+      await page.mouse.move(handle.x + 60, handle.y + 60, { steps: 5 });
+      // Al fondo de la columna: el hueco también recibe la tarjeta.
+      await page.mouse.move(target.x + 80, target.y + target.height - 40, { steps: 10 });
+      // La copia que sigue al puntero va en el body: con las clases de la tarjeta.
+      const preview = page.locator('.cdk-drag-preview > div');
+      await expect(preview).toHaveCSS('display', 'flex');
+      await page.mouse.up();
+      await expect(badges).toHaveText(['1', '2', '2', '2']);
+      // Con el teclado: la primera tarjeta que queda, una columna a la derecha.
+      await board.locator('[data-slot="handle"]').first().focus();
+      await page.keyboard.press('Space');
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('Space');
+      await expect(badges).toHaveText(['0', '3', '2', '2']);
+    });
+  }
+
+  test('las tarjetas de las secciones no llevan la luz; las del ejemplo, sí', async ({ page }) => {
+    await openHome(page, '/');
+    // Lo que se ve de la luz, aunque el puntero esté encima, sale de estas dos variables.
+    const light = (selector: string) =>
+      page.locator(selector).evaluateAll((all) =>
+        all.map((el) => {
+          const style = getComputedStyle(el);
+          return ['', '-edge'].map((part) =>
+            style.getPropertyValue(`--mimi-light${part}-opacity`).trim(),
+          );
+        }),
+      );
+    const sections = await light('app-home-sections [mimiCard]:not(app-theme-card *)');
+    expect(sections.length).toBeGreaterThan(8);
+    for (const card of sections) expect(card).toEqual(['0', '0']);
+    for (const card of await light('app-demo-panel [mimiCard]')) expect(card).not.toContain('0');
+  });
+
+  // El marco de cada tamaño del sitio: en el teléfono y desde 768 px (`home-page.html`).
+  for (const { size, phone, wide } of [
+    { size: 'sm', phone: 990, wide: 660 },
+    { size: 'md', phone: 1060, wide: 680 },
+    { size: 'lg', phone: 1130, wide: 720 },
+  ]) {
+    test(`las cinco vistas llenan el mismo marco (${size})`, async ({ page }) => {
+      await page.addInitScript((s) => localStorage.setItem('mimi-docs-size', s), size);
+      await openDoc(page, '/');
+      for (const width of [360, 390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 1250 });
+        // Los clics, dentro de la página: son veinte, y así tarda menos.
+        const { names, frames, totals } = await page
+          .locator('app-home-demo')
+          .evaluate(async (demo) => {
+            const heights = {
+              names: [] as string[],
+              frames: [] as number[],
+              totals: [] as number[],
+            };
+            const tabs = demo
+              .querySelector('[role="tablist"]')!
+              .querySelectorAll<HTMLElement>(':scope > [role="tab"]');
+            for (const tab of tabs) {
+              tab.click();
+              for (let i = 0; i < 4; i++) await new Promise((r) => requestAnimationFrame(r));
+              const panel = Array.from(
+                demo.querySelectorAll<HTMLElement>('[role="tabpanel"]'),
+              ).find((p) => p.offsetHeight > 0)!;
+              heights.names.push(panel.querySelector('[class*="flex-1"]')!.localName);
+              heights.frames.push(Math.round(panel.getBoundingClientRect().height));
+              heights.totals.push(Math.round(demo.getBoundingClientRect().height));
+            }
+            return heights;
+          });
+        const frame = width < 768 ? phone : wide;
+        expect(new Set(names).size, 'las cinco vistas se ven').toBe(5);
+        expect(frames, `el marco a ${width} px`).toEqual(Array(5).fill(frame));
+        expect(new Set(totals).size, `la app a ${width} px`).toBe(1);
+      }
+    });
+  }
+
+  test('Equipo: marcar una fila se anuncia una sola vez', async ({ page }) => {
+    await openDoc(page, '/');
+    const demo = page.locator('app-home-demo');
+    await demo.locator('[role="tablist"]').first().getByRole('tab').nth(3).click();
+    await demo
+      .locator('app-demo-team tbody [role="checkbox"][aria-checked="false"]')
+      .first()
+      .click();
+    const live = demo
+      .locator('app-demo-team :is([aria-live="polite"], [role="status"])')
+      .filter({ hasText: '3 seleccionadas' });
+    await expect(live).toHaveCount(1);
+  });
+
   test('el hueco de la demo mide lo mismo que la demo: nada salta al llegar', async ({ page }) => {
     // El alto en cada cuadro: un salto de un solo cuadro también cuenta.
     await page.addInitScript(() => {
@@ -241,7 +357,7 @@ test.describe('portada con los valores del sitio', () => {
         return { min: Math.min(...heights), max: Math.max(...heights) };
       });
       expect(min, `a ${width} px`).toBeGreaterThan(500);
-      expect(max - min, `a ${width} px`).toBeLessThanOrEqual(24);
+      expect(max - min, `a ${width} px`).toBeLessThanOrEqual(1);
       await page.unroute('**/components.css*');
     }
   });

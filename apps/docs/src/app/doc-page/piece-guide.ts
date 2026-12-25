@@ -3,8 +3,9 @@ import type { DocsNavItem, DocsNavSection } from '../layout/docs-nav';
 /**
  * Cuatro campos que ayudan a elegir bien una pieza (un componente o un Block), a una persona o a
  * una IA (IA.1). Van en la configuración de su página (`DocPage` y `BlockPage`) y su traducción, y
- * de ahí salen el manifiesto (`mimi.json`), `llms.txt` y el `.md` de la página. No se pintan en la
- * página. Los comprueba `llms/manifest.spec.ts`.
+ * de ahí salen el manifiesto (`mimi.json`), `llms.txt` y el `.md` de la página. En la página de un
+ * componente se ven `whenToUse` y `whenNotToUse` (`when-to-use.ts`); los otros dos, no. Los
+ * comprueba `llms/manifest.spec.ts`.
  *
  * Son frases cortas, sin punto final, y pueden llevar código entre comillas invertidas.
  */

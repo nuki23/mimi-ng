@@ -32,8 +32,10 @@ export const MOBILE_WIDTH = 375;
 @Component({
   selector: 'app-block-frame',
   imports: [MimiToggleGroupImports],
+  // Una sola tarjeta (diseño del 24/12/2026, `BlockLogin.dc.html`): los controles arriba y el
+  // Block debajo, en su marco. En el teléfono, sin margen: el Block usa todo el ancho.
   template: `
-    <div class="flex flex-wrap items-center gap-3">
+    <div class="flex flex-wrap items-center gap-3 border-b px-3 py-2.5" data-slot="frame-toolbar">
       <mimi-toggle-group [aria-label]="t.width" [(value)]="width">
         <button mimiToggleGroupItem="desktop">{{ t.desktop }}</button>
         <button mimiToggleGroupItem="mobile">{{ t.mobile }} ({{ mobileWidth }} px)</button>
@@ -55,25 +57,31 @@ export const MOBILE_WIDTH = 375;
         </div>
       }
       <a
-        class="ms-auto text-sm font-medium text-primary underline-offset-4 hover:underline"
+        class="ms-auto rounded-[var(--mimi-radius)] px-1 text-[0.8125rem] font-medium text-brand-text underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
         [href]="path()"
         target="_blank"
         rel="noopener"
         >{{ t.open }}</a
       >
     </div>
-    <div class="mt-3 overflow-hidden rounded-card border bg-muted" [attr.data-width]="width()">
-      <iframe
-        #frame
-        class="mx-auto block h-[760px] border-0 bg-background"
-        [class.w-full]="width() !== 'mobile'"
-        [style.width.px]="width() === 'mobile' ? mobileWidth : null"
-        [src]="src()"
-        [title]="t.preview(name())"
-        (load)="applyMode()"
-      ></iframe>
+    <div class="bg-muted sm:p-4" [attr.data-width]="width()">
+      <div
+        class="mx-auto max-w-full overflow-hidden sm:rounded-[var(--mimi-radius)] sm:border"
+        [class.w-fit]="width() === 'mobile'"
+      >
+        <iframe
+          #frame
+          class="mx-auto block h-[760px] max-w-full border-0 bg-background"
+          [class.w-full]="width() !== 'mobile'"
+          [style.width.px]="width() === 'mobile' ? mobileWidth : null"
+          [src]="src()"
+          [title]="t.preview(name())"
+          (load)="applyMode()"
+        ></iframe>
+      </div>
     </div>
   `,
+  host: { class: 'block overflow-hidden rounded-card border bg-card' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BlockFrame {

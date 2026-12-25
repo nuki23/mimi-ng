@@ -9,6 +9,7 @@ import type { DocExample, DocPage } from './doc-page.types';
 import { textLinks, textParts } from './doc-text';
 import registry from '@mimi-ng/cli/registry.json';
 import { INSTALL_MAP, installExtras } from './install-extras';
+import { whenNotSentence } from './when-to-use';
 
 @Component({
   selector: 'app-fake-example',
@@ -269,6 +270,25 @@ describe('DocPageView', () => {
       'service',
     ]);
     expect(el.querySelector('h1')?.textContent?.trim()).toBe('Fake');
+  });
+
+  it('«Cuándo usarlo» y «Cuándo no», debajo de la descripción y con el enlace a la otra pieza', async () => {
+    const el = await render();
+    const when = el.querySelector('[data-slot="when-to-use"]')!;
+    expect(Array.from(when.querySelectorAll('h2')).map((h) => h.textContent?.trim())).toEqual([
+      'Cuándo usarlo',
+      'Cuándo no',
+    ]);
+    expect(Array.from(when.querySelectorAll('li')).map((li) => li.textContent?.trim())).toEqual([
+      'En esta prueba.',
+      'Una página de verdad: Input.',
+    ]);
+    expect(when.querySelector('a')?.getAttribute('href')).toBe('/docs/components/input');
+    // Fuera de «En esta página», que lista los encabezados con id.
+    expect(when.querySelectorAll('[id]').length).toBe(0);
+    expect(whenNotSentence({ when: 'Varias', use: ['radio-group', 'input-otp'] }, 'es')).toBe(
+      'Varias: [Radio Group](/docs/components/radio-group) o [Input OTP](/docs/components/input-otp).',
+    );
   });
 
   it('cada ejemplo lleva su frase y corre en su tarjeta', async () => {

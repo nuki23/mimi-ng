@@ -262,8 +262,8 @@ const ES = {
       {
         title: 'Producto',
         links: [
-          { title: 'Componentes', path: '/docs/components/button' },
-          { title: 'Blocks', path: '/docs/blocks/login-01' },
+          { title: 'Componentes', path: '/docs/components' },
+          { title: 'Blocks', path: '/docs/blocks' },
           { title: 'Temas', path: '/docs/theme' },
         ],
       },
@@ -456,8 +456,8 @@ const EN: SectionsText = {
       {
         title: 'Product',
         links: [
-          { title: 'Components', path: '/docs/components/button' },
-          { title: 'Blocks', path: '/docs/blocks/login-01' },
+          { title: 'Components', path: '/docs/components' },
+          { title: 'Blocks', path: '/docs/blocks' },
           { title: 'Themes', path: '/docs/theme' },
         ],
       },

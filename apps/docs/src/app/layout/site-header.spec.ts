@@ -45,8 +45,8 @@ describe('cabecera del sitio (diseño nuevo, 08/12/2026; D11)', () => {
     expect(links.map((a) => a.getAttribute('aria-current'))).toEqual([null, 'true', null]);
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
       '/docs/introduction',
-      '/docs/components/button',
-      '/docs/blocks/login-01',
+      '/docs/components',
+      '/docs/blocks',
     ]);
 
     await TestBed.inject(Router).navigateByUrl('/docs/installation');

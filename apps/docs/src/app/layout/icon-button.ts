@@ -25,12 +25,20 @@ export const SITE_ICON_BUTTON_CLASSES = `${SITE_BUTTON_BASE} size-9 rounded-[min
  */
 export type SiteButtonShape = '' | 'header' | 'text' | 'touch';
 
+/**
+ * El fondo suave y la forma de los botones de la cabecera en «Mimi» (diseño del 24/12/2026,
+ * `Main.dc.html`), sin la luz: es de los componentes, no del sitio. En «Simple», las variables no
+ * valen: fondo transparente y el radio de antes. Con `!`: la base trae los de Button fantasma. El
+ * radio sale del alto: el del tamaño del sitio y, por debajo de lg, 44 px.
+ */
+const SOFT =
+  'mimi-shape max-lg:[--mimi-input-h:2.75rem] rounded-[var(--mimi-field-radius,min(var(--mimi-radius),10px))] bg-[color:var(--mimi-soft-bg,transparent)]! hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))]! shadow-[shadow:var(--mimi-top-light,0_0_transparent)]';
+
 const SHAPES: Record<SiteButtonShape, string> = {
   '': 'size-9 rounded-[min(var(--mimi-radius),10px)] [&_svg]:size-[18px]',
-  header:
-    'size-[var(--mimi-button-h,2.5rem)] rounded-[min(var(--mimi-radius),10px)] [&_svg]:size-[var(--mimi-size-icon,1rem)]',
-  text: 'h-[var(--mimi-button-h,2.5rem)] gap-[var(--mimi-size-gap,0.5rem)] px-[var(--mimi-size-px,1rem)] text-[length:var(--mimi-size-text,0.875rem)] rounded-[min(var(--mimi-radius),10px)] [&_svg]:size-[var(--mimi-size-icon,1rem)]',
-  touch: 'size-11 rounded-[min(var(--mimi-radius),10px)] [&_svg]:size-5',
+  header: `size-[var(--mimi-button-h,2.5rem)] [&_svg]:size-[var(--mimi-size-icon,1rem)] ${SOFT}`,
+  text: `h-[var(--mimi-button-h,2.5rem)] gap-[var(--mimi-size-gap,0.5rem)] px-[var(--mimi-size-px,1rem)] text-[length:var(--mimi-size-text,0.875rem)] [&_svg]:size-[var(--mimi-size-icon,1rem)] ${SOFT}`,
+  touch: `size-11 [&_svg]:size-5 ${SOFT}`,
 };
 
 /** Las clases de cada forma, ya completas (para las pruebas y para quien no use la directiva). */

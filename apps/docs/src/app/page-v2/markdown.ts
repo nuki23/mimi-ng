@@ -64,8 +64,8 @@ function exampleMarkdown(
 }
 
 /**
- * Los cuatro campos para elegir bien una pieza (IA.1). Solo están aquí, en `llms.txt` y en el
- * manifiesto: la página visible no los pinta. Cada «cuándo no» enlaza a la pieza que conviene.
+ * Los cuatro campos para elegir bien una pieza (IA.1), como en `llms.txt` y en el manifiesto. Cada
+ * «cuándo no» enlaza a la pieza que conviene.
  */
 function pieceGuideMarkdown(guide: PieceGuide, t: SiteText): string[] {
   const { base, md, bullets } = writer(t);
@@ -303,6 +303,12 @@ function guideBlockMarkdown(block: GuideBlock, t: SiteText): string {
         .map(
           (card) =>
             `- ${card.path ? `[${card.title}](${base}${card.path})` : `**${card.title}**`}: ${plainText(card.text)}`,
+        )
+        .join('\n');
+    case 'catalog':
+      return block.items
+        .map(
+          (i) => `- [${i.title}](${base}${i.path})${block.wide ? ` (\`${i.id}\`)` : ''}: ${i.text}`,
         )
         .join('\n');
     case 'steps':

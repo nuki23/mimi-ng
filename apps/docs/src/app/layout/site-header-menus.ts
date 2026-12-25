@@ -17,6 +17,26 @@ const CHECKED_RING =
 const SWATCH =
   'flex shrink-0 [&>*]:size-[18px] [&>*]:rounded-full [&>*]:border-2 [&>*]:border-[color:var(--mimi-popover)] [&>:last-child]:-ml-[7px]';
 
+/** El check de lo elegido: solo en «Simple» y en alto contraste; en «Mimi» lo dice la píldora. */
+@Component({
+  selector: 'svg[appMenuCheck]',
+  template: '<svg:path d="M20 6 9 17l-5-5" />',
+  host: {
+    'data-slot': 'check',
+    class:
+      'size-4 shrink-0 text-primary [display:var(--mimi-list-check,block)] forced-colors:block',
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': '2.5',
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true',
+  },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class MenuCheck {}
+
 /**
  * Los menús «Idioma» y «Tema» de la cabecera (diseño nuevo, 08/12/2026; D11), con el Dropdown Menu
  * de Mimi. Van en un chunk diferido (`@defer` en `site-header.html`): Dropdown Menu trae
@@ -30,10 +50,14 @@ const SWATCH =
  */
 @Component({
   selector: 'app-site-header-menus',
-  imports: [MimiDropdownMenuImports, MimiBadge, MimiListPill, SiteIconButton],
+  imports: [MimiDropdownMenuImports, MimiBadge, MimiListPill, MenuCheck, SiteIconButton],
   template: `
     <!-- align="end" como atributo funciona desde el arreglo de Dropdown Menu del 08/12/2026. -->
-    <mimi-dropdown-menu align="end" [aria-label]="t.language">
+    <mimi-dropdown-menu
+      align="end"
+      [aria-label]="t.language"
+      class="w-[13.125rem] p-1.5 sm:[--mimi-list-h:2.5rem]!"
+    >
       <!-- En el teléfono, el idioma va en el menú (mobile-nav). -->
       <button
         type="button"
@@ -56,17 +80,28 @@ const SWATCH =
         </svg>
       </button>
       <ng-template mimiDropdownMenuContent>
-        <!-- Elegir el otro idioma abre la misma página en ese idioma (recarga; 1.0-22). -->
+        <!-- Elegir el otro idioma abre la misma página en ese idioma (recarga; 1.0-22). La misma
+             píldora que el menú «Tema»: vuelve al idioma de la página. -->
         <mimi-menu-radio-group
+          mimiListPill="return"
           [value]="locale"
           (valueChange)="pickLocale($event)"
           [aria-label]="t.language"
+          class="relative isolate gap-1"
         >
           @for (option of languages; track option.locale) {
             <!-- lang en la opción misma: es lo que lee el lector de pantalla al enfocarla. -->
-            <mimi-menu-radio-item [value]="option.locale" [attr.lang]="option.locale">{{
-              option.name
-            }}</mimi-menu-radio-item>
+            <mimi-menu-radio-item
+              [value]="option.locale"
+              [attr.lang]="option.locale"
+              [textValue]="option.name"
+              [class]="themeItem"
+            >
+              <span class="flex min-w-0 flex-1 items-center gap-2.5 text-left">
+                <span class="min-w-0 flex-1 truncate">{{ option.name }}</span>
+                <svg appMenuCheck></svg>
+              </span>
+            </mimi-menu-radio-item>
           }
         </mimi-menu-radio-group>
       </ng-template>
@@ -123,19 +158,7 @@ const SWATCH =
                   <span></span><span></span>
                 </span>
                 <span class="min-w-0 flex-1 truncate">{{ theme.name }}</span>
-                <svg
-                  data-slot="check"
-                  class="size-4 shrink-0 text-primary [display:var(--mimi-list-check,block)] forced-colors:block"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
+                <svg appMenuCheck></svg>
               </span>
             </mimi-menu-radio-item>
           }
@@ -188,6 +211,8 @@ const SWATCH =
       </ng-template>
     </mimi-dropdown-menu>
   `,
+  // Los dos botones, en la fila de la cabecera, con su separación (como mientras carga).
+  host: { class: 'contents [&>mimi-dropdown-menu]:contents' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SiteHeaderMenus {
@@ -205,9 +230,9 @@ export class SiteHeaderMenus {
     if (option) this.siteLocale.switchTo(option.locale);
   }
   /**
-   * Fila de un tema (40 px; 44 en la hoja), sin el punto del radio. El elegido, en violeta suave con
-   * borde (lo pinta la píldora; sin deslizamiento, la fila); en «Simple» y en alto contraste, con el
-   * check de la derecha.
+   * Fila de un tema o de un idioma (40 px; 44 en la hoja), sin el punto del radio. El elegido, en
+   * violeta suave con borde (lo pinta la píldora; sin deslizamiento, la fila); en «Simple» y en
+   * alto contraste, con el check de la derecha.
    */
   protected readonly themeItem = [
     '[&>[data-slot=menu-mark]]:hidden [&:not([aria-checked=true])_[data-slot=check]]:invisible',
@@ -235,7 +260,7 @@ export class SiteHeaderMenus {
   protected readonly sizeItem = [
     'h-7 flex-1 justify-center px-0 text-[0.8125rem] font-medium text-muted-foreground hover:text-foreground focus-visible:text-foreground rounded-[var(--mimi-group-piece-radius,var(--mimi-radius))]',
     '[--mimi-pill-bg:var(--mimi-group-hover,color-mix(in_oklab,var(--mimi-foreground)_6%,transparent))] [&>[data-slot=menu-mark]]:hidden [&>span]:flex-none',
-    'aria-checked:font-semibold aria-checked:text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] aria-checked:bg-[color:var(--mimi-selected-bg,var(--mimi-background))] aria-checked:[--mimi-pill-bg:var(--mimi-selected-bg,var(--mimi-background))]',
+    'forced-colors:aria-checked:underline aria-checked:font-semibold aria-checked:text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] aria-checked:bg-[color:var(--mimi-selected-bg,var(--mimi-background))] aria-checked:[--mimi-pill-bg:var(--mimi-selected-bg,var(--mimi-background))]',
     'aria-checked:shadow-[shadow:var(--mimi-selected-shadow,0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1))]',
     CHECKED_RING,
   ].join(' ');

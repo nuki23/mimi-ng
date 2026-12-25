@@ -3,9 +3,12 @@
 <!-- Las clases van en el div: components.css vale dentro de @scope (article), no en el article. -->
 <article data-slot="doc-page">
   <div class="flex flex-col gap-16">
-    <app-page-head [title]="p.name" [lead]="p.lead" [markdown]="markdown()" />
+    <div class="flex flex-col gap-4.5">
+      <app-page-head [title]="p.name" [lead]="p.lead" [markdown]="markdown()" />
+      <app-when-to-use [guide]="p" />
+    </div>
 
-    <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="usage">
+    <section class="flex flex-col gap-3.5" aria-labelledby="usage">
       <h2 id="usage" [class]="h2">{{ text.sections.usage }}</h2>
       <p data-slot="example-sentence" class="text-[0.875rem] text-pretty text-muted-foreground">
         <app-doc-text [text]="p.demo.sentence" />
@@ -18,7 +21,7 @@
       />
     </section>
 
-    <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="installation">
+    <section class="flex flex-col gap-3.5" aria-labelledby="installation">
       <h2 id="installation" [class]="h2">{{ text.sections.installation }}</h2>
       <app-install-command [name]="p.install" />
       <app-install-extras [name]="p.install" />
@@ -48,7 +51,7 @@
     </section>
 
     @if (blocks().length) {
-      <section class="flex scroll-mt-18 flex-col gap-12" aria-labelledby="examples">
+      <section class="flex flex-col gap-12" aria-labelledby="examples">
         <h2 id="examples" [class]="h2" class="-mb-8">{{ text.sections.examples }}</h2>
         @for (block of blocks(); track $index) {
           @if (block.kind === 'forms') {
@@ -88,7 +91,7 @@
     }
 
     @if (tables().length) {
-      <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="customization">
+      <section class="flex flex-col gap-3.5" aria-labelledby="customization">
         <h2 id="customization" [class]="h2">{{ text.sections.customization }}</h2>
         <p class="text-[0.875rem] text-pretty text-muted-foreground">
           <app-doc-text [text]="customizationSentence()" />
@@ -104,7 +107,7 @@
       </section>
     }
 
-    <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="api">
+    <section class="flex flex-col gap-3.5" aria-labelledby="api">
       <h2 id="api" [class]="h2">{{ text.sections.api }}</h2>
       <h3 id="inputs" [class]="h3">{{ apiTitles.inputs }}</h3>
       <app-api-table kind="inputs" [rows]="p.api.inputs" />
@@ -137,7 +140,7 @@
       }
     </section>
 
-    <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="accessibility">
+    <section class="flex flex-col gap-3.5" aria-labelledby="accessibility">
       <h2 id="accessibility" [class]="h2">{{ text.sections.accessibility }}</h2>
       <ul
         data-slot="accessibility"
@@ -159,7 +162,7 @@
     </section>
 
     @if (p.related?.length) {
-      <section class="flex scroll-mt-18 flex-col gap-3.5" aria-labelledby="related">
+      <section class="flex flex-col gap-3.5" aria-labelledby="related">
         <h2 id="related" [class]="h2">{{ text.sections.related }}</h2>
         <ul class="grid grid-cols-[repeat(auto-fit,minmax(10.625rem,1fr))] gap-3">
           @for (item of p.related; track item.path) {

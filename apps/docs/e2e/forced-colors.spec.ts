@@ -128,6 +128,32 @@ test('Select y menús: la opción activa con el teclado lleva contorno', async (
   await expect.poll(() => outlined(page.locator('[role="menuitem"]:focus'))).toBe(true);
 });
 
+test('Sitio: la página actual del menú y el tamaño elegido van subrayados', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await openDoc(page, '/docs/theme');
+  await expect(page.locator('aside app-docs-sidebar a[aria-current="page"]')).toHaveCSS(
+    'text-decoration-line',
+    'underline',
+  );
+  await page.getByRole('button', { name: /^Tema/ }).click();
+  const sizes = page.getByRole('menuitemradio', { name: /^(sm|md|lg)$/ });
+  await expect(sizes.and(page.locator('[aria-checked="true"]'))).toHaveCSS(
+    'text-decoration-line',
+    'underline',
+  );
+  await expect(sizes.and(page.locator('[aria-checked="false"]')).first()).toHaveCSS(
+    'text-decoration-line',
+    'none',
+  );
+});
+
+test('Menú del teléfono: el idioma actual lleva su marca, también en «Mimi»', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openDoc(page, '/docs/theme');
+  await page.getByRole('button', { name: 'Abrir menú' }).click();
+  await expect(page.locator('mimi-sheet-frame').getByText('✓')).toBeVisible();
+});
+
 test('Time Picker: la hora elegida se distingue de las demás', async ({ page }) => {
   await openDoc(page, '/docs/components/time-picker');
   await page.locator('[data-slot="example"] mimi-time-picker button').first().click();

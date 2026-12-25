@@ -103,7 +103,7 @@ describe('HomeDemo', () => {
   it('Panel: busca pedidos sin tildes', async () => {
     const { fixture, el } = await setup();
     const rows = () => Array.from(el.querySelectorAll('app-demo-panel tbody tr')).map(text);
-    expect(rows().length).toBe(4);
+    expect(rows().length).toBe(7);
     const search = el.querySelector<HTMLInputElement>('app-demo-panel input[type="search"]')!;
     search.value = 'sofia';
     search.dispatchEvent(new Event('input', { bubbles: true }));
@@ -114,8 +114,9 @@ describe('HomeDemo', () => {
   it('Proyecto: agrega una tarea y filtra las urgentes', async () => {
     const { fixture, el, open, button } = await setup();
     await open(1);
-    const tasks = () => el.querySelectorAll('app-demo-project li').length;
+    const tasks = () => el.querySelectorAll('app-demo-project li[data-index]').length;
     expect(tasks()).toBe(7);
+    expect(el.querySelector('app-demo-project')!.textContent).toContain('7 tareas · 2 en curso');
     button('Nueva tarea').click();
     await fixture.whenStable();
     expect(tasks()).toBe(8);
@@ -123,6 +124,101 @@ describe('HomeDemo', () => {
     await fixture.whenStable();
     expect(button('Solo urgentes').getAttribute('aria-pressed')).toBe('true');
     expect(tasks()).toBe(2);
+  });
+
+  it('Proyecto: una tarjeta pasa de columna con el teclado, cambian las cuentas y la demo se queda', async () => {
+    const { fixture, el, open, toggle, bar, button } = await setup();
+    await open(1);
+    toggle().click(); // vuelve a cambiar sola
+    await fixture.whenStable();
+    expect(bar()).not.toBeNull();
+    const counts = () =>
+      Array.from(el.querySelectorAll('app-demo-project [mimiSortableHeader] [mimiBadge]')).map(
+        text,
+      );
+    // «Página de precios» (P2) queda oculta con el filtro, y tiene que seguir en su columna.
+    button('Solo urgentes').click();
+    await fixture.whenStable();
+    expect(counts()).toEqual(['2', '2', '2', '1']);
+    const handle = () =>
+      el.querySelector<HTMLElement>('[aria-label="Reordenar Menú inferior en el teléfono"]')!;
+    for (const key of [' ', 'ArrowRight', ' ']) {
+      handle().focus();
+      handle().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      await fixture.whenStable();
+    }
+    expect(counts()).toEqual(['2', '1', '3', '1']);
+    expect(el.querySelector('app-demo-project')!.textContent).toContain('7 tareas · 3 en curso');
+    expect(bar()).toBeNull();
+  });
+
+  it('cada vista anuncia lo que cambia al usarla', async () => {
+    const { fixture, el, open, button } = await setup();
+    const status = (view: string) =>
+      text(el.querySelector(`app-demo-${view} [role="status"][data-slot="news"]`));
+    const type = async (view: string, value: string) => {
+      const input = el.querySelector<HTMLInputElement>(`app-demo-${view} input[type="search"]`)!;
+      input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await fixture.whenStable();
+    };
+    await type('panel', 'sofia');
+    expect(status('panel')).toBe('1 pedido');
+    await type('panel', 'zzz');
+    expect(status('panel')).toBe('Ningún pedido con ese nombre.');
+
+    await open(1);
+    button('Solo urgentes').click();
+    await fixture.whenStable();
+    expect(status('project')).toBe('2 tareas a la vista');
+    // La tarea nueva no es urgente: se quita el filtro para que se vea.
+    button('Nueva tarea').click();
+    await fixture.whenStable();
+    expect(status('project')).toBe('Tarea nueva, en Ideas');
+    expect(button('Solo urgentes').getAttribute('aria-pressed')).toBe('false');
+    expect(el.querySelector('app-demo-project')!.textContent).toContain('Tarea nueva');
+
+    await open(2);
+    button('Reunión').click();
+    await fixture.whenStable();
+    expect(status('calendar')).toContain('5 eventos');
+
+    await open(3);
+    const view = el.querySelector('app-demo-team')!;
+    Array.from(view.querySelectorAll<HTMLButtonElement>('[role="radio"]'))
+      .find((b) => text(b).startsWith('Ventas'))!
+      .click();
+    await fixture.whenStable();
+    expect(status('team')).toBe('3 personas');
+    await type('team', 'lucia');
+    expect(status('team')).toBe('1 persona');
+  });
+
+  it('Calendario: al mover una reunión, el foco se queda en la vista', async () => {
+    const { fixture, el, open, button } = await setup();
+    await open(2);
+    button('Revisión de diseño').click();
+    await fixture.whenStable();
+    const move = Array.from(document.querySelectorAll<HTMLButtonElement>('button')).find(
+      (b) => text(b) === 'Mover',
+    )!;
+    move.focus();
+    move.click();
+    await fixture.whenStable();
+    await expect
+      .poll(() => el.querySelector('app-demo-calendar')!.contains(document.activeElement))
+      .toBe(true);
+    expect(text(document.activeElement)).toContain('9 de diciembre');
+  });
+
+  it('usarla con el teclado también detiene el cambio de vista', async () => {
+    const { fixture, el, bar } = await setup();
+    expect(bar()).not.toBeNull();
+    el.querySelector('app-demo-panel button')!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
+    );
+    await fixture.whenStable();
+    expect(bar()).toBeNull();
   });
 
   it('Calendario: catorce reuniones, cuatro el día 9, y agrega otra', async () => {
@@ -143,18 +239,23 @@ describe('HomeDemo', () => {
     const view = el.querySelector('app-demo-team')!;
     const rows = () => view.querySelectorAll('tbody tr').length;
     expect(view.textContent).toContain('2 seleccionadas');
-    expect(rows()).toBe(5);
+    expect(rows()).toBe(8);
     view.querySelector<HTMLElement>('thead [role="checkbox"]')!.click();
     await fixture.whenStable();
-    expect(view.textContent).toContain('5 seleccionadas');
+    expect(view.textContent).toContain('8 seleccionadas');
+    // La paginación, con sus textos en español y flotando.
+    expect(view.querySelector('[data-slot="footer"]')!.getAttribute('data-position')).toBe(
+      'floating',
+    );
+    expect(text(view.querySelector('[data-slot="range"]'))).toBe('1–8 de 12');
     view.querySelector<HTMLElement>('mimi-pagination button:last-of-type')!.click();
     await fixture.whenStable();
-    expect(rows()).toBe(3);
+    expect(rows()).toBe(4);
     Array.from(view.querySelectorAll<HTMLButtonElement>('[role="radio"]'))
       .find((b) => text(b).startsWith('Desarrollo'))!
       .click();
     await fixture.whenStable();
-    expect(rows()).toBe(4);
+    expect(rows()).toBe(5);
   });
 
   it('Ajustes: «Cancelar» devuelve lo que había', async () => {
@@ -178,6 +279,8 @@ describe('HomeDemo', () => {
       'Toggle Group': 'mimi-toggle-group',
       'Date Range': 'mimi-date-range-picker',
       Table: 'table[mimiTable]',
+      'Data Table': 'mimi-data-table',
+      'Sortable List': 'mimi-sortable-list',
       Chip: 'mimi-chip',
       Avatar: 'mimi-avatar',
       Calendar: 'mimi-calendar',

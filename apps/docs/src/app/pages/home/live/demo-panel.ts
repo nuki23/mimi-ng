@@ -25,6 +25,9 @@ const ORDERS: readonly { who: string; state: OrderState; total: string }[] = [
   { who: 'Diego R.', state: 'pending', total: '$ 48' },
   { who: 'Sofía P.', state: 'paid', total: '$ 310' },
   { who: 'Andrés T.', state: 'draft', total: '$ 75' },
+  { who: 'Camila R.', state: 'paid', total: '$ 92' },
+  { who: 'Mateo G.', state: 'pending', total: '$ 164' },
+  { who: 'Valentina C.', state: 'paid', total: '$ 58' },
 ];
 
 const TONES: Readonly<Record<OrderState, MimiBadgeTone>> = {
@@ -50,7 +53,7 @@ export const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, 
     HomeIcon,
   ],
   templateUrl: './demo-panel.html',
-  host: { class: 'block' },
+  host: { class: 'flex flex-col' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DemoPanel {
@@ -86,4 +89,12 @@ export class DemoPanel {
   protected readonly orders = computed(() =>
     ORDERS.filter((order) => plain(order.who).includes(plain(this.query().trim()))),
   );
+  /** Lo que se anuncia al buscar. */
+  protected readonly news = signal('');
+
+  protected search(query: string): void {
+    this.query.set(query);
+    const n = this.orders().length;
+    this.news.set(n ? `${n} ${this.t.found[n === 1 ? 0 : 1]}` : this.t.none);
+  }
 }

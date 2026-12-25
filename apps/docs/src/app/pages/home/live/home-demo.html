@@ -19,11 +19,14 @@
       <mimi-tabs
         variant="pill"
         class="col-start-1 row-start-1 max-w-full min-w-0 overflow-x-auto md:col-start-2"
-        panelClass="col-span-full row-start-2 flex min-h-[960px] min-w-0 gap-5 rounded-card border bg-card p-3 md:min-h-[552px] md:p-5"
+        panelClass="col-span-full row-start-2 flex min-h-[var(--demo-frame)] min-w-0 gap-5 rounded-card border bg-card p-3 md:p-5"
         [aria-label]="t.viewsLabel"
         [value]="view()"
         (valueChange)="pick($event)"
         (pointerdown)="auto.set(false)"
+        (input)="auto.set(false)"
+        (keydown.enter)="auto.set(false)"
+        (keydown.space)="auto.set(false)"
       >
         @for (id of views; track id) {
           <ng-template [mimiTabLabel]="id">
@@ -33,6 +36,7 @@
                 aria-hidden="true"
                 data-slot="demo-progress"
                 [attr.data-paused]="paused() || !onScreen() ? '' : null"
+                [class.opacity-0]="preset() === 'mimi'"
                 class="absolute inset-x-2.5 bottom-[3px] h-0.5 origin-left animate-[home-demo-bar_6s_linear_forwards] rounded-full bg-primary group-has-[mimi-tabs_:focus-visible]/demo:[animation-play-state:paused] group-has-[mimi-tabs:hover]/demo:[animation-play-state:paused] motion-reduce:hidden data-paused:[animation-play-state:paused]"
                 (animationend)="next()"
               ></span>
@@ -47,7 +51,7 @@
               <img src="favicon.svg" alt="" width="22" height="22" class="mt-1 mb-3.5 size-5.5" />
               @for (item of views; track item) {
                 <span
-                  class="grid size-9 place-items-center rounded-lg text-muted-foreground data-active:bg-primary data-active:text-primary-foreground"
+                  class="grid size-9 place-items-center rounded-[var(--mimi-radius-group-item,var(--mimi-radius))] text-muted-foreground data-active:bg-[color:var(--mimi-selected-bg,var(--mimi-primary))] data-active:text-[color:var(--mimi-selected-fg,var(--mimi-primary-foreground))] data-active:shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]"
                   [attr.data-active]="item === id ? '' : null"
                 >
                   <svg [appHomeIcon]="icons[item]"></svg>
@@ -59,7 +63,7 @@
                 <app-demo-panel class="min-w-0 flex-1" />
               }
               @case ('project') {
-                <app-demo-project class="min-w-0 flex-1" />
+                <app-demo-project class="min-w-0 flex-1" (used)="auto.set(false)" />
               }
               @case ('calendar') {
                 <app-demo-calendar class="min-w-0 flex-1" />
@@ -81,5 +85,5 @@
     </p>
   </div>
 } @else {
-  <div class="min-h-[1120px] md:min-h-[664px]"></div>
+  <div class="min-h-[calc(var(--demo-frame)+var(--demo-rest))]"></div>
 }

@@ -36,10 +36,7 @@ import { pageInfo } from './page-code';
   ],
   template: `
     @let b = block();
-    <article
-      class="flex flex-col gap-5 [&>h2]:mt-11 [&>h2]:scroll-mt-18 [&>h3]:scroll-mt-18"
-      data-slot="block-doc"
-    >
+    <article class="flex flex-col gap-5 [&>h2]:mt-11" data-slot="block-doc">
       <app-page-head
         [title]="title()"
         [id]="b.name"
@@ -223,7 +220,7 @@ import { pageInfo } from './page-code';
         @for (component of b.components; track component) {
           <li>
             <a
-              class="inline-flex h-[var(--mimi-button-h,2rem)] items-center rounded-[var(--mimi-radius)] border border-input px-3 font-mono text-[0.8125rem] mimi-transition hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              class="mimi-shape inline-flex h-[var(--mimi-button-h,2rem)] items-center rounded-[var(--mimi-field-radius,var(--mimi-radius))] border border-input bg-[color:var(--mimi-soft-bg,transparent)] px-3.5 font-mono text-[0.8125rem] mimi-transition hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-muted))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               [routerLink]="'/docs/components/' + component"
               >{{ component }}</a
             >
@@ -248,8 +245,8 @@ import { pageInfo } from './page-code';
             role="region"
             [attr.aria-label]="table.title"
           >
-            <table class="w-full text-left text-[0.875rem]">
-              <thead class="bg-muted text-muted-foreground">
+            <table class="w-full text-left text-[0.8125rem]">
+              <thead class="bg-muted text-[0.75rem] text-muted-foreground">
                 <tr>
                   <th scope="col" class="px-4 py-2.5 font-medium">{{ table.title }}</th>
                   <th scope="col" class="px-4 py-2.5 font-medium">{{ text.columns.type }}</th>
@@ -262,11 +259,13 @@ import { pageInfo } from './page-code';
               <tbody>
                 @for (row of table.rows; track row.name) {
                   <tr class="border-t align-top">
-                    <td class="px-4 py-2.5 font-mono text-[0.8125rem]">{{ row.name }}</td>
-                    <td class="px-4 py-2.5 font-mono text-[0.8125rem] text-muted-foreground">
+                    <td class="px-4 py-2.5 font-mono text-[0.75rem] text-brand-text">
+                      {{ row.name }}
+                    </td>
+                    <td class="px-4 py-2.5 font-mono text-[0.75rem] text-muted-foreground">
                       {{ row.type }}
                     </td>
-                    <td class="px-4 py-2.5 font-mono text-[0.8125rem]">{{ row.default }}</td>
+                    <td class="px-4 py-2.5 font-mono text-[0.75rem]">{{ row.default }}</td>
                     <td class="px-4 py-2.5 text-pretty">{{ row.description }}</td>
                   </tr>
                 }

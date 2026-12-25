@@ -17,6 +17,7 @@ import { DOCS_NAV } from './docs-nav';
 import { DocsSidebar } from './docs-sidebar';
 import { SiteIconButton } from './icon-button';
 import { MobileNavService } from './mobile-nav.service';
+import { NavPill, navLinkStyles } from './nav-pill';
 import { injectShellText } from './shell-text';
 import { SITE_SECTIONS, siteSection } from './site-sections';
 
@@ -29,7 +30,7 @@ import { SITE_SECTIONS, siteSection } from './site-sections';
  */
 @Component({
   selector: 'app-mobile-nav',
-  imports: [DocsSidebar, MimiSheetImports, SiteIconButton, RouterLink],
+  imports: [DocsSidebar, MimiSheetImports, NavPill, SiteIconButton, RouterLink],
   templateUrl: './mobile-nav.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -37,9 +38,11 @@ export class MobileNav {
   protected readonly nav = inject(MobileNavService);
   /** La navegación principal de la cabecera (Docs · Componentes · Blocks) y GitHub. */
   protected readonly links = SITE_SECTIONS;
-  protected readonly sections = DOCS_NAV;
+  /** Sin las listas de componentes y de Blocks: ya están arriba, en la navegación principal. */
+  protected readonly sections = DOCS_NAV.filter((section) => section.kind !== 'index');
   protected readonly site = SITE;
   protected readonly t = injectShellText();
+  protected readonly linkClass = `flex min-h-11 items-center px-3 text-[0.9375rem] font-medium ${navLinkStyles}`;
   protected readonly locale = inject(SITE_LOCALE);
   /** Cada idioma con su nombre en ese idioma. */
   protected readonly languages = LANGUAGES;

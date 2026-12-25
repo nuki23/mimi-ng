@@ -1,12 +1,17 @@
-<!-- Menú nuevo (diseño del 08/12/2026, «Plantilla de componente»): grupos en gris, sin mayúsculas;
-     el actual en fondo muted, sin barra de color. -->
-<nav [attr.aria-label]="t.docs" class="flex flex-col gap-5.5">
+<!-- Menú nuevo (diseño del 08/12/2026, «Plantilla de componente»): grupos en gris, sin mayúsculas.
+     Desde el estilo Mimi, una píldora sigue al puntero y vuelve a la página actual, en violeta suave. -->
+<nav appNavPill [attr.aria-label]="t.docs" class="flex flex-col gap-5.5">
   @for (section of sections(); track section.title; let i = $index) {
     <div class="flex flex-col gap-px" [attr.data-section]="section.title">
       <!-- No es un encabezado: iban antes del h1 de la página (M5). Nombra su lista. -->
+      <!-- El de las listas («Todos los componentes») no se ve: su único enlace ya lo dice. -->
       <div
         [id]="uid + '-' + i"
-        class="px-2.5 pb-1.5 text-[0.75rem] font-medium text-muted-foreground"
+        [class]="
+          section.kind === 'index'
+            ? 'sr-only'
+            : 'px-2.5 pb-1.5 text-[0.75rem] font-medium text-muted-foreground'
+        "
       >
         {{ section.title }}
       </div>
@@ -20,20 +25,21 @@
                   routerLinkActive
                   [routerLinkActiveOptions]="samePage"
                   ariaCurrentWhenActive="page"
-                  class="flex min-h-7.5 w-full items-center justify-between gap-2 rounded-md px-2.5 py-1 text-[0.8125rem] leading-[1.35] text-muted-foreground mimi-transition hover:bg-accent hover:text-accent-foreground aria-[current=page]:bg-muted aria-[current=page]:font-semibold aria-[current=page]:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-(--mimi-press-scale)"
+                  [class]="link"
                 >
-                  {{ item.title }}
+                  {{ all[item.path] ?? item.title }}
                   @if (item.hint && item.hint !== item.title) {
-                    <span class="font-mono text-[0.6875rem] text-muted-foreground">{{
-                      item.hint
-                    }}</span>
+                    <span
+                      class="font-mono text-[0.6875rem] text-muted-foreground in-[a:is(:hover,:focus-visible)]:text-current"
+                      >{{ item.hint }}</span
+                    >
                   }
                 </a>
               }
               @case ('soon') {
                 <span
                   aria-disabled="true"
-                  class="flex min-h-7.5 items-center justify-between gap-2 px-2.5 text-[0.8125rem] text-muted-foreground"
+                  class="flex min-h-8 items-center justify-between gap-2 px-2.5 text-[0.8125rem] text-muted-foreground"
                 >
                   <span class="opacity-70">{{ item.title }}</span>
                   <span
@@ -46,7 +52,7 @@
               @default {
                 <span
                   aria-disabled="true"
-                  class="flex min-h-7.5 items-center px-2.5 py-1 text-[0.8125rem] leading-[1.35] text-muted-foreground opacity-55"
+                  class="flex min-h-8 items-center px-2.5 py-1 text-[0.8125rem] leading-[1.35] text-muted-foreground opacity-55"
                 >
                   {{ item.title }}
                 </span>

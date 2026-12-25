@@ -5,6 +5,9 @@ import { HighlighterService } from '../code/highlighter.service';
 import { type Translation, missingTranslations, translate } from '../i18n/translate';
 import { DOCS_NAV, DOCS_NAV_EN } from '../layout/docs-nav';
 import { CONTENT_ES } from '../llms/content';
+import { BlocksPage } from '../pages/docs/catalog/blocks-page';
+import { BLOCKS_ES, COMPONENTS_ES } from '../pages/docs/catalog/catalog.pages';
+import { ComponentsPage } from '../pages/docs/catalog/components-page';
 import { AccessibilityPage } from '../pages/docs/guides/accessibility-page';
 import { ACCESSIBILITY_ES } from '../pages/docs/guides/accessibility.es';
 import { AiPage } from '../pages/docs/guides/ai-page';
@@ -68,6 +71,9 @@ Object.assign(GUIDES, {
   // Para IA (1.0-25): sus piezas vivas llevan sus textos al Markdown.
   '/docs/ai': { page: AI_ES, component: AiPage },
   '/docs/ai/manifest': { page: MANIFEST_ES, component: ManifestPage },
+  // Las listas de componentes y de Blocks (bloque `catalog`).
+  '/docs/components': { page: COMPONENTS_ES, component: ComponentsPage },
+  '/docs/blocks': { page: BLOCKS_ES, component: BlocksPage },
 });
 
 const items = DOCS_NAV.flatMap((section) => section.items);

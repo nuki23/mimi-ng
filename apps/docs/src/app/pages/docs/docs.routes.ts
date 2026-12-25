@@ -86,6 +86,17 @@ export const DOCS_ROUTES: Routes = [
     title: guideTitle('mimi.json'),
     loadComponent: () => import('./guides/manifest-page').then((m) => m.ManifestPage),
   },
+  // Las listas de componentes y de Blocks.
+  {
+    path: 'components',
+    title: guideTitle('Componentes'),
+    loadComponent: () => import('./catalog/components-page').then((m) => m.ComponentsPage),
+  },
+  {
+    path: 'blocks',
+    title: guideTitle('Blocks'),
+    loadComponent: () => import('./catalog/blocks-page').then((m) => m.BlocksPage),
+  },
   {
     path: 'components/button',
     title: 'Button · Mimi',

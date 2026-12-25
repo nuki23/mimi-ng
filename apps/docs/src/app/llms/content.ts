@@ -157,6 +157,13 @@ import { STATES_ES } from '../pages/docs/states/states.es';
 import { THEME_EN } from '../pages/docs/theme/theme.en';
 import { THEME_ES } from '../pages/docs/theme/theme.es';
 
+import {
+  BLOCKS_EN,
+  BLOCKS_ES,
+  COMPONENTS_EN,
+  COMPONENTS_ES,
+} from '../pages/docs/catalog/catalog.pages';
+
 /**
  * Las páginas con su configuración, para `llms.txt`, `llms-full.txt` y el `.md` de cada página
  * (1.0-18), en los dos idiomas (1.0-22: `en`, la traducción de la página). Solo lo importan el
@@ -189,6 +196,8 @@ const block = ([page, en]: [BlockPage, Translation<BlockPage>]): ContentEntry =>
 });
 
 export const CONTENT_ES: readonly ContentEntry[] = [
+  guide('/docs/components', COMPONENTS_ES, COMPONENTS_EN),
+  guide('/docs/blocks', BLOCKS_ES, BLOCKS_EN),
   guide('/docs/introduction', INTRODUCTION_ES, INTRODUCTION_EN),
   guide('/docs/installation', INSTALLATION_ES, INSTALLATION_EN),
   guide('/docs/theme', THEME_ES, THEME_EN),

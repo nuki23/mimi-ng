@@ -26,6 +26,7 @@
       class="ps-8"
       [placeholder]="t.search"
       [attr.aria-label]="t.search"
+      [value]="query()"
       (input)="search($any($event.target).value)"
     />
   </span>
@@ -38,79 +39,54 @@
       @for (item of roles; track item.value) {
         <button type="button" [mimiToggleGroupItem]="item.value">
           {{ item.label }}
-          <span class="font-normal text-muted-foreground tabular-nums">{{ item.count }}</span>
+          <span class="font-normal tabular-nums">{{ item.count }}</span>
         </button>
       }
     </mimi-toggle-group>
   </div>
-  <span class="ms-auto text-xs text-muted-foreground" aria-live="polite">
-    {{ selected().size }} {{ selected().size === 1 ? t.selected[0] : t.selected[1] }}
+  <span role="status" data-slot="news" class="sr-only">{{ news() }}</span>
+  <!-- Sin `aria-live`: Data Table ya anuncia la selección. -->
+  <span class="ms-auto text-xs text-muted-foreground">
+    {{ selected().length }} {{ selected().length === 1 ? t.selected[0] : t.selected[1] }}
   </span>
 </div>
 
-<div mimiCard class="overflow-hidden p-0 shadow-none">
-  <div class="overflow-x-auto">
-    <table mimiTable class="min-w-[640px]" [attr.aria-label]="t.title">
-      <thead mimiThead>
-        <tr>
-          <th mimiTh class="w-10">
-            <mimi-checkbox
-              [checked]="allSelected()"
-              [indeterminate]="someSelected()"
-              [aria-label]="t.selectAll"
-              (checkedChange)="toggleAll($event)"
-            />
-          </th>
-          <th mimiTh>{{ t.person }}</th>
-          <th mimiTh>{{ t.role }}</th>
-          <th mimiTh>{{ t.state }}</th>
-          <th mimiTh>{{ t.last }}</th>
-        </tr>
-      </thead>
-      <tbody mimiTbody>
-        @for (person of rows(); track person.email) {
-          <tr mimiTr [selected]="selected().has(person.email)">
-            <td mimiTd>
-              <mimi-checkbox
-                [checked]="selected().has(person.email)"
-                [aria-label]="t.select + ' ' + person.name"
-                (checkedChange)="toggle([person.email], $event)"
-              />
-            </td>
-            <td mimiTd>
-              <span class="flex items-center gap-2.5 py-1">
-                <mimi-avatar size="sm" aria-hidden="true">
-                  <mimi-avatar-fallback>{{ person.initials }}</mimi-avatar-fallback>
-                </mimi-avatar>
-                <span>
-                  <span class="block text-[13px] font-semibold">{{ person.name }}</span>
-                  <span class="block text-xs text-muted-foreground">{{ person.email }}</span>
-                </span>
-              </span>
-            </td>
-            <td mimiTd>
-              <span mimiBadge variant="outline">{{ person.role }}</span>
-            </td>
-            <td mimiTd>
-              <span mimiBadge variant="soft" [tone]="tones[person.state]">{{ person.label }}</span>
-            </td>
-            <td mimiTd class="text-muted-foreground">{{ person.last }}</td>
-          </tr>
-        } @empty {
-          <tr mimiTr>
-            <td mimiTd colspan="5" class="text-muted-foreground">{{ t.none }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </div>
-  <div class="flex justify-end border-t px-3.5 py-2.5">
-    <mimi-pagination
-      class="shadow-none"
-      [(page)]="page"
-      [pageSize]="pageSize"
-      [total]="found().length"
-      [aria-label]="t.pages"
-    />
-  </div>
-</div>
+<!-- La tabla encapsulada: la caja, con el cuerpo en una tarjeta y la paginación que flota. -->
+<mimi-data-table
+  selectable
+  mobile="scroll"
+  paginationPosition="floating"
+  class="shadow-none md:flex-1 [&>[data-slot=footer]]:mt-auto"
+  [toolbar]="false"
+  [data]="people"
+  [columns]="columns"
+  [rowId]="email"
+  [pageSizeOptions]="[]"
+  [pageSize]="pageSize"
+  [aria-label]="t.title"
+  [(selection)]="selected"
+  [(query)]="query"
+  [(filters)]="filters"
+  [(page)]="page"
+>
+  <ng-template mimiTableCell="name" let-person>
+    <span class="flex items-center gap-2.5 py-1">
+      <mimi-avatar size="sm" aria-hidden="true">
+        <mimi-avatar-fallback>{{ person.initials }}</mimi-avatar-fallback>
+      </mimi-avatar>
+      <span>
+        <span class="block text-[13px] font-semibold">{{ person.name }}</span>
+        <span class="block text-xs text-muted-foreground">{{ person.email }}</span>
+      </span>
+    </span>
+  </ng-template>
+  <ng-template mimiTableCell="role" let-person>
+    <span mimiBadge variant="outline">{{ person.role }}</span>
+  </ng-template>
+  <ng-template mimiTableCell="label" let-person>
+    <span mimiBadge variant="soft" [tone]="tone(person)">{{ person.label }}</span>
+  </ng-template>
+  <ng-template mimiTableCell="last" let-person>
+    <span class="text-muted-foreground">{{ person.last }}</span>
+  </ng-template>
+</mimi-data-table>

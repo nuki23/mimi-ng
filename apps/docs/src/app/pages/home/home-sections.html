@@ -24,7 +24,7 @@
     />
     <div class="grid gap-4 md:grid-cols-2">
       @for (path of t.learn.cards; track path.title; let first = $first) {
-        <div mimiCard class="flex flex-col gap-2.5 p-6 shadow-none">
+        <div mimiCard [class]="card + ' gap-2.5 p-6'">
           <p [class]="code">{{ path.code }}</p>
           <h3 class="text-[17px] leading-snug font-semibold">{{ path.title }}</h3>
           <p class="text-[13.5px] leading-[1.6] text-pretty text-muted-foreground">
@@ -127,7 +127,10 @@
         }
       </ul>
     </div>
-    <div mimiCard class="min-h-[220px] px-6 pt-10 pb-7 shadow-none">
+    <div
+      mimiCard
+      class="min-h-[220px] px-6 pt-10 pb-7 shadow-none [--mimi-light-edge-opacity:0] [--mimi-light-opacity:0]"
+    >
       @defer (on viewport) {
         <app-keyboard-card />
       } @placeholder {
@@ -225,7 +228,7 @@
         [heading]="t.blocks.title"
         [lead]="t.blocks.lead"
       />
-      <a mimiBtn variant="outline" routerLink="/docs/blocks/login-01">
+      <a mimiBtn variant="outline" routerLink="/docs/blocks">
         {{ t.blocks.link }}
         <svg appHomeIcon="arrow-right"></svg>
       </a>
@@ -239,14 +242,13 @@
           >
             <span
               aria-hidden="true"
-              class="grid aspect-4/3 place-items-center rounded-card border bg-muted mimi-transition group-hover:border-input"
+              class="block aspect-[16/10] overflow-hidden rounded-card border bg-muted mimi-transition group-hover:border-input"
             >
-              <span class="flex w-[58%] flex-col gap-1.5 rounded-lg border bg-card p-3">
-                <span class="h-1.5 w-[45%] rounded-[3px] bg-foreground/60"></span>
-                <span class="h-3 rounded-[3px] border border-input"></span>
-                <span class="h-3 rounded-[3px] border border-input"></span>
-                <span class="h-3 rounded-[3px] bg-primary"></span>
-              </span>
+              @defer (on viewport) {
+                <app-home-block-thumb [block]="block.id" />
+              } @placeholder {
+                <span class="block h-full"></span>
+              }
             </span>
             <span class="flex flex-wrap items-center justify-between gap-x-2 px-0.5">
               <span class="text-[13.5px] font-semibold">{{ block.name }}</span>
@@ -263,7 +265,7 @@
 <section data-section="closing" [class]="section">
   <div
     mimiCard
-    class="mx-auto flex max-w-[1120px] flex-col items-center gap-3.5 bg-muted px-5 py-10 text-center shadow-none md:px-6 md:py-16"
+    class="mx-auto flex max-w-[1120px] flex-col items-center gap-3.5 bg-muted px-5 py-10 text-center shadow-none [--mimi-light-edge-opacity:0] [--mimi-light-opacity:0] md:px-6 md:py-16"
   >
     <h2
       class="text-[26px] leading-[1.12] font-semibold tracking-[-0.025em] text-balance md:text-4xl md:leading-[1.12]"
@@ -276,9 +278,7 @@
     <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
       <app-home-command [command]="command" [label]="t.start.copy" />
       <a mimiBtn routerLink="/docs/installation">{{ t.closing.guide }}</a>
-      <a mimiBtn variant="outline" routerLink="/docs/components/button">{{
-        t.closing.components
-      }}</a>
+      <a mimiBtn variant="outline" routerLink="/docs/components">{{ t.closing.components }}</a>
     </div>
   </div>
 </section>

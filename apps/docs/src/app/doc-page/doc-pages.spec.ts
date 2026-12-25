@@ -230,6 +230,21 @@ const WRAPPER = /template:\s*'<app-doc-page \[page\]="page" \/>'/;
  * su frase y su código plegado; la cabecera con «Copiar como Markdown» y el pie con las flechas.
  */
 function expectPageV2(article: Element, page: DocPage): void {
+  // «Cuándo usarlo» y «Cuándo no»: debajo de la descripción y antes de «Uso», con cada caso y un
+  // enlace por cada pieza que conviene. Sin id: no van en «En esta página».
+  const when = article.querySelector('[data-slot="when-to-use"]')!;
+  expect(when, 'falta «Cuándo usarlo»').not.toBeNull();
+  const after = (a: Element, b: Element) =>
+    !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(after(article.querySelector('[data-slot="lead"]')!, when)).toBe(true);
+  expect(after(when, article.querySelector('#usage')!)).toBe(true);
+  expect(when.querySelectorAll('li').length).toBe(page.whenToUse.length + page.whenNotToUse.length);
+  expect(
+    Array.from(when.querySelectorAll('[data-kind="not"] a')).map((a) =>
+      a.getAttribute('href')?.split('/').pop(),
+    ),
+  ).toEqual(expect.arrayContaining(page.whenNotToUse.flatMap((item) => [...item.use])));
+
   const h2 = Array.from(article.querySelectorAll('h2[id]')).map((h) => h.id);
   expect(h2).toEqual([
     'usage',

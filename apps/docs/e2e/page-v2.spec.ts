@@ -10,7 +10,40 @@ const PAGES = [
   '/docs/blocks/login-01',
   '/docs/installation',
   '/docs/introduction',
+  '/docs/components',
+  '/docs/blocks',
 ];
+
+for (const theme of ['Mimi', 'Simple']) {
+  test(`listas de componentes y de Blocks: las miniaturas con los colores del tema, y se abre la página (${theme})`, async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      (value) => localStorage.setItem('mimi-docs-preset', value),
+      theme.toLowerCase(),
+    );
+    for (const [path, name, target] of [
+      ['/docs/components', 'Button', /\/docs\/components\/button$/],
+      ['/docs/blocks', 'Inicio de sesión', /\/docs\/blocks\/login-01$/],
+    ] as const) {
+      await openDoc(page, path);
+      // Una variable sin valor deja la figura en negro (pasó en «Simple» con `--mimi-primary-solid`).
+      const black = await page
+        .locator('[data-slot="catalog"] svg :is(rect, text)')
+        .evaluateAll(
+          (els) => els.filter((e) => getComputedStyle(e).fill === 'rgb(0, 0, 0)').length,
+        );
+      expect(black, path).toBe(0);
+      const card = page
+        .locator('[data-slot="catalog"] a')
+        .filter({ has: page.getByText(name, { exact: true }) })
+        .first();
+      await card.click();
+      await expect(page).toHaveURL(target);
+      await expect(page.locator('h1')).toContainText(name);
+    }
+  });
+}
 
 test('las flechas navegan dentro del sitio y se actualizan con la página', async ({ page }) => {
   await openDoc(page, '/docs/introduction');
@@ -23,6 +56,177 @@ test('las flechas navegan dentro del sitio y se actualizan con la página', asyn
   // El pie repite las dos, con su nombre visible.
   const pager = page.getByRole('navigation', { name: 'Páginas anterior y siguiente' });
   await expect(pager.getByRole('link')).toHaveCount(2);
+});
+
+test('guía: el comando con Copiar redondo y centrado, y «Más detalles» abierto en violeta', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/installation');
+  const block = page.locator('app-code-block').first();
+  const button = block.getByRole('button', { name: 'Copiar código' });
+  const [b, c] = [(await block.boundingBox())!, (await button.boundingBox())!];
+  expect(b.height).toBeLessThanOrEqual(52);
+  expect(Math.abs(b.y + b.height / 2 - (c.y + c.height / 2))).toBeLessThanOrEqual(1);
+  const radius = await button.evaluate((el) => parseFloat(getComputedStyle(el).borderRadius));
+  expect(radius).toBeGreaterThanOrEqual(c.height / 2);
+
+  const summary = page.locator('[data-slot="details-group"] summary').first();
+  const color = () => summary.evaluate((el) => getComputedStyle(el).color);
+  const closed = await color();
+  await summary.click();
+  await page.mouse.move(0, 0);
+  await expect.poll(color).not.toBe(closed);
+
+  // Una opción de la CLI no se parte en dos líneas, tampoco en el teléfono.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const option = page.getByRole('rowheader', { name: '--overwrite' }).first().locator('code');
+  expect(await option.evaluate((el) => el.getClientRects().length)).toBe(1);
+});
+
+test('menú lateral: una píldora sigue al puntero y al teclado y vuelve a la página actual', async ({
+  page,
+}, info) => {
+  test.skip(/android|iphone/i.test(info.project.name), 'el menú lateral es de pantallas anchas');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/installation');
+  const nav = page.locator('aside app-docs-sidebar nav');
+  const link = (name: string) => nav.getByRole('link', { name, exact: true });
+  const pill = nav.locator('> [data-slot="nav-pill"]');
+  const over = (name: string) =>
+    expect
+      .poll(async () => {
+        const [p, r] = [await pill.boundingBox(), await link(name).boundingBox()];
+        return Math.round(Math.abs(p!.y - r!.y) + Math.abs(p!.height - r!.height));
+      })
+      .toBe(0);
+  await over('Instalación');
+  await expect(pill).toHaveAttribute('data-current');
+  await link('Tema').hover();
+  await over('Tema');
+  await expect(pill).not.toHaveAttribute('data-current');
+  // Solo pinta la píldora.
+  for (const name of ['Tema', 'Instalación'])
+    await expect(link(name)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await page.mouse.move(700, 500);
+  await over('Instalación');
+  await link('Instalación').focus();
+  await page.keyboard.press('Shift+Tab');
+  await over('Introducción');
+  // Al cambiar de página, la píldora va a la nueva.
+  await page.keyboard.press('Enter');
+  await expect(link('Introducción')).toHaveAttribute('aria-current', 'page');
+  await expect(pill).toHaveAttribute('data-current');
+  // Con el movimiento reducido no hay píldora: el enlace actual pinta su fondo.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.mouse.move(700, 400);
+  await link('Tema').hover();
+  await expect(pill).toHaveCount(0);
+  await expect(link('Introducción')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+});
+
+test('menú lateral: el enlace con el foco del teclado se lee (4,5:1) y su anillo se ve (3:1)', async ({
+  page,
+}, info) => {
+  test.skip(/android|iphone/i.test(info.project.name), 'el menú lateral es de pantallas anchas');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/installation');
+  const nav = page.locator('aside app-docs-sidebar nav');
+  await nav.getByRole('link', { name: 'Instalación', exact: true }).focus();
+  for (const [key, name] of [
+    ['Tab', 'Tema'],
+    ['Shift+Tab', 'Instalación'],
+  ]) {
+    await page.keyboard.press(key);
+    const link = nav.getByRole('link', { name, exact: true });
+    await expect(link).toBeFocused();
+    // Cuando la píldora llega, y con el fondo de la página debajo.
+    await page.waitForTimeout(600);
+    const { text, ring } = await link.evaluate((el) => {
+      const context = document.createElement('canvas').getContext('2d')!;
+      const paint = (...colors: string[]) => {
+        context.clearRect(0, 0, 1, 1);
+        for (const color of colors) {
+          context.fillStyle = color;
+          context.fillRect(0, 0, 1, 1);
+        }
+        const [r, g, b] = Array.from(context.getImageData(0, 0, 1, 1).data, (v) => {
+          const c = v / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const pill = el.closest('nav')!.querySelector('[data-slot="nav-pill"]')!;
+      const under = [
+        getComputedStyle(document.body).backgroundColor,
+        getComputedStyle(pill).backgroundColor,
+      ];
+      const back = paint(...under);
+      const ratio = (color: string) => {
+        const front = paint(...under, color);
+        return (Math.max(front, back) + 0.05) / (Math.min(front, back) + 0.05);
+      };
+      const style = getComputedStyle(el);
+      return { text: ratio(style.color), ring: ratio(style.outlineColor) };
+    });
+    expect(text, name).toBeGreaterThanOrEqual(4.5);
+    expect(ring, name).toBeGreaterThanOrEqual(3);
+  }
+});
+
+test('retroceder con Mayús+Tab no deja el foco detrás de la cabecera', async ({ page }) => {
+  await openDoc(page, '/docs/components/button');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.locator('main a').last().focus();
+  const hidden: string[] = [];
+  for (let i = 0; i < 70; i++) {
+    await page.keyboard.press('Shift+Tab');
+    const covered = await page.evaluate(async () => {
+      const el = document.activeElement as HTMLElement;
+      const header = document.querySelector('app-site-header header')!;
+      if (el === document.body || header.contains(el) || !el.closest('main')) return null;
+      const behind = () => {
+        const box = el.getBoundingClientRect();
+        return box.height > 0 && box.bottom <= header.getBoundingClientRect().bottom;
+      };
+      // El desplazamiento puede llegar unos cuadros después del foco (WebKit): se espera medio
+      // segundo, y si sigue detrás es que se queda ahí.
+      const limit = performance.now() + 500;
+      while (behind() && performance.now() < limit)
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      return behind() ? (el.textContent ?? '').trim() || el.outerHTML.slice(0, 80) : null;
+    });
+    if (covered) hidden.push(covered);
+  }
+  expect(hidden).toEqual([]);
+});
+
+test('Button: la matriz de variantes se desplaza en un teléfono estrecho', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await openDoc(page, '/docs/components/button');
+  const matrix = page.locator('app-button-matrix-example');
+  await page.getByText('Ver la matriz variante × tono').first().click();
+  await expect(matrix).toBeVisible();
+  const { host, box, scrolls } = await matrix.evaluate((el) => {
+    const area = el.querySelector('.overflow-x-auto')!;
+    return {
+      host: el.getBoundingClientRect().right,
+      box: el.closest('[data-slot="example-preview"]')!.getBoundingClientRect().right,
+      scrolls: area.scrollWidth > area.clientWidth,
+    };
+  });
+  expect(host).toBeLessThanOrEqual(box);
+  expect(scrolls).toBe(true);
+});
+
+test('Block: la vista «Móvil» cabe en un teléfono estrecho', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await openDoc(page, '/docs/blocks/login-01');
+  await page.getByRole('radio', { name: /375/ }).click();
+  const frame = (await page.locator('app-block-frame iframe').boundingBox())!;
+  const card = (await page.locator('app-block-frame').boundingBox())!;
+  expect(frame.x + frame.width).toBeLessThanOrEqual(card.x + card.width);
 });
 
 test('código plegado: el desvanecido del diseño y «Ver código» no tapa líneas legibles', async ({

@@ -2,62 +2,78 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { MimiAvatarImports } from '@/components/ui/avatar';
 import { MimiBadge, type MimiBadgeTone } from '@/components/ui/badge';
 import { MimiButton } from '@/components/ui/button';
-import { MimiCard } from '@/components/ui/card';
-import { MimiCheckbox } from '@/components/ui/checkbox';
+import {
+  MimiDataTableImports,
+  type MimiTableColumn,
+  type MimiTableFilters,
+} from '@/components/ui/data-table';
 import { MimiInput } from '@/components/ui/input';
-import { MimiPagination } from '@/components/ui/pagination';
-import { MimiTableImports } from '@/components/ui/table';
 import { injectMimiToast } from '@/components/ui/toast';
 import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
 import { HomeIcon } from '../home-icon';
 import { plain } from './demo-panel';
 import { type MemberState, injectDemoText } from './demo-text';
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 8;
 const TONES: Readonly<Record<MemberState, MimiBadgeTone>> = {
   active: 'success',
   away: 'warning',
   invited: 'secondary',
 };
 
-/** Vista «Equipo» de la app de ejemplo: una tabla con búsqueda, filtro, selección y páginas. */
+interface Person {
+  readonly name: string;
+  readonly email: string;
+  readonly initials: string;
+  readonly role: string;
+  readonly state: MemberState;
+  readonly label: string;
+  readonly last: string;
+}
+
+/** Vista «Equipo» de la app de ejemplo: Data Table con búsqueda, filtro, selección y páginas. */
 @Component({
   selector: 'app-demo-team',
   imports: [
     MimiAvatarImports,
     MimiBadge,
     MimiButton,
-    MimiCard,
-    MimiCheckbox,
+    MimiDataTableImports,
     MimiInput,
-    MimiPagination,
-    MimiTableImports,
     MimiToggleGroupImports,
     HomeIcon,
   ],
   templateUrl: './demo-team.html',
-  host: { class: 'block' },
+  host: { class: 'flex flex-col' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DemoTeam {
   private readonly text = injectDemoText();
   protected readonly t = this.text.team;
   protected readonly toast = injectMimiToast();
-  protected readonly tones = TONES;
   protected readonly pageSize = PAGE_SIZE;
 
-  private readonly people = this.t.people.map(([name, user, role, state, label, last]) => ({
-    name,
-    role,
-    state,
-    label,
-    last,
-    email: `${user}@${this.text.settings.domain}`,
-    initials: name
-      .split(' ')
-      .map((word) => word[0])
-      .join(''),
-  }));
+  protected readonly people: readonly Person[] = this.t.people.map(
+    ([name, user, role, state, label, last]) => ({
+      name,
+      role,
+      state,
+      label,
+      last,
+      email: `${user}@${this.text.settings.domain}`,
+      initials: name
+        .split(' ')
+        .map((word) => word[0])
+        .join(''),
+    }),
+  );
+  protected readonly columns: readonly MimiTableColumn<Person>[] = [
+    { id: 'name', header: this.t.person },
+    { id: 'role', header: this.t.role, searchable: false },
+    { id: 'label', header: this.t.state, searchable: false },
+    { id: 'last', header: this.t.last, searchable: false },
+  ];
+  protected readonly email = (person: Person) => person.email;
 
   /** Los roles con cuántas personas tiene cada uno; `''`, todos. */
   protected readonly roles = [
@@ -70,55 +86,34 @@ export class DemoTeam {
   ];
 
   protected readonly query = signal('');
-  protected readonly role = signal<string | null>('');
+  protected readonly filters = signal<MimiTableFilters>({});
+  protected readonly role = computed(() => (this.filters()['role']?.[0] as string) ?? '');
   protected readonly page = signal(1);
-  protected readonly selected = signal<ReadonlySet<string>>(
-    new Set(this.people.slice(0, 2).map((person) => person.email)),
-  );
+  protected readonly selected = signal<unknown[]>(this.people.slice(0, 2).map(this.email));
 
-  protected readonly found = computed(() =>
-    this.people.filter(
-      (person) =>
-        (!this.role() || person.role === this.role()) &&
-        plain(person.name).includes(plain(this.query().trim())),
-    ),
-  );
-  protected readonly rows = computed(() =>
-    this.found().slice((this.page() - 1) * PAGE_SIZE, this.page() * PAGE_SIZE),
-  );
-  private readonly selectedRows = computed(
-    () => this.rows().filter((person) => this.selected().has(person.email)).length,
-  );
-  protected readonly allSelected = computed(
-    () => this.rows().length > 0 && this.selectedRows() === this.rows().length,
-  );
-  protected readonly someSelected = computed(() => this.selectedRows() > 0 && !this.allSelected());
+  /** Lo que se anuncia al buscar o filtrar: cuántas personas quedan. */
+  protected readonly news = signal('');
 
   protected search(query: string): void {
     this.query.set(query);
-    this.page.set(1);
+    this.changed();
   }
 
   protected filter(role: string | null): void {
-    this.role.set(role);
+    this.filters.set(role ? { role: [role] } : {});
+    this.changed();
+  }
+
+  private changed(): void {
     this.page.set(1);
+    const [role, query] = [this.role(), plain(this.query().trim())];
+    const n = this.people.filter(
+      (person) => (!role || person.role === role) && plain(person.name).includes(query),
+    ).length;
+    this.news.set(`${n} ${this.t.found[n === 1 ? 0 : 1]}`);
   }
 
-  protected toggle(emails: readonly string[], on: boolean): void {
-    this.selected.update((current) => {
-      const next = new Set(current);
-      for (const email of emails) {
-        if (on) next.add(email);
-        else next.delete(email);
-      }
-      return next;
-    });
-  }
-
-  protected toggleAll(on: boolean): void {
-    this.toggle(
-      this.rows().map((person) => person.email),
-      on,
-    );
+  protected tone(person: Person): MimiBadgeTone {
+    return TONES[person.state];
   }
 }

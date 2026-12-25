@@ -11,7 +11,7 @@ interface InstallTab {
 
 /**
  * Comandos para agregar un componente (spec, sección 5): `ng g mimi` (tras init, por
- * schematicCollections) y la forma larga, en `<mimi-tabs>` subrayadas.
+ * schematicCollections) y la forma larga, en `<mimi-tabs>`.
  */
 @Component({
   selector: 'app-install-command',

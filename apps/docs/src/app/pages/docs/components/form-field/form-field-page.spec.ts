@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { examples, PAGE_EXAMPLES_TIMEOUT, settle } from '../../../../code/code-preview.testing';
 import { HighlighterService } from '../../../../code/highlighter.service';
 import { MIMI_ERROR_MESSAGES_ES, provideMimiErrorMessages } from '@/components/ui/form-field';
@@ -10,6 +11,7 @@ describe('FormFieldPage', () => {
     async () => {
       TestBed.configureTestingModule({
         providers: [
+          provideRouter([]),
           {
             provide: HighlighterService,
             useValue: { highlight: () => new Promise(() => undefined) },
@@ -51,6 +53,7 @@ describe('FormFieldPage', () => {
   it('los niveles 3 y 4 muestran su mensaje: provider propio y predeterminados', async () => {
     TestBed.configureTestingModule({
       providers: [
+        provideRouter([]),
         provideMimiErrorMessages(MIMI_ERROR_MESSAGES_ES),
         {
           provide: HighlighterService,

@@ -31,8 +31,8 @@ export const COPIED_DURATION = 2000;
       [size]="withLabel() ? 'sm' : 'icon'"
       [class]="
         withLabel()
-          ? 'h-[30px] rounded-lg bg-transparent px-2.5 font-medium shadow-none [&_svg]:size-3.5'
-          : 'size-8 rounded-[8px] text-muted-foreground'
+          ? 'mimi-shape h-[30px] rounded-[var(--mimi-field-radius,var(--mimi-radius))] bg-[color:var(--mimi-soft-bg,transparent)] px-2.5 font-medium shadow-none [&_svg]:size-3.5'
+          : 'mimi-shape size-8 rounded-[var(--mimi-field-radius,8px)] bg-[color:var(--mimi-soft-bg,transparent)] text-muted-foreground'
       "
       [attr.aria-label]="withLabel() ? null : label()"
       [attr.aria-describedby]="describedBy()"

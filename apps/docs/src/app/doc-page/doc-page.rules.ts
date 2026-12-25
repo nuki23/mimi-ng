@@ -73,6 +73,8 @@ export function liveExamples(page: DocPage): DocExample[] {
 function prose(page: DocPage): string[] {
   return [
     page.lead,
+    ...page.whenToUse,
+    ...page.whenNotToUse.map((item) => item.when),
     page.demo.sentence,
     page.usage.note ?? '',
     ...liveExamples(page).map((e) => e.sentence),

@@ -188,6 +188,7 @@ describe('DOCS_NAV', () => {
   it('menú nuevo (diseño del 08/12/2026): Empezar, Guías, Para IA, categorías y Blocks', () => {
     expect(DOCS_NAV.map((s) => s.title)).toEqual([
       'Empezar',
+      'Explorar',
       'Guías',
       'Para IA',
       'Formularios',
@@ -241,8 +242,29 @@ describe('DOCS_NAV', () => {
 
   it('docsNavFor: los Blocks en sus páginas; la documentación en el resto', () => {
     const kinds = (url: string) => [...new Set(docsNavFor(url).map((s) => s.kind))];
-    expect(kinds('/docs/blocks/login-01#x')).toEqual(['blocks']);
-    expect(kinds('/docs/components/button')).toEqual(['start', 'guides', 'ai', 'components']);
+    expect(kinds('/docs/blocks/login-01#x')).toEqual(['index', 'blocks']);
+    expect(kinds('/docs/components/button')).toEqual([
+      'start',
+      'index',
+      'guides',
+      'ai',
+      'components',
+    ]);
+  });
+
+  it('la lista de cada sección, solo en su menú', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(DocsSidebar);
+    const el = fixture.nativeElement as HTMLElement;
+    for (const [url, other, name] of [
+      ['/docs/components', '/docs/blocks', 'Todos los componentes'],
+      ['/docs/blocks', '/docs/components', 'Todos los Blocks'],
+    ]) {
+      fixture.componentRef.setInput('sections', docsNavFor(url));
+      await fixture.whenStable();
+      expect(el.querySelector(`a[href="${url}"]`)?.textContent?.trim()).toBe(name);
+      expect(el.querySelector(`a[href="${other}"]`)).toBeNull();
+    }
   });
 
   it('docsNavNeighbors: en el orden del menú de la página, sin las que no existen', () => {
@@ -253,11 +275,14 @@ describe('DOCS_NAV', () => {
     // Instalación → Tema: se salta CLI, Versiones y Buenas prácticas («Pronto»).
     expect(at('/docs/ai')).toEqual(['Migrar desde PrimeNG / NG-ZORRO', 'mimi.json']);
     expect(at('/docs/ai/manifest')).toEqual(['Para IA', 'Input']);
+    expect(at('/docs/theme')).toEqual(['Instalación', 'Componentes']);
+    expect(at('/docs/components')).toEqual(['Tema', 'Fundamentos']);
+    expect(at('/docs/blocks')).toEqual(['Inicio', 'Inicio de sesión']);
     expect(at('/docs/introduction')).toEqual(['Inicio', 'Instalación']);
     expect(at('/docs/installation')).toEqual(['Introducción', 'Tema']);
     expect(at('/docs/components/button')).toEqual(['FormField', 'Button Group']);
     expect(at('/docs/components/button-group')).toEqual(['Button', 'Toolbar']);
-    expect(at('/docs/blocks/login-01')).toEqual(['Inicio', 'Inicio dividido']);
+    expect(at('/docs/blocks/login-01')).toEqual(['Blocks', 'Inicio dividido']);
     expect(at('/docs/blocks/pricing-01')).toEqual(['Kanban', null]);
     expect(at('/dev/tokens')).toEqual([null, null]);
   });
