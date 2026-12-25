@@ -2854,17 +2854,19 @@ R.23 (0.7.0), sin diseño de Claude Design (el código manda): la capa con los t
 
 Diseño: `F4 Command Tree Sortable`, §1. **En ui-core desde la G3.3** (07/11/2026), con esta tabla tal cual (`MimiCommandTokens` lleva los ocho del preset). `--mimi-command-width` y `--mimi-command-top` solo se usan en `mimi-command-dialog`; `--mimi-command-list-height` es el alto máximo (la lista se acorta al filtrar).
 
-| Variable                         | Qué controla                          | Hereda de          | Valor por defecto | Preset |
-| -------------------------------- | ------------------------------------- | ------------------ | ----------------- | ------ |
-| `--mimi-command-width`           | Ancho del panel                       | —                  | `560px`           | Sí     |
-| `--mimi-command-top`             | Distancia del panel al borde superior | —                  | `36px`            | Sí     |
-| `--mimi-command-input-height`    | Alto de la fila del buscador          | —                  | `52px`            | Sí     |
-| `--mimi-command-input-font-size` | Tamaño del texto del buscador         | —                  | `15px`            | Sí     |
-| `--mimi-command-list-height`     | Alto máximo de la lista               | —                  | `332px`           | Sí     |
-| `--mimi-command-item-height`     | Alto de cada comando                  | —                  | `40px`            | Sí     |
-| `--mimi-command-item-radius`     | Radio del comando                     | `--mimi-radius-sm` | —                 | Sí     |
-| `--mimi-command-icon-size`       | Caja del ícono del comando            | —                  | `26px`            | Sí     |
-| `--mimi-command-active`          | Fondo del comando activo              | `--mimi-accent`    | —                 | No     |
+**En el estilo «Mimi» (0.11.1, 25/12/2026; diseño «Los 8»).** El panel es de vidrio (`--mimi-panel-glass`, al 92 %: con el 78 % del diseño, los títulos de los grupos no llegaban a 4,5:1 sobre la página oscurecida), con 8 px de relleno (`--mimi-panel-p`) y el radio de su buscador + 9 (26 / 31 / 34 px). El buscador es un campo de su tamaño (34 / 44 / 50 px), con borde, foco y luz. Las filas, 34 / 40 / 46 px (44 como mínimo con el dedo), en píldora. El resaltado es **una sola píldora gris** que se desliza (`MimiListPill` con `active`, que sigue al comando activo: el del puntero, el de las flechas o el primero al filtrar) y con el teclado lleva además el anillo de 3:1. Los íconos, sin caja y del color de su `tone`; con `tone: 'danger'`, también el texto en rojo. Nada en violeta: son acciones. Todo sale de variables que «Simple» apaga (`--mimi-panel-*`, `--mimi-section-*` y `--mimi-command-icon-bg`, `-active`, `-box`, `-svg`, `-danger` y `-current`): con él queda como lo describe el resto de esta sección.
+
+| Variable                         | Qué controla                          | Hereda de             | Valor por defecto | Preset |
+| -------------------------------- | ------------------------------------- | --------------------- | ----------------- | ------ |
+| `--mimi-command-width`           | Ancho del panel                       | —                     | `560px`           | Sí     |
+| `--mimi-command-top`             | Distancia del panel al borde superior | —                     | `36px`            | Sí     |
+| `--mimi-command-input-height`    | Alto del buscador                     | —                     | 34 / 44 / 50 px   | Sí     |
+| `--mimi-command-input-font-size` | Tamaño del texto del buscador         | —                     | `14.5px`          | Sí     |
+| `--mimi-command-list-height`     | Alto máximo de la lista               | —                     | `332px`           | Sí     |
+| `--mimi-command-item-height`     | Alto de cada comando                  | —                     | `40px`            | Sí     |
+| `--mimi-command-item-radius`     | Radio del comando                     | `--mimi-radius-sm`    | —                 | Sí     |
+| `--mimi-command-icon-size`       | Caja del ícono del comando            | —                     | `18px`            | Sí     |
+| `--mimi-command-active`          | Fondo del comando activo              | `--mimi-highlight-bg` | —                 | No     |
 
 Panel: `--mimi-popover`, borde, radio `--mimi-radius-card` y sombra `--mimi-shadow-popover`, sobre el velo `--mimi-overlay` con `--mimi-overlay-blur` (los del Dialog). Buscador: ícono `search` de 18px, relleno `0 14px 0 16px`, separación 10px, borde inferior y la tecla `esc` a la derecha. Lista: relleno de 6px; grupos con su título (11px, 600, mayúsculas, `letter-spacing: .05em`, relleno `8px 10px 4px`, `muted-foreground`). Comando: relleno `0 10px`, separación 10px, texto de 14px; la coincidencia con la búsqueda subrayada y en 700; caja del ícono con radio de 7px (fijo en el diseño: D6), que sin activar va en `muted`/`muted-foreground` (o `<tono>-soft`/`<tono>-soft-foreground`) y activada en `primary`/`primary-foreground` (o el tono sólido); atajos en `kbd` de 20px, radio 5px, `--mimi-font-mono` de 11px. Pie de 40px (12px, `muted-foreground`) con «↑↓ Navegar», «↵ Abrir» y el número de resultados. Sin resultados: círculo de 44px con `search-x` de 20px, título de 15px/700 y texto de 13px. Disparador del diseño (fuera del panel): 220 × 34px con la caja de Input y `⌘K`.
 

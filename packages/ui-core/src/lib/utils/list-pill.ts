@@ -35,8 +35,11 @@ const ITEM = '[role="option"], [role^="menuitem"], [role="gridcell"]';
 /** Lo elegido: en una lista, `aria-selected`; en un grupo de radios de un menú, `aria-checked`. */
 const SELECTED = '[aria-selected="true"], [role="menuitemradio"][aria-checked="true"]';
 
-/** `return`: al salir vuelve a lo elegido. `fade`: se desvanece (acciones). */
-export type MimiListPillMode = 'return' | 'fade';
+/**
+ * `return`: al salir vuelve a lo elegido. `fade`: se desvanece (acciones). `active`: se queda en el
+ * activo, el que ejecuta Enter (Command).
+ */
+export type MimiListPillMode = 'return' | 'fade' | 'active';
 
 /**
  * La píldora de una lista: sigue al puntero y al teclado y, al salir, vuelve a lo elegido
@@ -136,6 +139,7 @@ export class MimiListPill {
   /** Dónde va la píldora, o `null` si no se ve. */
   private target(): Element | null {
     const nav = this.element.closest<HTMLElement>('[data-nav]')?.dataset['nav'];
+    if (this.mode() === 'active') return this.find('[data-active="true"]');
     if (this.hovered?.isConnected && nav !== 'keyboard') return this.hovered;
     if (nav === 'keyboard') {
       const active = this.find('[data-active="true"]');

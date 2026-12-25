@@ -51,6 +51,17 @@ describe('la luz y la píldora, en una sola pieza', () => {
     expect(found).toEqual([]);
   });
 
+  /** «Los 8» (0.11.1): cada uno, con las piezas compartidas que pide su diseño. */
+  const SHARED: Readonly<Record<string, readonly string[]>> = {
+    command: ['utils/light', 'utils/list-pill'],
+  };
+  for (const [name, pieces] of Object.entries(SHARED)) {
+    it(`${name} usa ${pieces.join(' y ')}`, () => {
+      const code = effectsFs.readFileSync(`${EFFECTS_LIB}/components/${name}/${name}.ts`, 'utf8');
+      for (const piece of pieces) expect(code).toContain(`from '@/components/ui/${piece}'`);
+    });
+  }
+
   it('detecta una copia', () => {
     expect(copiesIn("el.style.setProperty('--mx', x)")).toHaveLength(1);
     expect(copiesIn('bg-[radial-gradient(120px_circle at var(--x),red)]')).toHaveLength(1);

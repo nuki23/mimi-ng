@@ -403,7 +403,7 @@ export const TOKEN_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
   '--mimi-loading-spinner': 'Ring color.',
   '--mimi-command-width': 'Panel width in the dialog.',
   '--mimi-command-top': 'Distance from the panel to the top edge in the dialog.',
-  '--mimi-command-input-height': 'Height of the search row.',
+  '--mimi-command-input-height': 'Search field height.',
   '--mimi-command-input-font-size': 'Search text size.',
   '--mimi-command-list-height': 'Maximum list height.',
   '--mimi-command-item-height': 'Height of each command.',

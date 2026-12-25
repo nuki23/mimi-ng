@@ -212,13 +212,21 @@ describe('MimiCommand', { timeout: 20_000 }, () => {
     const first = options()[0];
     const box = first.querySelector<HTMLElement>('[data-slot="icon"]')!;
     expect(box.querySelector('[data-test="icon"]')!.getAttribute('data-id')).toBe('new');
-    expect(box.className).toContain('bg-info-soft');
-    expect(box.className).toContain('group-data-[active=true]/command-item:bg-info');
-    expect(box.className).toContain('size-[var(--mimi-command-icon-size,26px)]');
+    expect(box.className).toContain('bg-[color:var(--mimi-command-icon-bg,var(--mimi-info-soft))]');
+    expect(box.className).toContain(
+      'group-data-[active=true]/command-item:bg-[color:var(--mimi-command-icon-bg,var(--mimi-info))]',
+    );
+    expect(box.className).toContain(
+      'size-[var(--mimi-command-icon-size,var(--mimi-command-icon-box,26px))]',
+    );
     const plain = options()[2].querySelector<HTMLElement>('[data-slot="icon"]')!;
-    expect(plain.className).toContain('bg-muted');
+    expect(plain.className).toContain('bg-[color:var(--mimi-command-icon-bg,var(--mimi-muted))]');
     const danger = options()[4].querySelector<HTMLElement>('[data-slot="icon"]')!;
-    expect(danger.className).toContain('bg-destructive-soft');
+    expect(danger.className).toContain('var(--mimi-destructive-soft)');
+    // El texto de un comando peligroso, en rojo; el de los demás, no.
+    const label = (i: number) => options()[i].querySelector('mimi-highlight')!.className;
+    expect(label(4)).toContain('text-[color:var(--mimi-command-danger,inherit)]');
+    expect(label(0)).not.toContain('--mimi-command-danger');
     const keys = Array.from(first.querySelectorAll('[data-slot="shortcut"] kbd')).map(
       (k) => k.textContent,
     );
@@ -233,7 +241,7 @@ describe('MimiCommand', { timeout: 20_000 }, () => {
 
   it('class del usuario con cn(); tokens de la tabla', async () => {
     const { inline, options, host, fixture } = await setup();
-    const radius = 'rounded-[var(--mimi-list-panel-radius,var(--mimi-radius-card))]';
+    const radius = 'rounded-[var(--mimi-panel-radius,var(--mimi-radius-card))]';
     expect(inline.className).toContain(radius);
     expect(inline.querySelector('[data-slot="search"]')!.className).toContain(
       'h-[var(--mimi-command-input-h,var(--mimi-command-input-height,52px))]',
@@ -252,13 +260,13 @@ describe('MimiCommand', { timeout: 20_000 }, () => {
       'rounded-[var(--mimi-command-item-radius,var(--mimi-list-radius,var(--mimi-radius-sm)))]',
     );
     expect(option.className).toContain(
-      'data-[active=true]:bg-[color:var(--mimi-command-active,var(--mimi-accent))]',
+      '[--mimi-pill-bg:var(--mimi-command-active,var(--mimi-highlight-bg,var(--mimi-accent)))]',
     );
     host.extra.set('rounded-none shadow-none');
     await settle(fixture);
     expect(inline.className).toContain('rounded-none');
     expect(inline.className).not.toContain(radius);
-    expect(inline.className).not.toContain('shadow-[shadow:var(--mimi-shadow-popover)]');
+    expect(inline.className).not.toContain('--mimi-float-shadow');
   });
 
   it('textos en español con provideMimiCommandText', async () => {

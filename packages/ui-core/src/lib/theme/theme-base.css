@@ -485,6 +485,29 @@
   --mimi-box-open-shadow: 0 0 0 3px var(--mimi-range-bg);
   --mimi-box-footer-glass: var(--mimi-glass);
   --mimi-box-footer-shadow: var(--mimi-float-shadow);
+  /* Paneles con un campo dentro (Command, 0.11.1): el vidrio, el relleno, el hueco entre partes y el
+     campo. Al 92 % y no al 78 del diseño: los títulos de los grupos no llegaban a 4,5:1 sobre una
+     página oscurecida. */
+  --mimi-panel-glass: color-mix(in srgb, var(--mimi-popover) 92%, transparent);
+  --mimi-panel-filter: blur(20px) saturate(1.8);
+  --mimi-panel-p: 8px;
+  --mimi-panel-list-p: 0px;
+  --mimi-panel-gap: 6px;
+  --mimi-panel-field-width: 1px;
+  --mimi-panel-field: var(--mimi-input);
+  --mimi-panel-field-focus: var(--mimi-input-border-focus, var(--mimi-ring));
+  --mimi-panel-field-ring: 0 0 0 var(--mimi-focus-ring-width, 3px) var(--mimi-ring-soft);
+  /* Command: los íconos, sin caja y del color del texto; ninguno en violeta (son acciones). */
+  --mimi-command-icon-box: 18px;
+  --mimi-command-icon-svg: 18px;
+  --mimi-command-icon-bg: transparent;
+  --mimi-command-icon-active: currentcolor;
+  --mimi-command-current: currentcolor;
+  --mimi-command-danger: var(--mimi-destructive-soft-foreground);
+  /* El título de un grupo de filas (Command, Sidebar). */
+  --mimi-section-text: 0.75rem;
+  --mimi-section-case: none;
+  --mimi-section-tracking: normal;
   /* Marcas de avance (Stepper, Timeline): lo elegido, opaco, porque la línea pasa por debajo. */
   --mimi-mark-bg: color-mix(in srgb, var(--mimi-primary) 10%, var(--mimi-background));
   /* Tooltip: una tarjeta pequeña con borde. */
@@ -580,9 +603,13 @@
   --mimi-group-p: calc(var(--mimi-group-inset) / 2 - var(--mimi-rim-width));
   /* La luz de un sólido, por dentro: en `sm`, más estrecha, o tocaría el texto. */
   --mimi-glow-band: 8px;
-  --mimi-command-input-h: var(--mimi-command-input-height, 52px);
-  --mimi-command-item-h: var(--mimi-command-item-height, 40px);
-  --mimi-command-text: var(--mimi-command-input-font-size, 0.9375rem);
+  /* Command: el buscador es un campo de su tamaño y las filas, las de una lista (`-list-row`). El
+     relleno del buscador deja su ícono en la vertical de los de las filas. */
+  --mimi-list-row: max(var(--mimi-list-item-height), var(--mimi-list-touch));
+  --mimi-command-input-h: var(--mimi-command-input-height, var(--mimi-group-h, 52px));
+  --mimi-command-item-h: var(--mimi-command-item-height, var(--mimi-list-row, 40px));
+  --mimi-command-text: var(--mimi-command-input-font-size, var(--mimi-control-text, 0.9375rem));
+  --mimi-panel-field-px: calc(var(--mimi-list-px) - var(--mimi-panel-field-width));
   --mimi-tree-row-h: var(--mimi-tree-row-height, 32px);
   --mimi-tree-text: var(--mimi-tree-font-size, 0.84375rem);
   --mimi-sortable-item-h: var(--mimi-sortable-item-height, 56px);
@@ -682,9 +709,10 @@
   --mimi-group-line-h: calc(var(--mimi-size-height) - var(--mimi-rim-width));
   --mimi-group-h: calc(var(--mimi-group-piece-h) + var(--mimi-group-inset));
   --mimi-glow-band: 6px;
-  --mimi-command-input-h: 44px;
-  --mimi-command-item-h: 34px;
-  --mimi-command-text: 0.875rem;
+  --mimi-list-row: max(var(--mimi-list-item-height-sm), var(--mimi-list-touch));
+  --mimi-command-input-h: var(--mimi-group-h, 44px);
+  --mimi-command-item-h: var(--mimi-list-row, 34px);
+  --mimi-command-text: var(--mimi-control-text-sm, 0.875rem);
   --mimi-tree-row-h: 28px;
   --mimi-tree-text: 0.78125rem;
   --mimi-sortable-item-h: 44px;
@@ -779,9 +807,10 @@
   --mimi-group-line-h: calc(var(--mimi-size-height) - var(--mimi-rim-width));
   --mimi-group-h: calc(var(--mimi-group-piece-h) + var(--mimi-group-inset));
   --mimi-glow-band: 8px;
-  --mimi-command-input-h: 60px;
-  --mimi-command-item-h: 46px;
-  --mimi-command-text: 1rem;
+  --mimi-list-row: max(var(--mimi-list-item-height-lg), var(--mimi-list-touch));
+  --mimi-command-input-h: var(--mimi-group-h, 60px);
+  --mimi-command-item-h: var(--mimi-list-row, 46px);
+  --mimi-command-text: var(--mimi-control-text-lg, 1rem);
   --mimi-tree-row-h: 36px;
   --mimi-tree-text: 0.90625rem;
   --mimi-sortable-item-h: 68px;
@@ -1201,6 +1230,12 @@
   );
   --mimi-field-piece-radius: max(calc(var(--mimi-field-radius) - 5px), 0px);
   --mimi-group-piece-radius: max(calc(var(--mimi-field-radius) - 5px), 0px);
+  /* Un panel con un campo dentro (0.11.1): el radio del campo más su relleno y su borde. Con los
+     campos rectos, el panel también: 0 × 100. */
+  --mimi-panel-radius: min(
+    calc(var(--mimi-field-radius) + var(--mimi-panel-p) + var(--mimi-rim-width)),
+    calc(var(--mimi-field-radius) * 100)
+  );
 }
 
 /*

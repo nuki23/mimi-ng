@@ -157,7 +157,7 @@ const ES = {
     own: 'Crea el tuyo',
     link: 'Cómo cambiar el tema',
     codeLabel: 'Archivo del tema',
-    code: theme('theme-base.css · tema Mimi', '…y unas 380 variables más'),
+    code: theme('theme-base.css · tema Mimi', '…y unas 420 variables más'),
   },
   a11y: {
     eyebrow: 'Accesibilidad',
@@ -346,7 +346,7 @@ const EN: SectionsText = {
     own: 'Make your own',
     link: 'How to change the theme',
     codeLabel: 'Theme file',
-    code: theme('theme-base.css · Mimi theme', '…and about 380 more variables'),
+    code: theme('theme-base.css · Mimi theme', '…and about 420 more variables'),
   },
   a11y: {
     eyebrow: 'Accessibility',

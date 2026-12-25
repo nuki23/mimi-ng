@@ -49,6 +49,13 @@ const GLOBALS = new Set([
   '--mimi-command-input-h',
   '--mimi-command-item-h',
   '--mimi-command-text',
+  // El aspecto de «Mimi» que «Simple» apaga (0.11.1).
+  '--mimi-command-icon-box',
+  '--mimi-command-icon-svg',
+  '--mimi-command-icon-bg',
+  '--mimi-command-icon-active',
+  '--mimi-command-danger',
+  '--mimi-command-current',
   '--mimi-tree-row-h',
   '--mimi-tree-text',
   '--mimi-sortable-item-h',

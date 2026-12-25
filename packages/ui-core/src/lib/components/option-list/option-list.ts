@@ -355,7 +355,7 @@ const ICON = {
 } as const;
 
 const GROUP_LABEL_CLASSES =
-  'px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] pt-1.5 pb-1 text-[0.6875rem] font-semibold tracking-[.05em] text-muted-foreground uppercase';
+  'px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] pt-1.5 pb-1 text-[length:var(--mimi-list-label-text,0.6875rem)] font-semibold tracking-[var(--mimi-list-label-tracking,.05em)] text-muted-foreground [text-transform:var(--mimi-list-label-case,uppercase)]';
 const CREATE_CLASSES =
   'mt-[3px] border-t-[length:var(--mimi-border-width,1px)] border-border text-primary [--mimi-pill-bg:var(--mimi-primary-subtle)] data-[active=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-primary-subtle))]';
 /**

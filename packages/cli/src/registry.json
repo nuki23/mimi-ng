@@ -485,6 +485,8 @@
         "dialog",
         "option-list",
         "utils/cn",
+        "utils/light",
+        "utils/list-pill",
         "utils/overlay-config",
         "utils/size"
       ]

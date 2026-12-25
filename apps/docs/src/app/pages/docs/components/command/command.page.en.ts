@@ -26,7 +26,7 @@ export const COMMAND_PAGE_EN: Translation<typeof COMMAND_PAGE> = {
         '`id` and `label` are required; `label` is what gets searched and highlighted.',
         '`keywords`: other words that find the command; they are not shown.',
         "`shortcut`: the shortcut on the right (`['⌘', 'N']`). It is only displayed: register it yourself if you want it.",
-        '`tone`: the color of the icon box (`info`, `success`, `warning` or `danger`).',
+        '`tone`: the icon color (`info`, `success`, `warning` or `danger`, which also turns the text red).',
         '`disabled`: visible but it cannot run. `data`: your data, for `(run)`.',
         "`current`: the page or step you are on (`'page'`, `'step'`, `'location'` or `true`): it gets `aria-current` and a mark on the right.",
         'A group is `{ label, items }`; `[items]` takes single commands and groups.',
@@ -100,7 +100,7 @@ export const COMMAND_PAGE_EN: Translation<typeof COMMAND_PAGE> = {
       { description: 'The palette alone (search box, list and footer), to place inside the page.' },
       { description: 'The palette in a dialog, with the ⌘K or Ctrl+K shortcut.' },
       {
-        description: 'Each command’s icon (`let-item`), in its 26px box with the `tone` color.',
+        description: 'Each command’s icon (`let-item`), with the `tone` color.',
       },
       { description: 'What goes below the no-results message (for example, a button).' },
     ],
