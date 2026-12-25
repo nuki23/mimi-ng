@@ -2,13 +2,13 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): desde la 0.9.0 y hasta la 1.0, un cambio incompatible solo entra si es imprescindible, y va marcado como ruptura con cómo actualizar (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
-## 0.10.1 (24/12/2026): botones en píldora y todo del mismo alto
+## 0.11.0 (24/12/2026): botones en píldora y todo del mismo alto
 
-Ningún selector, entrada, salida, atributo `data-*` ni nombre de variable cambia ni se quita. Cambian **valores por defecto** del tema «Mimi» y, si personalizaste algunas variables, qué piezas las siguen: mira «Si usas variables del tema», abajo. Cambia el aspecto del tema «Mimi»; **el tema «Simple» se ve igual que en la 0.10.0.**
+**Trae dos rupturas, solo en variables del tema «Mimi»** (abajo, «Rupturas»): si no lees ni cambias esas variables, no te afectan. Ningún selector, entrada, salida, atributo `data-*` ni nombre de variable cambia ni se quita. Cambia el aspecto del tema «Mimi»; **el tema «Simple» se ve igual que en la 0.10.0.**
 
 ### Cómo actualizar desde la 0.10.0
 
-Instala la 0.10.1 (`npm i -D @mimi-ng/cli@0.10.1`, o con tu gestor) y ejecuta `ng g mimi` con **todos** tus componentes, para que no convivan las dos formas; con `--dry-run` ves antes lo que haría. Cambian el tema, las utilidades y casi todos los campos, grupos y listas.
+Instala la 0.11.0 (`npm i -D @mimi-ng/cli@0.11.0`, o con tu gestor) y ejecuta `ng g mimi` con **todos** tus componentes, para que no convivan las dos formas; con `--dry-run` ves antes lo que haría. Cambian el tema, las utilidades y casi todos los campos, grupos y listas.
 
 **Para volver al redondeo de la 0.10.0 en botones, campos, grupos y opciones de lista,** pon estas dos variables en tu preset, o en `:root` después del tema:
 
@@ -24,14 +24,24 @@ Revisa esto en tu app:
 
 - **Redondeo:** botones, campos y opciones de lista son una píldora: 17, 22 y 25 px de radio en `sm`, `md` y `lg`. Lo de varias líneas (Textarea) usa el radio de su tamaño, no el de su alto. Con un `--mimi-radius` propio más pequeño quedan menos redondos: con 12 px, hasta 19,2; con 8, hasta 12,8; con 0, rectos.
 - **Altos:** lo que va en una fila mide lo mismo, 34, 44 y 50 px. Cambian, en `sm` y `lg` sobre todo, Toggle Group, Tabs, Pagination, Tags Input, Toolbar (de 46, 54 y 62 a 34, 44 y 50) e Input OTP (casillas cuadradas de 34, 44 y 50).
-- **Tus variables siguen mandando:** `--mimi-button-radius`, `--mimi-select-option-height`, `--mimi-combobox-option-height`, `--mimi-toolbar-item-size`, `--mimi-otp-width`, `--mimi-input-px`… Las excepciones, en «Si usas variables del tema».
+- **Tus variables siguen mandando:** `--mimi-button-radius`, `--mimi-select-option-height`, `--mimi-combobox-option-height`, `--mimi-toolbar-item-size`, `--mimi-otp-width`, `--mimi-input-px`… Las excepciones, en «Rupturas» y en «Si usas variables del tema».
+
+### Rupturas (qué cambia en algo que ya tenías y qué hacer)
+
+- **RUPTURA: siete variables están ahora vacías en «Mimi»,** porque su valor sale del tamaño: `--mimi-radius-panel`, `--mimi-radius-option`, `--mimi-input-px`, `--mimi-list-item-px`, `--mimi-group-item-height`, `--mimi-code-width` y `--mimi-code-height`. Lo que rompe: un CSS tuyo que las **lee** sin respaldo (`border-radius: var(--mimi-radius-panel)`) se queda sin valor, y no da error. **Cómo actualizar:** búscalas en tu CSS y pon de respaldo el valor de la 0.10.0: `var(--mimi-radius-panel, 22px)`, `var(--mimi-radius-option, 16px)`, `var(--mimi-input-px, 14px)`, `var(--mimi-list-item-px, 12px)`, `var(--mimi-group-item-height, 34px)`, `var(--mimi-code-width, 44px)` y `var(--mimi-code-height, 48px)`. Si les **das** un valor, no hagas nada: manda en los tres tamaños, como antes.
+- **RUPTURA: `--mimi-radius-card` ya no cambia Command ni Tree, y `--mimi-radius-group-item` ya no cambia las horas de Time Picker ni los atajos de Date Range:** su radio sale del alto de sus filas. Lo que rompe: si les diste un valor, esas piezas dejan de seguirlo (las tarjetas y los días del calendario sí lo siguen). **Cómo actualizar:** en Command y Tree, `class="rounded-[…]"` para la caja, y `--mimi-command-item-radius` y `--mimi-tree-row-radius` para sus filas; en las horas y los atajos, este CSS (14px era el valor de la 0.10.0):
+
+  ```css
+  [data-slot='columns'] [role='option'],
+  [data-slot='presets'] button {
+    --mimi-list-radius: 14px;
+  }
+  ```
 
 ### Si usas variables del tema
 
 Si no tocaste ninguna de estas, no tienes que hacer nada.
 
-- **Siete variables están ahora vacías en «Mimi»,** porque su valor sale del tamaño: `--mimi-radius-panel`, `--mimi-radius-option`, `--mimi-input-px`, `--mimi-list-item-px`, `--mimi-group-item-height`, `--mimi-code-width` y `--mimi-code-height`. Si les das un valor, manda en los tres tamaños, como antes. Si las **lees** en tu CSS, pon un respaldo con el valor de la 0.10.0: `var(--mimi-radius-panel, 22px)`, `var(--mimi-radius-option, 16px)`, `var(--mimi-input-px, 14px)`, `var(--mimi-list-item-px, 12px)`, `var(--mimi-group-item-height, 34px)`, `var(--mimi-code-width, 44px)` y `var(--mimi-code-height, 48px)`.
-- **`--mimi-radius-card` ya no cambia Command ni Tree,** y **`--mimi-radius-group-item` ya no cambia las horas de Time Picker ni los atajos de Date Range:** su radio sale de sus filas. Para otro, `class="rounded-[…]"` en Command y Tree, o `--mimi-command-item-radius` y `--mimi-tree-row-radius` en sus filas.
 - **`--mimi-list-item-height`** cambia solo las listas `md` de Select y Combobox (antes, las tres); para las otras están `--mimi-list-item-height-sm` y `-lg`.
 - **`--mimi-input-px`** mueve también el lado del chevron de Select y Combobox (antes, fijo en 10 px); para uno distinto, `--mimi-input-pe`.
 - **`--mimi-rim-hover` y `--mimi-input-hover`** no se ven mientras la luz está encendida: el borde se queda en su color y solo se ilumina la parte cercana al puntero. Con la luz apagada (`effects: { glow: false }`) se ven como antes.

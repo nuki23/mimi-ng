@@ -1,4 +1,6 @@
-# Ajustes de la 0.10.1 — 24/12/2026
+# Ajustes de la 0.11.0 — 24/12/2026
+
+> **Cambio del usuario (24/12/2026):** esta versión sale como **0.11.0**, no como 0.10.1. Aprobó como RUPTURA lo de las variables del tema (decisiones 1 y 2) y subir a 30 minutos el tope de Playwright en la CI. Está en «T8. Cierre como 0.11.0», al final. Las secciones T0 a T7 cuentan lo que se hizo antes y dicen 0.10.1.
 
 Rama `auto/ajustes-0.10.1-2026-12-24`, desde `main` en `322bd766` (la 0.10.0). Modo autónomo, un commit por tarea y **un solo push al terminar** (A5). El diseño es la sección «Ajustes 0.10.1» de `docs/diseno/estilo-mimi/DISENO.md`. No se publica nada.
 
@@ -334,7 +336,7 @@ console.log(`${FILES.length} archivos`);
 
 ### Decisiones para el usuario
 
-1. **Siete variables vacías en «Mimi»** (`--mimi-radius-panel`, `--mimi-input-px`…): rompe solo a quien las **lee** en su CSS sin respaldo. Hecho: declarado en el CHANGELOG. ¿Vale así, o prefieres que la versión sea la 0.11.0?
+1. **Siete variables vacías en «Mimi»** (`--mimi-radius-panel`, `--mimi-input-px`…): rompe solo a quien las **lee** en su CSS sin respaldo. **Decidido por el usuario (24/12/2026):** es una RUPTURA y la versión es la 0.11.0.
 2. **`--mimi-radius-card` ya no mueve Command ni Tree, y `--mimi-radius-group-item` ya no mueve las horas ni los atajos.** Mismo caso.
 3. **Relleno de las opciones:** 14 / 18 / 22 px, como el encargo; la vista dibuja 12 / 16 / 20.
 4. **Input OTP:** casillas de 34 / 44 / 50 px con radio al 36 %, porque con la mitad del alto serían círculos.
@@ -349,4 +351,19 @@ console.log(`${FILES.length} archivos`);
 
 ### Para publicar (lo hace el usuario)
 
-Fusionar esta rama y seguir `docs/proceso/release.md` con la versión `0.10.1`. Si se publica otro día, corregir la fecha del CHANGELOG.
+Fusionar esta rama y seguir `docs/proceso/release.md` con la versión `0.11.0`. Si se publica otro día, corregir la fecha del CHANGELOG.
+
+## T8. Cierre como 0.11.0
+
+Pedido por el usuario el 24/12/2026, antes de fusionar. **Plan breve:** cambiar el número en todo lo que nombra la versión que sale, pasar las dos rupturas aprobadas a «Rupturas» y subir el tope de la CI. Sin cambios en el código de los componentes: en `packages/ui-core` solo cambian cuatro comentarios.
+
+| Criterio                                   | Estado | Evidencia                                                                                                                                                                                     |
+| ------------------------------------------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| La versión es la 0.11.0                    | Hecho  | `packages/cli/package.json`, CHANGELOG, spec, plan, DISENO.md y los comentarios del código. Los nombres de la rama y de los informes no cambian                                               |
+| Las dos rupturas, con cómo actualizar      | Hecho  | CHANGELOG, «Rupturas»; spec 6.7; dos filas en `decisiones-por-defecto.md`. Las recetas de los radios las prueba `user-variables.spec.ts` (nueva)                                              |
+| La frase «no cambia nada incompatible»     | Hecho  | La introducción del CHANGELOG dice ahora que trae dos rupturas                                                                                                                                |
+| El tope de Playwright en la CI, de 20 a 30 | Hecho  | `.github/workflows/ci.yml`, una línea (autorizado por el usuario); `docs/proceso/e2e.md`                                                                                                      |
+| `pnpm format:check`, `pnpm build` y `test` | Hecho  | Los tres en 0: 1127, 1494 y 245 pruebas                                                                                                                                                       |
+| Playwright, en Chromium                    | Hecho  | `user-variables`, `symmetry`, `list-sizes` y `site-header`: 39 pasan. La del menú «Idioma» falló con varias a la vez (cada archivo tardaba alrededor de 1 s) y sola pasa 3 de 3; decide la CI |
+
+**Bundle:** sin cambio: JS inicial 307,67 kB (99,25 kB gzip); CSS global 158,68 kB (24,74 kB gzip).

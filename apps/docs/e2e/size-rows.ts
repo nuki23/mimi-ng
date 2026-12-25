@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 
-/** Los altos de fuera de cada tamaño, iguales para todo lo que va en una fila (0.10.1). */
+/** Los altos de fuera de cada tamaño, iguales para todo lo que va en una fila (0.11.0). */
 export const HEIGHTS = { sm: 34, md: 44, lg: 50 } as const;
 export type Size = keyof typeof HEIGHTS;
 export const SIZES = Object.keys(HEIGHTS) as Size[];

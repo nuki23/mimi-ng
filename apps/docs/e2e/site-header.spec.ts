@@ -81,7 +81,7 @@ test('menú Tema como el diseño: texto a la izquierda, sm · md · lg en una fi
   const mimi = menu.getByRole('menuitemradio', { name: /^Mimi/ });
   await expect(mimi).toBeVisible();
   await expect(mimi).toHaveAttribute('aria-checked', 'true');
-  // Los dos círculos y solo el nombre (0.10.1): cómo es cada tema lo dice la página «Tema».
+  // Los dos círculos y solo el nombre (0.11.0): cómo es cada tema lo dice la página «Tema».
   await expect(mimi.locator('[data-slot="swatch"] > span')).toHaveCount(2);
   expect((await mimi.innerText()).trim()).toBe('Mimi');
   // En «Mimi», lo elegido va en violeta suave: ni el punto del radio ni el check.

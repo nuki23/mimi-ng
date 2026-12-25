@@ -18,6 +18,6 @@
 /* Y las utilidades con clases (la hoja común, `utils/sheet.ts`): sin ellas, una clase de otro
    componente que coincide (`size-[30px]`) llega sin su variante (`max-sm:size-10`) y la pisa. */
 @source '../../../packages/ui-core/src/lib/utils/sheet.ts';
-/* Los estados de los campos (0.10.1): ya no van en la global. */
+/* Los estados de los campos (0.11.0): ya no van en la global. */
 @source '../../../packages/ui-core/src/lib/utils/field-styles.ts';
 @source not '../../../packages/ui-core/src/**/*.spec.ts';

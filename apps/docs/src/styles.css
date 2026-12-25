@@ -37,7 +37,7 @@
 @source not './app/pages/docs/states';
 @source not './app/pages/docs/theme';
 @source not '../../../packages/ui-core/src/lib/components/{avatar,checkbox,confirm,dialog,popover,switch}';
-/* Desde la 0.10.1, también fuera: los campos (Input, Select, Form Field, Option List y sus estados,
+/* Desde la 0.11.0, también fuera: los campos (Input, Select, Form Field, Option List y sus estados,
    `utils/field-styles.ts`) y Toggle Group, con el panel de «Uso» y la tarjeta de los ejemplos. La
    primera pantalla no los usa. Las dos tarjetas de la portada que sí esperan a components.css
    (`injectComponentsStyled`), y las páginas de los Blocks la piden. Toast se queda: su contenedor

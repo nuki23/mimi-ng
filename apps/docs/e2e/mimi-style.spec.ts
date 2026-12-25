@@ -450,7 +450,7 @@ test.describe('la luz', () => {
       expect(await light(input)).toBeNull();
     });
 
-    // 0.10.1: con un foco más grande que el botón se pintaba todo el borde y parecía fijo.
+    // 0.11.0: con un foco más grande que el botón se pintaba todo el borde y parecía fijo.
     for (const [name, path, selector, width] of [
       ['un botón', 'button', 'button[mimiBtn][data-variant="outline"]', 110],
       ['un botón suave', 'button', 'button[mimiBtn][data-variant="soft"]', 110],

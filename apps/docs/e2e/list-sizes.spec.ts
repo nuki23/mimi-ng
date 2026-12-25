@@ -3,7 +3,7 @@ import { expect, test } from './fixtures';
 import { openRows, piece, SIZES } from './size-rows';
 
 /**
- * Las listas siguen el tamaño del campo que las abre (0.10.1): opciones, buscador y atajos de 34, 40
+ * Las listas siguen el tamaño del campo que las abre (0.11.0): opciones, buscador y atajos de 34, 40
  * y 46 px, con el texto del campo. En la hoja del teléfono, 44 px como mínimo en los tres tamaños.
  */
 

@@ -65,7 +65,7 @@ test('el área táctil de una estrella no tapa a la anterior: rating', async ({ 
   expect(wrong).toEqual([]);
 });
 
-// Revisiones de la 0.10.1: con las piezas de 24 px de `sm`, el área de un botón tapaba al anterior.
+// Revisiones de la 0.11.0: con las piezas de 24 px de `sm`, el área de un botón tapaba al anterior.
 test('el área táctil de un botón de Toolbar no tapa a los de al lado, en los tres tamaños', async ({
   page,
   isMobile,
