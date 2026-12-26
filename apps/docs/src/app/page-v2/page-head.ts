@@ -32,7 +32,9 @@ import { SectionMenu } from './section-menu';
         <span class="text-[0.8125rem] font-medium text-muted-foreground">{{ group() }}</span>
       }
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.025em] sm:text-[2rem]">
+        <h1
+          class="min-w-0 text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.025em] wrap-anywhere sm:text-[2rem]"
+        >
           {{ title() }}
           @if (id()) {
             <!-- El id de un Block junto al nombre (diseño, BlockLogin; D-4, 08/12/2026). -->
@@ -43,7 +45,7 @@ import { SectionMenu } from './section-menu';
             >
           }
         </h1>
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex max-w-full flex-wrap items-center gap-1.5">
           <button
             type="button"
             mimiBtn
@@ -51,7 +53,7 @@ import { SectionMenu } from './section-menu';
             tone="secondary"
             size="sm"
             data-slot="copy-markdown"
-            class="border-transparent bg-muted shadow-none"
+            class="h-auto min-h-[var(--mimi-button-h,2rem)] max-w-full shrink border-transparent bg-muted whitespace-normal shadow-none"
             (click)="copy()"
           >
             <svg

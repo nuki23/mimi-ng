@@ -59,8 +59,14 @@ export function exampleFileCode(example: DocExample): string {
         [class.min-h-45]="!large()"
         [class.min-h-75]="large()"
       >
-        <!-- Las demos están en español (su código no separa los textos): en /en lo declaran. -->
-        <div class="contents" data-slot="example-demo" [attr.lang]="demoLang">
+        <!-- Las demos están en español (su código no separa los textos): en /en lo declaran. Una de
+             ancho fijo no pasa del de la tarjeta (con la letra al 200 % se cortaba); con :where,
+             el max-w de la demo sigue ganando. -->
+        <div
+          class="contents [:where(&>*,&>*>*)]:max-w-full"
+          data-slot="example-demo"
+          [attr.lang]="demoLang"
+        >
           <ng-container #host />
         </div>
         <!-- Después de la demo en el DOM: con Tab, demo → botón → panel (el panel va debajo). -->

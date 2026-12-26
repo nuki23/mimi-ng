@@ -197,7 +197,8 @@ let nextId = 0;
         &ngsp;<span
           [id]="hintId"
           data-slot="hint"
-          class="text-[length:var(--mimi-file-upload-hint,0.78125rem)] text-muted-foreground"
+          class="text-[length:var(--mimi-file-upload-hint,0.78125rem)]"
+          [class]="over() ? 'text-foreground' : 'text-muted-foreground'"
           >{{ hint() }}</span
         >
       }

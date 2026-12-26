@@ -82,8 +82,12 @@ const TITLE = cn(
 /** Los botones redondos del visor: 10 px menos que su barra (como mucho, 40 px). */
 const TOOL =
   'relative mimi-touch-y inline-flex size-[var(--mimi-image-preview-tool,min(var(--mimi-group-piece-h,36px),40px))] shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-full,9999px)] border-0 bg-[color:var(--mimi-image-preview-disc,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-image-preview-disc-shadow,var(--mimi-shadow-popover))] mimi-transition hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] active:scale-(--mimi-press-scale-sm) aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:hover:bg-[color:var(--mimi-image-preview-disc,var(--mimi-popover))] aria-disabled:active:scale-100 [&_svg]:size-[min(calc(var(--mimi-group-piece-h,36px)*0.667),18px)]';
-/** El foco de los botones del visor, dentro: sobre su superficie y no sobre el fondo oscurecido. */
-const TOOL_FOCUS = 'focus-visible:-outline-offset-4';
+/**
+ * El foco de los botones del visor, dentro: sobre su superficie y no sobre el fondo oscurecido. En
+ * uno deshabilitado se atenúa el ícono y no el botón, que se llevaría el anillo.
+ */
+const TOOL_FOCUS =
+  'focus-visible:-outline-offset-4 aria-disabled:focus-visible:opacity-100 aria-disabled:focus-visible:[&>*]:opacity-[var(--mimi-disabled-opacity,0.5)]';
 /** La tira: una caja de vidrio en paralelo a sus miniaturas. */
 const STRIP = cn(
   GLASS,
