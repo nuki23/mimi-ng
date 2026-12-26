@@ -170,9 +170,14 @@ export type MimiThemeVariables = Readonly<Record<`--mimi-${string}`, string | nu
 export interface MimiEffectTokens {
   /**
    * Fuerza de la luz que sigue al puntero, de 0 a 1 (`--mimi-glow-strength`). `false` (o 0) la
-   * apaga: los componentes ni escuchan el puntero. `true`, 1.
+   * apaga del todo: los componentes ni escuchan el puntero. `true`, 1.
    */
   glow?: number | boolean;
+  /**
+   * Cuánto se ve la luz de un botón sólido sin el puntero encima, de 0 a 1 (`--mimi-glow-rest`,
+   * 0.12.0). `false` (o 0): solo se enciende con el puntero.
+   */
+  glowRest?: number | boolean;
   /**
    * La píldora de lo elegido o resaltado se desliza (`--mimi-highlight-motion`). `false`: cambia
    * de sitio sin moverse. Un texto es la duración: `'0.3s'`.

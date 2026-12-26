@@ -79,8 +79,11 @@ describe('mimiThemeToCss', () => {
       ':root {\n  --mimi-glow-strength: 0;\n  --mimi-highlight-motion: 0s;\n' +
         '  --mimi-press-scale: 1;\n  --mimi-motion-scale: 0;\n}\n' +
         `${REDUCED}    --mimi-press-scale: 1;\n    --mimi-press-scale-sm: 1;\n    --mimi-lift: 0;\n` +
-        '    --mimi-glow-strength: 0;\n    --mimi-highlight-motion: 0s;\n' +
-        '    --mimi-motion-scale: 0;\n  }\n}\n',
+        '    --mimi-highlight-motion: 0s;\n    --mimi-motion-scale: 0;\n  }\n}\n',
+    );
+    // La luz no va en ese bloque (0.12.0): la de un botón sólido se ve quieta.
+    expect(mimiThemeToCss({ effects: { glow: 0.5 } })).toBe(
+      ':root {\n  --mimi-glow-strength: 0.5;\n}\n',
     );
     const on = mimiThemeToCss({
       effects: { glow: 0.5, highlightSlide: '0.2s', press: 0.95, motion: true },

@@ -80,6 +80,7 @@ Los comandos del punto 9 (y los 4 escenarios del punto 5) están en `docs/proces
 
 Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
+- 1.0-21 · `auto/temas-2026-12-26` · modo autónomo · 26/12/2026
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
   (La 0.9.7 se publicó el 18/12/2026; registro en `docs/plan/version-1.0.md`.)
   (La 0.9.5 se publicó el 15/12/2026; registro en `docs/plan/version-1.0.md`.)
