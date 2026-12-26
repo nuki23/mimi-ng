@@ -133,6 +133,8 @@ export interface MimiFontTokens {
   label?: string;
   /** Números (Calendar, Pagination, Progress, Slider, Number Input…). Sin definir, la de siempre. */
   number?: string;
+  /** Button. Sin definir, `sans` (0.12.0). */
+  button?: string;
 }
 
 export interface MimiMotionTokens {

@@ -1548,12 +1548,15 @@ Diseño aprobado por el usuario el 26/12/2026: `docs/diseno/estilo-mimi/DISENO.m
 | ----- | ------------------ | ---------------------------------------------------------- |
 | Mono  | `theme/neutral.ts` | `MIMI_THEME_MONO` y `MIMI_THEME_NEUTRAL` (el mismo preset) |
 | Tinta | `theme/tinta.ts`   | `MIMI_THEME_TINTA`                                         |
+| Pop   | `theme/pop.ts`     | `MIMI_THEME_POP`                                           |
 
 Los temas de la 0.12.0 (Nube, Tinta y Pop) **no están en `theme/index.ts`** ni los copia `ng add`: se agregan uno por uno y se importan de su archivo (`@/components/ui/theme/tinta`). Sus letras las pone la app; sin ellas, se ven las del sistema.
 
 **Mono** es Mimi en blanco y negro: las mismas formas, luz y movimiento; el rojo, el verde, el ámbar y el azul, solo para estados. En oscuro el botón principal es blanco y su luz, negra al 34 %.
 
 **Tinta** es papel electrónico: papel `#FCFAF4` y tinta `#1B1A17` (en oscuro, `#171613` y `#ECE8DD`), líneas de 1 px, todo recto y sin sombras, vidrio, luz ni movimiento. Todos los tonos son de tinta: un estado se distingue por su ícono, su texto y su borde de 2 px. Lo elegido va en tinta sólida con letra de papel; el puntero y la pista de Progress llevan una trama de puntos. Letras: Schibsted Grotesk y, en etiquetas y números, Spline Sans Mono. **Se mueven** solo los indicadores de carga (giran o cruzan), que dicen que la app sigue trabajando; **es redondo** solo Radio Group, para no confundirse con Checkbox.
+
+**Pop** es de historieta: fondo lila muy claro, borde negro de 2 px y sombra dura (3 px en botones, 4 en tarjetas y paneles, 2 en campos). Principal amarillo `#FFD84D`, lo elegido lila `#CDB1FA`, éxito lima `#D3F04F`, información menta `#A8F2E8` y peligro rosa `#FF9CC0`, siempre con texto `#111111`; el aviso (`warning`) usa el amarillo. Al presionar, el botón baja 3 px y a la derecha 3 px y su sombra desaparece; con movimiento reducido, solo desaparece la sombra. En oscuro, borde claro y sombra negra, y los fondos suaves son oscuros con el texto del color. El amarillo y el rosa no se leen sobre la página: los enlaces van en violeta, y el texto y el borde de un error, en un rosa más oscuro. Letras: Schibsted Grotesk, Unbounded (títulos y números) y JetBrains Mono (botones y etiquetas).
 
 **Variables opcionales que agregaron los temas** (sin valor en Mimi):
 
@@ -1572,8 +1575,15 @@ Los temas de la 0.12.0 (Nube, Tinta y Pop) **no están en `theme/index.ts`** ni 
 | `--mimi-badge-border`                                                    | Borde de Badge `solid` y `soft`. Sin ella, transparente                                                                                                |
 | `--mimi-thumb-inset`, `--mimi-thumb-radius`                              | El pulgar de Switch: cuánto se separa de la pista y su radio                                                                                           |
 | `--mimi-toolbar-transition`                                              | La transición de Toolbar y sus herramientas (`none` la quita)                                                                                          |
+| `--mimi-button-press-shift`, `--mimi-button-press-shadow`                | Button `solid`, `soft` y `outline` al presionarlo: cuánto se mueve (`3px, 3px`; nunca con movimiento reducido) y su sombra                             |
+| `--mimi-font-button`                                                     | Letra de los botones. En el preset, `fonts.button`                                                                                                     |
+| `--mimi-primary-edge`                                                    | El principal cuando es una **línea** (`border-primary`, el borde de Checkbox, Radio y Switch encendidos, el punto de un filtro)                        |
+| `--mimi-destructive-text`                                                | El rojo cuando es **texto** (`text-destructive`). El mensaje de un campo, `--mimi-field-error`                                                         |
+| `--mimi-track-edge`, `--mimi-track-fill-radius`, `--mimi-track-arc`      | Progress: el filo del relleno (una sombra), su radio y la pista del círculo                                                                            |
+| `--mimi-track-mark`                                                      | Slider: las marcas dentro de lo recorrido                                                                                                              |
+| `--mimi-toast-tone-muted`                                                | Toast con tono: su texto de ayuda                                                                                                                      |
 
-`--mimi-motion-scale` (`effects.motion`) también escala desde la 0.12.0 las duraciones que cada componente tenía escritas (paneles, giros de flechas, luz): con `0`, nada se mueve salvo los indicadores de carga. `--mimi-field-edge`, `--mimi-muted-here`, `--mimi-ring-here`, `--mimi-light-pattern` y `-on` son internas: las escriben los componentes.
+`--mimi-motion-scale` (`effects.motion`) también escala desde la 0.12.0 las duraciones que cada componente tenía escritas (paneles, giros de flechas, luz): con `0`, nada se mueve salvo los indicadores de carga. `--mimi-field-edge`, `--mimi-muted-here`, `--mimi-ring-here`, `--mimi-button-lit`, `--mimi-button-pressed`, `--mimi-light-pattern` y `-on` son internas: las escriben los componentes.
 
 **Pruebas:** `contrast.spec.ts` mide cada tema con el CSS que genera `mimiThemeToCss` (texto 4,5:1; borde de los campos, foco y lo elegido, 3:1) y `e2e/themes.spec.ts` pasa axe por «Estados», en claro y oscuro.
 

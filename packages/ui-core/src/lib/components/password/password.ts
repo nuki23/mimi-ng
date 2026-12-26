@@ -61,7 +61,7 @@ const BOX_CLASSES = cn(
   // Borde, hover, foco, error y deshabilitado: los de Input, con sus tokens (utils/control-styles).
   fieldBoxStyles,
   // El input del usuario (mimiInput) va sin su caja: la caja es esta. Sin el ojo de Edge.
-  '[&_input]:h-full [&_input]:min-w-0 [&_input]:flex-1 [&_input]:rounded-none [&_input]:border-0 [&_input]:bg-transparent [&_input]:p-0 [&_input]:shadow-none',
+  '[&_input]:h-full [&_input]:min-w-0 [&_input]:flex-1 [&_input]:rounded-none [&_input]:border-0 [&_input]:bg-transparent [&_input]:p-0 [&_input]:shadow-none!',
   '[&_input]:focus-visible:ring-0 [&_input]:disabled:opacity-100 [&_input::-ms-reveal]:hidden',
   // El halo (foco y clic), la luz y el hundirse son de la caja: el input de dentro nunca lleva los
   // suyos, ni su fondo de solo lectura.

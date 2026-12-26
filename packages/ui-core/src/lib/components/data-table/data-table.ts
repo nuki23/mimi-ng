@@ -762,7 +762,7 @@ interface ColumnView<T> {
                         @if (col.filtered) {
                           <span
                             aria-hidden="true"
-                            class="absolute top-0.5 end-0.5 size-1.5 rounded-[var(--mimi-radius-full,9999px)] bg-primary"
+                            class="absolute top-0.5 end-0.5 size-1.5 rounded-[var(--mimi-radius-full,9999px)] bg-[color:var(--mimi-primary-edge,var(--mimi-primary))]"
                           ></span>
                         }
                       </button>

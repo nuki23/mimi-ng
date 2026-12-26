@@ -74,7 +74,7 @@ const CIRCLE_CLASSES: Record<MimiSize, string> = {
 
 /** Barra determinada: el ancho anima 0,35 s con la curva del diseño. */
 const BAR_FILL =
-  'block h-full rounded-[var(--mimi-radius-full,9999px)] [transition:width_calc(.35s*var(--mimi-motion-scale,1))_cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none';
+  'block h-full rounded-[var(--mimi-track-fill-radius,var(--mimi-radius-full,9999px))] shadow-[shadow:var(--mimi-track-edge,0_0_transparent)] [transition:width_calc(.35s*var(--mimi-motion-scale,1))_cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none';
 /**
  * Barra indeterminada: un tramo del 40 % que cruza (`mimi-indet`). Con movimiento reducido, la
  * barra entera late (la nota del diseño: «late en lugar de desplazarse»).
@@ -209,7 +209,7 @@ export class MimiProgress {
   );
   protected readonly trackClass = computed(() =>
     cn(
-      'fill-none stroke-[color:var(--mimi-progress-track,var(--mimi-track,var(--mimi-input)))]',
+      'fill-none stroke-[color:var(--mimi-track-arc,var(--mimi-progress-track,var(--mimi-track,var(--mimi-input))))]',
       STROKE[this.shown()],
     ),
   );

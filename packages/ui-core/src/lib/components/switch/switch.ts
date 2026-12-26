@@ -134,7 +134,7 @@ export class MimiSwitch implements FormCheckboxControl, MimiFieldControl {
     // Clic: se hunde poco y le crece el halo, como Button (utils/field-styles, profundidad B).
     'mimi-transition',
     choicePressStyles,
-    'data-[state=checked]:border-[color:color-mix(in_srgb,var(--mimi-switch-track-on,var(--mimi-primary))_var(--mimi-choice-edge,0%),transparent)] data-[state=checked]:bg-[color:color-mix(in_srgb,var(--mimi-switch-track-on,var(--mimi-primary))_var(--mimi-choice-tint,100%),var(--mimi-card))] data-[state=checked]:shadow-[shadow:var(--mimi-choice-on-shadow,var(--mimi-shadow-primary))] disabled:shadow-none',
+    'data-[state=checked]:border-[color:var(--mimi-primary-edge,color-mix(in_srgb,var(--mimi-switch-track-on,var(--mimi-primary))_var(--mimi-choice-edge,0%),transparent))] data-[state=checked]:bg-[color:color-mix(in_srgb,var(--mimi-switch-track-on,var(--mimi-primary))_var(--mimi-choice-tint,100%),var(--mimi-card))] data-[state=checked]:shadow-[shadow:var(--mimi-choice-on-shadow,var(--mimi-shadow-primary))] disabled:shadow-none',
     // Hover sutil (13/11/2026), con el ratón sobre todo el control: la pista se intensifica un poco
     // hacia `foreground`, apagada y encendida (sigue al color de la pista si lo cambiaste).
     'group-hover/switch:not-disabled:not-aria-readonly:data-[state=unchecked]:bg-[color:color-mix(in_oklab,var(--mimi-switch-track-off,var(--mimi-switch-off))_82%,var(--mimi-foreground))]',

@@ -166,8 +166,9 @@ const OUTLINE =
  */
 const TONAL_SHADOW =
   'shadow-[shadow:var(--mimi-toast-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]';
-/** El grosor del borde de un aviso con tono (`--mimi-tone-border-width`, para temas). */
-const TONAL_BORDER = 'border-[length:var(--mimi-tone-border-width,var(--mimi-border-width,1px))]';
+/** Un aviso con tono, para temas: el grosor de su borde y el color de su texto tenue. */
+const TONAL_BORDER =
+  '[--mimi-muted-here:var(--mimi-toast-tone-muted)] border-[length:var(--mimi-tone-border-width,var(--mimi-border-width,1px))]';
 const TONE_CLASSES = {
   success: {
     neutral: OUTLINE,

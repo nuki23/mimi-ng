@@ -119,6 +119,11 @@
         "theme/index.ts"
       ]
     },
+    "theme/pop": {
+      "type": "theme",
+      "files": ["theme/pop.ts"],
+      "registryDependencies": ["theme"]
+    },
     "theme/tinta": {
       "type": "theme",
       "files": ["theme/tinta.ts"],

@@ -9,6 +9,7 @@
  */
 
 import { MIMI_THEME_MONO, MIMI_THEME_NEUTRAL } from './neutral';
+import { MIMI_THEME_POP } from './pop';
 import { mimiThemeToCss } from './provider';
 import { MIMI_THEME_SIMPLE } from './simple';
 import { MIMI_THEME_TINTA } from './tinta';
@@ -506,6 +507,7 @@ const CONTRAST_THEMES: readonly MimiThemePreset[] = [
   MIMI_THEME_MONO,
   MIMI_THEME_SIMPLE,
   MIMI_THEME_TINTA,
+  MIMI_THEME_POP,
 ];
 
 function contrastThemeModes(preset: MimiThemePreset): [string, Map<string, string>][] {
@@ -574,6 +576,20 @@ describe.each(CONTRAST_THEMES.map((t) => [t.name, t] as const))('Contraste: %s',
       };
       for (const surface of ['background', 'card', 'popover']) {
         const under = paint('background', surface);
+        // Un campo con error: su texto (4,5:1) y su borde.
+        const error = paint(
+          'background',
+          surface,
+          'var(--mimi-field-error, var(--mimi-destructive))',
+        );
+        if (ratio(error, under) < 4.5)
+          low.push(`error en ${surface}: ${ratio(error, under).toFixed(2)}`);
+        const wrong = paint(
+          'background',
+          surface,
+          'var(--mimi-input-error, var(--mimi-destructive))',
+        );
+        check(`borde de error en ${surface}`, wrong, under);
         for (const edge of ['input', 'input-hover', 'ring'])
           check(`${edge} en ${surface}`, paint('background', surface, edge), under);
         if (!has('selected-border', 'selected-bg')) continue;

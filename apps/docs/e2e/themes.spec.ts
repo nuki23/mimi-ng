@@ -7,7 +7,7 @@ import { expect, openDoc, test } from './fixtures';
  * «Estados» los tiene todos juntos. El contraste de los tokens, uno por uno, está en
  * `contrast.spec.ts` (ui-core); aquí, axe con lo que se pinta.
  */
-const THEMES = ['mono', 'simple', 'tinta'] as const;
+const THEMES = ['mono', 'simple', 'tinta', 'pop'] as const;
 
 /** Abre una página con un tema puesto, como si se hubiera elegido en el menú. */
 async function openWith(page: Page, theme: string, path: string, scheme: 'light' | 'dark') {
@@ -70,6 +70,38 @@ test.describe('Tinta, sin pedir movimiento reducido', () => {
       color: 'oklch(0.985 0.008 91.5)',
     });
   });
+});
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`Pop: al presionar, el botón baja sobre su sombra (${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await openWith(page, 'pop', '/docs/components/button', 'light');
+    const button = page
+      .locator('article button[data-variant="solid"][data-tone="primary"]')
+      .first();
+    const look = () =>
+      button.evaluate((el) => {
+        const { boxShadow, transform } = getComputedStyle(el);
+        return { hard: boxShadow.includes('3px 3px 0px 0px'), transform };
+      });
+    expect(await look()).toEqual({ hard: true, transform: 'none' });
+    await button.hover();
+    await page.mouse.down();
+    // Con movimiento reducido solo desaparece la sombra.
+    const transform = reducedMotion === 'reduce' ? 'none' : 'matrix(1, 0, 0, 1, 3, 3)';
+    await expect.poll(look).toEqual({ hard: false, transform });
+    await page.mouse.up();
+  });
+}
+
+test('Pop: con el foco, la sombra es de la caja y no del input de dentro', async ({ page }) => {
+  for (const name of ['input-group', 'password']) {
+    await openWith(page, 'pop', `/docs/components/${name}`, 'light');
+    const input = page.locator('article [data-slot="example-preview"] input').first();
+    await input.focus();
+    const shadow = await input.evaluate((el) => getComputedStyle(el).boxShadow);
+    expect(shadow, name).not.toMatch(/2px 2px/);
+  }
 });
 
 test('Mono: la luz del botón blanco es negra, y la de los demás sigue blanca', async ({ page }) => {

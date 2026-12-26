@@ -45,7 +45,7 @@ const GROUP_CLASSES = cn(
   // Íconos sueltos.
   '[&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground',
   // El input del usuario va sin su caja: la caja es esta (como en Password).
-  '[&_input]:h-full [&_input]:min-w-0 [&_input]:flex-1 [&_input]:rounded-none [&_input]:border-0 [&_input]:p-0 [&_input]:shadow-none [&_input]:disabled:opacity-100',
+  '[&_input]:h-full [&_input]:min-w-0 [&_input]:flex-1 [&_input]:rounded-none [&_input]:border-0 [&_input]:p-0 [&_input]:shadow-none! [&_input]:disabled:opacity-100',
   '[&_input]:scale-100! [&_input]:ring-0! [&_input]:bg-transparent! [&_input]:bg-none! [&_input]:inset-shadow-none!',
 );
 

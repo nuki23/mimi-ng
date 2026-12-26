@@ -1239,6 +1239,11 @@
   --color-popover-foreground: var(--mimi-popover-foreground);
   --color-primary: var(--mimi-primary);
   --color-primary-foreground: var(--mimi-primary-foreground);
+  /* Para temas con un principal (o un rojo) muy claro: `text-primary`, `border-primary` y
+     `text-destructive`, del color que sí se lee sobre la página. Sin ellas, el de siempre. */
+  --text-color-primary: var(--mimi-primary-text, var(--mimi-primary));
+  --border-color-primary: var(--mimi-primary-edge, var(--mimi-primary));
+  --text-color-destructive: var(--mimi-destructive-text, var(--mimi-destructive));
   --color-primary-hover: var(--mimi-primary-hover);
   --color-secondary: var(--mimi-secondary);
   --color-secondary-foreground: var(--mimi-secondary-foreground);

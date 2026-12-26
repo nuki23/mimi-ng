@@ -105,7 +105,7 @@ const FILL = {
         class="absolute top-1/2 size-1.5 -translate-y-1/2 rounded-[var(--mimi-radius-full,9999px)] ltr:-translate-x-1/2 rtl:translate-x-1/2"
         [class]="
           mark.inside
-            ? 'bg-primary-foreground'
+            ? 'bg-[color:var(--mimi-track-mark,var(--mimi-primary-foreground))]'
             : 'bg-[color:color-mix(in_oklab,var(--mimi-foreground)_30%,transparent)]'
         "
         [style.inset-inline-start.%]="mark.percent"

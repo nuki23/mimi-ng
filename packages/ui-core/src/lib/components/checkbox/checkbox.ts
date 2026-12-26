@@ -36,7 +36,7 @@ export const MIMI_CHECKBOX_BOX_STYLES = cn(
   // Clic: se hunde poco y le crece el halo, como Button (utils/field-styles, profundidad B).
   'mimi-transition',
   choicePressStyles,
-  'not-data-[state=unchecked]:border-[color:color-mix(in_srgb,var(--mimi-checkbox-checked-bg,var(--mimi-primary))_var(--mimi-choice-edge,100%),transparent)] not-data-[state=unchecked]:bg-[color:var(--mimi-checkbox-checked-bg,var(--mimi-primary-solid,var(--mimi-primary)))] not-data-[state=unchecked]:shadow-[shadow:var(--mimi-choice-check-shadow,var(--mimi-shadow-primary))]',
+  'not-data-[state=unchecked]:border-[color:var(--mimi-primary-edge,color-mix(in_srgb,var(--mimi-checkbox-checked-bg,var(--mimi-primary))_var(--mimi-choice-edge,100%),transparent))] not-data-[state=unchecked]:bg-[color:var(--mimi-checkbox-checked-bg,var(--mimi-primary-solid,var(--mimi-primary)))] not-data-[state=unchecked]:shadow-[shadow:var(--mimi-choice-check-shadow,var(--mimi-shadow-primary))]',
 );
 
 /**
@@ -186,7 +186,7 @@ export class MimiCheckbox implements FormCheckboxControl, MimiFieldControl {
     // con el ratón sobre todo el control, también la etiqueta (13/11/2026).
     'group-hover/checkbox:not-disabled:not-aria-readonly:data-[state=unchecked]:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]',
     // Marcada o mixta: el relleno se intensifica un poco hacia `foreground`, como la pista del Switch.
-    'group-hover/checkbox:not-disabled:not-aria-readonly:not-data-[state=unchecked]:bg-[color:color-mix(in_oklab,var(--mimi-checkbox-checked-bg,var(--mimi-primary-solid,var(--mimi-primary)))_88%,var(--mimi-foreground))] group-hover/checkbox:not-disabled:not-aria-readonly:not-aria-invalid:not-data-[state=unchecked]:border-[color:color-mix(in_oklab,var(--mimi-checkbox-checked-bg,var(--mimi-primary))_88%,var(--mimi-foreground))]',
+    'group-hover/checkbox:not-disabled:not-aria-readonly:not-data-[state=unchecked]:bg-[color:color-mix(in_oklab,var(--mimi-checkbox-checked-bg,var(--mimi-primary-solid,var(--mimi-primary)))_88%,var(--mimi-foreground))] group-hover/checkbox:not-disabled:not-aria-readonly:not-aria-invalid:not-data-[state=unchecked]:border-[color:var(--mimi-primary-edge,color-mix(in_oklab,var(--mimi-checkbox-checked-bg,var(--mimi-primary))_88%,var(--mimi-foreground)))]',
     // Y un halo suave alrededor (en la ranura `--tw-inset-shadow`, que `box-shadow` ya suma).
     'group-hover/checkbox:not-disabled:not-aria-readonly:[--tw-inset-shadow:var(--mimi-choice-halo,0_0_transparent)]',
     // Error, la forma de todos los campos: borde rojo, también marcada o mixta.

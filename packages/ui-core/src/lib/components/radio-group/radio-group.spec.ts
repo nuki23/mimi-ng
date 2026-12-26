@@ -284,7 +284,7 @@ describe('MimiRadioGroup (G5.11)', () => {
     expect(group.classList).toContain('flex-row');
     expect(item(0).dataset['variant']).toBe('card');
     expect(item(0).classList).toContain(
-      'border-[color:var(--mimi-radio-group-checked,var(--mimi-primary))]',
+      'border-[color:var(--mimi-radio-group-checked,var(--mimi-primary-edge,var(--mimi-primary)))]',
     );
     expect(item(1).classList).toContain(
       'border-[color:var(--mimi-radio-group-card-border,var(--mimi-border))]',
