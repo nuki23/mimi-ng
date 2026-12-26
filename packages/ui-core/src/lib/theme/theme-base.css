@@ -1562,18 +1562,20 @@
  * (nunca detrás del texto, que bajaría de 4,5:1), y en el borde, encima del suyo. Desde la 0.12.0,
  * siempre encendida: en reposo, arriba a la izquierda; con el puntero, donde esté; y al salir se
  * queda donde la dejó. Los colores: `--mimi-glow-solid` y `--mimi-glow-solid-edge`; cuánto se ve sin
- * el puntero, `--mimi-glow-rest`.
+ * el puntero, `--mimi-glow-rest`. `--mimi-light-tint` (interna) los cambia en un botón: Button la
+ * toma de `--mimi-primary-solid-glow`, para un tema con el botón principal claro.
  */
 @utility mimi-light-solid {
   --mimi-light-in: transparent;
-  --mimi-light-edge: var(--mimi-glow-solid-edge);
+  --mimi-light-edge: var(--mimi-light-tint, var(--mimi-glow-solid-edge));
   --mimi-light-edge-opacity: 1;
   --mimi-light-idle: 1;
   --mimi-light-idle-box: block;
   --mimi-light-spot-edge: 64px;
   --mimi-light-end: 92%;
   --mimi-light-inset: -1px;
-  --mimi-light-band: inset 0 0 var(--mimi-glow-band, 8px) 1px var(--mimi-glow-solid);
+  --mimi-light-band: inset 0 0 var(--mimi-glow-band, 8px) 1px
+    var(--mimi-light-tint, var(--mimi-glow-solid));
   --mimi-light-mask: radial-gradient(
     64px circle at var(--mimi-mx, 22%) var(--mimi-my, 20%),
     #000,

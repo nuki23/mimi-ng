@@ -170,13 +170,13 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - **También en la tercera pasada (09/12/2026):** el control «Tamaño» de «Uso» empieza en **«Auto»** (la demo hereda el tamaño del contenedor, `sm` en el sitio, y el código no lleva `size`), con una frase debajo; sm, md o lg escriben `size="…"`.
   - Criterios de hecho: la prueba de estructura (`doc-pages.spec.ts` y su par de guías y Blocks) al día y sin excepciones; las reglas de `CLAUDE.md` (regla 11 de Angular) y `docs/spec/plantilla-pagina.md` reescritas con la plantilla nueva; Playwright en claro y oscuro; los presupuestos sin subir (spec 10); DP.P recorrida.
   - Sin tocar los componentes ni su API (D2).
-- [ ] **1.0-21** Temas descargables, solo en el sitio (pedida por el usuario el 07/12/2026).
-  - v0.9.x · M · Depende de: 1.0-16 (el menú «Tema» del header); los efectos de Nube, de la 1.0-23
-  - Diseño: [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md), aprobado por el usuario el 08/12/2026 (puerta de diseño D3; las vistas del lienzo «Mimi · Landing nueva» quedan fuera del repo).
-  - **Cinco temas:** Mimi (el de hoy), Caramelo, 8 bits, Nube (estilo Vuesax) y Sobrio (estilo Ant Design). Cada uno, **un archivo `.css` con variables `--mimi-*`** en claro y en oscuro (los nombres de `theme-base.css`; ningún color fijo en los componentes).
-  - **Página «Temas»:** una galería, con «Usar» (cambia el sitio) y «Descargar» (el `.css`).
-  - **Menú «Tema» en el header:** los temas, el tamaño sm/md/lg y «Crea el tuyo · Próximamente», desactivado (será mimi-studio, D7).
-  - **No se instalan con `ng add`:** el usuario descarga el archivo y lo pone en su `styles.css`.
+- [~] **1.0-21** Los seis temas (pedida por el usuario el 07/12/2026; cambiada por el usuario el 26/12/2026).
+  - v0.12.0 · L · Depende de: 1.0-16 (el menú «Tema» del header); los efectos de Nube, de la 1.0-23
+  - Diseño: `docs/diseno/estilo-mimi/DISENO.md`, «Los seis temas y el brillo (0.12.0)», aprobado por el usuario el 26/12/2026.
+  - **Seis temas:** Mimi, Mono, Simple, Nube, Tinta y Pop. Cada uno, **un solo archivo tipado** (`theme/<tema>.ts`), en claro y en oscuro: de él salen el preset, el `.css` para descargar y lo que copia la CLI (ningún color fijo en los componentes).
+  - **Página «Temas»:** una tarjeta por tema, con «Usar» (cambia el sitio), «Descargar .css» y el comando.
+  - **Menú «Tema» en el header:** los temas, el tamaño sm/md/lg y «Crea el tuyo · Próximamente», desactivado.
+  - **Se instalan con `ng g mimi-theme <nombre>`**, o descargando el `.css`.
   - **Relación con la 5.2** (la página `/docs/theme`, hecha en la 0.3.0): la 5.2 arma un tema propio (color principal, radio y densidad) y copia su CSS o su preset; la 1.0-21 da temas completos ya hechos. Las dos se quedan: la galería es el punto de partida y `/docs/theme` ajusta. Dónde vive cada una en el menú nuevo (Empezar › Temas) se decide con el diseño.
   - Criterios de hecho: cada tema cumple el contraste de `theme/contrast.spec.ts` (texto 4,5:1; foco y borde de los campos 3:1) en claro y oscuro, con una prueba por tema; `/docs/states` se ve bien con cada uno (capturas fuera del repo, A10); los `.css` no entran en el CSS global del sitio (presupuestos, spec 10).
 - [x] **1.0-22** Traducción al inglés (D12, paso 2; pedida por el usuario el 07/12/2026). Es la **5.6** y la **5.9**, adelantadas a la 0.9.x. **Hecha el 14/12/2026** (rama `auto/ingles-2026-12-14`; informe `docs/auto/ingles-2026-12-14.md`):

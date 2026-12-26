@@ -8,7 +8,10 @@
  * nombres de nivel superior llevan el prefijo «contrast» para no chocar con los de ese archivo.
  */
 
-import { MIMI_THEME_NEUTRAL } from './neutral';
+import { MIMI_THEME_MONO, MIMI_THEME_NEUTRAL } from './neutral';
+import { mimiThemeToCss } from './provider';
+import { MIMI_THEME_SIMPLE } from './simple';
+import type { MimiThemePreset } from './types';
 
 type Oklab = { L: number; a: number; b: number; alpha: number };
 
@@ -55,8 +58,8 @@ function contrastResolver(mode: Map<string, string>) {
     return parseFloat(v) / 100;
   };
   const resolveRaw = (text: string): string => {
-    const name = /^var\(--mimi-([a-z0-9-]+)\)$/.exec(text)?.[1];
-    const value = name ? mode.get(name) : undefined;
+    const [, name, fallback] = /^var\(--mimi-([a-z0-9-]+)(?:, (.*))?\)$/.exec(text) ?? [];
+    const value = (name ? mode.get(name) : undefined) ?? fallback;
     if (value === undefined) throw new Error(`Variable sin resolver: ${text}`);
     return value;
   };
@@ -491,4 +494,84 @@ describe('Contraste AA de los tokens (theme-base.css)', () => {
       expect(mode.get('input'), `${modeName}: croma 0`).toMatch(/^oklch\([\d.]+ 0 0/);
     }
   });
+});
+
+/**
+ * Los temas (0.12.0), con el CSS que de verdad genera `mimiThemeToCss`, puesto encima del tema base
+ * con las reglas del navegador: `:root` del preset va después de todo el tema base, también de su
+ * `.dark`. Una variable en `initial` no existe: el componente usa su respaldo.
+ */
+const CONTRAST_THEMES: readonly MimiThemePreset[] = [MIMI_THEME_MONO, MIMI_THEME_SIMPLE];
+
+function contrastThemeModes(preset: MimiThemePreset): [string, Map<string, string>][] {
+  const css = mimiThemeToCss(preset);
+  const block = (selector: string): [string, string][] => {
+    const start = `\n${css}`.indexOf(`\n${selector} {`);
+    if (start < 0) return [];
+    const body = css.slice(start, css.indexOf('\n}', start));
+    return [...body.matchAll(/--mimi-([a-z0-9-]+): ([^;]+);/g)].map((m) => [m[1], m[2]]);
+  };
+  const shared = contrastBlock('.dark,\n:root');
+  const base = [...contrastBlock(':root'), ...shared];
+  const clean = (entries: Iterable<[string, string]>) => {
+    const vars = new Map(entries);
+    for (const [name, value] of vars) if (value === 'initial') vars.delete(name);
+    return vars;
+  };
+  return [
+    ['claro', clean([...base, ...block(':root'), ...block(':root:not(.dark)')])],
+    ['oscuro', clean([...base, ...contrastBlock('.dark'), ...block(':root'), ...block('.dark')])],
+  ];
+}
+
+describe.each(CONTRAST_THEMES.map((t) => [t.name, t] as const))('Contraste: %s', (_, preset) => {
+  for (const [modeName, mode] of contrastThemeModes(preset)) {
+    const { color } = contrastResolver(mode);
+    const srgb = (c: Oklab) => toLinearSrgb(c).map(encode);
+    /** Pinta los colores uno encima de otro, del fondo hacia arriba. */
+    const paint = (...names: string[]) =>
+      names.reduce<number[]>((under, name) => {
+        const c = color(name.startsWith('var(') ? name : `var(--mimi-${name})`);
+        return srgb(c).map((v, i) => v * c.alpha + (under[i] ?? 1) * (1 - c.alpha));
+      }, []);
+    const lum = (rgb: number[]) =>
+      rgb.map(decode).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const ratio = (a: number[], b: number[]) => {
+      const [hi, lo] = [lum(a), lum(b)].sort((p, q) => q - p);
+      return (hi + 0.05) / (lo + 0.05);
+    };
+    const has = (...names: string[]) => names.every((name) => mode.has(name));
+
+    it(`${modeName}: cada texto sobre su fondo, ≥ 4,5:1`, () => {
+      const low = CONTRAST_PAIRS.flatMap(([what, text, bg]) => {
+        if (!has(text, bg)) return [];
+        // El principal como texto, donde un tema lo separa de su relleno.
+        const ink = text === 'primary' ? 'var(--mimi-primary-text, var(--mimi-primary))' : text;
+        return ['background', 'card', 'popover'].flatMap((surface) => {
+          const under = paint('background', surface, bg);
+          const got = ratio(paint('background', surface, bg, ink), under);
+          return got < 4.5 ? [`${what}, en ${surface}: ${got.toFixed(2)}`] : [];
+        });
+      });
+      expect(low).toEqual([]);
+    });
+
+    it(`${modeName}: el borde de los campos, el foco y lo elegido, ≥ 3:1`, () => {
+      const low: string[] = [];
+      const check = (what: string, a: number[], b: number[]) => {
+        if (ratio(a, b) < 3) low.push(`${what}: ${ratio(a, b).toFixed(2)}`);
+      };
+      for (const surface of ['background', 'card', 'popover']) {
+        const under = paint('background', surface);
+        for (const edge of ['input', 'input-hover', 'ring'])
+          check(`${edge} en ${surface}`, paint('background', surface, edge), under);
+        if (!has('selected-border', 'selected-bg')) continue;
+        const fill = paint('background', surface, 'selected-bg');
+        const edge = paint('background', surface, 'selected-bg', 'selected-border');
+        // Lo elegido se distingue de lo que tiene alrededor por su borde o por su relleno.
+        if (ratio(fill, under) < 3) check(`elegido en ${surface}`, edge, under);
+      }
+      expect(low).toEqual([]);
+    });
+  }
 });

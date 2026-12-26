@@ -1,11 +1,33 @@
 import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
+import type { MimiThemePreset } from '@/components/ui/theme/types';
 
-export type SitePreset = 'mimi' | 'simple';
+export type SitePreset = 'mimi' | 'mono' | 'simple';
 
-/** Los temas del sitio, en el orden del menú «Tema». Los otros llegan con la 1.0-21. */
-export const SITE_PRESETS: readonly { readonly id: SitePreset; readonly name: string }[] = [
-  { id: 'mimi', name: 'Mimi' },
-  { id: 'simple', name: 'Simple' },
+/** Un tema del sitio. Su preset es el archivo de la librería, que solo se descarga al elegirlo. */
+export interface SiteTheme {
+  readonly id: SitePreset;
+  readonly name: string;
+  /** Los dos círculos del menú: fijos, para que cada tema se reconozca con cualquier otro puesto. */
+  readonly swatch: readonly [string, string];
+  /** Sin él, el tema es el CSS de la librería (Mimi). */
+  readonly load?: () => Promise<MimiThemePreset>;
+}
+
+/** Los temas del sitio, en el orden del menú «Tema» (1.0-21). */
+export const SITE_PRESETS: readonly SiteTheme[] = [
+  { id: 'mimi', name: 'Mimi', swatch: ['#793eea', '#c4b2ff'] },
+  {
+    id: 'mono',
+    name: 'Mono',
+    swatch: ['#141414', '#e2e2e2'],
+    load: () => import('@/components/ui/theme/neutral').then((m) => m.MIMI_THEME_MONO),
+  },
+  {
+    id: 'simple',
+    name: 'Simple',
+    swatch: ['#793eea', '#f1eff6'],
+    load: () => import('@/components/ui/theme/simple').then((m) => m.MIMI_THEME_SIMPLE),
+  },
 ];
 
 export const PRESET_STORAGE_KEY = 'mimi-docs-preset';
@@ -14,10 +36,20 @@ export const PRESET_STYLE_ID = 'mimi-docs-preset';
 /** El de `applyMimiTheme` (`MIMI_THEME_STYLE_ID`), escrito aquí para no traer el tema a `main`. */
 const PAGE_THEME_STYLE_ID = 'mimi-theme';
 
+/** El CSS de un tema, el mismo que escribe `provideMimiTheme`. Vacío en Mimi. */
+export async function siteThemeCss(theme: SiteTheme): Promise<string> {
+  if (!theme.load) return '';
+  const [{ mimiThemeToCss }, preset] = await Promise.all([
+    import('@/components/ui/theme/provider'),
+    theme.load(),
+  ]);
+  return mimiThemeToCss(preset);
+}
+
 /**
  * El tema de Mimi en todo el sitio (selector del menú «Tema»). «Mimi» es el CSS de la librería, sin
- * nada más; «Simple» es un `<style>` que se descarga al elegirlo. La vista previa de los Blocks (un
- * `iframe`) y las otras pestañas lo siguen por el evento `storage`.
+ * nada más; los demás son un `<style>` que se descarga al elegirlos. La vista previa de los Blocks
+ * (un `iframe`) y las otras pestañas lo siguen por el evento `storage`.
  */
 @Injectable({ providedIn: 'root' })
 export class SitePresetService {
@@ -25,7 +57,8 @@ export class SitePresetService {
   private readonly window = this.document.defaultView;
 
   readonly preset = signal<SitePreset>(this.readStored());
-  readonly name = computed(() => SITE_PRESETS.find((p) => p.id === this.preset())!.name);
+  private readonly theme = computed(() => SITE_PRESETS.find((p) => p.id === this.preset())!);
+  readonly name = computed(() => this.theme().name);
 
   constructor() {
     void this.apply();
@@ -46,24 +79,31 @@ export class SitePresetService {
     return this.apply();
   }
 
+  /** El tema anterior se queda hasta que llega el nuevo: así no se ve Mimi entre los dos. */
   private async apply(): Promise<void> {
-    if (this.preset() === 'simple') {
-      const { SIMPLE_THEME_CSS } = await import('./simple-theme');
-      // Mientras llegaba, se pudo volver a «Mimi» o aplicar ya.
-      if (this.preset() !== 'simple' || this.document.getElementById(PRESET_STYLE_ID)) return;
-      const style = this.document.createElement('style');
+    const theme = this.theme();
+    const css = await siteThemeCss(theme);
+    // Mientras llegaba, se pudo elegir otro.
+    if (this.theme() !== theme) return;
+    let style = this.document.getElementById(PRESET_STYLE_ID);
+    if (!css) {
+      style?.remove();
+      return;
+    }
+    if (!style) {
+      style = this.document.createElement('style');
       style.id = PRESET_STYLE_ID;
-      style.textContent = SIMPLE_THEME_CSS;
       // Antes del tema de la página «Tema», para que sus cambios sigan ganando.
       this.document.head.insertBefore(style, this.document.getElementById(PAGE_THEME_STYLE_ID));
-    } else {
-      this.document.getElementById(PRESET_STYLE_ID)?.remove();
     }
+    style.dataset['theme'] = theme.id;
+    style.textContent = css;
   }
 
   private readStored(): SitePreset {
     try {
-      return this.window?.localStorage.getItem(PRESET_STORAGE_KEY) === 'simple' ? 'simple' : 'mimi';
+      const stored = this.window?.localStorage.getItem(PRESET_STORAGE_KEY);
+      return SITE_PRESETS.find((p) => p.id === stored)?.id ?? 'mimi';
     } catch {
       return 'mimi';
     }

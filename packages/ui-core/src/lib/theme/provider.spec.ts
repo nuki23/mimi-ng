@@ -7,7 +7,7 @@ import {
   mimiThemeToCss,
   provideMimiTheme,
 } from './provider';
-import { MIMI_THEME_NEUTRAL } from './neutral';
+import { MIMI_THEME_MONO, MIMI_THEME_NEUTRAL } from './neutral';
 import { MIMI_THEME_SIMPLE } from './simple';
 import type { MimiCardTokens, MimiThemePreset } from './types';
 
@@ -911,15 +911,19 @@ describe('theme-base.css: derivados de las variantes con tono (V.1)', () => {
     }
   });
 
-  it('el preset neutral (R.0) devuelve el tema anterior a la marca', () => {
-    const css = mimiThemeToCss(MIMI_THEME_NEUTRAL);
-    expect(css).toContain('--mimi-primary: oklch(0.205 0 0);');
+  it('«Mono» (0.12.0) es el preset neutral: sin color, con el botón y la luz al revés en oscuro', () => {
+    expect(MIMI_THEME_MONO).toBe(MIMI_THEME_NEUTRAL);
+    const css = mimiThemeToCss(MIMI_THEME_MONO);
+    expect(css).toContain('--mimi-primary: oklch(0.191 0 0);');
     expect(css).toContain('--mimi-background: oklch(1 0 0);');
-    // En oscuro: el primario claro y el fondo de antes.
-    const dark = css.slice(css.lastIndexOf('.dark'));
-    expect(dark).toContain('--mimi-primary: oklch(0.922 0 0);');
-    expect(dark).toContain('--mimi-background: oklch(0.145 0 0);');
-    expect(dark).toContain('--mimi-card: oklch(0.175 0 0);');
+    const dark = css.slice(css.lastIndexOf('\n.dark {'));
+    expect(dark).toContain('--mimi-primary: oklch(0.985 0 0);');
+    expect(dark).toContain('--mimi-primary-solid: var(--mimi-primary);');
+    expect(dark).toContain('--mimi-primary-solid-glow: oklch(0 0 0 / 34%);');
+    expect(dark).toContain('--mimi-background: oklch(0.178 0 0);');
+    // Las formas, la luz y el movimiento son los de Mimi, y los colores de los estados también.
+    expect(css).not.toMatch(/--mimi-(radius|control|glow-strength|glow-rest|motion|highlight)/);
+    expect(css).not.toMatch(/--mimi-(success|warning|info|destructive)/);
   });
 
   it('la marca: escala de violeta con las dos anclas y se expone a Tailwind', () => {

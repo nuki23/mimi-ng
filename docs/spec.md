@@ -1537,6 +1537,24 @@ Se calculan en cada elemento, así que siguen a un `--mimi-radius` puesto en un 
 
 **«Los 8» (0.11.1, 26/12/2026):** Command, Sheet, Sidebar, Tree, File Upload, Color Picker, Image Preview y Toolbar, los que en la 0.11.0 solo recibían las variables, tienen su diseño propio (`docs/diseno/estilo-mimi/DISENO.md`, «Los 8 (0.11.1)»). Lo de cada uno está en su sección de la 13. Vidrio solo en lo que flota: Command, las barras de Image Preview y Toolbar. `utils/picked.ts` (interna, no está en la API) es el anillo de lo elegido sobre un color o una foto en alto contraste: Color Picker e Image Preview.
 
+### 6.8 Los temas (0.12.0)
+
+Diseño aprobado por el usuario el 26/12/2026: `docs/diseno/estilo-mimi/DISENO.md`, «Los seis temas y el brillo». Seis temas, en este orden: Mimi (`theme-base.css`), Mono, Simple, Nube, Tinta y Pop. Cada uno es **un solo archivo tipado** en `theme/` y de él sale todo: el preset, el `.css` que se descarga en el sitio (`mimiThemeToCss`) y lo que copia la CLI. Ningún componente sabe qué tema tiene puesto: lo que un tema necesita y no existe sale como variable opcional, con su respaldo escrito en la clase, y sin ella el componente se ve igual que antes.
+
+| Tema | Archivo            | Export                                                     |
+| ---- | ------------------ | ---------------------------------------------------------- |
+| Mono | `theme/neutral.ts` | `MIMI_THEME_MONO` y `MIMI_THEME_NEUTRAL` (el mismo preset) |
+
+**Mono** es Mimi en blanco y negro: las mismas formas, luz y movimiento; el rojo, el verde, el ámbar y el azul, solo para estados. En oscuro el botón principal es blanco y su luz, negra al 34 %.
+
+**Variables opcionales que agregaron los temas** (sin valor en Mimi):
+
+| Variable                    | Qué controla                                                                                  |
+| --------------------------- | --------------------------------------------------------------------------------------------- |
+| `--mimi-primary-solid-glow` | La luz del botón sólido principal, si es claro. Sin ella, `--mimi-glow-solid` y `-solid-edge` |
+
+**Pruebas:** `contrast.spec.ts` mide cada tema con el CSS que genera `mimiThemeToCss` (texto 4,5:1; borde de los campos, foco y lo elegido, 3:1) y `e2e/themes.spec.ts` pasa axe por «Estados», en claro y oscuro.
+
 ## 7. Personalización (cuatro niveles)
 
 1. **Tema:** `mimi.preset.ts` o variables en CSS. Afecta a toda la app.
@@ -1732,7 +1750,7 @@ Lee los `h2[id]` y `h3[id]` del contenido de la página con un `MutationObserver
 
 - `ThemeService` (signals): si el usuario no eligió, **oscuro** (`SITE_DEFAULT_SCHEME`; diseño nuevo, 08/12/2026: oscuro por defecto, sin seguir `prefers-color-scheme`; antes seguía al sistema; D-1, confirmado por el usuario el 08/12/2026: oscuro aunque el sistema esté en claro).
 - **Menú «Tema»** (`layout/site-header-menus.ts`, Dropdown Menu de Mimi, diseño del 24/12/2026, «Ajustes 0.11.0»): cada tema en una fila de 40 px (`menuitemradio`), con 4 px entre ellas, dos círculos de color de 18 px y **solo el nombre**; cómo es cada tema y cómo se activa «Simple» lo dice `/docs/theme`. Una sola píldora (`mimiListPill="return"` en el grupo): gris sobre lo que no está elegido, violeta suave con borde en lo elegido, y vuelve a él al salir; en «Simple», el check a la derecha. Debajo, la etiqueta «Tamaño» y `sm · md · lg` en un **control segmentado** de 38 px con piezas de 28 y esquinas paralelas (un `mimi-menu-radio-group` en `flex-row`, con el aspecto de Toggle Group); en la hoja del teléfono, filas y piezas de 44. Siguen siendo `menuitemradio`, y ↑ y ↓ los recorren con el resto del menú; «Crea el tuyo» desactivado con la insignia «Próximamente». Todo el texto, a la izquierda. En el teléfono, el mismo menú en la hoja (con los arreglos de la M.35). `align="end"` como atributo. `toggle()` guarda la elección en `localStorage` (`mimi-docs-theme`, con try/catch) y pone o quita `.dark` en `<html>`. Es una decisión solo del sitio: los componentes siguen en claro por defecto.
-- **Tema del sitio** (`core/site-preset.service.ts`, 0.10.0): «Mimi» (por defecto, sin nada agregado) o «Simple» (el CSS de `MIMI_THEME_SIMPLE` en `<style id="mimi-docs-preset">`, que se descarga al elegirlo). Se guarda en `mimi-docs-preset`. La vista previa de los Blocks y las otras pestañas lo siguen por el evento `storage`. El `<style>` va antes del de `/docs/theme`, que sigue ganando. En el menú, con «Mimi» el tema y el tamaño elegidos van en violeta suave con borde y sin check; con «Simple», como antes.
+- **Tema del sitio** (`core/site-preset.service.ts`, 0.10.0): «Mimi» (por defecto, sin nada agregado) u otro de `SITE_PRESETS` (el CSS de su preset en `<style id="mimi-docs-preset" data-theme="…">`, que se descarga al elegirlo; el anterior se queda hasta que llega). Se guarda en `mimi-docs-preset`. La vista previa de los Blocks y las otras pestañas lo siguen por el evento `storage`. El `<style>` va antes del de `/docs/theme`, que sigue ganando. En el menú, con «Mimi» el tema y el tamaño elegidos van en violeta suave con borde y sin check; con «Simple», como antes.
 - **Tamaño del sitio** (`core/site-size.service.ts`, 08/12/2026): `sm` por defecto, `md` o `lg` desde el menú «Tema»; se guarda en `mimi-docs-size`. Usa el mecanismo de contenedor de Mimi (`mimiSize`, spec 4): `data-size` en `<html>` (la escala `[data-size]` del tema llega por la cascada a todo lo que no fija su tamaño, también a los overlays) y el servicio como `MIMI_SIZE` en la raíz (`app.config.ts`), para los componentes que leen el tamaño en código. Los ejemplos que no fijan tamaño siguen al sitio. Los componentes siguen en `md` por defecto.
 - Un script pequeño en el `<head>` de `index.html` aplica `.dark` y `data-size` antes de que cargue Angular, con las mismas claves y valores por defecto, para evitar el parpadeo al recargar.
 - Las pruebas de extremo a extremo guardan `md` y el modo que pide cada prueba como elección del usuario (`apps/docs/e2e/fixtures.ts`), para medir los componentes en sus valores por defecto; `test.use({ siteDefaults: true })` prueba los del sitio (`site-header.spec.ts`).
@@ -2039,7 +2057,7 @@ Cada color de superficie o de acción tiene su pareja de texto (`-foreground`): 
 | `--mimi-input-readonly`         | Fondo de solo lectura                                                      | 70 % `muted` + fondo campo  | 70 % `muted` + fondo campo  | —                               |
 | `--mimi-ring`                   | Anillo de foco                                                             | `brand-500`                 | `brand-400`                 | —                               |
 
-Los grises llevan el tono 292 de la marca con croma 0,014, 0,007 en los casi blancos y casi negros («malva medio», decidido por el usuario el 14/11/2026; antes, «malva suave», 0,006); `brand-600`, `brand-500` y `brand-400` son la escala de la sección 6.1. `MIMI_THEME_NEUTRAL` los vuelve a poner en croma 0.
+Los grises llevan el tono 292 de la marca con croma 0,014, 0,007 en los casi blancos y casi negros («malva medio», decidido por el usuario el 14/11/2026; antes, «malva suave», 0,006); `brand-600`, `brand-500` y `brand-400` son la escala de la sección 6.1. `MIMI_THEME_NEUTRAL` (el tema «Mono», 6.8) los pone en croma 0.
 
 #### Derivados
 

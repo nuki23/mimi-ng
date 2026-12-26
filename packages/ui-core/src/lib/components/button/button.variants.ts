@@ -19,7 +19,7 @@ export type MimiButtonTone = 'primary' | 'secondary' | 'success' | 'warning' | '
 const TONE_CLASSES = {
   primary: {
     solid:
-      'border-[color:var(--mimi-primary-solid-border,transparent)] bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-primary-solid-hover,var(--mimi-primary-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary-hover))] active:not-aria-busy:ring-ring-soft',
+      '[--mimi-light-tint:var(--mimi-primary-solid-glow)] border-[color:var(--mimi-primary-solid-border,transparent)] bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-primary-solid-hover,var(--mimi-primary-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary-hover))] active:not-aria-busy:ring-ring-soft',
     soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-secondary))] text-secondary-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-primary-soft-hover))]',
     outline:
       'border-[color:var(--mimi-rim,var(--mimi-primary-border))] bg-transparent text-secondary-foreground hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,var(--mimi-primary-border))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-primary-subtle))]',
