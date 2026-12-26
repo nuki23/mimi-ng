@@ -54,11 +54,11 @@ const TRIGGER_CLASSES = cn(
 const INDICATOR_CLASSES = cn(
   'box-content size-4 rounded-[var(--mimi-radius-mark,0px)] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-soft-bg,transparent)] p-[var(--mimi-box-icon-px,0px)] text-muted-foreground',
   '[[data-state=open]>&]:border-[color:var(--mimi-selected-border,transparent)] [[data-state=open]>&]:bg-[color:var(--mimi-selected-bg,transparent)] [[data-state=open]>&]:text-[color:var(--mimi-selected-fg,var(--mimi-muted-foreground))]',
-  'transition-[rotate] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none',
+  'transition-[rotate] duration-[calc(300ms*var(--mimi-motion-scale,1))] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none',
 );
 
 const PANEL_CLASSES =
-  'grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none data-[state=open]:grid-rows-[1fr]';
+  'grid grid-rows-[0fr] transition-[grid-template-rows] duration-[calc(300ms*var(--mimi-motion-scale,1))] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none data-[state=open]:grid-rows-[1fr]';
 
 const CONTENT_CLASSES =
   'px-[var(--mimi-accordion-px,1rem)] pb-[var(--mimi-accordion-px,1rem)] text-[length:var(--mimi-accordion-content-text,0.84375rem)] leading-[1.6] text-pretty text-muted-foreground';

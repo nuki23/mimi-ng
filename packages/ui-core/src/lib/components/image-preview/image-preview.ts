@@ -72,16 +72,16 @@ const GLASS =
 /** Una barra de vidrio: las herramientas van juntas, y cada flecha, en la suya. */
 const BAR = cn(
   GLASS,
-  'inline-flex max-w-full shrink-0 flex-wrap items-center gap-[var(--mimi-image-preview-gap,0.5rem)] rounded-full bg-[color:var(--mimi-panel-glass,transparent)] p-[var(--mimi-image-preview-bar-p,0px)] shadow-[shadow:var(--mimi-float-shadow,0_0_transparent)] pointer-coarse:gap-[max(var(--mimi-image-preview-gap,0.5rem),6px)]',
+  'inline-flex max-w-full shrink-0 flex-wrap items-center gap-[var(--mimi-image-preview-gap,0.5rem)] rounded-[var(--mimi-radius-full,9999px)] bg-[color:var(--mimi-panel-glass,transparent)] p-[var(--mimi-image-preview-bar-p,0px)] shadow-[shadow:var(--mimi-float-shadow,0_0_transparent)] pointer-coarse:gap-[max(var(--mimi-image-preview-gap,0.5rem),6px)]',
 );
 /** El nombre y el contador, en su propia cápsula, del alto de la barra. */
 const TITLE = cn(
   GLASS,
-  'm-0 flex min-h-[var(--mimi-group-h,0px)] max-w-full min-w-0 items-center gap-2 rounded-full bg-[color:var(--mimi-panel-glass,var(--mimi-popover))] px-[var(--mimi-image-preview-px,0.75rem)] py-1.5 text-[length:var(--mimi-row-text,0.875rem)] leading-5 shadow-[shadow:var(--mimi-float-shadow,var(--mimi-shadow-popover))]',
+  'm-0 flex min-h-[var(--mimi-group-h,0px)] max-w-full min-w-0 items-center gap-2 rounded-[var(--mimi-radius-full,9999px)] bg-[color:var(--mimi-panel-glass,var(--mimi-popover))] px-[var(--mimi-image-preview-px,0.75rem)] py-1.5 text-[length:var(--mimi-row-text,0.875rem)] leading-5 shadow-[shadow:var(--mimi-float-shadow,var(--mimi-shadow-popover))]',
 );
 /** Los botones redondos del visor: 10 px menos que su barra (como mucho, 40 px). */
 const TOOL =
-  'relative mimi-touch-y inline-flex size-[var(--mimi-image-preview-tool,min(var(--mimi-group-piece-h,36px),40px))] shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-[color:var(--mimi-image-preview-disc,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-image-preview-disc-shadow,var(--mimi-shadow-popover))] mimi-transition hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] active:scale-(--mimi-press-scale-sm) aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:hover:bg-[color:var(--mimi-image-preview-disc,var(--mimi-popover))] aria-disabled:active:scale-100 [&_svg]:size-[min(calc(var(--mimi-group-piece-h,36px)*0.667),18px)]';
+  'relative mimi-touch-y inline-flex size-[var(--mimi-image-preview-tool,min(var(--mimi-group-piece-h,36px),40px))] shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-full,9999px)] border-0 bg-[color:var(--mimi-image-preview-disc,var(--mimi-popover))] text-popover-foreground shadow-[shadow:var(--mimi-image-preview-disc-shadow,var(--mimi-shadow-popover))] mimi-transition hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] active:scale-(--mimi-press-scale-sm) aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:hover:bg-[color:var(--mimi-image-preview-disc,var(--mimi-popover))] aria-disabled:active:scale-100 [&_svg]:size-[min(calc(var(--mimi-group-piece-h,36px)*0.667),18px)]';
 /** El foco de los botones del visor, dentro: sobre su superficie y no sobre el fondo oscurecido. */
 const TOOL_FOCUS = 'focus-visible:-outline-offset-4';
 /** La tira: una caja de vidrio en paralelo a sus miniaturas. */
@@ -439,7 +439,7 @@ export class MimiImagePreview {
       // Al arrastrar, la imagen va con el dedo: sin transición.
       this.dragging()
         ? 'transition-none'
-        : 'transition-[transform,translate] duration-200 ease-[ease] motion-reduce:transition-none',
+        : 'transition-[transform,translate] duration-[calc(200ms*var(--mimi-motion-scale,1))] ease-[ease] motion-reduce:transition-none',
     ),
   );
   protected readonly announcement = computed(() => {

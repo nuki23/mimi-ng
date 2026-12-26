@@ -75,10 +75,11 @@ const toolbarVariants = cva(
 );
 
 const ITEM_CLASSES = cn(
-  'relative mimi-touch inline-flex size-[var(--mimi-toolbar-item-s,var(--mimi-toolbar-item-size,40px))] shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-foreground',
+  'relative mimi-touch inline-flex size-[var(--mimi-toolbar-item-s,var(--mimi-toolbar-item-size,40px))] shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-full,9999px)] border-0 bg-transparent p-0 text-foreground',
   '[&_svg]:size-[var(--mimi-toolbar-icon,18px)] [&_svg]:shrink-0',
-  // Las transiciones del diseño; con movimiento reducido, solo los colores.
-  '[transition:background-color_.2s_ease,color_.2s_ease,box-shadow_.35s_cubic-bezier(.2,.8,.2,1),scale_.15s_cubic-bezier(.2,.8,.2,1)]',
+  // Las transiciones del diseño (`--mimi-toolbar-transition`, para temas); con movimiento reducido,
+  // solo los colores.
+  '[transition:var(--mimi-toolbar-transition,background-color_.2s_ease,color_.2s_ease,box-shadow_.35s_cubic-bezier(.2,.8,.2,1),scale_.15s_cubic-bezier(.2,.8,.2,1))]',
   'motion-reduce:[transition:background-color_.2s_ease,color_.2s_ease]',
   // En «Mimi» (0.11.1): gris con el puntero, y violeta suave con borde lo encendido. La herramienta
   // activa la pinta la píldora compartida (`mimiListPill`), que va de una a otra. En «Simple», hover:
@@ -109,7 +110,7 @@ const ITEM_CLASSES = cn(
 );
 
 const COUNT_CLASSES =
-  'pointer-events-none absolute -top-[3px] -end-[3px] inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-[5px] text-[0.65625rem] font-bold text-primary-foreground shadow-[shadow:var(--mimi-toolbar-count-shadow,0_0_0_2px_var(--mimi-background))]';
+  'pointer-events-none absolute -top-[3px] -end-[3px] inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-primary px-[5px] text-[0.65625rem] font-bold text-primary-foreground shadow-[shadow:var(--mimi-toolbar-count-shadow,0_0_0_2px_var(--mimi-background))]';
 
 /** La píldora de las herramientas (`kind="tool"`): solo va de la activa a la siguiente. Uso interno. */
 @Directive()

@@ -124,7 +124,7 @@ export class MimiRadioGroupIcon {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'inline-flex shrink-0 text-muted-foreground group-data-[state=checked]/radio:text-[color:var(--mimi-radio-group-checked,var(--mimi-primary))] [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0',
+      'inline-flex shrink-0 text-muted-foreground group-data-[state=checked]/radio:text-[color:var(--mimi-radio-group-checked,var(--mimi-primary-text,var(--mimi-primary)))] [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0',
       this.userClass(),
     ),
   );

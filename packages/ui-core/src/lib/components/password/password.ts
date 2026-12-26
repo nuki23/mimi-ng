@@ -177,7 +177,7 @@ let nextId = 0;
           >
             @for (bar of bars(); track $index) {
               <span
-                class="h-[var(--mimi-password-meter-height,6px)] rounded-full transition-colors duration-300 motion-reduce:transition-none"
+                class="h-[var(--mimi-password-meter-height,6px)] rounded-[var(--mimi-radius-full,9999px)] transition-colors duration-[calc(300ms*var(--mimi-motion-scale,1))] motion-reduce:transition-none"
                 [class]="bar"
               ></span>
             }

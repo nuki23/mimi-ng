@@ -121,7 +121,12 @@ describe('injectMimiConfirm', { timeout: 20_000 }, () => {
     }
     expect(panel()!.classList).not.toContain('w-[var(--mimi-dialog-width,420px)]');
     const title = container()!.querySelector('h2')!;
-    for (const cls of ['text-base', 'leading-[1.3]', 'tracking-normal', 'font-bold']) {
+    for (const cls of [
+      'text-base',
+      'leading-[1.3]',
+      'tracking-normal',
+      'font-[weight:var(--mimi-heading-weight,700)]',
+    ]) {
       expect(title.classList).toContain(cls);
     }
     expect(title.classList).not.toContain('text-[1.125rem]');
@@ -216,7 +221,7 @@ describe('injectMimiConfirm', { timeout: 20_000 }, () => {
     const icon = container()!.querySelector<HTMLElement>('[data-slot="icon"]')!;
     expect(icon.getAttribute('aria-hidden')).toBe('true');
     expect(icon.querySelector('[data-test="svg"]')).not.toBeNull();
-    for (const cls of ['size-10', 'rounded-full', '[&_svg]:size-5']) {
+    for (const cls of ['size-10', 'rounded-[var(--mimi-radius-full,9999px)]', '[&_svg]:size-5']) {
       expect(icon.classList).toContain(cls);
     }
   });

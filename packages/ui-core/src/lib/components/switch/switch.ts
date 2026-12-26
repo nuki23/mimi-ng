@@ -130,7 +130,7 @@ export class MimiSwitch implements FormCheckboxControl, MimiFieldControl {
   // sus respaldos). El borde transparente del pulgar solo se ve en alto contraste, donde el
   // navegador quita los fondos.
   protected readonly trackClasses = cn(
-    'peer group relative mimi-touch inline-flex h-[var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))] w-[var(--mimi-switch-w,var(--mimi-switch-width,2.25rem))] shrink-0 items-center rounded-full border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-choice-switch-border,transparent)] bg-[color:var(--mimi-switch-track-off,var(--mimi-switch-off))] p-[calc(0.125rem_-_var(--mimi-border-width,1px))]',
+    'peer group relative mimi-touch inline-flex h-[var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))] w-[var(--mimi-switch-w,var(--mimi-switch-width,2.25rem))] shrink-0 items-center rounded-[var(--mimi-radius-full,9999px)] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-choice-switch-border,transparent)] bg-[color:var(--mimi-switch-track-off,var(--mimi-switch-off))] p-[calc(0.125rem_-_var(--mimi-border-width,1px))]',
     // Clic: se hunde poco y le crece el halo, como Button (utils/field-styles, profundidad B).
     'mimi-transition',
     choicePressStyles,
@@ -149,7 +149,8 @@ export class MimiSwitch implements FormCheckboxControl, MimiFieldControl {
 
   // Pulgar: alto de la pista menos el padding (16px); al encender se desplaza ancho − alto (16px).
   protected readonly thumbClasses = cn(
-    'pointer-events-none block size-[calc(var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))_-_0.25rem)] rounded-full border-[length:var(--mimi-border-width,1px)] border-transparent bg-[color:var(--mimi-switch-thumb,var(--mimi-choice-thumb,var(--mimi-background)))] shadow-thumb mimi-transition',
+    // Para temas: más margen hasta la pista (`--mimi-thumb-inset`) y su radio (`--mimi-thumb-radius`).
+    'm-[var(--mimi-thumb-inset,0px)] pointer-events-none block size-[calc(var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))_-_0.25rem_-_2*var(--mimi-thumb-inset,0px))] rounded-[var(--mimi-thumb-radius,var(--mimi-radius-full,9999px))] border-[length:var(--mimi-border-width,1px)] border-transparent bg-[color:var(--mimi-switch-thumb,var(--mimi-choice-thumb,var(--mimi-background)))] shadow-thumb mimi-transition',
     'group-data-[state=checked]:translate-x-[calc(var(--mimi-switch-w,var(--mimi-switch-width,2.25rem))_-_var(--mimi-switch-h,var(--mimi-switch-height,1.25rem)))] group-data-[state=checked]:bg-[color:color-mix(in_srgb,var(--mimi-switch-track-on,var(--mimi-primary))_var(--mimi-choice-dot-mix,0%),var(--mimi-primary-foreground))]',
     'group-disabled:shadow-none',
   );

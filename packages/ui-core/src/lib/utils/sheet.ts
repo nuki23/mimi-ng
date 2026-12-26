@@ -108,7 +108,7 @@ let nextId = 0;
 const BACKDROP_CLASSES = [
   'bg-[color:var(--mimi-sheet-overlay,var(--mimi-overlay))]',
   'backdrop-blur-[var(--mimi-sheet-overlay-blur,var(--mimi-overlay-blur))]',
-  'duration-150!',
+  'duration-[max(1ms,calc(150ms*var(--mimi-motion-scale,1)))]!',
   'motion-reduce:duration-[1ms]!',
 ];
 
@@ -444,7 +444,7 @@ const ICON_BUTTON_CLASSES = cn(
         (pointerdown)="onDragStart($event)"
       >
         <span
-          class="h-1 w-10 rounded-full bg-[color:var(--mimi-sheet-handle,var(--mimi-muted-foreground))]"
+          class="h-1 w-10 rounded-[var(--mimi-radius-full,9999px)] bg-[color:var(--mimi-sheet-handle,var(--mimi-muted-foreground))]"
         ></span>
       </div>
     }
@@ -480,7 +480,7 @@ const ICON_BUTTON_CLASSES = cn(
         @if (host.headerTitle()) {
           <h2
             data-slot="title"
-            class="min-w-0 flex-1 truncate text-base leading-tight font-bold"
+            class="min-w-0 flex-1 truncate font-[family-name:var(--mimi-font-heading,inherit)] text-base leading-tight font-[weight:var(--mimi-heading-weight,700)]"
             [id]="host.titleId"
           >
             {{ host.headerTitle() }}
@@ -595,10 +595,11 @@ const ICON_BUTTON_CLASSES = cn(
     }
     :host([data-state='open'][data-side='full']) {
       animation-name: mimi-sheet-in-full;
-      animation-duration: 0.2s;
+      animation-duration: calc(0.2s * var(--mimi-motion-scale, 1));
     }
     :host([data-state='closed']) {
-      animation: mimi-sheet-out-bottom 0.28s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+      animation: mimi-sheet-out-bottom calc(0.28s * var(--mimi-motion-scale, 1))
+        cubic-bezier(0.32, 0.72, 0, 1) forwards;
     }
     :host([data-state='closed'][data-side='left']) {
       animation-name: mimi-sheet-out-left;
@@ -608,7 +609,7 @@ const ICON_BUTTON_CLASSES = cn(
     }
     :host([data-state='closed'][data-side='full']) {
       animation-name: mimi-sheet-out-full;
-      animation-duration: 0.15s;
+      animation-duration: calc(0.15s * var(--mimi-motion-scale, 1));
     }
     :host([data-dragging]) {
       animation: none;

@@ -10,7 +10,8 @@ export type MimiBadgeVariant = 'solid' | 'soft' | 'outline';
 export type MimiBadgeTone = 'primary' | 'secondary' | 'success' | 'warning' | 'info' | 'danger';
 
 /** Punto decorativo de outline (un ::before vacío: no lo leen los lectores de pantalla). */
-const DOT = "gap-1.5 before:size-1.5 before:shrink-0 before:rounded-full before:content-['']";
+const DOT =
+  "gap-1.5 before:size-1.5 before:shrink-0 before:rounded-[var(--mimi-radius-full,9999px)] before:content-['']";
 
 /**
  * Colores de cada tono en cada variante. Clases completas y literales para Tailwind. Outline lleva un punto del color del
@@ -19,33 +20,35 @@ const DOT = "gap-1.5 before:size-1.5 before:shrink-0 before:rounded-full before:
  */
 const TONE_CLASSES = {
   primary: {
-    solid: 'border-transparent bg-primary text-primary-foreground',
-    soft: 'border-transparent bg-secondary text-secondary-foreground',
+    solid: 'border-[color:var(--mimi-badge-border,transparent)] bg-primary text-primary-foreground',
+    soft: 'border-[color:var(--mimi-badge-border,transparent)] bg-secondary text-secondary-foreground',
     outline: `border-border bg-transparent text-foreground ${DOT} before:bg-primary`,
   },
   secondary: {
-    solid: 'border-transparent bg-secondary text-secondary-foreground',
-    soft: 'border-transparent bg-muted text-foreground',
+    solid:
+      'border-[color:var(--mimi-badge-border,transparent)] bg-secondary text-secondary-foreground',
+    soft: 'border-[color:var(--mimi-badge-border,transparent)] bg-muted text-foreground',
     outline: 'border-border bg-transparent text-foreground',
   },
   success: {
-    solid: 'border-transparent bg-success text-success-foreground',
-    soft: 'border-transparent bg-success-soft text-success-soft-foreground',
+    solid: 'border-[color:var(--mimi-badge-border,transparent)] bg-success text-success-foreground',
+    soft: 'border-[color:var(--mimi-badge-border,transparent)] bg-success-soft text-success-soft-foreground',
     outline: `border-border bg-transparent text-foreground ${DOT} before:bg-success`,
   },
   warning: {
-    solid: 'border-transparent bg-warning text-warning-foreground',
-    soft: 'border-transparent bg-warning-soft text-warning-soft-foreground',
+    solid: 'border-[color:var(--mimi-badge-border,transparent)] bg-warning text-warning-foreground',
+    soft: 'border-[color:var(--mimi-badge-border,transparent)] bg-warning-soft text-warning-soft-foreground',
     outline: `border-border bg-transparent text-foreground ${DOT} before:bg-warning`,
   },
   info: {
-    solid: 'border-transparent bg-info text-info-foreground',
-    soft: 'border-transparent bg-info-soft text-info-soft-foreground',
+    solid: 'border-[color:var(--mimi-badge-border,transparent)] bg-info text-info-foreground',
+    soft: 'border-[color:var(--mimi-badge-border,transparent)] bg-info-soft text-info-soft-foreground',
     outline: `border-border bg-transparent text-foreground ${DOT} before:bg-info`,
   },
   danger: {
-    solid: 'border-transparent bg-destructive text-destructive-foreground',
-    soft: 'border-transparent bg-destructive-soft text-destructive-soft-foreground',
+    solid:
+      'border-[color:var(--mimi-badge-border,transparent)] bg-destructive text-destructive-foreground',
+    soft: 'border-[color:var(--mimi-badge-border,transparent)] bg-destructive-soft text-destructive-soft-foreground',
     outline: `border-border bg-transparent text-foreground ${DOT} before:bg-destructive`,
   },
 } as const satisfies Record<MimiBadgeTone, Record<MimiBadgeVariant, string>>;

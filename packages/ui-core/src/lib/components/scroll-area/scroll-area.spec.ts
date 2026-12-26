@@ -97,7 +97,9 @@ describe('MimiScrollArea', () => {
     // En Chrome, Edge y Safari: fina, sin botones de flecha, pulgar redondeado.
     expect(classes).toContain('[&::-webkit-scrollbar]:size-[var(--mimi-scrollbar-size,10px)]');
     expect(classes).toContain('[&::-webkit-scrollbar-button]:hidden');
-    expect(classes).toContain('[&::-webkit-scrollbar-thumb]:rounded-full');
+    expect(classes).toContain(
+      '[&::-webkit-scrollbar-thumb]:rounded-[var(--mimi-radius-full,9999px)]',
+    );
     expect(classes.some((c) => c.startsWith('[&::-webkit-scrollbar-thumb:hover]:bg-'))).toBe(true);
     // Nada de ::-webkit-scrollbar queda detrás de un @supports: va primero.
     const webkit = classes.filter(

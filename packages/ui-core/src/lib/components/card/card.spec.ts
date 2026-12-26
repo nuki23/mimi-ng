@@ -139,7 +139,7 @@ describe('MimiCard (R.19: superficie y piezas opcionales)', () => {
     expect(title.tagName).toBe('H3');
     expect(title.hasAttribute('role')).toBe(false);
     expect(title.classList).toContain('text-lg');
-    expect(title.classList).toContain('font-semibold');
+    expect(title.classList).toContain('font-[weight:var(--mimi-heading-weight,600)]');
     expect(q('#full [mimiCardDescription]').classList).toContain('text-muted-foreground');
     expect(q('#full [mimiCardFooter]').classList).toContain('justify-end');
   });

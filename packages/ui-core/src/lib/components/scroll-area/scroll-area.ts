@@ -54,7 +54,7 @@ const WEBKIT = cn(
   '[&::-webkit-scrollbar]:size-[var(--mimi-scrollbar-size,10px)]',
   '[&::-webkit-scrollbar-button]:hidden [&::-webkit-scrollbar-corner]:bg-transparent',
   '[&::-webkit-scrollbar-track]:bg-[color:var(--mimi-scrollbar-track,transparent)]',
-  '[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-[length:calc(var(--mimi-scrollbar-size,10px)*0.3)] [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-transparent [&::-webkit-scrollbar-thumb]:bg-clip-padding',
+  '[&::-webkit-scrollbar-thumb]:rounded-[var(--mimi-radius-full,9999px)] [&::-webkit-scrollbar-thumb]:border-[length:calc(var(--mimi-scrollbar-size,10px)*0.3)] [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-transparent [&::-webkit-scrollbar-thumb]:bg-clip-padding',
   '[&::-webkit-scrollbar-thumb]:bg-[color:var(--mimi-scrollbar-thumb,color-mix(in_oklab,var(--mimi-foreground)_18%,transparent))]',
   '[&::-webkit-scrollbar-thumb:hover]:bg-[color:var(--mimi-scrollbar-thumb-hover,color-mix(in_oklab,var(--mimi-foreground)_32%,transparent))]',
 );

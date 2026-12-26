@@ -1104,6 +1104,9 @@ export interface MimiRadiusTokens {
 export interface MimiFontTokens {
   sans?: string;
   mono?: string;
+  heading?: string; // títulos, etiquetas y números: 0.12.0, 6.8
+  label?: string;
+  number?: string;
 }
 
 export interface MimiMotionTokens {
@@ -1541,17 +1544,36 @@ Se calculan en cada elemento, así que siguen a un `--mimi-radius` puesto en un 
 
 Diseño aprobado por el usuario el 26/12/2026: `docs/diseno/estilo-mimi/DISENO.md`, «Los seis temas y el brillo». Seis temas, en este orden: Mimi (`theme-base.css`), Mono, Simple, Nube, Tinta y Pop. Cada uno es **un solo archivo tipado** en `theme/` y de él sale todo: el preset, el `.css` que se descarga en el sitio (`mimiThemeToCss`) y lo que copia la CLI. Ningún componente sabe qué tema tiene puesto: lo que un tema necesita y no existe sale como variable opcional, con su respaldo escrito en la clase, y sin ella el componente se ve igual que antes.
 
-| Tema | Archivo            | Export                                                     |
-| ---- | ------------------ | ---------------------------------------------------------- |
-| Mono | `theme/neutral.ts` | `MIMI_THEME_MONO` y `MIMI_THEME_NEUTRAL` (el mismo preset) |
+| Tema  | Archivo            | Export                                                     |
+| ----- | ------------------ | ---------------------------------------------------------- |
+| Mono  | `theme/neutral.ts` | `MIMI_THEME_MONO` y `MIMI_THEME_NEUTRAL` (el mismo preset) |
+| Tinta | `theme/tinta.ts`   | `MIMI_THEME_TINTA`                                         |
+
+Los temas de la 0.12.0 (Nube, Tinta y Pop) **no están en `theme/index.ts`** ni los copia `ng add`: se agregan uno por uno y se importan de su archivo (`@/components/ui/theme/tinta`). Sus letras las pone la app; sin ellas, se ven las del sistema.
 
 **Mono** es Mimi en blanco y negro: las mismas formas, luz y movimiento; el rojo, el verde, el ámbar y el azul, solo para estados. En oscuro el botón principal es blanco y su luz, negra al 34 %.
 
+**Tinta** es papel electrónico: papel `#FCFAF4` y tinta `#1B1A17` (en oscuro, `#171613` y `#ECE8DD`), líneas de 1 px, todo recto y sin sombras, vidrio, luz ni movimiento. Todos los tonos son de tinta: un estado se distingue por su ícono, su texto y su borde de 2 px. Lo elegido va en tinta sólida con letra de papel; el puntero y la pista de Progress llevan una trama de puntos. Letras: Schibsted Grotesk y, en etiquetas y números, Spline Sans Mono. **Se mueven** solo los indicadores de carga (giran o cruzan), que dicen que la app sigue trabajando; **es redondo** solo Radio Group, para no confundirse con Checkbox.
+
 **Variables opcionales que agregaron los temas** (sin valor en Mimi):
 
-| Variable                    | Qué controla                                                                                  |
-| --------------------------- | --------------------------------------------------------------------------------------------- |
-| `--mimi-primary-solid-glow` | La luz del botón sólido principal, si es claro. Sin ella, `--mimi-glow-solid` y `-solid-edge` |
+| Variable                                                                 | Qué controla                                                                                                                                           |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--mimi-primary-solid-glow`                                              | La luz del botón sólido principal, si es claro. Sin ella, `--mimi-glow-solid` y `-solid-edge`                                                          |
+| `--mimi-primary-text`                                                    | El color principal cuando es **texto** (enlaces, «Crear», contadores), si el de relleno no se lee sobre la página. Sin ella, `--mimi-primary`          |
+| `--mimi-radius-full`                                                     | El radio de lo que es redondo (Badge, Switch, Slider, Progress, puntos). Sin ella, `9999px`. Radio Group no la usa                                     |
+| `--mimi-font-heading`, `--mimi-heading-weight`                           | Letra y peso de los títulos (Card, Dialog, Sheet, Popover, Confirm, Empty). En el preset, `fonts.heading`                                              |
+| `--mimi-font-label`, `--mimi-label-case`, `--mimi-label-tracking`        | Letra, mayúsculas y espaciado de las etiquetas (Form Field, grupos de listas y menús, encabezados de Table). En el preset, `fonts.label`               |
+| `--mimi-font-number`                                                     | Letra de los números (Calendar, Pagination, Progress, Slider, Number Input, Input OTP, Time Picker, Stepper, contadores). En el preset, `fonts.number` |
+| `--mimi-selected-over`, `--mimi-selected-muted`                          | Lo elegido de un color **sólido**: su fondo con el puntero encima, y el texto de ayuda y el anillo del foco dentro de él                               |
+| `--mimi-hover-pattern`, `--mimi-hover-pattern-on`, `--mimi-pattern-size` | Trama bajo el puntero: la imagen, `1` para verla en los botones y el tamaño de la repetición                                                           |
+| `--mimi-track-pattern`, `--mimi-track-line`                              | Progress: la trama de la pista y el grosor de su borde                                                                                                 |
+| `--mimi-tone-border-width`                                               | Grosor del borde de los estados: campos con error, Input OTP correcto y Toast con tono                                                                 |
+| `--mimi-badge-border`                                                    | Borde de Badge `solid` y `soft`. Sin ella, transparente                                                                                                |
+| `--mimi-thumb-inset`, `--mimi-thumb-radius`                              | El pulgar de Switch: cuánto se separa de la pista y su radio                                                                                           |
+| `--mimi-toolbar-transition`                                              | La transición de Toolbar y sus herramientas (`none` la quita)                                                                                          |
+
+`--mimi-motion-scale` (`effects.motion`) también escala desde la 0.12.0 las duraciones que cada componente tenía escritas (paneles, giros de flechas, luz): con `0`, nada se mueve salvo los indicadores de carga. `--mimi-field-edge`, `--mimi-muted-here`, `--mimi-ring-here`, `--mimi-light-pattern` y `-on` son internas: las escriben los componentes.
 
 **Pruebas:** `contrast.spec.ts` mide cada tema con el CSS que genera `mimiThemeToCss` (texto 4,5:1; borde de los campos, foco y lo elegido, 3:1) y `e2e/themes.spec.ts` pasa axe por «Estados», en claro y oscuro.
 

@@ -11,6 +11,7 @@
 import { MIMI_THEME_MONO, MIMI_THEME_NEUTRAL } from './neutral';
 import { mimiThemeToCss } from './provider';
 import { MIMI_THEME_SIMPLE } from './simple';
+import { MIMI_THEME_TINTA } from './tinta';
 import type { MimiThemePreset } from './types';
 
 type Oklab = { L: number; a: number; b: number; alpha: number };
@@ -501,7 +502,11 @@ describe('Contraste AA de los tokens (theme-base.css)', () => {
  * con las reglas del navegador: `:root` del preset va después de todo el tema base, también de su
  * `.dark`. Una variable en `initial` no existe: el componente usa su respaldo.
  */
-const CONTRAST_THEMES: readonly MimiThemePreset[] = [MIMI_THEME_MONO, MIMI_THEME_SIMPLE];
+const CONTRAST_THEMES: readonly MimiThemePreset[] = [
+  MIMI_THEME_MONO,
+  MIMI_THEME_SIMPLE,
+  MIMI_THEME_TINTA,
+];
 
 function contrastThemeModes(preset: MimiThemePreset): [string, Map<string, string>][] {
   const css = mimiThemeToCss(preset);
@@ -545,8 +550,14 @@ describe.each(CONTRAST_THEMES.map((t) => [t.name, t] as const))('Contraste: %s',
     it(`${modeName}: cada texto sobre su fondo, ≥ 4,5:1`, () => {
       const low = CONTRAST_PAIRS.flatMap(([what, text, bg]) => {
         if (!has(text, bg)) return [];
-        // El principal como texto, donde un tema lo separa de su relleno.
-        const ink = text === 'primary' ? 'var(--mimi-primary-text, var(--mimi-primary))' : text;
+        // El principal como texto, donde un tema lo separa de su relleno; y los textos tenues de lo
+        // elegido, donde lo pinta de un color sólido.
+        const ink =
+          text === 'primary'
+            ? 'var(--mimi-primary-text, var(--mimi-primary))'
+            : bg === 'selected-bg' && text === 'highlight-muted'
+              ? 'var(--mimi-selected-muted, var(--mimi-highlight-muted))'
+              : text;
         return ['background', 'card', 'popover'].flatMap((surface) => {
           const under = paint('background', surface, bg);
           const got = ratio(paint('background', surface, bg, ink), under);

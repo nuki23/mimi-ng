@@ -176,7 +176,7 @@ describe('MimiButton', () => {
       danger: 'hover:not-disabled:not-aria-busy:bg-destructive-soft',
     },
     link: {
-      primary: 'text-[color:var(--mimi-selected-fg,var(--mimi-primary))]',
+      primary: 'text-[color:var(--mimi-primary-text,var(--mimi-selected-fg,var(--mimi-primary)))]',
       secondary: 'text-foreground',
       success: 'text-success-soft-foreground',
       warning: 'text-warning-soft-foreground',

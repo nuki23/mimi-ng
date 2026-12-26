@@ -201,13 +201,13 @@ const INPUT_CLASSES =
   'h-full min-w-0 flex-1 bg-transparent text-[length:var(--mimi-command-text,var(--mimi-command-input-font-size,0.9375rem))] text-foreground outline-none placeholder:text-muted-foreground';
 
 const KBD_CLASSES =
-  'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[5px] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[5px] font-mono text-[0.6875rem] text-muted-foreground';
+  'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[min(5px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[5px] font-mono text-[0.6875rem] text-muted-foreground';
 
 const ESC_CLASSES =
-  'inline-flex h-[22px] shrink-0 items-center rounded-[5px] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[7px] font-mono text-[0.6875rem] text-muted-foreground';
+  'inline-flex h-[22px] shrink-0 items-center rounded-[min(5px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[7px] font-mono text-[0.6875rem] text-muted-foreground';
 
 const FOOTER_KBD_CLASSES =
-  'inline-flex h-[18px] items-center rounded-[4px] border-[length:var(--mimi-border-width,1px)] border-border px-[5px] font-mono text-[0.65625rem]';
+  'inline-flex h-[18px] items-center rounded-[min(4px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border px-[5px] font-mono text-[0.65625rem]';
 
 const LIST_CLASSES =
   'mt-[var(--mimi-panel-gap,0px)] max-h-[var(--mimi-command-list-height,332px)] p-[var(--mimi-panel-list-p,0.375rem)]';
@@ -215,7 +215,7 @@ const LIST_CLASSES =
 const OPTION_CLASSES = cn(
   'group/command-item flex h-[var(--mimi-command-item-h,var(--mimi-command-item-height,40px))] shrink-0 cursor-pointer items-center gap-2.5 px-[max(0.625rem,var(--mimi-list-px,0px))] text-[length:var(--mimi-list-text,0.875rem)] leading-5 select-none',
   'rounded-[var(--mimi-command-item-radius,var(--mimi-list-radius,var(--mimi-radius-sm)))]',
-  'transition-[background-color] duration-100 ease-[ease] active:scale-(--mimi-press-scale)',
+  'transition-[background-color] duration-[calc(100ms*var(--mimi-motion-scale,1))] ease-[ease] active:scale-(--mimi-press-scale)',
   // El resaltado es una sola píldora gris que se desliza (`pill="active"`).
   '[--mimi-pill-bg:var(--mimi-command-active,var(--mimi-highlight-bg,var(--mimi-accent)))]',
   listItemActiveStyles,
@@ -331,7 +331,7 @@ const toOption = (item: MimiCommandItem): MimiListOption<MimiCommandItem> => ({
     @if (empty()) {
       <div data-slot="empty" class="flex flex-col items-center gap-2 px-5 py-10 text-center">
         <span
-          class="inline-flex size-11 items-center justify-center rounded-full bg-muted text-muted-foreground"
+          class="inline-flex size-11 items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-muted text-muted-foreground"
         >
           <svg
             aria-hidden="true"

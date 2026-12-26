@@ -96,13 +96,15 @@ describe('MimiEmpty (G5.9: estado vacío)', () => {
     const { q } = await setup();
     const icon = q('[mimiEmptyIcon]');
     expect(icon.getAttribute('aria-hidden')).toBe('true');
-    expect(icon.classList).toContain('rounded-full');
+    expect(icon.classList).toContain('rounded-[var(--mimi-radius-full,9999px)]');
     expect(icon.classList).toContain('bg-[color:var(--mimi-empty-icon-bg,var(--mimi-muted))]');
     expect(icon.classList).toContain(
       'text-[color:var(--mimi-empty-icon-fg,var(--mimi-muted-foreground))]',
     );
     expect(icon.classList).toContain('[&_svg]:size-[var(--mimi-empty-svg,22px)]');
-    expect(q('[mimiEmptyTitle]').classList).toContain('font-semibold');
+    expect(q('[mimiEmptyTitle]').classList).toContain(
+      'font-[weight:var(--mimi-heading-weight,600)]',
+    );
     expect(q('[mimiEmptyDescription]').classList).toContain('text-muted-foreground');
     expect(q('[mimiEmptyActions]').classList).toContain('flex-wrap');
   });

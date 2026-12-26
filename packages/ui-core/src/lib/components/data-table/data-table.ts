@@ -351,7 +351,7 @@ const UI = {
   clearSelection: cn(ICON_BUTTON_CLASSES, 'h-[30px] px-2.5 text-[0.8125rem] font-medium'),
   clearSearch: cn(
     ICON_BUTTON_CLASSES,
-    'absolute top-1/2 end-2 size-[22px] -translate-y-1/2 rounded-full bg-muted [&_svg]:size-3',
+    'absolute top-1/2 end-2 size-[22px] -translate-y-1/2 rounded-[var(--mimi-radius-full,9999px)] bg-muted [&_svg]:size-3',
   ),
   sort: cn(
     ICON_BUTTON_CLASSES,
@@ -359,11 +359,11 @@ const UI = {
   ),
   filter: cn(
     ICON_BUTTON_CLASSES,
-    'relative size-6 data-[active]:bg-primary-subtle data-[active]:text-primary [&_svg]:size-[13px]',
+    'relative size-6 data-[active]:bg-primary-subtle data-[active]:text-[color:var(--mimi-primary-text,var(--mimi-primary))] [&_svg]:size-[13px]',
   ),
   expand: cn(
     ICON_BUTTON_CLASSES,
-    'relative mimi-touch size-[26px] [&_svg]:size-[15px] [&_svg]:transition-transform [&_svg]:duration-250 aria-expanded:[&_svg]:rotate-90 rtl:[&_svg]:-scale-x-100',
+    'relative mimi-touch size-[26px] [&_svg]:size-[15px] [&_svg]:transition-transform [&_svg]:duration-[calc(250ms*var(--mimi-motion-scale,1))] aria-expanded:[&_svg]:rotate-90 rtl:[&_svg]:-scale-x-100',
   ),
   clearAll: cn(
     'h-9 cursor-pointer rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.84375rem] font-medium shadow-[shadow:var(--mimi-shadow-neutral)] mimi-transition hover:bg-accent',
@@ -375,10 +375,10 @@ const UI = {
     'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
   ),
   refineCount:
-    'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] px-1.5 text-xs font-semibold text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))]',
+    'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] px-1.5 text-xs font-semibold text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))]',
   option: cn(
     'inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.875rem] font-medium mimi-transition hover:bg-accent [&_svg]:size-[14px]',
-    'aria-pressed:border-primary aria-pressed:bg-primary-subtle aria-pressed:text-primary',
+    'aria-pressed:border-primary aria-pressed:bg-primary-subtle aria-pressed:text-[color:var(--mimi-primary-text,var(--mimi-primary))]',
     'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
   ),
   showResults: cn(
@@ -463,7 +463,7 @@ interface ColumnView<T> {
         @if (selectable() && selection().length) {
           <div data-slot="selection" class="flex min-w-0 flex-1 items-center gap-2.5">
             <span
-              class="inline-flex h-[26px] items-center rounded-full bg-primary-subtle px-2.5 text-[0.8125rem] font-bold text-primary"
+              class="inline-flex h-[26px] items-center rounded-[var(--mimi-radius-full,9999px)] bg-primary-subtle px-2.5 text-[0.8125rem] font-bold text-[color:var(--mimi-primary-text,var(--mimi-primary))]"
               >{{ texts.selected(selection().length) }}</span
             >
             <button
@@ -585,7 +585,7 @@ interface ColumnView<T> {
               <button
                 type="button"
                 data-slot="clear-filters"
-                class="h-[26px] cursor-pointer rounded-full px-2 text-[0.78125rem] font-medium text-muted-foreground underline underline-offset-[3px] hover:text-foreground focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring"
+                class="h-[26px] cursor-pointer rounded-[var(--mimi-radius-full,9999px)] px-2 text-[0.78125rem] font-medium text-muted-foreground underline underline-offset-[3px] hover:text-foreground focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring"
                 (click)="clearFilters()"
               >
                 {{ texts.clearFilters }}
@@ -762,7 +762,7 @@ interface ColumnView<T> {
                         @if (col.filtered) {
                           <span
                             aria-hidden="true"
-                            class="absolute top-0.5 end-0.5 size-1.5 rounded-full bg-primary"
+                            class="absolute top-0.5 end-0.5 size-1.5 rounded-[var(--mimi-radius-full,9999px)] bg-primary"
                           ></span>
                         }
                       </button>
@@ -927,7 +927,7 @@ interface ColumnView<T> {
                     class="sticky start-0 flex w-full max-w-[760px] flex-col items-center gap-2 px-6 py-14 text-center"
                   >
                     <span
-                      class="inline-flex size-[52px] items-center justify-center rounded-full bg-muted text-muted-foreground"
+                      class="inline-flex size-[52px] items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-muted text-muted-foreground"
                     >
                       <svg
                         aria-hidden="true"

@@ -57,7 +57,8 @@ const FILL_STROKE: Record<MimiProgressTone, string> = {
  * borde, y lo que lleva, el color del sistema para lo resaltado. Fuera de ese modo, nada cambia.
  */
 const BAR_CLASSES =
-  'relative block w-full overflow-hidden rounded-full bg-[color:var(--mimi-progress-track,var(--mimi-track,var(--mimi-input)))] forced-colors:border-[length:var(--mimi-border-width,1px)]';
+  // Para temas: borde (`--mimi-track-line`, su grosor) y trama de la pista (`--mimi-track-pattern`).
+  'relative box-content block w-[calc(100%_-_2*var(--mimi-track-line,0px))] overflow-hidden rounded-[var(--mimi-radius-full,9999px)] border-[length:var(--mimi-track-line,0px)] border-[color:var(--mimi-rim,transparent)] bg-[image:var(--mimi-track-pattern,none)] [background-size:var(--mimi-pattern-size,auto)] bg-[color:var(--mimi-progress-track,var(--mimi-track,var(--mimi-input)))] forced-colors:border-[length:var(--mimi-border-width,1px)]';
 const FORCED_FILL = 'forced-colors:forced-color-adjust-none forced-colors:bg-[color:Highlight]';
 const BAR_HEIGHT: Record<MimiSize, string> = {
   sm: 'h-1',
@@ -73,17 +74,17 @@ const CIRCLE_CLASSES: Record<MimiSize, string> = {
 
 /** Barra determinada: el ancho anima 0,35 s con la curva del diseño. */
 const BAR_FILL =
-  'block h-full rounded-full [transition:width_.35s_cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none';
+  'block h-full rounded-[var(--mimi-radius-full,9999px)] [transition:width_calc(.35s*var(--mimi-motion-scale,1))_cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none';
 /**
  * Barra indeterminada: un tramo del 40 % que cruza (`mimi-indet`). Con movimiento reducido, la
  * barra entera late (la nota del diseño: «late en lugar de desplazarse»).
  */
 const BAR_INDETERMINATE =
-  'absolute inset-y-0 start-0 w-2/5 rounded-full animate-[mimi-indet_1.4s_cubic-bezier(.4,0,.2,1)_infinite] rtl:-scale-x-100 motion-reduce:w-full motion-reduce:animate-mimi-pulse';
+  'absolute inset-y-0 start-0 w-2/5 rounded-[var(--mimi-radius-full,9999px)] animate-[mimi-indet_1.4s_cubic-bezier(.4,0,.2,1)_infinite] rtl:-scale-x-100 motion-reduce:w-full motion-reduce:animate-mimi-pulse';
 
 /** Arco del círculo: el trazo anima 0,4 s; indeterminado gira (con movimiento reducido, late). */
 const ARC =
-  'fill-none [stroke-linecap:round] [transition:stroke-dasharray_.4s_cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none';
+  'fill-none [stroke-linecap:round] [transition:stroke-dasharray_calc(.4s*var(--mimi-motion-scale,1))_cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none';
 const SPIN = 'animate-[mimi-spin_1s_linear_infinite] motion-reduce:animate-mimi-pulse';
 
 /** Grosor del trazo, en unidades del `viewBox` de 36. */
@@ -126,7 +127,11 @@ const STROKE: Record<MimiSize, string> = {
         />
       </svg>
       @if (determinate()) {
-        <span aria-hidden="true" class="relative font-bold tabular-nums">{{ circleText() }}</span>
+        <span
+          aria-hidden="true"
+          class="relative font-[family-name:var(--mimi-font-number,inherit)] font-bold tabular-nums"
+          >{{ circleText() }}</span
+        >
       }
     }
   `,

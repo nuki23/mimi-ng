@@ -127,6 +127,12 @@ export interface MimiRadiusTokens {
 export interface MimiFontTokens {
   sans?: string;
   mono?: string;
+  /** Títulos (Card, Dialog, Sheet, Popover, Empty). Sin definir, la de siempre (0.12.0). */
+  heading?: string;
+  /** Etiquetas de los campos y títulos de sección y de columna. Sin definir, la de siempre. */
+  label?: string;
+  /** Números (Calendar, Pagination, Progress, Slider, Number Input…). Sin definir, la de siempre. */
+  number?: string;
 }
 
 export interface MimiMotionTokens {

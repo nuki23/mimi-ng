@@ -7,7 +7,7 @@ import { expect, openDoc, test } from './fixtures';
  * «Estados» los tiene todos juntos. El contraste de los tokens, uno por uno, está en
  * `contrast.spec.ts` (ui-core); aquí, axe con lo que se pinta.
  */
-const THEMES = ['mono', 'simple'] as const;
+const THEMES = ['mono', 'simple', 'tinta'] as const;
 
 /** Abre una página con un tema puesto, como si se hubiera elegido en el menú. */
 async function openWith(page: Page, theme: string, path: string, scheme: 'light' | 'dark') {
@@ -29,6 +29,48 @@ for (const theme of THEMES) {
     });
   }
 }
+
+test.describe('Tinta, sin pedir movimiento reducido', () => {
+  test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'no-preference' }));
+
+  test('todo recto, sin sombras y quieto; solo Radio es redondo', async ({ page }) => {
+    await openWith(page, 'tinta', '/docs/states', 'light');
+    const odd = await page.locator('main').evaluate((main) => {
+      const found = new Set<string>();
+      for (const el of main.querySelectorAll<HTMLElement>('*')) {
+        // Solo lo que pintan los componentes, en las celdas de la tabla de estados.
+        if (!el.closest('td') || el.closest('[mimiRadioGroupItem], mimi-radio-group')) continue;
+        const row = el.closest('tr')?.querySelector('th')?.textContent?.trim();
+        const name = `${row}: ${el.tagName.toLowerCase()}`;
+        const style = getComputedStyle(el);
+        if (parseFloat(style.borderTopLeftRadius) > 0) found.add(`${name}: radio`);
+        // Un anillo o una línea (sin desplazamiento ni desenfoque) no es una sombra.
+        const shadow = style.boxShadow.match(/\) -?[\d.]+px -?[\d.]+px [\d.]+px/g) ?? [];
+        if (shadow.some((s) => s !== ') 0px 0px 0px')) found.add(`${name}: sombra`);
+        const time = style.transitionDuration.split(', ').some((d) => parseFloat(d) > 0);
+        if (time && style.transitionProperty !== 'none') found.add(`${name}: transición`);
+      }
+      return [...found];
+    });
+    expect(odd).toEqual([]);
+  });
+
+  test('lo elegido sigue en tinta sólida con el puntero encima', async ({ page }) => {
+    await openWith(page, 'tinta', '/docs/components/select', 'light');
+    await page.locator('article [role=combobox]').first().click();
+    const chosen = page.getByRole('listbox').first().locator('[aria-selected="true"]').first();
+    await chosen.hover();
+    const paint = await chosen.evaluate((el) => {
+      const { backgroundColor, backgroundImage, color } = getComputedStyle(el);
+      return { backgroundColor, backgroundImage, color };
+    });
+    expect(paint).toEqual({
+      backgroundColor: 'oklch(0.218 0.006 91.6)',
+      backgroundImage: 'none',
+      color: 'oklch(0.985 0.008 91.5)',
+    });
+  });
+});
 
 test('Mono: la luz del botón blanco es negra, y la de los demás sigue blanca', async ({ page }) => {
   await openWith(page, 'mono', '/docs/components/button', 'dark');

@@ -1244,7 +1244,9 @@
   --color-secondary-foreground: var(--mimi-secondary-foreground);
   --color-secondary-hover: var(--mimi-secondary-hover);
   --color-muted: var(--mimi-muted);
-  --color-muted-foreground: var(--mimi-muted-foreground);
+  /* `--mimi-muted-here` y `--mimi-ring-here` (internas): el texto tenue y el anillo del foco dentro
+     de algo elegido, si el tema lo pinta de un color sólido (`--mimi-selected-muted`). */
+  --color-muted-foreground: var(--mimi-muted-here, var(--mimi-muted-foreground));
   --color-accent: var(--mimi-accent);
   --color-accent-foreground: var(--mimi-accent-foreground);
   --color-destructive: var(--mimi-destructive);
@@ -1294,7 +1296,7 @@
   --color-input: var(--mimi-input);
   --color-input-hover: var(--mimi-input-hover);
   --color-input-background: var(--mimi-input-background);
-  --color-ring: var(--mimi-ring);
+  --color-ring: var(--mimi-ring-here, var(--mimi-ring));
   --color-ring-soft: var(--mimi-ring-soft);
   --color-overlay: var(--mimi-overlay);
   --color-switch-off: var(--mimi-switch-off);
@@ -1415,6 +1417,8 @@
  * - `--mimi-light-opacity` y `--mimi-light-edge-opacity`: cuánto se ven (1 y 0,62).
  * - `--mimi-light-idle` y `--mimi-light-idle-box`: si se ve en reposo (0 y `none`; solo los botones
  *   sólidos, arriba a la izquierda o donde la dejó el puntero).
+ * - `--mimi-light-pattern` y `--mimi-light-pattern-on`: una trama en lugar de la luz de dentro, y si
+ *   se ve (0). Button las pone con el puntero encima si el tema da `--mimi-hover-pattern`.
  *
  * Los valores de partida van en cada pieza y con `:where` (especificidad 0): un botón dentro de una
  * tarjeta no hereda el foco grande de la tarjeta, y cualquier clase los cambia.
@@ -1433,6 +1437,8 @@
     --mimi-light-edge-opacity: 0.62;
     --mimi-light-idle: 0;
     --mimi-light-idle-box: none;
+    --mimi-light-pattern: initial;
+    --mimi-light-pattern-on: 0;
   }
 
   /* Encendida, el borde se queda en el color de reposo y lo pinta la luz: con el de hover en toda la
@@ -1463,13 +1469,20 @@
     z-index: -1;
     border-radius: inherit;
     pointer-events: none;
-    opacity: calc(var(--mimi-light-idle) * var(--mimi-glow-rest, 0) * var(--mimi-glow-strength, 0));
-    transition: opacity 0.35s ease-out;
-    background: radial-gradient(
-      var(--mimi-light-spot) circle at var(--mimi-mx, 22%) var(--mimi-my, 20%),
-      var(--mimi-light-in),
-      transparent var(--mimi-light-end)
+    opacity: max(
+      calc(var(--mimi-light-idle) * var(--mimi-glow-rest, 0) * var(--mimi-glow-strength, 0)),
+      var(--mimi-light-pattern-on)
     );
+    transition: opacity calc(0.35s * var(--mimi-motion-scale, 1)) ease-out;
+    background: var(
+      --mimi-light-pattern,
+      radial-gradient(
+        var(--mimi-light-spot) circle at var(--mimi-mx, 22%) var(--mimi-my, 20%),
+        var(--mimi-light-in),
+        transparent var(--mimi-light-end)
+      )
+    );
+    background-size: var(--mimi-pattern-size, auto);
     box-shadow: var(--mimi-light-band, none);
     mask: var(--mimi-light-mask, none);
   }

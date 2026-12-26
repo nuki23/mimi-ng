@@ -71,7 +71,7 @@ export class MimiEmptyIcon {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'mb-[var(--mimi-empty-gap-s,0.5rem)] inline-flex size-[var(--mimi-empty-icon-s,var(--mimi-empty-icon-size,44px))] shrink-0 items-center justify-center rounded-full',
+      'mb-[var(--mimi-empty-gap-s,0.5rem)] inline-flex size-[var(--mimi-empty-icon-s,var(--mimi-empty-icon-size,44px))] shrink-0 items-center justify-center rounded-[var(--mimi-radius-full,9999px)]',
       'bg-[color:var(--mimi-empty-icon-bg,var(--mimi-muted))] text-[color:var(--mimi-empty-icon-fg,var(--mimi-muted-foreground))]',
       '[&_svg]:pointer-events-none [&_svg]:size-[var(--mimi-empty-svg,22px)] [&_svg]:shrink-0',
       this.userClass(),
@@ -88,7 +88,7 @@ export class MimiEmptyTitle {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'm-0 text-[length:var(--mimi-empty-title,1rem)] leading-snug font-semibold tracking-[-0.01em]',
+      'm-0 font-[family-name:var(--mimi-font-heading,inherit)] text-[length:var(--mimi-empty-title,1rem)] leading-snug font-[weight:var(--mimi-heading-weight,600)] tracking-[-0.01em]',
       this.userClass(),
     ),
   );

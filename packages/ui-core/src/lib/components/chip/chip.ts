@@ -31,7 +31,7 @@ const CHIP_TONE = {
 } as const;
 
 const REMOVE_CLASSES = cn(
-  'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-current opacity-70 mimi-transition',
+  'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-full,9999px)] border-0 bg-transparent p-0 text-current opacity-70 mimi-transition',
   'size-[var(--mimi-chip-remove-size,18px)] [&_svg]:size-3',
   // Área de toque de 24 px (WCAG 2.5.8) sin cambiar el aspecto: un ::after centrado; con el
   // dedo, 44 px.

@@ -48,7 +48,8 @@ const groupVariants = cva(
     // `mimi-shape`: el radio de las piezas sale del alto; el de la caja, eso más relleno y borde.
     'relative isolate mimi-shape items-stretch align-middle font-sans',
     'gap-[var(--mimi-toggle-group-gap,2px)] p-[var(--mimi-toggle-group-padding,3px)]',
-    'rounded-[calc(var(--mimi-toggle-group-radius,var(--mimi-group-piece-radius,var(--mimi-radius)))_+_var(--mimi-toggle-group-padding,3px)_+_var(--mimi-rim-width,0px))]',
+    // Con la pieza recta, el contenedor también: 0 × 100.
+    'rounded-[min(calc(var(--mimi-toggle-group-radius,var(--mimi-group-piece-radius,var(--mimi-radius)))_+_var(--mimi-toggle-group-padding,3px)_+_var(--mimi-rim-width,0px)),calc(var(--mimi-toggle-group-radius,var(--mimi-group-piece-radius,var(--mimi-radius)))*100))]',
     'bg-[color:var(--mimi-toggle-group-bg,var(--mimi-soft-bg,var(--mimi-muted)))] mimi-transition',
     'border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] shadow-[shadow:var(--mimi-top-light,0_0_transparent)]',
     lightStyles,
@@ -126,7 +127,7 @@ const ITEM_CLASSES = cn(
 /** Elegido: más peso y el color activo; en `solid`, el texto sobre primary. */
 const ON_TEXT: Record<MimiToggleGroupVariant, string> = {
   default:
-    'font-semibold text-[color:var(--mimi-toggle-group-active-fg,var(--mimi-selected-fg,var(--mimi-foreground)))]',
+    '[--mimi-muted-here:var(--mimi-selected-muted)] font-semibold text-[color:var(--mimi-toggle-group-active-fg,var(--mimi-selected-fg,var(--mimi-foreground)))]',
   // El foco va por dentro: del color del texto, o no se vería sobre el relleno.
   solid:
     'font-semibold text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] focus-visible:outline-[color:var(--mimi-button-focus-solid,var(--mimi-ring))]',

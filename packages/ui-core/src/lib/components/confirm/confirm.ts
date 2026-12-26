@@ -201,7 +201,7 @@ class MimiConfirmContent {
 
   protected readonly tone = this.options.tone ?? 'primary';
   protected readonly iconClasses = cn(
-    'inline-flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-5 [&_svg]:shrink-0',
+    'inline-flex size-10 shrink-0 items-center justify-center rounded-[var(--mimi-radius-full,9999px)] [&_svg]:size-5 [&_svg]:shrink-0',
     ICON_CLASSES[this.tone],
   );
 }

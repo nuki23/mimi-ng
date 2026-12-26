@@ -1,7 +1,7 @@
 import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 import type { MimiThemePreset } from '@/components/ui/theme/types';
 
-export type SitePreset = 'mimi' | 'mono' | 'simple';
+export type SitePreset = 'mimi' | 'mono' | 'simple' | 'tinta';
 
 /** Un tema del sitio. Su preset es el archivo de la librería, que solo se descarga al elegirlo. */
 export interface SiteTheme {
@@ -27,6 +27,12 @@ export const SITE_PRESETS: readonly SiteTheme[] = [
     name: 'Simple',
     swatch: ['#793eea', '#f1eff6'],
     load: () => import('@/components/ui/theme/simple').then((m) => m.MIMI_THEME_SIMPLE),
+  },
+  {
+    id: 'tinta',
+    name: 'Tinta',
+    swatch: ['#1b1a17', '#fcfaf4'],
+    load: () => import('@/components/ui/theme/tinta').then((m) => m.MIMI_THEME_TINTA),
   },
 ];
 

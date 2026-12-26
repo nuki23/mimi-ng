@@ -40,7 +40,7 @@ import {
  * en la fila. Es un campo de escribir: no se hunde.
  */
 const BOX_BASE =
-  'relative flex min-w-0 shrink items-center justify-center shadow-[shadow:var(--mimi-shadow-field,0_0_transparent)] border-[length:var(--mimi-input-border-width,var(--mimi-border-width,1px))] font-semibold tabular-nums text-foreground mimi-transition w-[var(--mimi-otp-w,var(--mimi-otp-width,46px))] h-[var(--mimi-otp-h,var(--mimi-otp-height,54px))] rounded-[var(--mimi-otp-radius,var(--mimi-code-radius,var(--mimi-radius,0.75rem)))] text-[length:var(--mimi-otp-text,var(--mimi-otp-font-size,1.375rem))] bg-[color:var(--mimi-otp-bg,var(--mimi-input-bg,var(--mimi-input-background)))] group-data-[readonly]/otp:bg-[color:var(--mimi-input-readonly)]';
+  'relative flex min-w-0 shrink items-center justify-center shadow-[shadow:var(--mimi-shadow-field,0_0_transparent)] border-[length:var(--mimi-field-edge,var(--mimi-input-border-width,var(--mimi-border-width,1px)))] font-[family-name:var(--mimi-font-number,inherit)] font-semibold tabular-nums text-foreground mimi-transition w-[var(--mimi-otp-w,var(--mimi-otp-width,46px))] h-[var(--mimi-otp-h,var(--mimi-otp-height,54px))] rounded-[var(--mimi-otp-radius,var(--mimi-code-radius,var(--mimi-radius,0.75rem)))] text-[length:var(--mimi-otp-text,var(--mimi-otp-font-size,1.375rem))] bg-[color:var(--mimi-otp-bg,var(--mimi-input-bg,var(--mimi-input-background)))] group-data-[readonly]/otp:bg-[color:var(--mimi-input-readonly)]';
 /**
  * Borde y anillo de cada casilla según el estado (elegidos en TypeScript: menos CSS global). El
  * error es el de todos los campos: borde rojo siempre y el halo de error solo con el foco.
@@ -53,10 +53,11 @@ const BOX_STATE = {
   active:
     'border-[color:var(--mimi-input-border-focus,var(--mimi-ring))] ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] ring-ring-soft',
   success:
-    'border-success ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] ring-success-ring',
-  error: 'border-[color:var(--mimi-input-error,var(--mimi-destructive))]',
+    '[--mimi-field-edge:var(--mimi-tone-border-width)] border-success ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] ring-success-ring',
+  error:
+    '[--mimi-field-edge:var(--mimi-tone-border-width)] border-[color:var(--mimi-input-error,var(--mimi-destructive))]',
   errorActive:
-    'border-[color:var(--mimi-input-error,var(--mimi-destructive))] ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] ring-destructive-ring',
+    '[--mimi-field-edge:var(--mimi-tone-border-width)] border-[color:var(--mimi-input-error,var(--mimi-destructive))] ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] ring-destructive-ring',
 } as const;
 
 /**

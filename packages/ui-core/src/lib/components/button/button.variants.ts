@@ -25,7 +25,7 @@ const TONE_CLASSES = {
       'border-[color:var(--mimi-rim,var(--mimi-primary-border))] bg-transparent text-secondary-foreground hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,var(--mimi-primary-border))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-primary-subtle))]',
     ghost:
       'bg-transparent text-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] hover:not-disabled:not-aria-busy:text-accent-foreground',
-    link: 'bg-transparent text-[color:var(--mimi-selected-fg,var(--mimi-primary))]',
+    link: 'bg-transparent text-[color:var(--mimi-primary-text,var(--mimi-selected-fg,var(--mimi-primary)))]',
   },
   secondary: {
     solid:
@@ -81,6 +81,13 @@ const TONE_CLASSES = {
 /** El halo al presionar de los botones con relieve; el estilo Mimi lo pone en 0. */
 const PRESS_RING =
   'active:not-aria-busy:ring-[length:var(--mimi-button-press-ring,var(--mimi-focus-ring-width,3px))]';
+
+/**
+ * Con el puntero encima, la trama del tema (`--mimi-hover-pattern`, una imagen; `-on` en 1 la
+ * enciende). Va en la capa de la luz, debajo del texto y sin tocar el fondo del usuario.
+ */
+const HOVER_PATTERN =
+  'hover:not-disabled:not-aria-busy:[--mimi-light-pattern:var(--mimi-hover-pattern)] hover:not-disabled:not-aria-busy:[--mimi-light-pattern-on:var(--mimi-hover-pattern-on,0)]';
 
 /**
  * Clases de mimiBtn. Todas literales para
@@ -154,6 +161,8 @@ export const mimiButtonVariants = cva(
         })),
       ),
       { variant: 'outline', tone: 'secondary', class: PRESS_RING },
+      { variant: ['soft', 'outline', 'ghost'], class: HOVER_PATTERN },
+      { variant: 'solid', tone: 'secondary', class: HOVER_PATTERN },
       // Sobre un color, la luz es blanca y el contorno del foco, que va por dentro, también.
       {
         variant: 'solid',
