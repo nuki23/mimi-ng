@@ -37,7 +37,7 @@ describe('Hover de Checkbox, Switch y Toggle Group', () => {
     const box = host.querySelector<HTMLElement>('button[role="checkbox"]')!;
     expect(host.className).toContain('group/checkbox');
     expect(box.className).toContain(
-      'group-hover/checkbox:not-disabled:not-aria-readonly:data-[state=unchecked]:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]',
+      'group-hover/checkbox:not-disabled:not-aria-readonly:data-[state=unchecked]:border-[color:var(--mimi-choice-border-hover,var(--mimi-input-border-hover,var(--mimi-input-hover)))]',
     );
     // Marcada: el relleno se intensifica, como la pista del Switch.
     expect(box.className).toContain(

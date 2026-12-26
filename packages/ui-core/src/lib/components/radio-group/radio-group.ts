@@ -75,7 +75,8 @@ const ITEM_VARIANT: Record<MimiRadioGroupVariant, string> = { list: LIST_ITEM, c
 const CARD_OFF = 'border-[color:var(--mimi-radio-group-card-border,var(--mimi-border))]';
 const CARD_ON =
   'border-[color:var(--mimi-radio-group-checked,var(--mimi-primary-edge,var(--mimi-primary)))] ring-[length:var(--mimi-border-width,1px)] ring-[color:var(--mimi-radio-group-checked,var(--mimi-primary-edge,var(--mimi-primary)))]';
-const CARD_HOVER = 'hover:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]';
+const CARD_HOVER =
+  'hover:border-[color:var(--mimi-choice-border-hover,var(--mimi-input-border-hover,var(--mimi-input-hover)))]';
 /** La tarjeta se hunde al presionar, como Button. */
 const CARD_PRESS = 'active:scale-(--mimi-press-scale)';
 const CARD_INVALID =
@@ -91,7 +92,7 @@ const CIRCLE_ON =
   'border-[color:var(--mimi-primary-edge,color-mix(in_srgb,var(--mimi-radio-group-checked,var(--mimi-primary))_var(--mimi-choice-edge,100%),transparent))] bg-[color:color-mix(in_srgb,var(--mimi-radio-group-checked,var(--mimi-primary))_var(--mimi-choice-tint,100%),var(--mimi-card))] shadow-[shadow:var(--mimi-choice-on-shadow,var(--mimi-shadow-primary))]';
 /** El borde de hover de los campos y un halo suave alrededor (0.10.0). */
 const CIRCLE_HOVER =
-  'group-hover/radio:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))] group-hover/radio:[--tw-inset-shadow:var(--mimi-choice-halo,0_0_transparent)]';
+  'group-hover/radio:border-[color:var(--mimi-choice-border-hover,var(--mimi-input-border-hover,var(--mimi-input-hover)))] group-hover/radio:[--tw-inset-shadow:var(--mimi-choice-halo,0_0_transparent)]';
 const CIRCLE_INVALID = 'border-[color:var(--mimi-input-error,var(--mimi-destructive))]';
 /** Presionar la opción hunde el círculo y le crece el halo, como la casilla de Checkbox. */
 const CIRCLE_PRESS =

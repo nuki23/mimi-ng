@@ -7,7 +7,7 @@ import { expect, openDoc, test } from './fixtures';
  * «Estados» los tiene todos juntos. El contraste de los tokens, uno por uno, está en
  * `contrast.spec.ts` (ui-core); aquí, axe con lo que se pinta.
  */
-const THEMES = ['mono', 'simple', 'tinta', 'pop'] as const;
+const THEMES = ['mono', 'simple', 'nube', 'tinta', 'pop'] as const;
 
 /** Abre una página con un tema puesto, como si se hubiera elegido en el menú. */
 async function openWith(page: Page, theme: string, path: string, scheme: 'light' | 'dark') {
@@ -91,6 +91,33 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     const transform = reducedMotion === 'reduce' ? 'none' : 'matrix(1, 0, 0, 1, 3, 3)';
     await expect.poll(look).toEqual({ hard: false, transform });
     await page.mouse.up();
+  });
+}
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`Nube: el botón sube 3 px y el campo solo tiene línea abajo (${reducedMotion})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    await openWith(page, 'nube', '/docs/components/button', 'light');
+    const button = page
+      .locator('article button[data-variant="solid"][data-tone="primary"]')
+      .first();
+    await button.hover();
+    const lifted = () => button.evaluate((el) => getComputedStyle(el).translate);
+    if (reducedMotion === 'reduce') await expect.poll(lifted).toBe('none');
+    else await expect.poll(lifted).toBe('0px -3px');
+
+    await openWith(page, 'nube', '/docs/components/input', 'light');
+    const sides = await page
+      .locator('article [data-slot="example-preview"] input')
+      .first()
+      .evaluate((el) => {
+        const s = getComputedStyle(el);
+        return [s.borderTopColor, s.borderRightColor, s.borderBottomColor, s.borderLeftColor];
+      });
+    const clear = 'rgba(0, 0, 0, 0)';
+    expect(sides).toEqual([clear, clear, 'oklch(0.611 0.037 255.3)', clear]);
   });
 }
 

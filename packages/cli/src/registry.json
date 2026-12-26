@@ -119,6 +119,11 @@
         "theme/index.ts"
       ]
     },
+    "theme/nube": {
+      "type": "theme",
+      "files": ["theme/nube.ts"],
+      "registryDependencies": ["theme"]
+    },
     "theme/pop": {
       "type": "theme",
       "files": ["theme/pop.ts"],

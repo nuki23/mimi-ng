@@ -1547,12 +1547,15 @@ Diseño aprobado por el usuario el 26/12/2026: `docs/diseno/estilo-mimi/DISENO.m
 | Tema  | Archivo            | Export                                                     |
 | ----- | ------------------ | ---------------------------------------------------------- |
 | Mono  | `theme/neutral.ts` | `MIMI_THEME_MONO` y `MIMI_THEME_NEUTRAL` (el mismo preset) |
+| Nube  | `theme/nube.ts`    | `MIMI_THEME_NUBE`                                          |
 | Tinta | `theme/tinta.ts`   | `MIMI_THEME_TINTA`                                         |
 | Pop   | `theme/pop.ts`     | `MIMI_THEME_POP`                                           |
 
 Los temas de la 0.12.0 (Nube, Tinta y Pop) **no están en `theme/index.ts`** ni los copia `ng add`: se agregan uno por uno y se importan de su archivo (`@/components/ui/theme/tinta`). Sus letras las pone la app; sin ellas, se ven las del sistema.
 
 **Mono** es Mimi en blanco y negro: las mismas formas, luz y movimiento; el rojo, el verde, el ámbar y el azul, solo para estados. En oscuro el botón principal es blanco y su luz, negra al 34 %.
+
+**Nube** cambia los bordes por sombras: azul `#195BFF` (`#4A7DFF` en oscuro, con texto oscuro), página celeste, 14 px en botones y campos, 20 en tarjetas, y Poppins. Cada botón sólido lleva la sombra de su color, y los de borde, una neutra; con el puntero encima suben 3 px y la sombra crece. Un campo es su relleno y **una sola línea abajo**, a 3:1 (`--mimi-input-border` admite los cuatro lados: `transparent transparent <color> transparent`); con el foco o con un error, el borde entero. La píldora se desliza y los botones se hunden, como en Mimi; sin la luz.
 
 **Tinta** es papel electrónico: papel `#FCFAF4` y tinta `#1B1A17` (en oscuro, `#171613` y `#ECE8DD`), líneas de 1 px, todo recto y sin sombras, vidrio, luz ni movimiento. Todos los tonos son de tinta: un estado se distingue por su ícono, su texto y su borde de 2 px. Lo elegido va en tinta sólida con letra de papel; el puntero y la pista de Progress llevan una trama de puntos. Letras: Schibsted Grotesk y, en etiquetas y números, Spline Sans Mono. **Se mueven** solo los indicadores de carga (giran o cruzan), que dicen que la app sigue trabajando; **es redondo** solo Radio Group, para no confundirse con Checkbox.
 
@@ -1582,6 +1585,7 @@ Los temas de la 0.12.0 (Nube, Tinta y Pop) **no están en `theme/index.ts`** ni 
 | `--mimi-track-edge`, `--mimi-track-fill-radius`, `--mimi-track-arc`      | Progress: el filo del relleno (una sombra), su radio y la pista del círculo                                                                            |
 | `--mimi-track-mark`                                                      | Slider: las marcas dentro de lo recorrido                                                                                                              |
 | `--mimi-toast-tone-muted`                                                | Toast con tono: su texto de ayuda                                                                                                                      |
+| `--mimi-choice-border-hover`                                             | El borde de Checkbox, Radio Group y File Upload con el puntero encima. Sin ella, el de los campos                                                      |
 
 `--mimi-motion-scale` (`effects.motion`) también escala desde la 0.12.0 las duraciones que cada componente tenía escritas (paneles, giros de flechas, luz): con `0`, nada se mueve salvo los indicadores de carga. `--mimi-field-edge`, `--mimi-muted-here`, `--mimi-ring-here`, `--mimi-button-lit`, `--mimi-button-pressed`, `--mimi-light-pattern` y `-on` son internas: las escriben los componentes.
 

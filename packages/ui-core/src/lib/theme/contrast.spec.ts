@@ -9,6 +9,7 @@
  */
 
 import { MIMI_THEME_MONO, MIMI_THEME_NEUTRAL } from './neutral';
+import { MIMI_THEME_NUBE } from './nube';
 import { MIMI_THEME_POP } from './pop';
 import { mimiThemeToCss } from './provider';
 import { MIMI_THEME_SIMPLE } from './simple';
@@ -506,6 +507,7 @@ describe('Contraste AA de los tokens (theme-base.css)', () => {
 const CONTRAST_THEMES: readonly MimiThemePreset[] = [
   MIMI_THEME_MONO,
   MIMI_THEME_SIMPLE,
+  MIMI_THEME_NUBE,
   MIMI_THEME_TINTA,
   MIMI_THEME_POP,
 ];

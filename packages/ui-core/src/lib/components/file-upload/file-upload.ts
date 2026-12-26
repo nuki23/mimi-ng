@@ -107,7 +107,7 @@ const ZONE_BASE = cn(
 const ZONE = {
   idle: cn(
     ZONE_BASE,
-    'border-dashed border-[color:var(--mimi-file-upload-border,var(--mimi-input-border,var(--mimi-input)))] bg-[color:var(--mimi-file-upload-bg,var(--mimi-file-upload-dropzone,var(--mimi-muted)))] not-disabled:not-aria-disabled:hover:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]',
+    'border-dashed border-[color:var(--mimi-file-upload-border,var(--mimi-input-border,var(--mimi-input)))] bg-[color:var(--mimi-file-upload-bg,var(--mimi-file-upload-dropzone,var(--mimi-muted)))] not-disabled:not-aria-disabled:hover:border-[color:var(--mimi-choice-border-hover,var(--mimi-input-border-hover,var(--mimi-input-hover)))]',
   ),
   over: cn(
     ZONE_BASE,

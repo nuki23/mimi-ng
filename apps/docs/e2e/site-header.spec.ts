@@ -119,7 +119,7 @@ test('menú Tema: filas de 40 px (44 en la hoja) y el tamaño con las esquinas p
   await page.getByRole('button', { name: 'Tema: Mimi' }).click();
   const themes = page.getByRole('menu').getByRole('group', { name: 'Tema' });
   const rows = themes.getByRole('menuitemradio');
-  await expect(rows).toHaveText(['Mimi', 'Mono', 'Simple', 'Tinta', 'Pop']);
+  await expect(rows).toHaveText(['Mimi', 'Mono', 'Simple', 'Nube', 'Tinta', 'Pop']);
   await expect(rows.first()).toBeVisible();
   const layout = (el: Element) => {
     const { offsetTop: top, offsetHeight: height } = el as HTMLElement;
