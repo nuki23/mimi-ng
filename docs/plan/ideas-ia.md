@@ -43,7 +43,7 @@ Anotado a pedido del usuario el 07/12/2026. Sigue siendo una idea, sin versión 
 ### Temas
 
 - **Generador de temas a partir de una semilla:** un color, un radio y una fuente, y sale el preset completo (claro y oscuro, con los tokens de `theme-base.css`).
-- **5 estilos base** de los que parte el generador. (Los temas descargables del sitio, 1.0-21 de la 0.9.x desde el 07/12/2026, son cinco: Mimi, Caramelo, 8 bits, Nube y Sobrio; pueden ser esos estilos base.)
+- **5 estilos base** de los que parte el generador. (Los temas de la 1.0-21, desde el 26/12/2026, son seis: Mimi, Mono, Simple, Nube, Tinta y Pop; pueden ser esos estilos base.)
 - **El Theme Studio es el proyecto aparte mimi-studio** (D7, decidido por el usuario el 02/12/2026; anotado aquí el 07/12/2026): no vive en mimi-ng. En el sitio, «Crea el tuyo · Próximamente» del menú «Tema» (1.0-21) apunta a él cuando exista.
 - **Comando `/mimi:theme`** (el del plugin, punto (c)) que usa el generador.
 - **Un repo aparte, «mimi-studio»**, con dos modos: **web** y **local**. El modo local vive en la máquina del usuario y **no se sube al proyecto** (no es una dependencia ni copia archivos propios al repo del usuario; solo escribe el preset). Es el Theme Studio que se sacó de mimi-ng (D7, 02/12/2026).

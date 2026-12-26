@@ -131,6 +131,75 @@ test('Pop: con el foco, la sombra es de la caja y no del input de dentro', async
   }
 });
 
+/** Lo que se pinta en cada tarjeta de «Los temas de Mimi», con el tema del sitio que haya. */
+async function cardLooks(page: Page): Promise<Record<string, unknown>> {
+  const gallery = page.locator('app-theme-gallery');
+  for (const card of await gallery.locator('li').all()) {
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator('[data-theme-card]:not(.invisible)')).toBeVisible();
+  }
+  await page.mouse.move(0, 0);
+  const read = () =>
+    gallery.evaluate((el) => {
+      const props = ['color', 'backgroundColor', 'borderColor', 'borderWidth', 'borderRadius'];
+      const more = ['boxShadow', 'fontFamily', 'fontWeight', 'fontSize', 'width', 'height'];
+      return Object.fromEntries(
+        [...el.querySelectorAll<HTMLElement>('[data-theme-card]')].map((card) => [
+          card.dataset['themeCard'],
+          [card, ...card.querySelectorAll('h3, p, button, input, [mimiBadge], button span')].map(
+            (node) => {
+              const style = getComputedStyle(node) as unknown as Record<string, string>;
+              // El ancho y el alto de la tarjeta son los de su columna, no los del tema.
+              const list = node === card ? props : [...props, ...more];
+              return [node.tagName, ...list.map((name) => `${name}: ${style[name]}`)].join('; ');
+            },
+          ),
+        ]),
+      );
+    });
+  await expect
+    .poll(async () => JSON.stringify(await read()) === JSON.stringify(await read()))
+    .toBe(true);
+  return read();
+}
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`las tarjetas de «Tema» se ven igual con cualquier tema puesto (${scheme})`, async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== 'chromium', 'compara el CSS calculado: basta un navegador');
+    test.slow();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openDoc(page, '/docs/theme', scheme);
+    const expected = await cardLooks(page);
+    expect(Object.keys(expected)).toEqual(['mimi', 'mono', 'simple', 'nube', 'tinta', 'pop']);
+    const violations = await runAxe(page);
+    expect(violations, describeViolations(violations)).toEqual([]);
+    for (const theme of THEMES) {
+      await page
+        .locator(`app-theme-gallery li[data-theme="${theme}"] button[aria-label^="Usar"]`)
+        .click();
+      await expect(page.locator(`style#mimi-docs-preset[data-theme="${theme}"]`)).toBeAttached();
+      expect(await cardLooks(page), theme).toEqual(expected);
+    }
+  });
+}
+
+test('las letras de un tema se piden solo con él, y del propio sitio', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (request) => {
+    const file = request.url().match(/(theme-\w+\.css|[\w-]+-latin-\d+)/);
+    if (file) asked.push(file[1]);
+  });
+  await openDoc(page, '/docs/components/button', 'light');
+  await expect(page.locator('article button[data-variant="solid"]').first()).toBeVisible();
+  expect(asked).toEqual([]);
+  await openWith(page, 'nube', '/docs/components/button', 'light');
+  await expect.poll(() => asked.some((file) => file.startsWith('poppins-latin'))).toBe(true);
+  expect(asked.filter((file) => !/^(poppins-latin-\d+|theme-nube\.css)$/.test(file))).toEqual([]);
+});
+
 test('Mono: la luz del botón blanco es negra, y la de los demás sigue blanca', async ({ page }) => {
   await openWith(page, 'mono', '/docs/components/button', 'dark');
   const band = (tone: string) =>

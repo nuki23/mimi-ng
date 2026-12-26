@@ -16,6 +16,7 @@ describe('SitePresetService', () => {
   const clean = () => {
     localStorage.clear();
     style()?.remove();
+    document.head.querySelectorAll('link[data-theme-fonts]').forEach((link) => link.remove());
     applyMimiTheme(document, null);
   };
   beforeEach(clean);
@@ -52,6 +53,17 @@ describe('SitePresetService', () => {
     // Dos elecciones seguidas: gana la última, llegue cuando llegue.
     await Promise.all([service.set('simple'), service.set('mono')]);
     expect(style()!.dataset['theme']).toBe('mono');
+  });
+
+  it('las letras se piden solo con su tema, una vez, y del propio sitio', async () => {
+    const service = TestBed.inject(SitePresetService);
+    const links = () => Array.from(document.head.querySelectorAll('link[data-theme-fonts]'));
+    for (const id of ['mono', 'simple', 'mimi'] as const) await service.set(id);
+    expect(links()).toEqual([]);
+    await service.set('pop');
+    await service.set('mimi');
+    await service.set('pop');
+    expect(links().map((link) => link.getAttribute('href'))).toEqual(['theme-pop.css']);
   });
 
   it('si se vuelve a Mimi mientras «Simple» llega, no se aplica', async () => {

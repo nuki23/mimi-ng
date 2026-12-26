@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { MimiBadge } from '@/components/ui/badge';
 import { MimiButton } from '@/components/ui/button';
 import { MimiCardImports } from '@/components/ui/card';
+import { SITE_PRESETS } from '../../core/site-preset.service';
 import { HomeBlockThumb } from './block-thumb';
 import { HomeCode } from './home-code';
 import { HomeIcon } from './home-icon';
@@ -42,8 +43,8 @@ export class HomeSections {
   protected readonly t = injectSectionsText();
   protected readonly command = ADD_COMMAND;
 
-  /** Los temas que llegan con la 1.0-21 (son nombres propios: iguales en los dos idiomas). */
-  protected readonly soonThemes = 'Caramelo · 8 bits · Nube · Sobrio';
+  /** Los temas del menú «Tema» (son nombres propios: iguales en los dos idiomas). */
+  protected readonly themes = SITE_PRESETS;
 
   /** Lo común de las secciones de dos columnas y de las tarjetas planas. */
   protected readonly section = 'px-4 pb-[72px] md:px-6 md:pb-32';

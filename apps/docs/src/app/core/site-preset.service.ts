@@ -1,5 +1,6 @@
 import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 import type { MimiThemePreset } from '@/components/ui/theme/types';
+import { requestThemeFonts } from './theme-fonts';
 
 export type SitePreset = 'mimi' | 'mono' | 'simple' | 'nube' | 'tinta' | 'pop';
 
@@ -11,6 +12,8 @@ export interface SiteTheme {
   readonly swatch: readonly [string, string];
   /** Sin él, el tema es el CSS de la librería (Mimi). */
   readonly load?: () => Promise<MimiThemePreset>;
+  /** Tiene letras propias: `theme-<id>.css`, que se pide con el tema (`theme-fonts.ts`). */
+  readonly fonts?: boolean;
 }
 
 /** Los temas del sitio, en el orden del menú «Tema» (1.0-21). */
@@ -33,18 +36,21 @@ export const SITE_PRESETS: readonly SiteTheme[] = [
     name: 'Nube',
     swatch: ['#195bff', '#eef3fa'],
     load: () => import('@/components/ui/theme/nube').then((m) => m.MIMI_THEME_NUBE),
+    fonts: true,
   },
   {
     id: 'tinta',
     name: 'Tinta',
     swatch: ['#1b1a17', '#fcfaf4'],
     load: () => import('@/components/ui/theme/tinta').then((m) => m.MIMI_THEME_TINTA),
+    fonts: true,
   },
   {
     id: 'pop',
     name: 'Pop',
     swatch: ['#ffd84d', '#cdb1fa'],
     load: () => import('@/components/ui/theme/pop').then((m) => m.MIMI_THEME_POP),
+    fonts: true,
   },
 ];
 
@@ -100,6 +106,7 @@ export class SitePresetService {
   /** El tema anterior se queda hasta que llega el nuevo: así no se ve Mimi entre los dos. */
   private async apply(): Promise<void> {
     const theme = this.theme();
+    if (theme.fonts) requestThemeFonts(this.document, theme.id);
     const css = await siteThemeCss(theme);
     // Mientras llegaba, se pudo elegir otro.
     if (this.theme() !== theme) return;

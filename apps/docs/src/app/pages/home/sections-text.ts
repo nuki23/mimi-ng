@@ -125,7 +125,7 @@ const ES = {
         code: 'En el navegador · 10 min · sin instalar',
         title: 'Prueba Mimi',
         text: 'Diez pasos cortos: mueves controles, llenas un formulario, cambias el tema y lo usas solo con el teclado.',
-        tags: ['Controles en vivo', 'Formulario real', '5 temas', 'Teléfono'],
+        tags: ['Controles en vivo', 'Formulario real', '6 temas', 'Teléfono'],
         cta: 'Empezar la prueba',
       },
       {
@@ -311,7 +311,7 @@ const EN: SectionsText = {
         code: 'In the browser · 10 min · nothing to install',
         title: 'Try Mimi',
         text: 'Ten short steps: you move controls, fill in a form, change the theme and use it with the keyboard alone.',
-        tags: ['Live controls', 'A real form', '5 themes', 'Phone'],
+        tags: ['Live controls', 'A real form', '6 themes', 'Phone'],
         cta: 'Start the tour',
       },
       {
