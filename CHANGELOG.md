@@ -2,6 +2,51 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): desde la 0.9.0 y hasta la 1.0, un cambio incompatible solo entra si es imprescindible, y va marcado como ruptura con cómo actualizar (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
+## 0.11.1 (26/12/2026): los ocho componentes que faltaban, en el estilo «Mimi»
+
+**Sin rupturas.** Command, Sheet, Sidebar, Tree, File Upload, Color Picker, Image Preview y Toolbar pasan a la píldora y a los altos de la 0.11.0. Ningún selector, entrada, salida, atributo `data-*` ni nombre de variable cambia. **El tema «Simple» se ve igual que en la 0.11.0,** salvo en lo que se arregla.
+
+### Cómo actualizar desde la 0.11.0
+
+Instala la 0.11.1 (`npm i -D @mimi-ng/cli@0.11.1`, o con tu gestor) y ejecuta `ng g mimi` con **todos** tus componentes; con `--dry-run` ves antes lo que haría. Cambian esos ocho, el tema, las utilidades y los que tienen un arreglo.
+
+Revisa esto en tu app, si usas el tema «Mimi»:
+
+- **Sidebar:** cada ítem mide 40 px (antes, 34), así que un menú de diez crece 60 px. La barra mide 236 px (antes, 232) y plegada, 61 (antes, 60). Para dejarlo como estaba: `--mimi-sidebar-item-height: 34px`, `--mimi-sidebar-width: 232px` y `--mimi-sidebar-width-collapsed: 60px`.
+- **Tree:** cada fila mide 40 px (antes, 32) y cada nivel entra 30 px (antes, 18). Para dejarlo como estaba: `--mimi-tree-row-height: 32px` y `--mimi-tree-indent: 18px`.
+- **Toolbar:** los botones van más juntos, el vidrio deja ver menos lo de detrás y lo encendido es violeta suave, no violeta lleno. Si le diste color a `--mimi-toolbar-active-bg`, `-active-fg`, `-pressed-bg` o `-ring`, sigue mandando el tuyo.
+- **Si ya cambiaste una variable de estos componentes,** sigue ganando.
+
+### Componentes
+
+- **Command:** el buscador es un campo del tamaño del componente y la fila activa se marca con la píldora suave de las demás listas, que se desliza con el mouse y con las flechas. El panel es de vidrio.
+- **Sheet:** a 8 px de los bordes, con las esquinas en paralelo a las opciones que lleva dentro. Entra sin rebote. También las hojas de Select, las fechas y los menús en el teléfono.
+- **Sidebar y Tree:** filas en píldora de 34, 40 y 46 px. Una sola píldora sigue al mouse y al teclado y vuelve a la página actual o a lo elegido. Tree dibuja las líneas de cada nivel, y la flecha gira.
+- **File Upload:** la zona se ilumina junto al puntero; con un archivo encima, el ícono sube. Cada archivo es una tarjeta con su avance, su error y «Reintentar».
+- **Color Picker:** el panel va en paralelo a sus campos, el formato es un control segmentado con la píldora y el color elegido lleva un anillo separado.
+- **Image Preview:** las herramientas van juntas en una barra de vidrio y el nombre, en otra. La miniatura actual lleva un anillo violeta. El visor toma el tamaño de donde está la galería.
+- **Toolbar:** una sola píldora de vidrio del alto de un campo, en horizontal y en vertical. Las herramientas de las que se elige una comparten una píldora que se desliza. Si no cabe en una línea, `class="flex-wrap"` la parte en dos y conserva sus esquinas.
+
+**Arreglado** (también en «Simple»):
+
+- **Color Picker en alto contraste:** desaparecían el área, el tono y las muestras. Ahora se ven, y la elegida se distingue sin depender del color.
+- **Date Range y Date Picker en alto contraste:** los días y el atajo elegidos solo se distinguían por la negrita.
+- **Toolbar e Image Preview en alto contraste:** no se veía qué botón estaba encendido ni cuál era la miniatura actual.
+- **Tree en alto contraste:** el foco del teclado no se veía en ninguna fila, y lo elegido solo se distinguía por la negrita.
+- **Sidebar en alto contraste:** la página actual casi no se distinguía, y plegada, nada.
+- **File Upload en alto contraste:** el foco de la zona casi no se veía.
+- **Image Preview:** las miniaturas y la imagen ampliada salían con las esquinas rectas.
+- **Tabs en pantallas angostas:** los nombres largos se tocaban. Ahora, si no caben en columnas iguales, cada pestaña mide lo que pide su nombre.
+- **Dropdown Menu y Context Menu:** el anillo del foco de una opción deshabilitada se veía apagado.
+- **Pagination `sm` con el dedo:** el campo de la página responde en 44 px de alto.
+
+Y solo en «Mimi»: el borde de lo elegido (días, pestañas, opciones) se ve un poco más, para llegar a 3:1.
+
+### Documentación
+
+- **La cabecera del sitio,** en el teléfono con la letra al doble, ya no deja el menú fuera de la pantalla.
+- **Tema:** se quita la muestra «Violeta», que se veía igual que «De fábrica».
+
 ## 0.11.0 (24/12/2026): botones en píldora y todo del mismo alto
 
 **Trae dos rupturas, solo en variables del tema «Mimi»** (abajo, «Rupturas»): si no lees ni cambias esas variables, no te afectan. Ningún selector, entrada, salida, atributo `data-*` ni nombre de variable cambia ni se quita. Cambia el aspecto del tema «Mimi»; **el tema «Simple» se ve igual que en la 0.10.0.**
