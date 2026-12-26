@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { MimiListPill, type MimiListPillMode } from './list-pill';
+import { MimiListPill, type MimiListPillMode, listPillStyles } from './list-pill';
 
 @Component({
   imports: [MimiListPill],
@@ -56,7 +56,7 @@ describe('MimiListPill: la píldora de una lista', () => {
       Object.defineProperties(el, {
         offsetWidth: { value: 200 },
         offsetHeight: { value: 40 },
-        offsetTop: { value: TOP[el.id] ?? 0 },
+        offsetTop: { value: TOP[el.id] ?? 0, configurable: true },
         offsetLeft: { value: 0 },
       });
     }
@@ -97,6 +97,11 @@ describe('MimiListPill: la píldora de una lista', () => {
     expect(pill()!.style.translate).toBe('0px 40px');
   });
 
+  it('una lista sin píldora no hereda el fondo apagado de la de fuera (un Tree en un Sidebar)', () => {
+    expect(listPillStyles).toContain('[--mimi-pill-paint:initial]');
+    expect(listPillStyles).toContain('[--mimi-pill-edge:initial]');
+  });
+
   it('`fade`: sin puntero no se ve, y al salir se desvanece', async () => {
     const { fixture, list, item, pill, fire } = await setup();
     fixture.componentInstance.mode.set('fade');
@@ -127,6 +132,23 @@ describe('MimiListPill: la píldora de una lista', () => {
     fire(item('a'), 'pointerover');
     expect(pill()).toBeNull();
     expect(list.style.getPropertyValue('--mimi-pill-paint')).toBe('');
+  });
+
+  it('se desliza de un ítem a otro, pero va pegada al suyo si es él quien se mueve', async () => {
+    const { list, item, pill, fire } = await setup();
+    const transitions: string[] = [];
+    // La transición se apaga un momento (`none`) solo cuando salta.
+    const style = pill()!.style;
+    vi.spyOn(style, 'transition', 'set').mockImplementation((v) => void transitions.push(v));
+    fire(item('a'), 'pointerover');
+    expect(transitions).toEqual([]);
+    fire(list, 'pointerleave');
+    expect(style.translate).toBe('0px 40px');
+    // Se abre algo encima: el elegido baja 40 px.
+    Object.defineProperty(item('b'), 'offsetTop', { value: 80, configurable: true });
+    list.dispatchEvent(new Event('focusin'));
+    expect(style.translate).toBe('0px 80px');
+    expect(transitions).toEqual(['none', '']);
   });
 
   it('en un grupo de radios de un menú, lo elegido es lo marcado (`aria-checked`)', async () => {

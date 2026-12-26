@@ -22,6 +22,7 @@ import { MimiTimePicker } from '@/components/ui/time-picker';
 import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
 import { MimiToolbarImports } from '@/components/ui/toolbar';
 import { type MimiSize, MimiSizeScope } from '@/components/ui/utils/size';
+import { SizeListRow } from './size-list-row';
 
 /** Todo lo que se pone uno al lado del otro, con el mismo `size` (o ninguno, para heredarlo). */
 @Component({
@@ -219,11 +220,12 @@ export class SizeRow {
 /**
  * Página interna (sin enlaces): los controles que se ponen uno al lado del otro, todos juntos, para
  * medirlos con Playwright (`e2e/size-rows.ts`). `?mode=own` (por defecto) da el `size` a cada uno;
- * `inherit`, lo da el contenedor (`mimiSize`); `global`, una sola fila con el tamaño del sitio.
+ * `inherit`, lo da el contenedor (`mimiSize`); `global`, una sola fila con el tamaño del sitio;
+ * `lists`, las listas sin campo (Command, Sidebar y Tree).
  */
 @Component({
   selector: 'app-size-row-page',
-  imports: [SizeRow, MimiSizeScope],
+  imports: [SizeListRow, SizeRow, MimiSizeScope],
   template: `
     @if (mode === 'global') {
       <app-size-row data-row="global" />
@@ -231,6 +233,8 @@ export class SizeRow {
       @for (size of sizes; track size) {
         @if (mode === 'inherit') {
           <div [mimiSize]="size"><app-size-row [attr.data-row]="size" /></div>
+        } @else if (mode === 'lists') {
+          <app-size-list-row [attr.data-row]="size" [size]="size" />
         } @else {
           <app-size-row [attr.data-row]="size" [size]="size" />
         }

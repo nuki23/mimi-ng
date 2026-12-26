@@ -33,6 +33,8 @@ import {
   mimiNormalizeText,
 } from '@/components/ui/option-list/option-list';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiLight, lightStyles } from '@/components/ui/utils/light';
+import { listItemActiveStyles } from '@/components/ui/utils/list-pill';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_OVERLAY_CONFIG,
@@ -169,17 +171,31 @@ const ICON = {
   ],
 } as const;
 
+/** El vidrio de la paleta: en la página, en ella; en el diálogo, en su panel. */
+const GLASS_CLASSES = '[backdrop-filter:var(--mimi-panel-filter,none)]';
+
 const HOST_CLASSES = cn(
-  'flex w-full min-w-0 flex-col overflow-hidden font-sans text-popover-foreground',
-  // Las filas son píldoras y el radio de la caja sale de ellas (`mimi-list-shape`). Con `!`:
-  // `[data-size]` del tema pone el alto de las listas en este mismo elemento.
-  'mimi-list-shape [--mimi-list-h:var(--mimi-command-item-h)]!',
-  'rounded-[var(--mimi-list-panel-radius,var(--mimi-radius-card))] border-[length:var(--mimi-border-width,1px)] border-border bg-popover',
-  'shadow-[shadow:var(--mimi-shadow-popover)]',
+  'flex w-full min-w-0 flex-col overflow-hidden p-[var(--mimi-panel-p,0px)] font-sans text-popover-foreground',
+  // Las filas son píldoras (`mimi-list-shape`). Con `!`: `[data-size]` del tema pone el alto de las
+  // listas y el de los campos en este mismo elemento.
+  'mimi-list-shape [--mimi-list-h:var(--mimi-command-item-h)]! [--mimi-input-h:var(--mimi-command-input-h)]!',
+  '[--mimi-list-label-case:var(--mimi-section-case)] [--mimi-list-label-text:var(--mimi-section-text)] [--mimi-list-label-tracking:var(--mimi-section-tracking)]',
+  GLASS_CLASSES,
+  // El radio, el del buscador más su relleno y su borde (`mimi-shape`).
+  'mimi-shape rounded-[var(--mimi-panel-radius,var(--mimi-radius-card))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-rim,var(--mimi-border))] bg-[color:var(--mimi-panel-glass,var(--mimi-popover))]',
+  'shadow-[shadow:var(--mimi-float-shadow,var(--mimi-shadow-popover))]',
 );
 
-const SEARCH_CLASSES =
-  'flex h-[var(--mimi-command-input-h,var(--mimi-command-input-height,52px))] shrink-0 items-center gap-2.5 border-b-[length:var(--mimi-border-width,1px)] border-border pr-3.5 pl-4';
+/**
+ * El buscador: un campo con su borde, su foco y su luz. Sin `--mimi-panel-field-width` («Simple»),
+ * una fila con la línea de abajo.
+ */
+const SEARCH_CLASSES = cn(
+  lightStyles,
+  'mimi-shape flex h-[var(--mimi-command-input-h,var(--mimi-command-input-height,52px))] shrink-0 items-center gap-2.5 pr-3.5 pl-[var(--mimi-panel-field-px,1rem)]',
+  'rounded-[var(--mimi-field-radius,0px)] border-[length:var(--mimi-panel-field-width,0_0_var(--mimi-border-width,1px))] border-[color:var(--mimi-panel-field,var(--mimi-border))] bg-[color:var(--mimi-soft-bg,transparent)]',
+  'mimi-transition focus-within:border-[color:var(--mimi-panel-field-focus,var(--mimi-border))] focus-within:shadow-[shadow:var(--mimi-panel-field-ring,0_0_transparent)]',
+);
 
 const INPUT_CLASSES =
   'h-full min-w-0 flex-1 bg-transparent text-[length:var(--mimi-command-text,var(--mimi-command-input-font-size,0.9375rem))] text-foreground outline-none placeholder:text-muted-foreground';
@@ -193,30 +209,39 @@ const ESC_CLASSES =
 const FOOTER_KBD_CLASSES =
   'inline-flex h-[18px] items-center rounded-[4px] border-[length:var(--mimi-border-width,1px)] border-border px-[5px] font-mono text-[0.65625rem]';
 
-const LIST_CLASSES = 'max-h-[var(--mimi-command-list-height,332px)] p-1.5';
+const LIST_CLASSES =
+  'mt-[var(--mimi-panel-gap,0px)] max-h-[var(--mimi-command-list-height,332px)] p-[var(--mimi-panel-list-p,0.375rem)]';
 
 const OPTION_CLASSES = cn(
-  'group/command-item flex h-[var(--mimi-command-item-h,var(--mimi-command-item-height,40px))] shrink-0 cursor-pointer items-center gap-2.5 px-[max(0.625rem,var(--mimi-list-px,0px))] text-sm select-none',
+  'group/command-item flex h-[var(--mimi-command-item-h,var(--mimi-command-item-height,40px))] shrink-0 cursor-pointer items-center gap-2.5 px-[max(0.625rem,var(--mimi-list-px,0px))] text-[length:var(--mimi-list-text,0.875rem)] leading-5 select-none',
   'rounded-[var(--mimi-command-item-radius,var(--mimi-list-radius,var(--mimi-radius-sm)))]',
   'transition-[background-color] duration-100 ease-[ease] active:scale-(--mimi-press-scale)',
-  'data-[active=true]:bg-[color:var(--mimi-command-active,var(--mimi-accent))]',
+  // El resaltado es una sola píldora gris que se desliza (`pill="active"`).
+  '[--mimi-pill-bg:var(--mimi-command-active,var(--mimi-highlight-bg,var(--mimi-accent)))]',
+  listItemActiveStyles,
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
 );
 
 const ICON_BOX_CLASSES =
-  'mr-0.5 inline-flex size-[var(--mimi-command-icon-size,26px)] shrink-0 items-center justify-center rounded-[7px] mimi-transition [&_svg]:size-[15px] [&_svg]:shrink-0';
+  'mr-0.5 inline-flex size-[var(--mimi-command-icon-size,var(--mimi-command-icon-box,26px))] shrink-0 items-center justify-center rounded-[7px] mimi-transition [&_svg]:size-[var(--mimi-command-icon-svg,15px)] [&_svg]:shrink-0';
 
-/** Caja del ícono: suave sin activar, sólida activada (clases literales para Tailwind). */
+/**
+ * El ícono: del color de su tono y, activado, del texto. Sin `--mimi-command-icon-bg` («Simple»),
+ * con caja: suave sin activar, sólida activada (clases literales para Tailwind).
+ */
 const ICON_TONE_CLASSES: Record<MimiCommandTone | 'none', string> = {
-  none: 'bg-muted text-muted-foreground group-data-[active=true]/command-item:bg-primary group-data-[active=true]/command-item:text-primary-foreground',
-  info: 'bg-info-soft text-info-soft-foreground group-data-[active=true]/command-item:bg-info group-data-[active=true]/command-item:text-info-foreground',
+  none: 'bg-[color:var(--mimi-command-icon-bg,var(--mimi-muted))] text-muted-foreground group-data-[active=true]/command-item:bg-[color:var(--mimi-command-icon-bg,var(--mimi-primary))] group-data-[active=true]/command-item:text-[color:var(--mimi-command-icon-active,var(--mimi-primary-foreground))]',
+  info: 'bg-[color:var(--mimi-command-icon-bg,var(--mimi-info-soft))] text-info-soft-foreground group-data-[active=true]/command-item:bg-[color:var(--mimi-command-icon-bg,var(--mimi-info))] group-data-[active=true]/command-item:text-[color:var(--mimi-command-icon-active,var(--mimi-info-foreground))]',
   success:
-    'bg-success-soft text-success-soft-foreground group-data-[active=true]/command-item:bg-success group-data-[active=true]/command-item:text-success-foreground',
+    'bg-[color:var(--mimi-command-icon-bg,var(--mimi-success-soft))] text-success-soft-foreground group-data-[active=true]/command-item:bg-[color:var(--mimi-command-icon-bg,var(--mimi-success))] group-data-[active=true]/command-item:text-[color:var(--mimi-command-icon-active,var(--mimi-success-foreground))]',
   warning:
-    'bg-warning-soft text-warning-soft-foreground group-data-[active=true]/command-item:bg-warning group-data-[active=true]/command-item:text-warning-foreground',
+    'bg-[color:var(--mimi-command-icon-bg,var(--mimi-warning-soft))] text-warning-soft-foreground group-data-[active=true]/command-item:bg-[color:var(--mimi-command-icon-bg,var(--mimi-warning))] group-data-[active=true]/command-item:text-[color:var(--mimi-command-icon-active,var(--mimi-warning-foreground))]',
   danger:
-    'bg-destructive-soft text-destructive-soft-foreground group-data-[active=true]/command-item:bg-destructive group-data-[active=true]/command-item:text-destructive-foreground',
+    'bg-[color:var(--mimi-command-icon-bg,var(--mimi-destructive-soft))] text-destructive-soft-foreground group-data-[active=true]/command-item:bg-[color:var(--mimi-command-icon-bg,var(--mimi-destructive))] group-data-[active=true]/command-item:text-[color:var(--mimi-command-danger,var(--mimi-destructive-foreground))]',
 };
+
+/** El texto de un comando peligroso (`tone: 'danger'`), en rojo. */
+const DANGER_CLASSES = 'text-[color:var(--mimi-command-danger,inherit)]';
 
 /** Busca en el texto y en las `keywords`, sin tildes ni mayúsculas. */
 const commandFilter: MimiListFilter<MimiCommandItem> = (option, query) => {
@@ -250,9 +275,9 @@ const toOption = (item: MimiCommandItem): MimiListOption<MimiCommandItem> => ({
 @Component({
   selector: 'mimi-command',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
-  imports: [Combobox, ComboboxPopup, MimiOptionList, MimiHighlight, MimiCommandOutlet],
+  imports: [Combobox, ComboboxPopup, MimiOptionList, MimiHighlight, MimiCommandOutlet, MimiLight],
   template: `
-    <div data-slot="search" [class]="searchClasses">
+    <div data-slot="search" mimiLight [class]="searchClasses">
       <svg
         aria-hidden="true"
         class="size-[18px] shrink-0 text-muted-foreground"
@@ -298,6 +323,7 @@ const toOption = (item: MimiCommandItem): MimiListOption<MimiCommandItem> => ({
         [label]="label()"
         [listClass]="listClasses"
         [optionClass]="optionClasses"
+        pill="active"
         (pick)="pick($event)"
       />
     </ng-template>
@@ -345,13 +371,13 @@ const toOption = (item: MimiCommandItem): MimiListOption<MimiCommandItem> => ({
           <ng-container [mimiCommandOutlet]="iconTemplate" [mimiCommandOutletItem]="option.value" />
         </span>
       }
-      <mimi-highlight class="flex-1" [text]="option.label" [query]="query" />
+      <mimi-highlight [class]="labelClasses(option.value)" [text]="option.label" [query]="query" />
       @if (option.value.current) {
         <!-- La marca de la página actual; el lector oye aria-current, en la opción. -->
         <svg
           aria-hidden="true"
           data-slot="current"
-          class="size-4 shrink-0 text-primary"
+          class="size-4 shrink-0 text-[color:var(--mimi-command-current,var(--mimi-primary))]"
           fill="none"
           stroke="currentColor"
           stroke-width="2"
@@ -412,7 +438,7 @@ export class MimiCommand<T = unknown> {
   protected readonly kbdClasses = KBD_CLASSES;
   protected readonly footerKbdClasses = FOOTER_KBD_CLASSES;
   protected readonly footerClasses =
-    'flex h-10 shrink-0 items-center gap-4 border-t-[length:var(--mimi-border-width,1px)] border-border px-4 text-xs text-muted-foreground';
+    'mt-[var(--mimi-panel-gap,0px)] flex h-10 shrink-0 items-center gap-4 border-t-[length:var(--mimi-border-width,1px)] border-border px-4 text-xs text-muted-foreground';
   protected readonly listClasses = LIST_CLASSES;
   protected readonly optionClasses = OPTION_CLASSES;
   protected readonly classes = computed(() => cn(HOST_CLASSES, this.userClass()));
@@ -460,6 +486,10 @@ export class MimiCommand<T = unknown> {
     return cn(ICON_BOX_CLASSES, ICON_TONE_CLASSES[item.tone ?? 'none']);
   }
 
+  protected labelClasses(item: MimiCommandItem): string {
+    return cn('flex-1', item.tone === 'danger' && DANGER_CLASSES);
+  }
+
   protected onText(text: string): void {
     if (text === this.query()) return;
     this.query.set(text);
@@ -503,14 +533,23 @@ export class MimiCommand<T = unknown> {
 const DIALOG_PANEL_CLASSES = cn(
   'fixed top-[var(--mimi-command-top,36px)] left-1/2 -translate-x-1/2 overflow-hidden',
   'max-h-[calc(100dvh_-_var(--mimi-command-top,36px)_-_16px)]',
+  GLASS_CLASSES,
+  'mimi-shape rounded-[var(--mimi-dialog-radius,var(--mimi-panel-radius,var(--mimi-radius-card)))] bg-[color:var(--mimi-dialog-bg,var(--mimi-panel-glass,var(--mimi-popover)))]',
 );
+
+/** El panel del diálogo no lleva `data-size`: aquí, el alto del campo de cada tamaño. */
+const DIALOG_FIELD_CLASSES = {
+  sm: '[--mimi-input-h:var(--mimi-control-height-sm,2rem)]',
+  md: '[--mimi-input-h:var(--mimi-command-input-height,var(--mimi-control-height,2.5rem))]',
+  lg: '[--mimi-input-h:var(--mimi-control-height-lg,3rem)]',
+} as const;
 
 /**
  * A pantalla completa en el teléfono (decidido por el usuario el 15/11/2026): el buscador
  * arriba y la lista hasta abajo, sin el hueco de arriba ni los bordes.
  */
 const FULLSCREEN_PANEL_CLASSES =
-  'top-0 left-0 h-dvh max-h-dvh w-screen max-w-none translate-x-0 rounded-none border-0';
+  'top-0 left-0 h-dvh max-h-dvh w-screen max-w-none translate-x-0 rounded-none border-0 bg-[color:var(--mimi-dialog-bg,var(--mimi-popover))]';
 
 /**
  * La paleta en un diálogo: `<mimi-command-dialog [(open)]="abierta" [items]="comandos"
@@ -605,13 +644,18 @@ export class MimiCommandDialog<T = unknown> implements MimiCommandHost {
 
   protected readonly label = computed(() => this.ariaLabel() || this.texts.label);
   protected readonly panelClasses = computed(() =>
-    cn(DIALOG_PANEL_CLASSES, this.userClass(), this.fullscreen() && FULLSCREEN_PANEL_CLASSES),
+    cn(
+      DIALOG_PANEL_CLASSES,
+      DIALOG_FIELD_CLASSES[this.sized.effective()],
+      this.userClass(),
+      this.fullscreen() && FULLSCREEN_PANEL_CLASSES,
+    ),
   );
 
   /** A pantalla completa, la lista llena el alto y el pie va abajo (sin el tope de la ventana). */
   protected readonly commandClasses = computed(() =>
     cn(
-      'max-h-[inherit] flex-1 rounded-none border-0 shadow-none',
+      'max-h-[inherit] flex-1 rounded-none border-0 bg-transparent shadow-none [backdrop-filter:none]',
       this.fullscreen() && '[--mimi-command-list-height:none] [&_[data-slot=footer]]:mt-auto',
     ),
   );

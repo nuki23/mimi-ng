@@ -75,8 +75,10 @@ const CELL_BASE = cn(
   'rounded-[var(--mimi-calendar-cell-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] mimi-transition active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
 );
+// En alto contraste el navegador quita los fondos y las sombras: lo elegido lleva un borde y los
+// días de en medio de un periodo, una línea debajo.
 const CHOSEN =
-  'font-semibold text-[color:var(--mimi-calendar-selected-fg,var(--mimi-selected-fg,var(--mimi-primary-foreground)))]';
+  'forced-colors:border-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:border-[color:Highlight] font-semibold text-[color:var(--mimi-calendar-selected-fg,var(--mimi-selected-fg,var(--mimi-primary-foreground)))]';
 /** El fondo del día bajo el puntero: lo pinta la píldora o, sin deslizamiento, la celda. */
 const CELL_HOVER = 'hover:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))]';
 /** Clases de cada estado del día, elegidas en TypeScript (spec 10: sin variantes encadenadas). */
@@ -110,7 +112,7 @@ const TODAY_CLASSES =
 const BAND = {
   none: 'flex justify-center',
   middle:
-    'flex justify-center bg-[color:var(--mimi-calendar-range,var(--mimi-range-bg,var(--mimi-range,var(--mimi-accent))))]',
+    'forced-colors:-mb-[calc(var(--mimi-border-width,1px)*2)] forced-colors:border-b-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:border-[color:Highlight] flex justify-center bg-[color:var(--mimi-calendar-range,var(--mimi-range-bg,var(--mimi-range,var(--mimi-accent))))]',
   start:
     'flex justify-center rounded-s-[var(--mimi-calendar-cell-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] bg-[color:var(--mimi-calendar-range,var(--mimi-range-bg,var(--mimi-range,var(--mimi-accent))))]',
   end: 'flex justify-center rounded-e-[var(--mimi-calendar-cell-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] bg-[color:var(--mimi-calendar-range,var(--mimi-range-bg,var(--mimi-range,var(--mimi-accent))))]',
@@ -123,7 +125,7 @@ const PICK_BASE = cn(
 const PICK = {
   on: cn(
     PICK_BASE,
-    'bg-[color:var(--mimi-selected-bg,var(--mimi-primary))] font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-primary-foreground))] shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]',
+    'forced-colors:border-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:border-[color:Highlight] bg-[color:var(--mimi-selected-bg,var(--mimi-primary))] font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-primary-foreground))] shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]',
   ),
   off: cn(PICK_BASE, 'bg-transparent text-foreground'),
 } as const;

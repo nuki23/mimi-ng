@@ -28,7 +28,7 @@ import { MimiTimelineImports } from '@/components/ui/timeline';
           </p>
           <time mimiTimelineTime datetime="2026-12-15T10:00">hace 2 h</time>
         </div>
-        <blockquote class="m-0 rounded-[var(--mimi-radius-md)] border bg-card p-3 text-[13px]">
+        <blockquote class="m-0 rounded-[var(--mimi-radius)] border bg-card p-3 text-[13px]">
           ¿Podemos mostrar el total antes del último paso?
         </blockquote>
       </li>

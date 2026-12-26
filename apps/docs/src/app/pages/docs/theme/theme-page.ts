@@ -20,10 +20,12 @@ import { injectLocalized } from '../../../i18n/localized';
 import { THEME_EN } from './theme.en';
 import { THEME_ES } from './theme.es';
 
-/** Muestras de color de la página «Tema» (spec 11). `base` es el color de fábrica: no agrega nada. */
+/**
+ * Muestras de color de la página «Tema» (spec 11). `base` es el color de fábrica, el violeta de la
+ * marca: no agrega nada (por eso no hay otra muestra violeta, que se veía igual).
+ */
 export const THEME_SWATCHES: readonly { value: string; label: string }[] = [
   { value: 'base', label: 'De fábrica' },
-  { value: 'oklch(0.54 0.24 292)', label: 'Violeta' },
   { value: 'oklch(0.52 0.13 160)', label: 'Esmeralda' },
   { value: 'oklch(0.52 0.2 262)', label: 'Azul' },
   { value: 'oklch(0.55 0.17 45)', label: 'Naranja' },
@@ -49,7 +51,6 @@ export const THEME_DENSITIES: readonly { value: string; label: string; css: stri
 /** Los nombres de las muestras, los radios y las densidades en inglés (1.0-22). */
 const OPTION_LABELS_EN: Readonly<Record<string, string>> = {
   'De fábrica': 'Default',
-  Violeta: 'Violet',
   Esmeralda: 'Emerald',
   Azul: 'Blue',
   Naranja: 'Orange',

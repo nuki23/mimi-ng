@@ -1,4 +1,8 @@
-<header class="sticky top-0 z-20 border-b bg-background/78 backdrop-blur-[14px]">
+<!-- En el teléfono, con la letra al doble, las medidas de la cabecera crecen solo hasta donde caben:
+     «Abrir menú» se salía de la pantalla (1.0-29). Con la letra normal son las de siempre. -->
+<header
+  class="sticky top-0 z-20 border-b bg-background/78 backdrop-blur-[14px] max-lg:[--spacing:min(0.25rem,max(4px,1.25vw))]"
+>
   <div class="mx-auto flex h-15 max-w-[1320px] items-center gap-2 px-3.5 sm:px-6 lg:gap-3">
     <a
       routerLink="/"

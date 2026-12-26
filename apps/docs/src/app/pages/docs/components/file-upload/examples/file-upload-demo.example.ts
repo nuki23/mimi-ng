@@ -7,7 +7,7 @@ import type { MimiSize } from '@/components/ui/utils/size';
   selector: 'app-file-upload-demo-example',
   imports: [MimiFileUploadImports],
   template: `
-    <div class="flex w-full max-w-md flex-col gap-3">
+    <div class="mx-auto flex max-w-md flex-col gap-3">
       <!-- El título visible es también el nombre accesible de la zona. -->
       <mimi-file-upload
         #zone
@@ -34,6 +34,7 @@ import type { MimiSize } from '@/components/ui/utils/size';
       </mimi-file-list>
     </div>
   `,
+  host: { class: 'block w-full min-w-0' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FileUploadDemoExample {

@@ -247,8 +247,12 @@ describe('MimiFileUpload', () => {
     await settle(fixture);
     expect(zone('plain').dataset['state']).toBe('over');
     expect(zone('plain').textContent).toContain('Suelta para subir 2 archivos');
-    expect(zone('plain').className).toContain('scale-[1.01]');
+    expect(zone('plain').className).toContain('scale-[var(--mimi-file-upload-over-scale,1.01)]');
     expect(zone('plain').className).toContain('motion-reduce:scale-100');
+    // El ícono sube (0.11.1), nunca con movimiento reducido.
+    expect(zone('plain').querySelector('[aria-hidden]')!.className).toContain(
+      'motion-safe:[translate:var(--mimi-file-upload-icon-lift,none)]',
+    );
     expect(zone('plain').querySelector('[aria-hidden]')!.className).toContain(
       'motion-reduce:animate-none',
     );

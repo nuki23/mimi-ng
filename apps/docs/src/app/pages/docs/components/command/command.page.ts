@@ -68,7 +68,7 @@ export const COMMAND_PAGE: DocPage = {
         '`id` y `label` son obligatorios; `label` es lo que se busca y se resalta.',
         '`keywords`: otras palabras con las que se encuentra el comando; no se muestran.',
         "`shortcut`: el atajo de la derecha (`['⌘', 'N']`). Solo se muestra: regístralo tú si lo quieres.",
-        '`tone`: el color de la caja del ícono (`info`, `success`, `warning` o `danger`).',
+        '`tone`: el color del ícono (`info`, `success`, `warning` o `danger`, que también pone el texto en rojo).',
         '`disabled`: se ve pero no se puede ejecutar. `data`: tus datos, para `(run)`.',
         "`current`: la página o el paso en que estás (`'page'`, `'step'`, `'location'` o `true`): lleva `aria-current` y una marca a la derecha.",
         'Un grupo es `{ label, items }`; en `[items]` caben comandos sueltos y grupos.',
@@ -205,8 +205,7 @@ export const COMMAND_PAGE: DocPage = {
       {
         name: 'MimiCommandIcon',
         selector: 'ng-template[mimiCommandIcon]',
-        description:
-          'El ícono de cada comando (`let-item`), en su caja de 26px con el color de `tone`.',
+        description: 'El ícono de cada comando (`let-item`), con el color de `tone`.',
       },
       {
         name: 'MimiCommandEmpty',

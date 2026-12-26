@@ -26,6 +26,8 @@
 @source '../../../packages/ui-core/src/lib/utils/sheet.ts';
 /* Los estados de los campos, y el panel de «Uso» con su tarjeta (0.11.0): ya no van en la global. */
 @source '../../../packages/ui-core/src/lib/utils/field-styles.ts';
+/* Lo elegido en alto contraste: solo lo usan Color Picker e Image Preview (0.11.1). */
+@source '../../../packages/ui-core/src/lib/utils/picked.ts';
 @source './app/page-v2/example-card.ts';
 @source './app/page-v2/playground.ts';
 /* Las dos tarjetas de la portada con campos (0.11.0). */

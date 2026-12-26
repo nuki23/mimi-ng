@@ -115,8 +115,12 @@ function firstName(raw: string, env: Env): string | null {
   return fallback ? firstName(fallback, env) : null;
 }
 
-/** Las expresiones `var(…)` de un código, las de fuera, con los `_` de Tailwind como espacios. */
-function expressions(code: string): string[] {
+/**
+ * Las expresiones `var(…)` de un código, las de fuera, con los `_` de Tailwind como espacios. Sin la
+ * segunda mitad de una mezcla al 100 %: solo sirve para saber si esa variable está puesta.
+ */
+function expressions(source: string): string[] {
+  const code = source.replace(/_100%,var\(--mimi-[a-z-]+\)\)/g, ')');
   const out: string[] = [];
   let from = 0;
   for (;;) {
@@ -171,8 +175,6 @@ const WORDS: Readonly<Record<string, readonly (readonly (string | number)[])[]>>
   '(alto mínimo − interlineado − 2 bordes) / 2': [[6, 11, 14]],
   '— (no sube)': [[NONE, NONE, NONE]],
   '— (sin línea)': [[NONE, NONE, NONE]],
-  // `--mimi-radius-md` no existe en el tema: al arreglarlo en ui-core, la tabla cambia con él.
-  '— (esquinas rectas)': [[NONE, NONE, NONE]],
   'el de Dialog en su size (sm: 360px)': [[420, 420, 420]],
   'el de la densidad': [[0, 0, 0]],
 };
@@ -184,7 +186,11 @@ const SHORT: Readonly<Record<string, readonly string[]>> = {
   'el del borde elegido': [
     'color-mix(in srgb, var(--mimi-primary) 100%, var(--mimi-primary-foreground))',
   ],
-  '0 0 0 2px (ring al 60 %)': ['0 0 0 2px color-mix(in oklch, var(--mimi-ring) 60%, transparent)'],
+  // Toolbar: los anillos de «Simple», sin color; el usuario los enciende con `--mimi-toolbar-ring`.
+  '— (sin anillo)': [
+    '0 0 0 2px color-mix(in oklch, transparent 60%, transparent), 0 0 transparent',
+    '0 0 0 2px transparent, 0 0 0 4px transparent, 0 0 transparent',
+  ],
   '0 0 0 6px ring-soft + sombra del pulgar': [
     '0 0 0 6px var(--mimi-ring-soft), var(--mimi-shadow-neutral)',
   ],
@@ -303,6 +309,9 @@ describe('Valores por defecto de las tablas «Variables CSS»', () => {
   for (const component of Object.keys(COMPONENT_TOKENS) as TokenComponent[]) {
     it(`${component}: son los que da el tema «Mimi»`, () => {
       const code = expressions(source(component));
+      // El relleno que declara el propio panel (Color Picker): su radio sale de él.
+      const padding = /\[--mimi-panel-p:([^\]]+)\]/.exec(source(component))?.[1];
+      const own: Env = padding ? { '--mimi-panel-p': padding } : {};
       const found = new Map<string, Record<Size | 'dark', Found[]>>();
       const read = (key: Size | 'dark', env: Env) => {
         const visit = (name: string, value: Found) => {
@@ -313,8 +322,8 @@ describe('Valores por defecto de las tablas «Variables CSS»', () => {
         const short = COMPONENT_TOKENS[component].map((t) => t.name).filter((n) => n in env);
         for (const css of [...code, ...short.map((n) => `var(${n})`)]) resolve(css, env, visit);
       };
-      for (const size of SIZES) read(size, LIGHT[size]);
-      read('dark', DARK);
+      for (const size of SIZES) read(size, { ...LIGHT[size], ...own });
+      read('dark', { ...DARK, ...own });
 
       const wrong = COMPONENT_TOKENS[component]
         .filter((token) => !ELSEWHERE.has(token.name))

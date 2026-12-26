@@ -74,7 +74,7 @@ const ARROW_PRESS = 'active:scale-(--mimi-press-scale-sm) aria-disabled:active:s
 const INPUT_CLASSES = cn(
   // La página actual es la pieza elegida del grupo: fondo suave y texto en su color.
   'h-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] rounded-[var(--mimi-group-piece-radius,9999px)] [--mimi-input-bg:var(--mimi-selected-bg)]',
-  'px-1 text-center font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] tabular-nums read-only:cursor-default',
+  'relative z-1 px-1 text-center font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] tabular-nums read-only:cursor-default',
   'hover:not-aria-invalid:border-input-hover',
   'aria-invalid:border-[color:var(--mimi-pagination-error,var(--mimi-destructive))] aria-invalid:focus-visible:border-[color:var(--mimi-pagination-error,var(--mimi-destructive))]',
   'aria-invalid:ring-[length:var(--mimi-focus-ring-width,3px)] aria-invalid:ring-destructive-ring',
@@ -137,28 +137,31 @@ let warnedSize = false;
           </span>
         }
       }
-      <input
-        #field
-        mimiInput
-        type="text"
-        inputmode="numeric"
-        autocomplete="off"
-        enterkeyhint="go"
-        [size]="shownSize()"
-        [class]="inputClasses()"
-        [showError]="error()"
-        [value]="fieldValue()"
-        [readOnly]="disabled()"
-        [attr.maxlength]="maxLength()"
-        [attr.aria-label]="text.page(pageCount())"
-        [attr.aria-describedby]="error() ? errorId : null"
-        [attr.aria-disabled]="disabled() ? 'true' : null"
-        (input)="onInput($event)"
-        (keydown)="onKeydown($event)"
-        (focus)="onFocus($event)"
-        (mouseup)="onMouseup($event)"
-        (blur)="onBlur()"
-      />
+      <!-- Un <input> no admite ::after: el área táctil de 44 px es de la etiqueta, que lo enfoca. -->
+      <label class="relative mimi-touch-y inline-flex">
+        <input
+          #field
+          mimiInput
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          enterkeyhint="go"
+          [size]="shownSize()"
+          [class]="inputClasses()"
+          [showError]="error()"
+          [value]="fieldValue()"
+          [readOnly]="disabled()"
+          [attr.maxlength]="maxLength()"
+          [attr.aria-label]="text.page(pageCount())"
+          [attr.aria-describedby]="error() ? errorId : null"
+          [attr.aria-disabled]="disabled() ? 'true' : null"
+          (input)="onInput($event)"
+          (keydown)="onKeydown($event)"
+          (focus)="onFocus($event)"
+          (mouseup)="onMouseup($event)"
+          (blur)="onBlur()"
+        />
+      </label>
       <span
         aria-hidden="true"
         data-slot="total"

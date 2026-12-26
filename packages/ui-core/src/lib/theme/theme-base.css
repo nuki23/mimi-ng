@@ -348,7 +348,8 @@
      teclado); banda = rango o filas elegidas. */
   --mimi-selected-bg: color-mix(in srgb, var(--mimi-primary) 10%, transparent);
   --mimi-selected-fg: color-mix(in srgb, var(--mimi-primary) 88%, #000);
-  --mimi-selected-border: color-mix(in srgb, var(--mimi-primary) 68%, transparent);
+  /* 3:1 con lo de fuera y con su propio fondo, también en el calendario sobre la banda (0.11.1). */
+  --mimi-selected-border: color-mix(in srgb, var(--mimi-primary) 75%, transparent);
   --mimi-highlight-bg: color-mix(in srgb, var(--mimi-primary) 5%, var(--mimi-muted));
   --mimi-highlight-border: color-mix(in srgb, var(--mimi-primary) 12%, transparent);
   --mimi-range-bg: color-mix(in srgb, var(--mimi-primary) 6%, transparent);
@@ -484,6 +485,143 @@
   --mimi-box-open-shadow: 0 0 0 3px var(--mimi-range-bg);
   --mimi-box-footer-glass: var(--mimi-glass);
   --mimi-box-footer-shadow: var(--mimi-float-shadow);
+  /* Paneles con un campo dentro (Command, 0.11.1): el vidrio, el relleno, el hueco entre partes y el
+     campo. Al 95 % y no al 78 del diseño: los textos tenues no llegaban a 4,5:1 sobre una página
+     oscurecida o un fondo negro. */
+  --mimi-panel-glass: color-mix(in srgb, var(--mimi-popover) 95%, transparent);
+  --mimi-panel-filter: blur(20px) saturate(1.8);
+  --mimi-panel-p: 8px;
+  --mimi-panel-list-p: 0px;
+  --mimi-panel-gap: 6px;
+  --mimi-panel-field-width: 1px;
+  --mimi-panel-field: var(--mimi-input);
+  --mimi-panel-field-focus: var(--mimi-input-border-focus, var(--mimi-ring));
+  --mimi-panel-field-ring: 0 0 0 var(--mimi-focus-ring-width, 3px) var(--mimi-ring-soft);
+  /* Command: los íconos, sin caja y del color del texto; ninguno en violeta (son acciones). */
+  --mimi-command-icon-box: 18px;
+  --mimi-command-icon-svg: 18px;
+  --mimi-command-icon-bg: transparent;
+  --mimi-command-icon-active: currentcolor;
+  --mimi-command-current: currentcolor;
+  --mimi-command-danger: var(--mimi-destructive-soft-foreground);
+  /* El título de un grupo de filas (Command, Sidebar). */
+  --mimi-section-text: 0.75rem;
+  --mimi-section-case: none;
+  --mimi-section-tracking: normal;
+  /* Sidebar (0.11.1): 4 px más ancha que antes, por la letra y el relleno de sus filas; plegada, la
+     fila es un círculo (`--mimi-sidebar-fold-w`, por tamaño). Un alto de fila o un relleno del
+     usuario no la ensanchan: para eso está `--mimi-sidebar-width-collapsed`. */
+  --mimi-row-icon: 18px;
+  --mimi-sidebar-w: 14.75rem;
+  --mimi-sidebar-p: 10px;
+  --mimi-sidebar-gap: 12px;
+  --mimi-sidebar-fg: var(--mimi-muted-foreground);
+  --mimi-sidebar-fg-hover: var(--mimi-foreground);
+  --mimi-sidebar-weight: 500;
+  --mimi-sidebar-badge-h: 20px;
+  --mimi-sidebar-badge-text: 0.71875rem;
+  --mimi-sidebar-motion: calc(0.45s * var(--mimi-motion-scale)) var(--mimi-ease-glide);
+  /* Las filas nuevas (Tree, archivos de File Upload) entran desde arriba. */
+  --mimi-row-enter: calc(0.35s * var(--mimi-motion-scale));
+  --mimi-row-enter-from: 0 -6px;
+  --mimi-row-enter-opacity: 0;
+  /* Tree (0.11.1): dónde empiezan las filas, la sangría de cada nivel con su línea, y la caja y el
+     giro de la flecha. */
+  --mimi-tree-start: 12px;
+  --mimi-tree-step: 30px;
+  --mimi-tree-guide: var(--mimi-border);
+  --mimi-tree-caret: 20px;
+  --mimi-tree-turn: calc(0.45s * var(--mimi-motion-scale));
+  --mimi-tree-gap: 8px;
+  --mimi-tree-pe: 12px;
+  /* Lo elegido sobre un color o una foto (muestras, miniaturas): un anillo violeta separado 2 px, y
+     el del foco por fuera de él. */
+  --mimi-picked-ring: 0 0 0 2px var(--mimi-popover), 0 0 0 4px var(--mimi-primary);
+  --mimi-picked-focus: 5px;
+  /* Toolbar (0.11.1): una píldora de vidrio con los botones juntos; sin anillos alrededor de ellos y
+     con el foco por dentro. */
+  --mimi-toolbar-gap: 2px;
+  --mimi-toolbar-full: 0px;
+  --mimi-toolbar-ring-off: transparent;
+  --mimi-toolbar-focus: -2px;
+  --mimi-toolbar-focus-on: -4px;
+  --mimi-toolbar-solid: 0.95;
+  --mimi-toolbar-line: 20px;
+  --mimi-toolbar-line-gap: 6px;
+  /* Image Preview (0.11.1): las herramientas juntas en una barra de vidrio, y la tira, una caja en
+     paralelo a sus miniaturas (`--mimi-image-preview-thumb`, el radio también de la galería). */
+  --mimi-image-preview-gap: 2px;
+  --mimi-image-preview-bar-p: 4px;
+  --mimi-image-preview-px: 16px;
+  --mimi-image-preview-line: block;
+  --mimi-image-preview-disc: transparent;
+  --mimi-image-preview-disc-shadow: 0 0 transparent;
+  --mimi-image-preview-thumb: var(--mimi-radius);
+  --mimi-image-preview-photo: calc(var(--mimi-radius) * 1.375);
+  --mimi-image-preview-strip: min(
+    calc(var(--mimi-radius) + 8px + var(--mimi-rim-width)),
+    calc(var(--mimi-radius) * 100)
+  );
+  --mimi-image-preview-strip-p: 8px;
+  --mimi-image-preview-strip-gap: 10px;
+  --mimi-image-preview-strip-w: 64px;
+  --mimi-image-preview-strip-h: 48px;
+  --mimi-image-preview-strip-line: 0px;
+  --mimi-image-preview-strip-opacity: 0.75;
+  --mimi-image-preview-cell: flex;
+  /* Color Picker (0.11.1): el panel de 300 px, los tiradores de 24, ocho muestras de 28 por fila y
+     el formato como un segmentado, encima del valor. */
+  --mimi-color-picker-w: 300px;
+  --mimi-color-picker-area-h: 160px;
+  --mimi-color-picker-area-edge: inset 0 0 0 var(--mimi-border-width, 1px) var(--mimi-border);
+  --mimi-color-picker-hue-h: 16px;
+  --mimi-color-picker-knob: 24px;
+  --mimi-color-picker-knob-line: calc(var(--mimi-border-width, 1px) * 3);
+  --mimi-color-picker-knob-shadow: 0 0 0 1px oklch(0 0 0 / 0.45), 0 3px 8px oklch(0 0 0 / 0.35);
+  --mimi-color-picker-edge: oklch(0.6 0 0 / 0.4);
+  --mimi-color-picker-swatch-room: 7px;
+  --mimi-color-picker-row: 12px;
+  --mimi-color-picker-touch: var(--mimi-list-touch);
+  --mimi-color-picker-text: 0.84375rem;
+  --mimi-color-picker-format-w: 100%;
+  --mimi-color-picker-format-p: 4px;
+  --mimi-color-picker-format-item: auto;
+  --mimi-color-picker-format-on: transparent;
+  --mimi-color-picker-format-edge: 0 0 transparent;
+  --mimi-color-picker-pill: block;
+  --mimi-color-picker-chip: 22px;
+  --mimi-color-picker-chevron: block;
+  /* File Upload (0.11.1): la línea de puntos; con un archivo encima, el ícono sube (sin agrandar la
+     zona ni balancearse); y cada archivo, una tarjeta con la miniatura en paralelo a su esquina. */
+  --mimi-file-upload-line: calc(var(--mimi-border-width, 1px) * 1.5);
+  --mimi-file-upload-over-scale: 1;
+  --mimi-file-upload-over-line: dashed;
+  --mimi-file-upload-over-animation: none;
+  --mimi-file-upload-icon-lift: 0 -6px;
+  --mimi-file-upload-icon-grow: 1.12;
+  --mimi-file-upload-emblem: 48px;
+  --mimi-file-upload-emblem-sm: 40px;
+  --mimi-file-upload-emblem-lg: 56px;
+  --mimi-file-upload-icon-radius: var(--mimi-radius);
+  --mimi-file-upload-card: var(--mimi-radius-card);
+  --mimi-file-upload-thumb: 40px;
+  --mimi-file-upload-thumb-radius: max(0px, calc(var(--mimi-radius-card) - 10px));
+  --mimi-file-upload-bar: 6px;
+  --mimi-file-upload-action: 34px;
+  /* Hoja (0.11.1): abajo, el radio de una opción de 44 px más 8 de margen y su borde (31); la
+     entrada, sin rebote; y lo redondo que va suelto (su X), que con el radio en 0 queda recto. */
+  --mimi-sheet-bottom-radius: min(
+    calc(
+      min(
+          calc(2.75rem * var(--mimi-button-radius-ratio)),
+          calc(var(--mimi-radius) * var(--mimi-button-radius-max))
+        ) +
+        8px + var(--mimi-rim-width)
+    ),
+    calc(var(--mimi-radius) * 100)
+  );
+  --mimi-sheet-enter: calc(0.5s * var(--mimi-motion-scale)) cubic-bezier(0.22, 1, 0.36, 1);
+  --mimi-round: calc(var(--mimi-radius) * var(--mimi-button-radius-max));
   /* Marcas de avance (Stepper, Timeline): lo elegido, opaco, porque la línea pasa por debajo. */
   --mimi-mark-bg: color-mix(in srgb, var(--mimi-primary) 10%, var(--mimi-background));
   /* Tooltip: una tarjeta pequeña con borde. */
@@ -579,11 +717,21 @@
   --mimi-group-p: calc(var(--mimi-group-inset) / 2 - var(--mimi-rim-width));
   /* La luz de un sólido, por dentro: en `sm`, más estrecha, o tocaría el texto. */
   --mimi-glow-band: 8px;
-  --mimi-command-input-h: var(--mimi-command-input-height, 52px);
-  --mimi-command-item-h: var(--mimi-command-item-height, 40px);
-  --mimi-command-text: var(--mimi-command-input-font-size, 0.9375rem);
-  --mimi-tree-row-h: var(--mimi-tree-row-height, 32px);
-  --mimi-tree-text: var(--mimi-tree-font-size, 0.84375rem);
+  /* Command: el buscador es un campo de su tamaño y las filas, las de una lista (`-list-row`). El
+     relleno del buscador deja su ícono en la vertical de los de las filas. Sidebar y Tree, con las
+     mismas filas y medio píxel menos de letra (`-row-text`); `-row-px` centra el ícono en ellas. */
+  --mimi-list-row: max(var(--mimi-list-item-height), var(--mimi-list-touch));
+  --mimi-command-input-h: var(--mimi-command-input-height, var(--mimi-group-h, 52px));
+  --mimi-command-item-h: var(--mimi-command-item-height, var(--mimi-list-row, 40px));
+  --mimi-row-text: calc(var(--mimi-control-text) - 0.5px);
+  --mimi-row-px: calc((var(--mimi-list-row) - var(--mimi-row-icon)) / 2);
+  --mimi-sidebar-fold-w: calc(
+    var(--mimi-list-row) + var(--mimi-sidebar-p) * 2 + var(--mimi-rim-width)
+  );
+  --mimi-command-text: var(--mimi-command-input-font-size, var(--mimi-control-text, 0.9375rem));
+  --mimi-panel-field-px: calc(var(--mimi-list-px) - var(--mimi-panel-field-width));
+  --mimi-tree-row-h: var(--mimi-tree-row-height, var(--mimi-list-row, 32px));
+  --mimi-tree-text: var(--mimi-tree-font-size, var(--mimi-row-text, 0.84375rem));
   --mimi-sortable-item-h: var(--mimi-sortable-item-height, 56px);
   --mimi-sortable-gap-s: var(--mimi-sortable-gap, 8px);
   --mimi-table-row-h: var(--mimi-table-row-height, 42px);
@@ -599,9 +747,12 @@
   --mimi-otp-gap-s: var(--mimi-otp-gap, 8px);
   --mimi-file-upload-min-h: var(--mimi-file-upload-height, 176px);
   --mimi-file-upload-p: 1rem;
-  --mimi-file-upload-icon-s: var(--mimi-file-upload-icon-size, 44px);
+  --mimi-file-upload-icon-s: var(
+    --mimi-file-upload-icon-size,
+    var(--mimi-file-upload-emblem, 44px)
+  );
   --mimi-file-upload-svg: 22px;
-  --mimi-file-upload-title: 0.875rem;
+  --mimi-file-upload-title: var(--mimi-control-text, 0.875rem);
   --mimi-file-upload-hint: 0.78125rem;
   /* Card: el relleno de las piezas y el hueco entre dos seguidas. */
   --mimi-card-p: var(--mimi-card-padding, 1.5rem);
@@ -681,11 +832,17 @@
   --mimi-group-line-h: calc(var(--mimi-size-height) - var(--mimi-rim-width));
   --mimi-group-h: calc(var(--mimi-group-piece-h) + var(--mimi-group-inset));
   --mimi-glow-band: 6px;
-  --mimi-command-input-h: 44px;
-  --mimi-command-item-h: 34px;
-  --mimi-command-text: 0.875rem;
-  --mimi-tree-row-h: 28px;
-  --mimi-tree-text: 0.78125rem;
+  --mimi-list-row: max(var(--mimi-list-item-height-sm), var(--mimi-list-touch));
+  --mimi-command-input-h: var(--mimi-group-h, 44px);
+  --mimi-command-item-h: var(--mimi-list-row, 34px);
+  --mimi-row-text: calc(var(--mimi-control-text-sm) - 0.5px);
+  --mimi-row-px: calc((var(--mimi-list-row) - var(--mimi-row-icon)) / 2);
+  --mimi-sidebar-fold-w: calc(
+    var(--mimi-list-row) + var(--mimi-sidebar-p) * 2 + var(--mimi-rim-width)
+  );
+  --mimi-command-text: var(--mimi-control-text-sm, 0.875rem);
+  --mimi-tree-row-h: var(--mimi-list-row, 28px);
+  --mimi-tree-text: var(--mimi-row-text, 0.78125rem);
   --mimi-sortable-item-h: 44px;
   --mimi-sortable-gap-s: 6px;
   --mimi-table-row-h: 34px;
@@ -700,9 +857,9 @@
   --mimi-otp-gap-s: 6px;
   --mimi-file-upload-min-h: 136px;
   --mimi-file-upload-p: 0.75rem;
-  --mimi-file-upload-icon-s: 36px;
+  --mimi-file-upload-icon-s: var(--mimi-file-upload-emblem-sm, 36px);
   --mimi-file-upload-svg: 18px;
-  --mimi-file-upload-title: 0.8125rem;
+  --mimi-file-upload-title: var(--mimi-control-text-sm, 0.8125rem);
   --mimi-file-upload-hint: 0.75rem;
   --mimi-card-p: 1rem;
   --mimi-card-gap-s: 0.75rem;
@@ -778,11 +935,17 @@
   --mimi-group-line-h: calc(var(--mimi-size-height) - var(--mimi-rim-width));
   --mimi-group-h: calc(var(--mimi-group-piece-h) + var(--mimi-group-inset));
   --mimi-glow-band: 8px;
-  --mimi-command-input-h: 60px;
-  --mimi-command-item-h: 46px;
-  --mimi-command-text: 1rem;
-  --mimi-tree-row-h: 36px;
-  --mimi-tree-text: 0.90625rem;
+  --mimi-list-row: max(var(--mimi-list-item-height-lg), var(--mimi-list-touch));
+  --mimi-command-input-h: var(--mimi-group-h, 60px);
+  --mimi-command-item-h: var(--mimi-list-row, 46px);
+  --mimi-row-text: calc(var(--mimi-control-text-lg) - 0.5px);
+  --mimi-row-px: calc((var(--mimi-list-row) - var(--mimi-row-icon)) / 2);
+  --mimi-sidebar-fold-w: calc(
+    var(--mimi-list-row) + var(--mimi-sidebar-p) * 2 + var(--mimi-rim-width)
+  );
+  --mimi-command-text: var(--mimi-control-text-lg, 1rem);
+  --mimi-tree-row-h: var(--mimi-list-row, 36px);
+  --mimi-tree-text: var(--mimi-row-text, 0.90625rem);
   --mimi-sortable-item-h: 68px;
   --mimi-sortable-gap-s: 10px;
   --mimi-table-row-h: 50px;
@@ -797,9 +960,9 @@
   --mimi-otp-gap-s: 10px;
   --mimi-file-upload-min-h: 216px;
   --mimi-file-upload-p: 1.5rem;
-  --mimi-file-upload-icon-s: 52px;
+  --mimi-file-upload-icon-s: var(--mimi-file-upload-emblem-lg, 52px);
   --mimi-file-upload-svg: 26px;
-  --mimi-file-upload-title: 0.9375rem;
+  --mimi-file-upload-title: var(--mimi-control-text-lg, 0.9375rem);
   --mimi-file-upload-hint: 0.84375rem;
   --mimi-card-p: 2rem;
   --mimi-card-gap-s: 1.25rem;
@@ -1016,7 +1179,7 @@
   --mimi-glow-edge: oklch(1 0 0);
   --mimi-selected-bg: color-mix(in srgb, var(--mimi-primary) 12%, transparent);
   --mimi-selected-fg: color-mix(in srgb, var(--mimi-primary) 75%, #fff);
-  --mimi-selected-border: color-mix(in srgb, var(--mimi-primary) 60%, transparent);
+  --mimi-selected-border: color-mix(in srgb, var(--mimi-primary) 73%, transparent);
   --mimi-highlight-bg: color-mix(in srgb, var(--mimi-foreground) 8%, transparent);
   --mimi-highlight-border: color-mix(in srgb, var(--mimi-foreground) 8%, transparent);
   --mimi-range-bg: color-mix(in srgb, var(--mimi-primary) 7%, transparent);
@@ -1200,6 +1363,12 @@
   );
   --mimi-field-piece-radius: max(calc(var(--mimi-field-radius) - 5px), 0px);
   --mimi-group-piece-radius: max(calc(var(--mimi-field-radius) - 5px), 0px);
+  /* Un panel con un campo dentro (0.11.1): el radio del campo más su relleno y su borde. Con los
+     campos rectos, el panel también: 0 × 100. */
+  --mimi-panel-radius: min(
+    calc(var(--mimi-field-radius) + var(--mimi-panel-p) + var(--mimi-rim-width)),
+    calc(var(--mimi-field-radius) * 100)
+  );
 }
 
 /*

@@ -6,7 +6,7 @@ import { simulateUpload, type Upload } from './simulated-upload';
   selector: 'app-file-upload-basic-example',
   imports: [MimiFileUploadImports],
   template: `
-    <div class="flex w-full max-w-md flex-col gap-3">
+    <div class="mx-auto flex max-w-md flex-col gap-3">
       <mimi-file-upload
         #zone
         accept="image/*,.pdf"
@@ -37,6 +37,7 @@ import { simulateUpload, type Upload } from './simulated-upload';
       </mimi-file-list>
     </div>
   `,
+  host: { class: 'block w-full min-w-0' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FileUploadBasicExample {

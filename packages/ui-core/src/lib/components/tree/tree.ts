@@ -26,6 +26,7 @@ import {
 import type { FormValueControl } from '@angular/forms/signals';
 import { MIMI_CHECKBOX_BOX_STYLES } from '@/components/ui/checkbox/checkbox';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiListPill, listPillStyles } from '@/components/ui/utils/list-pill';
 import { MimiSized } from '@/components/ui/utils/size';
 import { MIMI_TREE_TEXT } from './tree-texts';
 
@@ -147,6 +148,20 @@ interface Row<T> {
   expanded: boolean;
 }
 
+/** La sangría de cada nivel: la tuya o la del tema. */
+const STEP = 'var(--mimi-tree-indent, var(--mimi-tree-step, 18px))';
+
+/**
+ * Las líneas de nivel (0.11.1): una por antepasado, bajo su flecha, de `--mimi-tree-level` sangrías
+ * de ancho. Van en un `::before` y no en el fondo de la fila: su radio las cortaría. Sin
+ * `--mimi-tree-guide` («Simple») no se ven.
+ */
+const GUIDES = cn(
+  'relative before:pointer-events-none before:absolute before:-top-px before:bottom-0 before:start-[calc(var(--mimi-tree-start,6px)_+_var(--mimi-tree-caret,16px)/2_-_0.5px)]',
+  'before:w-[calc(var(--mimi-tree-level)_*_var(--mimi-tree-indent,var(--mimi-tree-step,18px)))] rtl:before:-scale-x-100',
+  'before:bg-[repeating-linear-gradient(to_right,var(--mimi-tree-guide,transparent)_0_1px,transparent_1px_var(--mimi-tree-indent,var(--mimi-tree-step,18px)))]',
+);
+
 /** Quita acentos y pasa a minúsculas, para la búsqueda por la primera letra. */
 const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -162,7 +177,7 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
 @Component({
   selector: 'mimi-tree',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
-  imports: [MimiTreeOutlet],
+  imports: [MimiTreeOutlet, MimiListPill],
   template: `
     <div
       role="tree"
@@ -172,6 +187,8 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
       [attr.aria-disabled]="disabled() || null"
       [attr.aria-busy]="busy() || null"
       class="flex flex-col gap-px outline-none"
+      [class]="pillStyles"
+      [mimiListPill]="pillMode()"
       (keydown)="onKeydown($event)"
       (focusout)="onFocusout($event)"
     >
@@ -194,6 +211,7 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
             [attr.data-selected]="!multiple() && value() === row.node.id ? '' : null"
             [tabindex]="row.node.id === tabStop() ? 0 : -1"
             [class]="rowClasses"
+            [style.--mimi-tree-level]="row.level - 1"
             [style.padding-inline-start]="indentOf(row.level)"
             (click)="onRowClick(row, $event)"
             (focus)="activeId.set(row.node.id)"
@@ -201,7 +219,7 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
             <span
               aria-hidden="true"
               data-slot="chevron"
-              class="inline-flex size-4 shrink-0 items-center justify-center text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(.2,.8,.2,1)] in-data-[selected]:text-current rtl:-scale-x-100"
+              class="inline-flex size-[var(--mimi-tree-caret,1rem)] shrink-0 items-center justify-center text-muted-foreground transition-transform duration-[var(--mimi-tree-turn,200ms)] ease-[var(--mimi-ease-spring,cubic-bezier(.2,.8,.2,1))] in-data-[selected]:text-current motion-reduce:transition-none rtl:-scale-x-100"
               [class.invisible]="!row.expandable"
               [class.rotate-90]="row.expanded && status().get(row.node.id) !== 'loading'"
               (click)="onChevronClick(row, $event)"
@@ -299,8 +317,9 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
           <div
             aria-hidden="true"
             [attr.data-slot]="row.kind === 'loading' ? 'loading' : 'error'"
-            class="flex h-7 items-center gap-2 pe-2 text-[0.78125rem] text-muted-foreground"
+            [class]="statusClasses"
             [class.text-destructive-soft-foreground]="row.kind === 'error'"
+            [style.--mimi-tree-level]="row.level - 1"
             [style.padding-inline-start]="statusIndent(row.level)"
           >
             @if (row.kind === 'loading') {
@@ -380,15 +399,34 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
   );
 
   protected readonly rowClasses = cn(
-    'flex h-[var(--mimi-tree-row-h,var(--mimi-tree-row-height,32px))] cursor-pointer items-center gap-1.5 rounded-[var(--mimi-tree-row-radius,var(--mimi-list-radius,var(--mimi-radius-sm)))] pe-2 text-foreground outline-none select-none',
-    'transition-[background-color,box-shadow] duration-150',
-    'not-in-data-disabled:hover:bg-[color:var(--mimi-tree-hover,var(--mimi-accent))] in-data-disabled:cursor-not-allowed',
+    GUIDES,
+    'flex h-[var(--mimi-tree-row-h,var(--mimi-tree-row-height,32px))] cursor-pointer items-center gap-[var(--mimi-tree-gap,0.375rem)] rounded-[var(--mimi-tree-row-radius,var(--mimi-list-radius,var(--mimi-radius-sm)))] pe-[var(--mimi-tree-pe,0.5rem)] text-foreground outline-none select-none',
+    // Los dos fondos: los pinta la píldora con estos colores; sin ella, la fila.
+    '[--mimi-pill-bg:var(--mimi-tree-hover,var(--mimi-highlight-bg,var(--mimi-accent)))] [--mimi-pill-selected:var(--mimi-tree-selected,var(--mimi-selected-bg,var(--mimi-primary-subtle)))]',
+    // Las filas nuevas entran desde arriba en «Mimi» (`--mimi-row-enter`).
+    'transition-[background-color,box-shadow,opacity,translate] duration-[var(--mimi-row-enter,150ms)] motion-reduce:transition-none starting:[opacity:var(--mimi-row-enter-opacity,1)] starting:[translate:var(--mimi-row-enter-from,0_0)]',
+    'not-in-data-disabled:hover:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))] in-data-disabled:cursor-not-allowed',
     'focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]',
     // Elegido (decidido por el usuario, 12/11/2026): fondo suave de la marca y texto de la marca;
     // el anillo queda solo para el foco de teclado (`focus-visible`).
-    'data-[selected]:bg-[color:var(--mimi-tree-selected,var(--mimi-primary-subtle))] data-[selected]:font-semibold data-[selected]:text-[color:var(--mimi-tree-selected-fg,var(--mimi-primary))]',
+    'data-[selected]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-selected))] data-[selected]:font-semibold data-[selected]:text-[color:var(--mimi-tree-selected-fg,var(--mimi-selected-fg,var(--mimi-primary)))]',
+    'not-focus-visible:data-[selected]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
+    // En alto contraste se pierden los fondos y las sombras: el foco, con contorno, y lo elegido, con
+    // borde (y el foco, por dentro de él).
+    'forced-colors:focus-visible:[outline:2px_solid_Highlight] forced-colors:focus-visible:outline-offset-[-2px]',
+    'forced-colors:data-[selected]:border-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:data-[selected]:border-[color:Highlight] forced-colors:data-[selected]:focus-visible:outline-offset-[-5px]',
     'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-[var(--mimi-disabled-opacity,0.5)] data-[disabled]:hover:bg-transparent',
     'in-data-[multiple]:gap-2',
+  );
+  protected readonly statusClasses = cn(
+    GUIDES,
+    'flex h-7 items-center gap-2 pe-2 text-[0.78125rem] text-muted-foreground',
+  );
+  protected readonly pillStyles = listPillStyles;
+
+  /** Uno elegido: la píldora vuelve a él. Varios: solo sigue al ratón y al teclado. */
+  protected readonly pillMode = computed(() =>
+    this.disabled() ? null : this.multiple() ? 'fade' : 'return',
   );
 
   protected readonly boxClasses = MIMI_CHECKBOX_BOX_STYLES;
@@ -523,12 +561,12 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
   }
 
   protected indentOf(level: number): string {
-    return `calc(6px + ${level - 1} * var(--mimi-tree-indent, 18px))`;
+    return `calc(var(--mimi-tree-start, 6px) + ${level - 1} * ${STEP})`;
   }
 
   /** Fila de carga o error (en el nivel de los hijos): a la altura de su texto, como el diseño. */
   protected statusIndent(level: number): string {
-    return `calc(8px + ${level - 1} * var(--mimi-tree-indent, 18px) + 22px)`;
+    return `calc(var(--mimi-tree-start, 6px) + 2px + ${level - 1} * ${STEP} + var(--mimi-tree-caret, 16px) + 6px)`;
   }
 
   // ── Acciones ─────────────────────────────────────────────────────────────────────────

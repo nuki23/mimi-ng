@@ -1,5 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { expect, openDoc, test } from './fixtures';
+import { openRows, piece } from './size-rows';
 
 /**
  * Alto contraste (colores forzados, M.45): el navegador cambia los fondos por los del sistema, así
@@ -152,6 +153,110 @@ test('Menú del teléfono: el idioma actual lleva su marca, también en «Mimi»
   await openDoc(page, '/docs/theme');
   await page.getByRole('button', { name: 'Abrir menú' }).click();
   await expect(page.locator('mimi-sheet-frame').getByText('✓')).toBeVisible();
+});
+
+test('Date Range: los extremos, los días de en medio y el atajo se distinguen (1.0-28)', async ({
+  page,
+}) => {
+  await openRows(page, 'own');
+  await piece(page, 'md', 'date-range').locator('button').first().click();
+  const panel = page.locator('[data-mimi-overlay-panel]:visible');
+  const preset = panel.locator('[data-slot="presets"] button').nth(1);
+  await preset.click();
+  if (!(await panel.isVisible()))
+    await piece(page, 'md', 'date-range').locator('button').first().click();
+  const chosen = panel.locator('[role="gridcell"][aria-selected="true"]');
+  await expect(chosen.first()).toBeVisible();
+  for (const day of await chosen.all()) expect(await marked(day)).toBe(true);
+  expect(await marked(panel.locator('[role="gridcell"][aria-selected="false"]').first())).toBe(
+    false,
+  );
+  const lines = await panel.locator('[role="gridcell"]').evaluateAll((days) =>
+    days.map((day) => {
+      const { borderBottomWidth } = getComputedStyle(day.parentElement!);
+      return { selected: day.getAttribute('aria-selected') === 'true', line: borderBottomWidth };
+    }),
+  );
+  const first = lines.findIndex((day) => day.selected);
+  const last = lines.findLastIndex((day) => day.selected);
+  expect(last - first).toBeGreaterThan(2);
+  for (const [i, { line }] of lines.entries()) {
+    if (i > first && i < last) expect(line, `día ${i}`).toBe('2px');
+    else if (i < first || i > last) expect(line, `día ${i}`).toBe('0px');
+  }
+  const presets = panel.locator('[data-slot="presets"] button');
+  await expect
+    .poll(async () => (await Promise.all((await presets.all()).map(marked))).filter(Boolean).length)
+    .toBe(1);
+});
+
+/** El contorno del foco: su estilo y a cuánto queda por dentro del borde (sin contar el borde). */
+const focusRing = (target: Locator) =>
+  target.evaluate((el) => {
+    const { outlineStyle, outlineOffset, outlineWidth, borderTopWidth } = getComputedStyle(el);
+    return {
+      style: outlineStyle,
+      // Más de 0: el contorno pisa el borde.
+      over: parseFloat(outlineOffset) + parseFloat(outlineWidth) + parseFloat(borderTopWidth),
+    };
+  });
+
+test('Tree: se ven el foco y la fila elegida (0.11.1)', async ({ page }) => {
+  await openDoc(page, '/docs/components/tree');
+  const tree = page.locator('[data-slot="example"] mimi-tree').first();
+  const rows = tree.locator('[role="treeitem"]');
+  // Un archivo: una rama se abre, no se elige.
+  await rows.last().click();
+  const chosen = tree.locator('[data-selected]');
+  await expect(chosen).toHaveCount(1);
+  await page.keyboard.press('Home');
+  await expect(rows.first()).toBeFocused();
+  expect((await focusRing(rows.first())).style).toBe('solid');
+  expect(await marked(rows.first())).toBe(false);
+  expect(await marked(chosen)).toBe(true);
+  // En la elegida, el foco va por dentro de su borde.
+  await page.keyboard.press('End');
+  const ring = await focusRing(chosen);
+  expect(ring.style).toBe('solid');
+  expect(ring.over).toBeLessThan(0);
+});
+
+test('Sidebar: la página actual se distingue, también plegada (0.11.1)', async ({ page }) => {
+  await openDoc(page, '/docs/components/sidebar');
+  const bar = page.locator('main mimi-sidebar').first();
+  const current = bar.locator('[aria-current="page"]');
+  const other = bar.locator('[mimiSidebarItem]:not([aria-current])').first();
+  for (const state of ['expanded', 'collapsed']) {
+    await expect(bar).toHaveAttribute('data-state', state);
+    expect(await marked(current), state).toBe(true);
+    expect(await marked(other), state).toBe(false);
+    if (state === 'expanded') await bar.locator('button[mimiSidebarCollapse]').click();
+  }
+});
+
+test('Toolbar: el foco de un botón encendido no se confunde con su borde (0.11.1)', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/components/toolbar');
+  const bar = page.locator('main app-toolbar-toggle-example mimi-toolbar').first();
+  await bar.locator('button').first().focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Home');
+  for (const state of ['active', 'pressed']) {
+    const button = bar.locator(`[data-state="${state}"]`).first();
+    await button.focus();
+    const ring = await focusRing(button);
+    expect(ring.style, state).toBe('solid');
+    expect(ring.over, state).toBeLessThanOrEqual(0);
+  }
+});
+
+test('File Upload: el foco de la zona se ve (0.11.1)', async ({ page }) => {
+  await openDoc(page, '/docs/components/file-upload');
+  const zone = page.locator('main mimi-file-upload button').first();
+  await page.keyboard.press('Tab');
+  await zone.focus();
+  expect((await focusRing(zone)).style).toBe('solid');
 });
 
 test('Time Picker: la hora elegida se distingue de las demás', async ({ page }) => {

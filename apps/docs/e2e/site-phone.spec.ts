@@ -43,6 +43,10 @@ async function openSearch(page: Page) {
   return button;
 }
 
+/** Lo que separa el pie del borde de la hoja: el relleno de Command (8) y el borde (0.11.1). */
+const PANEL_EDGE = 9;
+const PANEL_GAP = 6;
+
 /** Los bordes de la hoja, de su lista y de su pie, y lo que se ve del fondo. */
 const measure = (page: Page) =>
   page.evaluate(() => {
@@ -92,9 +96,10 @@ test('buscador: una hoja separada de los bordes, alta, con la lista hasta el pie
   expect(m.sheet.height).toBeLessThanOrEqual(m.height * 0.9);
   // La lista llena todo entre el campo y el pie, y el pie va abajo.
   expect(m.scrolls).toBe(true);
-  expect(Math.abs(m.list!.top - m.search!.bottom)).toBeLessThanOrEqual(2);
+  // (con los 6 px que separan el buscador de Command de su lista).
+  expect(m.list!.top - m.search!.bottom).toBeCloseTo(PANEL_GAP, 0);
   expect(Math.abs(m.footer!.top - m.list!.bottom)).toBeLessThanOrEqual(2);
-  expect(Math.abs(m.sheet.bottom - m.footer!.bottom)).toBeLessThanOrEqual(2);
+  expect(m.sheet.bottom - m.footer!.bottom).toBeCloseTo(PANEL_EDGE, 0);
   expect(m.list!.height).toBeGreaterThan(m.height * 0.6);
 });
 
@@ -105,7 +110,7 @@ test('buscador: con pocos resultados no cambia de alto y el pie sigue abajo', as
   await expect(frame(page).getByRole('option')).toHaveCount(1);
   const after = await measure(page);
   expect(after.sheet.height).toBeCloseTo(before.sheet.height, 0);
-  expect(Math.abs(after.sheet.bottom - after.footer!.bottom)).toBeLessThanOrEqual(2);
+  expect(after.sheet.bottom - after.footer!.bottom).toBeCloseTo(PANEL_EDGE, 0);
 });
 
 test('buscador: con el teclado abierto, la hoja cabe en lo que queda a la vista', async ({

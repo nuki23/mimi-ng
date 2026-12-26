@@ -21,6 +21,7 @@ import { MimiSheet, MimiSheetContent } from '@/components/ui/sheet';
 import { MimiSheetOutlet } from '@/components/ui/utils/sheet';
 import { MimiTooltip } from '@/components/ui/tooltip';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiListPill, listPillStyles } from '@/components/ui/utils/list-pill';
 import { MIMI_SIDEBAR_TEXT } from './sidebar-texts';
 
 /*
@@ -119,10 +120,10 @@ export class MimiSidebar {
       : cn(
           'flex h-full shrink-0 flex-col gap-2 overflow-hidden font-sans text-foreground',
           'border-e-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-sidebar-border,var(--mimi-border))] bg-[color:var(--mimi-sidebar-bg,var(--mimi-card))]',
-          'p-[var(--mimi-sidebar-padding,0.5rem)] transition-[width] duration-200 ease-[ease] motion-reduce:transition-none',
+          'p-[var(--mimi-sidebar-padding,var(--mimi-sidebar-p,0.5rem))] [transition:width_var(--mimi-sidebar-motion,0.2s_ease)] motion-reduce:transition-none',
           this.isCollapsed()
-            ? 'w-[var(--mimi-sidebar-width-collapsed,3.75rem)]'
-            : 'w-[var(--mimi-sidebar-width,14.5rem)]',
+            ? 'w-[var(--mimi-sidebar-width-collapsed,var(--mimi-sidebar-fold-w,3.75rem))]'
+            : 'w-[var(--mimi-sidebar-width,var(--mimi-sidebar-w,14.5rem))]',
           this.userClass(),
         ),
   );
@@ -131,7 +132,7 @@ export class MimiSidebar {
   );
   protected readonly mobilePanelClasses = computed(() =>
     cn(
-      'flex min-h-0 flex-1 flex-col gap-2 px-[var(--mimi-sidebar-padding,0.5rem)] pt-3 pb-2 font-sans',
+      'flex min-h-0 flex-1 flex-col gap-2 px-[var(--mimi-sidebar-padding,var(--mimi-sidebar-p,0.5rem))] pt-3 pb-2 font-sans',
     ),
   );
 
@@ -269,30 +270,37 @@ export class MimiSidebarHeader {
   );
 }
 
-/** El centro, con scroll: los grupos de ítems. */
+/**
+ * El centro, con scroll: los grupos de ítems. Una sola píldora para todos (utils/list-pill): sigue
+ * al ratón y al teclado y vuelve a la página actual.
+ */
 @Directive({
   selector: '[mimiSidebarContent]',
+  hostDirectives: [MimiListPill],
   host: { 'data-slot': 'content', '[class]': 'classes()' },
 })
 export class MimiSidebarContent {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
+      listPillStyles,
       'flex min-h-0 flex-1 flex-col gap-3 overflow-x-hidden overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
       this.userClass(),
     ),
   );
 }
 
-/** Abajo, con una línea arriba: el usuario y su menú. */
+/** Abajo, con una línea arriba: el usuario y su menú. Con su propia píldora. */
 @Directive({
   selector: '[mimiSidebarFooter]',
+  hostDirectives: [MimiListPill],
   host: { 'data-slot': 'footer', '[class]': 'classes()' },
 })
 export class MimiSidebarFooter {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
+      listPillStyles,
       'mt-auto flex shrink-0 flex-col gap-1 border-t-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-sidebar-border,var(--mimi-border))] pt-2',
       this.userClass(),
     ),
@@ -327,7 +335,7 @@ export class MimiSidebarGroupLabel {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'px-2 pt-1 pb-1 text-[0.6875rem] font-semibold tracking-[0.04em] text-muted-foreground uppercase',
+      'px-[var(--mimi-row-px,0.5rem)] pt-1 pb-1 text-[length:var(--mimi-section-text,0.6875rem)] font-semibold tracking-[var(--mimi-section-tracking,0.04em)] text-muted-foreground [text-transform:var(--mimi-section-case,uppercase)]',
       this.sidebar.isCollapsed() && 'sr-only',
       this.userClass(),
     ),
@@ -369,7 +377,7 @@ export class MimiSidebarBadge {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'ms-auto inline-flex h-[1.125rem] min-w-[1.125rem] shrink-0 items-center justify-center rounded-full px-1.5 text-[length:0.65625rem] leading-none font-semibold tabular-nums',
+      'ms-auto inline-flex h-[var(--mimi-sidebar-badge-h,1.125rem)] min-w-[var(--mimi-sidebar-badge-h,1.125rem)] shrink-0 items-center justify-center rounded-full px-1.5 text-[length:var(--mimi-sidebar-badge-text,0.65625rem)] leading-none font-semibold tabular-nums',
       'bg-[color:var(--mimi-sidebar-badge-bg,var(--mimi-primary-subtle))] text-[color:var(--mimi-sidebar-badge-fg,var(--mimi-primary))]',
       this.sidebar.isCollapsed() && 'sr-only',
       this.userClass(),
@@ -379,11 +387,22 @@ export class MimiSidebarBadge {
 
 /** El ítem: un enlace o un botón. El actual, con `aria-current="page"` (o `current`). */
 const ITEM = cn(
-  'group/sidebar-item relative flex h-[var(--mimi-sidebar-item-height,2.125rem)] w-full shrink-0 cursor-pointer items-stretch rounded-[var(--mimi-radius-sm)] p-0 text-[length:var(--mimi-sidebar-text,0.8125rem)] text-foreground no-underline select-none',
-  'mimi-transition hover:bg-[color:var(--mimi-sidebar-item-hover,var(--mimi-accent))] hover:text-accent-foreground active:scale-(--mimi-press-scale)',
+  // La fila, como la de una lista (0.11.1): el alto de su tamaño (el de un contenedor `mimiSize`) y,
+  // de él, su radio. En el propio ítem, para que `--mimi-sidebar-item-height` valga donde se ponga.
+  'mimi-list-shape [--mimi-sidebar-item-h:var(--mimi-sidebar-item-height,var(--mimi-list-row,2.125rem))] [--mimi-list-h:var(--mimi-sidebar-item-h)]',
+  // Quien solo cambió el fondo de la página actual conserva el texto que tenía con él: esta mezcla
+  // al 100 % no vale si `--mimi-sidebar-item-current` no está puesta, y entonces manda el del tema.
+  '[--mimi-sidebar-current-fg:color-mix(in_oklch,var(--mimi-accent-foreground)_100%,var(--mimi-sidebar-item-current))]',
+  'group/sidebar-item relative flex h-[var(--mimi-sidebar-item-h,2.125rem)] w-full shrink-0 cursor-pointer items-stretch rounded-[var(--mimi-list-radius,var(--mimi-radius-sm))] p-0 text-[length:var(--mimi-sidebar-text,var(--mimi-row-text,0.8125rem))] font-[weight:var(--mimi-sidebar-weight,inherit)] text-[color:var(--mimi-sidebar-fg,var(--mimi-foreground))] no-underline select-none',
+  // Los dos fondos: los pinta la píldora con estos colores; sin ella, el ítem.
+  '[--mimi-pill-bg:var(--mimi-sidebar-item-hover,var(--mimi-highlight-bg,var(--mimi-accent)))] [--mimi-pill-selected:var(--mimi-sidebar-item-current,var(--mimi-selected-bg,var(--mimi-accent)))]',
+  'mimi-transition hover:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))] hover:text-[color:var(--mimi-sidebar-fg-hover,var(--mimi-accent-foreground))] active:scale-(--mimi-press-scale)',
   'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:-outline-offset-2 focus-visible:outline-ring',
-  'aria-[current=page]:bg-[color:var(--mimi-sidebar-item-current,var(--mimi-accent))] aria-[current=page]:font-semibold aria-[current=page]:text-accent-foreground',
-  'aria-[current=true]:bg-[color:var(--mimi-sidebar-item-current,var(--mimi-accent))] aria-[current=true]:font-semibold aria-[current=true]:text-accent-foreground',
+  'aria-[current=page]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-selected))] aria-[current=page]:font-semibold aria-[current=page]:text-[color:var(--mimi-sidebar-current-fg,var(--mimi-selected-fg,var(--mimi-accent-foreground)))] aria-[current=page]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
+  'aria-[current=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-selected))] aria-[current=true]:font-semibold aria-[current=true]:text-[color:var(--mimi-sidebar-current-fg,var(--mimi-selected-fg,var(--mimi-accent-foreground)))] aria-[current=true]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
+  // En alto contraste se pierden los fondos: la página actual, con borde (y el foco, por dentro).
+  'forced-colors:aria-[current=page]:border-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:aria-[current=page]:border-[color:Highlight] forced-colors:aria-[current=page]:focus-visible:outline-offset-[-5px]',
+  'forced-colors:aria-[current=true]:border-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:aria-[current=true]:border-[color:Highlight] forced-colors:aria-[current=true]:focus-visible:outline-offset-[-5px]',
   'disabled:pointer-events-none disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:pointer-events-none aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
 );
 
@@ -434,7 +453,7 @@ export class MimiSidebarItem {
   protected readonly classes = computed(() => cn(ITEM, this.userClass()));
   protected readonly innerClasses = computed(() =>
     cn(
-      'flex min-w-0 flex-1 items-center gap-2.5 px-2 [&_svg]:size-4 [&_svg]:shrink-0',
+      'flex min-w-0 flex-1 items-center gap-[var(--mimi-sidebar-gap,0.625rem)] px-[var(--mimi-row-px,0.5rem)] [&_svg]:size-[var(--mimi-row-icon,1rem)] [&_svg]:shrink-0',
       this.sidebar.isCollapsed() && 'justify-center px-0',
     ),
   );

@@ -30,7 +30,7 @@
       >
         @for (id of views; track id) {
           <ng-template [mimiTabLabel]="id">
-            <span class="px-1.5 md:px-3">{{ t.views[id] }}</span>
+            <span class="px-0.5 md:px-2">{{ t.views[id] }}</span>
             @if (auto() && view() === id) {
               <span
                 aria-hidden="true"

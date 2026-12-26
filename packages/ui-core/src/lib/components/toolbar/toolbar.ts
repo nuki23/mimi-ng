@@ -24,6 +24,11 @@ import {
 import { cva } from 'class-variance-authority';
 import { cn } from '@/components/ui/utils/cn';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
+import {
+  MimiListPill,
+  type MimiListPillMode,
+  listPillStyles,
+} from '@/components/ui/utils/list-pill';
 import { MimiSized } from '@/components/ui/utils/size';
 
 /*
@@ -47,10 +52,19 @@ export type MimiToolbarItemKind = 'tool' | 'toggle' | 'action';
 const toolbarVariants = cva(
   [
     // Con el dedo, el área de 44 px de un botón (`mimi-touch`) no llega al de al lado.
-    'inline-flex items-center gap-[6px] pointer-coarse:gap-[max(6px,calc((2.75rem_-_var(--mimi-toolbar-item-s,40px))/2_+_1px))] rounded-full border-[length:var(--mimi-border-width,1px)] p-[var(--mimi-group-p,6px)] font-sans',
-    'border-[color:var(--mimi-toolbar-border,var(--mimi-glass-border))] bg-[color:var(--mimi-toolbar-bg,var(--mimi-glass))]',
+    'inline-flex items-center gap-[var(--mimi-toolbar-gap,6px)] pointer-coarse:gap-[max(var(--mimi-toolbar-gap,6px),calc((2.75rem_-_var(--mimi-toolbar-item-s,40px))/2_+_1px))] border-[length:var(--mimi-border-width,1px)] p-[var(--mimi-group-p,6px)] font-sans',
+    // Y como esa separación ya es mayor, el separador no suma tanta.
+    'pointer-coarse:[--mimi-toolbar-line-gap:2px]',
+    // El radio de un botón, más el relleno y el borde: también si la barra se parte en dos filas
+    // (`class="flex-wrap"`). En «Simple», cápsula.
+    'rounded-[calc(var(--mimi-toolbar-item-s,40px)/2_+_var(--mimi-group-p,6px)_+_var(--mimi-border-width,1px)_+_var(--mimi-toolbar-full,9999px))]',
+    'border-[color:var(--mimi-toolbar-border,var(--mimi-rim,var(--mimi-glass-border)))] bg-[color:var(--mimi-toolbar-bg,var(--mimi-toolbar-glass,var(--mimi-glass)))]',
+    // En «Mimi», el vidrio con menos transparencia: sobre una foto o un color, lo encendido (violeta
+    // suave) no llegaba a 3:1. El color sigue siendo el de `--mimi-glass`.
+    'supports-[color:oklch(from_red_l_c_h)]:[--mimi-toolbar-glass:oklch(from_var(--mimi-glass)_l_c_h_/_max(alpha,var(--mimi-toolbar-solid,0)))]',
     'backdrop-blur-[var(--mimi-toolbar-blur,var(--mimi-glass-blur))] backdrop-saturate-[1.4]',
-    'shadow-[shadow:var(--mimi-toolbar-shadow,var(--mimi-shadow-popover))]',
+    'shadow-[shadow:var(--mimi-toolbar-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
+    listPillStyles,
   ],
   {
     variants: {
@@ -66,24 +80,42 @@ const ITEM_CLASSES = cn(
   // Las transiciones del diseño; con movimiento reducido, solo los colores.
   '[transition:background-color_.2s_ease,color_.2s_ease,box-shadow_.35s_cubic-bezier(.2,.8,.2,1),scale_.15s_cubic-bezier(.2,.8,.2,1)]',
   'motion-reduce:[transition:background-color_.2s_ease,color_.2s_ease]',
-  // Hover: anillo de 2px (`ring` al 60 %). Herramienta activa: disco y anillo doble. El diseño
-  // usa `info`; Mimi, el anillo de la marca (decidido por el usuario, 12/11/2026).
-  'not-aria-disabled:not-data-[state=active]:hover:shadow-[shadow:var(--mimi-toolbar-hover-shadow,0_0_0_2px_color-mix(in_oklch,var(--mimi-toolbar-ring,var(--mimi-ring))_60%,transparent))]',
-  'data-[state=active]:bg-[color:var(--mimi-toolbar-active-bg,var(--mimi-primary))] data-[state=active]:text-[color:var(--mimi-toolbar-active-fg,var(--mimi-primary-foreground))]',
-  'data-[state=active]:shadow-[shadow:var(--mimi-toolbar-active-shadow,0_0_0_2px_var(--mimi-background),0_0_0_4px_var(--mimi-toolbar-ring,var(--mimi-ring)))]',
-  'data-[state=pressed]:bg-[color:var(--mimi-toolbar-pressed-bg,var(--mimi-accent))]',
+  // En «Mimi» (0.11.1): gris con el puntero, y violeta suave con borde lo encendido. La herramienta
+  // activa la pinta la píldora compartida (`mimiListPill`), que va de una a otra. En «Simple», hover:
+  // anillo de 2px (`ring` al 60 %), y herramienta activa: disco y anillo doble. Los anillos
+  // (`--mimi-toolbar-ring`) vuelven también en «Mimi» si el usuario les pone color.
+  'data-[state=idle]:not-aria-disabled:hover:bg-[color:var(--mimi-highlight-bg,transparent)]',
+  'not-aria-disabled:not-data-[state=active]:hover:shadow-[shadow:var(--mimi-toolbar-hover-shadow,0_0_0_2px_color-mix(in_oklch,var(--mimi-toolbar-ring,var(--mimi-toolbar-ring-off,var(--mimi-ring)))_60%,transparent),var(--mimi-toolbar-edge,0_0_transparent))]',
+  'data-[state=active]:[--mimi-pill-selected:var(--mimi-toolbar-active-bg,var(--mimi-selected-bg,var(--mimi-primary)))] data-[state=active]:[--mimi-toolbar-edge:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
+  'data-[state=active]:bg-[color:var(--mimi-pill-paint,var(--mimi-toolbar-active-bg,var(--mimi-selected-bg,var(--mimi-primary))))] data-[state=active]:text-[color:var(--mimi-toolbar-active-fg,var(--mimi-toolbar-on-fg,var(--mimi-selected-fg,var(--mimi-primary-foreground))))]',
+  // Quien solo cambió el fondo conserva el texto que tenía con él: estas mezclas al 100 % no valen
+  // si la variable del fondo no está puesta, y entonces manda el texto del tema.
+  '[--mimi-toolbar-on-fg:color-mix(in_oklch,var(--mimi-primary-foreground)_100%,var(--mimi-toolbar-active-bg))] [--mimi-toolbar-pressed-fg:color-mix(in_oklch,var(--mimi-foreground)_100%,var(--mimi-toolbar-pressed-bg))]',
+  'data-[state=active]:shadow-[shadow:var(--mimi-toolbar-active-shadow,0_0_0_2px_var(--mimi-toolbar-ring-off,var(--mimi-background)),0_0_0_4px_var(--mimi-toolbar-ring,var(--mimi-toolbar-ring-off,var(--mimi-ring))),var(--mimi-toolbar-edge,0_0_transparent))]',
+  'data-[state=pressed]:[--mimi-toolbar-edge:var(--mimi-selected-shadow,0_0_transparent)] data-[state=pressed]:shadow-[shadow:var(--mimi-toolbar-edge,0_0_transparent)]',
+  'data-[state=pressed]:bg-[color:var(--mimi-toolbar-pressed-bg,var(--mimi-selected-bg,var(--mimi-accent)))] data-[state=pressed]:text-[color:var(--mimi-toolbar-pressed-fg,var(--mimi-selected-fg,var(--mimi-foreground)))]',
+  // En alto contraste se pierden los fondos: lo encendido, con borde.
+  'forced-colors:data-[state=active]:border-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:data-[state=active]:border-[color:Highlight] forced-colors:data-[state=pressed]:border-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:data-[state=pressed]:border-[color:Highlight]',
   // 0,9 (con movimiento reducido, 1): la escala pequeña del tema.
   'not-aria-disabled:active:scale-(--mimi-press-scale-sm)',
   // Deshabilitado: enfocable con las flechas, pero no se activa.
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-(--mimi-disabled-opacity)',
-  // Foco de teclado (el diseño solo muestra el anillo del hover, que no basta): por fuera del
-  // anillo del activo, sin pisar al vecino (6px de separación).
+  // Foco de teclado: por dentro del botón; en «Simple», por fuera del anillo del activo, sin pisar
+  // al vecino (6px de separación).
   buttonFocusStyles,
-  'focus-visible:outline-offset-4',
+  'focus-visible:outline-offset-[var(--mimi-toolbar-focus,4px)]',
+  // En lo encendido, más adentro: el anillo no se confunde con su borde.
+  'data-[state=active]:focus-visible:outline-offset-[var(--mimi-toolbar-focus-on,4px)] data-[state=pressed]:focus-visible:outline-offset-[var(--mimi-toolbar-focus-on,4px)]',
 );
 
 const COUNT_CLASSES =
   'pointer-events-none absolute -top-[3px] -end-[3px] inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-[5px] text-[0.65625rem] font-bold text-primary-foreground shadow-[shadow:var(--mimi-toolbar-count-shadow,0_0_0_2px_var(--mimi-background))]';
+
+/** La píldora de las herramientas (`kind="tool"`): solo va de la activa a la siguiente. Uso interno. */
+@Directive()
+class MimiToolbarPill extends MimiListPill {
+  override readonly mode = input<MimiListPillMode | null>('selected', { alias: 'mimiListPill' });
+}
 
 /**
  * Un botón de la toolbar: `<button mimiToolbarItem="negrita" kind="toggle" aria-label="Negrita">`.
@@ -175,7 +207,7 @@ export class MimiToolbarItem implements FocusableOption {
  */
 @Component({
   selector: 'mimi-toolbar',
-  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
+  hostDirectives: [{ directive: MimiSized, inputs: ['size'] }, MimiToolbarPill],
   template: '<ng-content />',
   host: {
     role: 'toolbar',
@@ -329,8 +361,10 @@ export class MimiToolbarSeparator {
   );
   protected readonly classes = computed(() =>
     cn(
-      'shrink-0 bg-border',
-      this.orientation() === 'vertical' ? 'mx-[2px] h-[22px] w-px' : 'my-[2px] h-px w-[22px]',
+      'shrink-0 bg-[color:var(--mimi-rim,var(--mimi-border))]',
+      this.orientation() === 'vertical'
+        ? 'mx-[var(--mimi-toolbar-line-gap,2px)] h-[var(--mimi-toolbar-line,22px)] w-px'
+        : 'my-[var(--mimi-toolbar-line-gap,2px)] h-px w-[var(--mimi-toolbar-line,22px)]',
       this.userClass(),
     ),
   );

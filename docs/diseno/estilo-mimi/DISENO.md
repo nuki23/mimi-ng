@@ -130,3 +130,15 @@ Vista: `vistas/Ajustes.dc.html`. Pedido del usuario al probar la 0.10.0. El usua
 - **Simetría:** en una caja con piezas, radio de fuera = radio de dentro + relleno + borde. Los grupos tienen por fuera el alto y el radio de un campo de su tamaño.
 - **Las listas siguen el tamaño del campo:** opciones de 34, 40 y 46 px, letra de 13,5, 14,5 y 16 px.
 - **Menú de temas:** filas de 40 px con 4 entre ellas, solo el nombre (las descripciones van en la página de temas, pedido del usuario), dos círculos de color y el segmentado de tamaño de 38 px.
+
+### Los 8 (0.11.1) (aprobados por el usuario el 25/12/2026)
+
+Vista: `vistas/LosOcho.dc.html`, con selector de tamaño (fuera del repo). Command, Sheet, Sidebar, Tree, File Upload, Color Picker, Image Preview y Toolbar pasan a la píldora y a los altos de la 0.11.0.
+
+- **Altos:** lo que va en una fila (disparador de Color Picker, Toolbar, barras de Image Preview), 34 / 44 / 50 px; los botones de dentro, 10 menos y redondos. Filas de Command, Sidebar y Tree, 34 / 40 / 46 px, en píldora.
+- **Cajas:** Command, radio de su buscador + 9; Color Picker, radio de su campo + 13; Sheet, 26 (31 la de abajo); zona y tarjetas de File Upload, 26; caja de miniaturas, 25, con miniaturas de 16.
+- **Redondos:** muestras de color, botones de cerrar y de quitar, flechas.
+- **Violeta suave** solo para lo elegido (página actual, archivo elegido, botón encendido). Command no lleva violeta: son acciones, con la píldora gris.
+- **Anillo de lo elegido sobre imagen o color** (muestras y miniaturas): violeta, separado 2 px.
+- **Vidrio** solo en lo que flota: Command, barras de Image Preview y Toolbar.
+- **Luz** solo en campos y botones: buscador, disparador y campo de Color Picker, zona de File Upload.

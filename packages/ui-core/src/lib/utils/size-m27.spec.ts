@@ -23,7 +23,13 @@ function block(selector: string): string {
 }
 const at = (name: string) =>
   ["[data-size='sm']", ":root,\n[data-size='md']", "[data-size='lg']"].map((selector) =>
-    new RegExp(`--mimi-${name}:\\s*([^;]+);`).exec(block(selector))?.[1].trim(),
+    new RegExp(`--mimi-${name}:\\s*([^;]+);`)
+      .exec(block(selector))?.[1]
+      // Prettier parte los valores largos.
+      .replace(/\s+/g, ' ')
+      .replace(/\( /g, '(')
+      .replace(/ \)/g, ')')
+      .trim(),
   );
 
 describe('M.27: Input OTP y File Upload en la escala del tema', () => {
@@ -54,12 +60,18 @@ describe('M.27: Input OTP y File Upload en la escala del tema', () => {
     ]);
     expect(at('file-upload-p')).toEqual(['0.75rem', '1rem', '1.5rem']);
     expect(at('file-upload-icon-s')).toEqual([
-      '36px',
-      'var(--mimi-file-upload-icon-size, 44px)',
-      '52px',
+      // El estilo «Mimi» (0.11.1): 40 / 48 / 56 px; «Simple» se queda con el respaldo. Van en la raíz
+      // y no aquí: un `initial` de «Simple» no llega a un elemento con su propio `data-size`.
+      'var(--mimi-file-upload-emblem-sm, 36px)',
+      'var(--mimi-file-upload-icon-size, var(--mimi-file-upload-emblem, 44px))',
+      'var(--mimi-file-upload-emblem-lg, 52px)',
     ]);
     expect(at('file-upload-svg')).toEqual(['18px', '22px', '26px']);
-    expect(at('file-upload-title')).toEqual(['0.8125rem', '0.875rem', '0.9375rem']);
+    expect(at('file-upload-title')).toEqual([
+      'var(--mimi-control-text-sm, 0.8125rem)',
+      'var(--mimi-control-text, 0.875rem)',
+      'var(--mimi-control-text-lg, 0.9375rem)',
+    ]);
     expect(at('file-upload-hint')).toEqual(['0.75rem', '0.78125rem', '0.84375rem']);
   });
 });

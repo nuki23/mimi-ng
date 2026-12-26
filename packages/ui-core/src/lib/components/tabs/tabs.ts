@@ -31,7 +31,7 @@ import { MimiSized } from '@/components/ui/utils/size';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 
 /*
- * Tabs (prefijo de tokens `tabs`, spec 13): pestañas en columnas iguales, subrayadas o en píldora, con un indicador que se
+ * Tabs (prefijo de tokens `tabs`, spec 13): pestañas en columnas iguales (si los nombres caben), subrayadas o en píldora, con un indicador que se
  * desliza a la elegida.
  *
  * Por dentro usa @angular/aria/tabs (roles, foco itinerante, flechas, Inicio/Fin, contenido
@@ -208,7 +208,8 @@ const containerVariants = cva('relative font-sans', {
         'mimi-shape rounded-[calc(var(--mimi-group-piece-radius,var(--mimi-radius))_+_4px_+_var(--mimi-rim-width,0px))] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-soft-bg,var(--mimi-muted)))] p-[4px] shadow-[shadow:var(--mimi-top-light,0_0_transparent)] [overflow-clip-margin:1px] pointer-fine:[overflow:var(--mimi-group-overflow,visible)]',
       ],
     },
-    orientation: { horizontal: '', vertical: 'self-start' },
+    // La rejilla con mínimo 0: unos nombres largos no ensanchan lo que tiene alrededor.
+    orientation: { horizontal: 'grid grid-cols-[minmax(0,1fr)]', vertical: 'self-start' },
   },
   compoundVariants: [
     {
@@ -227,14 +228,15 @@ const containerVariants = cva('relative font-sans', {
 });
 
 /**
- * El indicador: columnas (o filas) iguales, así que su tamaño es el de una pestaña y se desplaza
- * su propio ancho (o alto) por cada una (sin medir nada). En derecha a izquierda, al revés.
+ * El indicador: con columnas (o filas) iguales, su tamaño es el de una pestaña y se desplaza su
+ * propio ancho (o alto) por cada una, sin medir nada (en derecha a izquierda, al revés). Si los
+ * nombres no caben así, sigue las medidas de `fit`.
  */
 const indicatorVariants = cva(
   [
     // Su movimiento es el de la píldora compartida; la curva, la del componente si el tema la da.
     pillStyles,
-    '[--mimi-pill-ease:var(--mimi-tabs-spring)]',
+    '[--mimi-pill-ease:var(--mimi-tabs-spring)] rtl:[--mimi-tabs-side:-1]',
     // En alto contraste el navegador quita el fondo y la sombra: un borde.
     'forced-colors:border-[length:var(--mimi-border-width,1px)] forced-colors:border-[color:Highlight]',
   ],
@@ -279,7 +281,7 @@ const indicatorVariants = cva(
 
 const tabVariants = cva(
   [
-    'relative mimi-touch z-1 inline-flex min-w-0 cursor-pointer items-center justify-center border-0 bg-transparent whitespace-nowrap',
+    'relative mimi-touch z-1 inline-flex min-h-[var(--mimi-tabs-tap,0px)] min-w-0 cursor-pointer items-center justify-center border-0 bg-transparent whitespace-nowrap',
     'text-[color:var(--mimi-tabs-fg,var(--mimi-muted-foreground))] mimi-transition',
     'aria-selected:font-semibold not-aria-disabled:not-aria-selected:hover:text-[color:var(--mimi-tabs-active-fg,var(--mimi-foreground))]',
     'not-aria-disabled:active:scale-(--mimi-press-scale)',
@@ -296,11 +298,21 @@ const tabVariants = cva(
         pill: 'h-[var(--mimi-tabs-h-p,34px)] gap-1.5 rounded-[var(--mimi-group-piece-radius,var(--mimi-radius))] font-[weight:var(--mimi-group-font-weight,500)] aria-selected:text-[color:var(--mimi-tabs-active-fg,var(--mimi-selected-fg,var(--mimi-foreground)))] text-[length:var(--mimi-tabs-text-p,0.84375rem)] [&_svg]:size-[15px] [&_svg]:shrink-0',
       },
       // En vertical, el texto al inicio, como una navegación lateral.
-      orientation: { horizontal: '', vertical: 'justify-start px-3 text-start' },
+      // En horizontal, si los nombres no caben, 4 px a cada lado (`measure`): no se tocan.
+      orientation: {
+        horizontal: 'px-[var(--mimi-tabs-air,0px)]',
+        vertical: 'justify-start px-3 text-start',
+      },
     },
     defaultVariants: { variant: 'underline', orientation: 'horizontal' },
   },
 );
+
+/** Dónde está cada pestaña, desde la primera, cuando las columnas no son iguales. */
+interface TabsFit {
+  readonly boxes: readonly { readonly x: number; readonly width: number }[];
+  readonly scrolls: boolean;
+}
 
 const COUNT_CLASSES =
   'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary-subtle px-1.5 text-[0.6875rem] font-bold text-primary';
@@ -334,12 +346,17 @@ const COUNT_CLASSES =
           [attr.data-variant]="variant()"
           [style.--mimi-tabs-count]="tabs().length"
           [style.--mimi-tabs-index]="paintedIndex()"
+          [style.overflow]="fit()?.scrolls ? 'auto hidden' : null"
+          [style.scrollbar-width]="fit()?.scrolls ? 'none' : null"
         >
           <!-- Antes de las pestañas: en la píldora, el fondo queda debajo del texto. -->
           <span
             aria-hidden="true"
             data-slot="indicator"
             [class]="indicatorClasses()"
+            [style.width.px]="box()?.width"
+            [style.translate]="box() ? 'calc(' + box()!.x + 'px * var(--mimi-tabs-side, 1))' : null"
+            [style.bottom.px]="box() && fit()!.scrolls && variant() === 'underline' ? 0 : null"
             [hidden]="paintedIndex() < 0"
           ></span>
           <!-- Se recrea (generation) para que aria vuelva a poner el tabindex en la elegida. -->
@@ -477,7 +494,15 @@ export class MimiTabs implements MimiTabGroup {
     orientation: this.orientation(),
   }));
   protected readonly containerClasses = computed(() =>
-    cn(containerVariants(this.variants()), this.userClass()),
+    cn(
+      containerVariants(this.variants()),
+      // Una fila que se desplaza corta el área táctil de `mimi-touch`: con el dedo, crece hasta 44 px.
+      this.fit()?.scrolls &&
+        (this.variant() === 'pill'
+          ? 'pointer-coarse:[--mimi-tabs-tap:2.25rem]'
+          : 'pointer-coarse:[--mimi-tabs-tap:2.75rem]'),
+      this.userClass(),
+    ),
   );
   protected readonly indicatorClasses = computed(() => indicatorVariants(this.variants()));
   // Con cn(): la vertical cambia `justify-center` por `justify-start` (sin él, quedaban las dos y
@@ -489,12 +514,20 @@ export class MimiTabs implements MimiTabGroup {
     cn(
       this.orientation() === 'vertical'
         ? 'grid grid-rows-[repeat(var(--mimi-tabs-count),minmax(0,1fr))]'
-        : 'grid grid-cols-[repeat(var(--mimi-tabs-count),minmax(0,1fr))]',
+        : 'grid grid-cols-[repeat(var(--mimi-tabs-count),minmax(max-content,1fr))]',
       'rounded-[inherit]',
       // Con todas deshabilitadas, el foco queda en la fila (aria).
       buttonFocusStyles,
     ),
   );
+  /**
+   * Con nombres que no caben en columnas iguales, cada pestaña mide lo que pide el suyo (más lo que
+   * sobre, repartido) y el indicador sigue estas medidas; si ni así caben, la fila se desplaza.
+   * `null`: columnas iguales, sin medir nada.
+   */
+  protected readonly fit = signal<TabsFit | null>(null);
+  protected readonly box = computed(() => this.fit()?.boxes[this.paintedIndex()]);
+
   protected readonly countClasses = COUNT_CLASSES;
   protected readonly panelClasses = computed(() =>
     cn(
@@ -557,6 +590,62 @@ export class MimiTabs implements MimiTabGroup {
         }
         if (isDevMode()) this.warn(tabs, iconOnly);
       },
+    });
+    afterRenderEffect({
+      read: (onCleanup) => {
+        const list = this.list()?.nativeElement;
+        this.tabs();
+        this.generation();
+        if (!list || typeof ResizeObserver === 'undefined') return;
+        if (this.orientation() === 'vertical') {
+          this.fit.set(null);
+          return;
+        }
+        const observer = new ResizeObserver(() => this.measure(list));
+        observer.observe(list);
+        for (const tab of list.querySelectorAll('[role="tab"]')) observer.observe(tab);
+        onCleanup(() => observer.disconnect());
+      },
+    });
+    // La elegida, a la vista en una fila que se desplaza (sin mover la página).
+    afterRenderEffect({
+      read: () => {
+        const list = this.list()?.nativeElement;
+        const tab = this.fit()?.scrolls
+          ? list?.querySelectorAll<HTMLElement>('[role="tab"]')[this.paintedIndex()]
+          : undefined;
+        if (!list || !tab) return;
+        const [view, item] = [list.getBoundingClientRect(), tab.getBoundingClientRect()];
+        if (item.left < view.left) list.scrollLeft -= view.left - item.left + 4;
+        else if (item.right > view.right) list.scrollLeft += item.right - view.right + 4;
+      },
+    });
+  }
+
+  /** Decide si las columnas son iguales y, si no, mide cada pestaña. */
+  private measure(list: HTMLElement): void {
+    const row = list.querySelector<HTMLElement>('[role="tablist"]');
+    const tabs = Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'));
+    if (!row || !tabs.length || !row.offsetWidth) return;
+    row.style.gridTemplateColumns = '';
+    row.style.removeProperty('--mimi-tabs-air');
+    const widths = tabs.map((tab) => tab.offsetWidth);
+    if (Math.max(...widths) - Math.min(...widths) <= 1 && row.scrollWidth <= row.clientWidth) {
+      this.fit.set(null);
+      return;
+    }
+    // Lo que sobra se reparte: el mismo aire alrededor de cada nombre.
+    row.style.gridTemplateColumns = `repeat(${tabs.length}, minmax(max-content, auto))`;
+    row.style.setProperty('--mimi-tabs-air', '4px');
+    // Desde el borde donde empieza la fila; el lado lo pone el CSS, así que vale si `dir` cambia.
+    const rtl = getComputedStyle(row).direction === 'rtl';
+    const start = (tab: HTMLElement) => tab.offsetLeft + (rtl ? tab.offsetWidth : 0);
+    this.fit.set({
+      boxes: tabs.map((tab) => ({
+        x: Math.abs(start(tab) - start(tabs[0])),
+        width: tab.offsetWidth,
+      })),
+      scrolls: row.scrollWidth > row.clientWidth,
     });
   }
 

@@ -29,18 +29,10 @@ import { SiteIconButton } from './icon-button';
 import { SEARCH_FIELD_CLASSES, shortcutLabel } from './site-search-trigger';
 
 /**
- * El buscador en «Mimi» (docs/diseno/estilo-mimi/DISENO.md): el campo, redondo y dentro del panel;
- * las opciones, de radio 14, con el gris de lo resaltado. Son clases del sitio sobre las piezas de
- * Command; en «Simple» no van.
+ * El panel del escritorio en «Mimi»: más ancho y más abajo. El aspecto (el vidrio, el campo y la
+ * píldora) es el de Command desde la 0.11.1.
  */
-const MIMI_SEARCH_CLASSES =
-  '[--mimi-command-item-radius:14px] [--mimi-command-active:color-mix(in_srgb,var(--mimi-foreground)_8%,transparent)] [&_[data-slot=search]]:mx-2 [&_[data-slot=search]]:mt-2 [&_[data-slot=search]]:mb-0.5 [&_[data-slot=search]]:rounded-2xl [&_[data-slot=search]]:border [&_[data-slot=search]]:border-[color:var(--mimi-rim)] [&_[data-slot=search]]:bg-[color:var(--mimi-soft-bg)] [&_[data-slot=search]]:shadow-[shadow:var(--mimi-top-light)] [&_[data-slot=search]]:focus-within:border-[color:var(--mimi-rim-hover)] [&_[data-slot=search]]:focus-within:shadow-[shadow:0_0_0_3px_var(--mimi-ring-soft)]';
-
-/**
- * El panel del escritorio: de vidrio, de radio 22 y más ancho. Al 92 % y no al 84 % del diseño: en
- * claro, con la página oscurecida detrás, los títulos de los grupos no llegaban a 4,5:1.
- */
-const MIMI_DIALOG_CLASSES = `${MIMI_SEARCH_CLASSES} [--mimi-command-width:600px] [--mimi-command-top:min(88px,10dvh)] [--mimi-command-input-height:44px] rounded-[22px] bg-[color:color-mix(in_srgb,var(--mimi-popover)_92%,transparent)] backdrop-blur-[24px] backdrop-saturate-[1.8] [&_mimi-command]:bg-transparent`;
+const MIMI_DIALOG_CLASSES = '[--mimi-command-width:600px] [--mimi-command-top:min(88px,10dvh)]';
 
 /** Lo que hace un resultado: ir a una página o una acción. */
 export type SiteSearchData = { path: string } | { action: 'toggle-theme' | 'copy-install' };
@@ -190,7 +182,7 @@ function pages(items: readonly DocsNavItem[], ids = false): MimiCommandItem<Site
         <mimi-command
           #sheetCommand
           size="md"
-          [class]="sheetClasses()"
+          [class]="sheetClasses"
           style="
             --mimi-command-input-font-size: 1rem;
             --mimi-command-item-height: 2.75rem;
@@ -227,10 +219,8 @@ export class SiteSearch {
 
   private readonly mimi = computed(() => this.preset.preset() === 'mimi');
   protected readonly dialogClasses = computed(() => (this.mimi() ? MIMI_DIALOG_CLASSES : ''));
-  protected readonly sheetClasses = computed(
-    () =>
-      `min-h-0 flex-1 rounded-none border-0 bg-transparent shadow-none [&_[data-slot=footer]]:mt-auto ${this.mimi() ? MIMI_SEARCH_CLASSES : ''}`,
-  );
+  protected readonly sheetClasses =
+    'min-h-0 flex-1 rounded-none border-0 bg-transparent shadow-none [backdrop-filter:none] [&_[data-slot=footer]]:mt-auto';
   protected readonly fieldClasses = SEARCH_FIELD_CLASSES;
   protected readonly shortcutLabel = shortcutLabel(this.window?.navigator.platform);
 

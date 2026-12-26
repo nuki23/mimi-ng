@@ -24,6 +24,8 @@
       "utils/light",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/picked",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -51,6 +53,7 @@
     "items": [
       "dialog",
       "option-list",
+      "utils/light",
       "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
@@ -166,7 +169,7 @@
   },
   "form-field": { "items": ["utils/field-state"], "packages": ["@angular/forms"], "css": [] },
   "image-preview": {
-    "items": ["dialog", "utils/overlay", "utils/size"],
+    "items": ["dialog", "utils/overlay", "utils/picked", "utils/size"],
     "packages": ["@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
@@ -265,8 +268,10 @@
       "sheet",
       "tooltip",
       "utils/light",
+      "utils/list-pill",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/pill",
       "utils/sheet",
       "utils/size"
     ],
@@ -329,14 +334,25 @@
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   },
-  "toolbar": { "items": ["utils/size"], "packages": ["@angular/cdk"], "css": [] },
+  "toolbar": {
+    "items": ["utils/list-pill", "utils/pill", "utils/size"],
+    "packages": ["@angular/cdk"],
+    "css": []
+  },
   "tooltip": {
     "items": ["utils/overlay", "utils/size"],
     "packages": ["@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
   "tree": {
-    "items": ["checkbox", "utils/field-state", "utils/field-styles", "utils/size"],
+    "items": [
+      "checkbox",
+      "utils/field-state",
+      "utils/field-styles",
+      "utils/list-pill",
+      "utils/pill",
+      "utils/size"
+    ],
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   }

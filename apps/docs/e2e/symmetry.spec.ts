@@ -58,7 +58,8 @@ for (const [name, inner] of [
 }
 
 for (const [name, path, box, row] of [
-  ['command', '/docs/components/command', 'mimi-command', '[role="option"]'],
+  // En Command, la curva es la de su buscador (0.11.1).
+  ['command', '/docs/components/command', 'mimi-command', '[data-slot="search"]'],
   ['tree', '/docs/components/tree', 'mimi-tree', '[role="treeitem"]'],
 ]) {
   test(`${name}: el radio de la caja es el de sus filas más el relleno y el borde`, async ({

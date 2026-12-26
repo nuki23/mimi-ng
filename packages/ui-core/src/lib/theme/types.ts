@@ -595,11 +595,11 @@ export interface MimiFileUploadTokens {
   radius?: string;
   /** Alto mínimo de la zona (176px). */
   height?: string;
-  /** Círculo del ícono (44px). */
+  /** Cuadro del ícono (48px). */
   iconSize?: string;
-  /** Radio de cada fila (el global `radius`). */
+  /** Radio de cada fila (el global `radius-card`). */
   itemRadius?: string;
-  /** Miniatura de cada fila (44px). */
+  /** Miniatura de cada fila (40px). */
   thumbSize?: string;
 }
 
@@ -609,19 +609,19 @@ export interface MimiFileUploadTokens {
  * `-swatch-border`).
  */
 export interface MimiColorPickerTokens {
-  /** Radio del panel (el global `radius`). */
+  /** Radio del panel (30 / 35 / 38px: el de sus campos más el relleno y el borde). */
   radius?: string;
-  /** Ancho del panel (280px). */
+  /** Ancho del panel (300px). */
   width?: string;
   /** Relleno y separación (12px). */
   padding?: string;
-  /** Alto del área de saturación (150px). */
+  /** Alto del área de saturación (160px). */
   areaHeight?: string;
-  /** Radio del área (el global `radius-sm`). */
+  /** Radio del área (el de Input en su tamaño). */
   areaRadius?: string;
-  /** Alto de la barra de tono (12px). */
+  /** Alto de la barra de tono (16px). */
   hueHeight?: string;
-  /** Separación de las muestras (6px). */
+  /** Separación de las muestras (7px). */
   swatchGap?: string;
 }
 
@@ -783,9 +783,9 @@ export interface MimiSidebarTokens {
 
 /** Image Preview: las esquinas de las miniaturas y el tamaño de los botones del visor. */
 export interface MimiImagePreviewTokens {
-  /** Radio de las miniaturas de la galería (`--mimi-radius-md`). */
+  /** Radio de las miniaturas de la galería (el global `radius`). */
   radius?: string;
-  /** Diámetro de los botones redondos del visor (36px). */
+  /** Diámetro de los botones redondos del visor (24 / 34 / 40px: 10 menos que un campo). */
   tool?: string;
 }
 

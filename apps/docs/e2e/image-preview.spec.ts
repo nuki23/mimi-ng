@@ -51,9 +51,63 @@ test('el visor: fondo de Dialog con desenfoque, la imagen a la vista y el foco e
   expect(box!.width).toBeGreaterThan(200);
   await expect(viewer(page).locator('[data-slot="close"]')).toBeFocused();
   await expect(viewer(page).locator('[data-slot="counter"]')).toHaveText('2 / 6');
-  // Los botones del visor miden 36 px, como el diseño.
+  // Los botones del visor miden 34 px, 10 menos que su barra (0.11.1).
   const tool = await viewer(page).locator('[data-slot="zoom-in"]').boundingBox();
-  expect(Math.round(tool!.width)).toBe(36);
+  expect(Math.round(tool!.width)).toBe(34);
+});
+
+test('las barras de vidrio miden lo que un campo, y la tira va en paralelo a sus miniaturas', async ({
+  page,
+}) => {
+  await openViewer(page);
+  const measure = (slot: string) =>
+    viewer(page)
+      .locator(slot)
+      .first()
+      .evaluate((el) => {
+        const { height, borderTopLeftRadius, backdropFilter } = getComputedStyle(el);
+        return { height, radius: borderTopLeftRadius, glass: backdropFilter.includes('blur') };
+      });
+  for (const [size, height] of [
+    ['sm', '34px'],
+    ['md', '44px'],
+    ['lg', '50px'],
+  ] as const) {
+    await viewer(page).evaluate((el, s) => el.setAttribute('data-size', s), size);
+    for (const bar of ['[data-slot="title"]', '[role="group"]', 'span:has(> [data-slot="next"])']) {
+      expect(await measure(bar), `${bar} en ${size}`).toMatchObject({ height, glass: true });
+    }
+  }
+  expect(await measure('[data-slot="strip"]')).toMatchObject({ radius: '25px', glass: true });
+  expect(await measure('[data-slot="strip"] button')).toMatchObject({ radius: '16px' });
+  expect(await measure('[data-slot="image"]')).toMatchObject({ radius: '22px' });
+});
+
+test('las miniaturas de la galería tienen las esquinas redondas (`--mimi-radius-md` no existía)', async ({
+  page,
+}) => {
+  await openDoc(page, PATH);
+  await expect(demoThumbs(page).first()).toHaveCSS('border-top-left-radius', '16px');
+});
+
+test('el visor sigue el tamaño del contenedor de la galería', async ({ page }) => {
+  await openDoc(page, PATH);
+  await page
+    .locator('main mimi-image-preview')
+    .first()
+    .evaluate((el) => el.parentElement!.setAttribute('data-size', 'lg'));
+  await demoThumbs(page).first().click();
+  await expect(viewer(page)).toHaveAttribute('data-size', 'lg');
+  await expect(viewer(page).locator('[role="group"]')).toHaveCSS('height', '50px');
+});
+
+test('alto contraste: la miniatura actual se distingue de las demás', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await openViewer(page);
+  const strip = viewer(page).locator('[data-slot="strip"] button');
+  const ring = (index: number) => strip.nth(index).evaluate((el) => getComputedStyle(el).boxShadow);
+  await expect.poll(() => ring(1)).toContain('0px 0px 0px 4px');
+  expect(await ring(0)).not.toContain('0px 0px 0px 4px');
 });
 
 /** El contraste de dos colores de CSS (WCAG), pasados por un canvas para leerlos en sRGB. */
@@ -82,46 +136,45 @@ for (const scheme of ['light', 'dark'] as const) {
     page,
   }) => {
     await openViewer(page, scheme);
-    // Los botones: el anillo va dentro, sobre el fondo del botón, no sobre el de la página.
+    // Los botones: el anillo va dentro, sobre el fondo de su barra, no sobre el de la página.
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
     const close = viewer(page).locator('[data-slot="close"]');
     await expect(close).toBeFocused();
     const ring = await close.evaluate((el) => {
-      const { outlineColor, outlineOffset, outlineWidth, backgroundColor } = getComputedStyle(el);
+      const { outlineColor, outlineOffset, outlineWidth } = getComputedStyle(el);
+      const { backgroundColor } = getComputedStyle(el.closest('[role="group"]')!);
       return { outlineColor, backgroundColor, inside: outlineOffset, width: outlineWidth };
     });
     expect(parseFloat(ring.inside)).toBeLessThanOrEqual(-parseFloat(ring.width));
     expect(await contrast(page, ring.outlineColor, ring.backgroundColor)).toBeGreaterThan(3);
 
-    // La tira: la actual lleva un borde y, alrededor, una banda del color opuesto. El foco, igual.
+    // La tira: la actual lleva un anillo violeta separado 2 px por una banda de la superficie. El
+    // foco, un contorno sobre la caja de la tira.
     const colors = (index: number) =>
       viewer(page)
         .locator('[data-slot="strip"] button')
         .nth(index)
         .evaluate((el) => {
-          const { borderTopColor, boxShadow, outlineColor, opacity } = getComputedStyle(el);
-          const band = boxShadow
+          const { boxShadow, outlineColor, outlineOffset, opacity } = getComputedStyle(el);
+          const [band, ring] = boxShadow
             .split(/,(?![^(]*\))/)
             .map((s) => s.trim())
-            .find((s) => /0px 0px 0px [1-9]/.test(s));
-          return {
-            borderTopColor,
-            outlineColor,
-            opacity,
-            band: band?.replace(/ 0px 0px 0px .*/, ''),
-          };
+            .filter((s) => /0px 0px 0px [1-9]/.test(s))
+            .map((s) => s.replace(/ 0px 0px 0px .*/, ''));
+          const box = getComputedStyle(el.closest('[data-slot="strip"]')!).backgroundColor;
+          return { band, ring, box, outlineColor, outlineOffset, opacity };
         });
     const current = await colors(1);
-    expect(current.band).toBeTruthy();
-    expect(await contrast(page, current.borderTopColor, current.band!)).toBeGreaterThan(3);
+    expect(current.ring).toBeTruthy();
+    expect(await contrast(page, current.ring, current.band)).toBeGreaterThan(3);
     for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
     const thumbs = viewer(page).locator('[data-slot="strip"] button');
     await expect(thumbs.nth(0)).toBeFocused();
     await expect.poll(async () => (await colors(0)).opacity).toBe('1');
-    await expect.poll(async () => (await colors(0)).band).toBeTruthy();
     const focused = await colors(0);
-    expect(await contrast(page, focused.outlineColor, focused.band!)).toBeGreaterThan(3);
+    expect(focused.outlineOffset).toBe('5px');
+    expect(await contrast(page, focused.outlineColor, focused.box)).toBeGreaterThan(3);
   });
 }
 

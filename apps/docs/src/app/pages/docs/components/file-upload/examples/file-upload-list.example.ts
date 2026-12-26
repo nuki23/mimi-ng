@@ -13,7 +13,7 @@ interface Stored {
   imports: [MimiFileUploadImports, LucideFileSpreadsheet],
   template: `
     <!-- Archivos que ya están en el servidor: la lista no necesita un File. -->
-    <mimi-file-list class="w-full max-w-md" aria-label="Archivos del proyecto">
+    <mimi-file-list class="mx-auto max-w-md" aria-label="Archivos del proyecto">
       @for (file of stored(); track file.name) {
         <mimi-file-item
           status="done"
@@ -29,6 +29,7 @@ interface Stored {
       }
     </mimi-file-list>
   `,
+  host: { class: 'block w-full min-w-0' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FileUploadListExample {

@@ -27,6 +27,41 @@ const LISTS = [
   ],
 ] as const;
 
+/** Las que no abre un campo (0.11.1), con lo que baja su letra: Sidebar y Tree, medio píxel. */
+const ALONE = [
+  ['Command', 'command', '[role="option"]', 0],
+  ['Sidebar', 'sidebar', '[mimiSidebarItem]', 0.5],
+  ['Tree', 'tree', '[role="treeitem"]', 0.5],
+] as const;
+
+for (const [name, host, row, less] of ALONE) {
+  test(`${name}: sus filas miden lo que las de una lista, en píldora`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile && host === 'sidebar', 'en el teléfono, Sidebar es una hoja cerrada');
+    await openRows(page, 'lists');
+    for (const size of SIZES) {
+      const rows = await piece(page, size, host)
+        .locator(row)
+        .evaluateAll((all) =>
+          all.map((el) => ({
+            height: (el as HTMLElement).offsetHeight,
+            radius: parseFloat(getComputedStyle(el).borderTopLeftRadius),
+            text: parseFloat(getComputedStyle(el).fontSize),
+          })),
+        );
+      expect(rows, `${name} ${size}`).toHaveLength(2);
+      const height = isMobile ? Math.max(TOUCH, ROWS[size]) : ROWS[size];
+      for (const found of rows) {
+        expect.soft(found.height, `${name} ${size}`).toBe(height);
+        expect.soft(found.radius, `${name} ${size}: radio`).toBeGreaterThanOrEqual(height / 2);
+        expect.soft(found.text, `${name} ${size}: texto`).toBeCloseTo(TEXT[size] - less, 1);
+      }
+    }
+  });
+}
+
 /** El panel abierto: flotante, o la hoja en el teléfono. */
 const openPanel = (page: Page) =>
   page.locator('[data-mimi-overlay-panel]:visible, mimi-sheet-frame').last();

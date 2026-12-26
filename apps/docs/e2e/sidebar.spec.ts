@@ -3,8 +3,8 @@ import { describeViolations, runAxe } from './axe';
 import { expect, openDoc, test } from './fixtures';
 
 /**
- * Sidebar en un navegador de verdad (G5.1): las medidas del diseño (232 y 60 px, ítems de
- * 34 px), el tooltip con el teclado al plegar, y en el teléfono (390 px) la hoja con la
+ * Sidebar en un navegador de verdad (G5.1): las medidas del diseño (236 y 61 px, ítems de
+ * 40 px, desde la 0.11.1), el tooltip con el teclado al plegar, y en el teléfono (390 px) la hoja con la
  * navegación, con axe abierta. La unitaria cubre la lógica; aquí, lo que solo se ve con CSS.
  */
 const PATH = '/docs/components/sidebar';
@@ -22,20 +22,20 @@ test.beforeEach(async ({}, testInfo) => {
   test.skip(testInfo.project.name !== 'chromium', 'la barra se mide en Chromium');
 });
 
-test('pantalla ancha: 232 px abierta, 60 px plegada, ítems de 34 px y el tooltip con Tab', async ({
+test('pantalla ancha: 236 px abierta, 61 px plegada, ítems de 40 px y el tooltip con Tab', async ({
   page,
 }) => {
   await openDoc(page, PATH);
   const bar = demoBar(page);
   await bar.scrollIntoViewIfNeeded();
-  expect(Math.round((await bar.boundingBox())!.width)).toBe(232);
+  expect(Math.round((await bar.boundingBox())!.width)).toBe(236);
   const item = bar.locator('[mimiSidebarItem]').first();
-  expect(Math.round((await item.boundingBox())!.height)).toBe(34);
+  expect(Math.round((await item.boundingBox())!.height)).toBe(40);
   const collapse = bar.locator('button[mimiSidebarCollapse]');
   expect(Math.round((await collapse.boundingBox())!.width)).toBe(30);
   await collapse.click();
   await settled(page);
-  expect(Math.round((await bar.boundingBox())!.width)).toBe(60);
+  expect(Math.round((await bar.boundingBox())!.width)).toBe(61);
   await expect(collapse).toHaveAttribute('aria-label', 'Menú lateral');
   await expect(collapse).toHaveAttribute('aria-expanded', 'false');
   // Con el teclado: del botón de plegar al primer ítem; su nombre sale en un tooltip.

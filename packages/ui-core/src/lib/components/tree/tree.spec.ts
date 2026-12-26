@@ -433,7 +433,12 @@ describe('MimiTree', () => {
     expect(single.className).not.toContain('bg-[color:var(--mimi-tree-bg');
     const row = item('single', 'src');
     expect(row.className).toContain('h-[var(--mimi-tree-row-h,var(--mimi-tree-row-height,32px))]');
-    expect(row.style.paddingInlineStart).toBe('calc(6px + 0 * var(--mimi-tree-indent, 18px))');
+    expect(row.style.paddingInlineStart).toBe(
+      'calc(var(--mimi-tree-start, 6px) + 0 * var(--mimi-tree-indent, var(--mimi-tree-step, 18px)))',
+    );
+    // Las líneas de nivel: una por antepasado.
+    expect(row.style.getPropertyValue('--mimi-tree-level')).toBe('0');
+    expect(item('single', 'app').style.getPropertyValue('--mimi-tree-level')).toBe('1');
     expect(item('single', 'app').style.paddingInlineStart).toContain('1 * var(--mimi-tree-indent');
     expect(row.getAttribute('data-state')).toBe('open');
   });

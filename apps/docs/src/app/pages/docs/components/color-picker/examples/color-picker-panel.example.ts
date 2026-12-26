@@ -38,7 +38,7 @@ function luminance(hex: string): number {
     <div class="flex flex-wrap items-start gap-6">
       <!-- El panel suelto, como en el diseño. -->
       <mimi-color-picker
-        class="rounded-[var(--mimi-radius)] border border-border bg-popover p-3 shadow-[shadow:var(--mimi-shadow-popover)]"
+        class="rounded-[var(--mimi-panel-radius,var(--mimi-radius))] border border-border bg-popover p-3 shadow-[shadow:var(--mimi-shadow-popover)]"
         [swatches]="palette"
         [(value)]="color"
         [(recent)]="recent"
