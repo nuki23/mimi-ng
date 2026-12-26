@@ -138,6 +138,45 @@ test('menú Tema: filas de 40 px (44 en la hoja) y el tamaño con las esquinas p
   expect(box.radius - piece.radius).toBeCloseTo(5, 1);
 });
 
+// 1.0-29 (WCAG 1.4.4): «Abrir menú» se salía de la pantalla y no se alcanzaba.
+for (const width of [320, 360, 412, 700]) {
+  test(`a ${width} px con el texto al 200 %: toda la cabecera a la vista y usable`, async ({
+    page,
+  }, info) => {
+    test.skip(!isPhone(info.project.name) && info.project.name !== 'chromium', 'basta con uno');
+    await page.setViewportSize({ width, height: 760 });
+    await open(page, '/docs/components/button');
+    const header = page.locator('app-site-header header');
+    const boxes = () =>
+      header.locator('a:visible, button:visible').evaluateAll((all) =>
+        all.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { left: r.left, right: r.right, width: r.width, height: r.height };
+        }),
+      );
+    const normal = await boxes();
+    expect(normal).toHaveLength(5);
+    await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+    const double = await boxes();
+    expect(double).toHaveLength(5);
+    double.forEach((box, i) => {
+      const where = `${i + 1} a ${width} px`;
+      expect(box.left, where).toBeGreaterThanOrEqual(0);
+      expect(box.right, where).toBeLessThanOrEqual(width);
+      // Ninguno se encoge, ni tapa al anterior.
+      expect(box.width, where).toBeGreaterThanOrEqual(normal[i].width - 0.5);
+      if (i) expect(box.left, where).toBeGreaterThanOrEqual(double[i - 1].right - 0.5);
+    });
+    await header.getByRole('button', { name: 'Abrir menú' }).click();
+    const menu = page.getByRole('dialog');
+    await expect(menu).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
+    await header.getByRole('button', { name: /^Buscar/ }).click();
+    await expect(page.locator('.cdk-overlay-container [data-slot="search"]')).toBeInViewport();
+  });
+}
+
 test('menú Tema con el texto al 200 %: «Próximamente» no se recorta', async ({ page }) => {
   await open(page, '/docs/components/button');
   await page.addStyleTag({ content: 'html { font-size: 200%; }' });
@@ -298,9 +337,11 @@ test('buscador: en «Mimi», panel de vidrio con el campo redondo; en «Simple»
   await open(page, '/docs/introduction');
   const field = page.locator('.cdk-overlay-container [data-slot="search"]');
   await page.locator('[data-slot="search-field"]').click();
-  await expect(field).toHaveCSS('border-top-left-radius', '16px');
-  // La luz es de los componentes, no del sitio: ni el panel ni el campo la llevan.
-  await expect(page.locator('.cdk-overlay-container .mimi-light')).toHaveCount(0);
+  // La mitad del alto del campo en `sm`: 34 px, con su borde (0.11.1).
+  await expect(field).toHaveCSS('border-top-left-radius', '17px');
+  // La luz es de los componentes, no del sitio: solo la lleva el campo de Command (0.11.1).
+  await expect(page.locator('.cdk-overlay-container .mimi-light')).toHaveCount(1);
+  await expect(field).toHaveClass(/\bmimi-light\b/);
   await page.keyboard.press('Escape');
   await expect(field).toHaveCount(0);
   await page.getByRole('button', { name: 'Tema: Mimi' }).click();
