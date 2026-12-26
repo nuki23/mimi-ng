@@ -689,7 +689,7 @@
       "peerDependencies": {
         "@angular/cdk": "^22.2.4"
       },
-      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/size"]
+      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/list-pill", "utils/size"]
     },
     "dropdown-menu": {
       "type": "component",

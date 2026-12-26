@@ -334,7 +334,11 @@
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   },
-  "toolbar": { "items": ["utils/size"], "packages": ["@angular/cdk"], "css": [] },
+  "toolbar": {
+    "items": ["utils/list-pill", "utils/pill", "utils/size"],
+    "packages": ["@angular/cdk"],
+    "css": []
+  },
   "tooltip": {
     "items": ["utils/overlay", "utils/size"],
     "packages": ["@angular/cdk"],

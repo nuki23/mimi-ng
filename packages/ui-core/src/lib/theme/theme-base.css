@@ -537,6 +537,14 @@
      el del foco por fuera de él. */
   --mimi-picked-ring: 0 0 0 2px var(--mimi-popover), 0 0 0 4px var(--mimi-primary);
   --mimi-picked-focus: 5px;
+  /* Toolbar (0.11.1): una píldora de vidrio con los botones juntos; sin anillos alrededor de ellos y
+     con el foco por dentro. */
+  --mimi-toolbar-gap: 2px;
+  --mimi-toolbar-full: 0px;
+  --mimi-toolbar-ring-off: transparent;
+  --mimi-toolbar-focus: -2px;
+  --mimi-toolbar-line: 20px;
+  --mimi-toolbar-line-gap: 6px;
   /* Image Preview (0.11.1): las herramientas juntas en una barra de vidrio, y la tira, una caja en
      paralelo a sus miniaturas (`--mimi-image-preview-thumb`, el radio también de la galería). */
   --mimi-image-preview-gap: 2px;

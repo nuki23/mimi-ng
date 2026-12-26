@@ -182,7 +182,11 @@ const SHORT: Readonly<Record<string, readonly string[]>> = {
   'el del borde elegido': [
     'color-mix(in srgb, var(--mimi-primary) 100%, var(--mimi-primary-foreground))',
   ],
-  '0 0 0 2px (ring al 60 %)': ['0 0 0 2px color-mix(in oklch, var(--mimi-ring) 60%, transparent)'],
+  // Toolbar: los anillos de «Simple», sin color; el usuario los enciende con `--mimi-toolbar-ring`.
+  '— (sin anillo)': [
+    '0 0 0 2px color-mix(in oklch, transparent 60%, transparent), 0 0 transparent',
+    '0 0 0 2px transparent, 0 0 0 4px transparent, 0 0 transparent',
+  ],
   '0 0 0 6px ring-soft + sombra del pulgar': [
     '0 0 0 6px var(--mimi-ring-soft), var(--mimi-shadow-neutral)',
   ],

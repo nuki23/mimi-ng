@@ -32,21 +32,23 @@ const PILL =
   '-z-10 bg-[color:var(--mimi-pill-bg,var(--mimi-highlight-bg,var(--mimi-accent)))] shadow-[shadow:var(--mimi-highlight-shadow,0_0_transparent)] data-[selected]:bg-[color:var(--mimi-pill-selected,var(--mimi-selected-bg,var(--mimi-accent)))] data-[selected]:shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]';
 
 const ITEM =
-  '[role="option"], [role^="menuitem"], [role="gridcell"], [role="treeitem"], [mimiSidebarItem]';
+  '[role="option"], [role^="menuitem"], [role="gridcell"], [role="treeitem"], [mimiSidebarItem], button[data-kind="tool"]';
 /**
  * Lo elegido: en una lista, `aria-selected`; en un grupo de radios de un menú, `aria-checked`; en
- * una navegación (Sidebar), la página actual; en un árbol, también una rama con `data-selected`.
+ * una navegación (Sidebar), la página actual; en un árbol, también una rama con `data-selected`; en
+ * una Toolbar, la herramienta activa.
  */
 const SELECTED =
-  '[aria-selected="true"], [role="treeitem"][data-selected], [role="menuitemradio"][aria-checked="true"], [mimiSidebarItem]:is([aria-current="page"], [aria-current="true"])';
+  '[aria-selected="true"], [role="treeitem"][data-selected], [role="menuitemradio"][aria-checked="true"], [mimiSidebarItem]:is([aria-current="page"], [aria-current="true"]), button[data-kind="tool"][data-state="active"]';
 /** Lo que tiene un menú abierto. En un árbol, `aria-expanded` es una rama abierta: no cuenta. */
 const OPEN = '[aria-expanded="true"]:not([role="treeitem"])';
 
 /**
  * `return`: al salir vuelve a lo elegido. `fade`: se desvanece (acciones). `active`: se queda en el
- * activo, el que ejecuta Enter (Command).
+ * activo, el que ejecuta Enter (Command). `selected`: solo va de un elegido a otro, sin seguir al
+ * puntero (Toolbar).
  */
-export type MimiListPillMode = 'return' | 'fade' | 'active';
+export type MimiListPillMode = 'return' | 'fade' | 'active' | 'selected';
 
 /**
  * La píldora de una lista: sigue al puntero y al teclado y, al salir, vuelve a lo elegido
@@ -101,6 +103,7 @@ export class MimiListPill {
                 'data-active',
                 'data-nav',
                 'data-selected',
+                'data-state',
                 'aria-selected',
                 'aria-checked',
                 'aria-current',
@@ -152,6 +155,7 @@ export class MimiListPill {
   private target(): Element | null {
     const nav = this.element.closest<HTMLElement>('[data-nav]')?.dataset['nav'];
     if (this.mode() === 'active') return this.find('[data-active="true"]');
+    if (this.mode() === 'selected') return this.find(SELECTED);
     if (this.hovered?.isConnected && nav !== 'keyboard') return this.hovered;
     if (nav === 'keyboard') {
       const active = this.find('[data-active="true"]');
@@ -179,7 +183,9 @@ export class MimiListPill {
     element.setAttribute('data-list-pill', '');
     const pill = this.pill ?? this.create();
     let target = this.target();
-    if (target?.getAttribute('aria-disabled') === 'true') target = null;
+    // Un ítem deshabilitado no se resalta; pero lo elegido se ve aunque lo esté.
+    if (this.mode() !== 'selected' && target?.getAttribute('aria-disabled') === 'true')
+      target = null;
     if (!(target instanceof HTMLElement) || target.offsetWidth === 0) {
       pill.style.opacity = '0';
       this.shown = false;
@@ -210,7 +216,8 @@ export class MimiListPill {
     pill.style.borderRadius = style.borderRadius;
     for (const name of ['--mimi-pill-bg', '--mimi-pill-selected'])
       pill.style.setProperty(name, style.getPropertyValue(name));
-    pill.toggleAttribute('data-selected', this.mode() === 'return' && target.matches(SELECTED));
+    const chosen = this.mode() === 'return' || this.mode() === 'selected';
+    pill.toggleAttribute('data-selected', chosen && target.matches(SELECTED));
     if (jump) {
       void pill.offsetWidth;
       pill.style.transition = '';

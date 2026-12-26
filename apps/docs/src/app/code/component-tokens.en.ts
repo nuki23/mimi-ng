@@ -167,7 +167,8 @@ export const TOKEN_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
   '--mimi-toolbar-shadow': 'Pill shadow (changes between light and dark).',
   '--mimi-toolbar-active-bg': 'Disc of the active tool.',
   '--mimi-toolbar-active-fg': 'Icon of the active tool.',
-  '--mimi-toolbar-ring': 'Ring of the active tool and on hover (at 60 %).',
+  '--mimi-toolbar-ring':
+    'Ring of the active tool and on hover (at 60 %): shown once it has a colour.',
   '--mimi-toolbar-pressed-bg': 'Background of a pressed toggle.',
   '--mimi-pagination-item-size': 'Size of ← and → and height of the page size selector.',
   '--mimi-pagination-input-width': 'Width of the page field.',
@@ -444,6 +445,7 @@ export const TOKEN_DEFAULTS_EN: Readonly<Record<string, string>> = {
   'el de la densidad': 'the density’s',
   'la del campo': 'the field’s',
   '— (sin línea)': '— (no line)',
+  '— (sin anillo)': '— (no ring)',
   '— (la mitad del alto)': '— (half the height)',
   '— (el de Input en su tamaño)': '— (Input’s, for its size)',
   '— (el del campo − 5px)': '— (the field’s − 5px)',

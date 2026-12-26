@@ -163,6 +163,14 @@ const GLOBALS = new Set([
   '--mimi-tree-turn',
   '--mimi-tree-gap',
   '--mimi-tree-pe',
+  // Toolbar (0.11.1): lo mismo.
+  '--mimi-toolbar-gap',
+  '--mimi-toolbar-full',
+  '--mimi-toolbar-ring-off',
+  '--mimi-toolbar-edge',
+  '--mimi-toolbar-focus',
+  '--mimi-toolbar-line',
+  '--mimi-toolbar-line-gap',
   // Image Preview (0.11.1): lo mismo.
   '--mimi-image-preview-gap',
   '--mimi-image-preview-bar-p',

@@ -41,7 +41,7 @@ export const TOOLBAR_PAGE: DocPage = {
     id: 'demo',
     title: '',
     sentence:
-      '`kind="toggle"` alterna en `[(pressed)]` (fondo gris) y `kind="tool"` elige una sola en `[(value)]` (el disco).',
+      '`kind="toggle"` alterna en `[(pressed)]` y `kind="tool"` elige una sola en `[(value)]`.',
     component: ToolbarToggleExample,
     source: toggleSource as string,
   },
@@ -130,7 +130,7 @@ export const TOOLBAR_PAGE: DocPage = {
       'Los deshabilitados se enfocan con las flechas, para que se lean, pero el clic no llega a tu `(click)` ni a `(activate)`.',
       'Los botones de solo ícono necesitan `aria-label`; en desarrollo, una toolbar sin nombre avisa en la consola.',
       'Las flechas de un campo o de un menú dentro de la toolbar siguen siendo suyas.',
-      'Con movimiento reducido, sin escala al pulsar ni animación del anillo.',
+      'Con movimiento reducido, sin escala al pulsar y sin deslizar la píldora.',
     ],
     more: [
       'Enter y Espacio son los del botón nativo. La herramienta activa no se desmarca al volver a pulsarla.',

@@ -17,7 +17,7 @@ export const TOOLBAR_PAGE_EN: Translation<typeof TOOLBAR_PAGE> = {
   keywords: ['toolbar', 'editor', 'canvas', 'tools', 'formatting'],
   demo: {
     sentence:
-      '`kind="toggle"` toggles in `[(pressed)]` (gray background) and `kind="tool"` picks just one in `[(value)]` (the disc).',
+      '`kind="toggle"` toggles in `[(pressed)]` and `kind="tool"` picks just one in `[(value)]`.',
   },
   usage: {
     note: 'The buttons are yours: you add `mimiToolbarItem` with their value, the content and the `aria-label`.',
@@ -62,7 +62,7 @@ export const TOOLBAR_PAGE_EN: Translation<typeof TOOLBAR_PAGE> = {
       'Disabled ones take focus with the arrows, so they are read, but the click reaches neither your `(click)` nor `(activate)`.',
       'Icon-only buttons need `aria-label`; in development, a toolbar without a name warns in the console.',
       'The arrows of a field or menu inside the toolbar still belong to it.',
-      'With reduced motion, no scaling on press and no ring animation.',
+      'With reduced motion, no scaling on press and the pill does not slide.',
     ],
     more: [
       'Enter and Space are the native button’s. The active tool is not deselected when pressed again.',

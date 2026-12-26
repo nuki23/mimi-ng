@@ -79,9 +79,15 @@ const OFF = {
   '--mimi-row-enter': 'initial',
   '--mimi-row-enter-from': 'initial',
   '--mimi-row-enter-opacity': 'initial',
-  // Lo elegido sobre un color o una foto, Image Preview y Color Picker (0.11.1).
+  // Lo elegido sobre un color o una foto, Toolbar, Image Preview y Color Picker (0.11.1).
   '--mimi-picked-ring': 'initial',
   '--mimi-picked-focus': 'initial',
+  '--mimi-toolbar-gap': 'initial',
+  '--mimi-toolbar-full': 'initial',
+  '--mimi-toolbar-ring-off': 'initial',
+  '--mimi-toolbar-focus': 'initial',
+  '--mimi-toolbar-line': 'initial',
+  '--mimi-toolbar-line-gap': 'initial',
   '--mimi-image-preview-gap': 'initial',
   '--mimi-image-preview-bar-p': 'initial',
   '--mimi-image-preview-px': 'initial',
