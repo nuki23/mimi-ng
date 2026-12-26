@@ -37,6 +37,9 @@ const GLOBALS = new Set([
   // Cuántas pestañas hay y cuál se pinta: las escribe Tabs para colocar el indicador.
   '--mimi-tabs-count',
   '--mimi-tabs-index',
+  '--mimi-tabs-air',
+  '--mimi-tabs-side',
+  '--mimi-tabs-tap',
   // Derivadas de la escala de tamaños (theme-base.css, `[data-size]`): las resuelve el tema por
   // tamaño a partir de los tokens públicos (`--mimi-button-height`, `-sm`, `-lg`…).
   // R.8: derivadas por tamaño de Chip, Slider, Toolbar, Menú, Command, Tree, Sortable List, Data
@@ -144,6 +147,7 @@ const GLOBALS = new Set([
   '--mimi-file-upload-dropzone-active-border',
   // Sidebar en «Mimi» (0.11.1), que «Simple» apaga, y el alto de sus ítems.
   '--mimi-sidebar-item-h',
+  '--mimi-sidebar-current-fg',
   '--mimi-sidebar-fold-w',
   '--mimi-sidebar-w',
   '--mimi-sidebar-p',
@@ -168,7 +172,12 @@ const GLOBALS = new Set([
   '--mimi-toolbar-full',
   '--mimi-toolbar-ring-off',
   '--mimi-toolbar-edge',
+  '--mimi-toolbar-on-fg',
+  '--mimi-toolbar-pressed-fg',
   '--mimi-toolbar-focus',
+  '--mimi-toolbar-focus-on',
+  '--mimi-toolbar-glass',
+  '--mimi-toolbar-solid',
   '--mimi-toolbar-line',
   '--mimi-toolbar-line-gap',
   // Image Preview (0.11.1): lo mismo.

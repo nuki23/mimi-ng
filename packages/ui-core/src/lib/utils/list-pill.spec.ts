@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { MimiListPill, type MimiListPillMode } from './list-pill';
+import { MimiListPill, type MimiListPillMode, listPillStyles } from './list-pill';
 
 @Component({
   imports: [MimiListPill],
@@ -95,6 +95,11 @@ describe('MimiListPill: la píldora de una lista', () => {
     fire(item('a'), 'pointerover');
     fire(list, 'pointerleave');
     expect(pill()!.style.translate).toBe('0px 40px');
+  });
+
+  it('una lista sin píldora no hereda el fondo apagado de la de fuera (un Tree en un Sidebar)', () => {
+    expect(listPillStyles).toContain('[--mimi-pill-paint:initial]');
+    expect(listPillStyles).toContain('[--mimi-pill-edge:initial]');
   });
 
   it('`fade`: sin puntero no se ve, y al salir se desvanece', async () => {

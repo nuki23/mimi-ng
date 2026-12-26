@@ -121,6 +121,57 @@ test('con un alto propio más pequeño, los botones de dentro no se salen de la 
   }
 });
 
+for (const preset of ['mimi', 'simple']) {
+  test(`${preset}: --mimi-sidebar-item-height vale en la barra, en su contenido y en un ítem`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'en el teléfono, la barra es una hoja');
+    await page.addInitScript((id) => localStorage.setItem('mimi-docs-preset', id), preset);
+    await openDoc(page, '/docs/components/sidebar');
+    const bar = page.locator('main mimi-sidebar').first();
+    const item = bar.locator('[mimiSidebarItem]').first();
+    const last = bar.locator('[data-slot="content"] [mimiSidebarItem]').last();
+    const before = await css(last, 'height');
+    for (const target of [bar, bar.locator('[data-slot="content"]'), item]) {
+      await target.evaluate((el) => el.style.setProperty('--mimi-sidebar-item-height', '56px'));
+      expect.soft(await css(item, 'height')).toBe('56px');
+      expect.soft(await css(last, 'height')).toBe(target === item ? before : '56px');
+      await target.evaluate((el) => el.style.removeProperty('--mimi-sidebar-item-height'));
+    }
+  });
+
+  test(`${preset}: quien solo cambió el fondo de lo encendido conserva el texto de la 0.11.0`, async ({
+    page,
+  }) => {
+    await page.addInitScript((id) => localStorage.setItem('mimi-docs-preset', id), preset);
+    await openDoc(page, '/docs/components/toolbar');
+    const bar = page.locator('main app-toolbar-toggle-example mimi-toolbar').first();
+    await bar.evaluate((el) => {
+      el.style.setProperty('--mimi-toolbar-active-bg', 'rgb(20, 20, 20)');
+      el.style.setProperty('--mimi-toolbar-pressed-bg', 'rgb(230, 230, 230)');
+    });
+    /** Un color del tema en los mismos números que da el navegador para el texto del botón. */
+    const read = (state: string, token: string) =>
+      bar.locator(`[data-state="${state}"]`).evaluate((el, name) => {
+        const paint = (color: string) => {
+          const context = document.createElement('canvas').getContext('2d')!;
+          context.fillStyle = color;
+          context.fillRect(0, 0, 1, 1);
+          return [...context.getImageData(0, 0, 1, 1).data].join();
+        };
+        const probe = document.createElement('i');
+        document.body.append(probe);
+        probe.style.color = `var(${name})`;
+        const expected = paint(getComputedStyle(probe).color);
+        probe.remove();
+        return paint(getComputedStyle(el).color) === expected;
+      }, token);
+    await expect.poll(() => read('active', '--mimi-primary-foreground')).toBe(true);
+    await expect.poll(() => read('pressed', '--mimi-foreground')).toBe(true);
+  });
+}
+
 test('el color de borde que pone el usuario en un Input se queda con el puntero encima', async ({
   page,
   isMobile,

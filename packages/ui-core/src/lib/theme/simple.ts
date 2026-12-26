@@ -86,6 +86,8 @@ const OFF = {
   '--mimi-toolbar-full': 'initial',
   '--mimi-toolbar-ring-off': 'initial',
   '--mimi-toolbar-focus': 'initial',
+  '--mimi-toolbar-focus-on': 'initial',
+  '--mimi-toolbar-solid': 'initial',
   '--mimi-toolbar-line': 'initial',
   '--mimi-toolbar-line-gap': 'initial',
   '--mimi-image-preview-gap': 'initial',

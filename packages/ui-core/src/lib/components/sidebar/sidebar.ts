@@ -36,13 +36,6 @@ import { MIMI_SIDEBAR_TEXT } from './sidebar-texts';
 let nextId = 0;
 
 /**
- * Las filas, como las de una lista (0.11.1): el alto de su tamaño (el de un contenedor `mimiSize`) y,
- * de él, su radio. Con `!`: un `data-size` en el mismo elemento pondría el alto de las listas.
- */
-const ROWS =
-  'mimi-list-shape [--mimi-sidebar-item-h:var(--mimi-sidebar-item-height,var(--mimi-list-row,2.125rem))] [--mimi-list-h:var(--mimi-sidebar-item-h)]!';
-
-/**
  * La barra:
  *
  * ```html
@@ -128,7 +121,6 @@ export class MimiSidebar {
           'flex h-full shrink-0 flex-col gap-2 overflow-hidden font-sans text-foreground',
           'border-e-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-sidebar-border,var(--mimi-border))] bg-[color:var(--mimi-sidebar-bg,var(--mimi-card))]',
           'p-[var(--mimi-sidebar-padding,var(--mimi-sidebar-p,0.5rem))] [transition:width_var(--mimi-sidebar-motion,0.2s_ease)] motion-reduce:transition-none',
-          ROWS,
           this.isCollapsed()
             ? 'w-[var(--mimi-sidebar-width-collapsed,var(--mimi-sidebar-fold-w,3.75rem))]'
             : 'w-[var(--mimi-sidebar-width,var(--mimi-sidebar-w,14.5rem))]',
@@ -141,7 +133,6 @@ export class MimiSidebar {
   protected readonly mobilePanelClasses = computed(() =>
     cn(
       'flex min-h-0 flex-1 flex-col gap-2 px-[var(--mimi-sidebar-padding,var(--mimi-sidebar-p,0.5rem))] pt-3 pb-2 font-sans',
-      ROWS,
     ),
   );
 
@@ -396,13 +387,22 @@ export class MimiSidebarBadge {
 
 /** El ítem: un enlace o un botón. El actual, con `aria-current="page"` (o `current`). */
 const ITEM = cn(
+  // La fila, como la de una lista (0.11.1): el alto de su tamaño (el de un contenedor `mimiSize`) y,
+  // de él, su radio. En el propio ítem, para que `--mimi-sidebar-item-height` valga donde se ponga.
+  'mimi-list-shape [--mimi-sidebar-item-h:var(--mimi-sidebar-item-height,var(--mimi-list-row,2.125rem))] [--mimi-list-h:var(--mimi-sidebar-item-h)]',
+  // Quien solo cambió el fondo de la página actual conserva el texto que tenía con él: esta mezcla
+  // al 100 % no vale si `--mimi-sidebar-item-current` no está puesta, y entonces manda el del tema.
+  '[--mimi-sidebar-current-fg:color-mix(in_oklch,var(--mimi-accent-foreground)_100%,var(--mimi-sidebar-item-current))]',
   'group/sidebar-item relative flex h-[var(--mimi-sidebar-item-h,2.125rem)] w-full shrink-0 cursor-pointer items-stretch rounded-[var(--mimi-list-radius,var(--mimi-radius-sm))] p-0 text-[length:var(--mimi-sidebar-text,var(--mimi-row-text,0.8125rem))] font-[weight:var(--mimi-sidebar-weight,inherit)] text-[color:var(--mimi-sidebar-fg,var(--mimi-foreground))] no-underline select-none',
   // Los dos fondos: los pinta la píldora con estos colores; sin ella, el ítem.
   '[--mimi-pill-bg:var(--mimi-sidebar-item-hover,var(--mimi-highlight-bg,var(--mimi-accent)))] [--mimi-pill-selected:var(--mimi-sidebar-item-current,var(--mimi-selected-bg,var(--mimi-accent)))]',
   'mimi-transition hover:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))] hover:text-[color:var(--mimi-sidebar-fg-hover,var(--mimi-accent-foreground))] active:scale-(--mimi-press-scale)',
   'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:-outline-offset-2 focus-visible:outline-ring',
-  'aria-[current=page]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-selected))] aria-[current=page]:font-semibold aria-[current=page]:text-[color:var(--mimi-selected-fg,var(--mimi-accent-foreground))] aria-[current=page]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
-  'aria-[current=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-selected))] aria-[current=true]:font-semibold aria-[current=true]:text-[color:var(--mimi-selected-fg,var(--mimi-accent-foreground))] aria-[current=true]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
+  'aria-[current=page]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-selected))] aria-[current=page]:font-semibold aria-[current=page]:text-[color:var(--mimi-sidebar-current-fg,var(--mimi-selected-fg,var(--mimi-accent-foreground)))] aria-[current=page]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
+  'aria-[current=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-selected))] aria-[current=true]:font-semibold aria-[current=true]:text-[color:var(--mimi-sidebar-current-fg,var(--mimi-selected-fg,var(--mimi-accent-foreground)))] aria-[current=true]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
+  // En alto contraste se pierden los fondos: la página actual, con borde (y el foco, por dentro).
+  'forced-colors:aria-[current=page]:border-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:aria-[current=page]:border-[color:Highlight] forced-colors:aria-[current=page]:focus-visible:outline-offset-[-5px]',
+  'forced-colors:aria-[current=true]:border-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:aria-[current=true]:border-[color:Highlight] forced-colors:aria-[current=true]:focus-visible:outline-offset-[-5px]',
   'disabled:pointer-events-none disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:pointer-events-none aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
 );
 

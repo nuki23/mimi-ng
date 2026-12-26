@@ -115,8 +115,12 @@ function firstName(raw: string, env: Env): string | null {
   return fallback ? firstName(fallback, env) : null;
 }
 
-/** Las expresiones `var(…)` de un código, las de fuera, con los `_` de Tailwind como espacios. */
-function expressions(code: string): string[] {
+/**
+ * Las expresiones `var(…)` de un código, las de fuera, con los `_` de Tailwind como espacios. Sin la
+ * segunda mitad de una mezcla al 100 %: solo sirve para saber si esa variable está puesta.
+ */
+function expressions(source: string): string[] {
+  const code = source.replace(/_100%,var\(--mimi-[a-z-]+\)\)/g, ')');
   const out: string[] = [];
   let from = 0;
   for (;;) {

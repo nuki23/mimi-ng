@@ -310,7 +310,7 @@ describe('MimiToolbar', () => {
     for (const cls of [
       'p-[var(--mimi-group-p,6px)]',
       'gap-[var(--mimi-toolbar-gap,6px)]',
-      'bg-[color:var(--mimi-toolbar-bg,var(--mimi-glass))]',
+      'bg-[color:var(--mimi-toolbar-bg,var(--mimi-toolbar-glass,var(--mimi-glass)))]',
       'border-[color:var(--mimi-toolbar-border,var(--mimi-rim,var(--mimi-glass-border)))]',
       'backdrop-blur-[var(--mimi-toolbar-blur,var(--mimi-glass-blur))]',
       'backdrop-saturate-[1.4]',
@@ -321,7 +321,7 @@ describe('MimiToolbar', () => {
     for (const cls of [
       'size-[var(--mimi-toolbar-item-s,var(--mimi-toolbar-item-size,40px))]',
       'data-[state=active]:bg-[color:var(--mimi-pill-paint,var(--mimi-toolbar-active-bg,var(--mimi-selected-bg,var(--mimi-primary))))]',
-      'data-[state=active]:text-[color:var(--mimi-toolbar-active-fg,var(--mimi-selected-fg,var(--mimi-primary-foreground)))]',
+      'data-[state=active]:text-[color:var(--mimi-toolbar-active-fg,var(--mimi-toolbar-on-fg,var(--mimi-selected-fg,var(--mimi-primary-foreground))))]',
       'data-[state=pressed]:bg-[color:var(--mimi-toolbar-pressed-bg,var(--mimi-selected-bg,var(--mimi-accent)))]',
       'not-aria-disabled:active:scale-(--mimi-press-scale-sm)',
       'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)]',

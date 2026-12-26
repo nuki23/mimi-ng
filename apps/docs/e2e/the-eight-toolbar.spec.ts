@@ -122,6 +122,46 @@ test('las variables que el usuario ya cambió siguen ganando', async ({ page }) 
     .toContain('rgb(10, 11, 12) 0px 0px 0px 4px');
 });
 
+for (const [scheme, backdrop] of [
+  ['light', '#000'],
+  ['dark', '#fff'],
+] as const)
+  test(`${scheme}: sobre un fondo ${backdrop}, lo encendido se sigue viendo (3:1)`, async ({
+    page,
+  }) => {
+    await openDoc(page, '/docs/components/toolbar', scheme);
+    const button = page.locator('main app-toolbar-toggle-example [data-state="pressed"]').first();
+    // Las capas, pintadas una sobre otra: el fondo, la barra, el relleno del botón y su borde.
+    const contrast = () =>
+      button.evaluate((el, color) => {
+        const context = document.createElement('canvas').getContext('2d', {
+          willReadFrequently: true,
+        })!;
+        const layers = (...colors: string[]) => {
+          for (const layer of colors) {
+            context.fillStyle = layer;
+            context.fillRect(0, 0, 1, 1);
+          }
+          const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((v) => {
+            const c = v / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        const style = getComputedStyle(el);
+        const bar = getComputedStyle(el.closest('mimi-toolbar')!).backgroundColor;
+        const fill = [color, bar, style.backgroundColor];
+        // La última sombra: las primeras son las vacías de Tailwind.
+        const edge = /((?:rgba?|oklch|color)\([^)]*\))[^()]*$/.exec(style.boxShadow)![1];
+        return Math.min(
+          ratio(layers(...fill, edge), layers(color, bar)),
+          ratio(layers(...fill, style.color), layers(...fill)),
+        );
+      }, backdrop);
+    await expect.poll(contrast).toBeGreaterThanOrEqual(3);
+  });
+
 test('alto contraste: lo encendido lleva un borde', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'chromium', 'forced-colors solo se emula en Chromium');
   await page.emulateMedia({ forcedColors: 'active' });

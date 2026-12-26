@@ -98,6 +98,8 @@ const ZONE_BASE = cn(
   'min-h-[var(--mimi-file-upload-min-h,var(--mimi-file-upload-height,176px))] rounded-[var(--mimi-file-upload-radius,var(--mimi-radius-card,1rem))] border-[length:var(--mimi-file-upload-line,calc(var(--mimi-border-width,1px)*2))]',
   'mimi-transition outline-none',
   'focus-visible:border-[color:var(--mimi-input-border-focus,var(--mimi-ring))] focus-visible:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] focus-visible:ring-ring-soft',
+  // En alto contraste no hay halo: un contorno.
+  'forced-colors:focus-visible:[outline:2px_solid_Highlight] forced-colors:focus-visible:outline-offset-2',
   'not-disabled:not-aria-disabled:active:scale-[var(--mimi-press-scale-field,var(--mimi-press-scale))] not-disabled:not-aria-disabled:active:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] not-disabled:not-aria-disabled:active:ring-ring-soft',
   'disabled:cursor-not-allowed disabled:opacity-[var(--mimi-input-disabled-opacity,var(--mimi-disabled-opacity,0.5))]',
   'aria-disabled:cursor-default aria-disabled:bg-[color:var(--mimi-input-readonly)]',

@@ -411,6 +411,10 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
     // el anillo queda solo para el foco de teclado (`focus-visible`).
     'data-[selected]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-selected))] data-[selected]:font-semibold data-[selected]:text-[color:var(--mimi-tree-selected-fg,var(--mimi-selected-fg,var(--mimi-primary)))]',
     'not-focus-visible:data-[selected]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
+    // En alto contraste se pierden los fondos y las sombras: el foco, con contorno, y lo elegido, con
+    // borde (y el foco, por dentro de él).
+    'forced-colors:focus-visible:[outline:2px_solid_Highlight] forced-colors:focus-visible:outline-offset-[-2px]',
+    'forced-colors:data-[selected]:border-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:data-[selected]:border-[color:Highlight] forced-colors:data-[selected]:focus-visible:outline-offset-[-5px]',
     'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-[var(--mimi-disabled-opacity,0.5)] data-[disabled]:hover:bg-transparent',
     'in-data-[multiple]:gap-2',
   );

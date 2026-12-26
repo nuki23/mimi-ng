@@ -74,6 +74,38 @@ test('la píldora va pegada a su fila mientras la barra se pliega', async ({ pag
   await expectPillOn(list, CURRENT, 'plegada');
 });
 
+test('al cambiar de claro a oscuro, la píldora cambia de color sin mover el puntero', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/components/sidebar');
+  await page.addStyleTag({
+    content:
+      ':root { --mimi-sidebar-item-current: rgb(200, 210, 220); } .dark { --mimi-sidebar-item-current: rgb(20, 30, 40); }',
+  });
+  const list = page.locator('main mimi-sidebar [data-slot="content"]').first();
+  await list.locator('[mimiSidebarItem]').last().hover();
+  await page.locator('h1').first().hover();
+  // Sin `pillColors`: su sonda cambia la lista y la píldora se pintaría de nuevo.
+  const pill = pillOf(list);
+  await expect(pill).toHaveCSS('background-color', 'rgb(200, 210, 220)');
+  await page.evaluate(() => document.documentElement.classList.add('dark'));
+  await expect(pill).toHaveCSS('background-color', 'rgb(20, 30, 40)');
+});
+
+test('una sección desplegada no le quita la píldora a la página actual', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/components/sidebar');
+  const list = page.locator('main mimi-sidebar [data-slot="content"]').first();
+  const other = list.locator('[mimiSidebarItem]').last();
+  await other.evaluate((el) => el.setAttribute('aria-expanded', 'true'));
+  await expectPillOn(list, CURRENT, 'desplegada');
+  // Con un menú abierto, sí: se queda en el ítem que lo abrió.
+  await other.evaluate((el) => el.setAttribute('aria-haspopup', 'menu'));
+  await other.evaluate((el) => el.setAttribute('aria-expanded', 'true'));
+  await expectPillOn(list, '[aria-haspopup]', 'con su menú abierto');
+});
+
 for (const [size, height] of [
   ['sm', 34],
   ['md', 40],

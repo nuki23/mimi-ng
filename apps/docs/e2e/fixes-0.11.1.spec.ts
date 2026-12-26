@@ -50,6 +50,67 @@ test('Tabs a 360 px: los nombres no se tocan ni se cortan, y el indicador los si
   }
 });
 
+test('Tabs: si los nombres caben, una fila que se ajusta mide lo de siempre', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await openDoc(page, '/docs/components/tabs');
+  // En una fila que se ajusta a su contenido, la pestaña más larga mide lo que su contenido.
+  const slack = () =>
+    page.locator('main mimi-tabs [data-slot="list"]').evaluateAll((lists) =>
+      Math.min(
+        ...lists.map((list) =>
+          Math.min(
+            ...[...list.querySelectorAll('[role="tab"]')].map((tab) => {
+              const range = document.createRange();
+              range.selectNodeContents(tab);
+              return tab.getBoundingClientRect().width - range.getBoundingClientRect().width;
+            }),
+          ),
+        ),
+      ),
+    );
+  await expect.poll(slack).toBeLessThan(1);
+});
+
+test('Tabs: si la dirección cambia en vivo, el indicador sigue a su pestaña', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto('/');
+  const tabs = page.locator('mimi-tabs [data-slot="list"]').first();
+  await tabs.scrollIntoViewIfNeeded();
+  await tabs.getByRole('tab', { name: 'Ajustes' }).click();
+  await expect.poll(async () => (await measureTabs(page)).off).toBeLessThan(2);
+  await tabs.evaluate((el) => (el.closest('mimi-tabs') as HTMLElement).setAttribute('dir', 'rtl'));
+  await expect.poll(async () => (await measureTabs(page)).off).toBeLessThan(2);
+});
+
+test('Tabs: una fila que se desplaza conserva los 44 px para el dedo', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'el dedo');
+  await page.setViewportSize({ width: 280, height: 780 });
+  await page.addInitScript(() => localStorage.setItem('mimi-docs-size', 'sm'));
+  await page.goto('/');
+  const tabs = page.locator('mimi-tabs [data-slot="list"]').first();
+  await tabs.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => tabs.evaluate((el) => el.scrollWidth - el.clientWidth))
+    .toBeGreaterThan(0);
+  // El alto que de verdad responde, en el centro de la primera pestaña.
+  const height = () =>
+    tabs
+      .getByRole('tab')
+      .first()
+      .evaluate((tab) => {
+        const box = tab.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        let count = 0;
+        for (let y = box.top - 30; y < box.bottom + 30; y++)
+          if (tab.contains(document.elementFromPoint(x, y))) count++;
+        return count;
+      });
+  await expect.poll(height).toBeGreaterThanOrEqual(43);
+});
+
 test('Dropdown Menu: el anillo del foco de una opción deshabilitada se ve entero', async ({
   page,
   isMobile,

@@ -190,6 +190,75 @@ test('Date Range: los extremos, los días de en medio y el atajo se distinguen (
     .toBe(1);
 });
 
+/** El contorno del foco: su estilo y a cuánto queda por dentro del borde (sin contar el borde). */
+const focusRing = (target: Locator) =>
+  target.evaluate((el) => {
+    const { outlineStyle, outlineOffset, outlineWidth, borderTopWidth } = getComputedStyle(el);
+    return {
+      style: outlineStyle,
+      // Más de 0: el contorno pisa el borde.
+      over: parseFloat(outlineOffset) + parseFloat(outlineWidth) + parseFloat(borderTopWidth),
+    };
+  });
+
+test('Tree: se ven el foco y la fila elegida (0.11.1)', async ({ page }) => {
+  await openDoc(page, '/docs/components/tree');
+  const tree = page.locator('[data-slot="example"] mimi-tree').first();
+  const rows = tree.locator('[role="treeitem"]');
+  // Un archivo: una rama se abre, no se elige.
+  await rows.last().click();
+  const chosen = tree.locator('[data-selected]');
+  await expect(chosen).toHaveCount(1);
+  await page.keyboard.press('Home');
+  await expect(rows.first()).toBeFocused();
+  expect((await focusRing(rows.first())).style).toBe('solid');
+  expect(await marked(rows.first())).toBe(false);
+  expect(await marked(chosen)).toBe(true);
+  // En la elegida, el foco va por dentro de su borde.
+  await page.keyboard.press('End');
+  const ring = await focusRing(chosen);
+  expect(ring.style).toBe('solid');
+  expect(ring.over).toBeLessThan(0);
+});
+
+test('Sidebar: la página actual se distingue, también plegada (0.11.1)', async ({ page }) => {
+  await openDoc(page, '/docs/components/sidebar');
+  const bar = page.locator('main mimi-sidebar').first();
+  const current = bar.locator('[aria-current="page"]');
+  const other = bar.locator('[mimiSidebarItem]:not([aria-current])').first();
+  for (const state of ['expanded', 'collapsed']) {
+    await expect(bar).toHaveAttribute('data-state', state);
+    expect(await marked(current), state).toBe(true);
+    expect(await marked(other), state).toBe(false);
+    if (state === 'expanded') await bar.locator('button[mimiSidebarCollapse]').click();
+  }
+});
+
+test('Toolbar: el foco de un botón encendido no se confunde con su borde (0.11.1)', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/components/toolbar');
+  const bar = page.locator('main app-toolbar-toggle-example mimi-toolbar').first();
+  await bar.locator('button').first().focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Home');
+  for (const state of ['active', 'pressed']) {
+    const button = bar.locator(`[data-state="${state}"]`).first();
+    await button.focus();
+    const ring = await focusRing(button);
+    expect(ring.style, state).toBe('solid');
+    expect(ring.over, state).toBeLessThanOrEqual(0);
+  }
+});
+
+test('File Upload: el foco de la zona se ve (0.11.1)', async ({ page }) => {
+  await openDoc(page, '/docs/components/file-upload');
+  const zone = page.locator('main mimi-file-upload button').first();
+  await page.keyboard.press('Tab');
+  await zone.focus();
+  expect((await focusRing(zone)).style).toBe('solid');
+});
+
 test('Time Picker: la hora elegida se distingue de las demás', async ({ page }) => {
   await openDoc(page, '/docs/components/time-picker');
   await page.locator('[data-slot="example"] mimi-time-picker button').first().click();

@@ -12,9 +12,11 @@ import { pillStyles } from '@/components/ui/utils/pill';
 
 /**
  * Las clases del contenedor de una lista con píldora: de él salen las medidas, y la píldora queda
- * por encima de su fondo y por debajo de los ítems.
+ * por encima de su fondo y por debajo de los ítems. Con `initial`, una lista sin píldora dentro de
+ * otra que la tiene (un Tree deshabilitado en un Sidebar) no hereda su fondo apagado.
  */
-export const listPillStyles = 'relative isolate';
+export const listPillStyles =
+  'relative isolate [--mimi-pill-paint:initial] [--mimi-pill-edge:initial]';
 
 /**
  * El fondo de un ítem resaltado (el puntero o el teclado) de una lista de `data-active`. Con la
@@ -40,8 +42,8 @@ const ITEM =
  */
 const SELECTED =
   '[aria-selected="true"], [role="treeitem"][data-selected], [role="menuitemradio"][aria-checked="true"], [mimiSidebarItem]:is([aria-current="page"], [aria-current="true"]), button[data-kind="tool"][data-state="active"]';
-/** Lo que tiene un menú abierto. En un árbol, `aria-expanded` es una rama abierta: no cuenta. */
-const OPEN = '[aria-expanded="true"]:not([role="treeitem"])';
+/** Lo que tiene un menú abierto. Una rama de un árbol o una sección desplegada no cuentan. */
+const OPEN = '[aria-haspopup][aria-expanded="true"]';
 
 /**
  * `return`: al salir vuelve a lo elegido. `fade`: se desvanece (acciones). `active`: se queda en el
@@ -111,6 +113,8 @@ export class MimiListPill {
                 'hidden',
               ],
             });
+            // Y el tema (claro u oscuro) cambia los colores que copia de su ítem.
+            changes.observe(element.ownerDocument.documentElement, { attributes: true });
           }
           if (typeof ResizeObserver !== 'undefined') {
             sizes = new ResizeObserver(update);

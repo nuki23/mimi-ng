@@ -486,9 +486,9 @@
   --mimi-box-footer-glass: var(--mimi-glass);
   --mimi-box-footer-shadow: var(--mimi-float-shadow);
   /* Paneles con un campo dentro (Command, 0.11.1): el vidrio, el relleno, el hueco entre partes y el
-     campo. Al 92 % y no al 78 del diseño: los títulos de los grupos no llegaban a 4,5:1 sobre una
-     página oscurecida. */
-  --mimi-panel-glass: color-mix(in srgb, var(--mimi-popover) 92%, transparent);
+     campo. Al 95 % y no al 78 del diseño: los textos tenues no llegaban a 4,5:1 sobre una página
+     oscurecida o un fondo negro. */
+  --mimi-panel-glass: color-mix(in srgb, var(--mimi-popover) 95%, transparent);
   --mimi-panel-filter: blur(20px) saturate(1.8);
   --mimi-panel-p: 8px;
   --mimi-panel-list-p: 0px;
@@ -509,7 +509,8 @@
   --mimi-section-case: none;
   --mimi-section-tracking: normal;
   /* Sidebar (0.11.1): 4 px más ancha que antes, por la letra y el relleno de sus filas; plegada, la
-     fila es un círculo (`--mimi-sidebar-fold-w`, por tamaño, sale de su alto). */
+     fila es un círculo (`--mimi-sidebar-fold-w`, por tamaño). Un alto de fila o un relleno del
+     usuario no la ensanchan: para eso está `--mimi-sidebar-width-collapsed`. */
   --mimi-row-icon: 18px;
   --mimi-sidebar-w: 14.75rem;
   --mimi-sidebar-p: 10px;
@@ -543,6 +544,8 @@
   --mimi-toolbar-full: 0px;
   --mimi-toolbar-ring-off: transparent;
   --mimi-toolbar-focus: -2px;
+  --mimi-toolbar-focus-on: -4px;
+  --mimi-toolbar-solid: 0.95;
   --mimi-toolbar-line: 20px;
   --mimi-toolbar-line-gap: 6px;
   /* Image Preview (0.11.1): las herramientas juntas en una barra de vidrio, y la tira, una caja en
@@ -723,8 +726,7 @@
   --mimi-row-text: calc(var(--mimi-control-text) - 0.5px);
   --mimi-row-px: calc((var(--mimi-list-row) - var(--mimi-row-icon)) / 2);
   --mimi-sidebar-fold-w: calc(
-    var(--mimi-sidebar-item-height, var(--mimi-list-row)) +
-      var(--mimi-sidebar-padding, var(--mimi-sidebar-p)) * 2 + var(--mimi-rim-width)
+    var(--mimi-list-row) + var(--mimi-sidebar-p) * 2 + var(--mimi-rim-width)
   );
   --mimi-command-text: var(--mimi-command-input-font-size, var(--mimi-control-text, 0.9375rem));
   --mimi-panel-field-px: calc(var(--mimi-list-px) - var(--mimi-panel-field-width));
@@ -836,8 +838,7 @@
   --mimi-row-text: calc(var(--mimi-control-text-sm) - 0.5px);
   --mimi-row-px: calc((var(--mimi-list-row) - var(--mimi-row-icon)) / 2);
   --mimi-sidebar-fold-w: calc(
-    var(--mimi-sidebar-item-height, var(--mimi-list-row)) +
-      var(--mimi-sidebar-padding, var(--mimi-sidebar-p)) * 2 + var(--mimi-rim-width)
+    var(--mimi-list-row) + var(--mimi-sidebar-p) * 2 + var(--mimi-rim-width)
   );
   --mimi-command-text: var(--mimi-control-text-sm, 0.875rem);
   --mimi-tree-row-h: var(--mimi-list-row, 28px);
@@ -940,8 +941,7 @@
   --mimi-row-text: calc(var(--mimi-control-text-lg) - 0.5px);
   --mimi-row-px: calc((var(--mimi-list-row) - var(--mimi-row-icon)) / 2);
   --mimi-sidebar-fold-w: calc(
-    var(--mimi-sidebar-item-height, var(--mimi-list-row)) +
-      var(--mimi-sidebar-padding, var(--mimi-sidebar-p)) * 2 + var(--mimi-rim-width)
+    var(--mimi-list-row) + var(--mimi-sidebar-p) * 2 + var(--mimi-rim-width)
   );
   --mimi-command-text: var(--mimi-control-text-lg, 1rem);
   --mimi-tree-row-h: var(--mimi-list-row, 36px);

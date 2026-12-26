@@ -236,7 +236,7 @@ const indicatorVariants = cva(
   [
     // Su movimiento es el de la píldora compartida; la curva, la del componente si el tema la da.
     pillStyles,
-    '[--mimi-pill-ease:var(--mimi-tabs-spring)]',
+    '[--mimi-pill-ease:var(--mimi-tabs-spring)] rtl:[--mimi-tabs-side:-1]',
     // En alto contraste el navegador quita el fondo y la sombra: un borde.
     'forced-colors:border-[length:var(--mimi-border-width,1px)] forced-colors:border-[color:Highlight]',
   ],
@@ -281,7 +281,7 @@ const indicatorVariants = cva(
 
 const tabVariants = cva(
   [
-    'relative mimi-touch z-1 inline-flex min-w-0 cursor-pointer items-center justify-center border-0 bg-transparent whitespace-nowrap',
+    'relative mimi-touch z-1 inline-flex min-h-[var(--mimi-tabs-tap,0px)] min-w-0 cursor-pointer items-center justify-center border-0 bg-transparent whitespace-nowrap',
     'text-[color:var(--mimi-tabs-fg,var(--mimi-muted-foreground))] mimi-transition',
     'aria-selected:font-semibold not-aria-disabled:not-aria-selected:hover:text-[color:var(--mimi-tabs-active-fg,var(--mimi-foreground))]',
     'not-aria-disabled:active:scale-(--mimi-press-scale)',
@@ -298,8 +298,11 @@ const tabVariants = cva(
         pill: 'h-[var(--mimi-tabs-h-p,34px)] gap-1.5 rounded-[var(--mimi-group-piece-radius,var(--mimi-radius))] font-[weight:var(--mimi-group-font-weight,500)] aria-selected:text-[color:var(--mimi-tabs-active-fg,var(--mimi-selected-fg,var(--mimi-foreground)))] text-[length:var(--mimi-tabs-text-p,0.84375rem)] [&_svg]:size-[15px] [&_svg]:shrink-0',
       },
       // En vertical, el texto al inicio, como una navegación lateral.
-      // En horizontal, 4 px a cada lado: dos nombres nunca se tocan.
-      orientation: { horizontal: 'px-1', vertical: 'justify-start px-3 text-start' },
+      // En horizontal, si los nombres no caben, 4 px a cada lado (`measure`): no se tocan.
+      orientation: {
+        horizontal: 'px-[var(--mimi-tabs-air,0px)]',
+        vertical: 'justify-start px-3 text-start',
+      },
     },
     defaultVariants: { variant: 'underline', orientation: 'horizontal' },
   },
@@ -352,7 +355,7 @@ const COUNT_CLASSES =
             data-slot="indicator"
             [class]="indicatorClasses()"
             [style.width.px]="box()?.width"
-            [style.translate]="box() ? box()!.x + 'px' : null"
+            [style.translate]="box() ? 'calc(' + box()!.x + 'px * var(--mimi-tabs-side, 1))' : null"
             [style.bottom.px]="box() && fit()!.scrolls && variant() === 'underline' ? 0 : null"
             [hidden]="paintedIndex() < 0"
           ></span>
@@ -491,7 +494,15 @@ export class MimiTabs implements MimiTabGroup {
     orientation: this.orientation(),
   }));
   protected readonly containerClasses = computed(() =>
-    cn(containerVariants(this.variants()), this.userClass()),
+    cn(
+      containerVariants(this.variants()),
+      // Una fila que se desplaza corta el área táctil de `mimi-touch`: con el dedo, crece hasta 44 px.
+      this.fit()?.scrolls &&
+        (this.variant() === 'pill'
+          ? 'pointer-coarse:[--mimi-tabs-tap:2.25rem]'
+          : 'pointer-coarse:[--mimi-tabs-tap:2.75rem]'),
+      this.userClass(),
+    ),
   );
   protected readonly indicatorClasses = computed(() => indicatorVariants(this.variants()));
   // Con cn(): la vertical cambia `justify-center` por `justify-start` (sin él, quedaban las dos y
@@ -617,6 +628,7 @@ export class MimiTabs implements MimiTabGroup {
     const tabs = Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'));
     if (!row || !tabs.length || !row.offsetWidth) return;
     row.style.gridTemplateColumns = '';
+    row.style.removeProperty('--mimi-tabs-air');
     const widths = tabs.map((tab) => tab.offsetWidth);
     if (Math.max(...widths) - Math.min(...widths) <= 1 && row.scrollWidth <= row.clientWidth) {
       this.fit.set(null);
@@ -624,10 +636,15 @@ export class MimiTabs implements MimiTabGroup {
     }
     // Lo que sobra se reparte: el mismo aire alrededor de cada nombre.
     row.style.gridTemplateColumns = `repeat(${tabs.length}, minmax(max-content, auto))`;
+    row.style.setProperty('--mimi-tabs-air', '4px');
+    // Desde el borde donde empieza la fila; el lado lo pone el CSS, así que vale si `dir` cambia.
     const rtl = getComputedStyle(row).direction === 'rtl';
     const start = (tab: HTMLElement) => tab.offsetLeft + (rtl ? tab.offsetWidth : 0);
     this.fit.set({
-      boxes: tabs.map((tab) => ({ x: start(tab) - start(tabs[0]), width: tab.offsetWidth })),
+      boxes: tabs.map((tab) => ({
+        x: Math.abs(start(tab) - start(tabs[0])),
+        width: tab.offsetWidth,
+      })),
       scrolls: row.scrollWidth > row.clientWidth,
     });
   }
