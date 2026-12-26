@@ -35,6 +35,8 @@ export interface MimiConfig {
   components?: Record<string, { version: string }>;
   /** Versión de cada Block copiado, como `components`. */
   blocks?: Record<string, BlockEntry>;
+  /** Versión de cada tema agregado con `ng g mimi-theme` (`nube`), como `components`. */
+  themes?: Record<string, { version: string }>;
 }
 
 /**

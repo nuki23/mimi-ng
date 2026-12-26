@@ -708,6 +708,7 @@ ng g @mimi-ng/cli:ui button         # forma larga: si Mimi no está en schematic
 ng g mimi button --dry-run          # actualizar: muestra el plan sin escribir
 ng g mimi button --overwrite        # reemplaza también lo que modificaste (tu versión, a .mimi/base/)
 ng g mimi data-table --partial      # aplica lo posible si la actualización no cabe entera
+ng g mimi-theme nube                # agrega un tema: mono, simple, nube, tinta o pop (0.12.0)
 
 # Más adelante
 ng g @mimi-ng/cli:theme --palette=violet --radius=lg   # (5.1)
@@ -801,6 +802,19 @@ El schematic `mimi` acepta varios nombres (opción `components` de tipo `array` 
 
 Idempotente: `ng g mimi button` dos veces no cambia nada ni vuelve a instalar.
 
+### Qué hace `mimi-theme` (0.12.0)
+
+`ng g mimi-theme <nombre>`: `mono`, `simple`, `nube`, `tinta` o `pop` (sin nombre, pregunta; `neutral` es Mono). Opciones: `--overwrite` y el `--dry-run` de Angular.
+
+- **Copia solo ese tema** (`theme/nube.ts`, un ítem `theme/<nombre>` del registro que depende de `theme`) junto a los demás archivos de tema, con su base en `.mimi/base/`, y lo anota en `mimi.json` → `themes`. Revisa también el tema base y los otros temas agregados: los que no tocaste se actualizan.
+- **Mono y Simple vienen con el tema** (los copia `init`): no copia nada, lo dice y da la línea.
+- **No edita ni instala nada más.** Al final dice las líneas de `app.config.ts` (busca el archivo subiendo desde la carpeta de componentes; si ya hay un `provideMimiTheme(…)`, pide cambiarlo; si ya es ese tema, lo dice) y cómo agregar sus letras.
+- **Todo o nada**, con las reglas de `mimi`: lo que modificaste no se toca sin `--overwrite`; si el tema base quedó modificado sobre una versión anterior, el nuevo no se agrega; si actualizar el tema base dejara atrás un componente que modificaste, no cambia nada y muestra el plan (sin la salida `--partial`, que este comando no tiene).
+- Avisa si hay componentes de una versión anterior, con el comando para actualizarlos: pueden no leer aún todas las variables del tema.
+- **`ng g mimi` los actualiza después**, como al tema base. Un tema agregado que modificaste se queda en su versión, con un aviso, y no detiene lo demás: solo da valores a las variables, así que no rompe la compilación. Uno que borraste no vuelve.
+
+Código: `packages/cli/src/theme/`. Pruebas: `theme.spec.ts`.
+
 **Limitación conocida:** una sola configuración de Mimi por workspace (`mimi.json` y `.mimi/` en la raíz). Varias aplicaciones con carpetas de componentes distintas no están soportadas por ahora: `init --project` configura la aplicación elegida y `mimi` usa la carpeta de `mimi.json`.
 
 ### `mimi.json`
@@ -822,9 +836,14 @@ Idempotente: `ng g mimi button` dos veces no cambia nada ni vuelve a instalar.
   "blocks": {
     "pricing-01": { "version": "0.4.0" },
     "login-01": { "version": "0.5.0", "path": "src/app/pages/login", "name": "login" }
+  },
+  "themes": {
+    "nube": { "version": "0.12.0" }
   }
 }
 ```
+
+`themes` aparece con el primer `ng g mimi-theme` (0.12.0).
 
 (La B.11 sale en la 0.5.0, la versión del ejemplo; `pricing-01` es una sección y conserva la versión con la que se instaló.)
 
@@ -1551,7 +1570,7 @@ Diseño aprobado por el usuario el 26/12/2026: `docs/diseno/estilo-mimi/DISENO.m
 | Tinta | `theme/tinta.ts`   | `MIMI_THEME_TINTA`                                         |
 | Pop   | `theme/pop.ts`     | `MIMI_THEME_POP`                                           |
 
-Los temas de la 0.12.0 (Nube, Tinta y Pop) **no están en `theme/index.ts`** ni los copia `ng add`: se agregan uno por uno y se importan de su archivo (`@/components/ui/theme/tinta`). Sus letras las pone la app; sin ellas, se ven las del sistema.
+Los temas de la 0.12.0 (Nube, Tinta y Pop) **no están en `theme/index.ts`** ni los copia `ng add`: se agregan uno por uno con `ng g mimi-theme <nombre>` (sección 5) y se importan de su archivo (`@/components/ui/theme/tinta`). Sus letras las pone la app; sin ellas, se ven las del sistema.
 
 **Mono** es Mimi en blanco y negro: las mismas formas, luz y movimiento; el rojo, el verde, el ámbar y el azul, solo para estados. En oscuro el botón principal es blanco y su luz, negra al 34 %.
 

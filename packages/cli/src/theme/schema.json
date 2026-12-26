@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "MimiTheme",
+  "title": "Mimi theme",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "El tema que se agrega: mono, simple, nube, tinta o pop.",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": {
+        "message": "¿Qué tema quieres agregar?",
+        "type": "list",
+        "items": [
+          {
+            "value": "mono",
+            "label": "mono (Mimi sin color)"
+          },
+          {
+            "value": "simple",
+            "label": "simple (plano, sin efectos)"
+          },
+          {
+            "value": "nube",
+            "label": "nube (azul, sombras de color)"
+          },
+          {
+            "value": "tinta",
+            "label": "tinta (papel y líneas)"
+          },
+          {
+            "value": "pop",
+            "label": "pop (borde negro y sombra dura)"
+          }
+        ]
+      }
+    },
+    "overwrite": {
+      "type": "boolean",
+      "default": false,
+      "description": "Reemplaza el tema aunque lo hayas modificado. Tu versión queda en .mimi/base/ (<archivo>.modificado), para comparar."
+    }
+  }
+}
