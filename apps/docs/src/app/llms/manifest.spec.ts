@@ -100,6 +100,22 @@ describe('el manifiesto, mimi.json (IA.1)', () => {
     });
   }
 
+  it('los seis temas, cada uno con el comando que lo agrega de verdad (0.12.0)', () => {
+    expect(es.themes.map((t) => t.id)).toEqual(['mimi', 'mono', 'simple', 'nube', 'tinta', 'pop']);
+    for (const manifest of [es, en]) {
+      for (const theme of manifest.themes) {
+        expect(theme.purpose, theme.id).toBeTruthy();
+        if (theme.id === 'mimi') expect(theme.install).toBe('ng add @mimi-ng/cli');
+        else expect(theme.install).toBe(`ng g mimi-theme ${theme.id}`);
+      }
+    }
+    expect(en.themes[0].purpose).not.toBe(es.themes[0].purpose);
+    expect(en.themes[0].url).toBe('https://ng.mimiworks.dev/en/docs/theme');
+    // Los que no llegan con `ng add` tienen su ítem en el registro.
+    const own = Object.keys(registry.items).filter((id) => id.startsWith('theme/'));
+    expect(own.sort()).toEqual(['theme/nube', 'theme/pop', 'theme/tinta']);
+  });
+
   it('cada dato sale de la configuración: Select, en los dos idiomas', () => {
     const page = pieces(CONTENT_ES).find((e) => e.path === '/docs/components/select')!;
     if (page.kind !== 'component') throw new Error('Select no es un componente');

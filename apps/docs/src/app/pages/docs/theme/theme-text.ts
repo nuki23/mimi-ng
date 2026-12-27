@@ -1,8 +1,11 @@
 import { inject } from '@angular/core';
 import { SITE_LOCALE } from '../../../i18n/locale';
 
-/** Los textos del editor del tema (`theme-live.ts`, `theme-editor.ts`) en los dos idiomas (1.0-22). */
-const THEME_TEXT = {
+/**
+ * Los textos del editor del tema (`theme-live.ts`, `theme-editor.ts`) y de la galería en los dos
+ * idiomas (1.0-22). Lo que dice de cada tema va también al manifiesto (`llms/manifest.ts`).
+ */
+export const THEME_TEXT = {
   es: {
     themes: {
       mimi: 'Luz que sigue al mouse y píldoras',

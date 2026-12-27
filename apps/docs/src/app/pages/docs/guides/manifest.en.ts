@@ -68,6 +68,9 @@ export const MANIFEST_EN: Translation<GuidePage> = {
             ],
           },
         },
+        {
+          text: 'Apart from them, `themes` lists the six [themes](/docs/theme): what each one is like (`purpose`) and the command that adds it (`install`).',
+        },
       ],
     },
     {
