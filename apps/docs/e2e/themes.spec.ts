@@ -9,10 +9,24 @@ import { expect, openDoc, test } from './fixtures';
  */
 const THEMES = ['mono', 'simple', 'nube', 'tinta', 'pop'] as const;
 
+/** WebKit devuelve `91.599998` donde los demás, `91.6`. */
+const tidy = (color: string) =>
+  color.replace(/\d+\.\d{4,}/g, (value) => String(Number(Number(value).toFixed(3))));
+
 /** Abre una página con un tema puesto, como si se hubiera elegido en el menú. */
 async function openWith(page: Page, theme: string, path: string, scheme: 'light' | 'dark') {
-  await page.addInitScript((id) => localStorage.setItem('mimi-docs-preset', id), theme);
+  // El modo, también a mano: en WebKit el de la prueba base se lee antes de `emulateMedia`.
+  await page.addInitScript(
+    ([id, mode]) => {
+      localStorage.setItem('mimi-docs-preset', id);
+      localStorage.setItem('mimi-docs-theme', mode);
+    },
+    [theme, scheme],
+  );
   await openDoc(page, path, scheme);
+  await expect(page.locator('html')).toHaveClass(
+    scheme === 'dark' ? /\bdark\b/ : /^(?!.*\bdark\b)/,
+  );
   await expect(page.locator(`style#mimi-docs-preset[data-theme="${theme}"]`)).toBeAttached();
 }
 
@@ -64,7 +78,11 @@ test.describe('Tinta, sin pedir movimiento reducido', () => {
       const { backgroundColor, backgroundImage, color } = getComputedStyle(el);
       return { backgroundColor, backgroundImage, color };
     });
-    expect(paint).toEqual({
+    expect({
+      ...paint,
+      backgroundColor: tidy(paint.backgroundColor),
+      color: tidy(paint.color),
+    }).toEqual({
       backgroundColor: 'oklch(0.218 0.006 91.6)',
       backgroundImage: 'none',
       color: 'oklch(0.985 0.008 91.5)',
@@ -97,6 +115,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   test(`Nube: el botón sube 3 px y el campo solo tiene línea abajo (${reducedMotion})`, async ({
     page,
+    isMobile,
   }) => {
     await page.emulateMedia({ reducedMotion });
     await openWith(page, 'nube', '/docs/components/button', 'light');
@@ -105,8 +124,11 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       .first();
     await button.hover();
     const lifted = () => button.evaluate((el) => getComputedStyle(el).translate);
-    if (reducedMotion === 'reduce') await expect.poll(lifted).toBe('none');
+    // Con el dedo no hay puntero encima: tampoco sube.
+    if (reducedMotion === 'reduce' || isMobile) await expect.poll(lifted).toBe('none');
     else await expect.poll(lifted).toBe('0px -3px');
+    // El puntero se queda donde estaba al cambiar de página, y podría caer sobre el campo.
+    await page.mouse.move(0, 0);
 
     await openWith(page, 'nube', '/docs/components/input', 'light');
     const sides = await page
@@ -117,7 +139,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
         return [s.borderTopColor, s.borderRightColor, s.borderBottomColor, s.borderLeftColor];
       });
     const clear = 'rgba(0, 0, 0, 0)';
-    expect(sides).toEqual([clear, clear, 'oklch(0.611 0.037 255.3)', clear]);
+    expect(sides.map(tidy)).toEqual([clear, clear, 'oklch(0.611 0.037 255.3)', clear]);
   });
 }
 
@@ -133,7 +155,9 @@ test('Pop: con el foco, la sombra es de la caja y no del input de dentro', async
 
 test('Tinta: todos los encabezados de la tabla en mayúsculas, también los que ordenan', async ({
   page,
+  isMobile,
 }) => {
+  test.skip(isMobile, 'en el teléfono la tabla son tarjetas, sin encabezados');
   await openWith(page, 'tinta', '/docs/components/data-table', 'light');
   const buttons = page.locator('article th button[data-slot="sort"]');
   await expect(buttons.first()).toBeAttached();

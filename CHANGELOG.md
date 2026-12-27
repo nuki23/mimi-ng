@@ -76,7 +76,7 @@ El comando copia el tema (un archivo, tuyo) y te dice la línea para `app.config
 
 - **Tema:** una tarjeta por tema, con una muestra de componentes reales, «Usar», «Descargar .css» y su comando. El menú del sitio tiene los seis, cada uno con sus letras.
 - **El manifiesto para IA** (`mimi.json`) lista los temas, en `themes`.
-- **Con la letra del navegador al doble, a 360 px,** ya no se cortan «Copiar como Markdown», el código en línea ni las demos de Input, Toolbar, Command e Image Preview. La demo de teléfono de Data Table ya no se sale de su tarjeta.
+- **Con la letra del navegador al doble, a 360 px,** ya no se cortan «Copiar como Markdown», el código en línea ni las demos de Input, Toolbar, Command e Image Preview. La demo de teléfono de Data Table ya no se sale de su tarjeta, y las de Image Preview se ven en Firefox (medían 0 px).
 
 ## 0.11.1 (26/12/2026): los ocho componentes que faltaban, en el estilo «Mimi»
 

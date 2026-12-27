@@ -14,6 +14,7 @@ import { type MimiImage, MimiImagePreview } from '@/components/ui/image-preview'
       </button>
     </div>
   `,
+  host: { class: 'flex w-full justify-center' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImagePreviewOpenExample {
