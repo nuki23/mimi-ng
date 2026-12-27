@@ -14,7 +14,7 @@ import { SITE_PRESETS, type SitePreset } from '../../../../core/site-preset.serv
 import { requestThemeFonts } from '../../../../core/theme-fonts';
 import { ThemeService } from '../../../../core/theme.service';
 import { baseThemeCss, injectScopedStyle, injectThemeBase, scopeThemeCss } from '../theme-scope';
-import { type ContrastCheck, PROBE_ATTRIBUTE, contrastMeter } from './contrast';
+import { type Measured, PROBE_ATTRIBUTE, contrastMeter } from './contrast';
 import { type ThemeMode, themeVars } from './css-text';
 import { toHex, toRgb } from './editor-color';
 import { EDITOR_FONTS, changeCount, fontName } from './editor-controls';
@@ -32,6 +32,7 @@ import { surprise } from './surprise';
 /** Las partes pintadas con el tema del editor: el lienzo y los paneles que se abren desde él. */
 export const CANVAS_ATTRIBUTE = 'data-theme-canvas';
 const CANVAS = `[${CANVAS_ATTRIBUTE}]`;
+export type EditorLevel = 'easy' | 'advanced';
 
 /**
  * El estado del editor. Lo provee la página: el tema, el modo y el tamaño son del lienzo; el sitio
@@ -46,6 +47,8 @@ export class EditorState implements MimiSizeContext {
   readonly mode = signal<ThemeMode>(inject(ThemeService).isDark() ? 'dark' : 'light');
   readonly size = signal<MimiSize>('md');
   readonly page = signal(0);
+  /** Cuánto detalle muestra el panel. No cambia el tema. */
+  readonly level = signal<EditorLevel>('easy');
 
   /** Los seis temas; `null` mientras llegan (son archivos aparte). */
   readonly themes = signal<ReadonlyMap<SitePreset, LoadedTheme> | null>(null);
@@ -63,8 +66,9 @@ export class EditorState implements MimiSizeContext {
   });
 
   private readonly meter = contrastMeter(this.document, CANVAS_ATTRIBUTE);
+  private readonly measured = signal<Measured | null>(null);
   /** El contraste de los dos modos, como lo pinta el navegador; `null` si no se puede medir. */
-  readonly contrast = signal<readonly ContrastCheck[] | null>(null);
+  readonly contrast = computed(() => this.measured()?.checks ?? null);
 
   constructor() {
     injectThemeBase(CANVAS, 'own');
@@ -82,7 +86,7 @@ export class EditorState implements MimiSizeContext {
     // Después de pintar: el tema de partida ya está en su hoja.
     afterRenderEffect({
       read: () => {
-        if (this.base()) this.contrast.set(this.meter.measure(this.css()));
+        if (this.base()) this.measured.set(this.meter.measure(this.css()));
       },
     });
     this.destroyRef.onDestroy(() => this.meter.destroy());
@@ -126,11 +130,10 @@ export class EditorState implements MimiSizeContext {
     const [base, themes] = [this.base(), this.themes()];
     if (!base || !themes) return;
     this.replace(
-      surprise(base, themes, (theme) =>
-        this.meter.measure(
-          changesCss(base.preset, composePreset(base.preset, presetChanges(theme.edits, base))),
-        ),
-      ),
+      surprise(base, themes, (theme) => {
+        const whole = composePreset(base.preset, presetChanges(theme.edits, base));
+        return this.meter.measure(changesCss(base.preset, whole))?.checks ?? null;
+      }),
     );
   }
 
@@ -149,6 +152,13 @@ export class EditorState implements MimiSizeContext {
     }
     const color = value ? toRgb(value) : null;
     return color && toHex(color);
+  }
+
+  /** Un color de Avanzado: el cambiado o, si no, como se ve en el tema. */
+  color(name: string): string | null {
+    const mode = this.mode();
+    const own = toRgb(this.theme().edits[mode][name] ?? '');
+    return own ? toHex(own) : (this.measured()?.painted[mode][name] ?? this.hex(name));
   }
 
   /** Pone los atributos del lienzo en un elemento que se pinta fuera de él. */

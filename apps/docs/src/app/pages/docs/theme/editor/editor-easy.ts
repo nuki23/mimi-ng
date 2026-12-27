@@ -157,6 +157,7 @@ interface QuickGroup {
       </svg>
       {{ t.surprise }}
     </button>
+    <p class="text-xs text-muted-foreground">{{ t.toAdvanced }}</p>
   `,
   host: { class: 'flex flex-col gap-4' },
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -12,10 +12,11 @@ import type { MimiSize } from '@/components/ui/utils/size';
 import { SITE_PRESETS, type SitePreset } from '../../../../core/site-preset.service';
 import { injectThemeText } from '../theme-text';
 import type { ThemeMode } from './css-text';
+import { EditorAdvanced } from './editor-advanced';
 import { EditorContrast } from './editor-contrast';
 import { EditorEasy } from './editor-easy';
 import { newTheme } from './editor-model';
-import { EditorState } from './editor-state';
+import { type EditorLevel, EditorState } from './editor-state';
 import { injectEditorText, localText } from './editor-text';
 
 /** Los ajustes del tema: es del sitio, con el tema, el modo y el tamaño del sitio. */
@@ -23,6 +24,7 @@ import { injectEditorText, localText } from './editor-text';
   selector: 'app-editor-panel',
   imports: [
     RouterLink,
+    EditorAdvanced,
     EditorContrast,
     EditorEasy,
     MimiScrollArea,
@@ -76,6 +78,23 @@ import { injectEditorText, localText } from './editor-text';
       </div>
 
       <div class="flex flex-col gap-1.5">
+        <span id="editor-level" [class]="label">{{ t.level }}</span>
+        <mimi-toggle-group
+          aria-labelledby="editor-level"
+          aria-describedby="editor-level-hint"
+          class="w-full"
+          [value]="state.level()"
+          (valueChange)="state.level.set($any($event))"
+        >
+          @for (level of levels; track level) {
+            <button [mimiToggleGroupItem]="level" class="flex-1">{{ t.levels[level] }}</button>
+          }
+        </mimi-toggle-group>
+        <p id="editor-level-hint" class="text-xs text-muted-foreground">
+          {{ t.levelHints[state.level()] }}
+        </p>
+      </div>
+      <div class="flex flex-col gap-1.5">
         <span id="editor-mode" [class]="label">{{ t.mode }}</span>
         <mimi-toggle-group
           aria-labelledby="editor-mode"
@@ -101,7 +120,17 @@ import { injectEditorText, localText } from './editor-text';
           }
         </mimi-toggle-group>
       </div>
-      <app-editor-easy class="border-t pt-4" />
+      @if (state.level() === 'easy') {
+        <app-editor-easy class="border-t pt-4" />
+      } @else {
+        @defer (on immediate) {
+          <app-editor-advanced class="-mx-2" />
+        } @placeholder {
+          <p class="text-[0.8125rem] text-muted-foreground">{{ t.loadingLevel }}</p>
+        } @error {
+          <p role="alert" class="text-[0.8125rem]">{{ t.levelError }}</p>
+        }
+      }
       <app-editor-contrast class="border-t pt-4" />
     </div>
   `,
@@ -114,6 +143,7 @@ export class EditorPanel {
   protected readonly t = injectEditorText();
   protected readonly tx = injectThemeText();
   protected readonly themes = SITE_PRESETS;
+  protected readonly levels: readonly EditorLevel[] = ['easy', 'advanced'];
   protected readonly modes: readonly ThemeMode[] = ['light', 'dark'];
   protected readonly sizes: readonly MimiSize[] = ['sm', 'md', 'lg'];
   protected readonly label = 'text-[0.8125rem] font-medium';

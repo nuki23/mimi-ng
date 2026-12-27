@@ -56,3 +56,19 @@ Rama `auto/editor-temas-2026-12-26`, desde `main` en `949e8d49` (la 0.12.0). Mod
 **«Sorpréndeme»** prueba hasta doce temas y se queda con el primero que cumple; si ninguno cumple, vuelve al tema de partida. Cada ajuste se ve en unos 0,1 s, y «Sorpréndeme», en 0,2 s (compilación de desarrollo).
 
 **Los campos de «O escribe el valor que quieras»** llevan solo lo escrito a mano: lo que sale de una opción (por ejemplo, Espacio: Compacto) se ve en gris.
+
+## T4. Nivel Avanzado
+
+**Plan breve:** los grupos del diseño en un Accordion, sobre las mismas funciones de la T3. Se descarga al pasar a Avanzado. El tema vive en la página y no en el panel: cambiar de nivel no toca nada.
+
+| Criterio                                                   | Estado | Evidencia                                                                                                             |
+| ---------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------- |
+| Colores, acento y estados con Color Picker y su contraste  | Hecho  | `theme-editor.spec.ts`: un color por debajo del mínimo dice «✗ 1,6:1, necesita 4,5:1» y cambia solo el modo que se ve |
+| Esquinas por componente                                    | Hecho  | `theme-editor.spec.ts`: los botones rectos no cambian los campos                                                      |
+| Los cuatro efectos; «Luz» en No apaga también la de reposo | Hecho  | `theme-editor.spec.ts`: cada interruptor, con la variable que cambia                                                  |
+| Medidas exactas, cada una con su botón para volver al tema | Hecho  | `theme-editor.spec.ts`: esquinas y alto en el lienzo, y volver                                                        |
+| De Fácil a Avanzado y de vuelta, sin perder nada           | Hecho  | `theme-editor.spec.ts`: el CSS del lienzo es el mismo antes y después                                                 |
+| Ninguna variable que no lea un componente                  | Hecho  | `editor-model.spec.ts` busca cada una en el código de ui-core                                                         |
+| AA y teclado                                               | Hecho  | axe con todos los grupos abiertos, en claro y oscuro                                                                  |
+
+**Relleno y espacio de las tarjetas, y alto de las filas:** solo se cambian con el tamaño en `md`. En `sm` y `lg`, ui-core trae la suya fija; el panel lo dice.

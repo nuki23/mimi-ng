@@ -236,6 +236,116 @@ test('Efectos: «Pocos» deja solo el hundido, y «Ninguno» no deja nada', asyn
   await expect.poll(() => read('--mimi-glow-rest')).toBe('1');
 });
 
+const advanced = (page: Page) => page.locator('app-editor-advanced');
+
+/** Pasa a Avanzado y abre un grupo (el primero viene abierto). */
+async function openGroup(page: Page, name: string) {
+  await choose(page, 'Nivel', 'Avanzado');
+  const trigger = advanced(page).getByRole('button', { name });
+  if ((await trigger.getAttribute('aria-expanded')) === 'false') await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+}
+
+test('Avanzado: un color se elige en el Color Picker, dice su contraste y vuelve al del tema', async ({
+  page,
+}) => {
+  await openEditor(page);
+  await openGroup(page, 'Colores');
+  const text = page.locator('#color-foreground');
+  await expect(page.locator('#ratio-foreground')).toContainText('✓');
+  await text.click();
+  const value = page.getByRole('textbox', { name: 'Valor del color' });
+  await value.fill('#c8c8d0');
+  await value.press('Enter');
+  await expect(canvas(page)).toHaveCSS('color', 'rgb(200, 200, 208)');
+  await expect(page.locator('#ratio-foreground')).toHaveText(/^✗ 1,\d:1, necesita 4,5:1$/);
+  await expect(page.locator('app-editor-contrast')).toContainText('Texto (claro): 1,');
+  await page.keyboard.press('Escape');
+  await expect(text).toContainText('#c8c8d0');
+
+  // Solo cambió el claro.
+  await choose(page, 'Modo', 'Oscuro');
+  await expect(page.locator('#ratio-foreground')).toContainText('✓');
+  await choose(page, 'Modo', 'Claro');
+  await advanced(page)
+    .getByRole('button', { name: 'Texto: volver al valor del tema', exact: true })
+    .click();
+  await expect(page.locator('#ratio-foreground')).toContainText('✓');
+  await expect(canvas(page)).not.toHaveCSS('color', 'rgb(200, 200, 208)');
+});
+
+test('Avanzado: esquinas, efectos y medidas, cada una con lo suyo, y Fácil no pierde nada', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openEditor(page);
+  const button = page.locator('app-components-1 button[mimiBtn]').first();
+  const field = page.locator('app-components-2 input[mimiInput]').first();
+  const read = (name: string) =>
+    canvas(page).evaluate((el, n) => getComputedStyle(el).getPropertyValue(n).trim(), name);
+  await easy(page).getByRole('radio', { name: 'Verde' }).check();
+
+  await openGroup(page, 'Esquinas por componente');
+  await choose(page, 'Botones', 'Recto');
+  await expect(button).toHaveCSS('border-top-left-radius', '0px');
+  await expect(field).not.toHaveCSS('border-top-left-radius', '0px');
+
+  await openGroup(page, 'Efectos');
+  const effect = (name: string) => advanced(page).getByRole('switch', { name });
+  await effect('Luz que sigue al mouse').click();
+  await expect.poll(() => read('--mimi-glow-strength')).toBe('0');
+  expect(await read('--mimi-glow-rest')).toBe('0');
+  expect(parseFloat(await read('--mimi-highlight-motion'))).toBeGreaterThan(0);
+  await effect('Píldora que se desliza en las listas').click();
+  await expect.poll(async () => parseFloat(await read('--mimi-highlight-motion'))).toBe(0);
+  await effect('Se hunde al presionar').click();
+  await expect.poll(() => read('--mimi-press-scale')).toBe('1');
+  await effect('Movimiento').click();
+  await expect.poll(() => read('--mimi-motion-scale')).toBe('0');
+
+  await openGroup(page, 'Medidas exactas');
+  const measure = (name: string) => advanced(page).getByRole('textbox', { name });
+  await measure('Esquinas de los campos').fill('3');
+  await expect(field).toHaveCSS('border-top-left-radius', '3px');
+  await measure('Alto de botones y campos (md)').fill('52');
+  await expect.poll(async () => (await field.boundingBox())!.height).toBe(52);
+  await advanced(page)
+    .getByRole('button', { name: 'Alto de botones y campos (md): volver al valor del tema' })
+    .click();
+  await expect(measure('Alto de botones y campos (md)')).toHaveValue('');
+  await expect.poll(async () => (await field.boundingBox())!.height).toBe(44);
+
+  const before = await page.evaluate(() =>
+    [...document.querySelectorAll('style[data-mimi-scoped]')].map((s) => s.textContent),
+  );
+  await choose(page, 'Nivel', 'Fácil');
+  await expect(easy(page).getByRole('radio', { name: 'Verde' })).toBeChecked();
+  await choose(page, 'Nivel', 'Avanzado');
+  await openGroup(page, 'Medidas exactas');
+  await expect(measure('Esquinas de los campos')).toHaveValue('3');
+  expect(
+    await page.evaluate(() =>
+      [...document.querySelectorAll('style[data-mimi-scoped]')].map((s) => s.textContent),
+    ),
+  ).toEqual(before);
+});
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`axe sin violaciones: Avanzado con todo abierto, ${scheme}`, async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== 'chromium', 'axe corre en chromium y android');
+    test.slow();
+    await openEditor(page, scheme);
+    await choose(page, 'Nivel', 'Avanzado');
+    const triggers = advanced(page).locator('[data-slot="accordion-trigger"][aria-expanded=false]');
+    while ((await triggers.count()) > 0) await triggers.first().click();
+    const violations = await runAxe(page);
+    expect(violations, describeViolations(violations)).toEqual([]);
+  });
+}
+
 test('«Sorpréndeme» siempre da un tema que se lee, en los dos modos', async ({
   page,
   browserName,
