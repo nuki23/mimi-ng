@@ -80,6 +80,10 @@ export const MANIFEST_ES: GuidePage = {
             ],
           },
         },
+        {
+          kind: 'text',
+          text: 'Aparte, `themes` lista los seis [temas](/docs/theme): cómo es cada uno (`purpose`) y el comando que lo agrega (`install`).',
+        },
       ],
     },
     {

@@ -74,6 +74,7 @@ const EFFECT_NAMES: Record<string, string> = {
 /** Lo que vale cada llave con `true` y con `false`. */
 const EFFECT_SWITCH: Record<string, readonly [on: string, off: string]> = {
   glow: ['1', '0'],
+  glowRest: ['1', '0'],
   highlightSlide: ['0.4s', '0s'],
   press: ['0.975', '1'],
   motion: ['1', '0'],
@@ -219,12 +220,12 @@ export function mimiThemeToCss(preset: MimiThemePreset): string {
   const hasMotion = declarations.any.some((d) =>
     /--mimi-(press-scale|press-scale-sm|lift|transition|button-press-scale):/.test(d),
   );
-  // Lo mismo con cada efecto que ponga el preset (la luz, el deslizamiento, la escala del tiempo).
+  // Lo mismo con cada efecto que ponga el preset (el deslizamiento, la escala del tiempo). La luz no
+  // hace falta: `MimiLight` no sigue al puntero, y la de un botón sólido se ve quieta.
   const has = (name: string) => declarations.any.some((d) => d.startsWith(`  --mimi-${name}:`));
   const reduced = [
     ...(hasMotion ? ['press-scale: 1', 'press-scale-sm: 1', 'lift: 0'] : []),
     ...(has('button-press-scale') ? ['button-press-scale: 1'] : []),
-    ...(has('glow-strength') ? ['glow-strength: 0'] : []),
     ...(has('highlight-motion') ? ['highlight-motion: 0s'] : []),
     ...(has('motion-scale') ? ['motion-scale: 0'] : []),
   ];

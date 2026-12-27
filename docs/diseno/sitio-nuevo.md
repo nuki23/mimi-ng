@@ -9,7 +9,7 @@
 - Cada `X.dc.html` es una vista del lienzo. Por dentro tiene tres partes: HTML con estilos en línea, una plantilla con `{{valor}}`, `<sc-for>` y `<sc-if>`, y una clase `Component` con `renderVals()` que calcula los valores y los datos.
 - **No se abren en el navegador:** necesitan el visor del lienzo. Léelos como referencia de estructura, textos, medidas y colores.
 - `XMovil.dc.html` son las mismas vistas a 390 px. Usan `this.props.mobile`, y los cambios de móvil están en `renderVals()`, en los valores con `m ?` o `this.props.mobile ?`.
-- `paletas-de-los-temas.txt`: los 5 temas, en claro y en oscuro, en hex. En el repo van en oklch.
+- `paletas-de-los-temas.txt`: la lista de temas anterior, reemplazada el 26/12/2026 (ver «Temas»).
 - **Lo que manda es el repo.** Las réplicas de componentes del lienzo imitan a Mimi; en el sitio se usan los componentes reales de Mimi, no estas réplicas.
 
 | Vista                                    | Archivo                                                                    | Tarea                        |
@@ -30,7 +30,7 @@
 1. **Modo oscuro por defecto.** El usuario puede pasar a claro. Es una decisión solo del sitio: los componentes siguen en claro por defecto.
 2. **Tamaño `sm` por defecto en el sitio,** con un selector `sm · md · lg` que cambia todo el sitio (ver «Tamaño»). Los componentes siguen en `md` por defecto.
 3. **Minimalista.** Las referencias son PrimeNG (la landing) y HeroUI (la documentación).
-   - **Tarjetas:** en el tema Mimi, las tarjetas del sitio son planas (borde fino `--border`, sin sombra). Caramelo y 8 bits conservan sus sombras.
+   - **Tarjetas:** en el tema Mimi, las tarjetas del sitio son planas (borde fino `--border`, sin sombra). Los temas con sombras propias (Nube y Pop) las conservan.
    - **Títulos de página:** 32 px y peso 600; en el móvil, 28 px.
    - **Títulos de sección:** 18 a 20 px en la documentación y 36 px en la landing (26 px en el móvil).
    - **Texto de apoyo:** 15 px, en `--muted-fg`.
@@ -43,7 +43,7 @@
   - **Izquierda:** el logo (24 px), la versión en una píldora y el menú **Docs · Componentes · Blocks** (13 px, en gris; la sección actual en `--fg`, peso 600). «Guías» no va.
   - **Derecha:** el buscador (campo `sm` de 220 px con «Ctrl K»), el idioma (`ES ▾`), el tema (`● Tema: Mimi ▾`), modo oscuro y GitHub. Los tres últimos son botones `sm` sin borde.
 - **Móvil:** el logo y cuatro botones de 44 px sin borde: buscar, tema, modo y menú. El menú es una hoja con la navegación y el idioma.
-- **Menú «Tema»:** los 5 temas (Mimi, Caramelo, 8 bits, Nube, Sobrio), luego «Tamaño de los componentes» con `sm · md · lg` en un control segmentado, luego «Crea el tuyo · Próximamente» (desactivado) y «Descargar tema (.css)».
+- **Menú «Tema»:** los seis temas (Mimi, Mono, Simple, Nube, Tinta, Pop), luego «Tamaño de los componentes» con `sm · md · lg` en un control segmentado, luego «Crea el tuyo · Próximamente» (desactivado) y «Descargar tema (.css)».
 - **Idioma:** Español marcado; English con «Pronto», desactivado hasta la traducción (1.0-22).
 
 ## Tamaño (`sm · md · lg`)
@@ -99,7 +99,7 @@ En este orden:
 3. **Así de simple:** el texto, el comando y, al lado, el código con números de línea.
 4. **Aprende** (14/12/2026): «Pruébala hoy, úsala mañana», dos tarjetas (Prueba Mimi, en el navegador, 10 min; Tu primera app con Mimi, en tu computador, 30 a 45 min), cada una con 4 etiquetas y su botón, y «Ver los dos caminos».
 5. **Cómo funciona:** 3 pasos en lista y, al lado, la terminal. Los mensajes de la terminal son ilustrativos: pon los reales de la CLI.
-6. **Temas:** la tarjeta «Editar perfil» con etiquetas (`radius`, `primary`, `font`), botones de los 5 temas y, al lado, el CSS del tema activo.
+6. **Temas:** la tarjeta «Editar perfil» con etiquetas (`radius`, `primary`, `font`), los nombres de los seis temas y, al lado, el CSS del tema activo.
 7. **Accesibilidad:** 4 puntos y, al lado, un Select abierto con las teclas.
 8. **Buenas prácticas:** 4 tarjetas pequeñas de Haz/Evita y «Ver la guía».
 9. **Hecho para el Angular de hoy:** 4 tarjetas en 2×2.
@@ -149,15 +149,10 @@ En este orden:
 
 ## Temas (`Tema.dc.html`, 1.0-21)
 
-- **Galería** de 5 tarjetas. Cada una pinta un formulario pequeño con su tema (en claro u oscuro según el sitio) y tiene «Usar» (cambia el sitio) y «Descargar». Al final va «Crea el tuyo · Próximamente».
+- **Galería** de seis tarjetas. Cada una pinta una muestra pequeña con su tema (en claro u oscuro según el sitio) y tiene «Usar» (cambia el sitio), «Descargar .css» y su comando.
 - **Cómo usar un tema:** 3 pasos. La forma de instalarlo («pegar las variables después del tema de Mimi») es una **propuesta**: confírmala con el código.
 - **Variables principales** del tema elegido, en claro y oscuro, y la nota de claro y oscuro.
-- **Los 5 temas** (valores en `paletas-de-los-temas.txt`):
-  - **Mimi:** el actual, con el borde de D1.
-  - **Caramelo:** rosa, bordes de 1,5 px, sombras solo abajo, Fredoka.
-  - **8 bits:** paleta Sweetie-16, radio 0, bordes de 3 px, Pixelify Sans.
-  - **Nube:** estilo Vuesax. Azul `#195BFF`, radio 14 px, Poppins, campos rellenos sin borde y sombras de color.
-  - **Sobrio:** estilo Ant Design. Azul `#1668DC`, más oscuro que el `#1677ff` de Ant para cumplir 4,5:1; radio 6 px, controles compactos y fuente del sistema.
+- **Los seis temas** (decididos por el usuario el 26/12/2026): Mimi, Mono, Simple, Nube, Tinta y Pop. Sus valores y reglas, en [`estilo-mimi/DISENO.md`](estilo-mimi/DISENO.md), «Los seis temas y el brillo (0.12.0)».
 - **Efectos de Nube:**
   - **Campos:** una línea inferior que crece desde el centro al enfocar, el campo sube 3 px y toma sombra.
   - **Botones:** suben con el mouse y el principal toma una sombra de color.

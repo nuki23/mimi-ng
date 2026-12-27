@@ -55,41 +55,48 @@ test.describe('un archivo que la primera vez llega como HTML', () => {
     expect(site.loads()).toBe(2);
   });
 
-  test('main y la hoja, ya guardados mal por un año: una recarga los corrige', async ({
-    browserName,
-    page,
-    site,
-  }) => {
-    test.skip(
-      browserName === 'webkit',
-      'El WebKit de Playwright no guarda el fetch de otra página.',
-    );
-    const files = [initialFile('main', 'js'), initialFile('styles', 'css')];
-    for (const file of files) site.break(file, 1);
-    // Una visita anterior: el navegador guarda las dos respuestas malas.
-    await page.goto(`${site.origin}/favicon.svg`);
-    const types = await page.evaluate(
-      (urls) =>
-        Promise.all(
-          urls.map((url) =>
-            fetch(`/${url}`).then(async (response) => {
-              await response.text();
-              return response.headers.get('content-type');
-            }),
+  // Con la página a medias, la hoja falla antes de que se lea el script `main`: así falló a veces en
+  // la CI (26/12/2026), con la recarga gastada y `main` todavía mal.
+  for (const [how, wait] of [
+    ['', 0],
+    [', con la página llegando en dos partes', 600],
+  ] as const)
+    test(`main y la hoja, ya guardados mal por un año: una recarga los corrige${how}`, async ({
+      browserName,
+      page,
+      site,
+    }) => {
+      test.skip(
+        browserName === 'webkit',
+        'El WebKit de Playwright no guarda el fetch de otra página.',
+      );
+      site.slowTail(wait);
+      const files = [initialFile('main', 'js'), initialFile('styles', 'css')];
+      for (const file of files) site.break(file, 1);
+      // Una visita anterior: el navegador guarda las dos respuestas malas.
+      await page.goto(`${site.origin}/favicon.svg`);
+      const types = await page.evaluate(
+        (urls) =>
+          Promise.all(
+            urls.map((url) =>
+              fetch(`/${url}`).then(async (response) => {
+                await response.text();
+                return response.headers.get('content-type');
+              }),
+            ),
           ),
-        ),
-      files,
-    );
-    expect(types.every((type) => type?.startsWith('text/html'))).toBe(true);
+        files,
+      );
+      expect(types.every((type) => type?.startsWith('text/html'))).toBe(true);
 
-    const before = site.loads();
-    await page.goto(`${site.origin}/`, { waitUntil: 'commit' });
-    await expect(page.locator('h1')).toBeVisible();
-    await expect.poll(() => hasStyles(page)).toBe(true);
-    await expect.poll(() => mark(page)).toBeNull();
-    await expect(notice(page)).toHaveCount(0);
-    expect(site.loads() - before).toBe(2);
-  });
+      const before = site.loads();
+      await page.goto(`${site.origin}/`, { waitUntil: 'commit' });
+      await expect(page.locator('h1')).toBeVisible();
+      await expect.poll(() => hasStyles(page)).toBe(true);
+      await expect.poll(() => mark(page)).toBeNull();
+      await expect(notice(page)).toHaveCount(0);
+      expect(site.loads() - before).toBe(2);
+    });
 
   test('components.css, que se pide después: una recarga', async ({ page, site }) => {
     site.break('components.css', 1);

@@ -75,10 +75,11 @@ const toolbarVariants = cva(
 );
 
 const ITEM_CLASSES = cn(
-  'relative mimi-touch inline-flex size-[var(--mimi-toolbar-item-s,var(--mimi-toolbar-item-size,40px))] shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-foreground',
+  'relative mimi-touch inline-flex size-[var(--mimi-toolbar-item-s,var(--mimi-toolbar-item-size,40px))] shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-full,9999px)] border-0 bg-transparent p-0 text-foreground',
   '[&_svg]:size-[var(--mimi-toolbar-icon,18px)] [&_svg]:shrink-0',
-  // Las transiciones del diseño; con movimiento reducido, solo los colores.
-  '[transition:background-color_.2s_ease,color_.2s_ease,box-shadow_.35s_cubic-bezier(.2,.8,.2,1),scale_.15s_cubic-bezier(.2,.8,.2,1)]',
+  // Las transiciones del diseño (`--mimi-toolbar-transition`, para temas); con movimiento reducido,
+  // solo los colores.
+  '[transition:var(--mimi-toolbar-transition,background-color_.2s_ease,color_.2s_ease,box-shadow_.35s_cubic-bezier(.2,.8,.2,1),scale_.15s_cubic-bezier(.2,.8,.2,1))]',
   'motion-reduce:[transition:background-color_.2s_ease,color_.2s_ease]',
   // En «Mimi» (0.11.1): gris con el puntero, y violeta suave con borde lo encendido. La herramienta
   // activa la pinta la píldora compartida (`mimiListPill`), que va de una a otra. En «Simple», hover:
@@ -100,6 +101,8 @@ const ITEM_CLASSES = cn(
   'not-aria-disabled:active:scale-(--mimi-press-scale-sm)',
   // Deshabilitado: enfocable con las flechas, pero no se activa.
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-(--mimi-disabled-opacity)',
+  // Con el foco se atenúa lo de dentro y no el botón, que se llevaría el anillo.
+  'aria-disabled:focus-visible:opacity-100 aria-disabled:focus-visible:[&>*]:opacity-(--mimi-disabled-opacity)',
   // Foco de teclado: por dentro del botón; en «Simple», por fuera del anillo del activo, sin pisar
   // al vecino (6px de separación).
   buttonFocusStyles,
@@ -108,8 +111,12 @@ const ITEM_CLASSES = cn(
   'data-[state=active]:focus-visible:outline-offset-[var(--mimi-toolbar-focus-on,4px)] data-[state=pressed]:focus-visible:outline-offset-[var(--mimi-toolbar-focus-on,4px)]',
 );
 
+/**
+ * El contador: 18 px, 3 fuera del botón. Con botones de menos de 32 px (`sm`), más pequeño y más
+ * afuera, para no tapar el ícono.
+ */
 const COUNT_CLASSES =
-  'pointer-events-none absolute -top-[3px] -end-[3px] inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-[5px] text-[0.65625rem] font-bold text-primary-foreground shadow-[shadow:var(--mimi-toolbar-count-shadow,0_0_0_2px_var(--mimi-background))]';
+  'pointer-events-none absolute -top-[max(3px,calc(11px_-_var(--mimi-toolbar-item-s,40px)*0.25))] -end-[max(3px,calc(11px_-_var(--mimi-toolbar-item-s,40px)*0.25))] inline-flex h-[min(18px,calc(var(--mimi-toolbar-item-s,40px)*0.375_+_6px))] min-w-[min(18px,calc(var(--mimi-toolbar-item-s,40px)*0.375_+_6px))] items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-primary px-[min(5px,calc(var(--mimi-toolbar-item-s,40px)*0.25_-_3px))] text-[length:min(0.65625rem,calc(var(--mimi-toolbar-item-s,2.5rem)*0.125_+_0.40625rem))] font-bold text-primary-foreground shadow-[shadow:var(--mimi-toolbar-count-shadow,0_0_0_2px_var(--mimi-background))]';
 
 /** La píldora de las herramientas (`kind="tool"`): solo va de la activa a la siguiente. Uso interno. */
 @Directive()

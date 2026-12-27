@@ -228,7 +228,7 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
               <!-- Las demos están en español (su código no separa los textos): en /en lo declaran. -->
               <div
                 data-slot="guide-example-preview"
-                class="flex justify-center bg-card px-6 py-9"
+                class="flex justify-center bg-card px-6 py-9 [:where(&>*,&>*>*)]:max-w-full"
                 [attr.lang]="demoLang"
               >
                 <ng-container [appGuideLive]="block.component" />

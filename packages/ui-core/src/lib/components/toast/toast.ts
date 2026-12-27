@@ -166,25 +166,28 @@ const OUTLINE =
  */
 const TONAL_SHADOW =
   'shadow-[shadow:var(--mimi-toast-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]';
+/** Un aviso con tono, para temas: el grosor de su borde y el color de su texto tenue. */
+const TONAL_BORDER =
+  '[--mimi-muted-here:var(--mimi-toast-tone-muted)] border-[length:var(--mimi-tone-border-width,var(--mimi-border-width,1px))]';
 const TONE_CLASSES = {
   success: {
     neutral: OUTLINE,
-    outline: `border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-toast-tone-border,var(--mimi-success-border))] bg-[color:var(--mimi-toast-tone-bg,var(--mimi-success-soft))] text-popover-foreground ${TONAL_SHADOW}`,
+    outline: `${TONAL_BORDER} border-[color:var(--mimi-toast-tone-border,var(--mimi-success-border))] bg-[color:var(--mimi-toast-tone-bg,var(--mimi-success-soft))] text-popover-foreground ${TONAL_SHADOW}`,
     solid: 'bg-success text-success-foreground shadow-success-hover',
   },
   warning: {
     neutral: OUTLINE,
-    outline: `border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-toast-tone-border,var(--mimi-warning-border))] bg-[color:var(--mimi-toast-tone-bg,var(--mimi-warning-soft))] text-popover-foreground ${TONAL_SHADOW}`,
+    outline: `${TONAL_BORDER} border-[color:var(--mimi-toast-tone-border,var(--mimi-warning-border))] bg-[color:var(--mimi-toast-tone-bg,var(--mimi-warning-soft))] text-popover-foreground ${TONAL_SHADOW}`,
     solid: 'bg-warning text-warning-foreground shadow-warning-hover',
   },
   info: {
     neutral: OUTLINE,
-    outline: `border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-toast-tone-border,var(--mimi-info-border))] bg-[color:var(--mimi-toast-tone-bg,var(--mimi-info-soft))] text-popover-foreground ${TONAL_SHADOW}`,
+    outline: `${TONAL_BORDER} border-[color:var(--mimi-toast-tone-border,var(--mimi-info-border))] bg-[color:var(--mimi-toast-tone-bg,var(--mimi-info-soft))] text-popover-foreground ${TONAL_SHADOW}`,
     solid: 'bg-info text-info-foreground shadow-info-hover',
   },
   danger: {
     neutral: OUTLINE,
-    outline: `border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-toast-tone-border,var(--mimi-destructive-border))] bg-[color:var(--mimi-toast-tone-bg,var(--mimi-destructive-soft))] text-popover-foreground ${TONAL_SHADOW}`,
+    outline: `${TONAL_BORDER} border-[color:var(--mimi-toast-tone-border,var(--mimi-destructive-border))] bg-[color:var(--mimi-toast-tone-bg,var(--mimi-destructive-soft))] text-popover-foreground ${TONAL_SHADOW}`,
     solid: 'bg-destructive text-destructive-foreground shadow-destructive-hover',
   },
 } as const satisfies Record<ToastTone, Record<MimiToastVariant, string>>;
@@ -390,14 +393,15 @@ class MimiToastIcon {
     }
     :host {
       transition:
-        transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
-        opacity 0.3s ease;
+        transform calc(0.4s * var(--mimi-motion-scale, 1)) cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity calc(0.3s * var(--mimi-motion-scale, 1)) ease;
     }
     :host([data-state='open']:not([data-entered])) {
-      animation: mimi-toast-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation: mimi-toast-in calc(0.4s * var(--mimi-motion-scale, 1))
+        cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     :host([data-state='closed']) {
-      animation: mimi-toast-out 0.3s ease forwards;
+      animation: mimi-toast-out calc(0.3s * var(--mimi-motion-scale, 1)) ease forwards;
     }
     @media (prefers-reduced-motion: reduce) {
       :host {
@@ -460,12 +464,12 @@ class MimiToastItem {
   );
   protected readonly iconClasses = computed(() => {
     if (this.solid()) {
-      return 'inline-flex size-[var(--mimi-toast-circle,34px)] shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklch,currentColor_16%,transparent)] [&_svg]:size-[var(--mimi-toast-icon,18px)]';
+      return 'inline-flex size-[var(--mimi-toast-circle,34px)] shrink-0 items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-[color-mix(in_oklch,currentColor_16%,transparent)] [&_svg]:size-[var(--mimi-toast-icon,18px)]';
     }
     const tone = this.toast().tone;
     return cn(
       // El ícono en su cajita, si el tema la da (`--mimi-toast-icon-box`).
-      'inline-flex size-[var(--mimi-toast-icon-box,auto)] shrink-0 items-center justify-center rounded-[12px] bg-[color:var(--mimi-toast-icon-bg,transparent)] [&_svg]:size-[var(--mimi-toast-icon,18px)]',
+      'inline-flex size-[var(--mimi-toast-icon-box,auto)] shrink-0 items-center justify-center rounded-[min(12px,calc(var(--mimi-radius)*100))] bg-[color:var(--mimi-toast-icon-bg,transparent)] [&_svg]:size-[var(--mimi-toast-icon,18px)]',
       tone ? ICON_TONE_CLASSES[tone] : ICON_NO_TONE,
     );
   });

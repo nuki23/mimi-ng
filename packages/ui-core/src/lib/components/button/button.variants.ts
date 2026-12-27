@@ -19,27 +19,27 @@ export type MimiButtonTone = 'primary' | 'secondary' | 'success' | 'warning' | '
 const TONE_CLASSES = {
   primary: {
     solid:
-      'border-[color:var(--mimi-primary-solid-border,transparent)] bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-primary-solid-hover,var(--mimi-primary-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary-hover))] active:not-aria-busy:ring-ring-soft',
+      '[--mimi-light-tint:var(--mimi-primary-solid-glow)] border-[color:var(--mimi-primary-solid-border,transparent)] bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] [--mimi-button-lit:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-primary-solid-hover,var(--mimi-primary-hover))] hover:not-disabled:not-aria-busy:[--mimi-button-lit:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary-hover))] active:not-aria-busy:ring-ring-soft',
     soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-secondary))] text-secondary-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-primary-soft-hover))]',
     outline:
       'border-[color:var(--mimi-rim,var(--mimi-primary-border))] bg-transparent text-secondary-foreground hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,var(--mimi-primary-border))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-primary-subtle))]',
     ghost:
       'bg-transparent text-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] hover:not-disabled:not-aria-busy:text-accent-foreground',
-    link: 'bg-transparent text-[color:var(--mimi-selected-fg,var(--mimi-primary))]',
+    link: 'bg-transparent text-[color:var(--mimi-primary-text,var(--mimi-selected-fg,var(--mimi-primary)))]',
   },
   secondary: {
     solid:
-      'border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-soft-bg,var(--mimi-secondary))] text-secondary-foreground shadow-[shadow:var(--mimi-top-light,var(--mimi-shadow-neutral))] hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,transparent)] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-secondary-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-top-light,var(--mimi-shadow-neutral-hover))] active:not-aria-busy:ring-ring-soft',
+      'border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-soft-bg,var(--mimi-secondary))] text-secondary-foreground [--mimi-button-lit:var(--mimi-top-light,var(--mimi-shadow-neutral))] hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,transparent)] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-secondary-hover))] hover:not-disabled:not-aria-busy:[--mimi-button-lit:var(--mimi-top-light,var(--mimi-shadow-neutral-hover))] active:not-aria-busy:ring-ring-soft',
     soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-muted))] text-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-accent))] hover:not-disabled:not-aria-busy:text-accent-foreground',
     outline:
-      'border-[color:var(--mimi-rim,var(--mimi-border))] bg-[color:var(--mimi-button-outline-bg,var(--mimi-card))] text-foreground shadow-[shadow:var(--mimi-button-outline-shadow,var(--mimi-shadow-neutral))] hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,var(--mimi-border))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] hover:not-disabled:not-aria-busy:text-accent-foreground hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-outline-shadow,var(--mimi-shadow-neutral-hover))] active:not-aria-busy:ring-ring-soft',
+      'border-[color:var(--mimi-rim,var(--mimi-border))] bg-[color:var(--mimi-button-outline-bg,var(--mimi-card))] text-foreground [--mimi-button-lit:var(--mimi-button-outline-shadow,var(--mimi-shadow-neutral))] hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,var(--mimi-border))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] hover:not-disabled:not-aria-busy:text-accent-foreground hover:not-disabled:not-aria-busy:[--mimi-button-lit:var(--mimi-button-outline-shadow,var(--mimi-shadow-neutral-hover))] active:not-aria-busy:ring-ring-soft',
     ghost:
       'bg-transparent text-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))] hover:not-disabled:not-aria-busy:text-accent-foreground',
     link: 'bg-transparent text-foreground',
   },
   success: {
     solid:
-      'border-[color:var(--mimi-success-solid-border,transparent)] bg-[color:var(--mimi-success-solid,var(--mimi-success))] text-[color:var(--mimi-success-solid-foreground,var(--mimi-success-foreground))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-success))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-success-solid-hover,var(--mimi-success-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-success-hover))] active:not-aria-busy:ring-success-ring',
+      'border-[color:var(--mimi-success-solid-border,transparent)] bg-[color:var(--mimi-success-solid,var(--mimi-success))] text-[color:var(--mimi-success-solid-foreground,var(--mimi-success-foreground))] [--mimi-button-lit:var(--mimi-button-solid-shadow,var(--mimi-shadow-success))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-success-solid-hover,var(--mimi-success-hover))] hover:not-disabled:not-aria-busy:[--mimi-button-lit:var(--mimi-button-solid-shadow,var(--mimi-shadow-success-hover))] active:not-aria-busy:ring-success-ring',
     soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-success-soft))] text-success-soft-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-success-soft-hover))]',
     outline:
       'border-success-border bg-transparent text-success-soft-foreground hover:not-disabled:not-aria-busy:bg-success-subtle',
@@ -49,7 +49,7 @@ const TONE_CLASSES = {
   },
   warning: {
     solid:
-      'border-[color:var(--mimi-warning-solid-border,transparent)] bg-[color:var(--mimi-warning-solid,var(--mimi-warning))] text-[color:var(--mimi-warning-solid-foreground,var(--mimi-warning-foreground))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-warning))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-warning-solid-hover,var(--mimi-warning-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-warning-hover))] active:not-aria-busy:ring-warning-ring',
+      'border-[color:var(--mimi-warning-solid-border,transparent)] bg-[color:var(--mimi-warning-solid,var(--mimi-warning))] text-[color:var(--mimi-warning-solid-foreground,var(--mimi-warning-foreground))] [--mimi-button-lit:var(--mimi-button-solid-shadow,var(--mimi-shadow-warning))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-warning-solid-hover,var(--mimi-warning-hover))] hover:not-disabled:not-aria-busy:[--mimi-button-lit:var(--mimi-button-solid-shadow,var(--mimi-shadow-warning-hover))] active:not-aria-busy:ring-warning-ring',
     soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-warning-soft))] text-warning-soft-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-warning-soft-hover))]',
     outline:
       'border-warning-border bg-transparent text-warning-soft-foreground hover:not-disabled:not-aria-busy:bg-warning-subtle',
@@ -59,7 +59,7 @@ const TONE_CLASSES = {
   },
   info: {
     solid:
-      'border-[color:var(--mimi-info-solid-border,transparent)] bg-[color:var(--mimi-info-solid,var(--mimi-info))] text-[color:var(--mimi-info-solid-foreground,var(--mimi-info-foreground))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-info))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-info-solid-hover,var(--mimi-info-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-info-hover))] active:not-aria-busy:ring-info-ring',
+      'border-[color:var(--mimi-info-solid-border,transparent)] bg-[color:var(--mimi-info-solid,var(--mimi-info))] text-[color:var(--mimi-info-solid-foreground,var(--mimi-info-foreground))] [--mimi-button-lit:var(--mimi-button-solid-shadow,var(--mimi-shadow-info))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-info-solid-hover,var(--mimi-info-hover))] hover:not-disabled:not-aria-busy:[--mimi-button-lit:var(--mimi-button-solid-shadow,var(--mimi-shadow-info-hover))] active:not-aria-busy:ring-info-ring',
     soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-info-soft))] text-info-soft-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-info-soft-hover))]',
     outline:
       'border-info-border bg-transparent text-info-soft-foreground hover:not-disabled:not-aria-busy:bg-info-subtle',
@@ -68,7 +68,7 @@ const TONE_CLASSES = {
   },
   danger: {
     solid:
-      'border-[color:var(--mimi-destructive-solid-border,transparent)] bg-[color:var(--mimi-destructive-solid,var(--mimi-destructive))] text-[color:var(--mimi-destructive-solid-foreground,var(--mimi-destructive-foreground))] shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-destructive))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-destructive-solid-hover,var(--mimi-destructive-hover))] hover:not-disabled:not-aria-busy:shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-destructive-hover))] active:not-aria-busy:ring-destructive-ring',
+      'border-[color:var(--mimi-destructive-solid-border,transparent)] bg-[color:var(--mimi-destructive-solid,var(--mimi-destructive))] text-[color:var(--mimi-destructive-solid-foreground,var(--mimi-destructive-foreground))] [--mimi-button-lit:var(--mimi-button-solid-shadow,var(--mimi-shadow-destructive))] hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-destructive-solid-hover,var(--mimi-destructive-hover))] hover:not-disabled:not-aria-busy:[--mimi-button-lit:var(--mimi-button-solid-shadow,var(--mimi-shadow-destructive-hover))] active:not-aria-busy:ring-destructive-ring',
     soft: 'bg-[color:var(--mimi-soft-bg,var(--mimi-destructive-soft))] text-destructive-soft-foreground hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-soft-hover,var(--mimi-destructive-soft-hover))]',
     outline:
       'border-destructive-border bg-transparent text-destructive-soft-foreground hover:not-disabled:not-aria-busy:bg-destructive-subtle',
@@ -81,6 +81,22 @@ const TONE_CLASSES = {
 /** El halo al presionar de los botones con relieve; el estilo Mimi lo pone en 0. */
 const PRESS_RING =
   'active:not-aria-busy:ring-[length:var(--mimi-button-press-ring,var(--mimi-focus-ring-width,3px))]';
+
+/**
+ * La sombra del botón (`--mimi-button-lit`, interna: la escribe cada tono, en reposo y con el
+ * puntero encima) y lo que le pasa al presionarlo, para temas: `--mimi-button-press-shadow` la
+ * cambia y `--mimi-button-press-shift` mueve el botón (`3px, 3px`; nunca con movimiento reducido).
+ * Lo mueve la clase `mimi-press-shift`, en la capa base del tema: así gana cualquier `transform` tuyo.
+ */
+const RAISED =
+  'mimi-press-shift shadow-[shadow:var(--mimi-button-pressed,var(--mimi-button-lit))] active:not-aria-busy:[--mimi-button-pressed:var(--mimi-button-press-shadow)]';
+
+/**
+ * Con el puntero encima, la trama del tema (`--mimi-hover-pattern`, una imagen; `-on` en 1 la
+ * enciende). Va en la capa de la luz, debajo del texto y sin tocar el fondo del usuario.
+ */
+const HOVER_PATTERN =
+  'hover:not-disabled:not-aria-busy:[--mimi-light-pattern:var(--mimi-hover-pattern)] hover:not-disabled:not-aria-busy:[--mimi-light-pattern-on:var(--mimi-hover-pattern-on,0)]';
 
 /**
  * Clases de mimiBtn. Todas literales para
@@ -100,7 +116,7 @@ export const mimiButtonVariants = cva(
     // esas dos variables, el radio del tema.
     'rounded-[var(--mimi-button-radius,max(min(calc(var(--mimi-button-h,2.5rem)*var(--mimi-button-radius-ratio,1)),calc(var(--mimi-radius,0.75rem)*var(--mimi-button-radius-max,1))),calc(var(--mimi-radius,0.75rem)_-_0.5rem)))]',
     'border-[length:var(--mimi-button-border-width,var(--mimi-border-width,1px))] border-transparent',
-    'font-sans leading-none font-[weight:var(--mimi-button-font-weight,500)] tracking-[var(--mimi-button-letter-spacing,normal)]',
+    'font-[family-name:var(--mimi-font-button,--theme(--font-sans))] leading-none font-[weight:var(--mimi-button-font-weight,500)] tracking-[var(--mimi-button-letter-spacing,normal)]',
     '[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
     buttonFocusStyles,
     'focus-visible:outline-[length:var(--mimi-button-focus-ring-width,calc(var(--mimi-focus-ring-width,3px)_-_1px))]',
@@ -120,9 +136,12 @@ export const mimiButtonVariants = cva(
   {
     variants: {
       variant: {
-        solid: PRESS_RING,
-        soft: 'border-[color:var(--mimi-rim,transparent)] shadow-[shadow:var(--mimi-top-light,0_0_transparent)] hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,transparent)]',
-        outline: '',
+        solid: [PRESS_RING, RAISED],
+        soft: [
+          'border-[color:var(--mimi-rim,transparent)] [--mimi-button-lit:var(--mimi-top-light)] hover:not-disabled:not-aria-busy:border-[color:var(--mimi-rim-hover,transparent)]',
+          RAISED,
+        ],
+        outline: ['[--mimi-button-lit:var(--mimi-button-outline-shadow)]', RAISED],
         ghost: '',
         // Un enlace no lleva luz.
         link: `${lightOffStyles} underline-offset-4 hover:not-disabled:not-aria-busy:underline`,
@@ -154,6 +173,8 @@ export const mimiButtonVariants = cva(
         })),
       ),
       { variant: 'outline', tone: 'secondary', class: PRESS_RING },
+      { variant: ['soft', 'outline', 'ghost'], class: HOVER_PATTERN },
+      { variant: 'solid', tone: 'secondary', class: HOVER_PATTERN },
       // Sobre un color, la luz es blanca y el contorno del foco, que va por dentro, también.
       {
         variant: 'solid',

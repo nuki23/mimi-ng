@@ -71,7 +71,7 @@ const TITLE_BUTTON_CLASSES = cn(
   buttonFocusStyles,
 );
 const CELL_BASE = cn(
-  'relative inline-flex size-[var(--mimi-calendar-cell,var(--mimi-calendar-cell-size,36px))] cursor-pointer items-center justify-center text-[0.84375rem] tabular-nums select-none',
+  'relative inline-flex size-[var(--mimi-calendar-cell,var(--mimi-calendar-cell-size,36px))] cursor-pointer items-center justify-center font-[family-name:var(--mimi-font-number,revert-layer)] text-[0.84375rem] tabular-nums select-none',
   'rounded-[var(--mimi-calendar-cell-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] mimi-transition active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
 );
@@ -80,7 +80,8 @@ const CELL_BASE = cn(
 const CHOSEN =
   'forced-colors:border-[length:calc(var(--mimi-border-width,1px)*2)] forced-colors:border-[color:Highlight] font-semibold text-[color:var(--mimi-calendar-selected-fg,var(--mimi-selected-fg,var(--mimi-primary-foreground)))]';
 /** El fondo del día bajo el puntero: lo pinta la píldora o, sin deslizamiento, la celda. */
-const CELL_HOVER = 'hover:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))]';
+const CELL_HOVER =
+  'hover:bg-[image:var(--mimi-hover-pattern,none)] hover:[background-size:var(--mimi-pattern-size,auto)] hover:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))]';
 /** Clases de cada estado del día, elegidas en TypeScript (spec 10: sin variantes encadenadas). */
 const CELL = {
   // Un día: su fondo es la píldora, que vuelve a él (con un color propio, siempre lo pinta él).
@@ -98,13 +99,14 @@ const CELL = {
   day: cn(CELL_BASE, 'text-foreground', CELL_HOVER),
   // Sin opacidad encima: se puede elegir, así que su texto cumple 4,5:1.
   outside: cn(CELL_BASE, 'text-muted-foreground', CELL_HOVER),
+  // Atenuado; con el foco del teclado, solo su texto: el anillo se ve entero.
   disabled: cn(
     CELL_BASE,
-    'cursor-not-allowed text-foreground line-through opacity-[.38] active:scale-100',
+    'cursor-not-allowed text-foreground line-through opacity-[.38] active:scale-100 focus-visible:text-foreground/38 focus-visible:opacity-100',
   ),
   disabledOutside: cn(
     CELL_BASE,
-    'cursor-not-allowed text-muted-foreground opacity-[.38] active:scale-100',
+    'cursor-not-allowed text-muted-foreground opacity-[.38] active:scale-100 focus-visible:text-muted-foreground/38 focus-visible:opacity-100',
   ),
 } as const;
 const TODAY_CLASSES =
@@ -251,7 +253,7 @@ const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase() + text.s
                     @if (day.today) {
                       <span
                         aria-hidden="true"
-                        class="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-current"
+                        class="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-[var(--mimi-radius-full,9999px)] bg-current"
                       ></span>
                     }
                   </div>
@@ -299,7 +301,11 @@ const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase() + text.s
       class="flex items-center justify-between border-t-[length:var(--mimi-border-width,1px)] border-border pt-2"
     >
       <span class="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <span aria-hidden="true" class="size-1 rounded-full bg-current"></span>{{ texts.today }}
+        <span
+          aria-hidden="true"
+          class="size-1 rounded-[var(--mimi-radius-full,9999px)] bg-current"
+        ></span
+        >{{ texts.today }}
       </span>
       <button
         type="button"

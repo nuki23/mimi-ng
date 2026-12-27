@@ -47,7 +47,7 @@ describe('marca del sitio (R.25)', () => {
       /name="theme-color" content="#793EEA" media="\(prefers-color-scheme: light\)"/,
     );
     expect(html).toMatch(
-      /name="theme-color" content="#17161D" media="\(prefers-color-scheme: dark\)"/,
+      /name="theme-color" content="#0E0D12" media="\(prefers-color-scheme: dark\)"/,
     );
     for (const tag of ['og:image', 'og:title', 'og:description']) {
       expect(html, tag).toContain(`property="${tag}"`);

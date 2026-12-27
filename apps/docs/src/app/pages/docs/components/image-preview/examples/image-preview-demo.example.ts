@@ -6,6 +6,7 @@ import { type MimiImage, MimiImagePreview } from '@/components/ui/image-preview'
   selector: 'app-image-preview-demo-example',
   imports: [MimiImagePreview],
   template: `<mimi-image-preview class="w-full max-w-md" [images]="photos" />`,
+  host: { class: 'flex w-full justify-center' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImagePreviewDemoExample {

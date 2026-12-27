@@ -283,14 +283,15 @@ const DANGER = [
 const MENU_ITEM_BASE = [
   'relative flex h-[var(--mimi-menu-item-h,var(--mimi-menu-item-height,32px))] cursor-pointer items-center gap-2 px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] text-[length:var(--mimi-menu-text,0.875rem)] outline-none select-none',
   'rounded-[var(--mimi-menu-item-radius,var(--mimi-radius-option,var(--mimi-list-radius,var(--mimi-radius-sm))))]',
-  'transition-[background-color] duration-120 ease-[ease] active:scale-(--mimi-press-scale)',
+  'transition-[background-color] duration-[calc(120ms*var(--mimi-motion-scale,1))] ease-[ease] active:scale-(--mimi-press-scale)',
+  'data-[active=true]:bg-[image:var(--mimi-hover-pattern,none)] data-[active=true]:[background-size:var(--mimi-pattern-size,auto)]',
   // Deshabilitado: se atenúa lo de dentro, no el ítem: el anillo del foco se ve entero.
   'aria-disabled:cursor-not-allowed aria-disabled:[&>span,&>mimi-menu-sub-trigger>span]:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:active:scale-100',
   // El ítem con el foco de teclado (22/11/2026): un anillo interior con el color del foco, además
   // del fondo suave (1,1:1 a 1,2:1 frente al panel; WCAG 1.4.11 y 2.4.7 piden 3:1). Los ítems
   // reciben el foco (foco itinerante): `focus-visible`, y `data-nav="keyboard"` del panel para que
   // no salga al pasar el ratón después de usar el teclado.
-  'in-data-[nav=keyboard]:focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]',
+  'in-data-[nav=keyboard]:focus-visible:shadow-[shadow:inset_0_0_0_var(--mimi-ring-width-here,calc(var(--mimi-focus-ring-width,3px)_-_1px))_var(--mimi-ring-here,var(--mimi-ring))]',
   // En alto contraste el navegador quita la sombra: un contorno.
   'forced-colors:in-data-[nav=keyboard]:focus-visible:[outline:2px_solid_Highlight] forced-colors:outline-offset-[-2px]',
 ];
@@ -531,7 +532,7 @@ export class MimiMenuLabel {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'block px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] pt-1.5 pb-1 text-[0.6875rem] font-semibold tracking-[.05em] text-muted-foreground uppercase',
+      'block px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] pt-1.5 pb-1 font-[family-name:var(--mimi-font-label,revert-layer)] text-[0.6875rem] font-semibold tracking-[.05em] text-muted-foreground uppercase',
       this.userClass(),
     ),
   );

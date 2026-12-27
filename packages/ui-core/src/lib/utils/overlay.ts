@@ -142,15 +142,15 @@ export const MIMI_OVERLAY_ANIMATION = `
     }
   }
   [data-mimi-overlay-panel][data-state='open'] {
-    animation: mimi-overlay-in 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: mimi-overlay-in calc(0.15s * var(--mimi-motion-scale, 1)) cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   [data-mimi-overlay-panel][data-mimi-spring][data-state='open'] {
     animation:
       mimi-overlay-spring var(--mimi-spring, 0.15s cubic-bezier(0.2, 0.8, 0.2, 1)),
-      mimi-overlay-fade 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+      mimi-overlay-fade calc(0.15s * var(--mimi-motion-scale, 1)) cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   [data-mimi-overlay-panel][data-state='closed'] {
-    animation: mimi-overlay-out 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation: mimi-overlay-out calc(0.15s * var(--mimi-motion-scale, 1)) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   }
   @media (prefers-reduced-motion: reduce) {
     [data-mimi-overlay-panel] {

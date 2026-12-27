@@ -68,12 +68,12 @@ const COLUMN =
   'relative isolate flex max-h-[var(--mimi-time-picker-column-height,14rem)] min-w-[var(--mimi-time-picker-column-width,4.5rem)] max-w-[var(--mimi-time-picker-column-max-width,7rem)] flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-0.5 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
 const OPTION = cn(
-  'flex h-[var(--mimi-time-picker-option-height,var(--mimi-list-h,2rem))] w-full shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-list-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] px-2 text-[length:var(--mimi-field-text,0.875rem)] tabular-nums select-none mimi-transition',
+  'flex h-[var(--mimi-time-picker-option-height,var(--mimi-list-h,2rem))] w-full shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-list-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] px-2 font-[family-name:var(--mimi-font-number,revert-layer)] text-[length:var(--mimi-field-text,0.875rem)] tabular-nums select-none mimi-transition',
   buttonFocusStyles,
   'focus-visible:outline-offset-[-2px]',
 );
 const OPTION_OFF =
-  'text-foreground hover:bg-[color:var(--mimi-pill-paint,var(--mimi-highlight-bg,var(--mimi-accent)))] hover:text-accent-foreground';
+  'text-foreground hover:bg-[image:var(--mimi-hover-pattern,none)] hover:[background-size:var(--mimi-pattern-size,auto)] hover:bg-[color:var(--mimi-pill-paint,var(--mimi-highlight-bg,var(--mimi-accent)))] hover:text-accent-foreground';
 // El anillo de la elegida va por dentro, sobre su fondo: del color de su texto, no del anillo de
 // siempre (que en oscuro es el mismo color que primary). El borde transparente solo se ve en alto
 // contraste, donde el navegador quita el fondo.

@@ -51,8 +51,12 @@ describe('Grises malva medio', () => {
         expect(match, `${token}: ${value}`).not.toBeNull();
         const [, l, c, h] = match!.map(Number);
         expect(h, token).toBe(292);
-        const edge = l > 0.96 || l < 0.2;
-        expect(c, `${token}: ${value}`).toBe(edge ? 0.007 : 0.014);
+        if (l > 0.96) expect(c, `${token}: ${value}`).toBe(0.007);
+        // Los fondos oscuros (26/12/2026) salen de los hex que eligió el usuario: de 0,011 a 0,015.
+        else if (selector === '.dark' && l < 0.3) {
+          expect(c, `${token}: ${value}`).toBeGreaterThanOrEqual(0.011);
+          expect(c, `${token}: ${value}`).toBeLessThanOrEqual(0.015);
+        } else expect(c, `${token}: ${value}`).toBe(0.014);
       }
     });
   }

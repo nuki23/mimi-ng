@@ -61,7 +61,7 @@ const BOX_CLASSES = cn(
   // Borde, hover, foco, error y deshabilitado: los de Input, con sus tokens (utils/control-styles).
   fieldBoxStyles,
   // El input del usuario (mimiInput) va sin su caja: la caja es esta. Sin el ojo de Edge.
-  '[&_input]:h-full [&_input]:min-w-0 [&_input]:flex-1 [&_input]:rounded-none [&_input]:border-0 [&_input]:bg-transparent [&_input]:p-0 [&_input]:shadow-none',
+  '[&_input]:h-full [&_input]:min-w-0 [&_input]:flex-1 [&_input]:rounded-none [&_input]:border-0 [&_input]:bg-transparent [&_input]:p-0 [&_input]:shadow-none!',
   '[&_input]:focus-visible:ring-0 [&_input]:disabled:opacity-100 [&_input::-ms-reveal]:hidden',
   // El halo (foco y clic), la luz y el hundirse son de la caja: el input de dentro nunca lleva los
   // suyos, ni su fondo de solo lectura.
@@ -177,7 +177,7 @@ let nextId = 0;
           >
             @for (bar of bars(); track $index) {
               <span
-                class="h-[var(--mimi-password-meter-height,6px)] rounded-full transition-colors duration-300 motion-reduce:transition-none"
+                class="h-[var(--mimi-password-meter-height,6px)] rounded-[var(--mimi-radius-full,9999px)] transition-colors duration-[calc(300ms*var(--mimi-motion-scale,1))] motion-reduce:transition-none"
                 [class]="bar"
               ></span>
             }

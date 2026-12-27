@@ -247,7 +247,8 @@ const CLOSE_CLASSES = cn(
 const BACKDROP_CLASSES = [
   'bg-[color:var(--mimi-dialog-overlay,var(--mimi-overlay))]',
   'backdrop-blur-[var(--mimi-dialog-overlay-blur,var(--mimi-overlay-blur))]',
-  'duration-150!',
+  // Nunca 0: el CDK quita el fondo cuando termina su transición.
+  'duration-[max(1ms,calc(150ms*var(--mimi-motion-scale,1)))]!',
   'motion-reduce:duration-[1ms]!',
 ];
 
@@ -711,7 +712,10 @@ export class MimiDialogTitle {
   readonly id = `mimi-dialog-title-${nextId++}`;
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
-    cn('text-[1.125rem] leading-tight font-bold tracking-[-0.01em]', this.userClass()),
+    cn(
+      'font-[family-name:var(--mimi-font-heading,revert-layer)] text-[1.125rem] leading-tight font-[weight:var(--mimi-heading-weight,700)] tracking-[-0.01em]',
+      this.userClass(),
+    ),
   );
 
   constructor() {

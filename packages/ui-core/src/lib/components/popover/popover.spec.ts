@@ -102,7 +102,7 @@ describe('MimiPopover', { timeout: 20_000 }, () => {
     expect(panel()!.getAttribute('aria-labelledby')).toBe(title.id);
     expect(panel()!.getAttribute('aria-describedby')).toBe(description.id);
     expect(panel()!.hasAttribute('aria-label')).toBe(false);
-    expect(title.className).toContain('font-bold');
+    expect(title.className).toContain('font-[weight:var(--mimi-heading-weight,700)]');
     expect(description.className).toContain('text-muted-foreground');
   });
 

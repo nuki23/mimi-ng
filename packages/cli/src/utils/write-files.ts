@@ -80,10 +80,11 @@ export function transactionMessage(
   updates: readonly string[],
   version: string,
   command: string,
+  hasPartial = true,
 ): string {
   const list = (names: readonly string[]) =>
     names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} y ${names.at(-1)}`;
-  const label = (item: string) => (item === 'theme' ? 'el tema' : item);
+  const label = itemLabel;
   const modified = [...new Set(conflicts.map((c) => (c.files.length ? c.item : c.dependency!)))];
   // `ng g mimi` solo acepta componentes y Blocks: si lo modificado es el tema o una utilidad, la
   // salida es el mismo comando con --overwrite, que también los reemplaza.
@@ -108,11 +109,26 @@ export function transactionMessage(
       `cambios. Después, vuelve a ejecutar: ${command}`,
     `  2. Adapta tu copia a mano a la ${version} (compara ${BASE_DIR}/ con la versión nueva y lee ` +
       `el CHANGELOG) y vuelve a ejecutar.`,
-    `  3. ${command} --partial: aplica lo posible, como hasta la 0.8.0; lo que modificaste se ` +
-      'queda en su versión y el proyecto puede no compilar hasta que lo adaptes.',
-    `Para ver qué haría el modo parcial sin cambiar nada: ${command} --partial --dry-run.`,
+    ...(hasPartial
+      ? [
+          `  3. ${command} --partial: aplica lo posible, como hasta la 0.8.0; lo que modificaste se ` +
+            'queda en su versión y el proyecto puede no compilar hasta que lo adaptes.',
+          `Para ver qué haría el modo parcial sin cambiar nada: ${command} --partial --dry-run.`,
+        ]
+      : []),
   ].join('\n');
 }
+
+/** Cómo se nombra un ítem en los avisos: «el tema», «el tema nube» o el componente tal cual. */
+const itemLabel = (item: string): string =>
+  item === 'theme' ? 'el tema' : item.startsWith('theme/') ? `el tema ${item.slice(6)}` : item;
+
+/** Un tema agregado con `ng g mimi-theme` (`theme/nube`), no el tema base. */
+const isExtraTheme = (item: string) => item.startsWith('theme/');
+
+/** «El tema…» al empezar una frase; el nombre de un componente se queda como es. */
+const capitalized = (label: string, item: string) =>
+  label === item ? item : `${label[0].toUpperCase()}${label.slice(1)}`;
 
 /**
  * Un ítem que no se escribió para no mezclar versiones: o el usuario modificó alguno de sus
@@ -290,6 +306,8 @@ export function writeTemplates(options: {
     command: string;
     /** Los componentes instalados (`mimi.json`), también los que no se piden ahora. */
     installed?: readonly string[];
+    /** Si el comando tiene `--partial` (`ng g mimi-theme` no). */
+    hasPartial?: boolean;
   };
 }): Rule {
   const items = [...new Set(options.items)];
@@ -344,8 +362,7 @@ export function writeTemplates(options: {
         }
         if (from !== null && from !== options.version) {
           const unchanged =
-            registry.items['theme'].files.includes(file) &&
-            sameCode(tree.readText(base), contents.get(file)!);
+            file.startsWith('theme/') && sameCode(tree.readText(base), contents.get(file)!);
           return { state: unchanged ? 'kept' : 'modifiedOld', from };
         }
       }
@@ -439,6 +456,9 @@ export function writeTemplates(options: {
         // Un Block es una pantalla del usuario: modificarlo es lo normal y sus
         // componentes se actualizan igual, con su aviso. Lo que no se agrega, no queda viejo.
         if (!b.installed || b.neededBy || typeOf(b.item) === 'block') continue;
+        // Un tema agregado solo da valores a las variables: uno que modificaste y se queda en su
+        // versión no rompe la compilación, así que no detiene lo demás (se avisa igual).
+        if (isExtraTheme(b.item)) continue;
         // Bloqueado por una dependencia pero ya al día: no se queda viejo.
         if (states.get(b.item)!.every((s) => s.state === 'same' || s.state === 'formatted')) {
           continue;
@@ -490,7 +510,13 @@ export function writeTemplates(options: {
       if (conflicts.length > 0) {
         const updates = items.filter((i) => !blocked.has(i) && willChange(i));
         throw new SchematicsException(
-          transactionMessage(conflicts, updates, options.version, options.transactional.command),
+          transactionMessage(
+            conflicts,
+            updates,
+            options.version,
+            options.transactional.command,
+            options.transactional.hasPartial,
+          ),
         );
       }
     }
@@ -616,10 +642,13 @@ export function blockedMessages(
       );
     }
     if (dependency) {
-      const needs = `necesita ${dependency} ${version}, que no se actualizó (ver el aviso de ${dependency}).`;
+      const needs = isExtraTheme(item)
+        ? `necesita el tema base ${version}, que no se actualizó (ver el aviso del tema).`
+        : `necesita ${dependency} ${version}, que no se actualizó (ver el aviso de ${dependency}).`;
+      const label = capitalized(itemLabel(item), item);
       return installed
-        ? `${item} no se actualizó a ${version}: ${needs}`
-        : `${item} no se agregó: ${needs}`;
+        ? `${label} no se actualizó a ${version}: ${needs}`
+        : `${label} no se agregó: ${needs}`;
     }
     const type = registry.items[item]?.type;
     const dir = projectPathOf(files[0]).split('/').slice(0, -1).join('/');
@@ -633,8 +662,8 @@ export function blockedMessages(
         'a ejecutar el comando con --overwrite: reemplaza tu pantalla entera.'
       );
     }
-    const isTheme = type === 'theme';
-    const label = isTheme ? 'El tema' : item;
+    const isTheme = item === 'theme';
+    const label = capitalized(itemLabel(item), item);
     return (
       `${label} no se actualizó a ${version} porque modificaste ${files.map(path).join(', ')}. ` +
       'No se cambió ninguno de sus archivos, para no mezclar versiones.' +

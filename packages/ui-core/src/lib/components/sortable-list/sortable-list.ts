@@ -143,7 +143,7 @@ const LIST_BASE = cn(
   // Mientras se arrastra, los demás se apartan con la curva del diseño (0,18 s). La clase del cdk
   // está en el anfitrión (la zona de soltar), no en el ul.
   '[.cdk-drop-list-dragging>&>li:not(.cdk-drag-placeholder)]:transition-transform',
-  '[.cdk-drop-list-dragging>&>li:not(.cdk-drag-placeholder)]:duration-[180ms]',
+  '[.cdk-drop-list-dragging>&>li:not(.cdk-drag-placeholder)]:duration-[calc(180ms*var(--mimi-motion-scale,1))]',
   '[.cdk-drop-list-dragging>&>li:not(.cdk-drag-placeholder)]:ease-[var(--mimi-sortable-easing,cubic-bezier(.2,.8,.2,1))]',
   // La lista de destino, en banda (el color de los rangos), que sobresale un poco de las tarjetas.
   'rounded-[var(--mimi-sortable-radius,var(--mimi-radius))] [.cdk-drop-list-dragging>&]:bg-[color:var(--mimi-range-bg,transparent)] [.cdk-drop-list-dragging>&]:shadow-[shadow:var(--mimi-box-open-shadow,0_0_transparent)]',
@@ -431,8 +431,8 @@ export class MimiSortableList<T = unknown> {
   /** El elemento, y agarrado con el teclado: levantado (sombra y anillo del hueco). */
   protected readonly itemClasses = cn(
     this.itemShape,
-    'transition-shadow duration-150',
-    '[&.cdk-drag-animating]:transition-transform [&.cdk-drag-animating]:duration-[180ms] [&.cdk-drag-animating]:ease-[var(--mimi-sortable-easing,cubic-bezier(.2,.8,.2,1))]',
+    'transition-shadow duration-[calc(150ms*var(--mimi-motion-scale,1))]',
+    '[&.cdk-drag-animating]:transition-transform [&.cdk-drag-animating]:duration-[calc(180ms*var(--mimi-motion-scale,1))] [&.cdk-drag-animating]:ease-[var(--mimi-sortable-easing,cubic-bezier(.2,.8,.2,1))]',
     // El color de arrastrar y soltar es el de la marca (anillo del tema), no el azul de `info`
     // (informe del usuario, 12/11/2026).
     'data-[grabbed]:relative data-[grabbed]:z-10 data-[grabbed]:shadow-[shadow:var(--mimi-sortable-list-grabbed-shadow,var(--mimi-shadow-popover),0_0_0_2px_var(--mimi-sortable-drop,var(--mimi-ring)))]',

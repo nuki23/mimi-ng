@@ -205,7 +205,8 @@ const containerVariants = cva('relative font-sans', {
       // Con un margen de 1px, para no recortar el borde de luz.
       pill: [
         lightStyles,
-        'mimi-shape rounded-[calc(var(--mimi-group-piece-radius,var(--mimi-radius))_+_4px_+_var(--mimi-rim-width,0px))] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-soft-bg,var(--mimi-muted)))] p-[4px] shadow-[shadow:var(--mimi-top-light,0_0_transparent)] [overflow-clip-margin:1px] pointer-fine:[overflow:var(--mimi-group-overflow,visible)]',
+        // Con la pieza recta, el contenedor también: 0 × 100.
+        'mimi-shape rounded-[min(calc(var(--mimi-group-piece-radius,var(--mimi-radius))_+_4px_+_var(--mimi-rim-width,0px)),calc(var(--mimi-group-piece-radius,var(--mimi-radius))*100))] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-[color:var(--mimi-tabs-pill-bg,var(--mimi-soft-bg,var(--mimi-muted)))] p-[4px] shadow-[shadow:var(--mimi-top-light,0_0_transparent)] [overflow-clip-margin:1px] pointer-fine:[overflow:var(--mimi-group-overflow,visible)]',
       ],
     },
     // La rejilla con mínimo 0: unos nombres largos no ensanchan lo que tiene alrededor.
@@ -295,7 +296,7 @@ const tabVariants = cva(
         underline:
           'h-[var(--mimi-tabs-h-u,var(--mimi-tabs-height,44px))] gap-2 font-medium aria-selected:text-[color:var(--mimi-tabs-active-fg,var(--mimi-foreground))] text-[length:var(--mimi-size-text,0.875rem)]',
         // 34px sin token (el token de alto es el de la subrayada; spec 13).
-        pill: 'h-[var(--mimi-tabs-h-p,34px)] gap-1.5 rounded-[var(--mimi-group-piece-radius,var(--mimi-radius))] font-[weight:var(--mimi-group-font-weight,500)] aria-selected:text-[color:var(--mimi-tabs-active-fg,var(--mimi-selected-fg,var(--mimi-foreground)))] text-[length:var(--mimi-tabs-text-p,0.84375rem)] [&_svg]:size-[15px] [&_svg]:shrink-0',
+        pill: 'aria-selected:[--mimi-primary-text:var(--mimi-selected-muted)] h-[var(--mimi-tabs-h-p,34px)] gap-1.5 rounded-[var(--mimi-group-piece-radius,var(--mimi-radius))] font-[weight:var(--mimi-group-font-weight,500)] aria-selected:text-[color:var(--mimi-tabs-active-fg,var(--mimi-selected-fg,var(--mimi-foreground)))] text-[length:var(--mimi-tabs-text-p,0.84375rem)] [&_svg]:size-[15px] [&_svg]:shrink-0',
       },
       // En vertical, el texto al inicio, como una navegación lateral.
       // En horizontal, si los nombres no caben, 4 px a cada lado (`measure`): no se tocan.
@@ -315,7 +316,7 @@ interface TabsFit {
 }
 
 const COUNT_CLASSES =
-  'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary-subtle px-1.5 text-[0.6875rem] font-bold text-primary';
+  'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-primary-subtle px-1.5 font-[family-name:var(--mimi-font-number,revert-layer)] text-[0.6875rem] font-bold text-[color:var(--mimi-primary-text,--theme(--color-primary))]';
 
 /**
  * Pestañas:

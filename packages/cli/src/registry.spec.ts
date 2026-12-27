@@ -122,9 +122,15 @@ describe('registry.json', () => {
           if (spec.startsWith('.')) {
             // Relativa: debe quedarse dentro de los archivos del propio ítem.
             const target = posix.normalize(posix.join(posix.dirname(file), spec)) + '.ts';
+            // Un tema suelto (theme/tinta) vive en la carpeta del tema, y de él usa los tipos.
+            if (item.type === 'theme' && registry.items['theme'].files.includes(target)) {
+              if (name !== 'theme') usedItems.add('theme');
+              continue;
+            }
             expect(own.has(target), `${name}: ${file} importa ${spec} (fuera del ítem)`).toBe(true);
           } else if (spec.startsWith('@/components/ui/')) {
-            usedItems.add(registryName(spec));
+            // El ejemplo de su propio comentario (`import { MIMI_THEME_TINTA } from …`) no cuenta.
+            if (registryName(spec) !== name) usedItems.add(registryName(spec));
           } else if (!IMPLICIT.includes(packageName(spec))) {
             usedPackages.add(packageName(spec));
           }

@@ -36,6 +36,21 @@
                 "input": "apps/docs/src/components.css",
                 "bundleName": "components",
                 "inject": false
+              },
+              {
+                "input": "apps/docs/src/theme-fonts/nube.css",
+                "bundleName": "theme-nube",
+                "inject": false
+              },
+              {
+                "input": "apps/docs/src/theme-fonts/tinta.css",
+                "bundleName": "theme-tinta",
+                "inject": false
+              },
+              {
+                "input": "apps/docs/src/theme-fonts/pop.css",
+                "bundleName": "theme-pop",
+                "inject": false
               }
             ]
           },
@@ -82,6 +97,21 @@
                 {
                   "input": "apps/docs/src/components.css",
                   "bundleName": "components",
+                  "inject": false
+                },
+                {
+                  "input": "apps/docs/src/theme-fonts/nube.css",
+                  "bundleName": "theme-nube",
+                  "inject": false
+                },
+                {
+                  "input": "apps/docs/src/theme-fonts/tinta.css",
+                  "bundleName": "theme-tinta",
+                  "inject": false
+                },
+                {
+                  "input": "apps/docs/src/theme-fonts/pop.css",
+                  "bundleName": "theme-pop",
                   "inject": false
                 }
               ]

@@ -85,7 +85,7 @@ const BUTTON_CLASSES = cn(
 );
 
 const INDICATOR_CLASSES = cn(
-  'relative inline-flex size-[var(--mimi-stepper-s,32px)] shrink-0 items-center justify-center rounded-[var(--mimi-radius-mark,9999px)] border-[length:var(--mimi-mark-edge,calc(var(--mimi-border-width,1px)*2))] text-[length:var(--mimi-stepper-number,0.8125rem)] font-bold mimi-transition [&_svg]:size-[45%]',
+  'relative inline-flex size-[var(--mimi-stepper-s,32px)] shrink-0 items-center justify-center rounded-[var(--mimi-radius-mark,9999px)] border-[length:var(--mimi-mark-edge,calc(var(--mimi-border-width,1px)*2))] font-[family-name:var(--mimi-font-number,revert-layer)] text-[length:var(--mimi-stepper-number,0.8125rem)] font-bold mimi-transition [&_svg]:size-[45%]',
   // Hecho y actual, como lo elegido (`--mimi-selected-*`); el actual, además, con su anillo.
   'data-[state=completed]:border-[color:var(--mimi-selected-border,var(--mimi-primary))] data-[state=completed]:bg-[color:var(--mimi-mark-bg,var(--mimi-primary))] data-[state=completed]:text-[color:var(--mimi-selected-fg,var(--mimi-primary-foreground))]',
   'data-[state=current]:border-primary data-[state=current]:bg-[color:var(--mimi-mark-bg,var(--mimi-background))] data-[state=current]:text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] data-[state=current]:shadow-[shadow:var(--mimi-stepper-current-shadow,0_0_0_4px_var(--mimi-ring-soft))]',
@@ -102,7 +102,7 @@ const HINT_CLASSES =
   'text-[length:var(--mimi-stepper-hint,0.71875rem)] text-muted-foreground group-data-[state=error]/step:text-destructive-soft-foreground';
 
 const LINE_CLASSES = cn(
-  'rounded-full bg-[color:var(--mimi-stepper-line,var(--mimi-border))] transition-[background-color] duration-300 motion-reduce:transition-none',
+  'rounded-[var(--mimi-radius-full,9999px)] bg-[color:var(--mimi-stepper-line,var(--mimi-border))] transition-[background-color] duration-[calc(300ms*var(--mimi-motion-scale,1))] motion-reduce:transition-none',
   'data-[done]:bg-[color:var(--mimi-stepper-line-done,var(--mimi-primary))]',
 );
 

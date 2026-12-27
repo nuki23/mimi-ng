@@ -62,6 +62,15 @@ const GLOBALS = new Set([
   '--mimi-command-icon-active',
   '--mimi-command-danger',
   '--mimi-command-current',
+  // Para temas, sin valor en «Mimi» (0.12.0; spec 6.8).
+  '--mimi-badge-border',
+  '--mimi-toolbar-transition',
+  '--mimi-button-press-shift',
+  '--mimi-button-press-shadow',
+  '--mimi-toast-tone-muted',
+  // Internas de Button: su sombra, y la de presionado.
+  '--mimi-button-lit',
+  '--mimi-button-pressed',
   '--mimi-tree-row-h',
   '--mimi-tree-text',
   '--mimi-sortable-item-h',

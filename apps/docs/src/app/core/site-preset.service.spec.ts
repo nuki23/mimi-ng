@@ -1,12 +1,22 @@
 import { TestBed } from '@angular/core/testing';
-import { MIMI_THEME_STYLE_ID, applyMimiTheme } from '@/components/ui/theme/provider';
-import { PRESET_STORAGE_KEY, PRESET_STYLE_ID, SitePresetService } from './site-preset.service';
+import {
+  MIMI_THEME_STYLE_ID,
+  applyMimiTheme,
+  mimiThemeToCss,
+} from '@/components/ui/theme/provider';
+import {
+  PRESET_STORAGE_KEY,
+  PRESET_STYLE_ID,
+  SITE_PRESETS,
+  SitePresetService,
+} from './site-preset.service';
 
 describe('SitePresetService', () => {
   const style = () => document.getElementById(PRESET_STYLE_ID);
   const clean = () => {
     localStorage.clear();
     style()?.remove();
+    document.head.querySelectorAll('link[data-theme-fonts]').forEach((link) => link.remove());
     applyMimiTheme(document, null);
   };
   beforeEach(clean);
@@ -29,6 +39,31 @@ describe('SitePresetService', () => {
     expect(localStorage.getItem(PRESET_STORAGE_KEY)).toBe('simple');
     await service.set('mimi');
     expect(style()).toBeNull();
+  });
+
+  it('cada tema trae el CSS de su preset, y al cambiar queda solo el último', async () => {
+    const service = TestBed.inject(SitePresetService);
+    for (const theme of SITE_PRESETS) {
+      await service.set(theme.id);
+      expect(document.querySelectorAll(`#${PRESET_STYLE_ID}`).length).toBe(theme.load ? 1 : 0);
+      if (!theme.load) continue;
+      expect(style()!.dataset['theme']).toBe(theme.id);
+      expect(style()!.textContent).toBe(mimiThemeToCss(await theme.load()));
+    }
+    // Dos elecciones seguidas: gana la última, llegue cuando llegue.
+    await Promise.all([service.set('simple'), service.set('mono')]);
+    expect(style()!.dataset['theme']).toBe('mono');
+  });
+
+  it('las letras se piden solo con su tema, una vez, y del propio sitio', async () => {
+    const service = TestBed.inject(SitePresetService);
+    const links = () => Array.from(document.head.querySelectorAll('link[data-theme-fonts]'));
+    for (const id of ['mono', 'simple', 'mimi'] as const) await service.set(id);
+    expect(links()).toEqual([]);
+    await service.set('pop');
+    await service.set('mimi');
+    await service.set('pop');
+    expect(links().map((link) => link.getAttribute('href'))).toEqual(['theme-pop.css']);
   });
 
   it('si se vuelve a Mimi mientras «Simple» llega, no se aplica', async () => {

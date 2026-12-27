@@ -71,6 +71,16 @@ The list of components and Blocks, with their commands, is in the Spanish sectio
 
 **Blocks** are screens and sections (sign in, sign up, settings, pricing…) built with Mimi components, added with the same command. **Pages** (`login-01`, `dashboard-01`…) are generated as a page of yours in `src/app/pages/<name>/` (`aliases.pages` in `mimi.json`), and the CLI gives you the line for `app.routes.ts` (it does not touch your routes); `--name` picks another name. **Sections** (`pricing-01`) are copied to `src/app/blocks/<name>` (`aliases.blocks`). If you modify a Block, `ng g mimi` does not touch it again when updating.
 
+### Themes
+
+Mimi comes with its own theme. There are five more: **Mono**, **Simple**, **Nube**, **Tinta** and **Pop**.
+
+```bash
+ng g mimi-theme nube
+```
+
+It copies that theme next to the other theme files and tells you the line for `app.config.ts` (`provideMimiTheme(MIMI_THEME_NUBE)`) and how to add its fonts: it does not install them or edit your files. Mono and Simple already come with the theme, so for them it only gives you the line. `ng g mimi` updates it later, like your components. See them on the [Theme page](https://ng.mimiworks.dev/en/docs/theme).
+
 ### Your changes
 
 - Keep the `.mimi/` folder in git: it has the original copy of each file, and with it Mimi knows what you changed.
@@ -232,6 +242,16 @@ El Block es tuyo; si lo modificas, `ng g mimi` no lo vuelve a tocar al actualiza
 - **settings-01** (página: ajustes de cuenta con secciones, interruptores, sesiones y facturación): `ng g mimi settings-01` · [documentación](https://ng.mimiworks.dev/docs/blocks/settings-01)
 - **table-01** (página: clientes con la Data Table en escritorio y una lista de tarjetas en móvil): `ng g mimi table-01` · [documentación](https://ng.mimiworks.dev/docs/blocks/table-01)
 - **signup-01** (página: registro con validación, medidor de contraseña y confirmación): `ng g mimi signup-01` · [documentación](https://ng.mimiworks.dev/docs/blocks/signup-01)
+
+### Temas
+
+Mimi viene con su tema. Hay cinco más: **Mono**, **Simple**, **Nube**, **Tinta** y **Pop**.
+
+```bash
+ng g mimi-theme nube
+```
+
+Copia ese tema junto a los demás archivos de tema y te dice la línea para `app.config.ts` (`provideMimiTheme(MIMI_THEME_NUBE)`) y cómo agregar sus letras: no las instala ni edita tus archivos. Mono y Simple ya vienen con el tema, así que con ellos solo te da la línea. `ng g mimi` lo actualiza después, como a tus componentes. Míralos en la [página del tema](https://ng.mimiworks.dev/docs/theme).
 
 ### Tus cambios
 

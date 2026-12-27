@@ -142,3 +142,32 @@ Vista: `vistas/LosOcho.dc.html`, con selector de tamaño (fuera del repo). Comma
 - **Anillo de lo elegido sobre imagen o color** (muestras y miniaturas): violeta, separado 2 px.
 - **Vidrio** solo en lo que flota: Command, barras de Image Preview y Toolbar.
 - **Luz** solo en campos y botones: buscador, disparador y campo de Color Picker, zona de File Upload.
+
+### Los seis temas y el brillo (0.12.0) (aprobados por el usuario el 26/12/2026)
+
+Vista: `vistas/TemasNuevos.dc.html` (fuera del repo). Reemplaza la lista anterior: **Caramelo, 8 bits y Sobrio quedan descartados**, también donde los nombra este documento más arriba.
+
+- **Orden y nombres:** Mimi, Mono, Simple, Nube, Tinta, Pop.
+- **Mimi:** violeta, píldora, luz y movimiento.
+- **Mono:** Mimi en blanco y negro, con la misma luz (negra al 34 % sobre el botón blanco del modo oscuro).
+- **Simple:** violeta, plano, sin efectos.
+- **Nube:** azul, Poppins, 14 px, sombras de color, campos con una sola línea abajo; los botones se elevan.
+- **Tinta:** papel blanco crema, líneas de 1 px, todo recto, sin sombras, luz ni movimiento; lo elegido en tinta sólida; tramas de puntos; números y etiquetas en letra de máquina.
+- **Pop:** amarillo, borde negro de 2 px y sombra dura; lila, lima, menta y rosa de apoyo, siempre con texto negro; al presionar se hunde sobre su sombra.
+- **Brillo de los botones sólidos (Mimi y Mono): siempre encendido.** En reposo, arriba a la izquierda (22 % y 20 %); sigue al puntero y se queda donde este lo dejó. Banda de 8 px (6 en `sm`) y borde de 1 px, blanco al 72 %, foco de 64 px. Los demás botones y los campos solo se encienden con el puntero: 80 px por dentro y 70 en el borde.
+
+#### Fondos corregidos por el usuario (26/12/2026, noche; mandan sobre los valores anteriores)
+
+- **Nube en claro:** fondo blanco `#FFFFFF` (antes `#EEF3FA`) y tarjetas blancas, separadas por su sombra y un borde `#E3EAF3`. Los campos van rellenos en `#F0F4FA` con la línea de abajo en `#75859A` (3,41:1).
+- **Modo oscuro más profundo en los seis:**
+
+| Tema          | Fondo     | Tarjeta   | Apagado / campo relleno | Pista     |
+| ------------- | --------- | --------- | ----------------------- | --------- |
+| Mimi y Simple | `#0E0D12` | `#17161C` | `#1F1E26`               | `#302F38` |
+| Mono          | `#0A0A0A` | `#141414` | `#1E1E1E`               | `#2E2E2E` |
+| Nube          | `#0B0E14` | `#141924` | `#1C2331`               | `#2B3546` |
+| Tinta         | `#0F0E0C` | `#0F0E0C` | `#1C1B17`               | `#3B3932` |
+| Pop           | `#120E1B` | `#1B1726` | `#2E2742`               | `#1B1726` |
+
+- **Pop en oscuro:** la sombra dura pasa de negra a violeta `#6D52B5`, porque la negra no se ve sobre un fondo tan oscuro.
+- Los colores de texto, los principales y los bordes no cambian. El resto de las vistas del lienzo conserva el oscuro anterior: manda esta tabla.

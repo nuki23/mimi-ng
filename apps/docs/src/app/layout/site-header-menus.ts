@@ -3,7 +3,7 @@ import { MimiBadge } from '@/components/ui/badge';
 import { MimiDropdownMenuImports } from '@/components/ui/dropdown-menu';
 import { MimiListPill } from '@/components/ui/utils/list-pill';
 import type { MimiSize } from '@/components/ui/utils/size';
-import { SITE_PRESETS, type SitePreset, SitePresetService } from '../core/site-preset.service';
+import { SITE_PRESETS, SitePresetService } from '../core/site-preset.service';
 import { SiteSizeService } from '../core/site-size.service';
 import { LANGUAGES, SITE_LOCALE } from '../i18n/locale';
 import { SiteLocaleService } from '../i18n/site-locale.service';
@@ -14,8 +14,6 @@ const SIZES: readonly MimiSize[] = ['sm', 'md', 'lg'];
 /** El anillo del foco de teclado también en lo elegido: su sombra (el borde violeta) lo tapaba. */
 const CHECKED_RING =
   'in-data-[nav=keyboard]:aria-checked:focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]';
-const SWATCH =
-  'flex shrink-0 [&>*]:size-[18px] [&>*]:rounded-full [&>*]:border-2 [&>*]:border-[color:var(--mimi-popover)] [&>:last-child]:-ml-[7px]';
 
 /** El check de lo elegido: solo en «Simple» y en alto contraste; en «Mimi» lo dice la píldora. */
 @Component({
@@ -45,8 +43,8 @@ export class MenuCheck {}
  *
  * - **Idioma:** Español e English (1.0-22): el actual marcado; el otro abre la misma página en ese
  *   idioma, recargando (`switchLocale`).
- * - **Tema:** los temas que tiene el sitio (Mimi y Simple; los otros son la 1.0-21), el tamaño
- *   de los componentes (`sm · md · lg`, todo el sitio) y «Crea el tuyo · Próximamente».
+ * - **Tema:** los temas de Mimi (`SITE_PRESETS`; cada uno se descarga al elegirlo), el tamaño de los
+ *   componentes (`sm · md · lg`, todo el sitio) y «Crea el tuyo · Próximamente».
  */
 @Component({
   selector: 'app-site-header-menus',
@@ -153,9 +151,19 @@ export class MenuCheck {}
           @for (theme of themes; track theme.id) {
             <mimi-menu-radio-item [value]="theme.id" [textValue]="theme.name" [class]="themeItem">
               <span class="flex min-w-0 flex-1 items-center gap-2.5 text-left">
-                <!-- Dos círculos: Mimi, del color principal; Simple, en gris (tokens). -->
-                <span aria-hidden="true" data-slot="swatch" [class]="swatch[theme.id]">
-                  <span></span><span></span>
+                <!-- Dos círculos con los colores del tema: 18 px, uno sobre otro, con un filo del
+                     color del panel. -->
+                <span
+                  aria-hidden="true"
+                  data-slot="swatch"
+                  class="flex shrink-0 [&>:last-child]:-ml-[7px]"
+                >
+                  @for (color of theme.swatch; track color) {
+                    <span
+                      class="size-[18px] rounded-full border-2 border-popover shadow-[shadow:0_0_0_1px_var(--mimi-border)]"
+                      [style.background]="color"
+                    ></span>
+                  }
                 </span>
                 <span class="min-w-0 flex-1 truncate">{{ theme.name }}</span>
                 <svg appMenuCheck></svg>
@@ -240,12 +248,6 @@ export class SiteHeaderMenus {
     'aria-checked:[--mimi-pill-bg:var(--mimi-selected-bg,var(--mimi-highlight-bg,var(--mimi-accent)))] aria-checked:bg-[color:var(--mimi-pill-paint,var(--mimi-selected-bg,transparent))] aria-checked:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
     CHECKED_RING,
   ].join(' ');
-
-  /** Los dos círculos de cada tema: 18 px, uno sobre otro, con un filo del color del panel. */
-  protected readonly swatch: Record<SitePreset, string> = {
-    mimi: `${SWATCH} [&>:first-child]:bg-primary [&>:last-child]:bg-[color:color-mix(in_srgb,var(--mimi-primary)_42%,var(--mimi-popover))]`,
-    simple: `${SWATCH} [&>:first-child]:bg-muted-foreground [&>:last-child]:bg-[color:color-mix(in_srgb,var(--mimi-muted-foreground)_35%,var(--mimi-popover))]`,
-  };
 
   /**
    * El control segmentado, como Toggle Group: 38 px por fuera y piezas de 28 (en la hoja, 54 y 44).

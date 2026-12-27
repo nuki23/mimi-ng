@@ -534,8 +534,16 @@ test.describe('la luz', () => {
               return { color, x: r.x, y: r.y, width: r.width, height: r.height };
             }, size);
             const { x, y, width, height } = await box(button);
-            const ratios: number[] = [];
+            // En reposo (0.12.0), la luz está arriba a la izquierda, y siempre encendida.
+            await page.mouse.move(2, 2);
+            await button.evaluate((el: HTMLElement) => {
+              el.style.removeProperty('--mimi-mx');
+              el.style.removeProperty('--mimi-my');
+            });
+            await expect(button).not.toHaveAttribute('data-light');
+            const ratios = [await worstContrast(page, text)];
             for (const [px, py] of [
+              [width * 0.22, height * 0.2],
               [width / 2, 2],
               [width / 2, height / 2],
               [2, height / 2],
@@ -575,12 +583,21 @@ test.describe('la luz', () => {
         return [image.at(3, middle), image.at(b.width - 4, middle)].map((rgb) => rgb[1]);
       };
       await page.mouse.move(2, 2);
-      const rest = await near();
+      // En reposo también hay luz (0.12.0): se compara con el botón sin ella.
+      const rest = (value: string) =>
+        page.evaluate(
+          (v) => document.documentElement.style.setProperty('--mimi-glow-rest', v),
+          value,
+        );
+      await rest('0');
+      await page.waitForTimeout(500);
+      const off = await near();
+      await rest('1');
       await page.mouse.move(b.x + 6, b.y + middle);
       await page.waitForTimeout(500);
       const lit = await near();
-      expect(lit[0] - rest[0], 'junto al puntero').toBeGreaterThan(40);
-      expect(lit[1] - rest[1], 'al otro lado').toBeLessThan(12);
+      expect(lit[0] - off[0], 'junto al puntero').toBeGreaterThan(40);
+      expect(lit[1] - off[1], 'al otro lado').toBeLessThan(12);
     });
 
     test('un sólido la lleva blanca; con la luz en 0 no se enciende', async ({ page }) => {

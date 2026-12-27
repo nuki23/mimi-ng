@@ -1,8 +1,10 @@
+import { SITE_PRESETS } from '../core/site-preset.service';
 import { plainText } from '../doc-page/doc-text';
 import type { PieceGuide } from '../doc-page/piece-guide';
 import { pieceId, pieceName, piecesOf } from '../doc-page/piece-guide';
 import { type SiteText, SITE_TEXT_ES } from '../i18n/es/site';
 import { DOCS_NAV, type DocsNavItem, type DocsNavSection } from '../layout/docs-nav';
+import { THEME_TEXT } from '../pages/docs/theme/theme-text';
 import type { ContentEntry } from './content';
 import { markdownPath } from './llms';
 
@@ -57,6 +59,17 @@ export interface ManifestPiece {
   accessibility: readonly string[];
 }
 
+/** Un tema (0.12.0). Los componentes son los mismos con todos. */
+export interface ManifestTheme {
+  /** El nombre en la CLI: `ng g mimi-theme <id>`. */
+  id: string;
+  name: string;
+  purpose: string;
+  /** Mimi es el de fábrica: llega con `ng add`. */
+  install: string;
+  url: string;
+}
+
 export interface Manifest {
   name: 'mimi';
   schema: number;
@@ -66,6 +79,7 @@ export interface Manifest {
   docs: string;
   components: readonly ManifestPiece[];
   blocks: readonly ManifestPiece[];
+  themes: readonly ManifestTheme[];
 }
 
 const row = (r: ManifestRow): ManifestRow => ({
@@ -153,5 +167,12 @@ export function buildManifest(
     docs: `${base}/llms.txt`,
     components,
     blocks,
+    themes: SITE_PRESETS.map(({ id, name, load }) => ({
+      id,
+      name,
+      purpose: THEME_TEXT[t.lang === 'en' ? 'en' : 'es'].themes[id],
+      install: load ? `ng g mimi-theme ${id}` : 'ng add @mimi-ng/cli',
+      url: `${base}/docs/theme`,
+    })),
   };
 }

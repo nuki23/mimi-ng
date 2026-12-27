@@ -314,7 +314,7 @@ describe('MimiPagination', { timeout: 20_000 }, () => {
   it('tamaños, variantes, data-* y class con cn()', async () => {
     const { fixture, h, nav, next, field } = await setup();
     for (const cls of [
-      'rounded-[calc(var(--mimi-group-piece-radius,9999px)_+_5px)]',
+      'rounded-[min(calc(var(--mimi-group-piece-radius,9999px)_+_5px),calc(var(--mimi-group-piece-radius,9999px)*100))]',
       'p-[var(--mimi-group-p,3px)]',
       'gap-[4px]',
       'mimi-light',

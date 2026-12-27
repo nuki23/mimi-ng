@@ -2,6 +2,83 @@
 
 Todos los cambios de `@mimi-ng/cli` y de los componentes que copia. Mimi usa [versionado semántico](https://semver.org/lang/es/): desde la 0.9.0 y hasta la 1.0, un cambio incompatible solo entra si es imprescindible, y va marcado como ruptura con cómo actualizar (ver [`docs/spec.md`](docs/spec.md), sección 12).
 
+## 0.12.0 (26/12/2026): seis temas, y luz en los botones sólidos
+
+**Sin rupturas.** Ningún selector, entrada, salida, atributo `data-*` ni nombre de variable cambia ni se quita. Tres temas nuevos, Nube, Tinta y Pop, que se agregan con un comando. En el tema «Mimi» se ven distintas dos cosas: la luz de los botones y el modo oscuro, más profundo.
+
+### Cómo actualizar desde la 0.11.1
+
+Instala la 0.12.0 (`npm i -D @mimi-ng/cli@0.12.0`, o con tu gestor) y ejecuta `ng g mimi` con **todos** tus componentes; con `--dry-run` ves antes lo que haría. Cambian casi todos: aceptan más variables para los temas nuevos, pero sin ellas no cambian de aspecto.
+
+Revisa esto en tu app:
+
+- **Los botones sólidos ahora tienen luz también en reposo** (temas «Mimi» y «Mono»): una banda clara arriba a la izquierda, que sigue al puntero y se queda donde este la dejó. Para que solo se enciendan con el puntero, como antes:
+
+  ```ts
+  provideMimiTheme({ effects: { glowRest: false } });
+  ```
+
+  O en tu CSS, después del tema: `:root { --mimi-glow-rest: 0; }`. Para quitar toda la luz, `effects: { glow: false }` (o `--mimi-glow-strength: 0`); si ya lo tenías así, no cambia nada.
+
+- **El modo oscuro es más profundo** en «Mimi» y «Simple»: cambian los fondos; los textos, el color principal y los bordes, no. Los colores que ya hayas puesto tú siguen ganando. Para conservar los fondos de la 0.11.1:
+
+  ```ts
+  provideMimiTheme({
+    darkColors: {
+      background: 'oklch(0.205 0.014 292)',
+      card: 'oklch(0.235 0.014 292)',
+      popover: 'oklch(0.26 0.014 292)',
+      muted: 'oklch(0.27 0.014 292)',
+      secondary: 'oklch(0.3 0.014 292)',
+      accent: 'oklch(0.3 0.014 292)',
+      glass: 'oklch(0.205 0 0 / 0.7)',
+    },
+    darkVariables: {
+      '--mimi-track': 'color-mix(in oklab, var(--mimi-foreground) 16%, var(--mimi-background))',
+    },
+  });
+  ```
+
+  Con «Simple», lo mismo sobre su preset: `{ ...MIMI_THEME_SIMPLE, darkColors: { … }, darkVariables: { ...MIMI_THEME_SIMPLE.darkVariables, '--mimi-track': … } }`. Si solo cambiaste el fondo o la tarjeta, mira que sigan combinando con los demás.
+
+- **Con «Reducir movimiento»,** la luz de los botones sólidos se queda quieta en su esquina (antes no se veía).
+- **`MIMI_THEME_NEUTRAL`** se pone al día y se llama también `MIMI_THEME_MONO` (los dos nombres sirven): en claro, el negro es algo más suave; las tarjetas oscuras, algo más claras; los textos y los bordes se marcan más y en oscuro el botón principal es blanco con luz negra. Ahora trae también `variables` y `darkVariables`, y su `name` es `mono`: si lo extiendes con las tuyas, mezcla las dos (`variables: { ...MIMI_THEME_NEUTRAL.variables, … }`); y si le cambias el color principal en oscuro, pon `'--mimi-primary-solid-glow': 'initial'` en `darkVariables` para volver a la luz blanca.
+- **`effects.motion`** (`--mimi-motion-scale`) ahora también alcanza las duraciones que cada componente tenía escritas. Con `0`, solo se mueven los indicadores de carga.
+- **El tema «Simple»** se ve igual que en la 0.11.1, salvo los fondos del modo oscuro y lo que se arregla.
+
+### Temas
+
+```bash
+ng g mimi-theme nube
+```
+
+- **Nube:** azul sobre blanco, con sombras de color en vez de bordes. Los campos llevan una sola línea abajo y los botones suben con el puntero.
+- **Tinta:** papel y tinta. Todo recto, líneas de 1 px, sin sombras ni movimiento; lo elegido va en tinta sólida.
+- **Pop:** amarillo, borde negro de 2 px y sombra dura. Al presionar un botón, baja sobre su sombra.
+- **Mono** y **Simple** ya vienen con Mimi.
+
+El comando copia el tema (un archivo, tuyo) y te dice la línea para `app.config.ts` y cómo poner sus letras; no edita tus archivos ni instala nada. Después, `ng g mimi` lo actualiza. Los seis cumplen el contraste AA en claro y en oscuro.
+
+**Para tu propio tema:** `fonts` acepta `heading`, `label`, `number` y `button`, y hay variables opcionales nuevas para los redondos, el texto y el borde del color principal, las tramas, el borde de los estados y el botón presionado. La lista, en [`docs/spec.md`](docs/spec.md), sección 6.8.
+
+### Componentes
+
+**Arreglado:**
+
+- **Toolbar e Image Preview:** el anillo del foco de un botón deshabilitado se veía apagado.
+- **Calendar, Date Picker y Date Range:** lo mismo en un día que no se puede elegir.
+- **Date Picker, Date Range, Time Picker y Color Picker, en alto contraste:** el campo con el foco lleva un contorno; antes solo cambiaba el color de su borde.
+- **Toolbar `sm`:** el contador tapaba casi la mitad del ícono.
+- **File Upload:** el texto de ayuda no llegaba al contraste al arrastrar un archivo encima (4,35:1; ahora, el color del texto).
+- **Botones dentro de una tarjeta con luz:** la luz del botón se movía con el puntero lejos de él.
+
+### Documentación
+
+- **Tema:** una tarjeta por tema, con una muestra de componentes reales, «Usar», «Descargar .css» y su comando. El menú del sitio tiene los seis, cada uno con sus letras.
+- **El manifiesto para IA** (`mimi.json`) lista los temas, en `themes`.
+- **Con la letra del navegador al doble, a 360 px,** ya no se cortan «Copiar como Markdown», el código en línea ni las demos de Input, Toolbar, Command e Image Preview. La demo de teléfono de Data Table ya no se sale de su tarjeta, y las de Image Preview se ven en Firefox (medían 0 px).
+- **Si un archivo del sitio llegó mal,** la recarga automática ahora los corrige todos; a veces dejaba uno mal y mostraba el aviso.
+
 ## 0.11.1 (26/12/2026): los ocho componentes que faltaban, en el estilo «Mimi»
 
 **Sin rupturas.** Command, Sheet, Sidebar, Tree, File Upload, Color Picker, Image Preview y Toolbar pasan a la píldora y a los altos de la 0.11.0. Ningún selector, entrada, salida, atributo `data-*` ni nombre de variable cambia. **El tema «Simple» se ve igual que en la 0.11.0,** salvo en lo que se arregla.

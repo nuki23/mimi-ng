@@ -39,7 +39,7 @@ const G2_EXPECTED: Record<string, readonly [light: string, dark: string]> = {
   ],
   track: [
     'color-mix(in oklab, var(--mimi-foreground) 12%, var(--mimi-background))',
-    'color-mix(in oklab, var(--mimi-foreground) 16%, var(--mimi-background))',
+    'color-mix(in oklab, var(--mimi-foreground) 18%, var(--mimi-background))',
   ],
   'track-fill': ['var(--mimi-primary)', 'var(--mimi-primary)'],
   thumb: ['oklch(1 0 0)', 'oklch(0.985 0 0)'],

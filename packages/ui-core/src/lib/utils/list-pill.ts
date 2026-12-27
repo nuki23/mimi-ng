@@ -24,11 +24,17 @@ export const listPillStyles =
  * de `--mimi-pill-bg` (el token del componente) o del tema.
  */
 export const listItemActiveStyles =
-  'data-[active=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg,var(--mimi-highlight-bg,var(--mimi-accent))))] data-[active=true]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-highlight-shadow,0_0_transparent))]';
+  'data-[active=true]:bg-[image:var(--mimi-hover-pattern,none)] data-[active=true]:[background-size:var(--mimi-pattern-size,auto)] data-[active=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg,var(--mimi-highlight-bg,var(--mimi-accent))))] data-[active=true]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-highlight-shadow,0_0_transparent))]';
 
-/** El ítem elegido (`aria-selected`): el texto en el color de lo elegido y, sin píldora, su fondo. */
+/**
+ * El ítem elegido (`aria-selected`): el texto en el color de lo elegido y, sin píldora, su fondo. Un
+ * tema que lo pinta de un color sólido pone `--mimi-selected-over` (su fondo también con el puntero
+ * encima) y `--mimi-selected-muted` (los textos tenues y el anillo del foco de dentro). Si además le
+ * pone un borde (`--mimi-selected-shadow`), `--mimi-selected-ring-width` hace el anillo más grueso
+ * que él: si no, el foco solo cambiaría el color del borde.
+ */
 export const listItemSelectedStyles =
-  'aria-selected:bg-[color:var(--mimi-pill-paint,var(--mimi-selected-bg,transparent))] aria-selected:font-[weight:var(--mimi-selected-font-weight,inherit)] aria-selected:text-[color:var(--mimi-selected-fg,inherit)] aria-selected:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]';
+  'aria-selected:data-[active=true]:bg-[color:var(--mimi-selected-over,var(--mimi-pill-paint,var(--mimi-pill-bg,var(--mimi-highlight-bg,var(--mimi-accent)))))] aria-selected:[--mimi-hover-pattern:none] aria-selected:[--mimi-ring-here:var(--mimi-selected-muted)] aria-selected:[--mimi-ring-width-here:var(--mimi-selected-ring-width)] aria-selected:[--mimi-primary-text:var(--mimi-selected-muted)] aria-selected:[--mimi-muted-here:var(--mimi-selected-muted)] aria-selected:bg-[color:var(--mimi-pill-paint,var(--mimi-selected-bg,transparent))] aria-selected:font-[weight:var(--mimi-selected-font-weight,inherit)] aria-selected:text-[color:var(--mimi-selected-fg,inherit)] aria-selected:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]';
 
 const PILL =
   '-z-10 bg-[color:var(--mimi-pill-bg,var(--mimi-highlight-bg,var(--mimi-accent)))] shadow-[shadow:var(--mimi-highlight-shadow,0_0_transparent)] data-[selected]:bg-[color:var(--mimi-pill-selected,var(--mimi-selected-bg,var(--mimi-accent)))] data-[selected]:shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]';

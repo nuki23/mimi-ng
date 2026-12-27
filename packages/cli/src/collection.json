@@ -17,6 +17,11 @@
       "factory": "./ui/index#ui",
       "schema": "./ui/schema.json",
       "description": "Agrega componentes de Mimi (varios a la vez) con sus dependencias."
+    },
+    "mimi-theme": {
+      "factory": "./theme/index#theme",
+      "schema": "./theme/schema.json",
+      "description": "Agrega un tema de Mimi: mono, simple, nube, tinta o pop."
     }
   }
 }

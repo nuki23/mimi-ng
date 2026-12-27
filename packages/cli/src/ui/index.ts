@@ -9,6 +9,7 @@ import { hasDirective, insertAfterTheme } from '../init/css';
 import { INIT_ITEMS } from '../init/items';
 import { normalizePath, relativePath } from '../init/paths';
 import { isPageBlock, registry, resolveItems } from '../registry';
+import { installedThemes, themeVersions } from '../theme/themes';
 import {
   PAGE_NAME,
   type PageTarget,
@@ -99,8 +100,9 @@ interface Plan {
   /** Ítems a copiar: los pedidos y sus registryDependencies, sin repetir. */
   items: string[];
   /**
-   * Lo que copia init (el tema y sus utilidades) que no está en `items`: se revisa siempre, para
-   * que el tema no quede en una versión anterior a la de los componentes.
+   * Lo que copia init (el tema y sus utilidades) y los temas de `ng g mimi-theme` que no están en
+   * `items`: se revisa siempre, para que el tema no quede en una versión anterior a la de los
+   * componentes.
    */
   implicit: string[];
   /** Paquetes que se agregan a package.json (los que el proyecto no tiene). */
@@ -272,11 +274,13 @@ function inspect(tree: Tree, options: UiOptions): Plan {
   // Lo que pedirían todos los ítems; addPackages lo recalcula con lo que de verdad se escribió.
   const newPackages = packagesFor(tree, items, installed);
 
-  const implicit = [...new Set(INIT_ITEMS.flatMap((item) => resolveItems(item)))].filter(
-    (item) => !items.includes(item),
-  );
-
   const componentsDir = normalizePath(config.aliases?.components ?? 'src/app/components/ui');
+  // Lo que copia init y los temas agregados con `ng g mimi-theme`.
+  const implicit = [
+    ...new Set(INIT_ITEMS.flatMap((item) => resolveItems(item))),
+    ...installedThemes(tree, config, componentsDir),
+  ].filter((item) => !items.includes(item));
+
   const blocksDir = normalizePath(config.aliases?.blocks ?? defaultBlocksDir(componentsDir));
   const pagesDir = normalizePath(config.aliases?.pages ?? defaultPagesDir(componentsDir));
   const { pages, legacyPages } = planPages(tree, config, items, options.name, blocksDir, pagesDir);
@@ -670,6 +674,8 @@ function updateMimiConfig(plan: Plan, report: FileReport): Rule {
         : { version: registry.version };
     }
     const next: MimiConfig = { ...plan.config, components };
+    const themes = themeVersions(plan.config, plan.implicit, blocked);
+    if (themes) next.themes = themes;
     // La 0.1.0 escribía "vivid": desde la 0.8.0 no es un sinónimo; se corrige al reescribir.
     if (next.style === 'vivid') next.style = 'mimi';
     if (Object.keys(blocks).length > 0) {

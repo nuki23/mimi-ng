@@ -119,6 +119,21 @@
         "theme/index.ts"
       ]
     },
+    "theme/nube": {
+      "type": "theme",
+      "files": ["theme/nube.ts"],
+      "registryDependencies": ["theme"]
+    },
+    "theme/pop": {
+      "type": "theme",
+      "files": ["theme/pop.ts"],
+      "registryDependencies": ["theme"]
+    },
+    "theme/tinta": {
+      "type": "theme",
+      "files": ["theme/tinta.ts"],
+      "registryDependencies": ["theme"]
+    },
     "accordion": {
       "type": "component",
       "files": ["components/accordion/accordion.ts", "components/accordion/index.ts"],

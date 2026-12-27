@@ -77,7 +77,7 @@ describe('MimiSwitch', () => {
       'border-[length:var(--mimi-border-width,1px)]',
       'border-[color:var(--mimi-choice-switch-border,transparent)]',
       'p-[calc(0.125rem_-_var(--mimi-border-width,1px))]',
-      'rounded-full',
+      'rounded-[var(--mimi-radius-full,9999px)]',
       'bg-[color:var(--mimi-switch-track-off,var(--mimi-switch-off))]',
     ]) {
       expect(btn.classList).toContain(cls);
@@ -99,8 +99,8 @@ describe('MimiSwitch', () => {
     );
     const thumb = btn.querySelector('span')!;
     for (const cls of [
-      'size-[calc(var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))_-_0.25rem)]',
-      'rounded-full',
+      'size-[calc(var(--mimi-switch-h,var(--mimi-switch-height,1.25rem))_-_0.25rem_-_2*var(--mimi-thumb-inset,0px))]',
+      'rounded-[var(--mimi-thumb-radius,var(--mimi-radius-full,9999px))]',
       'bg-[color:var(--mimi-switch-thumb,var(--mimi-choice-thumb,var(--mimi-background)))]',
       'shadow-thumb',
       'mimi-transition',

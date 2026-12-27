@@ -57,7 +57,7 @@ const SPECTRUM =
   'linear-gradient(to right, rgb(255 0 0), rgb(255 255 0), rgb(0 255 0), rgb(0 255 255), rgb(0 0 255), rgb(255 0 255), rgb(255 0 0))';
 
 const THUMB =
-  'pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-[length:var(--mimi-color-picker-knob-line,calc(var(--mimi-border-width,1px)*2))] border-[color:var(--mimi-color-picker-thumb-border,oklch(1_0_0))] shadow-[shadow:var(--mimi-color-picker-thumb-shadow,var(--mimi-color-picker-knob-shadow,0_0_0_1px_oklch(0_0_0/.25),0_2px_4px_oklch(0_0_0/.3)))]';
+  'pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-[var(--mimi-radius-full,9999px)] border-[length:var(--mimi-color-picker-knob-line,calc(var(--mimi-border-width,1px)*2))] border-[color:var(--mimi-color-picker-thumb-border,oklch(1_0_0))] shadow-[shadow:var(--mimi-color-picker-thumb-shadow,var(--mimi-color-picker-knob-shadow,0_0_0_1px_oklch(0_0_0/.25),0_2px_4px_oklch(0_0_0/.3)))]';
 /*
  * Alto contraste (0.11.1): los colores de aquí son el dato, no el tema, así que el navegador no los
  * cambia (`forced-color-adjust: none`); el borde, el foco y el anillo de lo elegido sí van con los
@@ -88,7 +88,7 @@ const SWATCH_ON = cn(
   'shadow-[shadow:var(--mimi-color-picker-swatch-selected-shadow,var(--mimi-picked-ring,0_0_0_2px_var(--mimi-popover),0_0_0_4px_var(--mimi-foreground)))] focus-visible:outline-offset-[var(--mimi-picked-focus,2px)]',
   pickedForcedStyles,
 );
-const PALETTE_SWATCH = cn(SWATCH_BASE, 'aspect-square rounded-full');
+const PALETTE_SWATCH = cn(SWATCH_BASE, 'aspect-square rounded-[var(--mimi-radius-full,9999px)]');
 const RECENT_SWATCH = cn(
   SWATCH_BASE,
   'aspect-square rounded-[var(--mimi-round,var(--mimi-radius-sm))]',
@@ -127,7 +127,7 @@ const FORMAT_PILL = cn(
   'bg-[color:var(--mimi-selected-bg,var(--mimi-background))] shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]',
 );
 const SECTION_TITLE =
-  'text-[length:var(--mimi-section-text,0.6875rem)] font-semibold tracking-[var(--mimi-section-tracking,.06em)] text-muted-foreground [text-transform:var(--mimi-section-case,uppercase)]';
+  'font-[family-name:var(--mimi-font-label,revert-layer)] text-[length:var(--mimi-section-text,0.6875rem)] font-semibold tracking-[var(--mimi-section-tracking,.06em)] text-muted-foreground [text-transform:var(--mimi-section-case,uppercase)]';
 
 const toHsv = (hex: string): MimiHsv | null => {
   const rgb = mimiHexToRgb(hex);
@@ -215,7 +215,7 @@ let nextId = 0;
         #hueBar
         role="slider"
         data-slot="hue"
-        class="relative h-[var(--mimi-color-picker-hue-height,var(--mimi-color-picker-hue-h,12px))] flex-1 cursor-pointer touch-none rounded-full"
+        class="relative h-[var(--mimi-color-picker-hue-height,var(--mimi-color-picker-hue-h,12px))] flex-1 cursor-pointer touch-none rounded-[var(--mimi-radius-full,9999px)]"
         [class]="sliderFocus"
         [style.background]="spectrum"
         [attr.tabindex]="disabled() ? -1 : 0"
@@ -243,7 +243,7 @@ let nextId = 0;
       <span
         aria-hidden="true"
         data-slot="current"
-        class="size-7 shrink-0 rounded-full"
+        class="size-7 shrink-0 rounded-[var(--mimi-radius-full,9999px)]"
         [class]="swatchEdge"
         [style.background-color]="hex()"
       ></span>
@@ -732,7 +732,7 @@ let nextInputId = 0;
         <span
           aria-hidden="true"
           data-slot="swatch"
-          class="size-[var(--mimi-color-picker-chip,1.25rem)] shrink-0 rounded-full"
+          class="size-[var(--mimi-color-picker-chip,1.25rem)] shrink-0 rounded-[var(--mimi-radius-full,9999px)]"
           [class]="swatchEdge"
           [style.background-color]="swatch()"
         ></span>
@@ -752,7 +752,7 @@ let nextInputId = 0;
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
-          class="size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(.2,.8,.2,1)] [display:var(--mimi-color-picker-chevron,none)] in-aria-expanded:rotate-180 motion-reduce:transition-none"
+          class="size-4 shrink-0 text-muted-foreground transition-transform duration-[calc(200ms*var(--mimi-motion-scale,1))] ease-[cubic-bezier(.2,.8,.2,1)] [display:var(--mimi-color-picker-chevron,none)] in-aria-expanded:rotate-180 motion-reduce:transition-none"
         >
           <path d="m6 9 6 6 6-6" />
         </svg>

@@ -173,8 +173,8 @@ describe('ThemePage', () => {
     const copy = Array.from(el.querySelectorAll('app-copy-button button')).map((b) =>
       b.getAttribute('aria-label'),
     );
-    // El primero es el del código de «Los temas de Mimi» (cómo activar «Simple»).
-    expect(copy).toEqual(['Copiar código', 'Copiar preset', 'Copiar CSS']);
+    // Antes van los de «Los temas de Mimi»: los seis comandos y el código de Nube.
+    expect(copy).toEqual([...Array(7).fill('Copiar código'), 'Copiar preset', 'Copiar CSS']);
     const page = fixture.componentInstance as unknown as { css(): string; code(): string };
     expect(page.css()).toBe(mimiThemeToCss(fixture.componentInstance.preset()));
     expect(page.code()).toBe(themePresetCode(fixture.componentInstance.preset()));

@@ -46,10 +46,10 @@ export type MimiSliderShowValue = 'auto' | 'always' | 'never';
 export type MimiSliderValue = number | [number, number] | null;
 
 const THUMB_BASE = cn(
-  'absolute top-1/2 box-border -translate-y-1/2 cursor-grab rounded-full border-[length:calc(var(--mimi-border-width,1px)*2)] mimi-touch',
+  'absolute top-1/2 box-border -translate-y-1/2 cursor-grab rounded-[var(--mimi-radius-full,9999px)] border-[length:calc(var(--mimi-border-width,1px)*2)] mimi-touch',
   'size-[var(--mimi-slider-thumb-s,var(--mimi-slider-thumb-size,20px))] bg-[color:var(--mimi-slider-thumb,var(--mimi-thumb,var(--mimi-background)))]',
   'shadow-[shadow:var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral))]',
-  '[transition:box-shadow_.2s_ease,scale_.15s_cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none',
+  '[transition:box-shadow_calc(.2s*var(--mimi-motion-scale,1))_ease,scale_calc(.15s*var(--mimi-motion-scale,1))_cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none',
   // Hover y arrastre suman el halo a la sombra del pulgar (su token), con tipo (estilos 8).
   'not-aria-disabled:not-aria-readonly:hover:shadow-[shadow:var(--mimi-slider-thumb-hover-shadow,0_0_0_6px_var(--mimi-ring-soft),var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]',
   // Clic: le crece el halo, como a Button (profundidad B); el pulgar no se hunde, crece al
@@ -67,7 +67,11 @@ const FILL = {
     bg: 'bg-[color:var(--mimi-slider-fill,var(--mimi-track-fill,var(--mimi-primary)))]',
     border: 'border-[color:var(--mimi-slider-fill,var(--mimi-track-fill,var(--mimi-primary)))]',
   },
-  error: { bg: 'bg-destructive', border: 'border-destructive' },
+  error: {
+    bg: 'bg-destructive',
+    border:
+      'border-destructive shadow-[shadow:var(--mimi-choice-error-shadow,var(--mimi-slider-thumb-shadow,var(--mimi-shadow-neutral)))]',
+  },
 } as const;
 
 /**
@@ -86,14 +90,14 @@ const FILL = {
     <span
       aria-hidden="true"
       data-slot="track"
-      class="absolute inset-x-0 h-[var(--mimi-slider-h,var(--mimi-slider-height,6px))] rounded-full bg-[color:var(--mimi-slider-track,var(--mimi-track,var(--mimi-input)))] forced-colors:border-[length:var(--mimi-border-width,1px)]"
+      class="absolute inset-x-0 h-[var(--mimi-slider-h,var(--mimi-slider-height,6px))] rounded-[var(--mimi-radius-full,9999px)] bg-[color:var(--mimi-slider-track,var(--mimi-track,var(--mimi-input)))] forced-colors:border-[length:var(--mimi-border-width,1px)]"
     ></span>
     <!-- En alto contraste el navegador quita los fondos: la pista lleva un borde y la parte llena,
       el color del sistema para lo resaltado. Fuera de ese modo, nada cambia. -->
     <span
       aria-hidden="true"
       data-slot="fill"
-      class="absolute h-[var(--mimi-slider-h,var(--mimi-slider-height,6px))] rounded-full forced-colors:forced-color-adjust-none forced-colors:bg-[color:Highlight]"
+      class="absolute h-[var(--mimi-slider-h,var(--mimi-slider-height,6px))] rounded-[var(--mimi-radius-full,9999px)] forced-colors:forced-color-adjust-none forced-colors:bg-[color:Highlight]"
       [class]="fillClass()"
       [style.inset-inline-start.%]="fillStart()"
       [style.width.%]="fillWidth()"
@@ -102,10 +106,10 @@ const FILL = {
       <span
         aria-hidden="true"
         data-slot="mark"
-        class="absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full ltr:-translate-x-1/2 rtl:translate-x-1/2"
+        class="absolute top-1/2 size-1.5 -translate-y-1/2 rounded-[var(--mimi-radius-full,9999px)] ltr:-translate-x-1/2 rtl:translate-x-1/2"
         [class]="
           mark.inside
-            ? 'bg-primary-foreground'
+            ? 'bg-[color:var(--mimi-track-mark,var(--mimi-primary-foreground))]'
             : 'bg-[color:color-mix(in_oklab,var(--mimi-foreground)_30%,transparent)]'
         "
         [style.inset-inline-start.%]="mark.percent"
@@ -150,7 +154,7 @@ const FILL = {
           <span
             aria-hidden="true"
             data-slot="bubble"
-            class="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-[var(--mimi-tooltip-radius,7px)] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-tooltip px-2 py-1 text-xs font-semibold whitespace-nowrap text-tooltip-foreground tabular-nums shadow-[shadow:var(--mimi-float-shadow,0_0_transparent)] forced-colors:border-[length:var(--mimi-border-width,1px)]"
+            class="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-[var(--mimi-tooltip-radius,7px)] border-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-tooltip px-2 py-1 font-[family-name:var(--mimi-font-number,revert-layer)] text-xs font-semibold whitespace-nowrap text-tooltip-foreground tabular-nums shadow-[shadow:var(--mimi-float-shadow,0_0_transparent)] forced-colors:border-[length:var(--mimi-border-width,1px)]"
             >{{ thumb.text
             }}<span
               class="absolute -bottom-[3px] left-1/2 -ml-[3.5px] size-[7px] rotate-45 border-r-[length:var(--mimi-rim-width,0px)] border-b-[length:var(--mimi-rim-width,0px)] border-[color:var(--mimi-rim,transparent)] bg-tooltip forced-colors:-bottom-[4px] forced-colors:border-r-[length:var(--mimi-border-width,1px)] forced-colors:border-b-[length:var(--mimi-border-width,1px)]"

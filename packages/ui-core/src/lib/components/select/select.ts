@@ -216,7 +216,7 @@ const LIST_CLASSES =
 const OPTION_CLASSES = cn(
   'flex h-[var(--mimi-select-option-height,var(--mimi-list-h,var(--mimi-list-item-height,34px)))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] text-[length:var(--mimi-list-text,0.875rem)] leading-5 select-none',
   'rounded-[var(--mimi-select-option-radius,var(--mimi-radius-option,var(--mimi-list-radius,var(--mimi-radius-sm))))]',
-  'transition-[background-color] duration-120 ease-[ease] active:scale-(--mimi-press-scale)',
+  'transition-[background-color] duration-[calc(120ms*var(--mimi-motion-scale,1))] ease-[ease] active:scale-(--mimi-press-scale)',
   listItemActiveStyles,
   'aria-disabled:cursor-not-allowed aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:active:scale-100',
 );
@@ -236,7 +236,7 @@ const BUTTON_CLASSES =
   'flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 bg-transparent text-left outline-none after:absolute after:inset-0 disabled:cursor-not-allowed';
 
 const CLEAR_CLASSES = cn(
-  'pointer-events-auto relative mimi-touch-y z-10 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-muted text-muted-foreground',
+  'pointer-events-auto relative mimi-touch-y z-10 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-muted text-muted-foreground',
   'mimi-transition hover:bg-accent hover:text-foreground active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
   // La X solo se ve con el ratón encima, el foco que llegó por teclado o el panel abierto; en
@@ -245,7 +245,7 @@ const CLEAR_CLASSES = cn(
   'hidden group-hover/select:inline-flex group-data-[focus-keyboard]/select:inline-flex group-data-[state=open]/select:inline-flex [@media(hover:none)]:inline-flex',
 );
 const CHEVRON_CLASSES =
-  'size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(.2,.8,.2,1)] group-data-[state=open]/select:rotate-180';
+  'size-4 shrink-0 text-muted-foreground transition-transform duration-[calc(200ms*var(--mimi-motion-scale,1))] ease-[cubic-bezier(.2,.8,.2,1)] group-data-[state=open]/select:rotate-180';
 /** El chevron cuando hay X: se esconde cuando la X se ve. */
 const CHEVRON_WITH_CLEAR_CLASSES = cn(
   CHEVRON_CLASSES,

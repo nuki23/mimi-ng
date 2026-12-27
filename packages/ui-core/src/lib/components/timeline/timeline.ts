@@ -55,7 +55,7 @@ export class MimiTimelineMarker {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'relative z-[1] inline-flex size-[var(--mimi-timeline-marker,1.75rem)] shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0',
+      'relative z-[1] inline-flex size-[var(--mimi-timeline-marker,1.75rem)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--mimi-radius-full,9999px)] bg-muted text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0',
       this.userClass(),
     ),
   );
@@ -63,7 +63,7 @@ export class MimiTimelineMarker {
 
 /** El punto según el estado. Las clases, literales (Tailwind las detecta). */
 const DOT_BASE =
-  'relative z-[1] inline-flex shrink-0 items-center justify-center rounded-full border-[length:calc(var(--mimi-border-width,1px)*2)] mimi-transition';
+  'relative z-[1] inline-flex shrink-0 items-center justify-center rounded-[var(--mimi-radius-full,9999px)] border-[length:calc(var(--mimi-border-width,1px)*2)] mimi-transition';
 const STEP = 'size-[var(--mimi-timeline-marker,1.75rem)]';
 const DOT: Record<MimiTimelineStatus | 'event', string> = {
   done: `${STEP} border-[color:var(--mimi-timeline-done,var(--mimi-primary))] bg-[color:var(--mimi-timeline-done,var(--mimi-primary))] text-[color:var(--mimi-timeline-done-foreground,var(--mimi-primary-foreground))]`,
@@ -108,7 +108,7 @@ const LINE_OTHER = 'bg-[color:var(--mimi-timeline-line-color,var(--mimi-input))]
               <path d="M20 6 9 17l-5-5" />
             </svg>
           } @else if (status() === 'current') {
-            <span class="size-2 rounded-full bg-current"></span>
+            <span class="size-2 rounded-[var(--mimi-radius-full,9999px)] bg-current"></span>
           }
         </span>
       </ng-content>

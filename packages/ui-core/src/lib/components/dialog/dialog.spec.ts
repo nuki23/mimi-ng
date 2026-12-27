@@ -208,7 +208,7 @@ describe('MimiDialog', { timeout: 20_000 }, () => {
     for (const cls of [
       'bg-[color:var(--mimi-dialog-overlay,var(--mimi-overlay))]',
       'backdrop-blur-[var(--mimi-dialog-overlay-blur,var(--mimi-overlay-blur))]',
-      'duration-150!',
+      'duration-[max(1ms,calc(150ms*var(--mimi-motion-scale,1)))]!',
     ]) {
       expect(backdrop().classList).toContain(cls);
     }

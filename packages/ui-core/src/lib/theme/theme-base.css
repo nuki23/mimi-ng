@@ -337,12 +337,14 @@
 
   /* Luz que sigue al puntero (utils/light.ts): color de dentro, color del borde y fuerza (0 la
      apaga y nada escucha el puntero). `-solid`: sobre los botones de color, blanca; por dentro, solo
-     en una banda pegada al borde: detrás del texto bajaría de 4,5:1. */
+     en una banda pegada al borde: detrás del texto bajaría de 4,5:1. `-rest`: cuánto se ve en un
+     sólido sin el puntero (0.12.0; 0 la deja apagada en reposo). */
   --mimi-glow-color: color-mix(in srgb, var(--mimi-primary) 15%, transparent);
   --mimi-glow-edge: var(--mimi-primary);
   --mimi-glow-strength: 1;
-  --mimi-glow-solid: oklch(1 0 0 / 68%);
-  --mimi-glow-solid-edge: oklch(1 0 0 / 75%);
+  --mimi-glow-rest: 1;
+  --mimi-glow-solid: oklch(1 0 0 / 72%);
+  --mimi-glow-solid-edge: oklch(1 0 0 / 72%);
 
   /* Una sola regla de selección: violeta suave con borde = elegido; gris = resaltado (puntero o
      teclado); banda = rango o filas elegidas. */
@@ -984,23 +986,24 @@
 }
 
 .dark {
-  /* Neutros de la marca en oscuro: fondo #171717, texto #FAFAFA; las superficies suben.
-     En «malva medio», como en claro: tono 292, croma 0,014 (0,007 en los casi blancos). */
-  --mimi-background: oklch(0.205 0.014 292);
+  /* Neutros en oscuro (decidido por el usuario el 26/12/2026, más profundos que antes): fondo
+     #0E0D12, tarjeta #17161C, apagado #1F1E26 y pista #302F38; las superficies suben. En malva,
+     como en claro: tono 292, croma 0,011 a 0,015 (0,007 en los casi blancos). */
+  --mimi-background: oklch(0.163 0.011 292);
   --mimi-foreground: oklch(0.985 0.007 292);
-  --mimi-card: oklch(0.235 0.014 292);
+  --mimi-card: oklch(0.204 0.012 292);
   --mimi-card-foreground: oklch(0.985 0.007 292);
-  --mimi-popover: oklch(0.26 0.014 292);
+  --mimi-popover: oklch(0.229 0.014 292);
   --mimi-popover-foreground: oklch(0.985 0.007 292);
   /* #A88FFF con texto #171717 (6,86:1); #793EEA sobre #171717 daría 3,15:1: no sirve para texto. */
   --mimi-primary: var(--mimi-brand-400);
   --mimi-primary-foreground: oklch(0.205 0 0);
   --mimi-brand-text: var(--mimi-brand-400);
-  --mimi-secondary: oklch(0.3 0.014 292);
+  --mimi-secondary: oklch(0.27 0.015 292);
   --mimi-secondary-foreground: oklch(0.985 0.007 292);
-  --mimi-muted: oklch(0.27 0.014 292);
+  --mimi-muted: oklch(0.24 0.015 292);
   --mimi-muted-foreground: oklch(0.74 0.014 292);
-  --mimi-accent: oklch(0.3 0.014 292);
+  --mimi-accent: oklch(0.27 0.015 292);
   --mimi-accent-foreground: oklch(0.985 0.007 292);
   --mimi-destructive: oklch(0.704 0.191 22.216);
   --mimi-destructive-foreground: oklch(0.2 0.04 25);
@@ -1028,7 +1031,7 @@
   --mimi-soft-mix: 18%;
 
   --mimi-overlay: oklch(0 0 0 / 0.6);
-  --mimi-glass: oklch(0.205 0 0 / 0.7);
+  --mimi-glass: oklch(0.163 0 0 / 0.7);
   --mimi-glass-border: oklch(1 0 0 / 0.09);
 
   --mimi-shadow-card:
@@ -1157,7 +1160,7 @@
 
   /* Entradas avanzadas: se repiten las que mezclan otros tokens, por si .dark no está en <html>. */
   --mimi-range: color-mix(in oklab, var(--mimi-primary) 14%, var(--mimi-background));
-  --mimi-track: color-mix(in oklab, var(--mimi-foreground) 16%, var(--mimi-background));
+  --mimi-track: color-mix(in oklab, var(--mimi-foreground) 18%, var(--mimi-background));
   --mimi-track-fill: var(--mimi-primary);
   --mimi-thumb: oklch(0.985 0 0);
   --mimi-chip: var(--mimi-secondary);
@@ -1194,17 +1197,24 @@
   color-scheme: dark;
 }
 
-/* ── Movimiento reducido: sin escala al hacer clic ni transición de scale y translate, sin luz,
-   sin píldora deslizante ni resortes ── */
+/* ── Movimiento reducido: sin escala al hacer clic ni transición de scale y translate, sin píldora
+   deslizante ni resortes. La luz no sigue al puntero (utils/light.ts no lo escucha): la de un botón
+   sólido se ve quieta y las demás no se encienden ── */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --mimi-press-scale: 1;
     --mimi-press-scale-sm: 1;
     --mimi-highlight-motion: 0s;
     --mimi-motion-scale: 0;
-    --mimi-glow-strength: 0;
     --mimi-transition:
       background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
+  }
+}
+
+/* En alto contraste el borde es del sistema: la luz en reposo lo taparía. */
+@media (forced-colors: active) {
+  :root {
+    --mimi-glow-rest: 0;
   }
 }
 
@@ -1230,12 +1240,20 @@
   --color-popover-foreground: var(--mimi-popover-foreground);
   --color-primary: var(--mimi-primary);
   --color-primary-foreground: var(--mimi-primary-foreground);
+  /* Para temas con un principal (o un rojo) muy claro: `text-primary`, `border-primary` y
+     `text-destructive`, del color que sí se lee sobre la página. Sin ellas, el de siempre; con
+     `--theme()`, también el `--color-primary` que pongas en tu `@theme`. */
+  --text-color-primary: var(--mimi-primary-text, --theme(--color-primary));
+  --border-color-primary: var(--mimi-primary-edge, --theme(--color-primary));
+  --text-color-destructive: var(--mimi-destructive-text, --theme(--color-destructive));
   --color-primary-hover: var(--mimi-primary-hover);
   --color-secondary: var(--mimi-secondary);
   --color-secondary-foreground: var(--mimi-secondary-foreground);
   --color-secondary-hover: var(--mimi-secondary-hover);
   --color-muted: var(--mimi-muted);
-  --color-muted-foreground: var(--mimi-muted-foreground);
+  /* `--mimi-muted-here` y `--mimi-ring-here` (internas): el texto tenue y el anillo del foco dentro
+     de algo elegido, si el tema lo pinta de un color sólido (`--mimi-selected-muted`). */
+  --color-muted-foreground: var(--mimi-muted-here, var(--mimi-muted-foreground));
   --color-accent: var(--mimi-accent);
   --color-accent-foreground: var(--mimi-accent-foreground);
   --color-destructive: var(--mimi-destructive);
@@ -1285,7 +1303,7 @@
   --color-input: var(--mimi-input);
   --color-input-hover: var(--mimi-input-hover);
   --color-input-background: var(--mimi-input-background);
-  --color-ring: var(--mimi-ring);
+  --color-ring: var(--mimi-ring-here, var(--mimi-ring));
   --color-ring-soft: var(--mimi-ring-soft);
   --color-overlay: var(--mimi-overlay);
   --color-switch-off: var(--mimi-switch-off);
@@ -1394,35 +1412,40 @@
 /*
  * Borde de luz (0.10.0; utils/light.ts pone `data-light` y las coordenadas del puntero): un brillo
  * por dentro (`::before`, bajo el contenido) y otro en el borde (`::after`, con una máscara que deja
- * solo 1 px). Solo con un puntero fino: con el dedo, el `::after` es de `mimi-touch`.
+ * solo 1 px). El borde, solo con un puntero fino: con el dedo, el `::after` es de `mimi-touch`.
  *
  * El foco tiene que ser más pequeño que la pieza (0.11.0): si la cubre, pinta todo el borde y no se
  * ve que se mueve. Cada pieza pone lo suyo; sin nada, lo de un botón:
  *
- * - `--mimi-light-spot` y `--mimi-light-spot-edge`: el radio por dentro y en el borde (70 y 62 px;
- *   los campos, 100 y 90; las tarjetas, 150 y 120).
+ * - `--mimi-light-spot` y `--mimi-light-spot-edge`: el radio por dentro y en el borde (80 y 70 px;
+ *   las tarjetas, 150 y 120).
  * - `--mimi-light-end`: en qué punto del radio termina (90 %).
  * - `--mimi-light-in` y `--mimi-light-edge`: los colores.
- * - `--mimi-light-opacity` y `--mimi-light-edge-opacity`: cuánto se ven (1 y 0,6).
+ * - `--mimi-light-opacity` y `--mimi-light-edge-opacity`: cuánto se ven (1 y 0,62).
+ * - `--mimi-light-idle` y `--mimi-light-idle-box`: si se ve en reposo (0 y `none`; solo los botones
+ *   sólidos, arriba a la izquierda o donde la dejó el puntero).
+ * - `--mimi-light-pattern` y `--mimi-light-pattern-on`: una trama en lugar de la luz de dentro, y si
+ *   se ve (0). Button las pone con el puntero encima si el tema da `--mimi-hover-pattern`.
  *
  * Los valores de partida van en cada pieza y con `:where` (especificidad 0): un botón dentro de una
  * tarjeta no hereda el foco grande de la tarjeta, y cualquier clase los cambia.
  */
 @utility mimi-light {
   :where(&) {
-    --mimi-light-spot: 70px;
-    --mimi-light-spot-edge: 62px;
+    /* Sin puntero, las coordenadas de la pieza, no las de la tarjeta que la contiene. */
+    --mimi-mx: initial;
+    --mimi-my: initial;
+    --mimi-light-spot: 80px;
+    --mimi-light-spot-edge: 70px;
     --mimi-light-end: 90%;
     --mimi-light-in: var(--mimi-glow-color);
     --mimi-light-edge: var(--mimi-glow-edge);
     --mimi-light-opacity: 1;
-    --mimi-light-edge-opacity: 0.6;
-  }
-
-  /* Los campos y los grupos (`mimi-shape`) son más anchos que un botón. */
-  :where(&.mimi-shape) {
-    --mimi-light-spot: 100px;
-    --mimi-light-spot-edge: 90px;
+    --mimi-light-edge-opacity: 0.62;
+    --mimi-light-idle: 0;
+    --mimi-light-idle-box: none;
+    --mimi-light-pattern: initial;
+    --mimi-light-pattern-on: 0;
   }
 
   /* Encendida, el borde se queda en el color de reposo y lo pinta la luz: con el de hover en toda la
@@ -1445,42 +1468,53 @@
     --mimi-glow-strength: 0;
   }
 
+  /* La de dentro, también con el dedo: en un botón sólido se ve quieta. */
+  &:not(input, textarea)::before {
+    content: '';
+    position: absolute;
+    inset: var(--mimi-light-inset, 0);
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: max(
+      calc(var(--mimi-light-idle) * var(--mimi-glow-rest, 0) * var(--mimi-glow-strength, 0)),
+      var(--mimi-light-pattern-on)
+    );
+    transition: opacity calc(0.35s * var(--mimi-motion-scale, 1)) ease-out;
+    background: var(
+      --mimi-light-pattern,
+      radial-gradient(
+        var(--mimi-light-spot) circle at var(--mimi-mx, 22%) var(--mimi-my, 20%),
+        var(--mimi-light-in),
+        transparent var(--mimi-light-end)
+      )
+    );
+    background-size: var(--mimi-pattern-size, auto);
+    box-shadow: var(--mimi-light-band, none);
+    mask: var(--mimi-light-mask, none);
+  }
+
   @media (pointer: fine) {
-    &:not(input, textarea)::before,
+    /* Sobresale 1 px: apagada no existe, para no dar desplazamiento a una caja con `overflow`. */
+    &:not(input, textarea):not([data-light=''])::after {
+      display: var(--mimi-light-idle-box);
+    }
+
     &:not(input, textarea)::after {
       content: '';
       position: absolute;
       border-radius: inherit;
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease-out;
-    }
-
-    &:not(input, textarea)::before {
-      inset: var(--mimi-light-inset, 0);
-      z-index: -1;
-      background: radial-gradient(
-        var(--mimi-light-spot) circle at var(--mimi-mx) var(--mimi-my),
-        var(--mimi-light-in),
-        transparent var(--mimi-light-end)
+      opacity: calc(
+        var(--mimi-light-idle) * var(--mimi-glow-rest, 0) * var(--mimi-glow-strength, 0)
       );
-      box-shadow: var(--mimi-light-band, none);
-      mask: var(--mimi-light-mask, none);
-    }
-
-    /* Sobresale 1 px: apagada no existe, para no dar desplazamiento a una caja con `overflow`. */
-    &:not(input, textarea):not([data-light=''])::after {
-      display: none;
-    }
-
-    &:not(input, textarea)::after {
       inset: -1px;
       transition:
         opacity 0.35s ease-out,
         display 0.35s allow-discrete;
       padding: 1px;
       background: radial-gradient(
-        var(--mimi-light-spot-edge) circle at var(--mimi-mx) var(--mimi-my),
+        var(--mimi-light-spot-edge) circle at var(--mimi-mx, 22%) var(--mimi-my, 20%),
         var(--mimi-light-edge),
         transparent var(--mimi-light-end)
       );
@@ -1545,19 +1579,25 @@
 
 /*
  * La luz de un botón sólido (0.11.0), con `mimi-light`: por dentro, una banda blanca pegada al borde
- * (nunca detrás del texto, que bajaría de 4,5:1), y en el borde, encima del suyo. Las dos se ven
- * solo cerca del puntero. Los colores: `--mimi-glow-solid` y `--mimi-glow-solid-edge`.
+ * (nunca detrás del texto, que bajaría de 4,5:1), y en el borde, encima del suyo. Desde la 0.12.0,
+ * siempre encendida: en reposo, arriba a la izquierda; con el puntero, donde esté; y al salir se
+ * queda donde la dejó. Los colores: `--mimi-glow-solid` y `--mimi-glow-solid-edge`; cuánto se ve sin
+ * el puntero, `--mimi-glow-rest`. `--mimi-light-tint` (interna) los cambia en un botón: Button la
+ * toma de `--mimi-primary-solid-glow`, para un tema con el botón principal claro.
  */
 @utility mimi-light-solid {
   --mimi-light-in: transparent;
-  --mimi-light-edge: var(--mimi-glow-solid-edge);
+  --mimi-light-edge: var(--mimi-light-tint, var(--mimi-glow-solid-edge));
   --mimi-light-edge-opacity: 1;
+  --mimi-light-idle: 1;
+  --mimi-light-idle-box: block;
   --mimi-light-spot-edge: 64px;
   --mimi-light-end: 92%;
   --mimi-light-inset: -1px;
-  --mimi-light-band: inset 0 0 var(--mimi-glow-band, 8px) 1px var(--mimi-glow-solid);
+  --mimi-light-band: inset 0 0 var(--mimi-glow-band, 8px) 1px
+    var(--mimi-light-tint, var(--mimi-glow-solid));
   --mimi-light-mask: radial-gradient(
-    64px circle at var(--mimi-mx) var(--mimi-my),
+    64px circle at var(--mimi-mx, 22%) var(--mimi-my, 20%),
     #000,
     transparent 92%
   );
@@ -1623,6 +1663,14 @@
   body {
     background-color: var(--mimi-background);
     color: var(--mimi-foreground);
+  }
+
+  /* Button al presionarlo, para temas (`--mimi-button-press-shift: 3px, 3px`). Aquí y no en la
+     clase del botón, para no pisar un `transform` tuyo. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mimi-press-shift:active:not([aria-busy='true']) {
+      transform: translate(var(--mimi-button-press-shift));
+    }
   }
 }
 

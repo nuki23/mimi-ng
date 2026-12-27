@@ -91,14 +91,20 @@
         }
       </div>
       <ul [attr.aria-label]="t.themes.list" class="flex flex-wrap items-center gap-1 text-[13px]">
-        <li
-          class="inline-flex h-8 items-center gap-1.5 rounded-lg bg-muted px-3 font-medium text-foreground"
-        >
-          <span aria-hidden="true" class="size-2 rounded-full bg-primary"></span>Mimi
-        </li>
-        <!-- Los otros cuatro temas y «Crea el tuyo» llegan con la 1.0-21: un solo «Pronto». -->
+        @for (theme of themes; track theme.id) {
+          <li
+            class="inline-flex h-8 items-center gap-1.5 rounded-lg bg-muted px-3 font-medium text-foreground"
+          >
+            <span
+              aria-hidden="true"
+              class="size-2 rounded-full"
+              [style.background]="theme.swatch[0]"
+            ></span
+            >{{ theme.name }}
+          </li>
+        }
         <li class="inline-flex min-h-8 flex-wrap items-center gap-x-2 px-2 text-muted-foreground">
-          {{ soonThemes }} · {{ t.themes.own }}
+          {{ t.themes.own }}
           <span mimiBadge variant="soft" tone="secondary">{{ t.soon }}</span>
         </li>
       </ul>

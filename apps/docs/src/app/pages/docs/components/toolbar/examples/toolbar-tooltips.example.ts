@@ -22,7 +22,7 @@ import { MimiTooltip } from '@/components/ui/tooltip';
   ],
   template: `
     <!-- El tooltip va en el mismo botón; al pasar de uno a otro, el siguiente abre sin esperar. -->
-    <mimi-toolbar aria-label="Formato" [(pressed)]="pressed">
+    <mimi-toolbar aria-label="Formato" class="flex-wrap" [(pressed)]="pressed">
       <button
         mimiToolbarItem="bold"
         kind="toggle"

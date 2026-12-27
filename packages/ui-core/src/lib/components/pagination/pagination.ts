@@ -42,7 +42,7 @@ const paginationVariants = cva(
   [
     lightStyles,
     // Un grupo, como Tabs: el radio de fuera es el de las piezas más la separación y el borde.
-    'mimi-shape inline-flex max-w-full items-center rounded-[calc(var(--mimi-group-piece-radius,9999px)_+_5px)] border-[length:var(--mimi-border-width,1px)] font-sans text-foreground',
+    'mimi-shape inline-flex max-w-full items-center rounded-[min(calc(var(--mimi-group-piece-radius,9999px)_+_5px),calc(var(--mimi-group-piece-radius,9999px)*100))] border-[length:var(--mimi-border-width,1px)] font-sans text-foreground',
     'backdrop-blur-[var(--mimi-pagination-blur,var(--mimi-glass-blur))] backdrop-saturate-[1.4]',
   ],
   {
@@ -74,14 +74,14 @@ const ARROW_PRESS = 'active:scale-(--mimi-press-scale-sm) aria-disabled:active:s
 const INPUT_CLASSES = cn(
   // La página actual es la pieza elegida del grupo: fondo suave y texto en su color.
   'h-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] rounded-[var(--mimi-group-piece-radius,9999px)] [--mimi-input-bg:var(--mimi-selected-bg)]',
-  'relative z-1 px-1 text-center font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] tabular-nums read-only:cursor-default',
+  'relative z-1 px-1 text-center font-[family-name:var(--mimi-font-number,--theme(--font-sans))] font-semibold text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] tabular-nums read-only:cursor-default',
   'hover:not-aria-invalid:border-input-hover',
   'aria-invalid:border-[color:var(--mimi-pagination-error,var(--mimi-destructive))] aria-invalid:focus-visible:border-[color:var(--mimi-pagination-error,var(--mimi-destructive))]',
   'aria-invalid:ring-[length:var(--mimi-focus-ring-width,3px)] aria-invalid:ring-destructive-ring',
 );
 
 const ERROR_CLASSES =
-  'pointer-events-none absolute bottom-[calc(100%_+_12px)] left-1/2 z-10 -translate-x-1/2 rounded-[7px] bg-[color:var(--mimi-pagination-error,var(--mimi-destructive))] px-[9px] py-[5px] text-xs font-semibold whitespace-nowrap text-destructive-foreground shadow-destructive';
+  'pointer-events-none absolute bottom-[calc(100%_+_12px)] left-1/2 z-10 -translate-x-1/2 rounded-[min(7px,calc(var(--mimi-radius)*100))] bg-[color:var(--mimi-pagination-error,var(--mimi-destructive))] px-[9px] py-[5px] text-xs font-semibold whitespace-nowrap text-destructive-foreground shadow-destructive';
 
 let nextId = 0;
 let warnedSize = false;
@@ -165,7 +165,7 @@ let warnedSize = false;
       <span
         aria-hidden="true"
         data-slot="total"
-        class="pe-[2px] whitespace-nowrap text-muted-foreground tabular-nums"
+        class="pe-[2px] font-[family-name:var(--mimi-font-number,revert-layer)] whitespace-nowrap text-muted-foreground tabular-nums"
       >
         / {{ pageCount() }}
       </span>
@@ -334,7 +334,7 @@ export class MimiPagination {
   protected readonly errorClasses = ERROR_CLASSES;
   protected readonly placeholderClasses = computed(() =>
     cn(
-      'inline-flex items-center gap-1 rounded-[var(--mimi-group-piece-radius,9999px)] pr-2 pl-2.5 font-semibold whitespace-nowrap tabular-nums',
+      'inline-flex items-center gap-1 rounded-[var(--mimi-group-piece-radius,9999px)] pr-2 pl-2.5 font-[family-name:var(--mimi-font-number,revert-layer)] font-semibold whitespace-nowrap tabular-nums',
       'h-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] text-[length:var(--mimi-size-text,0.8125rem)]',
     ),
   );

@@ -232,6 +232,21 @@ importers:
       '@angular/compiler-cli':
         specifier: 22.2.4
         version: 22.2.4(@angular/compiler@22.2.4)(typescript@6.0.3)
+      '@fontsource/jetbrains-mono':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/poppins':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/schibsted-grotesk':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/spline-sans-mono':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/unbounded':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@playwright/test':
         specifier: 1.65.1
         version: 1.65.1
@@ -751,6 +766,21 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource/jetbrains-mono@6.0.0':
+    resolution: {integrity: sha512-S4DbTHiYD4Vt6i84EbC9TJPpk2WdanSxkNYrMvNhV0HW/mR3MWftWpsMNe2/7zwutbDrcsRuOfsl5ZSgnE/Olw==}
+
+  '@fontsource/poppins@6.0.0':
+    resolution: {integrity: sha512-H1aENz9cCd0b5L5S/wFGo7/kyFzX0JpJ4jwjw3xpVstzbIKjnpgZ4oRmVx0ALn57+0OvrHq+0zf4e14ZiCO9TA==}
+
+  '@fontsource/schibsted-grotesk@6.0.0':
+    resolution: {integrity: sha512-6C0NIxhXmb8bsFETK4REkqKSOteNIgTINyznCq8oi3WsPcPGpAWJLHXj4GvbEUpsxVRQV1mX2M3N1BKhWK7CTA==}
+
+  '@fontsource/spline-sans-mono@6.0.0':
+    resolution: {integrity: sha512-+kGpUgxvSzc+9Y0nyemITzhSgV68Rfw1+DDIjBNLcvGZFO1x/c5sbjj/JFdqhuKNjSTRRZ1uax/fMg7VA+FV2Q==}
+
+  '@fontsource/unbounded@6.0.0':
+    resolution: {integrity: sha512-CNveG2y3I5krCMe6mMAL5QKX8KBccyCbYVWjcLW3nPju0NTBMiWSWnT8DlVZ0usLzPiWq6z62QUdyYWjamxREw==}
 
   '@harperfast/extended-iterable@1.0.3':
     resolution: {integrity: sha512-sSAYhQca3rDWtQUHSAPeO7axFIUJOI6hn1gjRC5APVE1a90tuyT8f5WIgRsFhhWA7htNkju2veB9eWL6YHi/Lw==}
@@ -3374,6 +3404,16 @@ snapshots:
     optional: true
 
   '@exodus/bytes@1.15.2': {}
+
+  '@fontsource/jetbrains-mono@6.0.0': {}
+
+  '@fontsource/poppins@6.0.0': {}
+
+  '@fontsource/schibsted-grotesk@6.0.0': {}
+
+  '@fontsource/spline-sans-mono@6.0.0': {}
+
+  '@fontsource/unbounded@6.0.0': {}
 
   '@harperfast/extended-iterable@1.0.3':
     optional: true

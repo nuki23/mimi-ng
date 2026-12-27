@@ -458,7 +458,10 @@ export class MimiPopoverTitle {
   readonly id = `mimi-popover-title-${nextId++}`;
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
-    cn('text-[0.9375rem] leading-tight font-bold', this.userClass()),
+    cn(
+      'font-[family-name:var(--mimi-font-heading,revert-layer)] text-[0.9375rem] leading-tight font-[weight:var(--mimi-heading-weight,700)]',
+      this.userClass(),
+    ),
   );
 
   constructor() {

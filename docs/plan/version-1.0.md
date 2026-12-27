@@ -170,13 +170,13 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
   - **También en la tercera pasada (09/12/2026):** el control «Tamaño» de «Uso» empieza en **«Auto»** (la demo hereda el tamaño del contenedor, `sm` en el sitio, y el código no lleva `size`), con una frase debajo; sm, md o lg escriben `size="…"`.
   - Criterios de hecho: la prueba de estructura (`doc-pages.spec.ts` y su par de guías y Blocks) al día y sin excepciones; las reglas de `CLAUDE.md` (regla 11 de Angular) y `docs/spec/plantilla-pagina.md` reescritas con la plantilla nueva; Playwright en claro y oscuro; los presupuestos sin subir (spec 10); DP.P recorrida.
   - Sin tocar los componentes ni su API (D2).
-- [ ] **1.0-21** Temas descargables, solo en el sitio (pedida por el usuario el 07/12/2026).
-  - v0.9.x · M · Depende de: 1.0-16 (el menú «Tema» del header); los efectos de Nube, de la 1.0-23
-  - Diseño: [`docs/diseno/sitio-nuevo.md`](../diseno/sitio-nuevo.md), aprobado por el usuario el 08/12/2026 (puerta de diseño D3; las vistas del lienzo «Mimi · Landing nueva» quedan fuera del repo).
-  - **Cinco temas:** Mimi (el de hoy), Caramelo, 8 bits, Nube (estilo Vuesax) y Sobrio (estilo Ant Design). Cada uno, **un archivo `.css` con variables `--mimi-*`** en claro y en oscuro (los nombres de `theme-base.css`; ningún color fijo en los componentes).
-  - **Página «Temas»:** una galería, con «Usar» (cambia el sitio) y «Descargar» (el `.css`).
-  - **Menú «Tema» en el header:** los temas, el tamaño sm/md/lg y «Crea el tuyo · Próximamente», desactivado (será mimi-studio, D7).
-  - **No se instalan con `ng add`:** el usuario descarga el archivo y lo pone en su `styles.css`.
+- [x] **1.0-21** (hecha el 26/12/2026 en `auto/temas-2026-12-26`; sin publicar; pendiente de comprobación manual, con lector de pantalla y teléfono reales) Los seis temas (pedida por el usuario el 07/12/2026; cambiada por el usuario el 26/12/2026). Evidencia en `docs/auto/temas-2026-12-26.md`.
+  - v0.12.0 · L · Depende de: 1.0-16 (el menú «Tema» del header); los efectos de Nube, de la 1.0-23
+  - Diseño: `docs/diseno/estilo-mimi/DISENO.md`, «Los seis temas y el brillo (0.12.0)», aprobado por el usuario el 26/12/2026.
+  - **Seis temas:** Mimi, Mono, Simple, Nube, Tinta y Pop. Cada uno, **un solo archivo tipado** (`theme/<tema>.ts`), en claro y en oscuro: de él salen el preset, el `.css` para descargar y lo que copia la CLI (ningún color fijo en los componentes).
+  - **Página «Temas»:** una tarjeta por tema, con «Usar» (cambia el sitio), «Descargar .css» y el comando.
+  - **Menú «Tema» en el header:** los temas, el tamaño sm/md/lg y «Crea el tuyo · Próximamente», desactivado.
+  - **Se instalan con `ng g mimi-theme <nombre>`**, o descargando el `.css`.
   - **Relación con la 5.2** (la página `/docs/theme`, hecha en la 0.3.0): la 5.2 arma un tema propio (color principal, radio y densidad) y copia su CSS o su preset; la 1.0-21 da temas completos ya hechos. Las dos se quedan: la galería es el punto de partida y `/docs/theme` ajusta. Dónde vive cada una en el menú nuevo (Empezar › Temas) se decide con el diseño.
   - Criterios de hecho: cada tema cumple el contraste de `theme/contrast.spec.ts` (texto 4,5:1; foco y borde de los campos 3:1) en claro y oscuro, con una prueba por tema; `/docs/states` se ve bien con cada uno (capturas fuera del repo, A10); los `.css` no entran en el CSS global del sitio (presupuestos, spec 10).
 - [x] **1.0-22** Traducción al inglés (D12, paso 2; pedida por el usuario el 07/12/2026). Es la **5.6** y la **5.9**, adelantadas a la 0.9.x. **Hecha el 14/12/2026** (rama `auto/ingles-2026-12-14`; informe `docs/auto/ingles-2026-12-14.md`):
@@ -234,6 +234,9 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 - [x] **1.0-29** (hecha el 26/12/2026 en `auto/los-ocho-2026-12-25`; evidencia en `docs/auto/los-ocho-2026-12-25.md`, T11) La cabecera del sitio a 360 px con la letra al doble: se sale de la pantalla y «Abrir menú» no se alcanza (WCAG 1.4.4; anotada a pedido del usuario el 24/12/2026).
   - Solo en el sitio (`apps/docs`), sin versión · S · Depende de: —.
   - Criterios de hecho: a 360 px y con la letra del navegador al 200 %, el logo, el buscador y «Abrir menú» quedan dentro de la pantalla y se pueden usar (Playwright); con la letra normal, la cabecera queda igual.
+- [ ] **1.0-30** El editor de temas nuevo: «Crea el tuyo», en el menú «Tema» (hoy, «Próximamente»). Separada de la 1.0-21 por el usuario el 26/12/2026.
+  - Versión por decidir · L · Depende de: 1.0-21 y de su diseño, que tiene que aprobar el usuario.
+  - Hoy, `/docs/theme` cambia el color principal, el radio y la densidad, y copia el CSS o el preset. Lo que haga el editor nuevo sale de su diseño.
 - También pueden salir en una 0.9.x, sin prisa y sin API nueva: la **5.12** (en `plataforma.md`; en la próxima rama, decidido por el usuario el 07/12/2026), la **5.14** (se decide al llegar a la 1.0-18), la **M.32**, la **M.33** y la **M.34** (en `mantenimiento.md`), y el **Grupo 5** (D9, [`grupo-5.md`](grupo-5.md)). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron. La M.22 se hizo el 07/12/2026.)
 
 ## Publicación de la 0.9.1 (registro)
@@ -359,9 +362,16 @@ Preparada el 24/12/2026 en `auto/ajustes-0.10.1-2026-12-24` (la 1.0-27; informe 
 - Paquete en npm, `latest`: 227 archivos, 2 146 014 bytes sin empaquetar, shasum `c498e95ac1cf4e5fca34cd1cd5856de8ba23b24d`.
 - Etiqueta anotada `v0.11.0` sobre `8f00941d` (la fusión del PR #50 en `main`).
 
-## Publicación de la 0.11.1 (pendiente)
+## Publicación de la 0.11.1 (registro)
 
-Preparada el 26/12/2026 en `auto/los-ocho-2026-12-25` (la 1.0-28, la 1.0-29 y «Los 8»; informe `docs/auto/los-ocho-2026-12-25.md`, sección «T12. Cierre»). **Sin publicar:** la publica el usuario al fusionar, con `docs/proceso/release.md`. Los datos de npm y de git se anotan aquí cuando la publique.
+Preparada el 26/12/2026 en `auto/los-ocho-2026-12-25` (la 1.0-28, la 1.0-29 y «Los 8»; informe `docs/auto/los-ocho-2026-12-25.md`, sección «T12. Cierre»). La publicó el usuario. Los datos, comprobados por Claude el 26/12/2026 con `npm view` y `git ls-remote`:
+
+- Paquete en npm, `latest`: 228 archivos, 2 189 733 bytes sin empaquetar, shasum `924f4b9fdcc7c32108bc9b84f029cb9b032c82e2`.
+- Etiqueta anotada `v0.11.1` sobre `424aaa25` (la fusión del PR #53 en `main`).
+
+## Publicación de la 0.12.0 (pendiente)
+
+Preparada el 26/12/2026 en `auto/temas-2026-12-26` (la 1.0-21; informe `docs/auto/temas-2026-12-26.md`, sección «T10. Cierre»). **Sin publicar:** la publica el usuario al fusionar, con `docs/proceso/release.md`. Los datos de npm y de git se anotan aquí cuando la publique.
 
 ## Antes de la 1.0: revisión final del usuario
 

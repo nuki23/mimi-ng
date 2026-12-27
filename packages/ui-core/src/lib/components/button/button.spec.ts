@@ -124,7 +124,10 @@ describe('MimiButton', () => {
     expect(button.dataset['size']).toBe('md');
     expect(button.classList).toContain('bg-[color:var(--mimi-primary-solid,var(--mimi-primary))]');
     expect(button.classList).toContain(
-      'shadow-[shadow:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary))]',
+      '[--mimi-button-lit:var(--mimi-button-solid-shadow,var(--mimi-shadow-primary))]',
+    );
+    expect(button.classList).toContain(
+      'shadow-[shadow:var(--mimi-button-pressed,var(--mimi-button-lit))]',
     );
     expect(button.classList).toContain(
       'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]',
@@ -176,7 +179,7 @@ describe('MimiButton', () => {
       danger: 'hover:not-disabled:not-aria-busy:bg-destructive-soft',
     },
     link: {
-      primary: 'text-[color:var(--mimi-selected-fg,var(--mimi-primary))]',
+      primary: 'text-[color:var(--mimi-primary-text,var(--mimi-selected-fg,var(--mimi-primary)))]',
       secondary: 'text-foreground',
       success: 'text-success-soft-foreground',
       warning: 'text-warning-soft-foreground',
@@ -220,7 +223,7 @@ describe('MimiButton', () => {
       'border-[color:var(--mimi-rim,var(--mimi-border))]',
       'bg-[color:var(--mimi-button-outline-bg,var(--mimi-card))]',
       'text-foreground',
-      'shadow-[shadow:var(--mimi-button-outline-shadow,var(--mimi-shadow-neutral))]',
+      '[--mimi-button-lit:var(--mimi-button-outline-shadow,var(--mimi-shadow-neutral))]',
       'hover:not-disabled:not-aria-busy:bg-[color:var(--mimi-highlight-bg,var(--mimi-accent))]',
       'active:not-aria-busy:ring-ring-soft',
     ]) {

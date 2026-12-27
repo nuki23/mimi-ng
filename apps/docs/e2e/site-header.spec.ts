@@ -119,13 +119,13 @@ test('menú Tema: filas de 40 px (44 en la hoja) y el tamaño con las esquinas p
   await page.getByRole('button', { name: 'Tema: Mimi' }).click();
   const themes = page.getByRole('menu').getByRole('group', { name: 'Tema' });
   const rows = themes.getByRole('menuitemradio');
-  await expect(rows).toHaveCount(2);
+  await expect(rows).toHaveText(['Mimi', 'Mono', 'Simple', 'Nube', 'Tinta', 'Pop']);
   await expect(rows.first()).toBeVisible();
   const layout = (el: Element) => {
     const { offsetTop: top, offsetHeight: height } = el as HTMLElement;
     return { top, height, radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) };
   };
-  const [a, b] = [await rows.first().evaluate(layout), await rows.last().evaluate(layout)];
+  const [a, b] = [await rows.first().evaluate(layout), await rows.nth(1).evaluate(layout)];
   expect([a.height, b.height]).toEqual(phone ? [44, 44] : [40, 40]);
   expect(b.top - a.top - a.height).toBe(4);
   // El control segmentado: por fuera, el radio de la pieza más los 4 px y el borde.
@@ -196,9 +196,9 @@ test('menú Tema: una sola píldora, gris al pasar y violeta en lo elegido, que 
   await open(page, '/docs/components/button');
   await page.getByRole('button', { name: 'Tema: Mimi' }).click();
   const themes = page.getByRole('menu').getByRole('group', { name: 'Tema' });
-  const [mimi, simple] = [
+  const [mimi, next] = [
     themes.getByRole('menuitemradio', { name: 'Mimi' }),
-    themes.getByRole('menuitemradio', { name: 'Simple' }),
+    themes.getByRole('menuitemradio', { name: 'Mono' }),
   ];
   const pill = themes.locator('> [data-slot="pill"]');
   const over = (row: typeof mimi) =>
@@ -210,11 +210,11 @@ test('menú Tema: una sola píldora, gris al pasar y violeta en lo elegido, que 
       .toBe(0);
   await over(mimi);
   await expect(pill).toHaveAttribute('data-selected');
-  await simple.hover();
-  await over(simple);
+  await next.hover();
+  await over(next);
   await expect(pill).not.toHaveAttribute('data-selected');
   // Solo pinta la píldora: ninguna fila tiene fondo propio, y la del panel no se ve.
-  for (const row of [mimi, simple])
+  for (const row of [mimi, next])
     await expect(row).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(page.locator('[role="menu"] > [data-slot="pill"]')).toHaveCSS('opacity', '0');
   await page.mouse.move(2, 400);
@@ -225,7 +225,7 @@ test('menú Tema: una sola píldora, gris al pasar y violeta en lo elegido, que 
   await expect(mimi).toBeFocused();
   await expect(mimi).toHaveCSS('box-shadow', /0px 0px 0px 2px inset/);
   await page.keyboard.press('ArrowDown');
-  await over(simple);
+  await over(next);
 });
 
 test('menú Tema: «Simple» cambia todo el sitio, se recuerda y se puede volver a «Mimi»', async ({

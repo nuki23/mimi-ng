@@ -335,7 +335,7 @@ export class MimiSidebarGroupLabel {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'px-[var(--mimi-row-px,0.5rem)] pt-1 pb-1 text-[length:var(--mimi-section-text,0.6875rem)] font-semibold tracking-[var(--mimi-section-tracking,0.04em)] text-muted-foreground [text-transform:var(--mimi-section-case,uppercase)]',
+      'px-[var(--mimi-row-px,0.5rem)] pt-1 pb-1 font-[family-name:var(--mimi-font-label,revert-layer)] text-[length:var(--mimi-section-text,0.6875rem)] font-semibold tracking-[var(--mimi-section-tracking,0.04em)] text-muted-foreground [text-transform:var(--mimi-section-case,uppercase)]',
       this.sidebar.isCollapsed() && 'sr-only',
       this.userClass(),
     ),
@@ -377,8 +377,8 @@ export class MimiSidebarBadge {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'ms-auto inline-flex h-[var(--mimi-sidebar-badge-h,1.125rem)] min-w-[var(--mimi-sidebar-badge-h,1.125rem)] shrink-0 items-center justify-center rounded-full px-1.5 text-[length:var(--mimi-sidebar-badge-text,0.65625rem)] leading-none font-semibold tabular-nums',
-      'bg-[color:var(--mimi-sidebar-badge-bg,var(--mimi-primary-subtle))] text-[color:var(--mimi-sidebar-badge-fg,var(--mimi-primary))]',
+      'ms-auto inline-flex h-[var(--mimi-sidebar-badge-h,1.125rem)] min-w-[var(--mimi-sidebar-badge-h,1.125rem)] shrink-0 items-center justify-center rounded-[var(--mimi-radius-full,9999px)] px-1.5 font-[family-name:var(--mimi-font-number,revert-layer)] text-[length:var(--mimi-sidebar-badge-text,0.65625rem)] leading-none font-semibold tabular-nums',
+      'bg-[color:var(--mimi-sidebar-badge-bg,var(--mimi-primary-subtle))] text-[color:var(--mimi-sidebar-badge-fg,var(--mimi-primary-text,var(--mimi-primary)))]',
       this.sidebar.isCollapsed() && 'sr-only',
       this.userClass(),
     ),
@@ -396,8 +396,12 @@ const ITEM = cn(
   'group/sidebar-item relative flex h-[var(--mimi-sidebar-item-h,2.125rem)] w-full shrink-0 cursor-pointer items-stretch rounded-[var(--mimi-list-radius,var(--mimi-radius-sm))] p-0 text-[length:var(--mimi-sidebar-text,var(--mimi-row-text,0.8125rem))] font-[weight:var(--mimi-sidebar-weight,inherit)] text-[color:var(--mimi-sidebar-fg,var(--mimi-foreground))] no-underline select-none',
   // Los dos fondos: los pinta la píldora con estos colores; sin ella, el ítem.
   '[--mimi-pill-bg:var(--mimi-sidebar-item-hover,var(--mimi-highlight-bg,var(--mimi-accent)))] [--mimi-pill-selected:var(--mimi-sidebar-item-current,var(--mimi-selected-bg,var(--mimi-accent)))]',
+  // Con un tema que pinta lo elegido de un color sólido: los textos tenues de dentro y sin trama.
+  'aria-[current=page]:[--mimi-hover-pattern:none] aria-[current=page]:[--mimi-ring-here:var(--mimi-selected-muted)] aria-[current=page]:[--mimi-ring-width-here:var(--mimi-selected-ring-width)] aria-[current=page]:[--mimi-muted-here:var(--mimi-selected-muted)] aria-[current=page]:[--mimi-primary-text:var(--mimi-selected-muted)]',
+  'aria-[current=true]:[--mimi-hover-pattern:none] aria-[current=true]:[--mimi-ring-here:var(--mimi-selected-muted)] aria-[current=true]:[--mimi-ring-width-here:var(--mimi-selected-ring-width)] aria-[current=true]:[--mimi-muted-here:var(--mimi-selected-muted)] aria-[current=true]:[--mimi-primary-text:var(--mimi-selected-muted)]',
+  'hover:bg-[image:var(--mimi-hover-pattern,none)] hover:[background-size:var(--mimi-pattern-size,auto)]',
   'mimi-transition hover:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))] hover:text-[color:var(--mimi-sidebar-fg-hover,var(--mimi-accent-foreground))] active:scale-(--mimi-press-scale)',
-  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:-outline-offset-2 focus-visible:outline-ring',
+  'focus-visible:outline-[length:var(--mimi-ring-width-here,calc(var(--mimi-focus-ring-width,3px)_-_1px))] focus-visible:outline-offset-[calc(var(--mimi-ring-width-here,2px)*-1)] focus-visible:outline-ring',
   'aria-[current=page]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-selected))] aria-[current=page]:font-semibold aria-[current=page]:text-[color:var(--mimi-sidebar-current-fg,var(--mimi-selected-fg,var(--mimi-accent-foreground)))] aria-[current=page]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
   'aria-[current=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-selected))] aria-[current=true]:font-semibold aria-[current=true]:text-[color:var(--mimi-sidebar-current-fg,var(--mimi-selected-fg,var(--mimi-accent-foreground)))] aria-[current=true]:shadow-[shadow:var(--mimi-pill-edge,var(--mimi-selected-shadow,0_0_transparent))]',
   // En alto contraste se pierden los fondos: la página actual, con borde (y el foco, por dentro).

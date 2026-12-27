@@ -103,7 +103,10 @@ export class MimiCardHeader {
 export class MimiCardTitle {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
-    cn('block text-lg leading-tight font-semibold tracking-[-0.01em]', this.userClass()),
+    cn(
+      'block font-[family-name:var(--mimi-font-heading,revert-layer)] text-lg leading-tight font-[weight:var(--mimi-heading-weight,600)] tracking-[-0.01em]',
+      this.userClass(),
+    ),
   );
 }
 

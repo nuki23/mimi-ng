@@ -186,6 +186,7 @@ export const MIMI_THEME_SIMPLE: MimiThemePreset = {
   variables: {
     ...OFF,
     '--mimi-glow-strength': '0',
+    '--mimi-glow-rest': '0',
     '--mimi-highlight-motion': '0s',
     '--mimi-group-overflow': 'initial',
     '--mimi-input': 'oklch(0.65 0.014 292)',

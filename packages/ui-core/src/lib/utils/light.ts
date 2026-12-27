@@ -3,14 +3,14 @@ import { DestroyRef, Directive, ElementRef, NgZone, inject } from '@angular/core
 /**
  * Las clases de la luz para la caja que la lleva: `mimi-light` (theme-base.css) pinta el brillo
  * (`::before`) y el borde (`::after`); `relative isolate` los deja dentro del elemento y debajo de
- * su contenido. Van aparte de la utilidad para que la clase del usuario (`absolute`) las gane. El
- * foco es el de un botón; con `mimi-shape` (los campos y los grupos), más ancho.
+ * su contenido. Van aparte de la utilidad para que la clase del usuario (`absolute`) las gane.
  */
 export const lightStyles = 'relative isolate mimi-light';
 
 /**
  * La luz de un botón sólido, blanca: por dentro, una banda pegada al borde, y encima de su borde.
- * Nunca detrás del texto, que bajaría de 4,5:1 (`mimi-light-solid`, theme-base.css).
+ * Nunca detrás del texto, que bajaría de 4,5:1 (`mimi-light-solid`, theme-base.css). Es la única que
+ * se ve en reposo: arriba a la izquierda, o donde la dejó el puntero (`--mimi-glow-rest`).
  */
 export const lightSolidStyles = 'mimi-light-solid';
 
@@ -26,7 +26,8 @@ const OFF =
  * pieza que lo hace: los componentes la llevan como directiva de anfitrión o en su plantilla, junto
  * con `lightStyles`.
  *
- * Mientras el puntero está encima pone `data-light` y las coordenadas `--mimi-mx` y `--mimi-my`.
+ * Mientras el puntero está encima pone `data-light` y las coordenadas `--mimi-mx` y `--mimi-my`, que
+ * quedan al salir: ahí se queda la luz de un botón sólido.
  * Corre fuera de la detección de cambios. En reposo solo espera la entrada del puntero; el
  * movimiento se escucha después, y solo si `--mimi-glow-strength` no es 0 y el sistema no pide
  * reducir el movimiento.

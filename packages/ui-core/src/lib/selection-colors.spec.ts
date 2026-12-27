@@ -65,7 +65,7 @@ describe('Colores de selección, arrastre y acento', () => {
     // El borde de lo elegido no tapa el anillo del foco.
     expect(tree).not.toMatch(/(?<!not-focus-visible:)data-\[selected\]:(?:ring|shadow|outline)/);
     expect(tree).toContain(
-      'focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring)]',
+      'focus-visible:shadow-[shadow:inset_0_0_0_var(--mimi-ring-width-here,calc(var(--mimi-focus-ring-width,3px)_-_1px))_var(--mimi-ring-here,var(--mimi-ring))]',
     );
   });
 });
