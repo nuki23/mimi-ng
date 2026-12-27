@@ -13,6 +13,13 @@ export const routes: Routes = [
     ),
     loadComponent: () => import('./pages/home-page').then((m) => m.HomePage),
   },
+  // El editor de temas (1.0-30), a todo el ancho: fuera de la documentación, sin sus menús.
+  {
+    path: 'docs/theme/editor',
+    title: byLocale('Editor de temas · Mimi', 'Theme editor · Mimi'),
+    canActivate: [loadComponentsStyles],
+    loadComponent: () => import('./pages/docs/theme/editor/editor-page').then((m) => m.EditorPage),
+  },
   {
     path: 'docs',
     loadComponent: () => import('./layout/docs-layout').then((m) => m.DocsLayout),

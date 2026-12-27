@@ -46,6 +46,8 @@ export class CodeBlock {
   protected readonly ui = injectUiText();
   /** aria-label del <pre>, para lectores de pantalla (por defecto, «Código» en su idioma). */
   readonly label = input(this.ui.code);
+  /** El nombre del botón copiar. Con varios bloques juntos, que diga qué copia cada uno. */
+  readonly copyLabel = input(this.ui.copyCode);
 
   private readonly highlighter = inject(HighlighterService);
   protected readonly highlighted = signal<SafeHtml | null>(null);

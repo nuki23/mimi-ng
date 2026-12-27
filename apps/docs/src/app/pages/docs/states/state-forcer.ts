@@ -83,8 +83,8 @@ function walk(rules: CSSRuleList, wrappers: string[], parent: string | null, out
   }
 }
 
-/** Todas las copias forzadas de las hojas del documento (las de otro origen se saltan). */
-export function buildForcedCss(sheets: StyleSheetList): string {
+/** Todas las copias forzadas de las hojas del documento, una por regla (las de otro origen se saltan). */
+export function forcedRules(sheets: StyleSheetList): string[] {
   const out: string[] = [];
   for (const sheet of Array.from(sheets)) {
     let rules: CSSRuleList;
@@ -95,8 +95,10 @@ export function buildForcedCss(sheets: StyleSheetList): string {
     }
     walk(rules, [], null, out);
   }
-  return out.join('\n');
+  return out;
 }
+
+export const buildForcedCss = (sheets: StyleSheetList): string => forcedRules(sheets).join('\n');
 
 /** Pone (una vez) la hoja forzada en el documento. Devuelve cuántas reglas se copiaron. */
 export function installForcedCss(document: Document, extra = ''): number {

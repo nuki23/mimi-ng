@@ -32,7 +32,6 @@ export const SHELL_TEXT = {
     closeMenu: 'Cerrar menú',
     size: 'Tamaño',
     create: 'Crea el tuyo',
-    comingSoon: 'Próximamente',
     searchDialog: {
       placeholder: 'Buscar componentes, Blocks y guías…',
       label: 'Buscar en la documentación',
@@ -68,7 +67,6 @@ export const SHELL_TEXT = {
     closeMenu: 'Close menu',
     size: 'Size',
     create: 'Create your own',
-    comingSoon: 'Coming soon',
     searchDialog: {
       placeholder: 'Search components, Blocks and guides…',
       label: 'Search the documentation',

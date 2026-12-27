@@ -78,6 +78,8 @@ Object.assign(GUIDES, {
 
 const items = DOCS_NAV.flatMap((section) => section.items);
 const ready = new Set(items.filter((item) => item.status === 'ready').map((item) => item.path));
+// Tiene su ruta (app.routes.ts), pero no va en el menú: se llega desde «Tema».
+ready.add('/docs/theme/editor');
 
 async function render(component: Type<unknown>): Promise<HTMLElement> {
   TestBed.configureTestingModule({

@@ -167,6 +167,70 @@ test('Tinta: todos los encabezados de la tabla en mayúsculas, también los que 
   expect([...new Set(cases)]).toEqual(['uppercase']);
 });
 
+for (const scheme of ['light', 'dark'] as const) {
+  test(`dashboard-01: lo elegido en su menú, como en Sidebar, con varios temas (${scheme})`, async ({
+    page,
+    browserName,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'en el teléfono el menú está en la hoja');
+    test.slow();
+    const look = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((el) => {
+          // El reflejo y el color pueden venir de una transición: se miran ya terminados.
+          el.getAnimations({ subtree: true }).forEach((animation) => animation.finish());
+          const { backgroundColor, color, boxShadow, fontWeight } = getComputedStyle(el);
+          return { backgroundColor, color, boxShadow, fontWeight };
+        });
+    for (const theme of scheme === 'light' ? ['mimi', ...THEMES] : ['mimi', 'tinta', 'pop']) {
+      await page.goto('about:blank');
+      await page.addInitScript((id) => localStorage.setItem('mimi-docs-preset', id), theme);
+      await openDoc(page, '/docs/components/sidebar', scheme);
+      const sidebar = await look('app-sidebar-demo-example [aria-current="page"]');
+      await openDoc(page, '/preview/blocks/dashboard-01', scheme);
+      expect(await look('mimi-dashboard-01 [aria-current="page"]'), theme).toEqual(sidebar);
+      if (browserName !== 'chromium') continue;
+      // Uno con su insignia: también se tiene que leer sobre el fondo de lo elegido.
+      await page.getByRole('button', { name: /^Billing/ }).click();
+      await expect(page.locator('mimi-dashboard-01 [aria-current="page"]')).toContainText('4');
+      const violations = await runAxe(page);
+      expect(violations, `${theme}:${describeViolations(violations)}`).toEqual([]);
+    }
+  });
+}
+
+test('Tema: las muestras no reciben el foco y cada «Copiar código» dice su tema', async ({
+  page,
+}) => {
+  await openDoc(page, '/docs/theme');
+  const cards = page.locator('app-theme-gallery li');
+  for (const card of await cards.all()) {
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator('[data-theme-card]:not(.invisible)')).toBeVisible();
+  }
+  const stops = await cards.evaluateAll((all) =>
+    all.map(
+      (card) =>
+        [...card.querySelectorAll<HTMLElement>('button, input, a, [tabindex="0"]')].filter(
+          (el) => !el.closest('[inert]'),
+        ).length,
+    ),
+  );
+  // Usar, Descargar (Mimi no lo tiene), el comando (se desplaza) y Copiar.
+  expect(stops).toEqual([3, 4, 4, 4, 4, 4]);
+  for (const theme of ['Mimi', 'Mono', 'Simple', 'Nube', 'Tinta', 'Pop']) {
+    await expect(
+      page.getByRole('button', { name: `Copiar código de ${theme}`, exact: true }),
+    ).toHaveCount(1);
+  }
+  await expect(page.getByRole('group', { name: 'Muestra de Nube' })).toContainText(
+    'Sombras de color',
+  );
+});
+
 /** Lo que se pinta en cada tarjeta de «Los temas de Mimi», con el tema del sitio que haya. */
 async function cardLooks(page: Page): Promise<Record<string, unknown>> {
   const gallery = page.locator('app-theme-gallery');
@@ -175,8 +239,23 @@ async function cardLooks(page: Page): Promise<Record<string, unknown>> {
     await expect(card.locator('[data-theme-card]:not(.invisible)')).toBeVisible();
   }
   await page.mouse.move(0, 0);
+  // Con las letras de los tres temas que traen las suyas: el ancho de un botón depende de ellas.
+  await expect
+    .poll(() =>
+      gallery.evaluate((el) => {
+        const sheets = [...document.styleSheets].map((sheet) => sheet.href ?? '');
+        const asked = ['nube', 'tinta', 'pop'].every((id) =>
+          sheets.some((href) => href.includes(`theme-${id}.css`)),
+        );
+        // Medir hace que el navegador pida las que falten.
+        return asked && el.offsetWidth > 0 && document.fonts.status === 'loaded';
+      }),
+    )
+    .toBe(true);
   const read = () =>
     gallery.evaluate((el) => {
+      // Lo que cambia con una transición se mira ya terminado.
+      el.getAnimations({ subtree: true }).forEach((animation) => animation.finish());
       const props = ['color', 'backgroundColor', 'borderColor', 'borderWidth', 'borderRadius'];
       const more = ['boxShadow', 'fontFamily', 'fontWeight', 'fontSize', 'width', 'height'];
       return Object.fromEntries(
@@ -194,7 +273,11 @@ async function cardLooks(page: Page): Promise<Record<string, unknown>> {
       );
     });
   await expect
-    .poll(async () => JSON.stringify(await read()) === JSON.stringify(await read()))
+    .poll(async () => {
+      const before = JSON.stringify(await read());
+      await page.waitForTimeout(200);
+      return JSON.stringify(await read()) === before;
+    })
     .toBe(true);
   return read();
 }

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MimiBadge } from '@/components/ui/badge';
+import { Router } from '@angular/router';
 import { MimiDropdownMenuImports } from '@/components/ui/dropdown-menu';
 import { MimiListPill } from '@/components/ui/utils/list-pill';
 import type { MimiSize } from '@/components/ui/utils/size';
@@ -44,11 +44,11 @@ export class MenuCheck {}
  * - **Idioma:** Español e English (1.0-22): el actual marcado; el otro abre la misma página en ese
  *   idioma, recargando (`switchLocale`).
  * - **Tema:** los temas de Mimi (`SITE_PRESETS`; cada uno se descarga al elegirlo), el tamaño de los
- *   componentes (`sm · md · lg`, todo el sitio) y «Crea el tuyo · Próximamente».
+ *   componentes (`sm · md · lg`, todo el sitio) y «Crea el tuyo», que abre el editor de temas.
  */
 @Component({
   selector: 'app-site-header-menus',
-  imports: [MimiDropdownMenuImports, MimiBadge, MimiListPill, MenuCheck, SiteIconButton],
+  imports: [MimiDropdownMenuImports, MimiListPill, MenuCheck, SiteIconButton],
   template: `
     <!-- align="end" como atributo funciona desde el arreglo de Dropdown Menu del 08/12/2026. -->
     <mimi-dropdown-menu
@@ -195,10 +195,9 @@ export class MenuCheck {}
           }
         </mimi-menu-radio-group>
         <mimi-menu-separator class="mx-1.5 my-2" />
-        <!-- Con el texto ampliado, la insignia baja a otra línea y la fila crece (1.4.4). -->
+        <!-- Abre el editor de temas. Con el texto ampliado, la fila crece (1.4.4). -->
         <mimi-menu-item
-          disabled
-          [textValue]="t.create"
+          (selected)="openEditor()"
           class="h-auto min-h-[var(--mimi-menu-item-h,var(--mimi-menu-item-height,32px))] py-1 [&>span]:whitespace-normal"
         >
           <svg
@@ -211,10 +210,7 @@ export class MenuCheck {}
           >
             <path d="M12 5v14M5 12h14" />
           </svg>
-          <span class="flex w-full flex-wrap items-center gap-x-2 gap-y-1">
-            {{ t.create }}
-            <span mimiBadge variant="outline" size="sm" class="ml-auto">{{ t.comingSoon }}</span>
-          </span>
+          {{ t.create }}
         </mimi-menu-item>
       </ng-template>
     </mimi-dropdown-menu>
@@ -232,6 +228,7 @@ export class SiteHeaderMenus {
   protected readonly locale = inject(SITE_LOCALE);
   protected readonly languages = LANGUAGES;
   private readonly siteLocale = inject(SiteLocaleService);
+  private readonly router = inject(Router);
 
   protected pickLocale(value: unknown): void {
     const option = LANGUAGES.find((l) => l.locale === value);
@@ -266,6 +263,10 @@ export class SiteHeaderMenus {
     'aria-checked:shadow-[shadow:var(--mimi-selected-shadow,0_1px_3px_0_rgb(0_0_0/0.1),0_1px_2px_-1px_rgb(0_0_0/0.1))]',
     CHECKED_RING,
   ].join(' ');
+
+  protected openEditor(): void {
+    void this.router.navigateByUrl('/docs/theme/editor');
+  }
 
   protected pickPreset(value: unknown): void {
     const option = SITE_PRESETS.find((p) => p.id === value);

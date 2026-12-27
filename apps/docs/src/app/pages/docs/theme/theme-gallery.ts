@@ -40,13 +40,14 @@ import { injectThemeText } from './theme-text';
         <h3 mimiCardTitle>{{ theme.name }}</h3>
         <p mimiCardDescription>{{ tx.themes[theme.id] }}</p>
       </div>
-      <div class="flex flex-wrap gap-3">
+      <!-- Solo se miran: inert las saca del Tab y del lector de pantalla (eran 30 paradas). -->
+      <div inert class="flex flex-wrap gap-3">
         <button mimiBtn type="button">{{ tx.save }}</button>
-        <button mimiBtn type="button" variant="outline">{{ tx.card.cancel }}</button>
+        <button mimiBtn type="button" variant="outline">{{ tx.cancel }}</button>
       </div>
-      <input mimiInput autocomplete="off" [attr.aria-label]="tx.name" value="Ana Torres" />
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <mimi-switch [checked]="true" [aria-label]="tx.card.notices" />
+      <input inert mimiInput autocomplete="off" [attr.aria-label]="tx.name" value="Ana Torres" />
+      <div inert class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <mimi-switch [checked]="true" [aria-label]="tx.notices" />
         <mimi-checkbox [checked]="true" [aria-label]="tx.remember" />
         <span mimiBadge variant="soft" tone="success">
           <svg
@@ -120,7 +121,12 @@ export class ThemeSample implements OnInit {
                 </button>
               }
             </div>
-            <app-code-block prompt="$" [code]="command(theme)" [label]="tx.command(theme.name)" />
+            <app-code-block
+              prompt="$"
+              [code]="command(theme)"
+              [label]="tx.command(theme.name)"
+              [copyLabel]="tx.copyCommand(theme.name)"
+            />
           </div>
         </li>
       }

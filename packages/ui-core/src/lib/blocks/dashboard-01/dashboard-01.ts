@@ -171,7 +171,7 @@ function initials(name: string): string {
               <button
                 type="button"
                 data-slot="nav-item"
-                class="flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--mimi-radius-sm)] px-2.5 text-start text-sm font-medium mimi-transition hover:not-aria-[current=page]:bg-accent focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground md:min-h-9"
+                class="flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--mimi-radius-sm)] px-2.5 text-start text-sm font-medium mimi-transition hover:not-aria-[current=page]:bg-accent focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-[color:var(--mimi-selected-bg,var(--mimi-accent))] aria-[current=page]:font-semibold aria-[current=page]:text-[color:var(--mimi-selected-fg,var(--mimi-accent-foreground))] aria-[current=page]:shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)] md:min-h-9"
                 [attr.aria-current]="item.id === active() ? 'page' : null"
                 (click)="picked.emit(item.id)"
               >

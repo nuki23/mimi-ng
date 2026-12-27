@@ -174,7 +174,8 @@ describe('HomeSections', () => {
     const ready = DOCS_NAV.flatMap((s) => s.items)
       .filter((i) => i.status === 'ready')
       .map((i) => i.path);
-    const outside = [SITE.githubUrl, CHANGELOG_URL];
+    // El editor de temas tiene su ruta, pero no va en el menú.
+    const outside = [SITE.githubUrl, CHANGELOG_URL, '/docs/theme/editor'];
     const hrefs = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
     expect(hrefs.length).toBeGreaterThan(12);
     // «Para IA», en su sección y en el pie (1.0-25).

@@ -72,7 +72,7 @@ test('menú Tema con el teclado: md cambia el tamaño de todo el sitio y se recu
   await expect(page.getByRole('button', { name: 'Tema: Mimi' })).toBeFocused();
 });
 
-test('menú Tema como el diseño: texto a la izquierda, sm · md · lg en una fila, «Crea el tuyo» desactivado', async ({
+test('menú Tema como el diseño: texto a la izquierda, sm · md · lg en una fila, «Crea el tuyo» abre el editor', async ({
   page,
 }) => {
   await open(page, '/docs/components/button');
@@ -99,16 +99,15 @@ test('menú Tema como el diseño: texto a la izquierda, sm · md · lg en una fi
     ),
   );
   expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(1);
-  await expect(menu.getByRole('menuitem', { name: /Crea el tuyo/ })).toHaveAttribute(
-    'aria-disabled',
-    'true',
-  );
-  await expect(menu.getByRole('menuitem', { name: /Crea el tuyo/ })).toContainText('Próximamente');
   // Teclado: ↓ recorre las filas, Escape cierra y devuelve el foco.
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();
   await expect(page.getByRole('button', { name: 'Tema: Mimi' })).toBeFocused();
+  await page.getByRole('button', { name: 'Tema: Mimi' }).click();
+  await menu.getByRole('menuitem', { name: 'Crea el tuyo' }).click();
+  await expect(page).toHaveURL(/\/docs\/theme\/editor$/);
+  await expect(page.locator('h1')).toHaveText('Editor de temas');
 });
 
 test('menú Tema: filas de 40 px (44 en la hoja) y el tamaño con las esquinas paralelas', async ({
@@ -177,15 +176,18 @@ for (const width of [320, 360, 412, 700]) {
   });
 }
 
-test('menú Tema con el texto al 200 %: «Próximamente» no se recorta', async ({ page }) => {
+test('menú Tema con el texto al 200 %: «Crea el tuyo» no se recorta', async ({ page }) => {
   await open(page, '/docs/components/button');
   await page.addStyleTag({ content: 'html { font-size: 200%; }' });
   await page.getByRole('button', { name: 'Tema: Mimi' }).click();
   const item = page.getByRole('menu').getByRole('menuitem', { name: /Crea el tuyo/ });
   await expect(item).toBeVisible();
-  const [row, badge] = [await item.boundingBox(), await item.locator('[mimiBadge]').boundingBox()];
-  expect(badge!.width).toBeGreaterThan(20);
-  expect(badge!.x + badge!.width).toBeLessThanOrEqual(row!.x + row!.width);
+  expect(
+    await item.evaluate((el) => [
+      el.scrollWidth - el.clientWidth,
+      el.scrollHeight - el.clientHeight,
+    ]),
+  ).toEqual([0, 0]);
 });
 
 test('menú Tema: una sola píldora, gris al pasar y violeta en lo elegido, que vuelve al salir', async ({
