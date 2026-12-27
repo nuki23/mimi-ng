@@ -102,6 +102,7 @@ type Format = 'css' | 'preset';
           } @else {
             <p class="text-sm">{{ t.nothingToCopy(baseName()) }}</p>
           }
+          <p class="text-sm text-muted-foreground">{{ t.share }}</p>
         </mimi-dialog-body>
       </ng-template>
     </mimi-dialog>

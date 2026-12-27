@@ -89,3 +89,15 @@ Rama `auto/editor-temas-2026-12-26`, desde `main` en `949e8d49` (la 0.12.0). Mod
 **El proyecto real, medido:** en las 24 combinaciones (tema, formato, modo), las 513 a 546 variables de Mimi valen lo mismo que en el lienzo, y botones, campo, tarjeta e insignia miden y se pintan igual. Se comparó con las letras sin instalar: se comprobó la letra que se pide, no su dibujo.
 
 **Las variables sueltas** que se pegan se suman a lo que hay. Un tema copiado de aquí empieza de su propio punto de partida.
+
+## T6. Se guarda solo
+
+**Plan breve:** el mismo texto (los cambios en JSON, en base64) va en el navegador y en la dirección, detrás de `#t=`: no llega al servidor ni suma pasos a «Atrás». Se escribe 0,3 s después del último cambio.
+
+| Criterio                                   | Estado | Evidencia                                                                                                                                                  |
+| ------------------------------------------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| En el navegador y en la dirección          | Hecho  | `theme-editor.spec.ts`: recargar, irse y volver, y abrir la dirección en otro navegador dan el mismo CSS                                                   |
+| Lo que llega se valida                     | Hecho  | `theme-link.spec.ts`: 22 valores maliciosos en seis tipos de variable, y nombres inventados: no queda ninguno. `safeEdits` es una lista de lo permitido    |
+| Prueba con valores maliciosos en la página | Hecho  | `theme-editor.spec.ts`: `url()`, cierre de `<style>`, `@import`, `var()` ajeno: no se ejecuta nada, no se pide nada a otro sitio y solo entra lo permitido |
+
+**Si la dirección trae un tema y ya había uno guardado,** manda la dirección y el guardado vuelve con «Deshacer». Una dirección con `%` mal escritos (`#t=%%%`) lleva al inicio: es lo que hace el router con cualquier página del sitio.

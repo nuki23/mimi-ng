@@ -406,6 +406,93 @@ test('copiar y pegar da el mismo tema, en los dos formatos; Restablecer se desha
   }
 });
 
+const primary = (page: Page) => token(page, '[data-slot="canvas"]', '--mimi-primary');
+const PETROL = 'rgb(14, 116, 144)';
+
+test('el tema se guarda solo: al recargar, al volver y en la dirección, para compartirlo', async ({
+  page,
+  browser,
+}) => {
+  await openEditor(page);
+  expect(new URL(page.url()).hash).toBe('');
+  await startFrom(page, 'Tinta');
+  await easy(page).getByRole('radio', { name: 'Petróleo' }).check();
+  await expect.poll(() => primary(page)).toBe(PETROL);
+  const css = await canvasCss(page);
+  await expect.poll(() => new URL(page.url()).hash.length).toBeGreaterThan(200);
+  const link = page.url();
+
+  await page.reload();
+  await expect.poll(() => canvasCss(page)).toBe(css);
+  await expect(page.locator('#editor-base')).toContainText('Tinta');
+
+  // A otra página del sitio y de vuelta, sin la dirección.
+  await page.locator('app-editor-panel').getByRole('link').click();
+  await expect(page).toHaveURL(/\/docs\/theme$/);
+  await openDoc(page, EDITOR, 'light');
+  await expect.poll(() => canvasCss(page)).toBe(css);
+  expect(page.url()).toBe(link);
+
+  // En otro navegador, que ya tenía su propio tema: manda la dirección, y el suyo se recupera.
+  const other = await browser.newContext({ locale: 'es' });
+  const guest = await other.newPage();
+  await openEditor(guest);
+  await easy(guest).getByRole('radio', { name: 'Rojo' }).check();
+  await expect.poll(() => new URL(guest.url()).hash.length).toBeGreaterThan(200);
+  const own = await canvasCss(guest);
+  await guest.goto('about:blank');
+  await guest.goto(link);
+  await expect.poll(() => canvasCss(guest)).toBe(css);
+  await guest.getByRole('button', { name: 'Deshacer' }).click();
+  await expect.poll(() => canvasCss(guest)).toBe(own);
+  // Y con el editor abierto, una dirección pegada encima.
+  await guest.evaluate((hash) => (location.hash = hash), new URL(link).hash);
+  await expect.poll(() => canvasCss(guest)).toBe(css);
+  await other.close();
+});
+
+test('una dirección maliciosa: solo quedan variables conocidas con un valor permitido', async ({
+  page,
+}) => {
+  const bad = [
+    'url(https://malo.test/x.png)',
+    '#fff}</style><img src=x onerror="window.pwned=1">',
+    '#fff;} body{display:none} a{color:red',
+    '#fff}@import "https://malo.test/a.css";{',
+    'var(--otra,url(https://malo.test/y.png))',
+  ];
+  const requests: string[] = [];
+  page.on('request', (request) => requests.push(request.url()));
+  for (const value of bad) {
+    const values = {
+      card: value,
+      'font-sans': value,
+      'brand-gradient': value,
+      'x}body{display:none}a{color': value,
+      primary: '#0e7490',
+    };
+    const text = Buffer.from(
+      JSON.stringify({ b: 'nube', l: values, d: values, o: [value] }),
+    ).toString('base64url');
+    await page.goto('about:blank');
+    await page.goto(`${EDITOR}#t=${text}`);
+    await expect(page.locator('#editor-base')).toContainText('Nube');
+    await expect.poll(() => primary(page)).toBe(PETROL);
+    const names = (await canvasCss(page)).match(/--mimi-[\w-]+(?=:)/g);
+    expect([...new Set(names)]).toEqual(['--mimi-primary']);
+    await expect(page.locator('app-editor-panel')).toBeVisible();
+    // Lo que se vuelve a guardar ya está limpio.
+    await expect.poll(() => page.url()).not.toContain(text);
+  }
+  for (const hash of ['#t=', '#t=<b>', '#t=AAAA', `#t=${'A'.repeat(70_000)}`]) {
+    await page.goto('about:blank');
+    await page.goto(EDITOR + hash);
+    await expect(page.locator('#editor-base')).toContainText('Nube');
+  }
+  expect(await page.evaluate(() => 'pwned' in window)).toBe(false);
+  expect(requests.filter((url) => url.includes('malo.test'))).toEqual([]);
+});
+
 test('Pegar tema dice lo que no entendió, no lo ejecuta y aplica lo demás', async ({ page }) => {
   await openEditor(page);
   await page.getByRole('button', { name: 'Pegar tema' }).click();

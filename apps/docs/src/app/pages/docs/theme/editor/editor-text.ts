@@ -135,6 +135,7 @@ const es = {
   wasUndone: 'Recuperaste el tema anterior.',
   takeTitle: 'Llévate tu tema',
   takeText: (theme: string) => `Parte de ${theme} y lleva solo lo que cambiaste.`,
+  share: 'Para compartirlo, copia la dirección de esta página: tu tema va en ella.',
   first: (theme: string) => `Antes, agrega ${theme} a tu proyecto:`,
   commandLabel: 'Comando',
   fonts: (packages: string) =>
@@ -322,6 +323,7 @@ const en: typeof es = {
   wasUndone: 'You got the previous theme back.',
   takeTitle: 'Take your theme',
   takeText: (theme: string) => `It starts from ${theme} and has only what you changed.`,
+  share: 'To share it, copy the address of this page: your theme is in it.',
   first: (theme: string) => `First, add ${theme} to your project:`,
   commandLabel: 'Command',
   fonts: (packages: string) =>

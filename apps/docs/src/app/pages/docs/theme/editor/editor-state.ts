@@ -28,6 +28,7 @@ import {
   presetChanges,
 } from './editor-model';
 import { surprise } from './surprise';
+import { packTheme, saveTheme, storedTheme, themeInHash, unpackTheme } from './theme-link';
 
 /** Las partes pintadas con el tema del editor: el lienzo y los paneles que se abren desde él. */
 export const CANVAS_ATTRIBUTE = 'data-theme-canvas';
@@ -97,7 +98,50 @@ export class EditorState implements MimiSizeContext {
       if (toaster) this.paint(toaster);
     });
     this.destroyRef.onDestroy(() => this.releaseToasts());
+    this.keepSaved();
     void this.load();
+  }
+
+  /**
+   * Cada cambio se guarda en el navegador y en la dirección, un momento después del último: un
+   * deslizador cambia el tema muchas veces por segundo. Al salir, lo que falte se guarda en el acto.
+   */
+  private keepSaved(): void {
+    const window = this.document.defaultView;
+    if (!window) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let pending: EditorTheme | null = null;
+    const save = () => {
+      clearTimeout(timer);
+      if (pending) saveTheme(window, pending);
+      pending = null;
+    };
+    effect(() => {
+      const theme = this.theme();
+      if (!this.themes()) return;
+      pending = theme;
+      clearTimeout(timer);
+      timer = setTimeout(save, 300);
+    });
+    const opened = () => this.openShared(window);
+    window.addEventListener('hashchange', opened);
+    window.addEventListener('pagehide', save);
+    this.destroyRef.onDestroy(() => {
+      window.removeEventListener('hashchange', opened);
+      window.removeEventListener('pagehide', save);
+      clearTimeout(timer);
+      // La dirección ya es la de otra página: solo en el navegador.
+      if (pending) saveTheme(window, pending, false);
+    });
+  }
+
+  /** El tema que trae la dirección, si trae uno. El que había se puede recuperar con «Deshacer». */
+  private openShared(window: Window): boolean {
+    const themes = this.themes();
+    const theme = themes && unpackTheme(themeInHash(window.location.hash) ?? '', themes);
+    if (!theme) return false;
+    if (packTheme(theme) !== packTheme(this.theme())) this.replace(theme);
+    return true;
   }
 
   /** Lo que había antes del último cambio que se lleva todo por delante, para «Deshacer». */
@@ -210,7 +254,14 @@ export class EditorState implements MimiSizeContext {
         return [id, { id, preset, vars: themeVars(base, mimiThemeToCss(preset)) }];
       }),
     );
-    if (!this.destroyRef.destroyed) this.themes.set(new Map(themes));
+    if (this.destroyRef.destroyed) return;
+    this.themes.set(new Map(themes));
+    const window = this.document.defaultView;
+    if (!window) return;
+    // Primero lo guardado; si la dirección trae otro, manda y lo guardado queda en «Deshacer».
+    const stored = unpackTheme(storedTheme(window), this.themes()!);
+    if (stored) this.theme.set(stored);
+    this.openShared(window);
   }
 
   /** Las letras del tema de partida y las elegidas: cada una está en la hoja de un tema. */
