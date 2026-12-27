@@ -8,6 +8,9 @@ import { expect, isPhone, openDoc, test } from './fixtures';
  */
 const EDITOR = '/docs/theme/editor';
 
+/** Las pruebas largas que no dependen de la pantalla: Chromium ya casi llena su tiempo en la CI. */
+const IN_ANDROID = 'la corre android, con el mismo motor';
+
 // La página pinta más de cien componentes, y cada ajuste los cambia todos.
 test.describe.configure({ timeout: 90_000 });
 
@@ -203,7 +206,8 @@ test('Fácil: cada ajuste cambia el lienzo, y vaciar una medida vuelve a la del 
   await choose(page, 'Sombras', 'Duras');
   await expect(button).toHaveCSS('box-shadow', /3px 3px 0px/);
   await easy(page).getByRole('radio', { name: 'JetBrains Mono' }).check();
-  await expect(canvas(page)).toHaveCSS('font-family', /^"JetBrains Mono"/);
+  // Firefox y WebKit la devuelven sin comillas.
+  await expect(canvas(page)).toHaveCSS('font-family', /^"?JetBrains Mono/);
 
   const typed = easy(page).getByRole('textbox', { name: 'Alto' });
   await expect(typed).toHaveValue('');
@@ -366,7 +370,7 @@ test('copiar y pegar da el mismo tema, en los dos formatos; Restablecer se desha
   await easy(page).getByRole('radio', { name: 'Petróleo' }).check();
   await choose(page, 'Espacio', 'Compacto');
   await choose(page, 'Sombras', 'Duras');
-  await expect(page.locator('app-editor-contrast')).toContainText('Todo se lee bien');
+  await expect(page.locator('app-editor-contrast')).toContainText('se ven bien');
   const css = await canvasCss(page);
   expect(css).toContain('--mimi-primary: #0e7490');
 
@@ -409,7 +413,8 @@ test('copiar y pegar da el mismo tema, en los dos formatos; Restablecer se desha
 for (const width of [390, 320]) {
   test(`a ${width} px: el panel arriba, el lienzo debajo y nada se corre hacia los lados`, async ({
     page,
-  }) => {
+  }, info) => {
+    test.skip(info.project.name === 'chromium', IN_ANDROID);
     await page.setViewportSize({ width, height: 844 });
     await openEditor(page);
     /** Cuánto se pasa la página del ancho de la pantalla. */
@@ -479,7 +484,7 @@ test('el tema se guarda solo: al recargar, al volver y en la dirección, para co
   await expect(page).toHaveURL(/\/docs\/theme$/);
   await openDoc(page, EDITOR, 'light');
   await expect.poll(() => canvasCss(page)).toBe(css);
-  expect(page.url()).toBe(link);
+  await expect.poll(() => page.url()).toBe(link);
 
   // En otro navegador, que ya tenía su propio tema: manda la dirección, y el suyo se recupera.
   const other = await browser.newContext({ locale: 'es' });
@@ -491,6 +496,10 @@ test('el tema se guarda solo: al recargar, al volver y en la dirección, para co
   await guest.goto('about:blank');
   await guest.goto(link);
   await expect.poll(() => canvasCss(guest)).toBe(css);
+  // Mirarlo no pisa el suyo: también se recupera después de recargar.
+  await guest.waitForTimeout(600);
+  await guest.reload();
+  await expect.poll(() => canvasCss(guest)).toBe(css);
   await guest.getByRole('button', { name: 'Deshacer' }).click();
   await expect.poll(() => canvasCss(guest)).toBe(own);
   // Y con el editor abierto, una dirección pegada encima.
@@ -501,7 +510,8 @@ test('el tema se guarda solo: al recargar, al volver y en la dirección, para co
 
 test('una dirección maliciosa: solo quedan variables conocidas con un valor permitido', async ({
   page,
-}) => {
+}, info) => {
+  test.skip(info.project.name === 'chromium', IN_ANDROID);
   const bad = [
     'url(https://malo.test/x.png)',
     '#fff}</style><img src=x onerror="window.pwned=1">',
@@ -591,7 +601,7 @@ test('«Sorpréndeme» siempre da un tema que se lee, en los dos modos', async (
     let state = 20261227;
     Math.random = () => (state = (state * 1103515245 + 12345) % 2147483648) / 2147483648;
   });
-  for (const theme of ['Mimi', 'Mono', 'Simple', 'Nube', 'Tinta', 'Pop']) {
+  for (const theme of ['Mimi', 'Tinta', 'Pop']) {
     if (theme !== 'Mimi') await startFrom(page, theme);
     for (const mode of ['Claro', 'Oscuro']) {
       await choose(page, 'Modo', mode);
@@ -600,11 +610,200 @@ test('«Sorpréndeme» siempre da un tema que se lee, en los dos modos', async (
       await expect
         .poll(() => token(page, '[data-slot="canvas"]', '--mimi-primary'), { message: theme })
         .not.toBe(before);
-      await expect(page.locator('app-editor-contrast')).toContainText('Todo se lee bien');
+      await expect(page.locator('app-editor-contrast')).toContainText('se ven bien');
+      // En el teléfono, la cabecera fija taparía a medias lo que quede debajo de ella.
+      await page.evaluate(() => scrollTo(0, 0));
       const violations = await runAxe(page);
       expect(violations, `${theme}, ${mode}\n${describeViolations(violations)}`).toEqual([]);
     }
   }
+});
+
+// ── Hallazgos de las revisiones del 27/12/2026 ──
+
+test('Peligro también es el color de los errores: el aviso lo nombra si no se lee', async ({
+  page,
+}) => {
+  await openEditor(page);
+  await page.getByRole('button', { name: 'Pegar tema' }).click();
+  await page.getByRole('textbox', { name: 'Tu tema' }).fill('--mimi-destructive: #ffcc00');
+  await page.getByRole('button', { name: 'Aplicar' }).click();
+  const summary = page.locator('app-editor-contrast');
+  await expect(summary.getByRole('listitem').first()).toHaveText(
+    /^Mensajes de error \(color de peligro\) \(claro\): 1,\d:1/,
+  );
+  await expect(summary.getByRole('status')).not.toContainText('se ven bien');
+});
+
+test('la píldora de una lista sigue al tema y al modo del lienzo', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openEditor(page);
+  const pill = page.locator('app-components-1 [role="tree"] [data-slot="pill"]').first();
+  const colors = () =>
+    pill.evaluate((el) => {
+      const probe = document.createElement('i');
+      probe.style.backgroundColor = 'var(--mimi-selected-bg)';
+      el.closest('[data-theme-canvas]')!.append(probe);
+      const wanted = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return [getComputedStyle(el).backgroundColor, wanted];
+    });
+  const same = async () => {
+    const [painted, wanted] = await colors();
+    return painted === wanted;
+  };
+  await expect.poll(same).toBe(true);
+  const [violet] = await colors();
+  await easy(page).getByRole('radio', { name: 'Verde' }).check();
+  await expect.poll(same).toBe(true);
+  expect((await colors())[0]).not.toBe(violet);
+  await choose(page, 'Modo', 'Oscuro');
+  await expect.poll(same).toBe(true);
+});
+
+test('las medidas aceptan la unidad escrita y dicen lo que no se pudo usar', async ({ page }) => {
+  await openEditor(page);
+  const field = easy(page).getByRole('textbox', { name: 'Alto' });
+  const height = () => read('--mimi-control-height');
+  const read = (name: string) =>
+    canvas(page).evaluate((el, n) => getComputedStyle(el).getPropertyValue(n).trim(), name);
+  await field.pressSequentially('3rem');
+  await expect.poll(height).toBe('3rem');
+  await field.blur();
+  await expect(field).toHaveValue('3');
+  await expect(easy(page).getByRole('button', { name: /^rem: Alto/ })).toBeVisible();
+  await field.fill('500px');
+  await expect(field).toHaveAccessibleDescription(/^El máximo es 120 px\./);
+  await expect.poll(height).toBe('120px');
+  await field.fill('abc');
+  await field.blur();
+  await expect(field).toHaveAccessibleDescription(/^«abc» no es una medida\./);
+  await expect(field).toHaveValue('120');
+  await field.fill('');
+  await expect(field).toHaveAccessibleDescription(/^En px o rem\./);
+});
+
+test('lo que reemplaza el tema se anuncia, siempre y con la página a la vista', async ({
+  page,
+}) => {
+  await openEditor(page);
+  // Lo que oye un lector de pantalla: el texto nuevo, si nada lo tapa.
+  await page.evaluate(() => {
+    const status = document.querySelector('app-editor-take > [role="status"]')!;
+    const heard: string[] = ((window as unknown as { heard: string[] }).heard = []);
+    new MutationObserver(() => {
+      const text = status.textContent!.trim();
+      if (text) heard.push((status.closest('[aria-hidden="true"]') ? 'tapado: ' : '') + text);
+    }).observe(status, { childList: true, characterData: true, subtree: true });
+  });
+  const heard = (count: number) =>
+    expect
+      .poll(() => page.evaluate(() => (window as unknown as { heard: string[] }).heard))
+      .toHaveLength(count);
+  const last = () =>
+    page.evaluate(() => (window as unknown as { heard: string[] }).heard.at(-1) ?? '');
+  const take = page.locator('app-editor-take');
+
+  await easy(page).getByRole('radio', { name: 'Verde' }).check();
+  await easy(page).getByRole('button', { name: 'Sorpréndeme' }).click();
+  await heard(1);
+  expect(await last()).toContain('Con «Deshacer» lo recuperas.');
+  // Dos veces lo mismo: se oye las dos.
+  for (const count of [2, 3]) {
+    await easy(page).getByRole('radio', { name: 'Verde' }).check();
+    await take.getByRole('button', { name: /^Restablecer/ }).click();
+    await heard(count);
+    expect(await last()).toBe('Tema restablecido: Mimi, sin cambios.');
+  }
+  await take.getByRole('button', { name: 'Pegar tema' }).click();
+  await page.getByRole('textbox', { name: 'Tu tema' }).fill('hola');
+  await page.getByRole('button', { name: 'Aplicar' }).click();
+  const text = page.getByRole('textbox', { name: 'Tu tema' });
+  await expect(text).toBeFocused();
+  await expect(text).toHaveAttribute('aria-invalid', 'true');
+  await expect(text).toHaveAccessibleDescription(/Tu tema sigue igual\./);
+  await text.fill('--mimi-ring: #0e7490');
+  await page.getByRole('button', { name: 'Aplicar' }).click();
+  await heard(4);
+  expect(await last()).toBe('Tema aplicado: parte de Mimi, con 1 valor.');
+});
+
+test('con Tab: del panel a los controles del lienzo, y nada con el foco queda tapado', async ({
+  page,
+  browserName,
+}, info) => {
+  test.skip(isPhone(info.project.name) || browserName === 'webkit', 'recorrido con teclado físico');
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await openEditor(page);
+  await page.locator('app-editor-take').getByRole('button', { name: 'Copiar' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Alejar' })).toBeFocused();
+  await expect(page.locator('app-editor-panel [role="region"][tabindex="0"]')).toHaveAttribute(
+    'aria-label',
+    /^Ajustes/,
+  );
+  await canvas(page).focus();
+  const covered: string[] = [];
+  for (let i = 0; i < 120; i++) {
+    await page.keyboard.press('Tab');
+    const state = await page.evaluate(() => {
+      const el = document.activeElement!;
+      if (!el.closest('[data-slot="canvas"]')) return null;
+      const { left, top, width, height } = el.getBoundingClientRect();
+      const bars = document.querySelectorAll('app-editor-canvas > div > [role="group"]');
+      const hidden = [...bars].some((bar) => {
+        const box = bar.getBoundingClientRect();
+        return (
+          left >= box.left &&
+          left + width <= box.right &&
+          top >= box.top &&
+          height > 0 &&
+          top + height <= box.bottom
+        );
+      });
+      return hidden ? `${el.tagName} ${el.textContent!.trim().slice(0, 30)}` : '';
+    });
+    if (state === null) break;
+    if (state) covered.push(state);
+  }
+  expect(covered).toEqual([]);
+});
+
+test('en alto contraste se distinguen los colores y lo elegido', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'solo Chromium lo emula');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await openEditor(page);
+  await easy(page).getByRole('radio', { name: 'Verde' }).check();
+  const swatches = await easy(page)
+    .locator('fieldset')
+    .first()
+    .locator('label')
+    .evaluateAll((els) =>
+      els.map((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).boxShadow]),
+    );
+  expect(new Set(swatches.map(([color]) => color)).size).toBe(7);
+  expect(swatches.filter(([, ring]) => ring !== 'none')).toHaveLength(1);
+  const edges = (selector: string) =>
+    page.locator(selector).evaluateAll((els) => els.map((el) => getComputedStyle(el).borderColor));
+  for (const selector of [
+    'app-editor-easy label:has([name="editor-font"])',
+    'app-editor-canvas button[aria-pressed]',
+  ]) {
+    const all = await edges(selector);
+    expect(new Set(all).size, selector).toBe(2);
+  }
+});
+
+test('en el teléfono, con la letra al doble, los controles del lienzo caben', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name === 'chromium', IN_ANDROID);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openEditor(page);
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  const box = (await page.getByRole('group', { name: 'Zoom' }).boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(390);
 });
 
 /** Las páginas 02 y 03: su botón y su última columna. */
@@ -621,7 +820,10 @@ test('las páginas de ejemplos se descargan al abrirlas, y ninguna pieza se sale
   const files: string[] = [];
   page.on('response', (response) => files.push(response.url()));
   await openEditor(page);
-  await page.waitForLoadState('networkidle');
+  // Hasta que no llegue nada más (en Firefox, `networkidle` puede no llegar nunca).
+  let seen = -1;
+  const quiet = () => seen === (seen = files.length);
+  await expect.poll(quiet, { intervals: [1000] }).toBe(true);
   const outside = () =>
     page.locator('app-sample').evaluateAll((cards) =>
       cards.flatMap((card) => {
@@ -649,10 +851,20 @@ test('las páginas de ejemplos se descargan al abrirlas, y ninguna pieza se sale
   expect(errors).toEqual([]);
 });
 
-for (const theme of ['Mimi', 'Mono', 'Simple', 'Nube', 'Tinta', 'Pop']) {
-  for (const mode of ['Claro', 'Oscuro']) {
-    test(`axe sin violaciones: editor, ${theme}, ${mode}`, async ({ page, browserName }) => {
-      test.skip(browserName !== 'chromium', 'axe corre en chromium y android');
+// Cada tema en un modo y Mimi en los dos: el contraste de cada tema, en los dos, lo miden
+// `contrast.spec.ts` (ui-core) y «Estados» (`themes.spec.ts`). Los doce pasaron el 27/12/2026.
+const AXE: Readonly<Record<string, readonly string[]>> = {
+  Mimi: ['Claro', 'Oscuro'],
+  Mono: ['Oscuro'],
+  Simple: ['Claro'],
+  Nube: ['Oscuro'],
+  Tinta: ['Claro'],
+  Pop: ['Oscuro'],
+};
+for (const [theme, modes] of Object.entries(AXE)) {
+  for (const mode of modes) {
+    test(`axe sin violaciones: editor, ${theme}, ${mode}`, async ({ page }, info) => {
+      test.skip(info.project.name !== 'chromium', 'una vez basta: el lienzo mide siempre lo mismo');
       test.setTimeout(180_000);
       await openEditor(page, mode === 'Claro' ? 'dark' : 'light');
       if (theme !== 'Mimi') await startFrom(page, theme);

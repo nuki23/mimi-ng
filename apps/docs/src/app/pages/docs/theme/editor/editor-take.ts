@@ -1,8 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   computed,
+  effect,
   inject,
   signal,
   viewChild,
@@ -19,7 +21,7 @@ import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
 import { CodeBlock } from '../../../../code/code-block';
 import { SITE_PRESETS } from '../../../../core/site-preset.service';
 import { changeCount } from './editor-controls';
-import { newTheme } from './editor-model';
+import { type EditorTheme, newTheme } from './editor-model';
 import { EditorState } from './editor-state';
 import { injectEditorText, localText } from './editor-text';
 import { cssCode, needsCommand, presetCode, readThemeCode, themeFonts } from './theme-code';
@@ -130,15 +132,20 @@ type Format = 'css' | 'preset';
             autocomplete="off"
             class="max-h-[40vh] font-mono text-xs"
             placeholder="--mimi-primary: #0e7490;"
+            aria-describedby="editor-paste-result"
+            [showError]="!!result()?.failed"
           ></textarea>
-          <div role="status" class="flex flex-col gap-1.5 text-sm">
+          <div id="editor-paste-result" role="status" class="flex flex-col gap-1.5 text-sm">
             @if (result(); as done) {
               <p>{{ done.text }}</p>
               @if (done.unknown.length) {
                 <p class="font-medium">{{ t.notUnderstood(done.unknown.length) }}</p>
                 <ul class="max-h-40 list-disc overflow-y-auto pl-5 font-mono text-xs">
-                  @for (line of done.unknown; track $index) {
+                  @for (line of done.unknown.slice(0, maxLines); track $index) {
                     <li class="break-all">{{ line }}</li>
+                  }
+                  @if (done.unknown.length > maxLines) {
+                    <li>{{ t.andMore(done.unknown.length - maxLines) }}</li>
                   }
                 </ul>
               }
@@ -147,7 +154,7 @@ type Format = 'css' | 'preset';
         </mimi-dialog-body>
         <mimi-dialog-footer>
           <button mimiBtn type="button" variant="outline" mimiDialogClose>{{ t.close }}</button>
-          <button mimiBtn type="button" (click)="applyPaste(pasted.value)">{{ t.apply }}</button>
+          <button mimiBtn type="button" (click)="applyPaste(pasted)">{{ t.apply }}</button>
         </mimi-dialog-footer>
       </ng-template>
     </mimi-dialog>
@@ -192,40 +199,82 @@ export class EditorTake {
       : presetCode(theme, base, this.t.code);
   });
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  /** El reemplazo que ya se contó con su propio mensaje. */
+  private told: EditorTheme | null = null;
+
+  constructor() {
+    // «Sorpréndeme», otro punto de partida o la dirección: se dice que hay algo que recuperar.
+    effect(() => {
+      const previous = this.state.previous();
+      if (previous && previous !== this.told) this.say(`${this.t.replaced} ${this.t.canUndo}`);
+    });
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+  }
+
+  /**
+   * Un mensaje para los lectores de pantalla. Primero se vacía, para que uno igual al anterior se
+   * oiga; y con un diálogo abierto espera a que se cierre: mientras tanto, la página no se lee.
+   */
+  private say(text: string): void {
+    clearTimeout(this.timer);
+    this.status.set('');
+    const wait = (tries: number) => {
+      this.timer = setTimeout(() => {
+        if (tries > 0 && this.host.closest('[aria-hidden="true"]')) wait(tries - 1);
+        else this.status.set(text);
+      }, 120);
+    };
+    wait(20);
+  }
+
+  private replace(theme: EditorTheme): void {
+    this.state.replace(theme);
+    this.told = this.state.previous();
+  }
+
   protected reset(): void {
     if (this.changes() === 0) return;
-    this.state.replace(newTheme(this.state.theme().base));
-    this.status.set(this.t.wasReset(this.baseName()));
+    this.replace(newTheme(this.state.theme().base));
+    this.say(this.t.wasReset(this.baseName()));
   }
 
   protected undo(): void {
     this.state.undo();
-    this.status.set(this.t.wasUndone);
+    this.say(this.t.wasUndone);
     // El botón que tenía el foco desaparece.
     this.resetButton().nativeElement.focus();
   }
 
-  protected readonly result = signal<{ text: string; unknown: readonly string[] } | null>(null);
+  /** Las líneas que no se entendieron: con más, la lista no ayuda. */
+  protected readonly maxLines = 50;
+  protected readonly result = signal<{
+    text: string;
+    unknown: readonly string[];
+    failed?: boolean;
+  } | null>(null);
   protected openPaste(): void {
     this.result.set(null);
     this.pasting.set(true);
   }
 
-  protected applyPaste(text: string): void {
+  protected applyPaste(field: HTMLTextAreaElement): void {
     const themes = this.state.themes();
     if (!themes) return;
-    const pasted = readThemeCode(text, this.state.theme(), themes);
+    const pasted = readThemeCode(field.value, this.state.theme(), themes);
     if (!pasted || (pasted.read === 0 && pasted.unknown.length > 0)) {
-      this.result.set({ text: this.t.nothingRead, unknown: pasted?.unknown ?? [] });
+      this.result.set({ text: this.t.nothingRead, unknown: pasted?.unknown ?? [], failed: true });
+      field.focus();
       return;
     }
-    this.state.replace(pasted.theme);
+    this.replace(pasted.theme);
     const done = this.t.wasPasted(this.baseName(), pasted.read);
     if (pasted.unknown.length > 0) {
       this.result.set({ text: done, unknown: pasted.unknown });
       return;
     }
     this.pasting.set(false);
-    this.status.set(done);
+    this.say(done);
   }
 }

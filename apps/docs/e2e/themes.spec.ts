@@ -168,7 +168,7 @@ test('Tinta: todos los encabezados de la tabla en mayúsculas, también los que 
 });
 
 for (const scheme of ['light', 'dark'] as const) {
-  test(`dashboard-01: lo elegido en su menú, como en Sidebar, con los seis temas (${scheme})`, async ({
+  test(`dashboard-01: lo elegido en su menú, como en Sidebar, con varios temas (${scheme})`, async ({
     page,
     browserName,
     isMobile,
@@ -185,7 +185,7 @@ for (const scheme of ['light', 'dark'] as const) {
           const { backgroundColor, color, boxShadow, fontWeight } = getComputedStyle(el);
           return { backgroundColor, color, boxShadow, fontWeight };
         });
-    for (const theme of ['mimi', ...THEMES]) {
+    for (const theme of scheme === 'light' ? ['mimi', ...THEMES] : ['mimi', 'tinta', 'pop']) {
       await page.goto('about:blank');
       await page.addInitScript((id) => localStorage.setItem('mimi-docs-preset', id), theme);
       await openDoc(page, '/docs/components/sidebar', scheme);

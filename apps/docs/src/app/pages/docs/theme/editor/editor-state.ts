@@ -90,6 +90,18 @@ export class EditorState implements MimiSizeContext {
         if (this.base()) this.measured.set(this.meter.measure(this.css()));
       },
     });
+    // La píldora de una lista copia los colores de su ítem, y los vuelve a leer cuando cambia el
+    // tema del sitio o se mueve el foco. El tema del lienzo es otro: se le avisa.
+    afterRenderEffect({
+      read: () => {
+        this.css();
+        this.base();
+        this.mode();
+        for (const list of this.document.querySelectorAll(`${CANVAS} [data-list-pill]`)) {
+          list.dispatchEvent(new FocusEvent('focusout'));
+        }
+      },
+    });
     this.destroyRef.onDestroy(() => this.meter.destroy());
     effect(() => this.requestFonts());
     effect(() => {
@@ -118,6 +130,13 @@ export class EditorState implements MimiSizeContext {
     };
     effect(() => {
       const theme = this.theme();
+      // Uno que solo se está mirando no pisa el guardado: se guarda con el primer cambio.
+      if (theme === this.received) {
+        clearTimeout(timer);
+        if (pending) saveTheme(window, pending, false);
+        pending = null;
+        return;
+      }
       if (!this.themes()) return;
       pending = theme;
       clearTimeout(timer);
@@ -140,9 +159,14 @@ export class EditorState implements MimiSizeContext {
     const themes = this.themes();
     const theme = themes && unpackTheme(themeInHash(window.location.hash) ?? '', themes);
     if (!theme) return false;
-    if (packTheme(theme) !== packTheme(this.theme())) this.replace(theme);
+    if (packTheme(theme) !== packTheme(this.theme())) {
+      this.replace(theme);
+      if (this.previous()) this.received = theme;
+    }
     return true;
   }
+  /** El tema de la dirección, mientras haya otro guardado y no se cambie nada. */
+  private received: EditorTheme | null = null;
 
   /** Lo que había antes del último cambio que se lleva todo por delante, para «Deshacer». */
   readonly previous = signal<EditorTheme | null>(null);

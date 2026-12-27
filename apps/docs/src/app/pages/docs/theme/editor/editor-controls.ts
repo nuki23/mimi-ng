@@ -17,7 +17,7 @@ import { type EditorTheme, type LoadedTheme, effectiveValue, withValues } from '
 
 /**
  * Qué variables cambia cada control del editor. Solo las que algún componente lee (lo comprueba
- * `editor-controls.spec.ts`): un control sin variable no está.
+ * `editor-model.spec.ts`): un control sin variable no está.
  */
 export type Values = Readonly<Record<string, string>>;
 export type ModeValues = Readonly<Record<ThemeMode, Values>>;
@@ -363,7 +363,7 @@ export const COLOR_CONTROLS: readonly ColorControl[] = [
   {
     id: 'foreground',
     name: '--mimi-foreground',
-    against: ['--mimi-background', '--mimi-card'],
+    against: ['--mimi-background', '--mimi-card', '--mimi-muted'],
     min: 4.5,
   },
   { id: 'card', name: '--mimi-card' },

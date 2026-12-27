@@ -6,14 +6,37 @@ import { ACCENT_CONTROLS, COLOR_CONTROLS, type ColorControl } from './editor-con
 /** Las partes donde se mide: llevan el tema de partida, y encima solo lo que se está midiendo. */
 export const PROBE_ATTRIBUTE = 'data-theme-probe';
 
-/** Lo elegido (Select, Tabs, Tree) sigue al color principal: no tiene control, pero se mira. */
-const SELECTED: ColorControl = {
-  id: 'selected',
-  name: '--mimi-selected-fg',
-  against: ['--mimi-selected-bg'],
+const text = (id: string, name: string, back: string): ColorControl => ({
+  id,
+  name: `--mimi-${name}`,
+  against: [`--mimi-${back}`],
   min: 4.5,
+});
+/**
+ * No tienen control, pero cambian al cambiar otros o al pegar un tema: lo elegido (Select, Tabs,
+ * Tree), los textos que siguen al texto y los avisos.
+ */
+const OTHERS: readonly ColorControl[] = [
+  text('selected', 'selected-fg', 'selected-bg'),
+  text('cardText', 'card-foreground', 'card'),
+  text('popoverText', 'popover-foreground', 'popover'),
+  text('secondaryText', 'secondary-foreground', 'secondary'),
+  text('warningText', 'warning-soft-foreground', 'warning-soft'),
+  text('infoText', 'info-soft-foreground', 'info-soft'),
+  {
+    id: 'errorText',
+    name: '--mimi-destructive-text',
+    against: ['--mimi-background', '--mimi-card'],
+    min: 4.5,
+  },
+];
+/** La variable que vale cuando un tema no pone la otra, como en `theme-base.css`. */
+const FALLBACK: Readonly<Record<string, string>> = {
+  '--mimi-destructive-text': '--mimi-destructive',
 };
-const CONTROLS = [...COLOR_CONTROLS, ...ACCENT_CONTROLS, SELECTED];
+/** Los que siguen al texto: si el texto ya no se lee, no se repite el aviso por cada uno. */
+export const TEXT_FOLLOWERS: readonly string[] = ['cardText', 'popoverText', 'secondaryText'];
+const CONTROLS = [...COLOR_CONTROLS, ...ACCENT_CONTROLS, ...OTHERS];
 const CHECKS = CONTROLS.filter(
   (control): control is ColorControl & Required<Pick<ColorControl, 'against' | 'min'>> =>
     !!control.against && !!control.min,
@@ -75,7 +98,8 @@ export function contrastMeter(
     host.dataset['mode'] = mode;
     const spans = names.map((name): [string, HTMLElement] => {
       const span = document.createElement('span');
-      span.style.color = `var(${name}, ${UNSET})`;
+      const fallback = FALLBACK[name] ? `var(${FALLBACK[name]})` : UNSET;
+      span.style.color = `var(${name}, ${fallback})`;
       host.appendChild(span);
       return [name, span];
     });

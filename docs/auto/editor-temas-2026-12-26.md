@@ -125,6 +125,72 @@ El zoom y las páginas de ejemplos se tapaban a 390 px: ahora, si no caben en un
 
 **Cambia el Block que copia la CLI** (solo clases; no es una ruptura). En Tinta lo elegido sigue en tinta sólida: es el aspecto de ese tema, también en Sidebar.
 
+## T9. Cierre
+
+**Plan breve:** spec, plan y decisiones al día; las pruebas en los cinco navegadores; dos revisiones independientes, y arreglar lo que encontraran con una prueba que fallara antes.
+
+| Criterio                               | Estado | Evidencia                                                                                                                                      |
+| -------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec, plan y decisiones                | Hecho  | `docs/spec.md` (rutas y sección 11), `docs/plan.md`, `docs/plan/version-1.0.md` y cuatro filas en `decisiones-por-defecto.md`                  |
+| Textos en los dos idiomas              | Hecho  | El tipo de los textos en inglés es el de los de español: si falta uno, no compila. Revisado en `/en` por el revisor, sin restos en otro idioma |
+| Los cinco navegadores                  | Hecho  | `theme-editor.spec.ts` y `themes.spec.ts`: 204 pasan, 0 fallan (Chromium, Firefox, WebKit, Android y iPhone)                                   |
+| Revisiones `revisor` y `accesibilidad` | Hecho  | 35 y 30 minutos de tope. Ningún hallazgo que bloquee; los que siguen, arreglados                                                               |
+| `format:check`, `test` y `build`       | Hecho  | Los tres en 0: 1297 pruebas de docs, 1528 de ui-core y 267 de la CLI                                                                           |
+
+### Lo que encontraron las revisiones, arreglado
+
+Cada uno con una prueba que se vio fallar antes del arreglo, salvo los tres del final.
+
+- **Un enlace preparado podía colgar la pestaña** (un número larguísimo dentro de un color: 14 s con 1800 caracteres). También un texto pegado de 200 000 caracteres. Ahora se descartan en el acto.
+- **Abrir el enlace de otra persona pisaba el tema propio guardado.** Ahora no se guarda nada hasta el primer cambio, y «Deshacer» lo recupera también después de recargar.
+- **Lo elegido en las listas del lienzo se quedaba con el color anterior** al cambiar el tema o el modo.
+- **El aviso de contraste decía «Todo se lee bien» con los mensajes de error ilegibles.** Ahora mira también los mensajes de error, los textos de tarjetas, menús y botón secundario, y los avisos; y dice qué mira.
+- **El foco quedaba tapado** por los controles de zoom y de página, y a esos controles se llegaba después de 81 pasos de Tab. Ahora van antes que los ejemplos.
+- **Avisos que un lector de pantalla no oía:** reemplazar el tema, restablecer por segunda vez y pegar.
+- **Las medidas** descartaban en silencio lo que no servía. Ahora aceptan la unidad escrita (`3rem`) y dicen el tope o que no es una medida.
+- **Alto contraste de Windows:** las muestras de color se veían todas iguales y no se distinguía lo elegido.
+- **Con la letra al doble en el teléfono,** los controles de zoom se salían de la pantalla.
+- **Al pegar:** el error no estaba unido a su campo; un comentario con dos «Mimi» borraba los cambios; un efecto en `initial` salía como `NaN` en lo copiado.
+- **Sin prueba propia:** el zoom se anuncia, los nombres de los efectos accionan su Switch, y la lista de lo que no se entendió muestra 50 líneas como máximo.
+
+### Bundle
+
+| Medida                           | Antes (0.12.0)            | Ahora                      |
+| -------------------------------- | ------------------------- | -------------------------- |
+| JS inicial                       | 309,82 kB / 99,84 kB gzip | 309,98 kB / 100,04 kB gzip |
+| CSS global                       | 175,28 kB / 27,97 kB gzip | 175,35 kB / 27,97 kB gzip  |
+| La página del editor (al entrar) | —                         | 271,0 kB / 93,4 kB gzip    |
+
+El peso del editor son los 25 archivos (JS y CSS) que no pide la portada, con la página 01. Ningún presupuesto cambió.
+
+### Qué se ve distinto a la vista
+
+- Las listas, menús, diálogos, la hoja y los toasts se abren con botones reales; en la vista estaban siempre abiertos. El Combobox tampoco se muestra abierto.
+- El panel mide 360 px (280 en la vista): los textos en español no cabían.
+- La lista de «Efectos» es un Tree; los efectos de Avanzado son Switch; los bordes se eligen en px (0, 1 y 2); los rangos rápidos son un Toggle Group.
+- Loading muestra solo el indicador. Las alertas usan los tonos del tema: Mimi no tiene un componente de alerta. Los avatares llevan el color del tema.
+- El valor de cada color se escribe dentro del Color Picker. «Esquinas por componente» dice la medida y no marca ninguna opción mientras vale la del tema.
+- Los Blocks no se incrustan: hay versiones cortas, en el idioma del sitio.
+- El aviso de contraste dice «Los textos, los campos y el foco se ven bien».
+- En Tinta, lo elegido en dashboard-01 sigue en tinta sólida: así es ese tema, también en Sidebar.
+
+### NO COMPROBADO
+
+- **NVDA y VoiceOver, un teléfono real y el alto contraste real de Windows** (manual, usuario).
+- **Dos pruebas de la cabecera en el WebKit de Windows** (el foco al cerrar con Escape): fallan aquí siempre. Son líneas anteriores a esta rama, y en la CI de `main` pasan.
+- **La letra dibujada en un proyecto real:** se comprobó la que se pide, no su dibujo.
+
+### Anotado, sin tocar (fuera del alcance)
+
+- **ui-core:** `Button variant="link"` no se ve en Tinta (publicado en la 0.12.0); el botón de borrar la búsqueda de Data Table mide 22 px; lo elegido en dashboard-01 solo se distingue por la negrita en alto contraste; la píldora de las listas no se entera si cambia el tema de una parte de la página (el editor le avisa).
+- **Sitio:** al cambiar de página el foco no pasa al contenido; con la letra al doble, la cabecera se sale a 1440 px; una dirección con `%` mal escritos lleva al inicio.
+- **CI de `main` del 27/12/2026 (la fusión de la 0.12.0), en rojo:** una sola prueba, en WebKit, «la píldora va pegada a su fila mientras la barra se pliega» (28 px; el tope es 12). En la rama había pasado.
+
+### Pendiente del usuario
+
+- Revisar el editor en claro y oscuro, en un teléfono real y con un lector de pantalla.
+- Las cuatro filas nuevas de `docs/auto/decisiones-por-defecto.md`.
+
 ### Para el CHANGELOG de la próxima versión
 
 - **dashboard-01:** la opción elegida del menú lateral va con el fondo suave y el borde del tema, como en Sidebar, en lugar del color sólido. Para recibirlo: `ng g mimi dashboard-01`.

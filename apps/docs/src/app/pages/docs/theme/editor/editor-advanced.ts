@@ -145,9 +145,11 @@ const SHADOW_LEVELS: readonly ShadowLevel[] = ['none', 'soft', 'color', 'hard'];
         <div class="flex flex-col gap-3 pt-1 text-foreground">
           @for (effect of effects(); track effect.id) {
             <div class="flex items-center justify-between gap-3">
-              <span [id]="'effect-' + effect.id" [class]="label">{{ effect.label }}</span>
+              <label [for]="'effect-' + effect.id" [class]="label" class="flex-1 cursor-pointer">{{
+                effect.label
+              }}</label>
               <mimi-switch
-                [aria-labelledby]="'effect-' + effect.id"
+                [id]="'effect-' + effect.id"
                 [checked]="effect.on"
                 (checkedChange)="pickEffect(effect.id, $event)"
               />
@@ -217,6 +219,7 @@ const SHADOW_LEVELS: readonly ShadowLevel[] = ['none', 'soft', 'color', 'hard'];
               [resettable]="true"
               [id]="'measure-' + field.id"
               [label]="field.label"
+              hintId="measures-hint"
               [value]="field.value"
               [themePx]="field.px"
               [max]="field.max"
@@ -226,7 +229,7 @@ const SHADOW_LEVELS: readonly ShadowLevel[] = ['none', 'soft', 'color', 'hard'];
           @if (state.size() !== 'md') {
             <p class="text-xs text-muted-foreground">{{ t.mdOnly }}</p>
           }
-          <p class="text-xs text-muted-foreground">{{ t.exactHint }}</p>
+          <p id="measures-hint" class="text-xs text-muted-foreground">{{ t.exactHint }}</p>
         </div>
       </mimi-accordion-item>
     </mimi-accordion>

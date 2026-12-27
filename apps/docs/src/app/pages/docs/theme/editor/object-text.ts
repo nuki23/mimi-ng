@@ -22,8 +22,9 @@ const RESERVED = new Set(['__proto__', 'constructor', 'prototype']);
 /** El primer objeto del texto; `null` si no hay ninguno. */
 export function readObject(code: string): ReadObject | null {
   // Después del `=` de `export const X: Tipo = {`, o el primero que haya que no sea de un `import`.
-  const text = code.replace(/^\s*import\b[^;]*;/gm, ' ');
-  const assigned = /=\s*\(?\s*\{/.exec(text);
+  // Con topes: sin ellos, un texto larguísimo hecho a propósito cuelga la página.
+  const text = code.replace(/^[ \t]{0,20}import\b[^;]{0,500};/gm, ' ');
+  const assigned = /=\s{0,50}\(?\s{0,50}\{/.exec(text);
   let at = assigned ? assigned.index + assigned[0].length - 1 : text.indexOf('{');
   if (at < 0) return null;
 

@@ -234,7 +234,7 @@ Escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0 (`docs/au
 - [x] **1.0-29** (hecha el 26/12/2026 en `auto/los-ocho-2026-12-25`; evidencia en `docs/auto/los-ocho-2026-12-25.md`, T11) La cabecera del sitio a 360 px con la letra al doble: se sale de la pantalla y «Abrir menú» no se alcanza (WCAG 1.4.4; anotada a pedido del usuario el 24/12/2026).
   - Solo en el sitio (`apps/docs`), sin versión · S · Depende de: —.
   - Criterios de hecho: a 360 px y con la letra del navegador al 200 %, el logo, el buscador y «Abrir menú» quedan dentro de la pantalla y se pueden usar (Playwright); con la letra normal, la cabecera queda igual.
-- [~] **1.0-30** El editor de temas nuevo: «Crea el tuyo», en el menú «Tema». Separada de la 1.0-21 por el usuario el 26/12/2026.
+- [x] **1.0-30** (hecha el 27/12/2026 en `auto/editor-temas-2026-12-26`, pendiente de comprobación manual) El editor de temas nuevo: «Crea el tuyo», en el menú «Tema». Separada de la 1.0-21 por el usuario el 26/12/2026.
   - Solo en el sitio (`apps/docs`), sin versión · L · Depende de: 1.0-21. Diseño: `docs/diseno/estilo-mimi/DISENO.md`, «Editor de temas al día con la 0.12.0» (aprobado por el usuario el 26/12/2026).
   - Evidencia: `docs/auto/editor-temas-2026-12-26.md`.
 - También pueden salir en una 0.9.x, sin prisa y sin API nueva: la **5.12** (en `plataforma.md`; en la próxima rama, decidido por el usuario el 07/12/2026), la **5.14** (se decide al llegar a la 1.0-18), la **M.32**, la **M.33** y la **M.34** (en `mantenimiento.md`), y el **Grupo 5** (D9, [`grupo-5.md`](grupo-5.md)). (Desde el 02/12/2026, D4 y D6: la M.5 va dentro de la M.20; M.7, M.10 y 0.1.1-3 se quitaron. La M.22 se hizo el 07/12/2026.)

@@ -29,9 +29,9 @@ import { EditorState } from './editor-state';
 import { injectEditorText } from './editor-text';
 import { MeasureField } from './measure-field';
 
-/** Lo elegido, con el fondo suave y el borde del tema (sin visto). */
+/** Lo elegido, con el fondo suave y el borde del tema (sin visto); en alto contraste, el borde. */
 const CHOICE =
-  'relative flex min-h-9 cursor-pointer items-center justify-center rounded-md border px-2 py-1.5 text-center text-[0.8125rem] leading-tight has-checked:border-[color:var(--mimi-selected-border,var(--mimi-primary))] has-checked:bg-[color:var(--mimi-selected-bg,var(--mimi-muted))] has-checked:text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring hover:not-has-checked:bg-muted';
+  'forced-colors:has-checked:border-[color:Highlight] relative flex min-h-9 cursor-pointer items-center justify-center rounded-md border px-2 py-1.5 text-center text-[0.8125rem] leading-tight has-checked:border-[color:var(--mimi-selected-border,var(--mimi-primary))] has-checked:bg-[color:var(--mimi-selected-bg,var(--mimi-muted))] has-checked:text-[color:var(--mimi-selected-fg,var(--mimi-foreground))] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring hover:not-has-checked:bg-muted';
 
 /** Un ajuste de tres opciones. */
 interface QuickGroup {
@@ -56,7 +56,7 @@ interface QuickGroup {
       <div class="flex flex-wrap gap-2.5">
         @for (color of colors; track color.id) {
           <label
-            class="relative size-8 cursor-pointer rounded-full border border-border bg-(--swatch) outline-offset-2 has-checked:shadow-[shadow:0_0_0_2px_var(--mimi-card),0_0_0_4px_var(--mimi-foreground)] has-focus-visible:outline-3 has-focus-visible:outline-offset-5 has-focus-visible:outline-ring"
+            class="relative size-8 cursor-pointer rounded-full border border-border bg-(--swatch) outline-offset-2 has-checked:shadow-[shadow:0_0_0_2px_var(--mimi-card),0_0_0_4px_var(--mimi-foreground)] forced-color-adjust-none forced-colors:has-checked:shadow-[shadow:0_0_0_2px_Canvas,0_0_0_4px_CanvasText] forced-colors:has-focus-visible:outline-[color:Highlight] has-focus-visible:outline-3 has-focus-visible:outline-offset-5 has-focus-visible:outline-ring"
             [style.--swatch]="color.hex"
           >
             <input
@@ -134,6 +134,7 @@ interface QuickGroup {
           <app-measure-field
             [id]="'easy-' + field.id"
             [label]="field.label"
+            hintId="easy-hint"
             [value]="field.value"
             [themePx]="field.px"
             [max]="field.max"
@@ -141,7 +142,7 @@ interface QuickGroup {
           />
         }
       </div>
-      <p class="mt-2 text-xs text-muted-foreground">{{ t.exactHint }}</p>
+      <p id="easy-hint" class="mt-2 text-xs text-muted-foreground">{{ t.exactHint }}</p>
     </fieldset>
 
     <button mimiBtn type="button" variant="outline" class="w-full" (click)="state.surprise()">

@@ -271,7 +271,8 @@ export const presetSlot = (name: string): PresetSlot | undefined => KNOWN.get(na
 export const isKnownVar = (name: string): boolean => KNOWN.has(name);
 export const KNOWN_VARS: readonly string[] = [...KNOWN.keys()];
 
-const NUM = String.raw`[+-]?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?`;
+// Una sola manera de leer cada número: con dos, un valor largo hecho a propósito cuelga la página.
+const NUM = String.raw`[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e-?\d+)?`;
 const LENGTH = new RegExp(`^(?:0|${NUM}(?:px|rem|em))$`, 'i');
 const PERCENT = new RegExp(`^${NUM}%$`);
 const NUMBER = new RegExp(`^${NUM}$`);
@@ -361,5 +362,7 @@ export function safeValue(name: string, raw: unknown): string | null {
   if (!known || (typeof raw !== 'string' && typeof raw !== 'number')) return null;
   const text = String(raw).replace(/\s+/g, ' ').trim();
   if (text === '' || text.length > MAX_LENGTH) return null;
+  // En el preset, un efecto es un número.
+  if (text === 'initial' && known.slot?.path[0] === 'effects') return null;
   return CHECKS[known.kind](text) ? text : null;
 }

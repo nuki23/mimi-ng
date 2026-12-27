@@ -8,6 +8,7 @@ import {
   presetChanges,
 } from './editor-model';
 import { everything, loadThemes } from './editor.testing';
+import { safeValue } from './safe-value';
 import {
   EDITOR_STORAGE_KEY,
   packTheme,
@@ -124,6 +125,23 @@ describe('Editor de temas: la dirección', () => {
       composePreset(preset, presetChanges(theme.edits, themes.get('mimi')!)),
     );
     expect(css.match(/--[\w-]+/g)).toEqual(['--mimi-ring']);
+  });
+
+  it('un valor hecho para colgar la página se descarta en el acto', () => {
+    const digits = '1'.repeat(80);
+    const start = performance.now();
+    expect(safeValue('--mimi-primary', `rgb(${`${digits} `.repeat(4)}x)`)).toBeNull();
+    expect(performance.now() - start).toBeLessThan(200);
+    for (const color of ['rgb(1 2 3)', 'oklch(0.5 .2 292 / 40%)', 'hsl(12.5deg, 40%, 50.%)']) {
+      expect(safeValue('--mimi-primary', color), color).toBe(color);
+    }
+  });
+
+  it('una lista de colores aparte con otra cosa dentro no se lleva lo demás', () => {
+    const own = [{ toString: 1, valueOf: 1 }, null, 'ring'];
+    const theme = unpackTheme(forge({ b: 'mimi', l: { ring: '#aa5500' }, d: {}, o: own }), themes)!;
+    expect(theme.edits.light).toEqual({ '--mimi-ring': '#aa5500' });
+    expect(theme.own).toEqual(['--mimi-ring']);
   });
 
   it('se guarda en el navegador y en la dirección, sin tocar otras anclas ni el historial', () => {

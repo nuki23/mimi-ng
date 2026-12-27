@@ -43,6 +43,77 @@ const ZOOM = { min: 0.3, max: 1.5, step: 0.1 };
   ],
   template: `
     @let zoomed = zoom();
+    <!-- Antes que los ejemplos: con Tab se llega sin pasar por todos sus controles. En un teléfono
+         angosto no caben en una fila: las páginas bajan a otra, sin taparse. -->
+    <div
+      class="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex flex-wrap items-end justify-between gap-2 *:pointer-events-auto"
+    >
+      <div role="group" [attr.aria-label]="t.zoom.group" [class]="floating">
+        <!-- En el límite siguen recibiendo el foco: el botón no desaparece al llegar. -->
+        <button
+          mimiBtn
+          type="button"
+          variant="ghost"
+          size="icon"
+          [class]="round"
+          [attr.aria-label]="t.zoom.out"
+          [attr.aria-disabled]="zoomed <= min || null"
+          (click)="step(-1)"
+        >
+          <svg sampleIcon="minus"></svg>
+        </button>
+        <button
+          mimiBtn
+          type="button"
+          variant="ghost"
+          class="h-9 min-w-14 rounded-full px-2 text-[0.8125rem] tabular-nums max-sm:min-w-12 max-sm:px-1"
+          [attr.aria-label]="t.zoom.reset(percent())"
+          (click)="zoom.set(1)"
+        >
+          {{ percent() }}
+        </button>
+        <button
+          mimiBtn
+          type="button"
+          variant="ghost"
+          size="icon"
+          [class]="round"
+          [attr.aria-label]="t.zoom.in"
+          [attr.aria-disabled]="zoomed >= max || null"
+          (click)="step(1)"
+        >
+          <svg sampleIcon="plus"></svg>
+        </button>
+        <button
+          mimiBtn
+          type="button"
+          variant="ghost"
+          class="h-9 rounded-full px-3 text-[0.8125rem] max-sm:px-2"
+          (click)="fit()"
+        >
+          {{ t.zoom.fit }}
+        </button>
+        <span role="status" class="sr-only">{{ percent() }}</span>
+      </div>
+
+      <div role="group" [attr.aria-label]="t.pages" [class]="floating">
+        @for (page of t.page; track page.name) {
+          <button
+            mimiBtn
+            type="button"
+            variant="ghost"
+            class="h-9 min-w-10 rounded-full px-2 font-mono text-[0.8125rem] aria-pressed:bg-[color:var(--mimi-selected-bg)] aria-pressed:text-[color:var(--mimi-selected-fg)] aria-pressed:shadow-[shadow:var(--mimi-selected-shadow,none)] max-sm:min-w-9 max-sm:px-1 forced-colors:border forced-colors:border-[color:Canvas] forced-colors:aria-pressed:border-[color:Highlight]"
+            [attr.aria-label]="'0' + ($index + 1) + ', ' + page.name"
+            [attr.aria-pressed]="state.page() === $index"
+            (click)="open($index)"
+          >
+            0{{ $index + 1 }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- El margen del scroll: lo que recibe el foco no queda debajo de esos controles. -->
     <div
       #scroller
       mimiScrollArea
@@ -53,7 +124,7 @@ const ZOOM = { min: 0.3, max: 1.5, step: 0.1 };
       [attr.data-mode]="state.mode()"
       [attr.data-size]="state.size()"
       [style.color-scheme]="state.mode()"
-      class="h-full overscroll-contain rounded-[inherit] bg-background font-sans text-foreground"
+      class="h-full scroll-pb-20 overscroll-contain rounded-[inherit] bg-background font-sans text-foreground max-sm:scroll-pb-32"
     >
       <!-- La caja mide lo que se ve: así el scroll llega justo al final con cualquier zoom. -->
       <div
@@ -108,74 +179,6 @@ const ZOOM = { min: 0.3, max: 1.5, step: 0.1 };
         </div>
       </div>
     </div>
-
-    <!-- En un teléfono angosto no caben en una fila: las páginas bajan a otra, sin taparse. -->
-    <div
-      class="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap items-end justify-between gap-2 *:pointer-events-auto"
-    >
-      <div role="group" [attr.aria-label]="t.zoom.group" [class]="floating">
-        <!-- En el límite siguen recibiendo el foco: el botón no desaparece al llegar. -->
-        <button
-          mimiBtn
-          type="button"
-          variant="ghost"
-          size="icon"
-          [class]="round"
-          [attr.aria-label]="t.zoom.out"
-          [attr.aria-disabled]="zoomed <= min || null"
-          (click)="step(-1)"
-        >
-          <svg sampleIcon="minus"></svg>
-        </button>
-        <button
-          mimiBtn
-          type="button"
-          variant="ghost"
-          class="h-9 min-w-14 rounded-full px-2 text-[0.8125rem] tabular-nums max-sm:min-w-12 max-sm:px-1"
-          [attr.aria-label]="t.zoom.reset(percent())"
-          (click)="zoom.set(1)"
-        >
-          {{ percent() }}
-        </button>
-        <button
-          mimiBtn
-          type="button"
-          variant="ghost"
-          size="icon"
-          [class]="round"
-          [attr.aria-label]="t.zoom.in"
-          [attr.aria-disabled]="zoomed >= max || null"
-          (click)="step(1)"
-        >
-          <svg sampleIcon="plus"></svg>
-        </button>
-        <button
-          mimiBtn
-          type="button"
-          variant="ghost"
-          class="h-9 rounded-full px-3 text-[0.8125rem] max-sm:px-2"
-          (click)="fit()"
-        >
-          {{ t.zoom.fit }}
-        </button>
-      </div>
-
-      <div role="group" [attr.aria-label]="t.pages" [class]="floating">
-        @for (page of t.page; track page.name) {
-          <button
-            mimiBtn
-            type="button"
-            variant="ghost"
-            class="h-9 min-w-10 rounded-full px-2 font-mono max-sm:min-w-9 max-sm:px-1 text-[0.8125rem] aria-pressed:bg-[color:var(--mimi-selected-bg)] aria-pressed:text-[color:var(--mimi-selected-fg)] aria-pressed:shadow-[shadow:var(--mimi-selected-shadow,none)]"
-            [attr.aria-label]="'0' + ($index + 1) + ', ' + page.name"
-            [attr.aria-pressed]="state.page() === $index"
-            (click)="open($index)"
-          >
-            0{{ $index + 1 }}
-          </button>
-        }
-      </div>
-    </div>
   `,
   providers: [CANVAS_OVERLAY_PROVIDERS, { provide: MIMI_SIZE, useExisting: EditorState }],
   host: { class: 'relative block' },
@@ -188,7 +191,7 @@ export class EditorCanvas {
   protected readonly min = ZOOM.min;
   protected readonly max = ZOOM.max;
   protected readonly floating =
-    'flex gap-0.5 rounded-full border border-border bg-popover p-1 text-popover-foreground shadow-popover';
+    'flex max-w-full flex-wrap gap-0.5 rounded-3xl border border-border bg-popover p-1 text-popover-foreground shadow-popover';
   protected readonly round = 'size-9 rounded-full aria-disabled:opacity-50';
   private readonly scroller = viewChild.required<string, ElementRef<HTMLElement>>('scroller', {
     read: ElementRef,

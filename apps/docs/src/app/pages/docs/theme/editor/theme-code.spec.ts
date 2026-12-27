@@ -169,6 +169,37 @@ describe('Editor de temas: pegar lo de fuera', () => {
     expect(({} as Record<string, unknown>)['pwned']).toBeUndefined();
   });
 
+  it('un texto hecho para colgar la página se lee en el acto', () => {
+    const texts = [
+      `{${'\n'.repeat(190_000)}`,
+      `=${' '.repeat(190_000)}`,
+      '/*'.repeat(95_000),
+      `{ a: 1 }${'import\n'.repeat(27_000)}`,
+    ];
+    for (const text of texts) {
+      const start = performance.now();
+      readThemeCode(text, newTheme('mimi'), themes);
+      expect(performance.now() - start, text.slice(0, 12)).toBeLessThan(400);
+    }
+  });
+
+  it('un comentario que habla de Mimi no borra los cambios: las variables sueltas se suman', () => {
+    const start = edit.color(newTheme('mimi'), get('mimi'), '--mimi-ring', 'light', '#aa5500');
+    const text = '/* tokens de Mimi: mi app usa Mimi */ :root { --mimi-radius: 4px; }';
+    const { theme } = readThemeCode(text, start, themes)!;
+    expect(theme.edits.light).toMatchObject({ '--mimi-ring': '#aa5500', '--mimi-radius': '4px' });
+  });
+
+  it('un efecto sin número no entra: el código copiado nunca dice NaN', () => {
+    const effects = ['glow-strength', 'glow-rest', 'press-scale', 'motion-scale'];
+    const css = `:root { ${effects.map((name) => `--mimi-${name}: initial;`).join(' ')} }`;
+    const { theme, unknown } = readThemeCode(css, newTheme('simple'), themes)!;
+    expect(unknown).toHaveLength(effects.length);
+    for (const write of [cssCode, presetCode]) {
+      expect(write(theme, get('simple'), es)).not.toContain('NaN');
+    }
+  });
+
   it('sin nada que leer, no cambia nada', () => {
     for (const text of ['', '   ', '/* hola */', '{}']) {
       expect(readThemeCode(text, now(), themes), text).toBeNull();

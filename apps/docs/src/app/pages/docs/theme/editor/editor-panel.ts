@@ -43,7 +43,7 @@ import { injectEditorText, localText } from './editor-text';
         >{{ t.back }}</a
       >
     </div>
-    <div mimiScrollArea class="flex min-h-0 flex-1 flex-col gap-4 p-4">
+    <div mimiScrollArea [aria-label]="t.settings" class="flex min-h-0 flex-1 flex-col gap-4 p-4">
       <div class="flex flex-col gap-1.5">
         <label for="editor-base" [class]="label">{{ t.base }}</label>
         <mimi-select
@@ -58,7 +58,10 @@ import { injectEditorText, localText } from './editor-text';
           <ng-template mimiSelectOption let-option let-trigger="trigger">
             @let theme = byId(option.value);
             <span class="flex min-w-0 flex-1 items-center gap-2.5 text-left">
-              <span aria-hidden="true" class="flex shrink-0 [&>:last-child]:-ml-[7px]">
+              <span
+                aria-hidden="true"
+                class="flex shrink-0 forced-color-adjust-none [&>:last-child]:-ml-[7px]"
+              >
                 @for (color of theme.swatch; track color) {
                   <span
                     class="size-[18px] rounded-full border-2 border-popover shadow-[shadow:0_0_0_1px_var(--mimi-border)]"

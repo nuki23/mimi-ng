@@ -62,7 +62,9 @@ export function unpackTheme(
   if (!base) return null;
   const edits = safeEdits({ light: long(l), dark: long(d) }, themes.get(base.id)!.vars);
   const own = Array.isArray(o)
-    ? [...new Set(o.map((name) => `${PREFIX}${String(name)}`))].filter((name) => OWN.has(name))
+    ? [...new Set(o)]
+        .map((name) => (typeof name === 'string' ? PREFIX + name : ''))
+        .filter((name) => OWN.has(name))
     : [];
   return { ...newTheme(base.id), edits, own };
 }

@@ -14,6 +14,7 @@ import {
   newTheme,
   presetChanges,
 } from './editor-model';
+import { EDITOR_TEXT } from './editor-text';
 import { type Leaf, readObject } from './object-text';
 
 /** Llevarse el tema: el CSS y el preset tipado, y leer los dos de vuelta. */
@@ -139,7 +140,7 @@ const MAX_TEXT = 200_000;
  */
 export function readThemeCode(raw: string, current: EditorTheme, themes: Themes): Pasted | null {
   const text = raw.slice(0, MAX_TEXT);
-  const code = text.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|\s)\/\/.*$/gm, ' ');
+  const code = text.replace(/\/\*[\s\S]*?(?:\*\/|$)/g, ' ').replace(/(^|\s)\/\/.*$/gm, ' ');
   const isPreset =
     /MIMI_THEME_|MimiThemePreset|provideMimiTheme/.test(code) || /^\s*[({]/.test(code);
   return isPreset ? readPreset(code, current, themes) : readCss(text, current, themes);
@@ -147,10 +148,12 @@ export function readThemeCode(raw: string, current: EditorTheme, themes: Themes)
 
 /** El tema de partida que dice el comentario de lo copiado. */
 function baseInComment(text: string): SitePreset | null {
-  const comment = /\/\*([\s\S]*?)\*\//.exec(text)?.[1] ?? '';
+  const comment = /\/\*([\s\S]*?)(?:\*\/|$)/.exec(text)?.[1] ?? '';
+  const isMimi = [EDITOR_TEXT.es, EDITOR_TEXT.en].some(({ code }) =>
+    comment.includes(code.startsFrom('Mimi')),
+  );
   const id =
-    /MIMI_THEME_([A-Z]+)/.exec(comment)?.[1].toLowerCase() ??
-    (/\bMimi\b[^.\n]*\bMimi\b/.test(comment) ? 'mimi' : undefined);
+    /MIMI_THEME_([A-Z]+)/.exec(comment)?.[1].toLowerCase() ?? (isMimi ? 'mimi' : undefined);
   return SITE_PRESETS.find((theme) => theme.id === id)?.id ?? null;
 }
 

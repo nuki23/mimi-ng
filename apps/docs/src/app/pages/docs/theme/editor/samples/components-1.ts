@@ -52,7 +52,7 @@ const PALETTE = [
         @for (color of palette; track color) {
           <li class="flex min-w-0 flex-col gap-1">
             <span
-              class="h-10 rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)]"
+              class="h-10 forced-color-adjust-none rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)]"
               [style.background]="'var(--mimi-' + color + ')'"
             ></span>
             <span class="truncate font-mono text-[0.625rem] text-muted-foreground">{{
