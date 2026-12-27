@@ -127,7 +127,7 @@ const FORMAT_PILL = cn(
   'bg-[color:var(--mimi-selected-bg,var(--mimi-background))] shadow-[shadow:var(--mimi-selected-shadow,0_0_transparent)]',
 );
 const SECTION_TITLE =
-  'font-[family-name:var(--mimi-font-label,inherit)] text-[length:var(--mimi-section-text,0.6875rem)] font-semibold tracking-[var(--mimi-section-tracking,.06em)] text-muted-foreground [text-transform:var(--mimi-section-case,uppercase)]';
+  'font-[family-name:var(--mimi-font-label,revert-layer)] text-[length:var(--mimi-section-text,0.6875rem)] font-semibold tracking-[var(--mimi-section-tracking,.06em)] text-muted-foreground [text-transform:var(--mimi-section-case,uppercase)]';
 
 const toHsv = (hex: string): MimiHsv | null => {
   const rgb = mimiHexToRgb(hex);

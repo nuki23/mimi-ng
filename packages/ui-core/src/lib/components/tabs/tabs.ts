@@ -316,7 +316,7 @@ interface TabsFit {
 }
 
 const COUNT_CLASSES =
-  'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-primary-subtle px-1.5 font-[family-name:var(--mimi-font-number,inherit)] text-[0.6875rem] font-bold text-[color:var(--mimi-primary-text,var(--mimi-primary))]';
+  'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-primary-subtle px-1.5 font-[family-name:var(--mimi-font-number,revert-layer)] text-[0.6875rem] font-bold text-[color:var(--mimi-primary-text,--theme(--color-primary))]';
 
 /**
  * Pestañas:

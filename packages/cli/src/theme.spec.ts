@@ -136,6 +136,18 @@ describe('ng g mimi-theme', () => {
     expect(text()).toContain(`Pop ya está puesto en ${APP}/app.config.ts.`);
   });
 
+  it('Mono puesto con su nombre anterior, MIMI_THEME_NEUTRAL, ya está puesto', async () => {
+    const { run, tree, text } = await initialized();
+    const file = `/${APP}/app.config.ts`;
+    tree.overwrite(
+      file,
+      `${tree.readContent(file)}\nprovideMimiTheme(MIMI_THEME_NEUTRAL, { radius: '0' });\n`,
+    );
+    await run('mimi-theme', { name: 'mono' }, tree);
+    expect(text()).toContain(`Mono ya está puesto en ${APP}/app.config.ts.`);
+    expect(text()).not.toContain('cambia tu provideMimiTheme');
+  });
+
   it('nombre desconocido, «mimi» o sin nombre: lo explica y no cambia nada', async () => {
     const { run, tree } = await initialized();
     const before = snapshot(tree);

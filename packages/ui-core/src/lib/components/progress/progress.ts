@@ -129,7 +129,7 @@ const STROKE: Record<MimiSize, string> = {
       @if (determinate()) {
         <span
           aria-hidden="true"
-          class="relative font-[family-name:var(--mimi-font-number,inherit)] font-bold tabular-nums"
+          class="relative font-[family-name:var(--mimi-font-number,revert-layer)] font-bold tabular-nums"
           >{{ circleText() }}</span
         >
       }

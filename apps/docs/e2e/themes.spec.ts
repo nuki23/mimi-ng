@@ -131,6 +131,18 @@ test('Pop: con el foco, la sombra es de la caja y no del input de dentro', async
   }
 });
 
+test('Tinta: todos los encabezados de la tabla en mayúsculas, también los que ordenan', async ({
+  page,
+}) => {
+  await openWith(page, 'tinta', '/docs/components/data-table', 'light');
+  const buttons = page.locator('article th button[data-slot="sort"]');
+  await expect(buttons.first()).toBeAttached();
+  const cases = await buttons.evaluateAll((all) =>
+    all.map((el) => getComputedStyle(el).textTransform),
+  );
+  expect([...new Set(cases)]).toEqual(['uppercase']);
+});
+
 /** Lo que se pinta en cada tarjeta de «Los temas de Mimi», con el tema del sitio que haya. */
 async function cardLooks(page: Page): Promise<Record<string, unknown>> {
   const gallery = page.locator('app-theme-gallery');

@@ -713,7 +713,7 @@ export class MimiDialogTitle {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'font-[family-name:var(--mimi-font-heading,inherit)] text-[1.125rem] leading-tight font-[weight:var(--mimi-heading-weight,700)] tracking-[-0.01em]',
+      'font-[family-name:var(--mimi-font-heading,revert-layer)] text-[1.125rem] leading-tight font-[weight:var(--mimi-heading-weight,700)] tracking-[-0.01em]',
       this.userClass(),
     ),
   );

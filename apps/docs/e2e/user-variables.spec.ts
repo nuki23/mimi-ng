@@ -172,6 +172,44 @@ for (const preset of ['mimi', 'simple']) {
   });
 }
 
+test('las letras que el usuario pone en @layer base valen en títulos, etiquetas y encabezados', async ({
+  page,
+}) => {
+  const base = `@layer base {
+    h2, h3, h4, label, th { font-family: Georgia; }
+    th { text-transform: lowercase; letter-spacing: 3px; }
+  }`;
+  for (const [path, target] of [
+    ['card', '[data-slot="example-demo"] :is(h2, h3, h4)[mimiCardTitle]'],
+    ['form-field', '[data-slot="example-demo"] mimi-form-field label'],
+    ['table', '[data-slot="example-demo"] th'],
+  ]) {
+    await openDoc(page, `/docs/components/${path}`);
+    await page.addStyleTag({ content: base });
+    const text = page.locator(`article ${target}`).first();
+    expect.soft(await css(text, 'font-family'), path).toBe('Georgia');
+    if (path !== 'table') continue;
+    expect.soft(await css(text, 'text-transform')).toBe('lowercase');
+    expect.soft(await css(text, 'letter-spacing')).toBe('3px');
+  }
+});
+
+test('un botón con un transform propio lo conserva al presionarlo', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'solo con ratón');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openDoc(page, '/docs/components/button');
+  const button = page.locator('article button[data-variant="solid"]:enabled').first();
+  await page.addStyleTag({
+    content: '@layer utilities { .user-turn { transform: rotate(90deg); } }',
+  });
+  await button.evaluate((el) => el.classList.add('user-turn'));
+  await button.hover();
+  await page.mouse.down();
+  await expect.poll(() => button.evaluate((el) => el.matches(':active'))).toBe(true);
+  expect(await css(button, 'transform')).toMatch(/^matrix\(0, 1, -1, 0, 0, 0\)$/);
+  await page.mouse.up();
+});
+
 test('el color de borde que pone el usuario en un Input se queda con el puntero encima', async ({
   page,
   isMobile,

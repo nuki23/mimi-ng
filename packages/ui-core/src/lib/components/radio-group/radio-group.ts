@@ -93,7 +93,11 @@ const CIRCLE_ON =
 /** El borde de hover de los campos y un halo suave alrededor (0.10.0). */
 const CIRCLE_HOVER =
   'group-hover/radio:border-[color:var(--mimi-choice-border-hover,var(--mimi-input-border-hover,var(--mimi-input-hover)))] group-hover/radio:[--tw-inset-shadow:var(--mimi-choice-halo,0_0_transparent)]';
-const CIRCLE_INVALID = 'border-[color:var(--mimi-input-error,var(--mimi-destructive))]';
+const CIRCLE_INVALID =
+  'border-[color:var(--mimi-input-error,var(--mimi-destructive))] shadow-[shadow:var(--mimi-choice-error-shadow,0_0_transparent)]';
+/** El elegido conserva su sombra si el tema no pone la del error. */
+const CIRCLE_ON_INVALID =
+  'shadow-[shadow:var(--mimi-choice-error-shadow,var(--mimi-choice-on-shadow,var(--mimi-shadow-primary)))]';
 /** Presionar la opción hunde el círculo y le crece el halo, como la casilla de Checkbox. */
 const CIRCLE_PRESS =
   'group-active/radio:scale-(--mimi-press-scale-sm) group-active/radio:ring-[length:var(--mimi-focus-ring-width,3px)] group-active/radio:ring-ring-soft';
@@ -250,6 +254,7 @@ export class MimiRadioGroupItem implements FocusableOption {
       this.editable() && CIRCLE_HOVER,
       !card && this.pressable() && CIRCLE_PRESS,
       this.group.showInvalid() && CIRCLE_INVALID,
+      this.group.showInvalid() && this.on() && CIRCLE_ON_INVALID,
       // En la tarjeta, el círculo es la marca, al final; el foco lo dibuja la tarjeta.
       card ? 'order-last ms-auto' : CIRCLE_FOCUS,
     );

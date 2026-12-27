@@ -900,7 +900,7 @@ Código: `packages/cli/src/theme/`. Pruebas: `theme.spec.ts`.
 
 Un archivo con cada componente y cada Block, para que un asistente de IA elija el que conviene y lo use bien. Sale de las configuraciones de las páginas (`DocPage` y `BlockPage`); nada se escribe dos veces.
 
-- **Qué trae:** arriba, `name`, `schema` (la versión del formato, `1`), `version` (la de Mimi), `language` y `docs`; después, dos listas, `components` y `blocks`. De cada pieza: `id`, `name`, `purpose`, `whenToUse`, `whenNotToUse` (`when` y `use`, los ids de las piezas que sí convienen), `keywords`, `install`, `url`, `markdown`, `inputs` y `outputs` con sus tipos, `parts` y `service` si los tiene, `components` en los Blocks, `example` (el código de «Uso») y `accessibility`. Si un campo cambia de nombre o de forma, sube `schema`.
+- **Qué trae:** arriba, `name`, `schema` (la versión del formato, `1`), `version` (la de Mimi), `language` y `docs`; después, dos listas, `components` y `blocks`. De cada pieza: `id`, `name`, `purpose`, `whenToUse`, `whenNotToUse` (`when` y `use`, los ids de las piezas que sí convienen), `keywords`, `install`, `url`, `markdown`, `inputs` y `outputs` con sus tipos, `parts` y `service` si los tiene, `components` en los Blocks, `example` (el código de «Uso») y `accessibility`. Desde la 0.12.0, también `themes`, los seis temas: `id`, `name`, `purpose`, `install` y `url`. Si un campo cambia de nombre o de forma, sube `schema`.
 - **Dónde está (decidido por el usuario el 19/12/2026):** en el sitio, `/mimi.json` (español) y `/en/mimi.json` (inglés); y dentro del paquete de la CLI, `dist/catalog.es.json` y `dist/catalog.en.json`, que son los mismos archivos con la versión instalada y sirven sin conexión.
 - **Por qué `catalog` en el paquete:** el proyecto del usuario ya tiene un `mimi.json` (la configuración que escribe `init`, arriba) y un `.mimi/manifest.json` (las versiones de lo que copió la CLI). Con cualquiera de esos dos nombres, una persona o una IA podría tomar un archivo por otro. Es «catálogo» porque lista lo que Mimi ofrece, no lo que el proyecto tiene.
 - **No se copia al proyecto:** ni `ng add` ni `ng g mimi` lo escriben. Lo comprueba `packages/cli/src/catalog.spec.ts`, que busca su contenido en todos los archivos del proyecto, no solo su nombre.
@@ -1605,10 +1605,16 @@ Los temas de la 0.12.0 (Nube, Tinta y Pop) **no están en `theme/index.ts`** ni 
 | `--mimi-track-mark`                                                      | Slider: las marcas dentro de lo recorrido                                                                                                              |
 | `--mimi-toast-tone-muted`                                                | Toast con tono: su texto de ayuda                                                                                                                      |
 | `--mimi-choice-border-hover`                                             | El borde de Checkbox, Radio Group y File Upload con el puntero encima. Sin ella, el de los campos                                                      |
+| `--mimi-choice-error-shadow`                                             | Un recuadro para el error de Checkbox, Switch, Radio Group, Slider y File Upload, si el color no basta (Tinta)                                         |
+| `--mimi-selected-ring-width`                                             | El grosor del anillo del foco dentro de lo elegido, si lo elegido ya lleva un borde (Pop). Sin ella, el de siempre                                     |
 
-`--mimi-motion-scale` (`effects.motion`) también escala desde la 0.12.0 las duraciones que cada componente tenía escritas (paneles, giros de flechas, luz): con `0`, nada se mueve salvo los indicadores de carga. `--mimi-field-edge`, `--mimi-muted-here`, `--mimi-ring-here`, `--mimi-button-lit`, `--mimi-button-pressed`, `--mimi-light-pattern` y `-on` son internas: las escriben los componentes.
+`--mimi-motion-scale` (`effects.motion`) también escala desde la 0.12.0 las duraciones que cada componente tenía escritas (paneles, giros de flechas, luz): con `0`, nada se mueve salvo los indicadores de carga. `--mimi-field-edge`, `--mimi-muted-here`, `--mimi-ring-here`, `--mimi-ring-width-here`, `--mimi-button-lit`, `--mimi-button-pressed`, `--mimi-light-pattern` y `-on` son internas: las escriben los componentes.
 
-**Pruebas:** `contrast.spec.ts` mide cada tema con el CSS que genera `mimiThemeToCss` (texto 4,5:1; borde de los campos, foco y lo elegido, 3:1) y `e2e/themes.spec.ts` pasa axe por «Estados», en claro y oscuro.
+**Sin la variable, manda el usuario.** Lo que un tema puede cambiar no pisa lo que la app ya tenía: las letras, las mayúsculas y el espaciado de títulos, etiquetas y números tienen de respaldo `revert-layer`, así que vale lo de su `@layer base` (`inherit` lo pisaría); los colores y la letra de los botones, `--theme(--color-primary)` y `--theme(--font-sans)`, que Tailwind resuelve al compilar: siguen a los tokens de Mimi (también en un tema anidado) y, si la app los cambió en su `@theme`, a los suyos (`var(--color-primary)` a secas rompería los temas anidados). El movimiento del botón presionado (`mimi-press-shift`) va en `@layer base`: un `transform` propio gana.
+
+**El foco y el error, en cada tema.** El anillo de un botón sólido va por dentro en Mimi, del color de su texto; un tema que lo saca (`controls.focusOffset`) pone también `--mimi-button-focus-solid`. Un tema cuyo borde de reposo ya es fuerte (Tinta, Pop) agrega con el foco una línea por fuera (`--mimi-input-focus-shadow`, que desde la 0.12.0 leen también Input OTP y File Upload). La trama de Tinta deja 4,5:1 entre la letra y sus puntos.
+
+**Pruebas:** `contrast.spec.ts` mide cada tema con el CSS que genera `mimiThemeToCss` (texto 4,5:1, también sobre la trama; borde de los campos, foco, lo elegido y su anillo, 3:1); `user-theme.spec.ts` compila el tema con un `@theme` del usuario; `e2e/themes.spec.ts` pasa axe por «Estados», en claro y oscuro, y `e2e/themes-focus.spec.ts` mide en píxeles que el foco y el error se ven.
 
 ## 7. Personalización (cuatro niveles)
 
@@ -2222,7 +2228,7 @@ Una tabla por componente (21: los de la 0.1.0 y los del Grupo 1; más las del Gr
 | `--mimi-input-focus-lift`       | Para temas: cuánto sube al enfocar (1.0-23)                                    | —                         | sin definir: no sube   |
 | `--mimi-input-focus-shadow`     | Para temas: sombra al enfocar (1.0-23)                                         | `--mimi-shadow-field`     | —                      |
 
-Las cuatro `--mimi-input-focus-*` valen en **todos los campos** (Input, Textarea y los de `utils/field-styles.ts`: las cajas, los disparadores y la caja de Select, también con el panel abierto).
+Las cuatro `--mimi-input-focus-*` valen en **todos los campos** (Input, Textarea y los de `utils/field-styles.ts`: las cajas, los disparadores y la caja de Select, también con el panel abierto). La sombra, desde la 0.12.0, también en Input OTP y File Upload.
 
 #### Textarea (`textarea`)
 

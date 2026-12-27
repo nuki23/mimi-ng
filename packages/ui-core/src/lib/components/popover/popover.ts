@@ -459,7 +459,7 @@ export class MimiPopoverTitle {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'font-[family-name:var(--mimi-font-heading,inherit)] text-[0.9375rem] leading-tight font-[weight:var(--mimi-heading-weight,700)]',
+      'font-[family-name:var(--mimi-font-heading,revert-layer)] text-[0.9375rem] leading-tight font-[weight:var(--mimi-heading-weight,700)]',
       this.userClass(),
     ),
   );

@@ -86,9 +86,10 @@ const PRESS_RING =
  * La sombra del botón (`--mimi-button-lit`, interna: la escribe cada tono, en reposo y con el
  * puntero encima) y lo que le pasa al presionarlo, para temas: `--mimi-button-press-shadow` la
  * cambia y `--mimi-button-press-shift` mueve el botón (`3px, 3px`; nunca con movimiento reducido).
+ * Lo mueve la clase `mimi-press-shift`, en la capa base del tema: así gana cualquier `transform` tuyo.
  */
 const RAISED =
-  'shadow-[shadow:var(--mimi-button-pressed,var(--mimi-button-lit))] active:not-aria-busy:[--mimi-button-pressed:var(--mimi-button-press-shadow)] motion-safe:active:not-aria-busy:[transform:translate(var(--mimi-button-press-shift))]';
+  'mimi-press-shift shadow-[shadow:var(--mimi-button-pressed,var(--mimi-button-lit))] active:not-aria-busy:[--mimi-button-pressed:var(--mimi-button-press-shadow)]';
 
 /**
  * Con el puntero encima, la trama del tema (`--mimi-hover-pattern`, una imagen; `-on` en 1 la
@@ -115,7 +116,7 @@ export const mimiButtonVariants = cva(
     // esas dos variables, el radio del tema.
     'rounded-[var(--mimi-button-radius,max(min(calc(var(--mimi-button-h,2.5rem)*var(--mimi-button-radius-ratio,1)),calc(var(--mimi-radius,0.75rem)*var(--mimi-button-radius-max,1))),calc(var(--mimi-radius,0.75rem)_-_0.5rem)))]',
     'border-[length:var(--mimi-button-border-width,var(--mimi-border-width,1px))] border-transparent',
-    'font-[family-name:var(--mimi-font-button,var(--mimi-font-sans))] leading-none font-[weight:var(--mimi-button-font-weight,500)] tracking-[var(--mimi-button-letter-spacing,normal)]',
+    'font-[family-name:var(--mimi-font-button,--theme(--font-sans))] leading-none font-[weight:var(--mimi-button-font-weight,500)] tracking-[var(--mimi-button-letter-spacing,normal)]',
     '[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
     buttonFocusStyles,
     'focus-visible:outline-[length:var(--mimi-button-focus-ring-width,calc(var(--mimi-focus-ring-width,3px)_-_1px))]',

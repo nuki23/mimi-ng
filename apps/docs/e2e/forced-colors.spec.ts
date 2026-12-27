@@ -31,6 +31,17 @@ test('Select: el foco del teclado se ve', async ({ page }) => {
   expect(await box.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
 });
 
+for (const name of ['date-picker', 'date-range', 'time-picker', 'color-picker']) {
+  test(`${name}: el foco del teclado se ve`, async ({ page }) => {
+    await openDoc(page, `/docs/components/${name}`);
+    const trigger = page.locator('article [data-slot="example-demo"] button[aria-haspopup]');
+    await page.keyboard.press('Tab');
+    await trigger.first().focus();
+    const outline = trigger.first().evaluate((el) => getComputedStyle(el).outlineStyle);
+    expect(await outline).toBe('solid');
+  });
+}
+
 test('Radio Group: el punto de la opción elegida se ve', async ({ page }) => {
   await openDoc(page, '/docs/components/radio-group');
   const radio = page.locator('[data-slot="example"] [role="radio"]').first();

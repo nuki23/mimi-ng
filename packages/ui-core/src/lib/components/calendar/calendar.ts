@@ -71,7 +71,7 @@ const TITLE_BUTTON_CLASSES = cn(
   buttonFocusStyles,
 );
 const CELL_BASE = cn(
-  'relative inline-flex size-[var(--mimi-calendar-cell,var(--mimi-calendar-cell-size,36px))] cursor-pointer items-center justify-center font-[family-name:var(--mimi-font-number,inherit)] text-[0.84375rem] tabular-nums select-none',
+  'relative inline-flex size-[var(--mimi-calendar-cell,var(--mimi-calendar-cell-size,36px))] cursor-pointer items-center justify-center font-[family-name:var(--mimi-font-number,revert-layer)] text-[0.84375rem] tabular-nums select-none',
   'rounded-[var(--mimi-calendar-cell-radius,var(--mimi-radius-group-item,var(--mimi-radius-sm)))] mimi-transition active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
 );
@@ -99,13 +99,14 @@ const CELL = {
   day: cn(CELL_BASE, 'text-foreground', CELL_HOVER),
   // Sin opacidad encima: se puede elegir, así que su texto cumple 4,5:1.
   outside: cn(CELL_BASE, 'text-muted-foreground', CELL_HOVER),
+  // Atenuado; con el foco del teclado, solo su texto: el anillo se ve entero.
   disabled: cn(
     CELL_BASE,
-    'cursor-not-allowed text-foreground line-through opacity-[.38] active:scale-100',
+    'cursor-not-allowed text-foreground line-through opacity-[.38] active:scale-100 focus-visible:text-foreground/38 focus-visible:opacity-100',
   ),
   disabledOutside: cn(
     CELL_BASE,
-    'cursor-not-allowed text-muted-foreground opacity-[.38] active:scale-100',
+    'cursor-not-allowed text-muted-foreground opacity-[.38] active:scale-100 focus-visible:text-muted-foreground/38 focus-visible:opacity-100',
   ),
 } as const;
 const TODAY_CLASSES =

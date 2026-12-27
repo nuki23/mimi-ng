@@ -480,7 +480,7 @@ const ICON_BUTTON_CLASSES = cn(
         @if (host.headerTitle()) {
           <h2
             data-slot="title"
-            class="min-w-0 flex-1 truncate font-[family-name:var(--mimi-font-heading,inherit)] text-base leading-tight font-[weight:var(--mimi-heading-weight,700)]"
+            class="min-w-0 flex-1 truncate font-[family-name:var(--mimi-font-heading,revert-layer)] text-base leading-tight font-[weight:var(--mimi-heading-weight,700)]"
             [id]="host.titleId"
           >
             {{ host.headerTitle() }}

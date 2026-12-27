@@ -97,7 +97,7 @@ const ZONE_BASE = cn(
   'mimi-shape flex w-full cursor-pointer flex-col items-center justify-center gap-2 p-[var(--mimi-file-upload-p,1rem)] text-center font-sans text-foreground',
   'min-h-[var(--mimi-file-upload-min-h,var(--mimi-file-upload-height,176px))] rounded-[var(--mimi-file-upload-radius,var(--mimi-radius-card,1rem))] border-[length:var(--mimi-file-upload-line,calc(var(--mimi-border-width,1px)*2))]',
   'mimi-transition outline-none',
-  'focus-visible:border-[color:var(--mimi-input-border-focus,var(--mimi-ring))] focus-visible:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] focus-visible:ring-ring-soft',
+  'focus-visible:border-[color:var(--mimi-input-border-focus,var(--mimi-ring))] focus-visible:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] focus-visible:ring-ring-soft focus-visible:shadow-[shadow:var(--mimi-input-focus-shadow,0_0_transparent)]',
   // En alto contraste no hay halo: un contorno.
   'forced-colors:focus-visible:[outline:2px_solid_Highlight] forced-colors:focus-visible:outline-offset-2',
   'not-disabled:not-aria-disabled:active:scale-[var(--mimi-press-scale-field,var(--mimi-press-scale))] not-disabled:not-aria-disabled:active:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] not-disabled:not-aria-disabled:active:ring-ring-soft',
@@ -115,7 +115,7 @@ const ZONE = {
   ),
   invalid: cn(
     ZONE_BASE,
-    'border-dashed border-[color:var(--mimi-input-error,var(--mimi-destructive))] bg-[color:var(--mimi-file-upload-bg,var(--mimi-file-upload-dropzone,var(--mimi-muted)))] focus-visible:border-[color:var(--mimi-input-error,var(--mimi-destructive))] focus-visible:ring-destructive-ring',
+    'border-dashed shadow-[shadow:var(--mimi-choice-error-shadow,0_0_transparent)] border-[color:var(--mimi-input-error,var(--mimi-destructive))] bg-[color:var(--mimi-file-upload-bg,var(--mimi-file-upload-dropzone,var(--mimi-muted)))] focus-visible:border-[color:var(--mimi-input-error,var(--mimi-destructive))] focus-visible:ring-destructive-ring',
   ),
 } as const;
 const ICON_BASE =

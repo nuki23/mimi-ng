@@ -355,9 +355,9 @@ const ICON = {
 } as const;
 
 const GROUP_LABEL_CLASSES =
-  'px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] pt-1.5 pb-1 font-[family-name:var(--mimi-font-label,inherit)] text-[length:var(--mimi-list-label-text,0.6875rem)] font-semibold tracking-[var(--mimi-list-label-tracking,.05em)] text-muted-foreground [text-transform:var(--mimi-list-label-case,uppercase)]';
+  'px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] pt-1.5 pb-1 font-[family-name:var(--mimi-font-label,revert-layer)] text-[length:var(--mimi-list-label-text,0.6875rem)] font-semibold tracking-[var(--mimi-list-label-tracking,.05em)] text-muted-foreground [text-transform:var(--mimi-list-label-case,uppercase)]';
 const CREATE_CLASSES =
-  'mt-[3px] border-t-[length:var(--mimi-border-width,1px)] border-border text-[color:var(--mimi-primary-text,var(--mimi-primary))] [--mimi-pill-bg:var(--mimi-primary-subtle)] data-[active=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-primary-subtle))]';
+  'mt-[3px] border-t-[length:var(--mimi-border-width,1px)] border-border text-[color:var(--mimi-primary-text,--theme(--color-primary))] [--mimi-pill-bg:var(--mimi-primary-subtle)] data-[active=true]:bg-[color:var(--mimi-pill-paint,var(--mimi-primary-subtle))]';
 /**
  * La opción activa con el teclado (22/11/2026): un anillo interior con el color del foco, además
  * del fondo suave (que solo da 1,1:1 a 1,2:1 frente al panel; WCAG 1.4.11 y 2.4.7 piden 3:1). Solo
@@ -365,7 +365,7 @@ const CREATE_CLASSES =
  * sigue siendo solo el fondo. En alto contraste el navegador quita la sombra: un contorno.
  */
 export const MIMI_ACTIVE_RING_CLASSES =
-  'in-data-[nav=keyboard]:data-[active=true]:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring-here,var(--mimi-ring))] forced-colors:in-data-[nav=keyboard]:data-[active=true]:[outline:2px_solid_Highlight] forced-colors:outline-offset-[-2px]';
+  'in-data-[nav=keyboard]:data-[active=true]:shadow-[shadow:inset_0_0_0_var(--mimi-ring-width-here,calc(var(--mimi-focus-ring-width,3px)_-_1px))_var(--mimi-ring-here,var(--mimi-ring))] forced-colors:in-data-[nav=keyboard]:data-[active=true]:[outline:2px_solid_Highlight] forced-colors:outline-offset-[-2px]';
 const BOX_CLASSES =
   'inline-flex size-[var(--mimi-list-icon,1rem)] shrink-0 items-center justify-center rounded-[var(--mimi-radius-sm)] border-[length:var(--mimi-border-width,1px)] border-input text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))] [&_svg]:size-3';
 const BOX_CHECKED_CLASSES = cn(

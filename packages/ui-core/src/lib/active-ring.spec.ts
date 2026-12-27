@@ -19,7 +19,7 @@ import { MimiTreeImports } from '@/components/ui/tree';
  *   el foco y lleva `focus-visible:`.
  */
 const RING =
-  'shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring-here,var(--mimi-ring))]';
+  'shadow-[shadow:inset_0_0_0_var(--mimi-ring-width-here,calc(var(--mimi-focus-ring-width,3px)_-_1px))_var(--mimi-ring-here,var(--mimi-ring))]';
 
 @Component({
   imports: [MimiSelectImports, MimiComboboxImports, MimiCommandImports],

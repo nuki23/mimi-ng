@@ -550,6 +550,24 @@ describe.each(CONTRAST_THEMES.map((t) => [t.name, t] as const))('Contraste: %s',
       return (hi + 0.05) / (lo + 0.05);
     };
     const has = (...names: string[]) => names.every((name) => mode.has(name));
+    /** Un color escrito (no un token) sobre una superficie. */
+    const paintValue = (surface: string, value: string) => {
+      const under = paint('background', surface);
+      const c = color(value);
+      return srgb(c).map((v, i) => v * c.alpha + under[i] * (1 - c.alpha));
+    };
+
+    // Los puntos de la trama van debajo del texto: contra ellos también tiene que leerse.
+    const dots = mode.get('hover-pattern')?.match(/(color-mix\(.+?, transparent\)) \d+%/)?.[1];
+    if (dots) {
+      it(`${modeName}: el texto sobre los puntos de la trama, ≥ 4,5:1`, () => {
+        const got = ratio(
+          paint('background', 'popover', 'foreground'),
+          paintValue('highlight-bg', dots),
+        );
+        expect(got).toBeGreaterThanOrEqual(4.5);
+      });
+    }
 
     it(`${modeName}: cada texto sobre su fondo, ≥ 4,5:1`, () => {
       const low = CONTRAST_PAIRS.flatMap(([what, text, bg]) => {
@@ -594,6 +612,9 @@ describe.each(CONTRAST_THEMES.map((t) => [t.name, t] as const))('Contraste: %s',
         check(`borde de error en ${surface}`, wrong, under);
         for (const edge of ['input', 'input-hover', 'ring'])
           check(`${edge} en ${surface}`, paint('background', surface, edge), under);
+        // El anillo de una muestra o una miniatura elegida: su última sombra (la de fuera).
+        const picked = mode.get('picked-ring')?.match(/0 0 0 4px (.+)$/)?.[1];
+        if (picked) check(`anillo de lo elegido en ${surface}`, paintValue(surface, picked), under);
         if (!has('selected-border', 'selected-bg')) continue;
         const fill = paint('background', surface, 'selected-bg');
         const edge = paint('background', surface, 'selected-bg', 'selected-border');

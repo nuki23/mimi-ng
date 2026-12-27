@@ -41,7 +41,7 @@
     "overwrite": {
       "type": "boolean",
       "default": false,
-      "description": "Reemplaza el tema aunque lo hayas modificado. Tu versión queda en .mimi/base/ (<archivo>.modificado), para comparar."
+      "description": "Reemplaza el tema aunque lo hayas modificado, y también los archivos del tema base si son de otra versión. Tu versión queda en .mimi/base/ (<archivo>.modificado), para comparar."
     }
   }
 }

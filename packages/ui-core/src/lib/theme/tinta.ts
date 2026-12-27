@@ -90,6 +90,13 @@ const variables = (
     '--mimi-stepper-line': `color-mix(in srgb, ${ink} 28%, ${paper})`,
     '--mimi-stepper-line-done': ink,
     '--mimi-timeline-line-color': `color-mix(in srgb, ${ink} 28%, ${paper})`,
+    // El foco va por fuera del botón, sobre el papel: del color de su texto no se vería.
+    '--mimi-button-focus-solid': ink,
+    // El borde ya es de tinta: un campo con el foco lo lleva más grueso.
+    '--mimi-input-focus-shadow': `0 0 0 1px ${ink}`,
+    '--mimi-panel-field-ring': `0 0 0 1px ${ink}`,
+    // Un error en Checkbox, Switch, Radio, Slider y File Upload: un recuadro aparte.
+    '--mimi-choice-error-shadow': `0 0 0 2px ${paper}, 0 0 0 3px ${ink}`,
     '--mimi-selected-over': ink,
     '--mimi-selected-muted': mutedOnInk,
     '--mimi-highlight-muted': ink,
@@ -186,7 +193,7 @@ export const MIMI_THEME_TINTA: MimiThemePreset = {
   shadows: SHADOWS,
   darkShadows: SHADOWS,
   variables: {
-    ...variables(LIGHT, '52%'),
+    ...variables(LIGHT, '48%'),
     '--mimi-radius-full': '0px',
     '--mimi-pattern-size': '4px 4px',
     '--mimi-hover-pattern-on': 1,
@@ -215,7 +222,7 @@ export const MIMI_THEME_TINTA: MimiThemePreset = {
     '--mimi-choice-check-shadow': NONE,
     '--mimi-choice-halo': NONE,
   },
-  darkVariables: variables(DARK, '36%'),
+  darkVariables: variables(DARK, '33%'),
   colors: colors(LIGHT),
   darkColors: colors(DARK),
 };

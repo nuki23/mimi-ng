@@ -211,7 +211,9 @@ function howToUse(plan: Plan, tree: Tree): string[] {
   const { label, preset, from } = plan.theme;
   const file = plan.appConfig ?? 'app.config.ts';
   const source = plan.appConfig ? tree.readText(plan.appConfig) : '';
-  if (new RegExp(`provideMimiTheme\\(\\s*${preset}\\b`).test(source)) {
+  // `MIMI_THEME_NEUTRAL` es el nombre anterior de Mono: el mismo tema.
+  const names = preset === 'MIMI_THEME_MONO' ? `(?:${preset}|MIMI_THEME_NEUTRAL)` : preset;
+  if (new RegExp(`provideMimiTheme\\(\\s*${names}\\b`).test(source)) {
     return [`${label} ya está puesto en ${file}.`];
   }
   const provider = `import { provideMimiTheme } from '@/components/ui/theme';`;

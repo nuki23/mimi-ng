@@ -45,7 +45,7 @@ export const MIMI_TABLE_CELL = cn(
 export const MIMI_TABLE_HEAD = cn(
   'h-[var(--mimi-table-head-h,var(--mimi-table-head-height,38px))] border-b-[length:var(--mimi-border-width,1px)] border-border px-[var(--mimi-table-cell-px,10px)] text-start whitespace-nowrap',
   'bg-[color:var(--mimi-table-head-bg,var(--mimi-muted))] text-[0.78125rem] font-semibold text-muted-foreground',
-  'font-[family-name:var(--mimi-font-label,inherit)] tracking-[var(--mimi-label-tracking,inherit)] [text-transform:var(--mimi-label-case,inherit)]',
+  'font-[family-name:var(--mimi-font-label,revert-layer)] tracking-[var(--mimi-label-tracking,revert-layer)] [text-transform:var(--mimi-label-case,revert-layer)]',
 );
 
 /** Botón de orden del encabezado (el de la Data Table). @internal */
@@ -53,7 +53,7 @@ export const MIMI_TABLE_SORT_BUTTON = cn(
   'relative mimi-touch inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-radius-sm)] border-0 bg-transparent text-muted-foreground',
   'mimi-transition hover:bg-accent hover:text-foreground',
   'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
-  '-ms-1.5 h-7 gap-[5px] px-1.5 [text-transform:inherit] text-[0.78125rem] font-semibold in-data-[sorted]:text-foreground',
+  '-ms-1.5 h-7 gap-[5px] px-1.5 [text-transform:var(--mimi-label-case,revert-layer)] text-[0.78125rem] font-semibold in-data-[sorted]:text-foreground',
 );
 
 /** Trazos de Lucide (ISC) de los íconos de orden. @internal */

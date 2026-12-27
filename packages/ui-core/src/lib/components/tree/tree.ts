@@ -406,10 +406,10 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
     // Las filas nuevas entran desde arriba en «Mimi» (`--mimi-row-enter`).
     'transition-[background-color,box-shadow,opacity,translate] duration-[var(--mimi-row-enter,150ms)] motion-reduce:transition-none starting:[opacity:var(--mimi-row-enter-opacity,1)] starting:[translate:var(--mimi-row-enter-from,0_0)]',
     // Con un tema que pinta lo elegido de un color sólido: los textos tenues de dentro y sin trama.
-    'data-[selected]:[--mimi-hover-pattern:none] data-[selected]:[--mimi-ring-here:var(--mimi-selected-muted)] data-[selected]:[--mimi-muted-here:var(--mimi-selected-muted)] data-[selected]:[--mimi-primary-text:var(--mimi-selected-muted)]',
+    'data-[selected]:[--mimi-hover-pattern:none] data-[selected]:[--mimi-ring-here:var(--mimi-selected-muted)] data-[selected]:[--mimi-ring-width-here:var(--mimi-selected-ring-width)] data-[selected]:[--mimi-muted-here:var(--mimi-selected-muted)] data-[selected]:[--mimi-primary-text:var(--mimi-selected-muted)]',
     'not-in-data-disabled:hover:bg-[image:var(--mimi-hover-pattern,none)] hover:[background-size:var(--mimi-pattern-size,auto)]',
     'not-in-data-disabled:hover:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-bg))] in-data-disabled:cursor-not-allowed',
-    'focus-visible:shadow-[shadow:inset_0_0_0_calc(var(--mimi-focus-ring-width,3px)_-_1px)_var(--mimi-ring-here,var(--mimi-ring))]',
+    'focus-visible:shadow-[shadow:inset_0_0_0_var(--mimi-ring-width-here,calc(var(--mimi-focus-ring-width,3px)_-_1px))_var(--mimi-ring-here,var(--mimi-ring))]',
     // Elegido (decidido por el usuario, 12/11/2026): fondo suave de la marca y texto de la marca;
     // el anillo queda solo para el foco de teclado (`focus-visible`).
     'data-[selected]:bg-[color:var(--mimi-pill-paint,var(--mimi-pill-selected))] data-[selected]:font-semibold data-[selected]:text-[color:var(--mimi-tree-selected-fg,var(--mimi-selected-fg,var(--mimi-primary)))]',

@@ -142,6 +142,10 @@ const variables = ({
   '--mimi-button-outline-shadow': `3px 3px 0 ${drop}`,
   '--mimi-top-light': `3px 3px 0 ${drop}`,
   '--mimi-shadow-field': `2px 2px 0 ${drop}`,
+  // Un campo con el foco: su borde del color del foco, y una línea más por fuera.
+  '--mimi-input-border-focus': focus,
+  '--mimi-input-focus-shadow': `0 0 0 1px ${focus}, 2px 2px 0 ${drop}`,
+  '--mimi-panel-field-ring': `0 0 0 1px ${focus}`,
   '--mimi-float-shadow': `4px 4px 0 ${drop}`,
   '--mimi-button-outline-bg': card,
   '--mimi-button-focus-solid': focus,
@@ -167,6 +171,8 @@ const variables = ({
   '--mimi-choice-thumb': line,
   '--mimi-toast-tone-border': line,
   '--mimi-badge-border': line,
+  // El anillo de una muestra o una miniatura elegida: el amarillo no se ve sobre blanco.
+  '--mimi-picked-ring': `0 0 0 2px ${card}, 0 0 0 4px ${line}`,
   '--mimi-primary-solid-border': line,
   '--mimi-success-solid-border': line,
   '--mimi-warning-solid-border': line,
@@ -259,6 +265,8 @@ export const MIMI_THEME_POP: MimiThemePreset = {
     '--mimi-field-error': DEEP_PINK,
     '--mimi-destructive-text': DEEP_PINK,
     '--mimi-selected-shadow': `inset 0 0 0 2px ${BLACK}`,
+    // El foco dentro de lo elegido, más grueso que ese borde.
+    '--mimi-selected-ring-width': '4px',
     '--mimi-selected-over': LILAC,
     '--mimi-selected-muted': 'oklch(0.36 0.026 300.4)',
     '--mimi-mark-bg': LILAC,

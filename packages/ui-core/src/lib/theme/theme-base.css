@@ -1240,10 +1240,11 @@
   --color-primary: var(--mimi-primary);
   --color-primary-foreground: var(--mimi-primary-foreground);
   /* Para temas con un principal (o un rojo) muy claro: `text-primary`, `border-primary` y
-     `text-destructive`, del color que sí se lee sobre la página. Sin ellas, el de siempre. */
-  --text-color-primary: var(--mimi-primary-text, var(--mimi-primary));
-  --border-color-primary: var(--mimi-primary-edge, var(--mimi-primary));
-  --text-color-destructive: var(--mimi-destructive-text, var(--mimi-destructive));
+     `text-destructive`, del color que sí se lee sobre la página. Sin ellas, el de siempre; con
+     `--theme()`, también el `--color-primary` que pongas en tu `@theme`. */
+  --text-color-primary: var(--mimi-primary-text, --theme(--color-primary));
+  --border-color-primary: var(--mimi-primary-edge, --theme(--color-primary));
+  --text-color-destructive: var(--mimi-destructive-text, --theme(--color-destructive));
   --color-primary-hover: var(--mimi-primary-hover);
   --color-secondary: var(--mimi-secondary);
   --color-secondary-foreground: var(--mimi-secondary-foreground);
@@ -1661,6 +1662,14 @@
   body {
     background-color: var(--mimi-background);
     color: var(--mimi-foreground);
+  }
+
+  /* Button al presionarlo, para temas (`--mimi-button-press-shift: 3px, 3px`). Aquí y no en la
+     clase del botón, para no pisar un `transform` tuyo. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mimi-press-shift:active:not([aria-busy='true']) {
+      transform: translate(var(--mimi-button-press-shift));
+    }
   }
 }
 

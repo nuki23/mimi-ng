@@ -167,7 +167,7 @@ export class MimiSheetTitle {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'font-[family-name:var(--mimi-font-heading,inherit)] text-base leading-tight font-[weight:var(--mimi-heading-weight,700)]',
+      'font-[family-name:var(--mimi-font-heading,revert-layer)] text-base leading-tight font-[weight:var(--mimi-heading-weight,700)]',
       this.userClass(),
     ),
   );

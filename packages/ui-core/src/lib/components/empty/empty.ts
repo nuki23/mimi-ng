@@ -88,7 +88,7 @@ export class MimiEmptyTitle {
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
-      'm-0 font-[family-name:var(--mimi-font-heading,inherit)] text-[length:var(--mimi-empty-title,1rem)] leading-snug font-[weight:var(--mimi-heading-weight,600)] tracking-[-0.01em]',
+      'm-0 font-[family-name:var(--mimi-font-heading,revert-layer)] text-[length:var(--mimi-empty-title,1rem)] leading-snug font-[weight:var(--mimi-heading-weight,600)] tracking-[-0.01em]',
       this.userClass(),
     ),
   );

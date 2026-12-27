@@ -132,7 +132,7 @@ export class MimiFormField implements MimiFormFieldContext {
   );
 
   protected readonly labelClasses =
-    'font-[family-name:var(--mimi-font-label,inherit)] text-[length:var(--mimi-field-label-size,0.875rem)] leading-[calc(1.25/0.875)] font-[weight:var(--mimi-field-label-weight,500)] tracking-[var(--mimi-label-tracking,inherit)] [text-transform:var(--mimi-label-case,inherit)]';
+    'font-[family-name:var(--mimi-font-label,revert-layer)] text-[length:var(--mimi-field-label-size,0.875rem)] leading-[calc(1.25/0.875)] font-[weight:var(--mimi-field-label-weight,500)] tracking-[var(--mimi-label-tracking,revert-layer)] [text-transform:var(--mimi-label-case,revert-layer)]';
 
   constructor() {
     // Conecta el control: id, etiquetas propias sin `for` y aria-describedby del mensaje.

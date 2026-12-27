@@ -355,11 +355,11 @@ const UI = {
   ),
   sort: cn(
     ICON_BUTTON_CLASSES,
-    'relative mimi-touch -ms-1.5 h-7 gap-[5px] px-1.5 text-[0.78125rem] font-semibold in-data-[sorted]:text-foreground',
+    'relative mimi-touch -ms-1.5 h-7 gap-[5px] px-1.5 [text-transform:var(--mimi-label-case,revert-layer)] text-[0.78125rem] font-semibold in-data-[sorted]:text-foreground',
   ),
   filter: cn(
     ICON_BUTTON_CLASSES,
-    'relative size-6 data-[active]:bg-primary-subtle data-[active]:text-[color:var(--mimi-primary-text,var(--mimi-primary))] [&_svg]:size-[13px]',
+    'relative size-6 data-[active]:bg-primary-subtle data-[active]:text-[color:var(--mimi-primary-text,--theme(--color-primary))] [&_svg]:size-[13px]',
   ),
   expand: cn(
     ICON_BUTTON_CLASSES,
@@ -378,7 +378,7 @@ const UI = {
     'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-[color:var(--mimi-primary-solid,var(--mimi-primary))] px-1.5 text-xs font-semibold text-[color:var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground))]',
   option: cn(
     'inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-[var(--mimi-radius)] border-[length:var(--mimi-border-width,1px)] border-border bg-card px-3.5 text-[0.875rem] font-medium mimi-transition hover:bg-accent [&_svg]:size-[14px]',
-    'aria-pressed:border-primary aria-pressed:bg-primary-subtle aria-pressed:text-[color:var(--mimi-primary-text,var(--mimi-primary))]',
+    'aria-pressed:border-primary aria-pressed:bg-primary-subtle aria-pressed:text-[color:var(--mimi-primary-text,--theme(--color-primary))]',
     'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
   ),
   showResults: cn(
@@ -463,7 +463,7 @@ interface ColumnView<T> {
         @if (selectable() && selection().length) {
           <div data-slot="selection" class="flex min-w-0 flex-1 items-center gap-2.5">
             <span
-              class="inline-flex h-[26px] items-center rounded-[var(--mimi-radius-full,9999px)] bg-primary-subtle px-2.5 text-[0.8125rem] font-bold text-[color:var(--mimi-primary-text,var(--mimi-primary))]"
+              class="inline-flex h-[26px] items-center rounded-[var(--mimi-radius-full,9999px)] bg-primary-subtle px-2.5 text-[0.8125rem] font-bold text-[color:var(--mimi-primary-text,--theme(--color-primary))]"
               >{{ texts.selected(selection().length) }}</span
             >
             <button
@@ -762,7 +762,7 @@ interface ColumnView<T> {
                         @if (col.filtered) {
                           <span
                             aria-hidden="true"
-                            class="absolute top-0.5 end-0.5 size-1.5 rounded-[var(--mimi-radius-full,9999px)] bg-[color:var(--mimi-primary-edge,var(--mimi-primary))]"
+                            class="absolute top-0.5 end-0.5 size-1.5 rounded-[var(--mimi-radius-full,9999px)] bg-[color:var(--mimi-primary-edge,--theme(--color-primary))]"
                           ></span>
                         }
                       </button>
