@@ -138,6 +138,7 @@ const es = {
   share: 'Para compartirlo, copia la dirección de esta página: tu tema va en ella.',
   first: (theme: string) => `Antes, agrega ${theme} a tu proyecto:`,
   commandLabel: 'Comando',
+  copyWhat: (what: string) => `Copiar: ${what}`,
   fonts: (packages: string) =>
     `Instala también sus letras (${packages}). Sin ellas se ve la letra del sistema.`,
   format: 'Formato',
@@ -326,6 +327,7 @@ const en: typeof es = {
   share: 'To share it, copy the address of this page: your theme is in it.',
   first: (theme: string) => `First, add ${theme} to your project:`,
   commandLabel: 'Command',
+  copyWhat: (what: string) => `Copy: ${what}`,
   fonts: (packages: string) =>
     `Install its fonts too (${packages}). Without them you get the system font.`,
   format: 'Format',

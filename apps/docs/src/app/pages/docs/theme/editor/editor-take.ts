@@ -71,7 +71,12 @@ type Format = 'css' | 'preset';
           @if (command(); as line) {
             <div class="flex flex-col gap-2">
               <p class="text-sm">{{ t.first(baseName()) }}</p>
-              <app-code-block prompt="$" [code]="line" [label]="t.commandLabel" />
+              <app-code-block
+                prompt="$"
+                [code]="line"
+                [label]="t.commandLabel"
+                [copyLabel]="t.copyWhat(t.commandLabel)"
+              />
             </div>
           }
           @if (fonts(); as packages) {
@@ -97,6 +102,7 @@ type Format = 'css' | 'preset';
                 [lang]="format() === 'css' ? 'css' : 'typescript'"
                 [code]="code()"
                 [label]="format() === 'css' ? 'CSS' : t.preset"
+                [copyLabel]="t.copyWhat(format() === 'css' ? 'CSS' : t.preset)"
               />
             </div>
           } @else {

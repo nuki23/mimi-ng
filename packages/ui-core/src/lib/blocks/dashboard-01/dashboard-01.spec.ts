@@ -25,6 +25,10 @@ describe('dashboard-01', () => {
     const current = nav.querySelectorAll('[aria-current="page"]');
     expect(current.length).toBe(1);
     expect(current[0].textContent).toContain('Home');
+    // El fondo suave y el borde del tema, como Sidebar; no el color sólido.
+    expect(current[0].className).toContain('var(--mimi-selected-bg');
+    expect(current[0].className).toContain('var(--mimi-selected-shadow');
+    expect(current[0].className).not.toContain('bg-primary');
     // El menú del lateral se esconde en el teléfono (el Sheet lo reemplaza).
     expect(aside.className).toContain('hidden');
     expect(aside.className).toContain('md:flex');

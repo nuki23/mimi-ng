@@ -128,6 +128,18 @@ describe('ThemeGallery', () => {
     const sample = card('nube').querySelector<HTMLElement>('[data-theme-card]')!;
     expect(sample.getAttribute('aria-label')).toBe('Nube sample');
     expect(sample.querySelector('h3')!.textContent).toBe('Nube');
+    // La muestra se mira: nada de lo que lleva recibe el foco. Su nombre y su frase, a la vista.
+    const focusable = sample.querySelectorAll('button, input, [role="switch"], [role="checkbox"]');
+    expect(focusable.length).toBe(5);
+    for (const element of focusable) expect(element.closest('[inert]')).not.toBeNull();
+    expect(sample.querySelector('h3')!.closest('[inert]')).toBeNull();
+    // Cada botón de copiar dice de qué tema es.
+    const names = Array.from(
+      fixture.nativeElement.querySelectorAll('app-copy-button button'),
+      (button) => (button as HTMLElement).getAttribute('aria-label'),
+    );
+    expect(names.slice(0, 2)).toEqual(['Copy code for Mimi', 'Copy code for Mono']);
+    expect(new Set(names).size).toBe(6);
     expect(sample.textContent).toContain('Colored shadows; the buttons lift');
     await vi.waitFor(() => {
       const css = Array.from(document.head.querySelectorAll('style')).map((s) => s.textContent);

@@ -20,6 +20,7 @@ export const THEME_TEXT = {
     inUse: 'En uso',
     download: 'Descargar .css',
     command: (theme: string) => `Comando para agregar ${theme}`,
+    copyCommand: (theme: string) => `Copiar código de ${theme}`,
     cssHeader: (theme: string) =>
       `/* Tema «${theme}» de Mimi (https://ng.mimiworks.dev/docs/theme).\n   Impórtalo en tu CSS global, después de theme-base.css. Sus letras las agrega tu app. */`,
     openEditor: 'Abrir el editor de temas',
@@ -44,6 +45,7 @@ export const THEME_TEXT = {
     inUse: 'In use',
     download: 'Download .css',
     command: (theme: string) => `Command to add ${theme}`,
+    copyCommand: (theme: string) => `Copy code for ${theme}`,
     cssHeader: (theme: string) =>
       `/* Mimi's "${theme}" theme (https://ng.mimiworks.dev/en/docs/theme).\n   Import it in your global CSS, after theme-base.css. Your app adds its fonts. */`,
     openEditor: 'Open the theme editor',

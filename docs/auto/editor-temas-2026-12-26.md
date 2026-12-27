@@ -112,3 +112,19 @@ Rama `auto/editor-temas-2026-12-26`, desde `main` en `949e8d49` (la 0.12.0). Mod
 | La página no se corre hacia los lados | Hecho  | La misma prueba, 0 px de más con los grupos de Avanzado abiertos, en las tres páginas de ejemplos y con Copiar y Pegar tema abiertos |
 
 El zoom y las páginas de ejemplos se tapaban a 390 px: ahora, si no caben en una fila, van en dos.
+
+## T8. Los dos pendientes de la 0.12.0
+
+**Plan breve:** (a) `inert` en los controles de cada muestra y un nombre propio en cada botón de copiar; (b) las variables de lo elegido (`--mimi-selected-…`) en el menú de dashboard-01.
+
+| Criterio                                             | Estado | Evidencia                                                                                                                                        |
+| ---------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Las muestras no reciben el foco                      | Hecho  | `themes.spec.ts`: quedan 23 paradas de Tab (antes 53). El nombre y la frase de cada tema se siguen leyendo                                       |
+| Cada «Copiar código» dice de qué tema es             | Hecho  | «Copiar código de Nube», y así los seis                                                                                                          |
+| dashboard-01: lo elegido, con el fondo suave y borde | Hecho  | `themes.spec.ts`: fondo, color, borde y peso idénticos a los de Sidebar en los seis temas, claro y oscuro, y axe sin violaciones con la insignia |
+
+**Cambia el Block que copia la CLI** (solo clases; no es una ruptura). En Tinta lo elegido sigue en tinta sólida: es el aspecto de ese tema, también en Sidebar.
+
+### Para el CHANGELOG de la próxima versión
+
+- **dashboard-01:** la opción elegida del menú lateral va con el fondo suave y el borde del tema, como en Sidebar, en lugar del color sólido. Para recibirlo: `ng g mimi dashboard-01`.
