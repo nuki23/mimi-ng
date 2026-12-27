@@ -502,7 +502,8 @@ test('el tema se guarda solo: al recargar, al volver y en la dirección, para co
   await expect.poll(() => canvasCss(guest)).toBe(css);
   await guest.getByRole('button', { name: 'Deshacer' }).click();
   await expect.poll(() => canvasCss(guest)).toBe(own);
-  // Y con el editor abierto, una dirección pegada encima.
+  // Y con el editor abierto, una dirección pegada encima (cuando la suya ya es otra).
+  await expect.poll(() => guest.url()).not.toBe(link);
   await guest.evaluate((hash) => (location.hash = hash), new URL(link).hash);
   await expect.poll(() => canvasCss(guest)).toBe(css);
   await other.close();

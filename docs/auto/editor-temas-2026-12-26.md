@@ -100,7 +100,7 @@ Rama `auto/editor-temas-2026-12-26`, desde `main` en `949e8d49` (la 0.12.0). Mod
 | Lo que llega se valida                     | Hecho  | `theme-link.spec.ts`: 22 valores maliciosos en seis tipos de variable, y nombres inventados: no queda ninguno. `safeEdits` es una lista de lo permitido    |
 | Prueba con valores maliciosos en la página | Hecho  | `theme-editor.spec.ts`: `url()`, cierre de `<style>`, `@import`, `var()` ajeno: no se ejecuta nada, no se pide nada a otro sitio y solo entra lo permitido |
 
-**Si la dirección trae un tema y ya había uno guardado,** manda la dirección y el guardado vuelve con «Deshacer». Una dirección con `%` mal escritos (`#t=%%%`) lleva al inicio: es lo que hace el router con cualquier página del sitio.
+**Si la dirección trae un tema y ya había uno guardado,** manda la dirección y el guardado vuelve con «Deshacer»; desde el cierre (T9), el guardado tampoco se pisa hasta el primer cambio. Una dirección con `%` mal escritos (`#t=%%%`) lleva al inicio: es lo que hace el router con cualquier página del sitio.
 
 ## T7. Teléfono
 
@@ -139,7 +139,7 @@ El zoom y las páginas de ejemplos se tapaban a 390 px: ahora, si no caben en un
 
 ### Lo que encontraron las revisiones, arreglado
 
-Cada uno con una prueba que se vio fallar antes del arreglo, salvo los tres del final.
+Cada uno con una prueba que se vio fallar antes del arreglo, salvo lo que se dice al final de la lista.
 
 - **Un enlace preparado podía colgar la pestaña** (un número larguísimo dentro de un color: 14 s con 1800 caracteres). También un texto pegado de 200 000 caracteres. Ahora se descartan en el acto.
 - **Abrir el enlace de otra persona pisaba el tema propio guardado.** Ahora no se guarda nada hasta el primer cambio, y «Deshacer» lo recupera también después de recargar.
@@ -151,7 +151,18 @@ Cada uno con una prueba que se vio fallar antes del arreglo, salvo los tres del 
 - **Alto contraste de Windows:** las muestras de color se veían todas iguales y no se distinguía lo elegido.
 - **Con la letra al doble en el teléfono,** los controles de zoom se salían de la pantalla.
 - **Al pegar:** el error no estaba unido a su campo; un comentario con dos «Mimi» borraba los cambios; un efecto en `initial` salía como `NaN` en lo copiado.
-- **Sin prueba propia:** el zoom se anuncia, los nombres de los efectos accionan su Switch, y la lista de lo que no se entendió muestra 50 líneas como máximo.
+- **Sin prueba propia:** el error de «Pegar tema» unido a su campo, el zoom se anuncia, los nombres de los efectos accionan su Switch, y la lista de lo que no se entendió muestra 50 líneas como máximo.
+
+### Dos fallos al pasar toda la batería en Chromium, y un push antes de tiempo
+
+La batería completa dio 1098 pasan y 2 fallan. **El push se hizo sin mirar antes ese resultado** (iba en el mismo comando), así que la rama se subió con los dos fallos y hace falta otro push. Los dos son carreras de las pruebas, no del sitio:
+
+- **`theme-editor.spec.ts`, «el tema se guarda solo»:** pegaba la dirección antes de que «Deshacer» cambiara la que había (0,3 s), y pegar la misma no hace nada. Ahora espera el cambio: 5 de 5 pasan.
+- **`navigation.spec.ts`, «al señalar un enlace se pide su página»** (anterior a esta rama; en `main` pasa): con el editor, la página de Accordion se reparte en dos archivos en cadena, y la prueba cortaba la red entre uno y otro. Los dos se siguen pidiendo al señalar el enlace. Ahora espera a que no se pida ninguno más.
+
+La CI de ese primer push (52081576307) dio esos mismos dos fallos en Chromium y el primero también en Android; Firefox, WebKit y iPhone, en verde.
+
+**Tiempo en la CI:** Chromium había llegado a 23,5 minutos de un tope de 30, y las pruebas nuevas suman. En el primer push tardó 16,8. Tres de ellas (cuatro casos) no corren en `chromium`: las corre `android`, con el mismo motor. El axe de cada tema se mira en un solo modo, salvo Mimi en los dos.
 
 ### Bundle
 

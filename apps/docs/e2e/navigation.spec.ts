@@ -39,7 +39,18 @@ test('al señalar un enlace se pide su página; el clic la pinta sin esperar a l
   await link.scrollIntoViewIfNeeded();
   await link.hover();
   await expect.poll(() => files.length).toBeGreaterThan(0);
-  await page.waitForLoadState('networkidle');
+  // Un archivo pide a otro, y `networkidle` solo espera la primera vez: hasta que no se pida más.
+  let before = -1;
+  await expect
+    .poll(
+      () => {
+        const same = files.length === before;
+        before = files.length;
+        return same;
+      },
+      { intervals: [500] },
+    )
+    .toBe(true);
   // Desde aquí ningún archivo llega (el resaltado del código se pide después de pintar).
   await page.route(/\.js$/, () => {});
   await link.click();
