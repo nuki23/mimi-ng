@@ -101,3 +101,14 @@ Rama `auto/editor-temas-2026-12-26`, desde `main` en `949e8d49` (la 0.12.0). Mod
 | Prueba con valores maliciosos en la página | Hecho  | `theme-editor.spec.ts`: `url()`, cierre de `<style>`, `@import`, `var()` ajeno: no se ejecuta nada, no se pide nada a otro sitio y solo entra lo permitido |
 
 **Si la dirección trae un tema y ya había uno guardado,** manda la dirección y el guardado vuelve con «Deshacer». Una dirección con `%` mal escritos (`#t=%%%`) lleva al inicio: es lo que hace el router con cualquier página del sitio.
+
+## T7. Teléfono
+
+**Plan breve:** el panel arriba y el lienzo debajo ya salían de la T1; faltaba comprobarlo con todo abierto y que los controles del lienzo no se taparan.
+
+| Criterio                              | Estado | Evidencia                                                                                                                            |
+| ------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Panel arriba, lienzo debajo           | Hecho  | `theme-editor.spec.ts`, a 390 y a 320 px                                                                                             |
+| La página no se corre hacia los lados | Hecho  | La misma prueba, 0 px de más con los grupos de Avanzado abiertos, en las tres páginas de ejemplos y con Copiar y Pegar tema abiertos |
+
+El zoom y las páginas de ejemplos se tapaban a 390 px: ahora, si no caben en una fila, van en dos.

@@ -406,6 +406,54 @@ test('copiar y pegar da el mismo tema, en los dos formatos; Restablecer se desha
   }
 });
 
+for (const width of [390, 320]) {
+  test(`a ${width} px: el panel arriba, el lienzo debajo y nada se corre hacia los lados`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await openEditor(page);
+    /** Cuánto se pasa la página del ancho de la pantalla. */
+    const extra = () =>
+      page.evaluate(() => {
+        scrollTo(1000, scrollY);
+        const moved = scrollX;
+        scrollTo(0, scrollY);
+        const { scrollWidth, clientWidth } = document.documentElement;
+        return Math.max(moved, scrollWidth - clientWidth);
+      });
+    const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+    expect(await extra()).toBe(0);
+    const [panel, samples] = [await box('app-editor-panel'), await box('app-editor-canvas')];
+    expect(samples.y).toBeGreaterThanOrEqual(panel.y + panel.height);
+
+    await choose(page, 'Nivel', 'Avanzado');
+    for (const group of ['Colores', 'Esquinas por componente', 'Medidas exactas (px o rem)']) {
+      await openGroup(page, group);
+      expect(await extra(), group).toBe(0);
+    }
+    const [zoom, pages] = [
+      page.getByRole('group', { name: 'Zoom' }),
+      page.getByRole('group', { name: 'Páginas de ejemplos' }),
+    ];
+    const [a, b] = [(await zoom.boundingBox())!, (await pages.boundingBox())!];
+    expect(a.x + a.width <= b.x || a.y + a.height <= b.y || b.y + b.height <= a.y).toBe(true);
+    for (const name of ['02, Pantallas', '03, Formularios y datos']) {
+      await pages.getByRole('button', { name }).click();
+      await expect(canvas(page).getByRole('heading', { level: 2 })).toHaveText(name.slice(4));
+      expect(await extra(), name).toBe(0);
+    }
+    for (const name of ['Copiar', 'Pegar tema']) {
+      await page.locator('app-editor-take').getByRole('button', { name }).click();
+      const dialog = (await page.getByRole('dialog').boundingBox())!;
+      expect(dialog.x).toBeGreaterThanOrEqual(0);
+      expect(dialog.x + dialog.width).toBeLessThanOrEqual(width);
+      expect(await extra(), name).toBe(0);
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+    }
+  });
+}
+
 const primary = (page: Page) => token(page, '[data-slot="canvas"]', '--mimi-primary');
 const PETROL = 'rgb(14, 116, 144)';
 
