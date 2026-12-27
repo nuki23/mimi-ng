@@ -1,0 +1,166 @@
+import { DOCUMENT, DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
+import { mimiThemeToCss } from '@/components/ui/theme/provider';
+import type { MimiSize, MimiSizeContext } from '@/components/ui/utils/size';
+import { SITE_PRESETS, type SitePreset } from '../../../../core/site-preset.service';
+import { requestThemeFonts } from '../../../../core/theme-fonts';
+import { ThemeService } from '../../../../core/theme.service';
+import { baseThemeCss, injectScopedStyle, injectThemeBase, scopeThemeCss } from '../theme-scope';
+import { type ThemeMode, themeVars } from './css-text';
+import { EDITOR_FONTS, changeCount, fontName } from './editor-controls';
+import {
+  type EditorTheme,
+  type LoadedTheme,
+  changesCss,
+  composePreset,
+  effectiveValue,
+  newTheme,
+  presetChanges,
+} from './editor-model';
+
+/** Las partes pintadas con el tema del editor: el lienzo y los paneles que se abren desde él. */
+export const CANVAS_ATTRIBUTE = 'data-theme-canvas';
+const CANVAS = `[${CANVAS_ATTRIBUTE}]`;
+
+/**
+ * El estado del editor. Lo provee la página: el tema, el modo y el tamaño son del lienzo; el sitio
+ * sigue con los suyos. Es también el contenedor `mimiSize` de los ejemplos (`MIMI_SIZE`).
+ */
+@Injectable()
+export class EditorState implements MimiSizeContext {
+  private readonly document = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
+
+  readonly theme = signal<EditorTheme>(newTheme('mimi'));
+  readonly mode = signal<ThemeMode>(inject(ThemeService).isDark() ? 'dark' : 'light');
+  readonly size = signal<MimiSize>('md');
+  readonly page = signal(0);
+
+  /** Los seis temas; `null` mientras llegan (son archivos aparte). */
+  readonly themes = signal<ReadonlyMap<SitePreset, LoadedTheme> | null>(null);
+  readonly base = computed(() => this.themes()?.get(this.theme().base) ?? null);
+
+  /** El tema entero, listo para `provideMimiTheme`. */
+  readonly preset = computed(() => {
+    const base = this.base();
+    return base && composePreset(base.preset, presetChanges(this.theme().edits, base));
+  });
+  /** Lo que cambia frente al tema de partida, como CSS. */
+  readonly css = computed(() => {
+    const [base, preset] = [this.base(), this.preset()];
+    return base && preset ? changesCss(base.preset, preset) : '';
+  });
+
+  constructor() {
+    injectThemeBase(CANVAS, 'own');
+    const baseStyle = injectScopedStyle();
+    const changesStyle = injectScopedStyle();
+    effect(() => {
+      const base = this.base();
+      if (base) baseStyle.textContent = scopeThemeCss(mimiThemeToCss(base.preset), CANVAS, 'own');
+    });
+    effect(() => {
+      changesStyle.textContent = scopeThemeCss(this.css(), CANVAS, 'own');
+    });
+    effect(() => this.requestFonts());
+    effect(() => {
+      this.mode();
+      const toaster = this.closeToasts && this.toaster();
+      if (toaster) this.paint(toaster);
+    });
+    this.destroyRef.onDestroy(() => this.releaseToasts());
+    void this.load();
+  }
+
+  /** Lo que había antes del último cambio que se lleva todo por delante, para «Deshacer». */
+  readonly previous = signal<EditorTheme | null>(null);
+
+  /** Un cambio de un control. */
+  update(change: (theme: EditorTheme, base: LoadedTheme) => EditorTheme): void {
+    const base = this.base();
+    if (!base) return;
+    this.previous.set(null);
+    this.theme.set(change(this.theme(), base));
+  }
+
+  /** Empieza de nuevo con otro tema: si había cambios, se pueden recuperar. */
+  replace(theme: EditorTheme): void {
+    const current = this.theme();
+    this.previous.set(changeCount(current) > 0 ? current : null);
+    this.theme.set(theme);
+  }
+
+  undo(): void {
+    const previous = this.previous();
+    if (!previous) return;
+    this.previous.set(null);
+    this.theme.set(previous);
+  }
+
+  value(name: string, mode: ThemeMode = this.mode()): string | undefined {
+    const base = this.base();
+    return base ? effectiveValue(this.theme(), base.vars, mode, name) : undefined;
+  }
+
+  /** Pone los atributos del lienzo en un elemento que se pinta fuera de él. */
+  paint(element: HTMLElement): void {
+    element.setAttribute(CANVAS_ATTRIBUTE, '');
+    element.dataset['mode'] = this.mode();
+    element.dataset['size'] = this.size();
+    element.style.colorScheme = this.mode();
+    element.style.color = 'var(--mimi-foreground)';
+    element.style.fontFamily = 'var(--mimi-font-sans)';
+  }
+
+  /** Cierra los toasts que se abrieron desde el lienzo. */
+  private closeToasts: (() => void) | null = null;
+  private readonly toaster = () => this.document.querySelector<HTMLElement>('mimi-toaster');
+
+  /**
+   * Un ejemplo mostró un toast. La pila es una para todo el sitio y se pinta en el `body`: mientras
+   * se está en el editor lleva el tema del lienzo; al salir, se cierran y vuelve al del sitio.
+   */
+  toastsShown(close: () => void): void {
+    const toaster = this.toaster();
+    if (!this.closeToasts) this.toasterSize = toaster?.dataset['size'];
+    if (toaster) this.paint(toaster);
+    this.closeToasts = close;
+  }
+  /** El tamaño que tenía la pila antes de usarla desde el lienzo. */
+  private toasterSize: string | undefined;
+
+  private releaseToasts(): void {
+    if (!this.closeToasts) return;
+    this.closeToasts();
+    const toaster = this.toaster();
+    if (!toaster) return;
+    toaster.removeAttribute(CANVAS_ATTRIBUTE);
+    delete toaster.dataset['mode'];
+    if (this.toasterSize) toaster.dataset['size'] = this.toasterSize;
+    else delete toaster.dataset['size'];
+    for (const property of ['color', 'color-scheme', 'font-family']) {
+      toaster.style.removeProperty(property);
+    }
+  }
+
+  private async load(): Promise<void> {
+    const base = baseThemeCss(this.document);
+    const themes = await Promise.all(
+      SITE_PRESETS.map(async ({ id, load }): Promise<[SitePreset, LoadedTheme]> => {
+        const preset = load ? await load() : {};
+        return [id, { id, preset, vars: themeVars(base, mimiThemeToCss(preset)) }];
+      }),
+    );
+    if (!this.destroyRef.destroyed) this.themes.set(new Map(themes));
+  }
+
+  /** Las letras del tema de partida y las elegidas: cada una está en la hoja de un tema. */
+  private requestFonts(): void {
+    const { base } = this.theme();
+    if (SITE_PRESETS.find((t) => t.id === base)?.fonts) requestThemeFonts(this.document, base);
+    for (const name of ['--mimi-font-sans', '--mimi-font-heading']) {
+      const family = fontName(this.value(name, 'light'));
+      const sheet = EDITOR_FONTS.find((font) => font.name === family)?.sheet;
+      if (sheet) requestThemeFonts(this.document, sheet);
+    }
+  }
+}

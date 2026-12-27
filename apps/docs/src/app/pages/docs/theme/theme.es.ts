@@ -1,6 +1,6 @@
 import type { GuidePage } from '../../../guide-page/guide-page.types';
+import { ThemeCreate } from './theme-create';
 import { ThemeGallery } from './theme-gallery';
-import { ThemeCustomize, ThemeExport, ThemePreview } from './theme-live';
 
 const NUBE_CODE = `import { provideMimiTheme } from '@/components/ui/theme';
 import { MIMI_THEME_NUBE } from '@/components/ui/theme/nube';
@@ -11,12 +11,13 @@ export const appConfig: ApplicationConfig = {
 
 /**
  * Tema (plan 5.2; spec 11), con la plantilla nueva de guía (1.0-20, segunda parte). Los textos,
- * en español (D12); lo interactivo, en `theme-gallery.ts` (los seis temas) y `theme-live.ts`.
+ * en español (D12); lo interactivo, en `theme-gallery.ts` (los seis temas) y `theme-create.ts` (el botón
+ * al editor).
  */
 export const THEME_ES: GuidePage = {
   name: 'Tema',
   group: 'Empezar',
-  lead: 'Elige uno de los seis temas o cambia el color principal, el radio y la densidad, mira el resultado en componentes reales y llévatelo a tu proyecto.',
+  lead: 'Elige uno de los seis temas de Mimi, o crea el tuyo en el editor: míralo en componentes reales y llévatelo a tu proyecto.',
   sections: [
     {
       id: 'themes',
@@ -69,30 +70,29 @@ export const THEME_ES: GuidePage = {
       ],
     },
     {
-      id: 'customize',
-      title: 'Personalizar',
+      id: 'create',
+      title: 'Crea el tuyo',
       blocks: [
         {
-          kind: 'note',
-          text: 'Lo que cambies aquí no se guarda: al salir de la página, el sitio vuelve a su tema.',
+          kind: 'text',
+          text: 'El editor parte de uno de los seis temas: cambias lo que quieras, lo ves en componentes reales y copias solo lo que cambió. No toca el tema de este sitio.',
         },
-        { kind: 'live', component: ThemeCustomize, label: 'Color, radio y densidad' },
-      ],
-    },
-    {
-      id: 'preview',
-      title: 'Vista previa',
-      blocks: [{ kind: 'live', component: ThemePreview, label: 'Componentes con el tema' }],
-    },
-    {
-      id: 'export',
-      title: 'Exportar',
-      blocks: [
+        {
+          kind: 'live',
+          component: ThemeCreate,
+          label: 'El editor de temas',
+          markdown: [
+            {
+              kind: 'links',
+              label: 'Editor',
+              links: [{ label: 'Abrir el editor de temas', path: '/docs/theme/editor' }],
+            },
+          ],
+        },
         {
           kind: 'text',
           text: 'El preset va en `app.config.ts` con `provideMimiTheme()`; el CSS, en tu `styles.css`, después de `theme-base.css`. Usa uno de los dos.',
         },
-        { kind: 'live', component: ThemeExport, label: 'El preset y el CSS del tema' },
       ],
     },
   ],

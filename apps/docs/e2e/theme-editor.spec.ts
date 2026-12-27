@@ -1,0 +1,170 @@
+import type { Page } from '@playwright/test';
+import { describeViolations, runAxe } from './axe';
+import { expect, isPhone, openDoc, test } from './fixtures';
+
+/**
+ * El editor de temas (1.0-30): lo que se elige cambia el lienzo y lo que se abre desde él; el sitio
+ * (la cabecera y el panel) sigue con su tema, su modo y su tamaño.
+ */
+const EDITOR = '/docs/theme/editor';
+
+async function openEditor(page: Page, scheme: 'light' | 'dark' = 'light', theme = 'mimi') {
+  await page.addInitScript(
+    ([id, mode]) => {
+      localStorage.setItem('mimi-docs-preset', id);
+      localStorage.setItem('mimi-docs-theme', mode);
+    },
+    [theme, scheme],
+  );
+  await openDoc(page, EDITOR, scheme);
+  await expect(page.locator('app-components-4 app-sample').last()).toBeAttached();
+}
+
+const canvas = (page: Page) => page.locator('[data-slot="canvas"]');
+
+/** Elige una opción de un Toggle Group del panel, por su nombre. */
+async function choose(page: Page, group: string, option: string) {
+  await page
+    .getByRole('radiogroup', { name: group })
+    .getByRole('radio', { name: option, exact: true })
+    .click();
+}
+
+async function startFrom(page: Page, theme: string) {
+  await page.locator('#editor-base').click();
+  await page.getByRole('option', { name: new RegExp(`^${theme}`) }).click();
+  await expect(page.locator('#editor-base')).toContainText(theme);
+}
+
+/** El fondo, el texto y la letra con que se pinta algo. */
+const look = (page: Page, selector: string) =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((el) => {
+      const { backgroundColor, color, fontFamily, borderRadius } = getComputedStyle(el);
+      return { backgroundColor, color, fontFamily, borderRadius };
+    });
+
+/** Un color del tema en un elemento, calculado por el navegador. */
+const token = (page: Page, selector: string, name: string) =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((el, variable) => {
+      const probe = document.createElement('i');
+      probe.style.color = `var(${variable})`;
+      el.append(probe);
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    }, name);
+
+test('el sitio en Pop y el lienzo en Tinta oscuro: cada uno con lo suyo', async ({ page }) => {
+  await openEditor(page, 'light', 'pop');
+  await expect(page.locator('style#mimi-docs-preset[data-theme="pop"]')).toBeAttached();
+  const site = [await look(page, 'app-site-header header'), await look(page, 'app-editor-panel')];
+  await startFrom(page, 'Tinta');
+  await choose(page, 'Modo', 'Oscuro');
+  await choose(page, 'Tamaño', 'lg');
+
+  expect([
+    await look(page, 'app-site-header header'),
+    await look(page, 'app-editor-panel'),
+  ]).toEqual(site);
+  await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
+  await expect(page.locator('html')).toHaveAttribute('data-size', 'md');
+
+  await expect(canvas(page)).toHaveAttribute('data-size', 'lg');
+  const button = page.locator('app-components-1 button[mimiBtn]').first();
+  await expect(button).toHaveCSS('border-top-left-radius', '0px');
+  // Ninguna sombra de Pop en el lienzo.
+  await expect(button).toHaveCSS('box-shadow', /^none$|^(rgba\(0, 0, 0, 0\) [^,]+(, )?)+$/);
+  const [paper, ink] = [
+    await token(page, '[data-slot="canvas"]', '--mimi-background'),
+    await token(page, '[data-slot="canvas"]', '--mimi-foreground'),
+  ];
+  await expect(canvas(page)).toHaveCSS('background-color', paper);
+  await expect(canvas(page)).toHaveCSS('color', ink);
+  expect(paper).not.toBe(await token(page, 'app-editor-panel', '--mimi-background'));
+});
+
+test('lo que se abre desde el lienzo sale con su tema, y al salir el sitio queda como estaba', async ({
+  page,
+}, info) => {
+  test.slow();
+  await openEditor(page, 'light', 'pop');
+  await startFrom(page, 'Tinta');
+  await choose(page, 'Modo', 'Oscuro');
+  const ink = await token(page, '[data-slot="canvas"]', '--mimi-foreground');
+  const button = (name: string) => canvas(page).getByRole('button', { name, exact: true });
+  const opened = async (trigger: string, selector: string) => {
+    await button(trigger).click();
+    const panel = page.locator(selector).last();
+    await expect(panel).toBeVisible();
+    await expect(panel, trigger).toHaveCSS('color', ink);
+    await page.keyboard.press('Escape');
+    await expect(page.locator(selector)).toHaveCount(0);
+  };
+  await opened('Editar proyecto', '[role="dialog"]');
+  await opened('Eliminar proyecto', '[role="alertdialog"]');
+  await opened('Abrir filtros', '[role="dialog"]');
+  await opened('Archivo', '[role="menu"]');
+  await opened('Dimensiones', '[role="dialog"]');
+  if (!isPhone(info.project.name)) {
+    await button('Compartir').last().hover();
+    await expect(page.locator('[role="tooltip"]')).toHaveCSS('color', ink);
+  }
+  await button('Probar la carga').click();
+  await expect(page.locator('mimi-loading-overlay')).toHaveCSS('color', ink);
+  await expect(page.locator('mimi-loading-overlay')).toHaveCount(0);
+  await button('No se envió el correo').click();
+  await expect(page.locator('mimi-toaster')).toHaveCSS('color', ink);
+  await expect(page.locator('mimi-toaster li')).toBeVisible();
+
+  await page.getByRole('link', { name: /^Temas, volver/ }).click();
+  await expect(page).toHaveURL(/\/docs\/theme$/);
+  await expect(page.locator('mimi-toaster li')).toHaveCount(0);
+  await expect(page.locator('[data-theme-canvas]')).toHaveCount(0);
+});
+
+test('el zoom acerca, aleja, vuelve a 100 % y ajusta las cuatro columnas a lo ancho', async ({
+  page,
+}) => {
+  await openEditor(page);
+  const zoom = page.getByRole('group', { name: 'Zoom' });
+  const level = zoom.getByRole('button', { name: /volver a 100/ });
+  const overflow = () => canvas(page).evaluate((el) => el.scrollWidth - el.clientWidth);
+  expect(await overflow()).toBeGreaterThan(0);
+  await zoom.getByRole('button', { name: 'Acercar' }).click();
+  await expect(level).toHaveText('110 %');
+  await level.click();
+  await expect(level).toHaveText('100 %');
+  await zoom.getByRole('button', { name: 'Alejar' }).click();
+  await expect(level).toHaveText('90 %');
+  await zoom.getByRole('button', { name: 'Ajustar' }).click();
+  await expect.poll(overflow).toBeLessThanOrEqual(0);
+});
+
+test('la página no se corre hacia los lados', async ({ page }) => {
+  await openEditor(page);
+  const extra = () =>
+    page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+  expect(await extra()).toBe(0);
+});
+
+for (const theme of ['Mimi', 'Mono', 'Simple', 'Nube', 'Tinta', 'Pop']) {
+  for (const mode of ['Claro', 'Oscuro']) {
+    test(`axe sin violaciones: editor, ${theme}, ${mode}`, async ({ page, browserName }) => {
+      test.skip(browserName !== 'chromium', 'axe corre en chromium y android');
+      test.slow();
+      await openEditor(page, mode === 'Claro' ? 'dark' : 'light');
+      if (theme !== 'Mimi') await startFrom(page, theme);
+      await choose(page, 'Modo', mode);
+      const violations = await runAxe(page);
+      expect(violations, describeViolations(violations)).toEqual([]);
+    });
+  }
+}

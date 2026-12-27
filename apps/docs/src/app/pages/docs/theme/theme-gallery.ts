@@ -42,11 +42,11 @@ import { injectThemeText } from './theme-text';
       </div>
       <div class="flex flex-wrap gap-3">
         <button mimiBtn type="button">{{ tx.save }}</button>
-        <button mimiBtn type="button" variant="outline">{{ tx.card.cancel }}</button>
+        <button mimiBtn type="button" variant="outline">{{ tx.cancel }}</button>
       </div>
       <input mimiInput autocomplete="off" [attr.aria-label]="tx.name" value="Ana Torres" />
       <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <mimi-switch [checked]="true" [aria-label]="tx.card.notices" />
+        <mimi-switch [checked]="true" [aria-label]="tx.notices" />
         <mimi-checkbox [checked]="true" [aria-label]="tx.remember" />
         <span mimiBadge variant="soft" tone="success">
           <svg

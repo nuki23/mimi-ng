@@ -103,9 +103,12 @@
             >{{ theme.name }}
           </li>
         }
-        <li class="inline-flex min-h-8 flex-wrap items-center gap-x-2 px-2 text-muted-foreground">
-          {{ t.themes.own }}
-          <span mimiBadge variant="soft" tone="secondary">{{ t.soon }}</span>
+        <li class="inline-flex min-h-8 items-center">
+          <a
+            routerLink="/docs/theme/editor"
+            class="rounded-lg px-2 py-1.5 font-medium underline underline-offset-4 outline-offset-2 hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring"
+            >{{ t.themes.own }}</a
+          >
         </li>
       </ul>
     </div>

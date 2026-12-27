@@ -171,3 +171,38 @@ Vista: `vistas/TemasNuevos.dc.html` (fuera del repo). Reemplaza la lista anterio
 
 - **Pop en oscuro:** la sombra dura pasa de negra a violeta `#6D52B5`, porque la negra no se ve sobre un fondo tan oscuro.
 - Los colores de texto, los principales y los bordes no cambian. El resto de las vistas del lienzo conserva el oscuro anterior: manda esta tabla.
+
+### Vista nueva: Editor de temas (`EditorTemas.dc.html`, móvil `EditorTemasMovil.dc.html`)
+
+Las vistas quedan fuera del repo.
+
+Decidido con el usuario el 09/12/2026: en vez de un «estudio» de temas completo, un editor rápido. La IA crea los temas; el editor sirve para verlos en todos los componentes y ajustarlos a mano. El estudio completo (escalas automáticas, corrección del contraste) queda para después de la 1.0. Si se aprueba, reemplaza la página Tema actual del sitio (que ya cambia color, radio y densidad).
+
+- **Izquierda, panel de 280 px:** «Punto de partida» como **Select** de Mimi (los 5 temas con su descripción); Modo; Tamaño; las variables en grupos plegables:
+  - **Colores** y **Acento y estados:** cada color abre el **Color Picker** de Mimi (área de saturación, barra de tono, colores sugeridos) y tiene el valor en texto y el contraste.
+  - **Esquinas, por componente:** Botones, Campos, Tarjetas y ventanas, Insignias y chips, con un Toggle Group (Recto, Suave, Medio, Redondo, Píldora).
+  - **Bordes, letra y movimiento:** grosor de bordes, fuente del texto, fuente de los títulos, sombras y movimiento (Ninguno, Suave, Nube).
+  - Abajo, el resumen del contraste, «Pegar tema», «Restablecer» y «Copiar CSS».
+- **El tema, el modo y el tamaño del editor solo cambian el lienzo de ejemplos.** El sitio (cabecera y panel) sigue con su tema, su modo y su tamaño (pedido del usuario, 09/12/2026).
+- **Derecha, lienzo** que se desplaza en las dos direcciones (4 columnas de 380 px, que terminan a la misma altura), con **zoom** (abre en 100 %; −, +, Ajustar) y **tres páginas**, cada una con un título que dice qué agrupa. Cada tarjeta dice abajo qué componentes de Mimi usa, y casi todas muestran también el estado de error:
+  - **01 Componentes, cada pieza en sus estados** (normal, foco, desactivado, error): paleta, tipografía, Button, Badge/Chip/Avatar, Card, iconos, Input y Form Field, Textarea, Select, Sheet, Checkbox/Radio/Switch, Slider y Number Input, Tabs y Toggle Group, Progress/Skeleton/Loading, Accordion, Stepper, alertas, Toast, Menu/Tooltip/Popover, Dialog, Date Picker.
+  - **02 Pantallas, piezas juntas como en una app:** ventas, visitas, equipo, primer proyecto, configurar pagos, saldo, uso del plan, error al cargar, metas, invitar (con un error), movimientos con estados y paginación, nuevo pedido, actividad.
+  - **03 Formularios y datos:** inicio de sesión, registro con resumen de errores, código OTP (correcto y con error), correo enviado, ajustes de perfil, nuevo proyecto (pasos, subir archivos con un error, etiquetas), avisos por correo, preguntas frecuentes, comandos, Combobox (con error), rango de fechas, carpetas, Color Picker, precios, tablero, lista ordenable, sin resultados.
+- **Nivel Fácil / Avanzado** (pedido del usuario el 14/12/2026, para que una persona sin experiencia haga más):
+  - **Fácil** (abre así): «Ajustes rápidos» con color principal (7 colores; en oscuro se aclara solo), Esquinas (un deslizador de Recto a Píldora que cambia botones, campos, tarjetas e insignias a la vez), Espacio (Compacto, Normal, Amplio: escala altos y rellenos), Tamaño de letra (Pequeña, Normal, Grande), Bordes (Sin borde, Finos, Gruesos), Sombras (Ninguna, Suaves, Marcadas), Letra (5 fuentes, cada una escrita en su fuente) y «Sorpréndeme» (un tema al azar).
+  - **Avanzado:** los grupos de siempre y uno nuevo, **«Medidas exactas (px o rem)»**: esquinas de botones, campos, tarjetas e insignias; grosor de bordes; alto de botones y campos; relleno a los lados; letra de botones y campos; relleno y espacio de tarjetas; alto de filas de tabla. Cada una es un número con su unidad (px o rem, se convierte al cambiarla) y un botón para volver al valor del tema.
+  - «Copiar CSS» incluye las medidas (también las que salen de Espacio y Tamaño de letra). **Nombres por confirmar o crear sin ruptura:** `--mimi-control-height` (existe en la cascada de altos), `--mimi-card-padding` y `--mimi-card-gap` (existen en `md`), `--mimi-control-padding-x`, `--mimi-control-font-size` y `--mimi-table-row-height` (nuevos).
+- **Barras de scroll de Mimi** (también en Prueba): finas, pulgar redondeado sin flechas, del color del texto con transparencia, más oscuras al pasar el mouse; en Chrome y Safari con `::-webkit-scrollbar`, en Firefox con `scrollbar-width` y `scrollbar-color`. Es la referencia del aspecto de Scroll Area (tanda A).
+- **Al cambiar el principal**, el acento, el foco y los fondos suaves lo siguen, salvo que se cambien aparte. El contraste solo avisa; no corrige.
+- **En el sitio real:** los ejemplos con componentes reales de Mimi; lo editado se guarda en el navegador y en la dirección; el mismo cálculo de contraste que usará la CLI. Confirmar con `theme-base.css` los nombres `--mimi-radius-lg`, `--mimi-border-width`, `--mimi-font-sans`, `--mimi-font-heading`, `--mimi-input-radius` y `--mimi-shadow-*` (ya existen en el repo `--mimi-radius`, `--mimi-radius-sm`, `--mimi-radius-card`, `--mimi-badge-radius`, `--mimi-font-sans`, `--mimi-glass`, `--mimi-glass-border`, `--mimi-glass-blur` y `--mimi-overlay-blur`); las esquinas por componente y la fuente de títulos pueden necesitar variables nuevas (sin ruptura).
+
+#### Editor de temas al día con la 0.12.0 (aprobado por el usuario el 26/12/2026; manda sobre lo anterior de esta sección)
+
+- **Punto de partida:** los seis temas, en este orden: Mimi, Mono, Simple, Nube, Tinta, Pop, cada uno con una frase. Lo elegido se marca con el fondo suave y el borde del tema, sin visto. El menú Tema de la cabecera lleva solo los nombres.
+- **Grupo nuevo «Efectos» (Avanzado):** Luz que sigue al mouse (`glow`), Píldora que se desliza en las listas (`highlightSlide`), Se hunde al presionar (`press`) y Movimiento (`motion`), cada uno Sí / No. Son los de la opción tipada `effects`. En **Fácil**, un solo control: Efectos (Todos, Pocos, Ninguno); «Pocos» deja solo el hundido.
+- **Valores de partida** (luz, píldora, hundido, movimiento): Mimi y Mono, los cuatro; Simple, solo hundido; Nube y Pop, todos menos la luz; Tinta, ninguno. Si no coinciden con los que quedaron en el código de la 0.12.0, manda el código.
+- «Bordes, letra y movimiento» pasa a «Bordes, letra y sombras» (el movimiento está en Efectos). Sombras: Suaves (Mimi), De color (Nube), Duras (Pop), Ninguna (Tinta); en Fácil: Ninguna, Suaves, Duras.
+- Fuentes de Fácil: Outfit, Poppins, Schibsted Grotesk, Unbounded, JetBrains Mono, Spline Sans Mono.
+- Tarjeta nueva **«Efectos»** en la página 01: dos botones y una lista corta para probar la luz, el hundido y la píldora.
+- «Copiar CSS» incluye los efectos. Los nombres `--mimi-glow-strength`, `--mimi-highlight-motion`, `--mimi-press-scale` y `--mimi-motion-scale` de la vista son provisionales: usar los reales de la 0.12.0.
+- **Los estilos de un tema no se cuelan en el lienzo de otro:** el sitio puede estar en Pop y el lienzo en Tinta.

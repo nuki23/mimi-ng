@@ -80,6 +80,7 @@ Los comandos del punto 9 (y los 4 escenarios del punto 5) están en `docs/proces
 
 Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
+- 1.0-30 · `auto/editor-temas-2026-12-26` · modo autónomo · 26/12/2026
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
   (La 0.9.7 se publicó el 18/12/2026; registro en `docs/plan/version-1.0.md`.)
   (La 0.9.5 se publicó el 15/12/2026; registro en `docs/plan/version-1.0.md`.)
@@ -255,7 +256,7 @@ Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/
 - [x] 1.0-27 Ajustes de la 0.11.0: píldora, el mismo alto, las listas al tamaño del campo, la luz pequeña y el menú de temas (hecha el 24/12/2026 en `auto/ajustes-0.10.1-2026-12-24`, sin publicar, pendiente de comprobación manual; dos rupturas en variables del tema, aprobadas por el usuario) · v0.11.0 · L · depende: 1.0-26 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-28 «Los 8» en el estilo «Mimi», y la tanda de `ui-core`: Tabs a 360 px, Dropdown Menu, Color Picker y Date Range en alto contraste, el día elegido, Pagination con el dedo, el resaltado de Command y el radio de Image Preview (hecha el 26/12/2026 en `auto/los-ocho-2026-12-25`, sin publicar, pendiente de comprobación manual) · v0.11.1 · M · depende: 1.0-27 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [x] 1.0-29 La cabecera del sitio a 360 px con la letra al doble (hecha el 26/12/2026 en `auto/los-ocho-2026-12-25`) · solo el sitio · S · depende: — · [docs/plan/version-1.0.md](plan/version-1.0.md)
-- [ ] 1.0-30 El editor de temas nuevo («Crea el tuyo»; separada de la 1.0-21 el 26/12/2026; falta su diseño aprobado) · versión por decidir · L · depende: 1.0-21 · [docs/plan/version-1.0.md](plan/version-1.0.md)
+- [~] 1.0-30 El editor de temas nuevo («Crea el tuyo»; separada de la 1.0-21 el 26/12/2026; diseño aprobado el 26/12/2026) · solo el sitio · L · depende: 1.0-21 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-13 Revisión final del usuario, antes de la 1.0 (hasta el 02/12/2026, «y la 0.9.9»; D2) · la última 0.9.x antes de la 1.0 · M · depende: 1.0-12, M.20 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 - [ ] 1.0-14 Lanzamiento de la 1.0.0 (entra en vigor la política de compatibilidad), en la fecha que decida el usuario (D2) · v1.0.0 · M · depende: 1.0-13 · [docs/plan/version-1.0.md](plan/version-1.0.md)
 

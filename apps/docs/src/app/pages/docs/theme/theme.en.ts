@@ -5,7 +5,7 @@ import type { THEME_ES } from './theme.es';
 export const THEME_EN: Translation<typeof THEME_ES> = {
   name: 'Theme',
   group: 'Get started',
-  lead: 'Pick one of the six themes or change the primary color, the radius and the density, see the result on real components and take it to your project.',
+  lead: 'Pick one of the six Mimi themes, or create your own in the editor: see it on real components and take it to your project.',
   sections: [
     {
       title: 'The Mimi themes',
@@ -46,25 +46,18 @@ export const THEME_EN: Translation<typeof THEME_ES> = {
       ],
     },
     {
-      title: 'Customize',
+      title: 'Create your own',
       blocks: [
         {
-          text: 'What you change here is not saved: when you leave the page, the site goes back to its theme.',
+          text: 'The editor starts from one of the six themes: change what you want, see it on real components and copy only what changed. It does not touch the theme of this site.',
         },
-        { label: 'Color, radius and density' },
-      ],
-    },
-    {
-      title: 'Preview',
-      blocks: [{ label: 'Components with the theme' }],
-    },
-    {
-      title: 'Export',
-      blocks: [
+        {
+          label: 'The theme editor',
+          markdown: [{ label: 'Editor', links: [{ label: 'Open the theme editor' }] }],
+        },
         {
           text: 'The preset goes in `app.config.ts` with `provideMimiTheme()`; the CSS, in your `styles.css`, after `theme-base.css`. Use one of the two.',
         },
-        { label: 'The theme preset and CSS' },
       ],
     },
   ],

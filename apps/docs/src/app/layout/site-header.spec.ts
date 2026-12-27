@@ -126,9 +126,15 @@ describe('cabecera del sitio (diseño nuevo, 08/12/2026; D11)', () => {
         .find((i) => i.textContent!.trim() === 'sm')!
         .getAttribute('aria-checked'),
     ).toBe('true');
-    expect(document.body.textContent).toContain('Próximamente');
     md.click();
     await fixture.whenStable();
+    theme.click();
+    await fixture.whenStable();
+    const create = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')];
+    expect(create.map((item) => item.textContent!.trim())).toEqual(['Crea el tuyo']);
+    create[0].click();
+    await fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/docs/theme/editor');
     expect(TestBed.inject(SiteSizeService).size()).toBe('md');
     expect(TestBed.inject(DOCUMENT).documentElement.getAttribute('data-size')).toBe('md');
     TestBed.inject(DOCUMENT).documentElement.removeAttribute('data-size');
