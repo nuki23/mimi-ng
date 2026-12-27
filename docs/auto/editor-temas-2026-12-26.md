@@ -162,7 +162,9 @@ La batería completa dio 1098 pasan y 2 fallan. **El push se hizo sin mirar ante
 
 La CI de ese primer push (52081576307) dio esos mismos dos fallos en Chromium y el primero también en Android; Firefox, WebKit y iPhone, en verde.
 
-**Tiempo en la CI:** Chromium había llegado a 23,5 minutos de un tope de 30, y las pruebas nuevas suman. En el primer push tardó 16,8. Tres de ellas (cuatro casos) no corren en `chromium`: las corre `android`, con el mismo motor. El axe de cada tema se mira en un solo modo, salvo Mimi en los dos.
+La del segundo push (52084602308), con los dos arreglos: Chromium (1100), Firefox (317), WebKit (381) y iPhone (439), en verde. **Android, 799 pasan y 1 falla, ajena al editor:** `header-styles.spec.ts`, «la hoja del buscador se abre con estilo a la primera, con la red lenta». En el primer push había pasado, con el mismo código del sitio, y en este PC pasa 15 de 15. Con el procesador frenado se reproduce: 2 de 6 veces el primer toque en «Buscar componentes», justo al aparecer la página, no hace nada, y el segundo la abre. No se cambió la prueba, porque avisa de algo real; queda anotado abajo.
+
+**Tiempo en la CI:** Chromium había llegado a 23,5 minutos de un tope de 30, y las pruebas nuevas suman. Tardó 16,8 en el primer push y 22,9 en el segundo; iPhone, 25. Tres de ellas (cuatro casos) no corren en `chromium`: las corre `android`, con el mismo motor. El axe de cada tema se mira en un solo modo, salvo Mimi en los dos.
 
 ### Bundle
 
@@ -194,7 +196,7 @@ El peso del editor son los 25 archivos (JS y CSS) que no pide la portada, con la
 ### Anotado, sin tocar (fuera del alcance)
 
 - **ui-core:** `Button variant="link"` no se ve en Tinta (publicado en la 0.12.0); el botón de borrar la búsqueda de Data Table mide 22 px; lo elegido en dashboard-01 solo se distingue por la negrita en alto contraste; la píldora de las listas no se entera si cambia el tema de una parte de la página (el editor le avisa).
-- **Sitio:** al cambiar de página el foco no pasa al contenido; con la letra al doble, la cabecera se sale a 1440 px; una dirección con `%` mal escritos lleva al inicio.
+- **Sitio:** en un teléfono lento, el primer toque en «Buscar componentes» puede perderse si se hace en cuanto aparece la página (la causa exacta, sin buscar; no se midió en `main`); al cambiar de página el foco no pasa al contenido; con la letra al doble, la cabecera se sale a 1440 px; una dirección con `%` mal escritos lleva al inicio.
 - **CI de `main` del 27/12/2026 (la fusión de la 0.12.0), en rojo:** una sola prueba, en WebKit, «la píldora va pegada a su fila mientras la barra se pliega» (28 px; el tope es 12). En la rama había pasado.
 
 ### Pendiente del usuario
