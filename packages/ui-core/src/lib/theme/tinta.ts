@@ -9,6 +9,8 @@ interface TintaPaper {
   paper: string;
   /** Un papel algo más oscuro (o más claro, en oscuro): lo resaltado y las pistas. */
   shade: string;
+  /** La pista de Slider y las líneas de Stepper y Timeline. */
+  track: string;
   /** El texto secundario, y el mismo sobre tinta (dentro de lo elegido). */
   muted: string;
   mutedOnInk: string;
@@ -18,14 +20,16 @@ const LIGHT: TintaPaper = {
   ink: 'oklch(0.218 0.006 91.6)',
   paper: 'oklch(0.985 0.008 91.5)',
   shade: 'oklch(0.945 0.012 91)',
+  track: 'color-mix(in srgb, oklch(0.218 0.006 91.6) 28%, oklch(0.985 0.008 91.5))',
   muted: 'oklch(0.461 0.013 89.8)',
   mutedOnInk: 'oklch(0.86 0.012 91)',
 };
 
 const DARK: TintaPaper = {
   ink: 'oklch(0.931 0.015 90.2)',
-  paper: 'oklch(0.2 0.006 91.6)',
-  shade: 'oklch(0.262 0.008 91)',
+  paper: 'oklch(0.164 0.004 84.6)',
+  shade: 'oklch(0.222 0.008 95.4)',
+  track: 'oklch(0.344 0.012 93.8)',
   muted: 'oklch(0.735 0.018 91.6)',
   mutedOnInk: 'oklch(0.36 0.012 91)',
 };
@@ -78,7 +82,7 @@ const colors = ({ ink, paper, shade, muted }: TintaPaper): MimiColorTokens => ({
 
 /** Lo que cambia con el modo y no es un color de la tabla. `dots`: cuánta tinta lleva la trama. */
 const variables = (
-  { ink, paper, shade, mutedOnInk }: TintaPaper,
+  { ink, paper, shade, track, mutedOnInk }: TintaPaper,
   dots: string,
 ): MimiThemeVariables => {
   const pattern = `radial-gradient(color-mix(in srgb, ${ink} ${dots}, transparent) 26%, transparent 30%)`;
@@ -86,10 +90,10 @@ const variables = (
     '--mimi-hover-pattern': pattern,
     '--mimi-track-pattern': pattern,
     '--mimi-progress-track': shade,
-    '--mimi-track': `color-mix(in srgb, ${ink} 28%, ${paper})`,
-    '--mimi-stepper-line': `color-mix(in srgb, ${ink} 28%, ${paper})`,
+    '--mimi-track': track,
+    '--mimi-stepper-line': track,
     '--mimi-stepper-line-done': ink,
-    '--mimi-timeline-line-color': `color-mix(in srgb, ${ink} 28%, ${paper})`,
+    '--mimi-timeline-line-color': track,
     // El foco va por fuera del botón, sobre el papel: del color de su texto no se vería.
     '--mimi-button-focus-solid': ink,
     // El borde ya es de tinta: un campo con el foco lo lleva más grueso.

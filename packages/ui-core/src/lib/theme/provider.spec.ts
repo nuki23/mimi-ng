@@ -920,7 +920,7 @@ describe('theme-base.css: derivados de las variantes con tono (V.1)', () => {
     expect(dark).toContain('--mimi-primary: oklch(0.985 0 0);');
     expect(dark).toContain('--mimi-primary-solid: var(--mimi-primary);');
     expect(dark).toContain('--mimi-primary-solid-glow: oklch(0 0 0 / 34%);');
-    expect(dark).toContain('--mimi-background: oklch(0.178 0 0);');
+    expect(dark).toContain('--mimi-background: oklch(0.145 0 0);');
     // Las formas, la luz y el movimiento son los de Mimi, y los colores de los estados también.
     expect(css).not.toMatch(/--mimi-(radius|control|glow-strength|glow-rest|motion|highlight)/);
     expect(css).not.toMatch(/--mimi-(success|warning|info|destructive)/);

@@ -376,7 +376,8 @@ describe('Contraste AA de los tokens (theme-base.css)', () => {
       0,
     );
     expect(ratioIn(darkMode, 'var(--mimi-brand-400)', 'var(--mimi-background)')).toBeCloseTo(
-      6.9,
+      // 6,86 sobre #171717; desde la 0.12.0, el fondo oscuro es #0E0D12.
+      7.4,
       0,
     );
     // Prohibidos como texto: el violeta de la marca sobre el fondo oscuro y el claro sobre el claro.

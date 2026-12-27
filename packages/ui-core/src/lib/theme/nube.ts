@@ -17,7 +17,7 @@ interface NubeMode {
   /** El relleno de los campos, y la línea de abajo (3:1 sobre la página y las tarjetas). */
   field: string;
   line: string;
-  /** Las líneas que separan (Table, Accordion): apenas se ven. */
+  /** El borde de las tarjetas y las líneas que separan (Table, Accordion): apenas se ven. */
   hairline: string;
   blue: string;
   blueHover: string;
@@ -36,14 +36,14 @@ interface NubeMode {
 }
 
 const LIGHT: NubeMode = {
-  page: 'oklch(0.962 0.011 256.7)',
+  page: 'oklch(1 0 0)',
   card: 'oklch(1 0 0)',
   text: 'oklch(0.315 0.048 258.3)',
   muted: 'oklch(0.502 0.037 255.7)',
   tint: 'oklch(0.945 0.014 256.7)',
-  field: 'oklch(0.5 0.12 258 / 8%)',
+  field: 'oklch(0.966 0.009 258.3)',
   line: 'oklch(0.611 0.037 255.3)',
-  hairline: 'oklch(0.315 0.048 258.3 / 10%)',
+  hairline: 'oklch(0.934 0.014 254.6)',
   blue: 'oklch(0.546 0.251 263.5)',
   blueHover: 'oklch(0.578 0.23 263.9)',
   onBlue: 'oklch(1 0 0)',
@@ -58,12 +58,12 @@ const LIGHT: NubeMode = {
 };
 
 const DARK: NubeMode = {
-  page: 'oklch(0.217 0.017 264.1)',
-  card: 'oklch(0.268 0.024 264)',
+  page: 'oklch(0.163 0.014 264.1)',
+  card: 'oklch(0.214 0.023 265.5)',
   text: 'oklch(0.969 0.009 258.3)',
   muted: 'oklch(0.75 0.028 257)',
-  tint: 'oklch(0.32 0.03 262.7)',
-  field: 'oklch(0.296 0.026 262.7)',
+  tint: 'oklch(0.28 0.03 263)',
+  field: 'oklch(0.256 0.028 263.9)',
   line: 'oklch(0.621 0.042 255.7)',
   hairline: 'oklch(0.969 0.009 258.3 / 10%)',
   blue: 'oklch(0.625 0.201 265)',
@@ -73,7 +73,7 @@ const DARK: NubeMode = {
   focus: 'oklch(0.726 0.141 267.2)',
   selected: '18%',
   switchOff: 'oklch(1 0 0 / 8%)',
-  track: 'oklch(0.38 0.03 262.7)',
+  track: 'oklch(0.327 0.033 260.9)',
   drop: '0 4px 15px oklch(0 0 0 / 35%)',
   float: '0 10px 32px -4px oklch(0 0 0 / 60%)',
   tone: '70%',
@@ -90,7 +90,7 @@ const colors = (m: NubeMode): MimiColorTokens => ({
   primaryForeground: m.onBlue,
   secondary: m.tint,
   secondaryForeground: m.text,
-  muted: m.tint,
+  muted: m.field,
   mutedForeground: m.muted,
   accent: m.tint,
   accentForeground: m.text,
@@ -182,7 +182,7 @@ export const MIMI_THEME_NUBE: MimiThemePreset = {
     '--mimi-radius-option': '10px',
     '--mimi-radius-table': '20px',
     '--mimi-radius-table-body': '14px',
-    // Sobre la página celeste, el rojo de Mimi no llega a 4,5:1 como texto.
+    // Sobre el relleno de los campos y lo resaltado, el rojo de Mimi no llega a 4,5:1 como texto.
     '--mimi-field-error': 'oklch(0.52 0.2 27)',
     '--mimi-destructive-text': 'oklch(0.52 0.2 27)',
     // Sin línea de luz: cada botón lleva la sombra de su color (o la neutra).
@@ -209,5 +209,6 @@ export const MIMI_THEME_NUBE: MimiThemePreset = {
     '--mimi-choice-thumb': DARK.muted,
   },
   colors: colors(LIGHT),
-  darkColors: colors(DARK),
+  // En oscuro la sombra no separa la burbuja de la tarjeta: va un paso más clara.
+  darkColors: { ...colors(DARK), tooltip: DARK.tint },
 };

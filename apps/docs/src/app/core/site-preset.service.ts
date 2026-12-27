@@ -34,7 +34,7 @@ export const SITE_PRESETS: readonly SiteTheme[] = [
   {
     id: 'nube',
     name: 'Nube',
-    swatch: ['#195bff', '#eef3fa'],
+    swatch: ['#195bff', '#ffffff'],
     load: () => import('@/components/ui/theme/nube').then((m) => m.MIMI_THEME_NUBE),
     fonts: true,
   },

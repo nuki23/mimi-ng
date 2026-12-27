@@ -55,14 +55,15 @@ const LIGHT: PopMode = {
 };
 
 const DARK: PopMode = {
-  page: 'oklch(0.289 0.047 295.7)',
+  page: 'oklch(0.176 0.027 297.7)',
   card: 'oklch(0.217 0.029 296.1)',
   text: 'oklch(1 0 0)',
   muted: 'oklch(0.806 0.036 300.2)',
   tint: 'oklch(0.35 0.059 295.4)',
-  box: 'oklch(0.258 0.043 295.2)',
+  box: 'oklch(0.294 0.049 295.1)',
   line: 'oklch(0.966 0.019 302.2)',
-  drop: 'oklch(0 0 0)',
+  // Violeta: la negra no se ve sobre un fondo tan oscuro.
+  drop: 'oklch(0.516 0.151 292.9)',
   focus: LIME,
   link: LILAC,
 };

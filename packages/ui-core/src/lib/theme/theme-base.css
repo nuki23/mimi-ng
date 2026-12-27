@@ -986,23 +986,24 @@
 }
 
 .dark {
-  /* Neutros de la marca en oscuro: fondo #171717, texto #FAFAFA; las superficies suben.
-     En «malva medio», como en claro: tono 292, croma 0,014 (0,007 en los casi blancos). */
-  --mimi-background: oklch(0.205 0.014 292);
+  /* Neutros en oscuro (decidido por el usuario el 26/12/2026, más profundos que antes): fondo
+     #0E0D12, tarjeta #17161C, apagado #1F1E26 y pista #302F38; las superficies suben. En malva,
+     como en claro: tono 292, croma 0,011 a 0,015 (0,007 en los casi blancos). */
+  --mimi-background: oklch(0.163 0.011 292);
   --mimi-foreground: oklch(0.985 0.007 292);
-  --mimi-card: oklch(0.235 0.014 292);
+  --mimi-card: oklch(0.204 0.012 292);
   --mimi-card-foreground: oklch(0.985 0.007 292);
-  --mimi-popover: oklch(0.26 0.014 292);
+  --mimi-popover: oklch(0.229 0.014 292);
   --mimi-popover-foreground: oklch(0.985 0.007 292);
   /* #A88FFF con texto #171717 (6,86:1); #793EEA sobre #171717 daría 3,15:1: no sirve para texto. */
   --mimi-primary: var(--mimi-brand-400);
   --mimi-primary-foreground: oklch(0.205 0 0);
   --mimi-brand-text: var(--mimi-brand-400);
-  --mimi-secondary: oklch(0.3 0.014 292);
+  --mimi-secondary: oklch(0.27 0.015 292);
   --mimi-secondary-foreground: oklch(0.985 0.007 292);
-  --mimi-muted: oklch(0.27 0.014 292);
+  --mimi-muted: oklch(0.24 0.015 292);
   --mimi-muted-foreground: oklch(0.74 0.014 292);
-  --mimi-accent: oklch(0.3 0.014 292);
+  --mimi-accent: oklch(0.27 0.015 292);
   --mimi-accent-foreground: oklch(0.985 0.007 292);
   --mimi-destructive: oklch(0.704 0.191 22.216);
   --mimi-destructive-foreground: oklch(0.2 0.04 25);
@@ -1030,7 +1031,7 @@
   --mimi-soft-mix: 18%;
 
   --mimi-overlay: oklch(0 0 0 / 0.6);
-  --mimi-glass: oklch(0.205 0 0 / 0.7);
+  --mimi-glass: oklch(0.163 0 0 / 0.7);
   --mimi-glass-border: oklch(1 0 0 / 0.09);
 
   --mimi-shadow-card:
@@ -1159,7 +1160,7 @@
 
   /* Entradas avanzadas: se repiten las que mezclan otros tokens, por si .dark no está en <html>. */
   --mimi-range: color-mix(in oklab, var(--mimi-primary) 14%, var(--mimi-background));
-  --mimi-track: color-mix(in oklab, var(--mimi-foreground) 16%, var(--mimi-background));
+  --mimi-track: color-mix(in oklab, var(--mimi-foreground) 18%, var(--mimi-background));
   --mimi-track-fill: var(--mimi-primary);
   --mimi-thumb: oklch(0.985 0 0);
   --mimi-chip: var(--mimi-secondary);
