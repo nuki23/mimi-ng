@@ -1,5 +1,6 @@
 import { type InjectionToken, type Provider, inject } from '@angular/core';
 import { SITE_LOCALE } from '../../../../i18n/locale';
+import type { CodeText } from './theme-code';
 
 const es = {
   title: 'Editor de temas',
@@ -124,6 +125,47 @@ const es = {
   } as Readonly<Record<string, (size: string) => string>>,
   mdOnly:
     'El relleno y el espacio de las tarjetas y el alto de las filas se cambian con el tamaño en md.',
+  copy: 'Copiar',
+  paste: 'Pegar tema',
+  reset: 'Restablecer',
+  resetCount: (count: number) => `Restablecer · ${count}`,
+  undo: 'Deshacer',
+  replaced: 'Reemplazaste el tema que tenías.',
+  wasReset: (theme: string) => `Tema restablecido: ${theme}, sin cambios.`,
+  wasUndone: 'Recuperaste el tema anterior.',
+  takeTitle: 'Llévate tu tema',
+  takeText: (theme: string) => `Parte de ${theme} y lleva solo lo que cambiaste.`,
+  first: (theme: string) => `Antes, agrega ${theme} a tu proyecto:`,
+  commandLabel: 'Comando',
+  fonts: (packages: string) =>
+    `Instala también sus letras (${packages}). Sin ellas se ve la letra del sistema.`,
+  format: 'Formato',
+  preset: 'Preset tipado',
+  cssWhere: 'Va en tu CSS global, después de theme-base.css.',
+  presetWhere: 'Va en un archivo tuyo, y se pone en app.config.ts con provideMimiTheme().',
+  nothingToCopy: (theme: string) =>
+    theme === 'Mimi'
+      ? 'Todavía no cambiaste nada: es Mimi tal como viene.'
+      : `Todavía no cambiaste nada: es ${theme} tal como viene. Se pone en app.config.ts con provideMimiTheme(MIMI_THEME_${theme.toUpperCase()}).`,
+  code: {
+    startsFrom: (theme) => `Tema de Mimi hecho en el editor: parte de ${theme}.`,
+    first: (command) => `Antes: ${command}`,
+    fonts: (packages) => `Sus letras: ${packages}`,
+    cssPreset: (constant) => `Con provideMimiTheme(${constant}) en app.config.ts.`,
+    cssUse: 'Va en tu CSS global, después de theme-base.css.',
+    presetUse: 'En app.config.ts: provideMimiTheme(MI_TEMA)',
+    constant: 'MI_TEMA',
+  } as CodeText,
+  pasteText:
+    'El CSS o el preset que copiaste de aquí, o variables de Mimi sueltas. Se lee como texto: nada se ejecuta.',
+  pasteLabel: 'Tu tema',
+  apply: 'Aplicar',
+  close: 'Cerrar',
+  nothingRead: 'No se encontró ningún valor de un tema de Mimi. Tu tema sigue igual.',
+  wasPasted: (theme: string, count: number) =>
+    `Tema aplicado: parte de ${theme}, con ${count === 1 ? '1 valor' : `${count} valores`}.`,
+  notUnderstood: (count: number) =>
+    count === 1 ? 'Una línea no se entendió:' : `${count} líneas no se entendieron:`,
   zoom: {
     group: 'Zoom',
     out: 'Alejar',
@@ -270,6 +312,47 @@ const en: typeof es = {
     rowHeight: () => 'Table row height',
   },
   mdOnly: 'Card padding, card space and row height are changed with the size set to md.',
+  copy: 'Copy',
+  paste: 'Paste theme',
+  reset: 'Reset',
+  resetCount: (count: number) => `Reset · ${count}`,
+  undo: 'Undo',
+  replaced: 'You replaced the theme you had.',
+  wasReset: (theme: string) => `Theme reset: ${theme}, with no changes.`,
+  wasUndone: 'You got the previous theme back.',
+  takeTitle: 'Take your theme',
+  takeText: (theme: string) => `It starts from ${theme} and has only what you changed.`,
+  first: (theme: string) => `First, add ${theme} to your project:`,
+  commandLabel: 'Command',
+  fonts: (packages: string) =>
+    `Install its fonts too (${packages}). Without them you get the system font.`,
+  format: 'Format',
+  preset: 'Typed preset',
+  cssWhere: 'It goes in your global CSS, after theme-base.css.',
+  presetWhere: 'It goes in a file of yours, and in app.config.ts with provideMimiTheme().',
+  nothingToCopy: (theme: string) =>
+    theme === 'Mimi'
+      ? 'You have not changed anything yet: this is Mimi as it comes.'
+      : `You have not changed anything yet: this is ${theme} as it comes. Set it in app.config.ts with provideMimiTheme(MIMI_THEME_${theme.toUpperCase()}).`,
+  code: {
+    startsFrom: (theme) => `Mimi theme made in the editor: starts from ${theme}.`,
+    first: (command) => `First: ${command}`,
+    fonts: (packages) => `Its fonts: ${packages}`,
+    cssPreset: (constant) => `With provideMimiTheme(${constant}) in app.config.ts.`,
+    cssUse: 'It goes in your global CSS, after theme-base.css.',
+    presetUse: 'In app.config.ts: provideMimiTheme(MY_THEME)',
+    constant: 'MY_THEME',
+  },
+  pasteText:
+    'The CSS or the preset you copied from here, or loose Mimi variables. It is read as text: nothing runs.',
+  pasteLabel: 'Your theme',
+  apply: 'Apply',
+  close: 'Close',
+  nothingRead: 'No value of a Mimi theme was found. Your theme is unchanged.',
+  wasPasted: (theme: string, count: number) =>
+    `Theme applied: starts from ${theme}, with ${count === 1 ? '1 value' : `${count} values`}.`,
+  notUnderstood: (count: number) =>
+    count === 1 ? 'One line was not understood:' : `${count} lines were not understood:`,
   zoom: {
     group: 'Zoom',
     out: 'Zoom out',

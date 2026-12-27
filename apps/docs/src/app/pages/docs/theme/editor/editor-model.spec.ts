@@ -8,7 +8,6 @@ import {
   COLOR_CONTROLS,
   CORNER_LEVELS,
   EASY_COLORS,
-  EDITOR_FONTS,
   EDITOR_VARS,
   EFFECT_LEVELS,
   EFFECTS,
@@ -29,7 +28,7 @@ import {
   newTheme,
   presetChanges,
 } from './editor-model';
-import { libSource, loadThemes } from './editor.testing';
+import { everything, libSource, loadThemes } from './editor.testing';
 import { isKnownVar, safeValue } from './safe-value';
 
 const IDS: readonly SitePreset[] = ['mimi', 'mono', 'simple', 'nube', 'tinta', 'pop'];
@@ -41,40 +40,13 @@ const get = (id: SitePreset) => themes.get(id)!;
 const whole = (theme: EditorTheme, base: LoadedTheme) =>
   composePreset(base.preset, presetChanges(theme.edits, base));
 
-/** Un tema con todo tocado, para las pruebas de ida y vuelta. */
-function everything(id: SitePreset): EditorTheme {
-  const base = get(id);
-  const mimi = get('mimi');
-  let theme = newTheme(id);
-  theme = edit.primary(theme, base, { light: '#0e7490', dark: forDark('#0e7490') });
-  theme = edit.corners(theme, base, 'round');
-  theme = edit.corner(theme, base, 'button', '3px');
-  theme = edit.space(theme, base, 'wide');
-  theme = edit.text(theme, base, 'large');
-  theme = edit.borders(theme, base, '2px');
-  theme = edit.shadows(
-    theme,
-    base,
-    get(id === 'pop' ? 'nube' : 'pop'),
-    id === 'pop' ? 'color' : 'hard',
-  );
-  theme = edit.effects(theme, base, mimi, 'few');
-  theme = edit.effect(theme, base, mimi, 'glow', true);
-  theme = edit.textFont(theme, base, EDITOR_FONTS[1].stack);
-  theme = edit.titleFont(theme, base, EDITOR_FONTS[3].stack);
-  theme = edit.color(theme, base, '--mimi-card', 'light', '#fff7ed');
-  theme = edit.color(theme, base, '--mimi-border', 'dark', '#445566');
-  theme = edit.color(theme, base, '--mimi-destructive', 'light', '#aa0000');
-  return theme;
-}
-
 describe('Editor de temas: el modelo', () => {
   it.each(IDS)(
     '%s: cada valor que se cambia es el que queda, y copiar y pegar da el mismo',
     (id) => {
       const base = get(id);
       const baseCss = readLib('theme/theme-base.css');
-      const theme = everything(id);
+      const theme = everything(id, themes);
       const preset = whole(theme, base);
 
       // El preset, entero, sobre la base.

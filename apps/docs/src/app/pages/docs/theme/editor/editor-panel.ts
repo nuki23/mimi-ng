@@ -17,6 +17,7 @@ import { EditorContrast } from './editor-contrast';
 import { EditorEasy } from './editor-easy';
 import { newTheme } from './editor-model';
 import { type EditorLevel, EditorState } from './editor-state';
+import { EditorTake } from './editor-take';
 import { injectEditorText, localText } from './editor-text';
 
 /** Los ajustes del tema: es del sitio, con el tema, el modo y el tamaño del sitio. */
@@ -27,6 +28,7 @@ import { injectEditorText, localText } from './editor-text';
     EditorAdvanced,
     EditorContrast,
     EditorEasy,
+    EditorTake,
     MimiScrollArea,
     MimiSelectImports,
     MimiToggleGroupImports,
@@ -133,6 +135,7 @@ import { injectEditorText, localText } from './editor-text';
       }
       <app-editor-contrast class="border-t pt-4" />
     </div>
+    <app-editor-take class="border-t p-3" />
   `,
   providers: [localText(MIMI_SELECT_TEXT, MIMI_SELECT_TEXT_EN, MIMI_SELECT_TEXT_ES)],
   host: { class: 'flex flex-col' },

@@ -72,3 +72,20 @@ Rama `auto/editor-temas-2026-12-26`, desde `main` en `949e8d49` (la 0.12.0). Mod
 | AA y teclado                                               | Hecho  | axe con todos los grupos abiertos, en claro y oscuro                                                                  |
 
 **Relleno y espacio de las tarjetas, y alto de las filas:** solo se cambian con el tamaño en `md`. En `sm` y `lg`, ui-core trae la suya fija; el panel lo dice.
+
+## T5. Llevárselo
+
+**Plan breve:** el pie del panel, con «Pegar tema», «Restablecer · N» y «Copiar». Copiar abre un diálogo con el comando del tema de partida, sus letras y el código en CSS o como preset tipado. Pegar lee los dos formatos con un lector propio de texto (`object-text.ts`) y pasa cada valor por la misma lista de lo permitido.
+
+| Criterio                                     | Estado | Evidencia                                                                                                                                                    |
+| -------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CSS y preset tipado, solo con lo que cambia  | Hecho  | `theme-code.spec.ts`: el preset lleva `...MIMI_THEME_NUBE` y, encima, lo cambiado                                                                            |
+| Dice qué tema agregar antes                  | Hecho  | `ng g mimi-theme <nombre>` con Nube, Tinta y Pop; con Mimi, Mono y Simple no hace falta. También dice qué letras instalar                                    |
+| Pegar no ejecuta nada y dice qué no entendió | Hecho  | `theme-code.spec.ts`: once textos maliciosos (código, `__proto__`, `url()`, cierre de `<style>`, 5000 llaves); `theme-editor.spec.ts`: lo mismo en la página |
+| Restablecer se puede deshacer                | Hecho  | `theme-editor.spec.ts`; también después de pegar, de «Sorpréndeme» y de cambiar el punto de partida                                                          |
+| Copiar y pegar da el mismo tema, en los seis | Hecho  | `theme-code.spec.ts`: seis temas con todo tocado × dos formatos × dos idiomas                                                                                |
+| En un proyecto real compila y se ve igual    | Hecho  | Proyecto nuevo con la 0.12.0 de npm: seis temas × dos formatos = 12 compilaciones sin errores                                                                |
+
+**El proyecto real, medido:** en las 24 combinaciones (tema, formato, modo), las 513 a 546 variables de Mimi valen lo mismo que en el lienzo, y botones, campo, tarjeta e insignia miden y se pintan igual. Se comparó con las letras sin instalar: se comprobó la letra que se pide, no su dibujo.
+
+**Las variables sueltas** que se pegan se suman a lo que hay. Un tema copiado de aquí empieza de su propio punto de partida.

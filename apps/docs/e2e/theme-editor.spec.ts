@@ -346,6 +346,104 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
+/** El CSS que pinta los cambios en el lienzo, con las variables de cada bloque en orden. */
+const canvasCss = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('style[data-mimi-scoped]')]
+      .map((style) => style.textContent)
+      .filter((css) => css.includes(':not([data-theme-probe])'))
+      .flatMap((css) => css.split('}'))
+      .map((block) => block.trim().split('\n'))
+      .map(([selector, ...lines]) => [selector, ...lines.sort()].join('\n'))
+      .join('\n'),
+  );
+
+test('copiar y pegar da el mismo tema, en los dos formatos; Restablecer se deshace', async ({
+  page,
+}) => {
+  await openEditor(page);
+  await startFrom(page, 'Nube');
+  await easy(page).getByRole('radio', { name: 'Petróleo' }).check();
+  await choose(page, 'Espacio', 'Compacto');
+  await choose(page, 'Sombras', 'Duras');
+  await expect(page.locator('app-editor-contrast')).toContainText('Todo se lee bien');
+  const css = await canvasCss(page);
+  expect(css).toContain('--mimi-primary: #0e7490');
+
+  const button = (name: string | RegExp) => page.getByRole('button', { name, exact: true });
+  const copied: string[] = [];
+  const take = page.locator('app-editor-take');
+  await take.getByRole('button', { name: 'Copiar' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Llévate tu tema' });
+  await expect(dialog).toContainText('ng g mimi-theme nube');
+  await expect(dialog).toContainText('@fontsource/poppins');
+  for (const format of ['CSS', 'Preset tipado']) {
+    await choose(page, 'Formato', format);
+    const code = dialog.locator('app-code-block[data-format] pre');
+    await expect(code).toHaveAttribute('aria-label', format);
+    copied.push(await code.innerText());
+  }
+  expect(copied[0]).toContain(':root:root');
+  expect(copied[1]).toContain('...MIMI_THEME_NUBE');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+
+  await take.getByRole('button', { name: /^Restablecer/ }).click();
+  await expect(take).toContainText('Reemplazaste el tema que tenías.');
+  await expect.poll(() => canvasCss(page)).not.toContain('--mimi-primary');
+  await button('Deshacer').click();
+  await expect(take.getByRole('button', { name: /^Restablecer/ })).toBeFocused();
+  await expect.poll(() => canvasCss(page)).toBe(css);
+
+  for (const text of copied) {
+    await startFrom(page, 'Pop');
+    await button('Pegar tema').click();
+    await page.getByRole('textbox', { name: 'Tu tema' }).fill(text);
+    await button('Aplicar').click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('#editor-base')).toContainText('Nube');
+    await expect.poll(() => canvasCss(page)).toBe(css);
+  }
+});
+
+test('Pegar tema dice lo que no entendió, no lo ejecuta y aplica lo demás', async ({ page }) => {
+  await openEditor(page);
+  await page.getByRole('button', { name: 'Pegar tema' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Pegar tema' });
+  const text = dialog.getByRole('textbox', { name: 'Tu tema' });
+  await text.fill('hola');
+  await dialog.getByRole('button', { name: 'Aplicar' }).click();
+  await expect(dialog.getByRole('status')).toContainText('Tu tema sigue igual.');
+  await text.fill(
+    '--mimi-primary: #0e7490; --inventada: 3px; --mimi-card: url(x)}</style><img src=x onerror="window.pwned=1">',
+  );
+  await dialog.getByRole('button', { name: 'Aplicar' }).click();
+  await expect(dialog.getByRole('status')).toContainText('--inventada: 3px');
+  await expect(dialog.getByRole('status')).toContainText('--mimi-card: url(x)');
+  await dialog.getByRole('button', { name: 'Cerrar' }).first().click();
+  await expect
+    .poll(() => token(page, '[data-slot="canvas"]', '--mimi-primary'))
+    .toBe('rgb(14, 116, 144)');
+  expect(await page.evaluate(() => 'pwned' in window)).toBe(false);
+});
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`axe sin violaciones: Copiar y Pegar tema, ${scheme}`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'axe corre en chromium y android');
+    await openEditor(page, scheme);
+    await startFrom(page, 'Tinta');
+    await choose(page, 'Bordes', '2 px');
+    for (const name of ['Copiar', 'Pegar tema']) {
+      await page.locator('app-editor-take').getByRole('button', { name }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      const violations = await runAxe(page);
+      expect(violations, describeViolations(violations)).toEqual([]);
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+    }
+  });
+}
+
 test('«Sorpréndeme» siempre da un tema que se lee, en los dos modos', async ({
   page,
   browserName,
