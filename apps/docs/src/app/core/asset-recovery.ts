@@ -14,7 +14,8 @@ import { ErrorHandler, Injectable } from '@angular/core';
  *    que no carga (`NavigationError`, en `app.ts`, con la página pedida, porque la barra de
  *    direcciones todavía tiene la anterior) y el bloque `@defer` sin `@error` (NG0750).
  * 2. **Pide otra vez** con `cache: 'reload'` los JS y CSS del sitio que la página intentó cargar
- *    (cambia lo que el navegador guardó) y **recarga una vez**.
+ *    (cambia lo que el navegador guardó) y **recarga una vez**. Antes espera a que la página termine
+ *    de leerse, para no dejar fuera un archivo que todavía no apareció.
  * 3. **Sin bucles:** antes de recargar deja una marca en `sessionStorage` (una por iframe). Con la
  *    marca puesta no recarga: muestra un aviso con un botón. Sin `sessionStorage`, solo avisa.
  *

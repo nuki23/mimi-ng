@@ -43,22 +43,36 @@
           return mark() === value;
         };
 
+        // Espera a que la página termine de leerse: la hoja puede fallar antes de que aparezca el
+        // script `main`, que también puede estar mal.
+        const parsed = () =>
+          new Promise((resolve) =>
+            document.readyState === 'loading'
+              ? document.addEventListener('readystatechange', resolve, { once: true })
+              : resolve(),
+          );
         // Pide otra vez, sin caché, lo que la página intentó cargar. `false`: no contestó nadie.
         const refetch = (failed) => {
-          const urls = [failed]
-            .concat(performance.getEntriesByType('resource').map((entry) => entry.name))
-            .concat([...document.querySelectorAll('script[src], link')].map((e) => e.src || e.href))
-            .map((url) => url && own(url));
-          const requests = [...new Set(urls)].filter(Boolean).map((url) =>
-            fetch(url, { cache: 'reload' })
-              .then((response) => response.arrayBuffer())
-              .then(
-                () => true,
-                () => false,
-              ),
-          );
+          const requests = () => {
+            const urls = [failed]
+              .concat(performance.getEntriesByType('resource').map((entry) => entry.name))
+              .concat(
+                [...document.querySelectorAll('script[src], link')].map((e) => e.src || e.href),
+              )
+              .map((url) => url && own(url));
+            return [...new Set(urls)].filter(Boolean).map((url) =>
+              fetch(url, { cache: 'reload' })
+                .then((response) => response.arrayBuffer())
+                .then(
+                  () => true,
+                  () => false,
+                ),
+            );
+          };
           return Promise.race([
-            Promise.all(requests).then((results) => results.includes(true)),
+            parsed()
+              .then(() => Promise.all(requests()))
+              .then((results) => results.includes(true)),
             new Promise((resolve) => setTimeout(resolve, 15000, true)),
           ]);
         };
