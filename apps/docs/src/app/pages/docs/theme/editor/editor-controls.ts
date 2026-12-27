@@ -40,6 +40,13 @@ const CORNERS: Readonly<Record<CornerLevel, Readonly<Record<CornerPart, number>>
   // Los campos, 28 px y no 999: con más, el panel de Select sería un círculo.
   pill: { button: 999, field: 28, card: 28, badge: 999 },
 };
+/** Los topes al escribir la medida: con más, el panel de un Select o una tarjeta baja serían óvalos. */
+const CORNER_MAX: Readonly<Record<CornerPart, number>> = {
+  button: 999,
+  field: 28,
+  card: 48,
+  badge: 999,
+};
 /** El radio general (menús, opciones, Tabs, casillas) y su tope, por nivel. */
 const CORNER_ROOT: Readonly<Record<CornerLevel, readonly [radius: number, max: number]>> = {
   straight: [0, 1],
@@ -134,6 +141,10 @@ const FALLBACK_PX: Readonly<Record<string, number>> = {
   '--mimi-table-row-height': 42,
 };
 
+/** Una medida escrita (`12px`, `0.75rem`) en px. */
+export const toPx = (value: string): number =>
+  parseFloat(value) * (value.trim().endsWith('rem') ? 16 : 1);
+
 /** Una medida del tema en px. */
 export function themePx(vars: ThemeVars, name: string): number {
   const raw = rawValue(vars, 'light', name) ?? '';
@@ -142,6 +153,31 @@ export function themePx(vars: ThemeVars, name: string): number {
   const n = parseFloat(text);
   if (!Number.isFinite(n)) return FALLBACK_PX[name] ?? 0;
   return text.endsWith('rem') ? n * 16 : n;
+}
+
+/** Lo que mide una variable en px con los cambios puestos. */
+export function valuePx(theme: EditorTheme, { vars }: LoadedTheme, name: string): number {
+  const { [name]: own } = theme.edits.light;
+  return own === undefined || own === 'initial' ? themePx(vars, name) : toPx(own);
+}
+
+/**
+ * Las esquinas de una parte en px. Si no tienen su variable salen del radio general, con las cuentas
+ * de `theme-base.css` (`mimi-shape`, `--mimi-radius-card`).
+ */
+export function cornerPx(theme: EditorTheme, base: LoadedTheme, part: CornerPart): number {
+  const name = Object.keys(cornerValues(part, '0px'))[0];
+  const raw = effectiveValue(theme, base.vars, 'light', name) ?? 'initial';
+  if (/^[\d.]+(px|rem)?$/.test(raw)) return toPx(raw);
+  if (part === 'badge') return CORNER_MAX.badge;
+  const radius = valuePx(theme, base, '--mimi-radius');
+  if (part === 'card') {
+    return base.id === 'simple' ? Math.min(radius + 4, 24) : Math.min(radius * 1.625, 32);
+  }
+  const max = parseFloat(effectiveValue(theme, base.vars, 'light', '--mimi-button-radius-max')!);
+  if (!Number.isFinite(max)) return radius;
+  const half = valuePx(theme, base, '--mimi-control-height') / 2;
+  return Math.max(Math.min(half, radius * max), radius - 8);
 }
 
 export const rem = (px: number): string => `${round(px / 16)}rem`;
@@ -558,6 +594,19 @@ export const edit = {
       both(value === null ? {} : cornerValues(part, value)),
     ),
 
+  /** Una medida para las cuatro partes a la vez (Fácil). `null`: las del tema. */
+  allCorners: (theme: EditorTheme, base: LoadedTheme, value: string | null): EditorTheme => {
+    if (value === null) return edit.corners(theme, base, null);
+    const px = toPx(value);
+    // Los paneles de los campos y las tarjetas no pasan de su tope: con más, serían un círculo.
+    const capped = (max: number) => (px > max ? `${max}px` : value);
+    const root = both({ '--mimi-radius': capped(16) });
+    return CORNER_PARTS.reduce(
+      (next, part) => edit.corner(next, base, part, capped(CORNER_MAX[part])),
+      put(theme, base, CORNER_VARS, root),
+    );
+  },
+
   space: (theme: EditorTheme, base: LoadedTheme, level: SpaceLevel): EditorTheme =>
     put(
       theme,
@@ -707,6 +756,11 @@ export const current = {
     isAt(theme, edit.corners(theme, base, null))
       ? THEME_CORNER[base.id]
       : (CORNER_LEVELS.find((level) => isAt(theme, edit.corners(theme, base, level))) ?? null),
+  /** La medida escrita para las cuatro partes a la vez, si es lo que hay puesto. */
+  allCorners: (theme: EditorTheme, base: LoadedTheme): string | null => {
+    const { '--mimi-button-radius': value } = theme.edits.light;
+    return value && isAt(theme, edit.allCorners(theme, base, value)) ? value : null;
+  },
   corner: (theme: EditorTheme, base: LoadedTheme, part: CornerPart): CornerLevel | null =>
     isAt(theme, edit.corner(theme, base, part, null))
       ? null
@@ -747,8 +801,11 @@ export interface MeasureControl {
   readonly id: string;
   /** Las variables, según el tamaño del lienzo. */
   readonly names: (size: MimiSize) => readonly string[];
+  /** Las esquinas de una parte: además de su variable cambian las de lo que lleva dentro. */
+  readonly part?: CornerPart;
   /** Solo en `md`: en los demás tamaños el tema trae la suya fija. */
   readonly mdOnly?: boolean;
+  /** En px. */
   readonly max: number;
 }
 const bySize = (name: string) => (size: MimiSize) => [size === 'md' ? name : `${name}-${size}`];
@@ -756,7 +813,8 @@ export const MEASURES: readonly MeasureControl[] = [
   ...CORNER_PARTS.map((part) => ({
     id: `radius-${part}`,
     names: () => Object.keys(cornerValues(part, '0px')),
-    max: 999,
+    part,
+    max: CORNER_MAX[part],
   })),
   { id: 'border', names: () => BORDER_VARS, max: 8 },
   { id: 'height', names: bySize('--mimi-control-height'), max: 120 },

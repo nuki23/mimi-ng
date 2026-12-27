@@ -40,3 +40,19 @@ Rama `auto/editor-temas-2026-12-26`, desde `main` en `949e8d49` (la 0.12.0). Mod
 
 - **`Button variant="link"` no se ve en Tinta** (papel sobre papel, en claro y en oscuro), publicado en la 0.12.0. Usa `--mimi-primary-text`, que Tinta no define, y cae en `--mimi-selected-fg`, que en Tinta es el color de encima de lo elegido. axe no lo marca: con el texto igual al fondo lo deja en «sin decidir». Arreglo probable: definir `--mimi-primary-text` en `theme/tinta.ts`.
 - **El botón de borrar la búsqueda de Data Table** mide 22 px con el mouse; el mínimo de WCAG 2.2 es 24 (si no tiene aire alrededor).
+
+## T3. Nivel Fácil
+
+**Plan breve:** cada ajuste es una función que devuelve el tema nuevo (`editor-controls.ts`); el panel solo la llama. El contraste se mide con los colores que pinta el navegador, en los dos modos, y «Sorpréndeme» usa la misma medida.
+
+| Criterio                                                    | Estado | Evidencia                                                                                                                                        |
+| ----------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Los ajustes del encargo                                     | Hecho  | `theme-editor.spec.ts`, «Fácil»: color, esquinas, espacio, tamaño de letra, bordes, sombras, letra y las medidas escritas, cada una en el lienzo |
+| Efectos: Todos, Pocos, Ninguno                              | Hecho  | `theme-editor.spec.ts`: «Pocos» deja solo el hundido; «Ninguno» apaga también la luz de reposo                                                   |
+| Lo elegido queda marcado, y volver al del tema no deja nada | Hecho  | `editor-model.spec.ts`, en los seis temas                                                                                                        |
+| «Sorpréndeme» siempre cumple AA                             | Hecho  | `surprise.spec.ts` (39 temas al azar por cada uno de los seis) y `theme-editor.spec.ts`: axe en doce, en claro y oscuro                          |
+| Con el teclado                                              | Hecho  | Radios nativos, Toggle Group y Slider; la prueba de «Fácil» mueve las esquinas con Inicio y Fin                                                  |
+
+**«Sorpréndeme»** prueba hasta doce temas y se queda con el primero que cumple; si ninguno cumple, vuelve al tema de partida. Cada ajuste se ve en unos 0,1 s, y «Sorpréndeme», en 0,2 s (compilación de desarrollo).
+
+**Los campos de «O escribe el valor que quieras»** llevan solo lo escrito a mano: lo que sale de una opción (por ejemplo, Espacio: Compacto) se ve en gris.

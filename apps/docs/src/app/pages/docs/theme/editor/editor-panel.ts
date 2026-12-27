@@ -12,6 +12,8 @@ import type { MimiSize } from '@/components/ui/utils/size';
 import { SITE_PRESETS, type SitePreset } from '../../../../core/site-preset.service';
 import { injectThemeText } from '../theme-text';
 import type { ThemeMode } from './css-text';
+import { EditorContrast } from './editor-contrast';
+import { EditorEasy } from './editor-easy';
 import { newTheme } from './editor-model';
 import { EditorState } from './editor-state';
 import { injectEditorText, localText } from './editor-text';
@@ -19,7 +21,14 @@ import { injectEditorText, localText } from './editor-text';
 /** Los ajustes del tema: es del sitio, con el tema, el modo y el tamaño del sitio. */
 @Component({
   selector: 'app-editor-panel',
-  imports: [RouterLink, MimiScrollArea, MimiSelectImports, MimiToggleGroupImports],
+  imports: [
+    RouterLink,
+    EditorContrast,
+    EditorEasy,
+    MimiScrollArea,
+    MimiSelectImports,
+    MimiToggleGroupImports,
+  ],
   template: `
     <div class="flex items-center justify-between gap-3 border-b px-4 py-3">
       <h1 class="text-[0.9375rem] font-semibold">{{ t.title }}</h1>
@@ -92,6 +101,8 @@ import { injectEditorText, localText } from './editor-text';
           }
         </mimi-toggle-group>
       </div>
+      <app-editor-easy class="border-t pt-4" />
+      <app-editor-contrast class="border-t pt-4" />
     </div>
   `,
   providers: [localText(MIMI_SELECT_TEXT, MIMI_SELECT_TEXT_EN, MIMI_SELECT_TEXT_ES)],

@@ -1,10 +1,20 @@
-import { DOCUMENT, DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
+import {
+  DOCUMENT,
+  DestroyRef,
+  Injectable,
+  afterRenderEffect,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 import { mimiThemeToCss } from '@/components/ui/theme/provider';
 import type { MimiSize, MimiSizeContext } from '@/components/ui/utils/size';
 import { SITE_PRESETS, type SitePreset } from '../../../../core/site-preset.service';
 import { requestThemeFonts } from '../../../../core/theme-fonts';
 import { ThemeService } from '../../../../core/theme.service';
 import { baseThemeCss, injectScopedStyle, injectThemeBase, scopeThemeCss } from '../theme-scope';
+import { type ContrastCheck, PROBE_ATTRIBUTE, contrastMeter } from './contrast';
 import { type ThemeMode, themeVars } from './css-text';
 import { toHex, toRgb } from './editor-color';
 import { EDITOR_FONTS, changeCount, fontName } from './editor-controls';
@@ -17,6 +27,7 @@ import {
   newTheme,
   presetChanges,
 } from './editor-model';
+import { surprise } from './surprise';
 
 /** Las partes pintadas con el tema del editor: el lienzo y los paneles que se abren desde él. */
 export const CANVAS_ATTRIBUTE = 'data-theme-canvas';
@@ -51,6 +62,10 @@ export class EditorState implements MimiSizeContext {
     return base && preset ? changesCss(base.preset, preset) : '';
   });
 
+  private readonly meter = contrastMeter(this.document, CANVAS_ATTRIBUTE);
+  /** El contraste de los dos modos, como lo pinta el navegador; `null` si no se puede medir. */
+  readonly contrast = signal<readonly ContrastCheck[] | null>(null);
+
   constructor() {
     injectThemeBase(CANVAS, 'own');
     const baseStyle = injectScopedStyle();
@@ -60,8 +75,17 @@ export class EditorState implements MimiSizeContext {
       if (base) baseStyle.textContent = scopeThemeCss(mimiThemeToCss(base.preset), CANVAS, 'own');
     });
     effect(() => {
-      changesStyle.textContent = scopeThemeCss(this.css(), CANVAS, 'own');
+      // Las partes donde se mide el contraste llevan sus propios cambios.
+      const scope = `${CANVAS}:not([${PROBE_ATTRIBUTE}])`;
+      changesStyle.textContent = scopeThemeCss(this.css(), scope, 'own');
     });
+    // Después de pintar: el tema de partida ya está en su hoja.
+    afterRenderEffect({
+      read: () => {
+        if (this.base()) this.contrast.set(this.meter.measure(this.css()));
+      },
+    });
+    this.destroyRef.onDestroy(() => this.meter.destroy());
     effect(() => this.requestFonts());
     effect(() => {
       this.mode();
@@ -95,6 +119,19 @@ export class EditorState implements MimiSizeContext {
     if (!previous) return;
     this.previous.set(null);
     this.theme.set(previous);
+  }
+
+  /** «Sorpréndeme»: otro tema al azar sobre el mismo punto de partida. */
+  surprise(): void {
+    const [base, themes] = [this.base(), this.themes()];
+    if (!base || !themes) return;
+    this.replace(
+      surprise(base, themes, (theme) =>
+        this.meter.measure(
+          changesCss(base.preset, composePreset(base.preset, presetChanges(theme.edits, base))),
+        ),
+      ),
+    );
   }
 
   value(name: string, mode: ThemeMode = this.mode()): string | undefined {

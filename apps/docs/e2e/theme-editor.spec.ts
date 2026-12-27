@@ -8,6 +8,9 @@ import { expect, isPhone, openDoc, test } from './fixtures';
  */
 const EDITOR = '/docs/theme/editor';
 
+// La página pinta más de cien componentes, y cada ajuste los cambia todos.
+test.describe.configure({ timeout: 90_000 });
+
 async function openEditor(page: Page, scheme: 'light' | 'dark' = 'light', theme = 'mimi') {
   await page.addInitScript(
     ([id, mode]) => {
@@ -155,6 +158,110 @@ test('la página no se corre hacia los lados', async ({ page }) => {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
   expect(await extra()).toBe(0);
+});
+
+const easy = (page: Page) => page.locator('app-editor-easy');
+
+test('Fácil: cada ajuste cambia el lienzo, y vaciar una medida vuelve a la del tema', async ({
+  page,
+}) => {
+  await openEditor(page);
+  const button = page.locator('app-components-1 button[mimiBtn]').first();
+  const field = page.locator('app-components-2 input[mimiInput]').first();
+
+  // El radio está encima de su muestra, sin verse.
+  await easy(page).getByRole('radio', { name: 'Azul' }).check();
+  await expect
+    .poll(() => token(page, '[data-slot="canvas"]', '--mimi-primary'))
+    .toBe('rgb(25, 91, 255)');
+  await choose(page, 'Modo', 'Oscuro');
+  await expect
+    .poll(() => token(page, '[data-slot="canvas"]', '--mimi-primary'))
+    .toBe('rgb(112, 153, 255)');
+
+  const corners = easy(page).getByRole('slider', { name: 'Esquinas' });
+  await expect(corners).toHaveAttribute('aria-valuetext', 'Píldora');
+  await corners.focus();
+  await page.keyboard.press('Home');
+  await expect(corners).toHaveAttribute('aria-valuetext', 'Recto');
+  await expect(button).toHaveCSS('border-top-left-radius', '0px');
+  await expect(field).toHaveCSS('border-top-left-radius', '0px');
+  await page.keyboard.press('End');
+  await expect(button).not.toHaveCSS('border-top-left-radius', '0px');
+
+  const height = async () => (await field.boundingBox())!.height;
+  const normal = await height();
+  await choose(page, 'Espacio', 'Amplio');
+  await expect.poll(height).toBeGreaterThan(normal);
+  await choose(page, 'Espacio', 'Normal');
+  await expect.poll(height).toBe(normal);
+
+  await choose(page, 'Tamaño de letra', 'Grande');
+  await expect(button).toHaveCSS('font-size', /^15\.5/);
+  await choose(page, 'Bordes', '2 px');
+  await expect(field).toHaveCSS('border-top-width', '2px');
+  await choose(page, 'Sombras', 'Duras');
+  await expect(button).toHaveCSS('box-shadow', /3px 3px 0px/);
+  await easy(page).getByRole('radio', { name: 'JetBrains Mono' }).check();
+  await expect(canvas(page)).toHaveCSS('font-family', /^"JetBrains Mono"/);
+
+  const typed = easy(page).getByRole('textbox', { name: 'Alto' });
+  await expect(typed).toHaveValue('');
+  await expect(typed).toHaveAttribute('placeholder', '44');
+  await typed.fill('60');
+  await expect.poll(height).toBe(60);
+  await easy(page)
+    .getByRole('button', { name: /^px: Alto/ })
+    .click();
+  await expect(typed).toHaveValue('3,75');
+  await expect.poll(height).toBe(60);
+  await typed.fill('');
+  await expect.poll(height).toBe(normal);
+});
+
+test('Efectos: «Pocos» deja solo el hundido, y «Ninguno» no deja nada', async ({ page }) => {
+  // Con el movimiento reducido, el tema apaga el hundido.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await openEditor(page);
+  const read = (name: string) =>
+    canvas(page).evaluate((el, n) => getComputedStyle(el).getPropertyValue(n).trim(), name);
+  await choose(page, 'Efectos', 'Pocos');
+  await expect.poll(() => read('--mimi-glow-strength')).toBe('0');
+  expect(await read('--mimi-glow-rest')).toBe('0');
+  expect(await read('--mimi-motion-scale')).toBe('0');
+  expect(parseFloat(await read('--mimi-press-scale'))).toBeLessThan(1);
+  await choose(page, 'Efectos', 'Ninguno');
+  await expect.poll(() => read('--mimi-press-scale')).toBe('1');
+  await choose(page, 'Efectos', 'Todos');
+  await expect.poll(() => read('--mimi-glow-rest')).toBe('1');
+});
+
+test('«Sorpréndeme» siempre da un tema que se lee, en los dos modos', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'axe corre en chromium y android');
+  test.setTimeout(240_000);
+  await openEditor(page);
+  // Al azar, pero siempre igual.
+  await page.evaluate(() => {
+    let state = 20261227;
+    Math.random = () => (state = (state * 1103515245 + 12345) % 2147483648) / 2147483648;
+  });
+  for (const theme of ['Mimi', 'Mono', 'Simple', 'Nube', 'Tinta', 'Pop']) {
+    if (theme !== 'Mimi') await startFrom(page, theme);
+    for (const mode of ['Claro', 'Oscuro']) {
+      await choose(page, 'Modo', mode);
+      const before = await token(page, '[data-slot="canvas"]', '--mimi-primary');
+      await easy(page).getByRole('button', { name: 'Sorpréndeme' }).click();
+      await expect
+        .poll(() => token(page, '[data-slot="canvas"]', '--mimi-primary'), { message: theme })
+        .not.toBe(before);
+      await expect(page.locator('app-editor-contrast')).toContainText('Todo se lee bien');
+      const violations = await runAxe(page);
+      expect(violations, `${theme}, ${mode}\n${describeViolations(violations)}`).toEqual([]);
+    }
+  }
 });
 
 /** Las páginas 02 y 03: su botón y su última columna. */
