@@ -239,8 +239,23 @@ async function cardLooks(page: Page): Promise<Record<string, unknown>> {
     await expect(card.locator('[data-theme-card]:not(.invisible)')).toBeVisible();
   }
   await page.mouse.move(0, 0);
+  // Con las letras de los tres temas que traen las suyas: el ancho de un botón depende de ellas.
+  await expect
+    .poll(() =>
+      gallery.evaluate((el) => {
+        const sheets = [...document.styleSheets].map((sheet) => sheet.href ?? '');
+        const asked = ['nube', 'tinta', 'pop'].every((id) =>
+          sheets.some((href) => href.includes(`theme-${id}.css`)),
+        );
+        // Medir hace que el navegador pida las que falten.
+        return asked && el.offsetWidth > 0 && document.fonts.status === 'loaded';
+      }),
+    )
+    .toBe(true);
   const read = () =>
     gallery.evaluate((el) => {
+      // Lo que cambia con una transición se mira ya terminado.
+      el.getAnimations({ subtree: true }).forEach((animation) => animation.finish());
       const props = ['color', 'backgroundColor', 'borderColor', 'borderWidth', 'borderRadius'];
       const more = ['boxShadow', 'fontFamily', 'fontWeight', 'fontSize', 'width', 'height'];
       return Object.fromEntries(
@@ -258,7 +273,11 @@ async function cardLooks(page: Page): Promise<Record<string, unknown>> {
       );
     });
   await expect
-    .poll(async () => JSON.stringify(await read()) === JSON.stringify(await read()))
+    .poll(async () => {
+      const before = JSON.stringify(await read());
+      await page.waitForTimeout(200);
+      return JSON.stringify(await read()) === before;
+    })
     .toBe(true);
   return read();
 }

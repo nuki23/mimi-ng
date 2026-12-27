@@ -164,6 +164,8 @@ La CI de ese primer push (52081576307) dio esos mismos dos fallos en Chromium y 
 
 La del segundo push (52084602308), con los dos arreglos: Chromium (1100), Firefox (317), WebKit (381) y iPhone (439), en verde. **Android, 799 pasan y 1 falla, ajena al editor:** `header-styles.spec.ts`, «la hoja del buscador se abre con estilo a la primera, con la red lenta». En el primer push había pasado, con el mismo código del sitio, y en este PC pasa 15 de 15. Con el procesador frenado se reproduce: 2 de 6 veces el primer toque en «Buscar componentes», justo al aparecer la página, no hace nada, y el segundo la abre. No se cambió la prueba, porque avisa de algo real; queda anotado abajo.
 
+La del tercer push (52088585400, solo el informe): todo en verde salvo una prueba en Android, otra vez distinta: `themes.spec.ts`, «las tarjetas de «Tema» se ven igual con cualquier tema puesto (dark)». La del buscador pasó. Se reprodujo en este PC (2 de 20) y es de la prueba, anterior a esta rama: tomaba la medida de referencia con la letra de Pop sin llegar o con los colores a mitad de una transición. Ahora espera a las dos cosas: 60 de 60.
+
 **Tiempo en la CI:** Chromium había llegado a 23,5 minutos de un tope de 30, y las pruebas nuevas suman. Tardó 16,8 en el primer push y 22,9 en el segundo; iPhone, 25. Tres de ellas (cuatro casos) no corren en `chromium`: las corre `android`, con el mismo motor. El axe de cada tema se mira en un solo modo, salvo Mimi en los dos.
 
 ### Bundle
