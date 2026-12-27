@@ -6,6 +6,7 @@ import { requestThemeFonts } from '../../../../core/theme-fonts';
 import { ThemeService } from '../../../../core/theme.service';
 import { baseThemeCss, injectScopedStyle, injectThemeBase, scopeThemeCss } from '../theme-scope';
 import { type ThemeMode, themeVars } from './css-text';
+import { toHex, toRgb } from './editor-color';
 import { EDITOR_FONTS, changeCount, fontName } from './editor-controls';
 import {
   type EditorTheme,
@@ -99,6 +100,18 @@ export class EditorState implements MimiSizeContext {
   value(name: string, mode: ThemeMode = this.mode()): string | undefined {
     const base = this.base();
     return base ? effectiveValue(this.theme(), base.vars, mode, name) : undefined;
+  }
+
+  /** El color de una variable en `#rrggbb`, si es opaco (sigue los `var()`). */
+  hex(name: string, mode: ThemeMode = this.mode()): string | null {
+    let value = this.value(name, mode);
+    for (let hops = 0; hops < 8 && value; hops++) {
+      const ref = /^var\((--mimi-[\w-]+)\)$/.exec(value);
+      if (!ref) break;
+      value = this.value(ref[1], mode);
+    }
+    const color = value ? toRgb(value) : null;
+    return color && toHex(color);
   }
 
   /** Pone los atributos del lienzo en un elemento que se pinta fuera de él. */

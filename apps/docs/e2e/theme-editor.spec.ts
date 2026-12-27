@@ -17,7 +17,9 @@ async function openEditor(page: Page, scheme: 'light' | 'dark' = 'light', theme 
     [theme, scheme],
   );
   await openDoc(page, EDITOR, scheme);
-  await expect(page.locator('app-components-4 app-sample').last()).toBeAttached();
+  await expect(page.locator('app-components-4 app-sample').last()).toBeAttached({
+    timeout: 20_000,
+  });
 }
 
 const canvas = (page: Page) => page.locator('[data-slot="canvas"]');
@@ -155,16 +157,64 @@ test('la página no se corre hacia los lados', async ({ page }) => {
   expect(await extra()).toBe(0);
 });
 
+/** Las páginas 02 y 03: su botón y su última columna. */
+const SAMPLES = [
+  { button: '02, Pantallas', last: 'app-screens-3' },
+  { button: '03, Formularios y datos', last: 'app-forms-4' },
+];
+
+test('las páginas de ejemplos se descargan al abrirlas, y ninguna pieza se sale de su tarjeta', async ({
+  page,
+  errors,
+}) => {
+  test.slow();
+  const files: string[] = [];
+  page.on('response', (response) => files.push(response.url()));
+  await openEditor(page);
+  await page.waitForLoadState('networkidle');
+  const outside = () =>
+    page.locator('app-sample').evaluateAll((cards) =>
+      cards.flatMap((card) => {
+        const box = card.getBoundingClientRect();
+        return [...card.querySelectorAll('*')]
+          .filter((el) => {
+            const { left, right, width } = el.getBoundingClientRect();
+            return width > 1 && (left < box.left - 1 || right > box.right + 1);
+          })
+          .map((el) => `${card.textContent!.trim().slice(0, 24)} > ${el.tagName}`);
+      }),
+    );
+  expect(await outside()).toEqual([]);
+  for (const { button, last } of SAMPLES) {
+    files.length = 0;
+    await page.getByRole('button', { name: button }).click();
+    await expect(page.locator(`${last} app-sample`).last()).toBeAttached();
+    expect(files.filter((url) => url.endsWith('.js')).length, button).toBeGreaterThan(0);
+    await expect(page.getByRole('button', { name: button })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(await outside(), button).toEqual([]);
+  }
+  expect(errors).toEqual([]);
+});
+
 for (const theme of ['Mimi', 'Mono', 'Simple', 'Nube', 'Tinta', 'Pop']) {
   for (const mode of ['Claro', 'Oscuro']) {
     test(`axe sin violaciones: editor, ${theme}, ${mode}`, async ({ page, browserName }) => {
       test.skip(browserName !== 'chromium', 'axe corre en chromium y android');
-      test.slow();
+      test.setTimeout(180_000);
       await openEditor(page, mode === 'Claro' ? 'dark' : 'light');
       if (theme !== 'Mimi') await startFrom(page, theme);
       await choose(page, 'Modo', mode);
-      const violations = await runAxe(page);
+      let violations = await runAxe(page);
       expect(violations, describeViolations(violations)).toEqual([]);
+      for (const { button, last } of SAMPLES) {
+        await page.getByRole('button', { name: button }).click();
+        await expect(page.locator(`${last} app-sample`).last()).toBeAttached();
+        violations = await runAxe(page);
+        expect(violations, `${button}\n${describeViolations(violations)}`).toEqual([]);
+      }
     });
   }
 }

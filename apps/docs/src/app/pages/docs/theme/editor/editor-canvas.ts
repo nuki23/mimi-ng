@@ -19,6 +19,8 @@ import { EditorState } from './editor-state';
 import { injectEditorText } from './editor-text';
 import { SampleIcon } from './samples/sample-ui';
 import { SamplesComponents } from './samples/samples-components';
+import { SamplesForms } from './samples/samples-forms';
+import { SamplesScreens } from './samples/samples-screens';
 
 /** El ancho de los ejemplos: cuatro columnas de 380 px con su separación y su margen (diseño). */
 const CONTENT_WIDTH = 1680;
@@ -30,7 +32,15 @@ const ZOOM = { min: 0.3, max: 1.5, step: 0.1 };
  */
 @Component({
   selector: 'app-editor-canvas',
-  imports: [MimiButton, MimiCardTitle, MimiScrollArea, SampleIcon, SamplesComponents],
+  imports: [
+    MimiButton,
+    MimiCardTitle,
+    MimiScrollArea,
+    SampleIcon,
+    SamplesComponents,
+    SamplesForms,
+    SamplesScreens,
+  ],
   template: `
     @let zoomed = zoom();
     <div
@@ -64,7 +74,26 @@ const ZOOM = { min: 0.3, max: 1.5, step: 0.1 };
               <h2 mimiCardTitle class="text-2xl">{{ page.name }}</h2>
               <p class="text-sm text-muted-foreground">{{ page.text }}</p>
             </header>
+            <!-- Cada página de ejemplos se descarga al abrirla. -->
             @switch (state.page()) {
+              @case (1) {
+                @defer (on immediate) {
+                  <app-samples-screens />
+                } @placeholder {
+                  <p class="p-1 text-sm text-muted-foreground">{{ t.loading }}</p>
+                } @error {
+                  <p class="p-1 text-sm">{{ t.loadError }}</p>
+                }
+              }
+              @case (2) {
+                @defer (on immediate) {
+                  <app-samples-forms />
+                } @placeholder {
+                  <p class="p-1 text-sm text-muted-foreground">{{ t.loading }}</p>
+                } @error {
+                  <p class="p-1 text-sm">{{ t.loadError }}</p>
+                }
+              }
               @default {
                 @defer (on immediate) {
                   <app-samples-components />
@@ -126,6 +155,22 @@ const ZOOM = { min: 0.3, max: 1.5, step: 0.1 };
         {{ t.zoom.fit }}
       </button>
     </div>
+
+    <div role="group" [attr.aria-label]="t.pages" class="right-3" [class]="floating">
+      @for (page of t.page; track page.name) {
+        <button
+          mimiBtn
+          type="button"
+          variant="ghost"
+          class="h-9 min-w-10 rounded-full px-2 font-mono text-[0.8125rem] aria-pressed:bg-[color:var(--mimi-selected-bg)] aria-pressed:text-[color:var(--mimi-selected-fg)] aria-pressed:shadow-[shadow:var(--mimi-selected-shadow,none)]"
+          [attr.aria-label]="'0' + ($index + 1) + ', ' + page.name"
+          [attr.aria-pressed]="state.page() === $index"
+          (click)="open($index)"
+        >
+          0{{ $index + 1 }}
+        </button>
+      }
+    </div>
   `,
   providers: [CANVAS_OVERLAY_PROVIDERS, { provide: MIMI_SIZE, useExisting: EditorState }],
   host: { class: 'relative block' },
@@ -161,6 +206,11 @@ export class EditorCanvas {
       observer.observe(element);
       destroyRef.onDestroy(() => observer.disconnect());
     });
+  }
+
+  protected open(page: number): void {
+    this.state.page.set(page);
+    this.scroller().nativeElement.scrollTo?.({ left: 0, top: 0 });
   }
 
   protected step(direction: 1 | -1): void {

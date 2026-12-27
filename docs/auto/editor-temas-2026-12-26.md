@@ -21,3 +21,22 @@ Rama `auto/editor-temas-2026-12-26`, desde `main` en `949e8d49` (la 0.12.0). Mod
 | `format:check`, `test` y `build`                             | Hecho  | Los tres en 0, sin tuberías                                                                                       |
 
 **El toast** es uno para todo el sitio: mientras se está en el editor lleva el tema del lienzo, y al salir se cierra y vuelve al del sitio.
+
+## T2. Las tres páginas de ejemplos
+
+**Plan breve:** cada página es un componente que se descarga al abrirla (`@defer`), con sus textos en los dos idiomas. Todo son componentes de Mimi; las gráficas, barras con los tonos del tema, como en `dashboard-01`.
+
+| Criterio                                                        | Estado | Evidencia                                                                                   |
+| --------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------- |
+| Las tarjetas, los textos y los estados de la vista, y «Efectos» | Hecho  | Página 01, 22 tarjetas; 02, 13; 03, 17. Lo que se ve distinto está al final                 |
+| Zoom con −, + y Ajustar                                         | Hecho  | `theme-editor.spec.ts`: 110 %, 100 %, 90 %, y «Ajustar» deja las cuatro columnas a la vista |
+| Cada página se descarga al abrirla                              | Hecho  | `theme-editor.spec.ts`: al abrir 02 y 03 se piden archivos nuevos                           |
+| Nada se sale de su tarjeta                                      | Hecho  | `theme-editor.spec.ts` recorre todas las piezas de las tres páginas                         |
+| AA en claro y oscuro                                            | Hecho  | axe en las tres páginas, con los seis temas en los dos modos (36 pasadas)                   |
+
+**Los Blocks no se incrustan:** sus textos están solo en inglés, traen su propio `h1` y ocupan una página entera. Los ejemplos llevan las mismas piezas con el texto en el idioma del sitio («Como el Block login-01»).
+
+**Encontrado en ui-core, sin tocar (fuera del alcance):**
+
+- **`Button variant="link"` no se ve en Tinta** (papel sobre papel, en claro y en oscuro), publicado en la 0.12.0. Usa `--mimi-primary-text`, que Tinta no define, y cae en `--mimi-selected-fg`, que en Tinta es el color de encima de lo elegido. axe no lo marca: con el texto igual al fondo lo deja en «sin decidir». Arreglo probable: definir `--mimi-primary-text` en `theme/tinta.ts`.
+- **El botón de borrar la búsqueda de Data Table** mide 22 px con el mouse; el mínimo de WCAG 2.2 es 24 (si no tiene aire alrededor).
