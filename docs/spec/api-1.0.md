@@ -232,7 +232,7 @@ Agregado en la 0.9.4 (G5.11, D14), después de congelar la API: es una adición,
 | `MimiCommand`       | `mimi-command`                 | `size`, `items`, `[(query)]`, `placeholder`, comunes: aria-label, class                                                                          | `run`   |
 | `MimiCommandDialog` | `mimi-command-dialog`          | `size`, `[(open)]`, `items`, `placeholder`, `shortcut`, `presentation` (sin hoja: en el teléfono, pantalla completa), comunes: aria-label, class | `run`   |
 
-- **Textos** `MimiCommandText`: placeholder, label, navigate, run, results, noResults, noResultsHint.
+- **Textos** `MimiCommandText`: placeholder, label, navigate, run, results, noResults, noResultsHint; opcional desde la 0.13.0: close.
 - **Variables propias** (`--mimi-…`): command-active, command-icon-size, command-input-font-size, command-input-h, command-input-height, command-item-h, command-item-height, command-item-radius, command-list-height, command-text, command-top, command-width.
 - **Exports** (`index.ts`): `MIMI_COMMAND_TEXT`, `MIMI_COMMAND_TEXT_EN`, `MIMI_COMMAND_TEXT_ES`, `MimiCommand`, `MimiCommandDialog`, `MimiCommandEmpty`, `MimiCommandGroup`, `MimiCommandIcon`, `MimiCommandIconContext`, `MimiCommandImports`, `MimiCommandItem`, `MimiCommandText`, `MimiCommandTone`, `provideMimiCommandText`.
 

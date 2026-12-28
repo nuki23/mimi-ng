@@ -21,6 +21,8 @@ export interface MimiCommandText {
   noResults: (query: string) => string;
   /** Texto de «sin resultados». */
   noResultsHint: string;
+  /** Nombre del botón que cierra la paleta, con el dedo. Sin él, el de los textos en inglés. */
+  close?: string;
 }
 
 /** Textos predeterminados (inglés). */
@@ -32,6 +34,7 @@ export const MIMI_COMMAND_TEXT_EN: MimiCommandText = {
   results: (count) => (count === 1 ? '1 result' : `${count} results`),
   noResults: (query) => `No results for “${query}”`,
   noResultsHint: 'Check the spelling or try another word.',
+  close: 'Close',
 };
 
 /** Textos en español: `provideMimiCommandText(MIMI_COMMAND_TEXT_ES)`. */
@@ -43,6 +46,7 @@ export const MIMI_COMMAND_TEXT_ES: MimiCommandText = {
   results: (count) => (count === 1 ? '1 resultado' : `${count} resultados`),
   noResults: (query) => `Sin resultados para «${query}»`,
   noResultsHint: 'Revisa la ortografía o prueba con otra palabra.',
+  close: 'Cerrar',
 };
 
 /** Textos activos. Sin `provideMimiCommandText`, los predeterminados en inglés. */

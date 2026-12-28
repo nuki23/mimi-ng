@@ -274,7 +274,7 @@ const SHEET_LIST_CLASSES = cn(
 const SHEET_OPTION_CLASSES = cn(OPTION_CLASSES, MIMI_SHEET_ITEM_CLASSES);
 
 const SEARCH_INPUT_CLASSES =
-  'h-full min-w-0 flex-1 border-0 bg-transparent font-sans text-[length:var(--mimi-list-text,0.875rem)] text-foreground outline-none placeholder:text-muted-foreground';
+  'h-full min-w-0 flex-1 border-0 bg-transparent font-sans text-[length:max(var(--mimi-touch-text,0rem),var(--mimi-list-text,0.875rem))] text-foreground outline-none placeholder:text-muted-foreground';
 
 /**
  * Lista desplegable de una sola opción:

@@ -30,7 +30,7 @@ export const ACCESSIBILITY_EN: Translation<typeof ACCESSIBILITY_ES> = {
             'Visible focus: on buttons and controls, a 2 px outline in the ring color, only with the keyboard; on fields (Input, Select and the rest), the border in the ring color and a 3 px halo, also with the mouse.',
             'Roles, states and names: each control has its role (`switch`, `checkbox`, `combobox`, `grid`…), its states (`aria-checked`, `aria-expanded`, `aria-invalid`) and a name that includes what is visible (2.5.3).',
             'Contrast: the default palette meets 4.5:1 for text and 3:1 for the focus ring and the field border (also on hover), in light and dark (a test computes it). If you change the colors, the contrast is up to you ([Customization](/docs/customization)).',
-            'For touch, `md` controls are 44 px tall, and icon buttons, checkboxes and close buttons have a 44 × 44 area; `sm` controls meet the 24 px minimum (2.5.8).',
+            'For touch, `md` controls are 44 px tall, fields use 16 px text or larger (with less, the iPhone zooms the page), and icon buttons, checkboxes and close buttons have a 44 × 44 area; `sm` controls meet the 24 px minimum (2.5.8).',
             'Reduced motion: with `prefers-reduced-motion`, animations are removed, replaced by a fade or, in loading indicators, turned into a pulse.',
             'Forms: the error is announced, linked to the field (`aria-describedby`) and does not rely on color alone.',
             'Announced texts in English and Spanish, and replaceable (the `provideMimi…Text` functions).',

@@ -504,6 +504,7 @@
         "dialog",
         "option-list",
         "utils/cn",
+        "utils/control-styles",
         "utils/light",
         "utils/list-pill",
         "utils/overlay-config",

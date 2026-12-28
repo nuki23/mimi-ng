@@ -33,6 +33,7 @@ import {
   mimiNormalizeText,
 } from '@/components/ui/option-list/option-list';
 import { cn } from '@/components/ui/utils/cn';
+import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 import { MimiLight, lightStyles } from '@/components/ui/utils/light';
 import { listItemActiveStyles } from '@/components/ui/utils/list-pill';
 import { MimiSized } from '@/components/ui/utils/size';
@@ -41,7 +42,7 @@ import {
   type MimiOverlayPresentation,
   mimiResolvePresentation,
 } from '@/components/ui/utils/overlay-config';
-import { MIMI_COMMAND_TEXT } from './command-texts';
+import { MIMI_COMMAND_TEXT, MIMI_COMMAND_TEXT_EN } from './command-texts';
 
 /*
  * Command ⌘K (prefijo de tokens `command`, spec 13). Una paleta de comandos: se escribe para filtrar y Enter o un clic
@@ -162,6 +163,7 @@ let nextId = 0;
 const ICON = {
   viewBox: '0 0 24 24',
   check: 'M20 6 9 17l-5-5',
+  close: ['M18 6 6 18', 'm6 6 12 12'],
   search: ['m21 21-4.34-4.34', 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z'],
   searchX: [
     'm13.5 8.5-5 5',
@@ -203,8 +205,16 @@ const INPUT_CLASSES =
 const KBD_CLASSES =
   'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[min(5px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[5px] font-mono text-[0.6875rem] text-muted-foreground';
 
+/** La X de Dialog (32 px, y 44 al tocarla), solo con el dedo. */
+const CLOSE_CLASSES = cn(
+  'relative mimi-touch -mr-1.5 hidden size-8 shrink-0 cursor-pointer items-center justify-center pointer-coarse:inline-flex',
+  'rounded-[var(--mimi-round,var(--mimi-radius-sm))] bg-transparent text-muted-foreground',
+  'mimi-transition hover:bg-accent hover:text-foreground active:scale-(--mimi-press-scale-sm)',
+  buttonFocusStyles,
+);
+
 const ESC_CLASSES =
-  'inline-flex h-[22px] shrink-0 items-center rounded-[min(5px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[7px] font-mono text-[0.6875rem] text-muted-foreground';
+  'inline-flex pointer-coarse:hidden h-[22px] shrink-0 items-center rounded-[min(5px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[7px] font-mono text-[0.6875rem] text-muted-foreground';
 
 const FOOTER_KBD_CLASSES =
   'inline-flex h-[18px] items-center rounded-[min(4px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border px-[5px] font-mono text-[0.65625rem]';
@@ -308,8 +318,32 @@ const toOption = (item: MimiCommandItem): MimiListOption<MimiCommandItem> => ({
         (valueChange)="onText($event)"
         (keydown)="onKeydown($event)"
       />
-      @if (inDialog) {
+      @if (host; as host) {
+        <!-- Con el dedo no hay Escape y, a pantalla completa, tampoco fondo que tocar: en el lugar
+             de la tecla va el botón de cerrar (0.13.0). -->
         <kbd aria-hidden="true" data-slot="esc" [class]="escClasses">esc</kbd>
+        <button
+          type="button"
+          data-slot="close"
+          [class]="closeClasses"
+          [attr.aria-label]="closeLabel"
+          (click)="host.close()"
+        >
+          <svg
+            aria-hidden="true"
+            class="size-[18px]"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            [attr.viewBox]="icon.viewBox"
+          >
+            @for (d of icon.close; track d) {
+              <path [attr.d]="d" />
+            }
+          </svg>
+        </button>
       }
     </div>
 
@@ -402,9 +436,9 @@ const toOption = (item: MimiCommandItem): MimiListOption<MimiCommandItem> => ({
 })
 export class MimiCommand<T = unknown> {
   protected readonly texts = inject(MIMI_COMMAND_TEXT);
-  private readonly host = inject(MIMI_COMMAND_HOST, { optional: true });
-  /** Está dentro de `mimi-command-dialog`: Escape cierra y se ve la tecla `esc`. */
-  protected readonly inDialog = !!this.host;
+  /** `mimi-command-dialog`, si está dentro: Escape cierra y se ve la tecla `esc` o, con el dedo, la X. */
+  protected readonly host = inject(MIMI_COMMAND_HOST, { optional: true });
+  protected readonly closeLabel = this.texts.close ?? MIMI_COMMAND_TEXT_EN.close;
 
   /** Los comandos, sueltos o en grupos. */
   readonly items = input<readonly (MimiCommandItem<T> | MimiCommandGroup<T>)[]>([]);
@@ -435,6 +469,7 @@ export class MimiCommand<T = unknown> {
   protected readonly searchClasses = SEARCH_CLASSES;
   protected readonly inputClasses = INPUT_CLASSES;
   protected readonly escClasses = ESC_CLASSES;
+  protected readonly closeClasses = CLOSE_CLASSES;
   protected readonly kbdClasses = KBD_CLASSES;
   protected readonly footerKbdClasses = FOOTER_KBD_CLASSES;
   protected readonly footerClasses =
