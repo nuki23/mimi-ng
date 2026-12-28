@@ -35,6 +35,13 @@ Crea el componente **$ARGUMENTS** de Mimi. Sigue el protocolo de `CLAUDE.md`, «
 - `index.ts` que exporte todo; si tiene subcomponentes, también `Mimi<Nombre>Imports`. Expórtalo desde `packages/ui-core/src/index.ts`.
 - Pruebas con TestBed junto al código (`*.spec.ts`): variantes, tamaños, estados, `class` del usuario, `data-*`, accesibilidad y teclado. Durante el desarrollo usa `pnpm test:ui-core`.
 
+**Lo que comprueban las pruebas (0.13.0), y con lo que se cuenta desde el principio:**
+
+- Un control de formulario nuevo está en el contrato (`packages/ui-core/src/lib/form-contract.spec.ts`), sin nada en `KNOWN`.
+- Funciona con SSR: `pnpm ssr` (sus ejemplos entran solos; spec 10, «SSR e hidratación»).
+- Con el dedo, sus campos tienen 16 px y lo que abre se cierra tocando (Escape no basta): `phone-fields.spec.ts`.
+- Se ve bien en los seis temas, en claro y en oscuro: `themes.spec.ts` y, si hay texto de color, `contrast.spec.ts`.
+
 ## 3. La página (obligatorio: con la plantilla)
 
 Lee `docs/spec/plantilla-pagina.md` antes de escribirla.

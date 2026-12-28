@@ -32,6 +32,8 @@ Para cada punto, la **evidencia** (comando y salida, o `archivo:línea`). Un pun
 5. **Pruebas reales:** `pnpm build`, `pnpm test` y `pnpm format:check` (si el tiempo lo permite; si no, los proyectos y archivos que toca la rama con `pnpm ng test <proyecto> --watch=false --include=…`). Anota los fallos con su salida completa y si se repiten al correrlos solos.
 6. **Playwright de verdad** sobre lo que cambió la rama: el build servido (`pnpm build` y un servidor estático en un puerto libre, o `pnpm dev` con límite), Chrome del sistema con `playwright-core` instalado en tu directorio temporal (fuera del repo). Cada página o ejemplo tocado: claro y oscuro a 1280 px y claro a 360 px; errores de consola, avisos `[Mimi]`, desborde horizontal (`scrollWidth > clientWidth`), y lo que diga la tarea (teclado, foco, estados). En `/docs/states`, los controles tocados: hover, foco, clic, deshabilitado, solo lectura y error iguales a los demás.
 
+7. **Las protecciones de la 0.13.0:** todo control de formulario está en el contrato (`packages/ui-core/src/lib/form-contract.spec.ts`) y `KNOWN` no creció; `pnpm ssr` en 0 y `BROWSER_ONLY` (`apps/ssr/check.mjs`) sin excepciones nuevas sin motivo; con el dedo, campos de 16 px y todo se cierra tocando (`phone-fields.spec.ts`); lo tocado se ve en los seis temas (`themes.spec.ts`); y cada arreglo trae una prueba que fallaba antes: elige dos o tres y compruébalo leyendo el código anterior (`git show main:<archivo>`).
+
 ## Qué entregas
 
 Un informe en texto (no lo escribas en el repo), en este orden:
