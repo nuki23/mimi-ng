@@ -292,11 +292,15 @@ Hola</textarea>
                     />
                   }
                   @case ('tree') {
-                    @if (r || e) {
-                      <span class="text-xs text-muted-foreground">{{ tx.na }}</span>
-                    } @else {
-                      <mimi-tree aria-label="Archivos" value="app" [nodes]="tree" [disabled]="d" />
-                    }
+                    <mimi-tree
+                      aria-label="Archivos"
+                      value="app"
+                      [nodes]="tree"
+                      [disabled]="d"
+                      [readonly]="r"
+                      [invalid]="e"
+                      [touched]="e"
+                    />
                   }
                   @case ('button') {
                     @if (r || e) {

@@ -90,7 +90,7 @@ export const TREE_PAGE: DocPage = {
         id: 'states',
         title: 'Deshabilitado',
         sentence:
-          'Un nodo con `disabled` se enfoca y se abre, pero no se elige; con `disabled` en el árbol, se recorre sin cambiar nada.',
+          'Un nodo con `disabled` se enfoca y se abre, pero no se elige; con `disabled` en el árbol, no se enfoca ni cambia.',
         component: TreeStatesExample,
         source: statesSource as string,
       },

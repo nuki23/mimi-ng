@@ -156,7 +156,7 @@ export class MimiCheckbox implements FormCheckboxControl, MimiFieldControl {
   private readonly control = viewChild.required<ElementRef<HTMLButtonElement>>('control');
 
   /** Estado del formulario, con los errores, para el mensaje de mimi-form-field. */
-  readonly fieldState = injectFieldState(() => this.reset());
+  readonly fieldState = injectFieldState();
 
   /** El botón interno: mimi-form-field le agrega el aria-describedby del mensaje. */
   get controlElement(): HTMLElement {
@@ -207,11 +207,6 @@ export class MimiCheckbox implements FormCheckboxControl, MimiFieldControl {
       return;
     }
     this.checked.update((value) => !value);
-  }
-
-  /** Lo llama el formulario al reiniciarse: deja de ser mixta. */
-  reset(): void {
-    this.indeterminate.set(false);
   }
 
   /** Enfoca el botón. Lo usa Signal Forms para llevar el foco al campo con error. */

@@ -99,14 +99,22 @@ const anyPanel = (page: Page) =>
     Array.from(document.querySelectorAll('.cdk-overlay-pane')).some((el) => !!el.childElementCount),
   );
 
+/**
+ * Android abre todo en todas las páginas. En el iPhone, solo donde un panel lleva un campo o llena la
+ * pantalla: el CSS es el mismo, WebKit tarda el doble y el trabajo de la CI no pasa de 30 minutos.
+ */
+const IPHONE_OPENS =
+  /\/(color-picker|combobox|command|confirm|data-table|date-picker|date-range|dialog|image-preview|select|sheet|time-picker)$/;
+
 for (const path of navPaths()) {
-  test(`campos de 16 px y todo se cierra tocando: ${path}`, async ({ page }) => {
+  test(`campos de 16 px y todo se cierra tocando: ${path}`, async ({ page }, info) => {
     test.setTimeout(120_000);
     await openDoc(page, path);
     const problems = new Set(await smallFields(page));
 
     const triggers = page.locator(TRIGGERS);
-    for (let i = 0; i < (await triggers.count()); i++) {
+    const opens = info.project.name !== 'iphone' || IPHONE_OPENS.test(path);
+    for (let i = 0; opens && i < (await triggers.count()); i++) {
       const trigger = triggers.nth(i);
       if (!(await trigger.isVisible())) continue;
       // Lo que otra cosa tapa no se puede tocar: no es un disparador en este momento.

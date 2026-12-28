@@ -220,7 +220,7 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
             [attr.data-state]="rowState(row)"
             [attr.data-disabled]="row.node.disabled || null"
             [attr.data-selected]="!multiple() && value() === row.node.id ? '' : null"
-            [tabindex]="!disabled() && row.node.id === tabStop() ? 0 : -1"
+            [attr.tabindex]="disabled() ? null : row.node.id === tabStop() ? 0 : -1"
             [class]="rowClasses"
             [style.--mimi-tree-level]="row.level - 1"
             [style.padding-inline-start]="indentOf(row.level)"
@@ -408,6 +408,8 @@ export class MimiTree<T = unknown>
   get controlElement(): HTMLElement {
     return this.tree().nativeElement;
   }
+  /** Con otro campo en el mismo mimi-form-field (un filtro), la etiqueta es del otro. */
+  readonly companion = true;
   /** Error visible (inválido y tocado o modificado). Lo lee también mimi-form-field. */
   readonly showInvalid = computed(() => this.invalid() && (this.touched() || this.dirty()));
 

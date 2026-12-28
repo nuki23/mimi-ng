@@ -364,6 +364,7 @@ let nextId = 0;
     }
   `,
   host: {
+    role: 'group',
     '[class]': 'classes()',
     '[attr.data-disabled]': 'disabled() ? "" : null',
     '[attr.data-readonly]': 'readonly() ? "" : null',
@@ -405,6 +406,10 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
   readonly fieldState = injectFieldState(() => this.reset());
   get controlElement(): HTMLElement {
     return this.saturationSlider().nativeElement;
+  }
+  /** La etiqueta de mimi-form-field nombra al panel: cada slider ya tiene su nombre. */
+  get labelledElement(): HTMLElement {
+    return this.host;
   }
   readonly showInvalid = computed(() => this.invalid() && (this.touched() || this.dirty()));
 

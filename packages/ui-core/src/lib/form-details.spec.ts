@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormField, form } from '@angular/forms/signals';
 import { MimiCalendar } from '@/components/ui/calendar';
+import { MimiCheckbox } from '@/components/ui/checkbox';
 import { MimiColorInput, MimiColorPicker } from '@/components/ui/color-picker';
 import { MimiCombobox } from '@/components/ui/combobox';
 import { MimiDateRangePicker } from '@/components/ui/date-range';
@@ -21,6 +22,7 @@ import { MimiSelect } from '@/components/ui/select';
 import { MimiSlider } from '@/components/ui/slider';
 import { MimiTagsInput } from '@/components/ui/tags-input';
 import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
+import { MimiTree } from '@/components/ui/tree';
 
 /*
  * Detalles de los formularios que no son del contrato de todos los controles
@@ -149,6 +151,69 @@ describe('Form Field', () => {
       expect(describedBy(thumb), 'los dos pulgares').toContain(hint);
       expect(thumb.getAttribute('aria-label'), 'cada pulgar conserva el suyo').toBeTruthy();
     }
+  });
+
+  it('con un Toggle Group o un Tree delante, el campo conserva su etiqueta, su ayuda y su error', async () => {
+    @Component({
+      imports: [
+        MimiFormFieldImports,
+        MimiInput,
+        MimiToggleGroupImports,
+        MimiTree,
+        ReactiveFormsModule,
+      ],
+      template: `<mimi-form-field label="Precio" hint="En pesos.">
+          <mimi-toggle-group aria-label="Moneda"
+            ><button mimiToggleGroupItem="s">S</button></mimi-toggle-group
+          >
+          <input id="precio" mimiInput [formControl]="price" />
+        </mimi-form-field>
+        <mimi-form-field label="Carpeta" hint="Una sola.">
+          <mimi-tree aria-label="Carpetas" [nodes]="nodes" />
+          <input id="carpeta" mimiInput [formControl]="price" />
+        </mimi-form-field>`,
+    })
+    class Host {
+      readonly nodes = [{ id: 'a', label: 'A' }];
+      readonly price = new FormControl('', Validators.required);
+    }
+    const { h, $, root, settle } = await mount(Host);
+    h.price.markAsTouched();
+    await settle();
+    const fields = Array.from(root.querySelectorAll('mimi-form-field'));
+    for (const [i, id] of ['precio', 'carpeta'].entries()) {
+      const error = fields[i].querySelector('mimi-form-error')!;
+      expect(fields[i].querySelector('label')!.htmlFor, id).toBe(id);
+      expect(describedBy($(`#${id}`)), id).toContain(
+        fields[i].querySelector('[data-slot="hint"]')!.id,
+      );
+      expect(error.textContent!.trim(), id).toBe('This field is required.');
+    }
+  });
+
+  it('Color Picker: la etiqueta nombra al panel entero, y cada slider conserva el suyo', async () => {
+    @Component({
+      imports: [MimiFormFieldImports, MimiColorPicker],
+      template: `<mimi-form-field label="Color de marca"
+        ><mimi-color-picker value="#4f46e5"
+      /></mimi-form-field>`,
+    })
+    class Host {}
+    const { $ } = await mount(Host);
+    expect($('mimi-color-picker').getAttribute('role')).toBe('group');
+    expect(nameOf($('mimi-color-picker'))).toBe('Color de marca');
+    expect($('[role="slider"]').getAttribute('aria-label')).toBeTruthy();
+  });
+
+  it('File Upload: `aria-labelledby` y `aria-label` juntos se suman, como siempre', async () => {
+    @Component({
+      imports: [MimiFileUpload],
+      template: `<span id="fu-propio">Recibo</span>
+        <mimi-file-upload aria-labelledby="fu-propio" aria-label="de luz" heading="Suelta" />`,
+    })
+    class Host {}
+    const { $ } = await mount(Host);
+    expect(nameOf($('button'))).toBe('Recibo de luz Suelta');
   });
 
   it('File Upload: el nombre lleva la etiqueta delante del título', async () => {
@@ -320,6 +385,23 @@ describe('Al reiniciar el formulario', () => {
     expect($<HTMLInputElement>('input').value).toBe('');
   });
 
+  it('Checkbox sigue mixta si el dato sigue siendo mixto', async () => {
+    @Component({
+      imports: [MimiCheckbox, ReactiveFormsModule],
+      template: `<mimi-checkbox [indeterminate]="part()" [formControl]="control"
+        >Todo</mimi-checkbox
+      >`,
+    })
+    class Host {
+      readonly part = signal(true);
+      readonly control = new FormControl(false);
+    }
+    const { h, $, settle } = await mount(Host);
+    h.control.reset(false);
+    await settle();
+    expect($('[role="checkbox"]').getAttribute('aria-checked')).toBe('mixed');
+  });
+
   it('Date Range descarta el inicio elegido sin fin', async () => {
     @Component({
       imports: [MimiDateRangePicker, ReactiveFormsModule],
@@ -343,6 +425,24 @@ describe('Al reiniciar el formulario', () => {
 });
 
 describe('Lo que no se puede cambiar', () => {
+  it('Tree deshabilitado no recibe el foco, tampoco con un clic en la fila o en la flecha', async () => {
+    @Component({
+      imports: [MimiTree],
+      template: `<mimi-tree aria-label="x" [nodes]="nodes" disabled />`,
+    })
+    class Host {
+      readonly nodes = [{ id: 'a', label: 'A', children: [{ id: 'b', label: 'B' }] }];
+    }
+    const { $, settle } = await mount(Host);
+    // Sin `tabindex`, el navegador tampoco lo enfoca por su cuenta al hacer clic.
+    expect($('[role="treeitem"]').hasAttribute('tabindex')).toBe(false);
+    for (const target of ['[role="treeitem"]', '[data-slot="chevron"]']) {
+      $(target).click();
+      await settle();
+      expect(document.activeElement, target).toBe(document.body);
+    }
+  });
+
   it('Color Input: si se deshabilita con el panel abierto, el panel se cierra', async () => {
     @Component({
       imports: [MimiColorInput, ReactiveFormsModule],

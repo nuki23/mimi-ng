@@ -44,16 +44,24 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # `update` y no `add`: `pnpm add "@angular/core@^22"` no cambia nada si la del repo ya cumple.
       - name: Instalar la última versión publicada
         run: |
-          framework=()
-          for name in common compiler core forms platform-browser router; do
-            framework+=("@angular/$name@^$ANGULAR_MAJOR")
+          packages=()
+          for name in aria cdk common compiler compiler-cli core forms platform-browser platform-server router; do
+            packages+=("@angular/$name@^$ANGULAR_MAJOR")
           done
-          pnpm add --workspace-root "${framework[@]}" \
-            "@angular/cdk@^$ANGULAR_MAJOR" "@angular/aria@^$ANGULAR_MAJOR"
-          pnpm add --workspace-root --save-dev "@angular/compiler-cli@^$ANGULAR_MAJOR" \
-            "@angular/platform-server@^$ANGULAR_MAJOR"
-      - name: Versiones que se prueban
-        run: pnpm list --depth 0 "@angular/*"
+          pnpm update --workspace-root "${packages[@]}"
+      # Sin esto, el trabajo podría dar verde probando otra vez las versiones del repo.
+      - name: Comprobar que se prueba la última publicada
+        run: |
+          pnpm list --depth 0 "@angular/*"
+          for name in aria cdk core; do
+            latest=$(pnpm view "@angular/$name@^$ANGULAR_MAJOR" version)
+            installed=$(node -p "require('@angular/$name/package.json').version")
+            if [ -z "$latest" ] || [ "$installed" != "$latest" ]; then
+              echo "::error::@angular/$name: instalada $installed, última publicada $latest"
+              exit 1
+            fi
+          done
       - run: pnpm test:ui-core

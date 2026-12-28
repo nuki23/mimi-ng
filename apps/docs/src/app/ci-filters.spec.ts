@@ -124,6 +124,19 @@ describe('filtros de la CI (14/12/2026)', () => {
       .filter((name) => !['build', 'cli', 'ssr'].includes(name));
     const install = yml.slice(yml.indexOf('- name: Instalar la última'));
     for (const name of packages) expect(install, name).toMatch(new RegExp(`\\b${name}\\b`));
+    // `pnpm add` con un rango que la versión del repo ya cumple no instala nada: probaría lo mismo
+    // de siempre. Y se comprueba contra lo publicado (revisor, 28/12/2026).
+    expect(install).toContain('pnpm update --workspace-root "${packages[@]}"');
+    expect(install).not.toContain('pnpm add --');
+    expect(install).toContain('[ "$installed" != "$latest" ]');
+  });
+
+  it('«SSR e hidratación» corre una vez, en un trabajo obligatorio con tiempo de sobra (0.13.0)', () => {
+    const yml = ciRead('.github/workflows/ci.yml');
+    // Chromium ya pasa de 26 de sus 30 minutos: ahí no cabe. Firefox tarda unos 10.
+    expect(yml).toMatch(/if: matrix\.project == 'firefox'\n\s+run: pnpm ssr\n/);
+    expect(yml.match(/pnpm ssr\n/g)).toHaveLength(1);
+    expect(REQUIRED_CHECKS).toContain('Playwright (firefox)');
   });
 
   it('«CI»: en los PR y en main, sin filtros de rutas (los checks obligatorios siempre salen)', () => {

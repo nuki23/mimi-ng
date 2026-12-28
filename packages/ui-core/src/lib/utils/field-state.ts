@@ -60,6 +60,11 @@ export interface MimiFieldControl {
   readonly labelledElement?: HTMLElement;
   /** Otros elementos con la misma ayuda y el mismo error (el segundo pulgar de un rango). */
   readonly describedElements?: readonly HTMLElement[];
+  /**
+   * Suele ir al lado de otro campo (la moneda de un precio, el árbol de un filtro): con otro control
+   * en el mismo `mimi-form-field`, la etiqueta, la ayuda y el error son del otro.
+   */
+  readonly companion?: boolean;
 }
 
 export const MIMI_FIELD_CONTROL = new InjectionToken<MimiFieldControl>('MIMI_FIELD_CONTROL');

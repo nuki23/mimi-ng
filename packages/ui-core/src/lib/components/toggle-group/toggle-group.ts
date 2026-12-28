@@ -296,6 +296,8 @@ export class MimiToggleGroup<T = unknown>
   get controlElement(): HTMLElement {
     return this.host;
   }
+  /** Con otro campo en el mismo mimi-form-field (moneda e importe), la etiqueta es del otro. */
+  readonly companion = true;
 
   private readonly found = contentChildren(MimiToggleGroupItem, { descendants: true });
   /** En el orden del documento. 4 es `Node.DOCUMENT_POSITION_FOLLOWING` (sin `Node` en el servidor). */

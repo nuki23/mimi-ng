@@ -150,6 +150,21 @@ describe('MimiNumberInput', () => {
     expect(host.value()).toBe(50);
   });
 
+  it('no baja del mínimo: ni escribiendo, ni con la flecha, ni con el botón (F 8.12)', async () => {
+    const { input, dec, host, fixture, type, blur } = await setup();
+    input.focus();
+    await type('-5');
+    await blur();
+    expect(host.value()).toBe(0);
+    input.focus();
+    key(input, 'ArrowDown');
+    await settle(fixture);
+    expect(host.value()).toBe(0);
+    dec.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await settle(fixture);
+    expect(host.value()).toBe(0);
+  });
+
   it('vacío es null; un texto que no es número se descarta', async () => {
     const { input, host, type, blur } = await setup();
     input.focus();

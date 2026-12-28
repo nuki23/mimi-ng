@@ -318,7 +318,9 @@ export class MimiFileUpload implements FormValueControl<File[]>, MimiFieldContro
    */
   protected readonly labelledBy = computed(() =>
     [
-      this.ariaLabelledby() || (this.ariaLabel() ? this.labelId : this.fieldLabelIds()),
+      this.ariaLabelledby(),
+      this.ariaLabel() ? this.labelId : null,
+      this.ariaLabelledby() || this.ariaLabel() ? null : this.fieldLabelIds(),
       this.headingId,
       this.hint() ? this.hintId : null,
     ]

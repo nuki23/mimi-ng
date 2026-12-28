@@ -39,7 +39,7 @@ Lo que dejan (resultados, capturas y trazas de un fallo, el informe y la auditor
 
 ## SSR e hidratación (`pnpm ssr`)
 
-Aparte de Playwright Test: compila `apps/ssr` y corre `apps/ssr/check.mjs` con Chromium (0.13.0; la spec 10 dice qué comprueba). `node apps/ssr/check.mjs c/tabs` mira solo las páginas que contienen ese texto. En la CI es un paso de «Playwright (chromium)».
+Aparte de Playwright Test: compila `apps/ssr` y corre `apps/ssr/check.mjs` con Chromium (0.13.0; la spec 10 dice qué comprueba). `node apps/ssr/check.mjs c/tabs` mira solo las páginas que contienen ese texto. En la CI es un paso de «Playwright (firefox)»: es el trabajo más corto, y la imagen trae Chromium en todos.
 
 ## Reglas
 

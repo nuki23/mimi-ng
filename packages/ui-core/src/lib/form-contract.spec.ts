@@ -928,7 +928,7 @@ describe('El contrato de los controles: la lista', () => {
         .split(/^export (?=class )/m)
         .slice(1)
         .filter((text) =>
-          /^class [^{]*\bForm(?:Value|Checkbox)Control\b|= injectFieldState\(\)/.test(text),
+          /^class [^{]*\bForm(?:Value|Checkbox)Control\b|\binjectFieldState\(/.test(text),
         )
         .map((text) => /^class (\w+)/.exec(text)![1]),
     );

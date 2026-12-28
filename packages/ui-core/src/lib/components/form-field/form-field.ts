@@ -6,6 +6,7 @@ import {
   booleanAttribute,
   computed,
   contentChild,
+  contentChildren,
   inject,
   input,
   signal,
@@ -102,7 +103,12 @@ export class MimiFormField implements MimiFormFieldContext {
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly messages = inject(MIMI_ERROR_MESSAGES);
-  private readonly control = contentChild(MIMI_FIELD_CONTROL, { descendants: true });
+  private readonly controls = contentChildren(MIMI_FIELD_CONTROL, { descendants: true });
+  /** El primero que no sea un acompañante; si solo hay acompañantes, el primero. */
+  private readonly control = computed(() => {
+    const controls = this.controls();
+    return controls.find((control) => !control.companion) ?? controls.at(0);
+  });
   protected readonly ownError = contentChild(MimiFormError, { descendants: true });
 
   private readonly baseId = `mimi-form-field-${nextId++}`;

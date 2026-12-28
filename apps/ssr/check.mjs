@@ -45,7 +45,8 @@ const BROWSER_ONLY = [
   {
     why: 'aria crea la lista de Command después de pintar. Es para buscar, no contenido.',
     route: /^\/c\/command$/,
-    item: /./,
+    // Sin `combobox`: el campo donde se busca sí tiene que llegar.
+    item: /^(role=(listbox|option|presentation|status)|«.+»|<svg>)$/,
   },
   {
     why: 'El medidor lee lo escrito en el campo.',
@@ -84,6 +85,10 @@ for (const level of ['error', 'warn']) {
 
 const { reqHandler, paths: all } = await import('../../dist/ssr/server/server.mjs');
 const paths = all.filter((route) => route.includes(process.argv[2] ?? ''));
+if (!paths.length) {
+  console.log(`Ninguna página contiene «${process.argv[2] ?? ''}».`);
+  process.exit(1);
+}
 const failures = [];
 const fail = (route, what) =>
   failures.push(`${route}\n    ${what.trim().split('\n').slice(0, 6).join('\n    ')}`);

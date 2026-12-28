@@ -185,7 +185,6 @@ export const ROWS: ControlRow[] = [
     source: 'tree',
     kind: 'button',
     target: '[role="treeitem"]:not([data-selected])',
-    note: 'no tiene solo lectura ni error.',
   },
   { id: 'button', name: 'Button', source: 'button', kind: 'button', target: 'button' },
 ];

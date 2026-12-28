@@ -127,10 +127,12 @@ jobs:
           name: sitio
           path: dist/docs/browser
       - run: pnpm e2e --project=${{ matrix.project }}
-      # Todos los ejemplos y los Blocks con servidor (apps/ssr; 0.13.0). Aquí porque necesita
-      # Chromium y este check ya es obligatorio en main: un trabajo aparte no lo sería.
+      # Todos los ejemplos y los Blocks con servidor (apps/ssr; 0.13.0). Aquí porque este check ya es
+      # obligatorio en main: un trabajo aparte no lo sería. Abre Chromium, que la imagen trae en
+      # todos los trabajos; va en el de Firefox porque es el más corto (el de Chromium no tiene
+      # margen).
       - name: SSR e hidratación
-        if: matrix.project == 'chromium'
+        if: matrix.project == 'firefox'
         run: pnpm ssr
       - if: failure()
         uses: actions/upload-artifact@v7

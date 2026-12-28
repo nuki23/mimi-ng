@@ -47,7 +47,7 @@ export const TREE_PAGE_EN: Translation<typeof TREE_PAGE> = {
       {
         title: 'Disabled',
         sentence:
-          'A `disabled` node takes focus and opens, but cannot be selected; a `disabled` tree can be browsed but not changed.',
+          'A `disabled` node takes focus and opens, but cannot be selected; a `disabled` tree takes no focus and does not change.',
       },
     ],
     advanced: [

@@ -51,20 +51,27 @@ test('la píldora va pegada a su fila mientras la barra se pliega', async ({ pag
   const list = bar.locator('[data-slot="content"]');
   await bar.scrollIntoViewIfNeeded();
   await expectPillOn(list, CURRENT, 'al empezar');
-  await bar.locator('button[mimiSidebarCollapse]').click();
-  // En cada cuadro del pliegue, a menos de 12 px de la fila (el cuadro que tarda en enterarse).
-  const worst = await list.evaluate(
+  // En cada cuadro del pliegue, a menos de 12 px de la fila. Se mide lo que se pinta: con un
+  // `ResizeObserver` creado después del de la píldora, que corre tras él y antes de pintar. En
+  // `requestAnimationFrame` la píldora todavía no se enteró, y WebKit daba un salto que no se ve.
+  const worst = await bar.evaluate(
     (el, current) =>
       new Promise<number>((done) => {
+        const content = el.querySelector('[data-slot="content"]')!;
+        el.querySelector<HTMLElement>('button[mimiSidebarCollapse]')!.click();
         const start = performance.now();
         let max = 0;
         const step = () => {
-          const [pill, row] = ['[data-slot="pill"]', current].map((s) =>
-            el.querySelector(s)!.getBoundingClientRect(),
-          );
-          max = Math.max(max, Math.abs(pill.y - row.y));
-          if (performance.now() - start < 700) requestAnimationFrame(step);
-          else done(max);
+          const observer = new ResizeObserver(() => {
+            observer.disconnect();
+            const [pill, row] = ['[data-slot="pill"]', current].map((s) =>
+              content.querySelector(s)!.getBoundingClientRect(),
+            );
+            max = Math.max(max, Math.abs(pill.y - row.y));
+            if (performance.now() - start < 700) requestAnimationFrame(step);
+            else done(max);
+          });
+          observer.observe(content);
         };
         requestAnimationFrame(step);
       }),
