@@ -110,11 +110,28 @@ export const COMPATIBILITY_EN: Translation<typeof COMPATIBILITY_ES> = {
       ],
     },
     {
+      title: 'Server-side rendering (SSR)',
+      blocks: [
+        {
+          text: 'It works with `@angular/ssr` and hydration, with nothing to configure. On every change, an app with a server opens every example and the Blocks at 1280 and 390 px: no server errors, no hydration warnings and the content already in the HTML, including that of the selected tab in Tabs.',
+        },
+        {
+          items: [
+            'Data Table: the server does not know the width and sends the whole table. On a phone it turns into cards on hydration, and the change is visible.',
+            'Command: the list appears on hydration. The other panels (Select, Dialog, Popover…) are created when opened.',
+            'Pagination: the page size picker arrives drawn and works after hydration.',
+            'Password: the meter appears on hydration.',
+            'Loading: if it is already active, the browser adds the overlay; the content underneath does arrive.',
+            'The saved mode (light or dark) lives in the browser: the server does not know it.',
+          ],
+        },
+      ],
+    },
+    {
       title: 'Not checked',
       blocks: [
         {
           items: [
-            'Server-side rendering (SSR) and hydration: no tests.',
             'Right to left (RTL): the keyboard of Slider, Tabs, Toggle Group, Toolbar, Tree and Sortable List and the Data Table are tested in RTL; the rest, without a test of their own.',
             'More than one application with its own components folder in the same workspace: one configuration per workspace only.',
           ],

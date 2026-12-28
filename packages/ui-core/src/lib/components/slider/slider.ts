@@ -280,7 +280,8 @@ export class MimiSlider implements FormValueControl<MimiSliderValue>, MimiFieldC
     const ids = this.ariaLabelledby()?.trim();
     if (!ids) return '';
     // Desde la raíz del componente: también funciona fuera del documento (en pruebas).
-    const root = this.host.getRootNode() as ParentNode;
+    // El DOM del servidor (SSR) no tiene `getRootNode`.
+    const root = (this.host.getRootNode?.() ?? this.host.ownerDocument) as ParentNode;
     return ids
       .split(/\s+/)
       .map(

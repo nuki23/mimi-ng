@@ -127,6 +127,11 @@ jobs:
           name: sitio
           path: dist/docs/browser
       - run: pnpm e2e --project=${{ matrix.project }}
+      # Todos los ejemplos y los Blocks con servidor (apps/ssr; 0.13.0). Aquí porque necesita
+      # Chromium y este check ya es obligatorio en main: un trabajo aparte no lo sería.
+      - name: SSR e hidratación
+        if: matrix.project == 'chromium'
+        run: pnpm ssr
       - if: failure()
         uses: actions/upload-artifact@v7
         with:

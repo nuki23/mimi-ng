@@ -4,7 +4,7 @@
 # antes que un usuario si una versión nueva rompe algo (las alarmas de aria, sobre todo).
 #
 # Avisa y no bloquea: solo corre con el cron y a mano, nunca en los PR ni en los push, y ningún
-# check obligatorio de main depende de él. Las herramientas (@angular/build y @angular/cli) se
+# check obligatorio de main depende de él. Las herramientas (@angular/build, cli y ssr) se
 # quedan en la versión del repo (spec 2, «Versiones de Angular fijas»). Al adoptar una mayor nueva
 # se cambia ANGULAR_MAJOR.
 #
@@ -52,7 +52,8 @@ jobs:
           done
           pnpm add --workspace-root "${framework[@]}" \
             "@angular/cdk@^$ANGULAR_MAJOR" "@angular/aria@^$ANGULAR_MAJOR"
-          pnpm add --workspace-root --save-dev "@angular/compiler-cli@^$ANGULAR_MAJOR"
+          pnpm add --workspace-root --save-dev "@angular/compiler-cli@^$ANGULAR_MAJOR" \
+            "@angular/platform-server@^$ANGULAR_MAJOR"
       - name: Versiones que se prueban
         run: pnpm list --depth 0 "@angular/*"
       - run: pnpm test:ui-core

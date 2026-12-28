@@ -2,6 +2,7 @@ import { LiveAnnouncer } from '@angular/cdk/a11y';
 import {
   ElementRef,
   Injector,
+  PLATFORM_ID,
   type Signal,
   afterNextRender,
   effect,
@@ -28,6 +29,8 @@ export function restoreFocusAfterBusy(
   busy: Signal<boolean>,
   messages: MimiBusyMessages = {},
 ): void {
+  // En el servidor (SSR) no hay foco que recordar ni lector al que avisar.
+  if (inject(PLATFORM_ID) !== 'browser') return;
   const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const announcer = inject(LiveAnnouncer);
   const injector = inject(Injector);

@@ -1,0 +1,10 @@
+/* Todas las clases en una sola hoja: los ejemplos de la documentación, los Blocks y los componentes. */
+@import 'tailwindcss' source(none);
+@import '../../../packages/ui-core/src/lib/theme/theme-base.css';
+@import '@angular/cdk/overlay-prebuilt.css';
+
+@source '.';
+@source '../../docs/src/app/pages/docs/components';
+@source '../../docs/src/app/preview';
+@source '../../../packages/ui-core/src';
+@source not '../../../packages/ui-core/src/**/*.spec.ts';

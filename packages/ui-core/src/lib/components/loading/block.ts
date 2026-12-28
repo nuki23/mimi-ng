@@ -5,6 +5,7 @@ import {
   Directive,
   ElementRef,
   Injector,
+  PLATFORM_ID,
   ViewContainerRef,
   afterNextRender,
   booleanAttribute,
@@ -47,6 +48,7 @@ export class MimiBlock {
   private readonly announcer = inject(LiveAnnouncer);
   private readonly texts = inject(MIMI_LOADING_TEXT);
   private readonly config = inject(MIMI_LOADING_CONFIG);
+  private readonly browser = inject(PLATFORM_ID) === 'browser';
 
   private overlay: ComponentRef<MimiLoadingOverlay> | null = null;
   private restore: (() => void) | null = null;
@@ -60,6 +62,8 @@ export class MimiBlock {
 
   private readonly sync = effect(() => {
     const active = this.active();
+    // La capa la pone el navegador: el servidor (SSR) manda el contenido, que es lo que se busca.
+    if (!this.browser) return;
     untracked(() => {
       if (active) this.gate.acquire(this.delay() ?? this.config.delay);
       else this.gate.release(this.minDuration() ?? this.config.minDuration);

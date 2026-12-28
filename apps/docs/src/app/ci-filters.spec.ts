@@ -121,7 +121,7 @@ describe('filtros de la CI (14/12/2026)', () => {
     const packages = Object.keys({ ...deps.dependencies, ...deps.devDependencies })
       .filter((name) => name.startsWith('@angular/'))
       .map((name) => name.slice('@angular/'.length))
-      .filter((name) => name !== 'build' && name !== 'cli');
+      .filter((name) => !['build', 'cli', 'ssr'].includes(name));
     const install = yml.slice(yml.indexOf('- name: Instalar la última'));
     for (const name of packages) expect(install, name).toMatch(new RegExp(`\\b${name}\\b`));
   });

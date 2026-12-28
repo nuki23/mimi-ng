@@ -17,6 +17,7 @@ import {
   inject,
   input,
   isDevMode,
+  linkedSignal,
   model,
   signal,
   untracked,
@@ -396,12 +397,16 @@ const COUNT_CLASSES =
           ngTabPanel
           data-slot="panel"
           [value]="tab.value()"
-          [preserveContent]="preserveContent()"
           [hidden]="tab.value() !== painted()"
           [attr.data-state]="tab.value() === painted() ? 'active' : 'inactive'"
           [class]="panelClasses()"
         >
-          <ng-template ngTabContent><ng-container [mimiTabsOutlet]="tab.template" /></ng-template>
+          <!-- El contenido lo crea Mimi: aria lo hace después de pintar, y así no llega en el HTML
+               del servidor (SSR). Su plantilla, vacía: aria la pide y avisa si falta. -->
+          <ng-template ngTabContent />
+          @if (created().has(tab.value())) {
+            <ng-container [mimiTabsOutlet]="tab.template" />
+          }
         </div>
       }
     </div>
@@ -469,6 +474,12 @@ export class MimiTabs implements MimiTabGroup {
     return value && this.tabs().some((tab) => tab.value() === value)
       ? value
       : this.firstEnabled()?.value();
+  });
+  /** Los paneles con contenido: el que se ve y, con `preserveContent`, los que ya se vieron. */
+  protected readonly created = linkedSignal<string | undefined, ReadonlySet<string | undefined>>({
+    source: this.painted,
+    computation: (painted, previous) =>
+      new Set([...(this.preserveContent() ? (previous?.value ?? []) : []), painted]),
   });
   protected readonly paintedIndex = computed(() =>
     this.tabs().findIndex((tab) => tab.value() === this.painted()),

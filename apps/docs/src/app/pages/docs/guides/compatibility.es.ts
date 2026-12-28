@@ -121,13 +121,33 @@ export const COMPATIBILITY_ES: GuidePage = {
       ],
     },
     {
+      id: 'ssr',
+      title: 'Renderizado en el servidor (SSR)',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'Funciona con `@angular/ssr` e hidratación, sin configurar nada. En cada cambio, una app con servidor abre todos los ejemplos y los Blocks a 1280 y a 390 px: ningún error en el servidor, ningún aviso al hidratar y el contenido ya en el HTML, también el de la pestaña elegida de Tabs.',
+        },
+        {
+          kind: 'list',
+          items: [
+            'Data Table: el servidor no sabe el ancho y manda la tabla entera. En un teléfono pasa a tarjetas al hidratar, y se nota el cambio.',
+            'Command: la lista aparece al hidratar. Los demás paneles (Select, Dialog, Popover…) se crean al abrirlos.',
+            'Paginación: el selector de tamaño llega dibujado y funciona al hidratar.',
+            'Password: el medidor aparece al hidratar.',
+            'Loading: con la carga ya activa, la capa la pone el navegador; el contenido de debajo sí llega.',
+            'El modo guardado (claro u oscuro) está en el navegador: el servidor no lo conoce.',
+          ],
+        },
+      ],
+    },
+    {
       id: 'untested',
       title: 'Sin comprobar',
       blocks: [
         {
           kind: 'list',
           items: [
-            'Renderizado en el servidor (SSR) e hidratación: sin pruebas.',
             'Derecha a izquierda (RTL): el teclado de Slider, Tabs, Toggle Group, Toolbar, Tree y Sortable List y la Data Table se prueban en RTL; el resto, sin una prueba propia.',
             'Más de una aplicación con su carpeta de componentes en el mismo workspace: una sola configuración por workspace.',
           ],

@@ -7,6 +7,7 @@ import {
   DestroyRef,
   Injectable,
   InjectionToken,
+  PLATFORM_ID,
   type Provider,
   inject,
 } from '@angular/core';
@@ -189,6 +190,7 @@ export class MimiLoadingService {
   private readonly announcer = inject(LiveAnnouncer);
   private readonly texts = inject(MIMI_LOADING_TEXT);
   private readonly config = inject(MIMI_LOADING_CONFIG);
+  private readonly browser = inject(PLATFORM_ID) === 'browser';
 
   private overlayRef: OverlayRef | null = null;
   private component: ComponentRef<MimiLoadingOverlay> | null = null;
@@ -220,7 +222,8 @@ export class MimiLoadingService {
     };
     this.stack.push(entry);
     this.minDuration = options.minDuration ?? this.config.minDuration;
-    this.gate.acquire(options.delay ?? this.config.delay);
+    // En el servidor (SSR) no se tapa la página: la capa la pone el navegador.
+    if (this.browser) this.gate.acquire(options.delay ?? this.config.delay);
     this.render();
     let done = false;
     return {

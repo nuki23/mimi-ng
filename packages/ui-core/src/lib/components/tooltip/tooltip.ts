@@ -210,7 +210,8 @@ export class MimiTooltip {
   private panelSize(): MimiSize | null {
     return (
       this.size() ??
-      (this.element.closest<HTMLElement>('[data-size]')?.dataset['size'] as MimiSize | undefined) ??
+      // `getAttribute` y no `dataset`: el DOM del servidor (SSR) no lo tiene.
+      (this.element.closest('[data-size]')?.getAttribute('data-size') as MimiSize | undefined) ??
       null
     );
   }
@@ -423,7 +424,9 @@ export class MimiTooltip {
   private accessibleName(): string {
     const labelledBy = this.element.getAttribute('aria-labelledby')?.trim();
     if (labelledBy) {
-      const root = this.element.getRootNode() as Document | ShadowRoot;
+      // El DOM del servidor (SSR) no tiene `getRootNode`.
+      const root = (this.element.getRootNode?.() ?? this.element.ownerDocument) as
+        Document | ShadowRoot;
       return labelledBy
         .split(/\s+/)
         .map((id) => root.getElementById?.(id)?.textContent ?? '')

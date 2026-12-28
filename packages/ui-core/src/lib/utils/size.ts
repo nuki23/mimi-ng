@@ -69,7 +69,8 @@ export class MimiSized {
     // Se lee solo para volver a pintar el panel si el contenedor cambia. Su valor no cuenta: dentro
     // de un Dialog abierto desde un `mimiSize`, la cascada no llega y el campo se ve en `md`.
     this.scope?.size();
-    const near = this.element.parentElement?.closest<HTMLElement>('[data-size]')?.dataset['size'];
+    // `getAttribute` y no `dataset`: el DOM del servidor (SSR) no lo tiene.
+    const near = this.element.parentElement?.closest('[data-size]')?.getAttribute('data-size');
     return near === 'sm' || near === 'lg' ? near : 'md';
   }
 }

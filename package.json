@@ -15,6 +15,7 @@
     "test:cli": "pnpm build:cli && vitest run --config packages/cli/vitest.config.mts",
     "e2e": "playwright test",
     "e2e:report": "playwright show-report tmp/e2e/report",
+    "ssr": "ng build ssr && node apps/ssr/check.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -41,6 +42,8 @@
     "@angular/build": "22.2.8",
     "@angular/cli": "22.2.8",
     "@angular/compiler-cli": "22.3.4",
+    "@angular/platform-server": "22.3.4",
+    "@angular/ssr": "22.2.8",
     "@fontsource/jetbrains-mono": "^6.0.0",
     "@fontsource/poppins": "^6.0.0",
     "@fontsource/schibsted-grotesk": "^6.0.0",
