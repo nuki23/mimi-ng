@@ -27,6 +27,9 @@ env:
   NG_CLI_ANALYTICS: 'false'
   CI: 'true'
   ANGULAR_MAJOR: '22'
+  # pnpm no instala lo publicado hace menos de un día (`minimumReleaseAge`, 1440 minutos por
+  # defecto): si Angular publica un domingo, el lunes se instalaría la anterior.
+  PNPM_CONFIG_MINIMUM_RELEASE_AGE: '0'
 
 jobs:
   ui-core:
@@ -57,9 +60,10 @@ jobs:
         run: |
           pnpm list --depth 0 "@angular/*"
           for name in aria cdk core; do
-            latest=$(pnpm view "@angular/$name@^$ANGULAR_MAJOR" version)
+            published=$(pnpm view "@angular/$name@^$ANGULAR_MAJOR" version)
+            latest=$(node .github/scripts/ultima-estable.mjs "$ANGULAR_MAJOR" <<< "$published")
             installed=$(node -p "require('@angular/$name/package.json').version")
-            if [ -z "$latest" ] || [ "$installed" != "$latest" ]; then
+            if [ "$installed" != "$latest" ]; then
               echo "::error::@angular/$name: instalada $installed, última publicada $latest"
               exit 1
             fi

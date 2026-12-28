@@ -129,6 +129,32 @@ describe('filtros de la CI (14/12/2026)', () => {
     expect(install).toContain('pnpm update --workspace-root "${packages[@]}"');
     expect(install).not.toContain('pnpm add --');
     expect(install).toContain('[ "$installed" != "$latest" ]');
+    expect(install).toContain('node .github/scripts/ultima-estable.mjs "$ANGULAR_MAJOR"');
+    // Sin esto, pnpm deja fuera lo publicado en las últimas 24 horas y la comparación falla.
+    expect(yml).toContain("  PNPM_CONFIG_MINIMUM_RELEASE_AGE: '0'\n");
+  });
+
+  it('la última versión estable sale de lo que escribe pnpm, en sus dos formas (0.13.0)', () => {
+    const latest = (input: string, major = '22') => {
+      const { stdout, status } = ciChild.spawnSync(
+        ciNode.execPath,
+        [`${CI_ROOT}/.github/scripts/ultima-estable.mjs`, major],
+        { input, encoding: 'utf8' },
+      );
+      return status === 0 ? stdout.trim() : `código ${status}`;
+    };
+    const lines = (...versions: string[]) =>
+      versions.map((v) => `@angular/core@${v} '${v}'`).join('\n');
+    // Una línea por versión publicada (el texto real), y en desorden.
+    expect(latest(lines('22.0.0', '22.3.3', '22.3.4'))).toBe('22.3.4');
+    expect(latest(lines('22.3.4', '22.3.10', '22.3.9', '22.0.0'))).toBe('22.3.10');
+    // Solo la última.
+    expect(latest('22.3.4\n')).toBe('22.3.4');
+    // Ni las de prueba ni otra mayor.
+    expect(latest(lines('22.3.4', '22.4.0-next.2', '22.3.12-rc.0', '23.0.0'))).toBe('22.3.4');
+    // Nada que comparar: falla, no pasa en verde.
+    expect(latest('')).toBe('código 1');
+    expect(latest(lines('22.4.0-next.2', '21.2.28'))).toBe('código 1');
   });
 
   it('«SSR e hidratación» corre una vez, en un trabajo obligatorio con tiempo de sobra (0.13.0)', () => {
