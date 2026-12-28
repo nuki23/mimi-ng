@@ -1,4 +1,5 @@
 import { expect, navPaths, openDoc, test } from './fixtures';
+import { smallFields } from './small-fields';
 
 /**
  * Cada página del sitio abre en los cinco proyectos (tres motores de escritorio y dos teléfonos)
@@ -7,8 +8,9 @@ import { expect, navPaths, openDoc, test } from './fixtures';
 const PAGES = ['/', ...navPaths()];
 
 for (const path of PAGES) {
-  test(`abre sin errores ni scroll lateral: ${path}`, async ({ page, errors }) => {
+  test(`abre sin errores ni scroll lateral: ${path}`, async ({ page, errors, isMobile }) => {
     await openDoc(page, path);
+    if (isMobile) expect(await smallFields(page), 'campos de menos de 16 px').toEqual([]);
     if (path !== '/') await expect(page.locator('main article').first()).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

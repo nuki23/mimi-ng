@@ -179,6 +179,12 @@ try {
       reducedMotion: 'reduce',
       locale: 'es-ES',
     });
+    // Los datos que un ejemplo «pide» con un retraso no llegan nunca: así se compara siempre el
+    // mismo momento, el de justo después de hidratar, también en una máquina lenta.
+    await context.addInitScript(() => {
+      const later = window.setTimeout;
+      window.setTimeout = (run, ms, ...args) => later(run, ms >= 200 ? 2 ** 31 - 1 : ms, ...args);
+    });
     const queue = [...paths];
     const work = async () => {
       for (let route = queue.shift(); route; route = queue.shift()) {

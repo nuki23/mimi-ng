@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, navPaths, openDoc, test } from './fixtures';
 import { openRows, SIZES } from './size-rows';
+import { smallFields } from './small-fields';
 
 /**
  * Con el dedo (0.13.0, protección 4), en los ejemplos de todas las páginas y en los paneles que
@@ -20,26 +21,6 @@ const TRIGGERS = EXAMPLES.split(', ')
     `${root} [role="combobox"]:not(:disabled):not([aria-disabled="true"])`,
   ])
   .join(', ');
-
-/** Los campos de texto a la vista con menos de 16 px. */
-function smallFields(page: Page): Promise<string[]> {
-  return page.evaluate(() => {
-    const NOT_TEXT = /^(hidden|file|checkbox|radio|range|color|button|submit|reset|image)$/;
-    const fields = document.querySelectorAll<HTMLElement>(
-      'input, textarea, select, [contenteditable]:not([contenteditable="false"])',
-    );
-    return Array.from(fields).flatMap((el) => {
-      if (el instanceof HTMLInputElement && NOT_TEXT.test(el.type)) return [];
-      if (!el.checkVisibility({ visibilityProperty: true })) return [];
-      const size = parseFloat(getComputedStyle(el).fontSize);
-      // WebKit devuelve 15,9999 en algunos cálculos.
-      if (size > 15.99) return [];
-      const owner = el.closest('[data-size]')?.tagName.toLowerCase() ?? '';
-      const name = el.getAttribute('aria-label') ?? el.getAttribute('placeholder') ?? el.id;
-      return [`${owner} ${el.tagName.toLowerCase()} «${name}»: ${size}px`];
-    });
-  });
-}
 
 /** Marca lo que tapa la pantalla entera (sin contar el fondo) y devuelve qué es, o `null`. */
 function markFullscreen(page: Page): Promise<string | null> {
@@ -100,21 +81,22 @@ const anyPanel = (page: Page) =>
   );
 
 /**
- * Android abre todo en todas las páginas. En el iPhone, solo donde un panel lleva un campo o llena la
- * pantalla: el CSS es el mismo, WebKit tarda el doble y el trabajo de la CI no pasa de 30 minutos.
+ * Android recorre todas las páginas. El iPhone, solo las que tienen un campo dentro de un panel: el
+ * CSS es el mismo y su trabajo de la CI no puede pasar de 30 minutos. Los campos a la vista de las
+ * demás los mide `pages.spec.ts`, que ya las abre.
  */
 const IPHONE_OPENS =
-  /\/(color-picker|combobox|command|confirm|data-table|date-picker|date-range|dialog|image-preview|select|sheet|time-picker)$/;
+  /\/(color-picker|combobox|command|data-table|date-picker|date-range|select|time-picker)$/;
 
 for (const path of navPaths()) {
   test(`campos de 16 px y todo se cierra tocando: ${path}`, async ({ page }, info) => {
+    test.skip(info.project.name === 'iphone' && !IPHONE_OPENS.test(path), 'la abre Android');
     test.setTimeout(120_000);
     await openDoc(page, path);
     const problems = new Set(await smallFields(page));
 
     const triggers = page.locator(TRIGGERS);
-    const opens = info.project.name !== 'iphone' || IPHONE_OPENS.test(path);
-    for (let i = 0; opens && i < (await triggers.count()); i++) {
+    for (let i = 0; i < (await triggers.count()); i++) {
       const trigger = triggers.nth(i);
       if (!(await trigger.isVisible())) continue;
       // Lo que otra cosa tapa no se puede tocar: no es un disparador en este momento.
