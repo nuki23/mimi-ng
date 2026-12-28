@@ -71,6 +71,9 @@ export const MANIFEST_EN: Translation<GuidePage> = {
         {
           text: 'Apart from them, `themes` lists the six [themes](/docs/theme): what each one is like (`purpose`) and the command that adds it (`install`).',
         },
+        {
+          text: 'At the top, `version` is the version published on npm. When the site is ahead, `next` says which version comes next, and `notice`, which catalog to use in the meantime: the one you have installed.',
+        },
       ],
     },
     {

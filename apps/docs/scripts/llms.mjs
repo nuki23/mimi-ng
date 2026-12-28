@@ -106,7 +106,12 @@ const { buildLlms, LLMS_TEXT_EN, LLMS_TEXT_ES } = require(join(APP, 'llms', 'llm
 const { DOCS_NAV_EN, DOCS_NAV_ES } = require(join(APP, 'layout', 'docs-nav.ts'));
 const { SITE_TEXT_EN } = require(join(APP, 'i18n', 'en', 'site.ts'));
 const { buildManifest } = require(join(APP, 'llms', 'manifest.ts'));
+const { aheadNotice } = require(join(APP, 'llms', 'ahead.ts'));
+const { NEXT_VERSION } = require(join(APP, 'next-version.ts'));
 const { version } = require(join(ROOT, 'packages', 'cli', 'package.json'));
+// El catálogo del paquete describe lo que trae el paquete: sin la próxima versión.
+const next = CATALOG ? '' : NEXT_VERSION;
+const notice = (lang) => (next ? aheadNotice(lang, version, next) : '');
 
 if (!existsSync(OUT)) {
   console.error(`llms: no existe ${OUT} (¿corrió ng build?)`);
@@ -135,8 +140,8 @@ for (const entry of CONTENT_ES) {
 
 // El manifiesto (IA.1), en los dos idiomas: los mismos datos en el sitio y en el paquete.
 const manifests = {
-  es: buildManifest(CONTENT_ES, version, { nav: DOCS_NAV_ES }),
-  en: buildManifest(CONTENT_EN, version, { nav: DOCS_NAV_EN, t: SITE_TEXT_EN }),
+  es: buildManifest(CONTENT_ES, version, { nav: DOCS_NAV_ES, next }),
+  en: buildManifest(CONTENT_EN, version, { nav: DOCS_NAV_EN, t: SITE_TEXT_EN, next }),
 };
 if (CATALOG) {
   for (const [lang, manifest] of Object.entries(manifests)) {
@@ -148,7 +153,11 @@ if (CATALOG) {
 
 // Español en la raíz; inglés bajo /en (1.0-22), con su menú, sus textos y sus enlaces.
 const languages = [
-  { dir: '', manifest: manifests.es, output: buildLlms(CONTENT_ES, LLMS_TEXT_ES) },
+  {
+    dir: '',
+    manifest: manifests.es,
+    output: buildLlms(CONTENT_ES, LLMS_TEXT_ES, { notice: notice('es') }),
+  },
   {
     dir: 'en/',
     manifest: manifests.en,
@@ -156,6 +165,7 @@ const languages = [
       nav: DOCS_NAV_EN,
       prefix: '/en',
       t: SITE_TEXT_EN,
+      notice: notice('en'),
     }),
   },
 ];

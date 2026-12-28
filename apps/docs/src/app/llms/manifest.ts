@@ -5,6 +5,7 @@ import { pieceId, pieceName, piecesOf } from '../doc-page/piece-guide';
 import { type SiteText, SITE_TEXT_ES } from '../i18n/es/site';
 import { DOCS_NAV, type DocsNavItem, type DocsNavSection } from '../layout/docs-nav';
 import { THEME_TEXT } from '../pages/docs/theme/theme-text';
+import { aheadNotice } from './ahead';
 import type { ContentEntry } from './content';
 import { markdownPath } from './llms';
 
@@ -75,6 +76,9 @@ export interface Manifest {
   schema: number;
   /** La versión de `@mimi-ng/cli` con la que se generó. */
   version: string;
+  /** Solo en el sitio y mientras va por delante de npm: la próxima versión, y qué hacer con eso. */
+  next?: string;
+  notice?: string;
   language: string;
   docs: string;
   components: readonly ManifestPiece[];
@@ -141,14 +145,18 @@ function piece(entry: ContentEntry, item: DocsNavItem, base: string): ManifestPi
   };
 }
 
-/** El manifiesto de un idioma, con las piezas en el orden del menú. */
+/**
+ * El manifiesto de un idioma, con las piezas en el orden del menú. `next`, la próxima versión si el
+ * sitio va por delante de `version`, la publicada.
+ */
 export function buildManifest(
   entries: readonly ContentEntry[],
   version: string,
   {
     nav = DOCS_NAV as readonly DocsNavSection[],
     t = SITE_TEXT_ES as SiteText,
-  }: { nav?: readonly DocsNavSection[]; t?: SiteText } = {},
+    next = '',
+  }: { nav?: readonly DocsNavSection[]; t?: SiteText; next?: string } = {},
 ): Manifest {
   const base = t.markdown.base;
   const byId = new Map(entries.map((entry) => [pieceId(entry.path), entry]));
@@ -163,6 +171,7 @@ export function buildManifest(
     name: 'mimi',
     schema: MANIFEST_SCHEMA,
     version,
+    ...(next ? { next, notice: aheadNotice(t.lang, version, next) } : {}),
     language: t.lang,
     docs: `${base}/llms.txt`,
     components,

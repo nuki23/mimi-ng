@@ -53,6 +53,12 @@ html {
   scroll-padding-top: 4.5rem;
 }
 
+/* Con el aviso de versión a la vista (layout/site-notice.ts): lo que ocupa arriba de la cabecera desde
+   1024 px, con su borde. Lo resta el editor de temas, que llena el alto de la pantalla. */
+body:has([data-slot='site-notice']) {
+  --site-notice-height: calc(2.5rem + 1px);
+}
+
 /* Shiki en modo dual: los colores del código vienen de los temas github-light / github-dark
    (variables --shiki-*); el fondo es bg-muted. Cambiar a .dark no vuelve a resaltar. */
 .shiki-code span[style] {

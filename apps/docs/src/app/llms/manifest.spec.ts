@@ -3,6 +3,7 @@ import { type PieceGuide, pieceId, validatePieceGuide } from '../doc-page/piece-
 import { SITE_TEXT_EN } from '../i18n/en/site';
 import { missingTranslations } from '../i18n/translate';
 import { DOCS_NAV_EN, DOCS_NAV_ES } from '../layout/docs-nav';
+import { aheadNotice } from './ahead';
 import { CONTENT_EN, CONTENT_ES, type ContentEntry } from './content';
 import { buildLlms, LLMS_TEXT_EN, LLMS_TEXT_ES } from './llms';
 import { buildManifest, type Manifest } from './manifest';
@@ -155,6 +156,32 @@ describe('el manifiesto, mimi.json (IA.1)', () => {
       if (table?.kind !== 'table') throw new Error('falta la tabla de campos');
       const told = table.table.rows.flatMap((r) => [...r[0].matchAll(/`(\w+)`/g)].map((m) => m[1]));
       expect(told.sort()).toEqual([...new Set(all(manifest).flatMap(Object.keys))].sort());
+    }
+  });
+
+  it('si el sitio va por delante de npm, lo dicen mimi.json y llms.txt; si no, nada (0.13.0)', () => {
+    const site = { es: { nav: DOCS_NAV_ES }, en: { nav: DOCS_NAV_EN, t: SITE_TEXT_EN } };
+    for (const lang of ['es', 'en'] as const) {
+      const entries = lang === 'es' ? CONTENT_ES : CONTENT_EN;
+      const text = lang === 'es' ? LLMS_TEXT_ES : LLMS_TEXT_EN;
+      const ahead = buildManifest(entries, '0.12.0', { ...site[lang], next: '0.13.0' });
+      expect(ahead.version).toBe('0.12.0');
+      expect(ahead.next).toBe('0.13.0');
+      for (const part of ['0.12.0', '0.13.0', `@mimi-ng/cli/dist/catalog.${lang}.json`]) {
+        expect(ahead.notice).toContain(part);
+      }
+      const notice = aheadNotice(lang, '0.12.0', '0.13.0');
+      const files = buildLlms(entries, text, { ...site[lang], notice });
+      for (const file of [files.index, files.full]) {
+        expect(file.indexOf(notice)).toBeGreaterThan(0);
+        expect(file.indexOf(notice)).toBeLessThan(600);
+      }
+      // Sin próxima versión (y en el catálogo del paquete), ni los campos ni la frase.
+      const same = buildManifest(entries, '0.13.0', site[lang]);
+      expect('next' in same || 'notice' in same).toBe(false);
+      expect(buildLlms(entries, text, site[lang]).index).toBe(
+        files.index.replace(`${notice}\n\n`, ''),
+      );
     }
   });
 

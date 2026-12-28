@@ -17,6 +17,7 @@
       [attr.aria-label]="loadingText"
     ></div>
   }
+  <app-site-notice />
   <app-site-header />
   <!-- El menú del teléfono, en diferido (M.50): en el primer momento libre o al tocar su botón. -->
   @defer (on idle; when mobileNav.isOpen()) {

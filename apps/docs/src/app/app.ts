@@ -16,13 +16,14 @@ import { SitePresetService } from './core/site-preset.service';
 import { MobileNav } from './layout/mobile-nav';
 import { MobileNavService } from './layout/mobile-nav.service';
 import { SiteHeader } from './layout/site-header';
+import { SiteNotice } from './layout/site-notice';
 import { injectShellText } from './layout/shell-text';
 
 /** Rutas que se muestran sin el shell del sitio (la vista previa de los Blocks, B.1-g). */
 const isPreview = (url: string) => url.startsWith('/preview/');
 
 @Component({
-  imports: [RouterOutlet, SiteHeader, MobileNav],
+  imports: [RouterOutlet, SiteNotice, SiteHeader, MobileNav],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

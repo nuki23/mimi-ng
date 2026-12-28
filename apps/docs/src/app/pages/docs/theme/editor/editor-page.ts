@@ -17,7 +17,7 @@ import { injectEditorText } from './editor-text';
     <div
       data-page-content
       tabindex="-1"
-      class="grid gap-3 p-3 outline-none lg:h-[calc(100dvh_-_61px)] lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-4 lg:p-4"
+      class="grid gap-3 p-3 outline-none lg:h-[calc(100dvh_-_61px_-_var(--site-notice-height,0px))] lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-4 lg:p-4"
     >
       <aside
         [attr.aria-label]="t.panel"
