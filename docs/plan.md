@@ -80,6 +80,7 @@ Los comandos del punto 9 (y los 4 escenarios del punto 5) están en `docs/proces
 
 Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
+- 0.13.0-T1 · `auto/0.13.0-t1-2026-12-28` · modo autónomo · 28/12/2026
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
   (La 0.9.7 se publicó el 18/12/2026; registro en `docs/plan/version-1.0.md`.)
   (La 0.9.5 se publicó el 15/12/2026; registro en `docs/plan/version-1.0.md`.)
@@ -222,6 +223,19 @@ Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están 
 - [ ] 5.14 Prerender del showcase (se decide al llegar a la 1.0-18: trae `@angular/ssr`, dependencia nueva; decidido por el usuario el 07/12/2026. La 1.0-18 se hizo sin ella el 14/12/2026: la decide el usuario después) · v0.9.x · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.15 Badge interactivo · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.18 Migraciones automáticas con `ng update` (idea, sin detallar; anotada el 16/11/2026) · después de la 1.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
+
+## 0.13.0: las correcciones del usuario y las de las dos auditorías
+
+Detalle: [docs/plan/0.13.0.md](plan/0.13.0.md), con los hallazgos de cada tanda y las diez protecciones. Decidido por el usuario el 28/12/2026: ocho tandas, cada una con su rama y su PR, y **nada se publica hasta terminar la octava**. Sin rupturas; el mínimo de Angular sube a 22.3.
+
+- [~] 0.13.0-T1 Lo urgente, formularios y SSR · v0.13.0 · L · depende: — · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T2 Ventanas, accesibilidad, temas y rapidez · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T3 La CLI y la documentación · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T4 Construcción · v0.13.0 · L · depende: 0.13.0-T1, 0.13.0-T2 · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T5 El aspecto aprobado · v0.13.0 · L · depende: 0.13.0-T4 y los diseños que faltan · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T6 Los nueve Blocks · v0.13.0 · M · depende: 0.13.0-T5 · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T7 El sitio · v0.13.0 · L · depende: 0.13.0-T5 y los diseños que faltan · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T8 Revisión final (automática y a mano) · v0.13.0 · L · depende: todas · [docs/plan/0.13.0.md](plan/0.13.0.md)
 
 ## Hasta la 1.0.0: 0.9.0, 0.9.x y 1.0.0
 
