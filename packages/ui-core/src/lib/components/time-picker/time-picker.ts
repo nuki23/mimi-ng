@@ -5,6 +5,7 @@ import {
   LOCALE_ID,
   booleanAttribute,
   computed,
+  effect,
   inject,
   input,
   model,
@@ -135,6 +136,7 @@ const toTime = (value: unknown): number | null => mimiTimeToMinutes(value);
         [attr.aria-disabled]="readonly() || null"
         [attr.data-readonly]="readonly() ? '' : null"
         [attr.data-placeholder]="label() ? null : ''"
+        (blur)="open() || touch.emit()"
       >
         <svg
           aria-hidden="true"
@@ -251,7 +253,7 @@ export class MimiTimePicker implements FormValueControl<MimiTime | null>, MimiFi
   /** Título de la hoja en el teléfono. Por defecto, el `aria-label` o el `<label for>`. */
   readonly sheetTitle = input<string>();
 
-  /** Se cerró el panel: marca el control como tocado. */
+  /** Se cerró el panel, o el foco salió sin abrirlo: marca el control como tocado. */
   readonly touch = output<void>();
 
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
@@ -278,6 +280,10 @@ export class MimiTimePicker implements FormValueControl<MimiTime | null>, MimiFi
   readonly showInvalid = computed(() => this.invalid() && (this.touched() || this.dirty()));
 
   protected readonly open = signal(false);
+  /** Si se deshabilita o pasa a solo lectura con el panel abierto, se cierra. */
+  private readonly closeWhenLocked = effect(() => {
+    if (this.disabled() || this.readonly()) this.open.set(false);
+  });
   protected readonly lang = computed(() => this.locale() || this.defaultLocale);
   protected readonly hour12 = computed(() => {
     const cycle = this.hourCycle();

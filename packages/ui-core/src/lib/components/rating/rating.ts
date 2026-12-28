@@ -273,8 +273,12 @@ export class MimiRating implements FormValueControl<number | null>, MimiFieldCon
     // Dentro de mimi-form-field, su <label for> no nombra a un elemento que no es un campo: si el
     // grupo no tiene nombre propio, se nombra con esa etiqueta. En la fase de lectura, después de
     // que el form-field le pone el id (como Radio Group).
+    let named = false;
     afterRenderEffect({
       read: () => {
+        // En solo lectura el nombre es la puntuación: la etiqueta puesta antes la taparía.
+        if (this.readonly() && named) this.host.removeAttribute('aria-labelledby');
+        named = false;
         if (this.readonly() || this.ariaLabel() || this.ariaLabelledby() || !this.host.id) return;
         const id = this.host.id;
         // Desde la raíz del control (el documento, una sombra o el árbol aún sin conectar).
@@ -285,6 +289,7 @@ export class MimiRating implements FormValueControl<number | null>, MimiFieldCon
         if (!label) return;
         if (!label.id) label.id = `${id}-label`;
         this.host.setAttribute('aria-labelledby', label.id);
+        named = true;
       },
     });
     if (isDevMode()) {

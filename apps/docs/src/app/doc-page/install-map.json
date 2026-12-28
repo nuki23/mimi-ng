@@ -330,7 +330,7 @@
     "css": []
   },
   "toggle-group": {
-    "items": ["utils/light", "utils/pill", "utils/size"],
+    "items": ["utils/field-state", "utils/light", "utils/pill", "utils/size"],
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   },

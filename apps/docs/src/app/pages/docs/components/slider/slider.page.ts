@@ -134,6 +134,13 @@ export const SLIDER_PAGE: DocPage = {
         description: 'Límites. Con `[formField]`, salen del esquema (`min` y `max`).',
       },
       {
+        name: 'bounds',
+        type: '[number, number]',
+        default: '—',
+        description:
+          'Los dos límites juntos; ganan a `min` y `max`. Para un `range` con `[formField]`, cuyo esquema no los da.',
+      },
+      {
         name: 'step',
         type: 'number',
         default: '1',

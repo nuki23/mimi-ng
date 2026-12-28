@@ -62,7 +62,7 @@ export const NUMBER_INPUT_PAGE_EN: Translation<typeof NUMBER_INPUT_PAGE> = {
       },
       {
         description:
-          'Limits (also from the form). An out-of-range value is drawn clamped without changing the model.',
+          'Limits (also from the form). An out-of-range value shows as it is and is clamped when edited.',
       },
       {
         description: 'Step for ↑/↓ and for − and +; on leaving the field, the value rounds to it.',

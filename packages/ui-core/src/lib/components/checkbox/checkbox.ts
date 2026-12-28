@@ -64,7 +64,7 @@ export const MIMI_CHECKBOX_BOX_STYLES = cn(
       [id]="controlId()"
       [class]="boxClasses"
       [disabled]="disabled()"
-      [attr.aria-checked]="indeterminate() ? 'mixed' : checked()"
+      [attr.aria-checked]="indeterminate() ? 'mixed' : !!checked()"
       [attr.aria-invalid]="showInvalid() || null"
       [attr.aria-required]="required() || null"
       [attr.aria-readonly]="readonly() || null"
@@ -156,7 +156,7 @@ export class MimiCheckbox implements FormCheckboxControl, MimiFieldControl {
   private readonly control = viewChild.required<ElementRef<HTMLButtonElement>>('control');
 
   /** Estado del formulario, con los errores, para el mensaje de mimi-form-field. */
-  readonly fieldState = injectFieldState();
+  readonly fieldState = injectFieldState(() => this.reset());
 
   /** El botón interno: mimi-form-field le agrega el aria-describedby del mensaje. */
   get controlElement(): HTMLElement {
@@ -207,6 +207,11 @@ export class MimiCheckbox implements FormCheckboxControl, MimiFieldControl {
       return;
     }
     this.checked.update((value) => !value);
+  }
+
+  /** Lo llama el formulario al reiniciarse: deja de ser mixta. */
+  reset(): void {
+    this.indeterminate.set(false);
   }
 
   /** Enfoca el botón. Lo usa Signal Forms para llevar el foco al campo con error. */

@@ -691,6 +691,7 @@
       "registryDependencies": [
         "utils/cn",
         "utils/control-styles",
+        "utils/field-state",
         "utils/light",
         "utils/pill",
         "utils/size"
@@ -890,7 +891,13 @@
         "@angular/cdk": "^22.3.2",
         "@angular/forms": "^22.3.0"
       },
-      "registryDependencies": ["checkbox", "utils/cn", "utils/list-pill", "utils/size"]
+      "registryDependencies": [
+        "checkbox",
+        "utils/cn",
+        "utils/field-state",
+        "utils/list-pill",
+        "utils/size"
+      ]
     },
     "textarea": {
       "type": "component",

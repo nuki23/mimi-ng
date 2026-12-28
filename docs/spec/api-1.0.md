@@ -344,10 +344,10 @@ Agregado en la 0.9.4 (G5.9, D14), después de congelar la API: es una adición, 
 
 ### form-field
 
-| Pieza           | Selector          | Entradas                                                           | Salidas |
-| --------------- | ----------------- | ------------------------------------------------------------------ | ------- |
-| `MimiFormError` | `mimi-form-error` | comunes: class                                                     | —       |
-| `MimiFormField` | `mimi-form-field` | `label`, `errors`, `description`, `hint`, comunes: required, class | —       |
+| Pieza           | Selector          | Entradas                                                                        | Salidas |
+| --------------- | ----------------- | ------------------------------------------------------------------------------- | ------- |
+| `MimiFormError` | `mimi-form-error` | comunes: class                                                                  | —       |
+| `MimiFormField` | `mimi-form-field` | `label`, `errors`, `description`, `hint`, `showError`, comunes: required, class | —       |
 
 - **Variables propias** (`--mimi-…`): field-error, field-gap, field-label-size, field-label-weight.
 - **Exports** (`index.ts`): `MIMI_ERROR_MESSAGES`, `MIMI_ERROR_MESSAGES_EN`, `MIMI_ERROR_MESSAGES_ES`, `MimiErrorMessage`, `MimiErrorMessages`, `MimiFormError`, `MimiFormField`, `MimiFormFieldImports`, `mimiErrorText`, `provideMimiErrorMessages`, `withMessage`.
@@ -586,9 +586,9 @@ Agregado en la 0.9.4 (G5.1, D14), después de congelar la API: es una adición, 
 
 ### slider
 
-| Pieza        | Selector      | Entradas                                                                                                                                                                               | Salidas |
-| ------------ | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `MimiSlider` | `mimi-slider` | `size`, `[(value)]`, `range`, `min`, `max`, `step`, `marks`, `format`, `showValue`, comunes: disabled, readonly, invalid, touched, dirty, required, aria-label, aria-labelledby, class | `touch` |
+| Pieza        | Selector      | Entradas                                                                                                                                                                                         | Salidas |
+| ------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| `MimiSlider` | `mimi-slider` | `size`, `[(value)]`, `range`, `min`, `max`, `bounds`, `step`, `marks`, `format`, `showValue`, comunes: disabled, readonly, invalid, touched, dirty, required, aria-label, aria-labelledby, class | `touch` |
 
 - **Textos** `MimiSliderText`: minimum, maximum.
 - **Variables propias** (`--mimi-…`): slider-fill, slider-h, slider-height, slider-thumb, slider-thumb-s, slider-thumb-shadow, slider-thumb-size, slider-track.
@@ -760,10 +760,10 @@ Agregado en la 0.9.4 (G5.5, D14), después de congelar la API: es una adición, 
 
 ### tree
 
-| Pieza                  | Selector                    | Entradas                                                                                                                        | Salidas |
-| ---------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `MimiTreeNodeTemplate` | `ng-template[mimiTreeNode]` | —                                                                                                                               | —       |
-| `MimiTree`             | `mimi-tree`                 | `size`, `nodes`, `[(value)]`, `multiple`, `[(expanded)]`, `loadChildren`, comunes: disabled, aria-label, aria-labelledby, class | `touch` |
+| Pieza                  | Selector                    | Entradas                                                                                                                                                                     | Salidas |
+| ---------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `MimiTreeNodeTemplate` | `ng-template[mimiTreeNode]` | —                                                                                                                                                                            | —       |
+| `MimiTree`             | `mimi-tree`                 | `size`, `nodes`, `[(value)]`, `multiple`, `[(expanded)]`, `loadChildren`, comunes: disabled, readonly, invalid, touched, dirty, required, aria-label, aria-labelledby, class | `touch` |
 
 - **Textos** `MimiTreeText`: loading, loadError.
 - **Variables propias** (`--mimi-…`): tree-bg, tree-font-size, tree-hover, tree-indent, tree-padding, tree-row-h, tree-row-height, tree-row-radius, tree-selected, tree-selected-fg, tree-text.

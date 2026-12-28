@@ -5,6 +5,7 @@ import {
   LOCALE_ID,
   booleanAttribute,
   computed,
+  effect,
   inject,
   input,
   model,
@@ -124,6 +125,7 @@ let nextId = 0;
         [attr.aria-disabled]="readonly() || null"
         [attr.data-readonly]="readonly() ? '' : null"
         [attr.data-placeholder]="label() ? null : ''"
+        (blur)="open() || touch.emit()"
       >
         <svg
           aria-hidden="true"
@@ -278,7 +280,7 @@ export class MimiDateRangePicker
   /** Título de la hoja en el teléfono. Por defecto, el `aria-label` o el `<label for>`. */
   readonly sheetTitle = input<string>();
 
-  /** Se cerró el panel: marca el control como tocado. */
+  /** Se cerró el panel, o el foco salió sin abrirlo: marca el control como tocado. */
   readonly touch = output<void>();
 
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
@@ -298,7 +300,7 @@ export class MimiDateRangePicker
         'flex w-full shrink-0 flex-row flex-nowrap gap-1.5 overflow-x-auto overscroll-x-contain px-[var(--mimi-date-picker-padding,12px)] pb-1 [scrollbar-width:none]'
       : 'flex w-[var(--mimi-date-range-presets-width,max(130px,var(--mimi-list-h,0px)*4.2))] shrink-0 flex-col gap-0.5 border-e-[length:var(--mimi-border-width,1px)] border-border p-2',
   );
-  readonly fieldState = injectFieldState();
+  readonly fieldState = injectFieldState(() => this.reset());
   get controlElement(): HTMLElement {
     return this.trigger().nativeElement;
   }
@@ -323,6 +325,12 @@ export class MimiDateRangePicker
   protected readonly open = signal(false);
   /** Inicio elegido mientras falta el fin (no está en el modelo). */
   protected readonly startPick = signal<MimiDate | null>(null);
+  /** Si se deshabilita o pasa a solo lectura con el panel abierto, se cierra. */
+  private readonly closeWhenLocked = effect(() => {
+    if (!this.disabled() && !this.readonly()) return;
+    this.startPick.set(null);
+    this.open.set(false);
+  });
   protected readonly presetOn = PRESET.on;
   protected readonly presetOff = PRESET.off;
   /** En la fila de la hoja, cada atajo con borde y el alto de una opción (44 con el dedo). */
@@ -375,7 +383,13 @@ export class MimiDateRangePicker
     this.trigger().nativeElement.focus(options);
   }
 
+  /** Lo llama el formulario al reiniciarse: descarta el inicio elegido sin fin. */
+  reset(): void {
+    this.startPick.set(null);
+  }
+
   protected pickDay(date: MimiDate): void {
+    if (this.disabled() || this.readonly()) return;
     const start = this.startPick();
     if (start === null) {
       this.startPick.set(date);
@@ -386,6 +400,7 @@ export class MimiDateRangePicker
   }
 
   protected pickPreset(preset: MimiDateRangePreset): void {
+    if (this.disabled() || this.readonly()) return;
     this.startPick.set(null);
     this.value.set({ ...preset.range });
   }

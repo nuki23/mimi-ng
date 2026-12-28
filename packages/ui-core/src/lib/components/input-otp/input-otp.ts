@@ -152,7 +152,7 @@ const SEPARATOR_CLASSES =
       type="text"
       class="absolute inset-0 h-full w-full pointer-coarse:top-1/2 pointer-coarse:h-[max(100%,2.75rem)] pointer-coarse:-translate-y-1/2 cursor-text border-0 bg-transparent p-0 text-base text-transparent caret-transparent opacity-0 outline-none disabled:cursor-not-allowed"
       [id]="controlId()"
-      [value]="value() ?? ''"
+      [value]="text()"
       [disabled]="disabled()"
       [readOnly]="readonly()"
       [attr.maxlength]="safeLength()"
@@ -243,14 +243,19 @@ export class MimiInputOtp implements FormValueControl<string>, MimiFieldControl 
   private static nextId = 0;
   private readonly baseId = `mimi-input-otp-${MimiInputOtp.nextId++}`;
   protected readonly controlId = computed(() => this.id() || this.baseId);
-  readonly showInvalid = computed(() => this.invalid() && (this.touched() || this.dirty()));
+  /** A medio escribir todavía no es un error: se muestra al salir, al completarlo o al vaciarlo. */
+  readonly showInvalid = computed(
+    () => this.invalid() && (this.touched() || (this.dirty() && this.state() !== 'partial')),
+  );
   protected readonly focused = signal(false);
 
   protected readonly safeLength = computed(() => {
     const n = Math.floor(this.length());
     return Number.isFinite(n) && n > 0 ? n : 6;
   });
-  private readonly chars = computed(() => this.clean(this.value() ?? ''));
+  /** El valor como texto: un formulario puede mandar `null` o un número. */
+  protected readonly text = computed(() => String(this.value() ?? ''));
+  private readonly chars = computed(() => this.clean(this.text()));
   protected readonly state = computed(() => {
     const n = this.chars().length;
     return n === 0 ? 'empty' : n >= this.safeLength() ? 'complete' : 'partial';
@@ -293,6 +298,11 @@ export class MimiInputOtp implements FormValueControl<string>, MimiFieldControl 
       this.userClass(),
     ),
   );
+
+  /** Enfoca el campo. Lo usa Signal Forms para llevar el foco al campo con error. */
+  focus(options?: FocusOptions): void {
+    this.field().nativeElement.focus(options);
+  }
 
   /** Solo los caracteres válidos, hasta la longitud (quita espacios y guiones de lo pegado). */
   private clean(text: string): string {

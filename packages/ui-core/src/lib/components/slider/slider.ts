@@ -147,7 +147,7 @@ const FILL = {
         [attr.data-dragging]="dragging() === $index ? '' : null"
         (keydown)="onKeydown($event, $index)"
         (focus)="focused.set($index)"
-        (blur)="onThumbBlur()"
+        (blur)="onThumbBlur($event)"
       >
         @if (thumb.bubble) {
           <!-- En alto contraste, con borde: si no, el valor parece parte de la etiqueta que tapa. -->
@@ -199,6 +199,12 @@ export class MimiSlider implements FormValueControl<MimiSliderValue>, MimiFieldC
   readonly max = input<NonNullable<MimiSliderValue> | undefined, unknown>(undefined, {
     transform: optionalNumber,
   });
+  /**
+   * Los dos límites, `[mínimo, máximo]`; ganan a `min` y `max`. Es la forma de ponerlos con
+   * `[formField]`: ahí Angular no deja enlazar `min` ni `max`, y el esquema no los admite para un
+   * rango.
+   */
+  readonly bounds = input<readonly [number, number]>();
   readonly step = input(1, { transform: numberAttribute });
   /** Marcas sobre la pista, con su texto debajo si lo tienen. */
   readonly marks = input<readonly MimiSliderMark[]>([]);
@@ -228,14 +234,28 @@ export class MimiSlider implements FormValueControl<MimiSliderValue>, MimiFieldC
   get controlElement(): HTMLElement {
     return this.thumbEls()[0]?.nativeElement ?? this.host;
   }
+  /** Con `range`, la etiqueta nombra al grupo: cada pulgar ya dice «mínimo» o «máximo». */
+  get labelledElement(): HTMLElement {
+    return this.range() ? this.host : this.controlElement;
+  }
+  /** El segundo pulgar lleva la misma ayuda y el mismo error que el primero. */
+  get describedElements(): HTMLElement[] {
+    return this.thumbEls()
+      .slice(1)
+      .map((thumb) => thumb.nativeElement);
+  }
   readonly showInvalid = computed(() => this.invalid() && (this.touched() || this.dirty()));
 
   protected readonly focused = signal<number | null>(null);
   protected readonly dragging = signal<number | null>(null);
 
   // El tipo de `min` y `max` es el del valor (lo exige `FormValueControl`); se usa el número.
-  private readonly lo = computed(() => Math.min(first(this.min()) ?? 0, first(this.max()) ?? 100));
-  private readonly hi = computed(() => Math.max(first(this.min()) ?? 0, first(this.max()) ?? 100));
+  private readonly limits = computed(() => {
+    const [min, max] = this.bounds() ?? [first(this.min()) ?? 0, first(this.max()) ?? 100];
+    return { lo: Math.min(min, max), hi: Math.max(min, max) };
+  });
+  private readonly lo = computed(() => this.limits().lo);
+  private readonly hi = computed(() => this.limits().hi);
   /** Los valores que se pintan (acotados y en orden), sin tocar el modelo. */
   private readonly values = computed<number[]>(() => {
     const value = this.value();
@@ -387,7 +407,7 @@ export class MimiSlider implements FormValueControl<MimiSliderValue>, MimiFieldC
 
   protected onPointerMove(event: PointerEvent): void {
     const index = this.dragging();
-    if (index === null) return;
+    if (index === null || this.disabled() || this.readonly()) return;
     const value = this.valueAt(event.clientX);
     if (value !== null) this.setThumb(index, value);
   }
@@ -401,9 +421,16 @@ export class MimiSlider implements FormValueControl<MimiSliderValue>, MimiFieldC
     this.touch.emit();
   }
 
-  protected onThumbBlur(): void {
+  /** Pasar de un pulgar al otro no es salir del control. */
+  protected onThumbBlur(event: FocusEvent): void {
     this.focused.set(null);
-    if (this.dragging() === null) this.touch.emit();
+    if (this.dragging() !== null || this.host.contains(event.relatedTarget as Node | null)) return;
+    this.touch.emit();
+  }
+
+  /** Enfoca el primer pulgar. Lo usa Signal Forms para llevar el foco al campo con error. */
+  focus(options?: FocusOptions): void {
+    this.controlElement.focus(options);
   }
 
   /** El valor bajo una posición del puntero (con el paso; en RTL, de derecha a izquierda). */

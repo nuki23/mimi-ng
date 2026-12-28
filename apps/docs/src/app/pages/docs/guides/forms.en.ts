@@ -19,6 +19,20 @@ export const FORMS_EN: Translation<typeof FORMS_ES> = {
       ],
     },
     {
+      title: 'Good to know',
+      blocks: [
+        {
+          items: [
+            'With `[formField]`, disabled and read-only go in the schema: `disabled(p.field)` and `readonly(p.field)`. Angular does not allow `[disabled]` or `[readonly]` in the template next to `[formField]`.',
+            'In Signal Forms, `required()` accepts an empty list. To ask for at least one item (multiple Combobox, Tags Input, Tree with checkboxes), use `minLength(p.field, 1)`. In Reactive Forms, `Validators.required` does reject it.',
+            'A range [Slider](/docs/components/slider) with `[formField]` takes its limits from `[bounds]="[18, 99]"`: the schema’s `min()` and `max()` are for a single number.',
+            'Calendar is not a form control: in a form, use [Date Picker](/docs/components/date-picker) or [Date Range](/docs/components/date-range).',
+            'A group error (two fields that do not match) belongs to no control. Show it with `[showError]` on the control and on Form Field, and write the text in `<mimi-form-error>`.',
+          ],
+        },
+      ],
+    },
+    {
       title: 'Sign-in',
       blocks: [
         {

@@ -461,6 +461,7 @@ const SEARCH_INPUT_CLASSES =
             [attr.data-size]="sized.effective()"
             [attr.inert]="state() === 'closed' ? '' : null"
             (mousedown)="onPanelMousedown($event)"
+            (focusout)="onFocusOut($event)"
           >
             <ng-container [mimiSheetOutlet]="searchContent" />
           </div>
@@ -870,8 +871,8 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
     untracked(() => (open ? this.show() : this.hide()));
   });
 
-  private readonly closeWhenDisabled = effect(() => {
-    if (this.disabled()) untracked(() => this.open.set(false));
+  private readonly closeWhenLocked = effect(() => {
+    if (this.disabled() || this.readonly()) untracked(() => this.open.set(false));
   });
 
   /** Rodeo: con buscador, el foco pasa al input al abrir (aria no lo mueve). */
@@ -1022,6 +1023,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
 
   /** Elige la opción de esa clave y cierra. Elegir la ya elegida solo cierra. */
   protected pick(key: string): void {
+    if (this.disabled() || this.readonly()) return;
     const option = this.rows().find((row) => row.key === key)?.option;
     if (!option || option.disabled) return;
     this.value.set(option.value as T);
@@ -1069,6 +1071,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
 
   /** Quita el valor (botón de limpiar). */
   protected clear(): void {
+    if (this.disabled() || this.readonly()) return;
     this.value.set(null);
     this.refocus();
   }

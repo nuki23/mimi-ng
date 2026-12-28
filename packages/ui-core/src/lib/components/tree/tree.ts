@@ -21,6 +21,7 @@ import {
   output,
   signal,
   untracked,
+  viewChild,
   viewChildren,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
@@ -28,6 +29,11 @@ import { MIMI_CHECKBOX_BOX_STYLES } from '@/components/ui/checkbox/checkbox';
 import { cn } from '@/components/ui/utils/cn';
 import { MimiListPill, listPillStyles } from '@/components/ui/utils/list-pill';
 import { MimiSized } from '@/components/ui/utils/size';
+import {
+  MIMI_FIELD_CONTROL,
+  type MimiFieldControl,
+  injectFieldState,
+} from '@/components/ui/utils/field-state';
 import { MIMI_TREE_TEXT } from './tree-texts';
 
 /*
@@ -176,15 +182,20 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
  */
 @Component({
   selector: 'mimi-tree',
+  // mimi-form-field lo encuentra por este token: le pone el nombre, la ayuda y el error.
+  providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiTree }],
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   imports: [MimiTreeOutlet, MimiListPill],
   template: `
     <div
+      #tree
       role="tree"
       [attr.aria-label]="ariaLabel() || null"
       [attr.aria-labelledby]="ariaLabelledby() || null"
       [attr.aria-describedby]="ariaDescribedby() || null"
       [attr.aria-disabled]="disabled() || null"
+      [attr.aria-invalid]="showInvalid() || null"
+      [attr.aria-required]="required() || null"
       [attr.aria-busy]="busy() || null"
       class="flex flex-col gap-px outline-none"
       [class]="pillStyles"
@@ -209,7 +220,7 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
             [attr.data-state]="rowState(row)"
             [attr.data-disabled]="row.node.disabled || null"
             [attr.data-selected]="!multiple() && value() === row.node.id ? '' : null"
-            [tabindex]="row.node.id === tabStop() ? 0 : -1"
+            [tabindex]="!disabled() && row.node.id === tabStop() ? 0 : -1"
             [class]="rowClasses"
             [style.--mimi-tree-level]="row.level - 1"
             [style.padding-inline-start]="indentOf(row.level)"
@@ -338,6 +349,8 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
     '[class]': 'classes()',
     '[attr.data-multiple]': 'multiple() || null',
     '[attr.data-disabled]': 'disabled() || null',
+    '[attr.data-readonly]': 'readonly() ? "" : null',
+    '[attr.data-invalid]': 'showInvalid() ? "" : null',
     // aria-* van al elemento con role="tree".
     '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
@@ -345,7 +358,9 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MimiTree<T = unknown> implements FormValueControl<string | null | string[]> {
+export class MimiTree<T = unknown>
+  implements FormValueControl<string | null | string[]>, MimiFieldControl
+{
   /** Los nodos de primer nivel. */
   readonly nodes = input<MimiTreeNode<T>[]>([]);
   /** El id elegido (simple) o los ids marcados (`multiple`). */
@@ -357,6 +372,16 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
   /** Pide los hijos de un nodo con `hasChildren` (sin `children`) la primera vez que se abre. */
   readonly loadChildren = input<(node: MimiTreeNode<T>) => Promise<MimiTreeNode<T>[]>>();
   readonly disabled = input(false, { transform: booleanAttribute });
+  /**
+   * Solo lectura: se recorre y se abre, pero no cambia lo elegido. Sin `aria-readonly`: ARIA no lo
+   * admite en un árbol.
+   */
+  readonly readonly = input(false, { transform: booleanAttribute });
+  /** Los pasa el formulario. Se muestra el error si es inválido y se tocó o modificó. */
+  readonly invalid = input(false, { transform: booleanAttribute });
+  readonly touched = input(false, { transform: booleanAttribute });
+  readonly dirty = input(false, { transform: booleanAttribute });
+  readonly required = input(false, { transform: booleanAttribute });
   readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' });
   /** Ids de textos que describen el control: se suman a los propios y a los de Form Field. */
@@ -375,6 +400,16 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
   private readonly markDestroyed = inject(DestroyRef).onDestroy(() => (this.destroyed = true));
   protected readonly nodeTemplate = contentChild(MimiTreeNodeTemplate);
   private readonly items = viewChildren<ElementRef<HTMLElement>>('item');
+  private readonly tree = viewChild.required<ElementRef<HTMLElement>>('tree');
+
+  /** Estado del formulario, con los errores, para el mensaje de mimi-form-field. */
+  readonly fieldState = injectFieldState();
+  /** El `role="tree"`: mimi-form-field le pone el nombre y el aria-describedby del mensaje. */
+  get controlElement(): HTMLElement {
+    return this.tree().nativeElement;
+  }
+  /** Error visible (inválido y tocado o modificado). Lo lee también mimi-form-field. */
+  readonly showInvalid = computed(() => this.invalid() && (this.touched() || this.dirty()));
 
   /** Hijos cargados con `loadChildren`, por id del padre. */
   private readonly loaded = signal(new Map<string, MimiTreeNode<T>[]>());
@@ -394,6 +429,8 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
       'flex flex-col rounded-[var(--mimi-list-panel-radius,var(--mimi-radius-card))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-tree-bg,var(--mimi-card))] p-[var(--mimi-tree-padding,6px)] text-[length:var(--mimi-tree-text,var(--mimi-tree-font-size,0.84375rem))] text-card-foreground shadow-neutral',
       // Deshabilitado entero: la misma opacidad que los demás controles (field-styles, 12/11/2026).
       'data-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]',
+      // El borde de error de los campos.
+      this.showInvalid() && 'border-[color:var(--mimi-input-error,var(--mimi-destructive))]',
       this.userClass(),
     ),
   );
@@ -575,6 +612,7 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
   // ── Acciones ─────────────────────────────────────────────────────────────────────────
 
   private setExpanded(node: MimiTreeNode<T>, open: boolean): void {
+    if (this.disabled()) return;
     const current = this.expandedSet();
     if (current.has(node.id) === open) {
       if (open && this.status().get(node.id) === 'error') void this.load(node);
@@ -669,13 +707,22 @@ export class MimiTree<T = unknown> implements FormValueControl<string | null | s
   /** Enter, Espacio o clic en la fila. */
   private activate(row: Row<T>, key: 'enter' | 'space' | 'click'): void {
     if (this.disabled() || row.node.disabled) return;
+    const editable = !this.readonly();
     if (this.multiple()) {
       if (key === 'enter' && row.expandable) this.toggleExpanded(row.node);
-      else this.check(row.node, this.checkStates().get(row.node.id) !== 'checked');
+      else if (editable) {
+        this.check(row.node, this.checkStates().get(row.node.id) !== 'checked');
+      }
       return;
     }
     if (row.expandable) this.toggleExpanded(row.node);
-    else this.value.set(row.node.id);
+    else if (editable) this.value.set(row.node.id);
+  }
+
+  /** Enfoca la parada de Tab. Lo usa Signal Forms para llevar el foco al campo con error. */
+  focus(options?: FocusOptions): void {
+    const index = this.nodeRows().findIndex((row) => row.node.id === this.tabStop());
+    this.items()[index]?.nativeElement.focus(options);
   }
 
   // ── Eventos ──────────────────────────────────────────────────────────────────────────

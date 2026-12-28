@@ -101,6 +101,10 @@ export const FORM_FIELD_PAGE_EN: Translation<typeof FORM_FIELD_PAGE> = {
         description:
           'This field’s messages, per error key. The validator’s `message` wins over them.',
       },
+      {
+        description:
+          'Shows the message by hand, for a group error; write the text in `<mimi-form-error>`.',
+      },
       { description: 'Container classes. Merged with `cn()`: yours win.' },
     ],
     parts: [

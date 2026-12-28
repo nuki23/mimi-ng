@@ -23,6 +23,10 @@ export const MIMI_ERROR_MESSAGES_EN: MimiErrorMessages = {
   min: (e) => `The minimum value is ${e['min']}.`,
   max: (e) => `The maximum value is ${e['max']}.`,
   pattern: 'The format is not valid.',
+  mindate: 'The date is too early.',
+  maxdate: 'The date is too late.',
+  parse: 'This value is not valid.',
+  mask: 'This value is not complete.',
   default: 'Check this field.',
 };
 
@@ -35,6 +39,10 @@ export const MIMI_ERROR_MESSAGES_ES: MimiErrorMessages = {
   min: (e) => `El valor mínimo es ${e['min']}.`,
   max: (e) => `El valor máximo es ${e['max']}.`,
   pattern: 'El formato no es válido.',
+  mindate: 'La fecha es demasiado temprana.',
+  maxdate: 'La fecha es demasiado tardía.',
+  parse: 'Este valor no es válido.',
+  mask: 'Falta completar este valor.',
   default: 'Revisa este campo.',
 };
 

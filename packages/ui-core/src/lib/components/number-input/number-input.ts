@@ -8,6 +8,7 @@ import {
   computed,
   inject,
   input,
+  linkedSignal,
   model,
   output,
   signal,
@@ -82,8 +83,8 @@ const REPEAT_EVERY = 80;
  * ```
  *
  * Implementa `FormValueControl<number | null>`: funciona con `[formField]`, `formControlName` y
- * `[(ngModel)]`. Vacío es `null`. Un valor fuera de rango que llega de fuera se pinta acotado sin
- * reescribir el modelo.
+ * `[(ngModel)]`. Vacío es `null`. Un valor fuera de rango que llega de fuera se pinta tal cual: se
+ * acota al editarlo.
  */
 @Component({
   selector: 'mimi-number-input',
@@ -224,7 +225,7 @@ export class MimiNumberInput implements FormValueControl<number | null>, MimiFie
   private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
 
   /** Estado del formulario, para el mensaje de mimi-form-field. */
-  readonly fieldState = injectFieldState();
+  readonly fieldState = injectFieldState(() => this.reset());
   /** El input: mimi-form-field le agrega el aria-describedby del mensaje. */
   get controlElement(): HTMLElement {
     return this.field().nativeElement;
@@ -235,9 +236,8 @@ export class MimiNumberInput implements FormValueControl<number | null>, MimiFie
   protected readonly controlId = computed(() => this.id() || this.baseId);
   readonly showInvalid = computed(() => this.invalid() && (this.touched() || this.dirty()));
 
-  /** Con el foco: el texto que se escribe (sin formato). */
+  /** Con el foco se ve el texto que se escribe, sin formato. */
   protected readonly editing = signal(false);
-  protected readonly draft = signal('');
 
   private readonly localeId = computed(() => this.locale() || this.appLocale);
   private readonly formatter = computed(
@@ -256,11 +256,21 @@ export class MimiNumberInput implements FormValueControl<number | null>, MimiFie
     };
   });
 
-  /** El valor que se pinta: acotado, sin tocar el modelo. */
+  /**
+   * El valor que se pinta: el del modelo, también fuera de `min`/`max` (lo que se ve es lo que se
+   * envía; el formulario dice si es un error). Se acota al editarlo o al dar un paso.
+   */
   protected readonly shown = computed(() => {
     const value = this.value();
-    return value === null || !Number.isFinite(value) ? null : this.clamp(value);
+    return Number.isFinite(value) ? value : null;
   });
+  /** El valor como se edita: sin formato ni separador de miles. */
+  private readonly editable = computed(() => {
+    const shown = this.shown();
+    return shown === null ? '' : this.plain().format(shown);
+  });
+  /** Con el foco: el texto que se escribe. Si el valor cambia por fuera, lo sigue. */
+  protected readonly draft = linkedSignal(() => this.editable());
   protected readonly display = computed(() => {
     if (this.editing()) return this.draft();
     const shown = this.shown();
@@ -316,17 +326,30 @@ export class MimiNumberInput implements FormValueControl<number | null>, MimiFie
 
   protected startEditing(): void {
     if (this.editing()) return;
-    const shown = this.shown();
-    this.draft.set(shown === null ? '' : this.plain().format(shown));
+    this.draft.set(this.editable());
     this.editing.set(true);
   }
 
-  /** Lee el texto, redondea al paso y acota. Un texto que no es un número se descarta. */
+  /** Lo llama el formulario al reiniciarse: lo escrito sin confirmar se descarta. */
+  reset(): void {
+    this.draft.set(this.editable());
+  }
+
+  /** Enfoca el campo. Lo usa Signal Forms para llevar el foco al campo con error. */
+  focus(options?: FocusOptions): void {
+    this.field().nativeElement.focus(options);
+  }
+
+  /**
+   * Lee el texto, redondea al paso y acota. Un texto que no es un número se descarta, y sin
+   * cambios no se toca el valor (salir de un campo fuera de rango no lo corrige a escondidas).
+   */
   protected commit(): void {
     if (!this.editing()) return;
     const parsed = this.parse(this.draft());
+    const unchanged = this.draft() === this.editable();
     this.editing.set(false);
-    if (this.readonly() || this.disabled()) return;
+    if (this.readonly() || this.disabled() || unchanged) return;
     if (parsed === null) {
       if (this.value() !== null) this.value.set(null);
       return;
@@ -338,6 +361,7 @@ export class MimiNumberInput implements FormValueControl<number | null>, MimiFie
 
   protected onKeydown(event: KeyboardEvent): void {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (this.disabled() || this.readonly()) return;
     const step = this.step();
     const actions: Record<string, () => void> = {
       ArrowUp: () => this.stepBy(step),

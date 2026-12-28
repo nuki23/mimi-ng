@@ -135,6 +135,8 @@ const toHsv = (hex: string): MimiHsv | null => {
 };
 const fromHsv = (hsv: MimiHsv) => mimiRgbToHex(mimiHsvToRgb(hsv));
 
+const NO_COLOR: MimiHsv = { h: 0, s: 0, v: 0 };
+
 let nextId = 0;
 
 /**
@@ -182,6 +184,7 @@ let nextId = 0;
         [attr.aria-valuetext]="saturation() + ' %'"
         [attr.aria-disabled]="disabled() || null"
         [attr.aria-readonly]="readonly() || null"
+        [attr.aria-invalid]="showInvalid() || null"
         (keydown)="onAxisKeydown($event, 's')"
       ></span>
       <span
@@ -289,7 +292,7 @@ let nextId = 0;
         [disabled]="disabled()"
         [readOnly]="readonly()"
         [attr.aria-label]="texts.value"
-        [attr.aria-invalid]="draftInvalid() || null"
+        [attr.aria-invalid]="draftInvalid() || showInvalid() || null"
         [attr.aria-describedby]="clipped() ? clippedId : null"
         (input)="draft.set($any($event.target).value)"
         (keydown.enter)="commitDraft()"
@@ -364,7 +367,9 @@ let nextId = 0;
     '[class]': 'classes()',
     '[attr.data-disabled]': 'disabled() ? "" : null',
     '[attr.data-readonly]': 'readonly() ? "" : null',
+    '[attr.data-invalid]': 'showInvalid() ? "" : null',
     '[attr.aria-label]': 'null',
+    '(focusout)': 'onFocusOut($event)',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -396,7 +401,8 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
   private readonly saturationSlider =
     viewChild.required<ElementRef<HTMLElement>>('saturationSlider');
   private readonly hueBar = viewChild.required<ElementRef<HTMLElement>>('hueBar');
-  readonly fieldState = injectFieldState();
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  readonly fieldState = injectFieldState(() => this.reset());
   get controlElement(): HTMLElement {
     return this.saturationSlider().nativeElement;
   }
@@ -433,14 +439,20 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
     ),
   );
 
+  /** El valor como texto: un formulario puede mandar `null`. */
+  private readonly valueText = computed(() => String(this.value() ?? ''));
+
   /**
    * HSV que se pinta. Sigue al valor, pero si el valor es el mismo hex que ya da este HSV, no se
-   * recalcula (no saltan los pulgares al redondear), y un gris o un negro conservan el tono.
+   * recalcula (no saltan los pulgares al redondear), y un gris o un negro conservan el tono. Sin
+   * valor vuelve al principio; con un texto que no es un color se queda como estaba.
    */
   private readonly hsv = linkedSignal<string, MimiHsv>({
-    source: () => mimiNormalizeHex(this.value()) ?? '',
-    computation: (hex, previous) => {
-      const before = previous?.value ?? { h: 0, s: 0, v: 0 };
+    source: () => this.valueText(),
+    computation: (text, previous) => {
+      const before = previous?.value ?? NO_COLOR;
+      if (!text) return NO_COLOR;
+      const hex = mimiNormalizeHex(text);
       if (!hex) return before;
       if (previous && fromHsv(before) === hex) return before;
       const next = toHsv(hex);
@@ -460,13 +472,14 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
   );
 
   protected readonly shownFormat = linkedSignal<MimiColorFormat>(() => this.format());
-  /** El texto del campo: el valor en el formato elegido, o lo que se está escribiendo. */
-  protected readonly draft = linkedSignal(() => {
-    const value = this.value();
-    const hex = mimiNormalizeHex(value);
-    if (!hex) return value;
+  /** El valor en el formato elegido. */
+  private readonly shownValue = computed(() => {
+    const hex = mimiNormalizeHex(this.valueText());
+    if (!hex) return this.valueText();
     return this.shownFormat() === 'oklch' ? mimiFormatOklch(hex) : hex;
   });
+  /** El texto del campo: el valor, o lo que se está escribiendo. */
+  protected readonly draft = linkedSignal(() => this.shownValue());
   protected readonly draftInvalid = signal(false);
   /** El OKLCH escrito estaba fuera de sRGB y se recortó. */
   protected readonly clipped = signal(false);
@@ -499,6 +512,18 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
 
   focus(options?: FocusOptions): void {
     this.saturationSlider().nativeElement.focus(options);
+  }
+
+  /** Lo llama el formulario al reiniciarse: lo escrito sin confirmar se descarta. */
+  reset(): void {
+    this.draft.set(this.shownValue());
+    this.draftInvalid.set(false);
+    this.clipped.set(false);
+  }
+
+  /** El foco salió del selector entero. */
+  protected onFocusOut(event: FocusEvent): void {
+    if (!this.host.contains(event.relatedTarget as Node | null)) this.touch.emit();
   }
 
   protected isCurrent(color: string): boolean {
@@ -652,15 +677,9 @@ export class MimiColorPicker implements FormValueControl<string>, MimiFieldContr
 
   /** Enter o salir del campo: lo escrito pasa a ser el valor si se entiende. */
   protected commitDraft(): void {
-    if (this.readonly()) return;
-    const text = (this.draft() ?? '').trim();
-    const current = mimiNormalizeHex(this.value());
-    const shown = current
-      ? this.shownFormat() === 'oklch'
-        ? mimiFormatOklch(current)
-        : current
-      : this.value();
-    if (text === shown) return;
+    if (this.disabled() || this.readonly()) return;
+    const text = this.draft().trim();
+    if (text === this.shownValue()) return;
     const parsed = mimiParseColor(text);
     if (!parsed) {
       this.draftInvalid.set(true);
@@ -728,6 +747,7 @@ let nextInputId = 0;
         [attr.aria-labelledby]="labelledBy()"
         [attr.aria-describedby]="userDescribedby() + valueDescriptionId + ' ' + requiredId"
         [attr.aria-invalid]="showInvalid() || null"
+        (blur)="open() || touch.emit()"
       >
         <span
           aria-hidden="true"
@@ -772,6 +792,7 @@ let nextInputId = 0;
           [(recent)]="recent"
           [showRecent]="showRecent()"
           [format]="format()"
+          [disabled]="disabled()"
           [readonly]="readonly()"
           (valueChange)="value.set($event)"
         />
@@ -853,6 +874,10 @@ export class MimiColorInput implements FormValueControl<string>, MimiFieldContro
   readonly showInvalid = computed(() => this.invalid() && (this.touched() || this.dirty()));
   protected readonly swatchEdge = SWATCH_EDGE;
   protected readonly open = signal(false);
+  /** Si se deshabilita o pasa a solo lectura con el panel abierto, se cierra. */
+  private readonly closeWhenLocked = effect(() => {
+    if (this.disabled() || this.readonly()) this.open.set(false);
+  });
   /** La muestra solo pinta un color válido. */
   protected readonly swatch = computed(() => mimiNormalizeHex(this.value()) ?? 'transparent');
   protected readonly classes = computed(() => cn(TRIGGER_CLASSES, this.userClass()));

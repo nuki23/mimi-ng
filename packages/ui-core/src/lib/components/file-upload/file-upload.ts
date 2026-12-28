@@ -6,6 +6,7 @@ import {
   Directive,
   ElementRef,
   LOCALE_ID,
+  afterEveryRender,
   booleanAttribute,
   computed,
   contentChild,
@@ -163,6 +164,7 @@ let nextId = 0;
       [attr.aria-invalid]="showInvalid() || null"
       [attr.data-state]="over() ? 'over' : 'idle'"
       (click)="openPicker()"
+      (blur)="touch.emit()"
       (dragenter)="onDragEnter($event)"
       (dragover)="onDragOver($event)"
       (dragleave)="onDragLeave()"
@@ -299,13 +301,24 @@ export class MimiFileUpload implements FormValueControl<File[]>, MimiFieldContro
   protected readonly headingId = `${this.baseId}-heading`;
   protected readonly labelId = `${this.baseId}-label`;
   /**
+   * Los ids de sus `<label for>` (la etiqueta de mimi-form-field). Con `aria-labelledby`, que esta
+   * zona lleva siempre, el navegador no las cuenta: hay que nombrarlas.
+   */
+  private readonly fieldLabelIds = signal('');
+  private readonly readLabels = afterEveryRender({
+    mixedReadWrite: () => {
+      const labels = Array.from(this.zone().nativeElement.labels);
+      labels.forEach((label, i) => (label.id ||= `${this.baseId}-for-${i}`));
+      this.fieldLabelIds.set(labels.map((label) => label.id).join(' '));
+    },
+  });
+  /**
    * El nombre accesible contiene todo el texto visible de la zona, el título y la pista (WCAG
    * 2.5.3; axe, label-content-name-mismatch): quien la activa por voz dice lo que ve.
    */
   protected readonly labelledBy = computed(() =>
     [
-      this.ariaLabelledby(),
-      this.ariaLabel() ? this.labelId : null,
+      this.ariaLabelledby() || (this.ariaLabel() ? this.labelId : this.fieldLabelIds()),
       this.headingId,
       this.hint() ? this.hintId : null,
     ]

@@ -59,6 +59,22 @@ export const FORMS_ES: GuidePage = {
       ],
     },
     {
+      id: 'good-to-know',
+      title: 'Lo que conviene saber',
+      blocks: [
+        {
+          kind: 'list',
+          items: [
+            'Con `[formField]`, deshabilitar y solo lectura van en el esquema: `disabled(p.campo)` y `readonly(p.campo)`. Angular no deja escribir `[disabled]` ni `[readonly]` en la plantilla junto a `[formField]`.',
+            'En Signal Forms, `required()` acepta una lista vacía. Para pedir al menos un elemento (Combobox múltiple, Tags Input, Tree con casillas), usa `minLength(p.campo, 1)`. En Reactive Forms, `Validators.required` sí la rechaza.',
+            'Un [Slider](/docs/components/slider) de rango con `[formField]` toma sus límites de `[bounds]="[18, 99]"`: `min()` y `max()` del esquema son para un solo número.',
+            'Calendar no es un control de formulario: en un formulario usa [Date Picker](/docs/components/date-picker) o [Date Range](/docs/components/date-range).',
+            'Un error del grupo (dos campos que no coinciden) no es de ningún control. Muéstralo con `[showError]` en el control y en Form Field, y escribe el texto en `<mimi-form-error>`.',
+          ],
+        },
+      ],
+    },
+    {
       id: 'login',
       title: 'Inicio de sesión',
       blocks: [

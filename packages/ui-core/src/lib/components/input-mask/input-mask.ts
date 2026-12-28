@@ -239,7 +239,12 @@ export class MimiInputMask implements FormValueControl<string>, MimiFieldControl
   private static nextId = 0;
   private readonly baseId = `mimi-input-mask-${MimiInputMask.nextId++}`;
   protected readonly controlId = computed(() => this.id() || this.baseId);
-  readonly showInvalid = computed(() => this.invalid() && (this.touched() || this.dirty()));
+  /** A medio escribir todavía no es un error: se muestra al salir, al completarlo o al vaciarlo. */
+  readonly showInvalid = computed(
+    () =>
+      this.invalid() &&
+      (this.touched() || (this.dirty() && (this.complete() || !this.digits().length))),
+  );
 
   /** Lo que se pinta: el valor con la máscara. Con Signal Forms, una máscara incompleta es un error. */
   protected readonly raw = transformedValue(this.value, {
@@ -248,9 +253,11 @@ export class MimiInputMask implements FormValueControl<string>, MimiFieldControl
       const incomplete = digits.length > 0 && digits.length < mimiMaskLength(this.mask());
       return incomplete ? { value: digits, error: { kind: 'mask' } } : { value: digits };
     },
-    format: (digits: string) => mimiApplyMask(this.mask(), mimiUnmask(this.mask(), digits ?? '')),
+    // Un formulario puede mandar `null` o un número.
+    format: (digits: string) =>
+      mimiApplyMask(this.mask(), mimiUnmask(this.mask(), String(digits ?? ''))),
   });
-  protected readonly digits = computed(() => mimiUnmask(this.mask(), this.value() ?? ''));
+  protected readonly digits = computed(() => mimiUnmask(this.mask(), String(this.value() ?? '')));
   protected readonly complete = computed(
     () => this.digits().length === mimiMaskLength(this.mask()),
   );
@@ -264,6 +271,11 @@ export class MimiInputMask implements FormValueControl<string>, MimiFieldControl
   protected readonly boxClasses = computed(() => cn(BOX_CLASSES, this.userClass()));
   protected readonly inputClasses = INPUT_CLASSES;
   protected readonly ghostClasses = GHOST_CLASSES;
+
+  /** Enfoca el campo. Lo usa Signal Forms para llevar el foco al campo con error. */
+  focus(options?: FocusOptions): void {
+    this.field().nativeElement.focus(options);
+  }
 
   /** Un clic en la caja (el prefijo, el ícono o el relleno) lleva el foco al campo. */
   protected focusField(event: MouseEvent): void {
