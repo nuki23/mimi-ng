@@ -2,7 +2,6 @@ import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
 import {
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
   Directive,
   ElementRef,
   InjectionToken,
@@ -35,13 +34,9 @@ import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
  * desliza a la elegida.
  *
  * Por dentro usa @angular/aria/tabs (roles, foco itinerante, flechas, Inicio/Fin, contenido
- * diferido), siempre dentro de la plantilla de Mimi: la API es propia. Dos choques con aria
- * contenidos (spec 4, «Base técnica»):
- * - El valor vive en Mimi. aria solo pinta la pestaña elegida y nunca se toma un valor suyo que no
- *   coincide con una pestaña (aria vacía su modelo si el valor no tiene pestaña).
- * - Después de la primera interacción, aria ya no mueve el `tabindex="0"` a la elegida. Mimi
- *   recrea la fila de pestañas (`ngTabList`) cuando el valor cambia desde fuera o cambian las
- *   pestañas, sin el foco dentro: aria vuelve a empezar y la pone en la elegida.
+ * diferido), siempre dentro de la plantilla de Mimi: la API es propia. Un choque con aria contenido
+ * (spec 4, «Base técnica»): el valor vive en Mimi. aria solo pinta la pestaña elegida y nunca se toma
+ * un valor suyo que no coincide con una pestaña (aria vacía su modelo si el valor no tiene pestaña).
  */
 
 /** Cómo se ve: subrayada (por defecto) o en píldora. */
@@ -175,13 +170,10 @@ export class MimiTabLabel {
 @Directive({ selector: '[mimiTabsOutlet]' })
 export class MimiTabsOutlet {
   readonly template = input.required<TemplateRef<unknown>>({ alias: 'mimiTabsOutlet' });
-  /** Al cambiar, la vista se vuelve a crear (la fila de pestañas: choque 2). */
-  readonly key = input<unknown>(undefined, { alias: 'mimiTabsOutletKey' });
   private readonly viewContainer = inject(ViewContainerRef);
 
   private readonly render = effect(() => {
     const template = this.template();
-    this.key();
     untracked(() => {
       this.viewContainer.clear();
       this.viewContainer.createEmbeddedView(template);
@@ -360,47 +352,43 @@ const COUNT_CLASSES =
             [style.bottom.px]="box() && fit()!.scrolls && variant() === 'underline' ? 0 : null"
             [hidden]="paintedIndex() < 0"
           ></span>
-          <!-- Se recrea (generation) para que aria vuelva a poner el tabindex en la elegida. -->
-          <ng-container [mimiTabsOutlet]="row" [mimiTabsOutletKey]="generation()" />
-          <ng-template #row>
-            <div
-              ngTabList
-              data-slot="tablist"
-              [orientation]="orientation()"
-              [selectedTab]="painted()"
-              (selectedTabChange)="fromAria($event)"
-              [attr.aria-label]="ariaLabel() || null"
-              [attr.aria-labelledby]="ariaLabelledby() || null"
-              [class]="tablistClasses()"
-              (click)="choose($event)"
-              (keydown.enter)="choose($event)"
-              (keydown.space)="choose($event)"
-            >
-              @for (tab of tabs(); track tab) {
-                <button
-                  ngTab
-                  [value]="tab.value()"
-                  [disabled]="tab.disabled()"
-                  [attr.data-value]="tab.value()"
-                  [attr.data-state]="tab.value() === painted() ? 'active' : 'inactive'"
-                  [attr.data-disabled]="tab.disabled() ? '' : null"
-                  [attr.aria-label]="iconOnly().has(tab) ? tab.label() || null : null"
-                  [class]="tabClasses()"
-                >
-                  @if (labelFor(tab); as label) {
-                    <span data-slot="label" class="inline-flex min-w-0 items-center gap-[inherit]">
-                      <ng-container [mimiTabsOutlet]="label" />
-                    </span>
-                  } @else {
-                    <span data-slot="label" class="truncate">{{ tab.label() }}</span>
-                  }
-                  @if (tab.count() !== undefined && tab.count() !== null) {
-                    <span data-slot="count" [class]="countClasses">{{ tab.count() }}</span>
-                  }
-                </button>
-              }
-            </div>
-          </ng-template>
+          <div
+            ngTabList
+            data-slot="tablist"
+            [orientation]="orientation()"
+            [selectedTab]="painted()"
+            (selectedTabChange)="fromAria($event)"
+            [attr.aria-label]="ariaLabel() || null"
+            [attr.aria-labelledby]="ariaLabelledby() || null"
+            [class]="tablistClasses()"
+            (click)="choose($event)"
+            (keydown.enter)="choose($event)"
+            (keydown.space)="choose($event)"
+          >
+            @for (tab of tabs(); track tab) {
+              <button
+                ngTab
+                [value]="tab.value()"
+                [disabled]="tab.disabled()"
+                [attr.data-value]="tab.value()"
+                [attr.data-state]="tab.value() === painted() ? 'active' : 'inactive'"
+                [attr.data-disabled]="tab.disabled() ? '' : null"
+                [attr.aria-label]="iconOnly().has(tab) ? tab.label() || null : null"
+                [class]="tabClasses()"
+              >
+                @if (labelFor(tab); as label) {
+                  <span data-slot="label" class="inline-flex min-w-0 items-center gap-[inherit]">
+                    <ng-container [mimiTabsOutlet]="label" />
+                  </span>
+                } @else {
+                  <span data-slot="label" class="truncate">{{ tab.label() }}</span>
+                }
+                @if (tab.count() !== undefined && tab.count() !== null) {
+                  <span data-slot="count" [class]="countClasses">{{ tab.count() }}</span>
+                }
+              </button>
+            }
+          </div>
         </div>
       }
       @for (tab of tabs(); track tab) {
@@ -436,8 +424,6 @@ const COUNT_CLASSES =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MimiTabs implements MimiTabGroup {
-  private readonly document = inject(DOCUMENT);
-
   /** La pestaña elegida. Admite `[(value)]`. */
   readonly value = model<string | undefined>(undefined);
   /** Por defecto, `underline`. */
@@ -470,8 +456,6 @@ export class MimiTabs implements MimiTabGroup {
   private readonly labels = contentChildren(MimiTabLabel);
   private readonly list = viewChild<ElementRef<HTMLElement>>('list');
 
-  /** Sube para recrear el `ngTabList` (choque 2). */
-  protected readonly generation = signal(0);
   /** Pestañas con etiqueta propia sin texto visible: `label` es su nombre accesible. */
   protected readonly iconOnly = signal<ReadonlySet<MimiTabLike>>(new Set());
 
@@ -539,36 +523,12 @@ export class MimiTabs implements MimiTabGroup {
     ),
   );
 
-  /** El último valor que puso Mimi (no viene de fuera). */
-  private known: string | undefined;
-  private started = false;
-
   /** Sin valor, la primera habilitada (al iniciar y si vuelve a undefined). */
   private readonly defaultValue = effect(() => {
     const value = this.value();
     const first = this.firstEnabled()?.value();
-    if (value !== undefined || first === undefined) return;
-    untracked(() => this.set(first));
+    if (value === undefined && first !== undefined) this.value.set(first);
   });
-
-  /** Valor desde fuera, o pestañas que cambian: recrear la fila si el foco no está dentro. */
-  private readonly resync = effect(() => {
-    const value = this.value();
-    const tabs = this.tabs();
-    untracked(() => {
-      const external = value !== this.known;
-      this.known = value;
-      if (!this.started) {
-        this.started = true;
-        this.lastTabs = tabs;
-        return;
-      }
-      if (!external && tabs === this.lastTabs) return;
-      this.lastTabs = tabs;
-      if (!this.focusInside(tabs)) this.generation.update((n) => n + 1);
-    });
-  });
-  private lastTabs: readonly MimiTabLike[] | null = null;
 
   constructor() {
     afterRenderEffect({
@@ -596,7 +556,6 @@ export class MimiTabs implements MimiTabGroup {
       read: (onCleanup) => {
         const list = this.list()?.nativeElement;
         this.tabs();
-        this.generation();
         if (!list || typeof ResizeObserver === 'undefined') return;
         if (this.orientation() === 'vertical') {
           this.fit.set(null);
@@ -657,7 +616,7 @@ export class MimiTabs implements MimiTabGroup {
   /** Lo que aria elige con el teclado. Solo se toma si es una pestaña habilitada que existe. */
   protected fromAria(value: string | undefined): void {
     const tab = this.tabs().find((t) => t.value() === value);
-    if (tab && !tab.disabled()) this.set(tab.value());
+    if (tab && !tab.disabled()) this.value.set(tab.value());
   }
 
   /**
@@ -668,21 +627,7 @@ export class MimiTabs implements MimiTabGroup {
     const button = (event.target as Element | null)?.closest('[role="tab"]');
     const value = button?.getAttribute('data-value');
     const tab = this.tabs().find((t) => t.value() === value);
-    if (tab && !tab.disabled()) this.set(tab.value());
-  }
-
-  private set(value: string): void {
-    this.known = value;
-    this.value.set(value);
-  }
-
-  /** El foco está en una pestaña que sigue existiendo. */
-  private focusInside(tabs: readonly MimiTabLike[]): boolean {
-    const active = this.document.activeElement;
-    const list = this.list()?.nativeElement;
-    if (!active || !list?.contains(active)) return false;
-    const focused = active.closest('[role="tab"]')?.getAttribute('data-value');
-    return focused === null || focused === undefined || tabs.some((t) => t.value() === focused);
+    if (tab && !tab.disabled()) this.value.set(tab.value());
   }
 
   private warned = false;

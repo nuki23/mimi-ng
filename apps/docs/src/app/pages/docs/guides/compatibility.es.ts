@@ -18,12 +18,12 @@ export const COMPATIBILITY_ES: GuidePage = {
             rows: [
               [
                 'Angular',
-                '22 o superior',
-                '`ng add` lo comprueba antes de tocar nada. Los componentes no dependen de Zone.js (se prueban en una app sin él); con Zone.js no hay pruebas.',
+                '22.3 o superior',
+                '`ng add` lo comprueba antes de tocar nada. Con una anterior, `required` y `updateOn` no funcionan en los controles propios, como Select. Los componentes no dependen de Zone.js (se prueban en una app sin él); con Zone.js no hay pruebas.',
               ],
               [
                 '`@angular/cdk` y `@angular/aria`',
-                '22.2.4 o superior',
+                '22.3.2 o superior',
                 'Las anteriores tienen errores conocidos con los componentes: `ng g mimi` avisa y da el `ng update`.',
               ],
               [
@@ -55,7 +55,7 @@ export const COMPATIBILITY_ES: GuidePage = {
           items: [
             'Cada versión de Mimi se prueba con la versión mayor actual de Angular: hoy, la 22.',
             'Cuando sale la siguiente mayor de Angular, la adopta una versión menor de Mimi (por ejemplo, de la 1.2 a la 1.3), con todas sus pruebas pasando con ella. Hasta entonces, puede funcionar, pero no está comprobado.',
-            'Las mayores anteriores no se prueban. Como los componentes son tuyos, puedes adaptarlos, pero `ng add` pide la 22.',
+            'Las mayores anteriores no se prueban. Como los componentes son tuyos, puedes adaptarlos, pero `ng add` pide la 22.3.',
           ],
         },
       ],

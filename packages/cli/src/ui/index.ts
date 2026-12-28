@@ -39,6 +39,15 @@ import {
   withFolderSource,
 } from '../utils/tailwind';
 import {
+  type Version,
+  angularBelowMinimum,
+  angularMinimumMessage,
+  canReach,
+  compare,
+  installedVersion,
+  parseRange,
+} from '../utils/versions';
+import {
   BASE_DIR,
   type FileReport,
   type Pages,
@@ -107,6 +116,8 @@ interface Plan {
   implicit: string[];
   /** Paquetes que se agregan a package.json (los que el proyecto no tiene). */
   newPackages: Record<string, string>;
+  /** La versión de Angular del proyecto, si no llega al mínimo de Mimi: solo se avisa. */
+  oldAngular: string | null;
   /** cdk o aria que quedan por debajo del mínimo del registro: solo se avisa. */
   outdated: OutdatedPeer[];
   /** Los de cdk y aria que el proyecto tendrá (declarados o agregados): van en el `ng update`. */
@@ -124,7 +135,7 @@ interface OutdatedPeer {
   current: string;
   /** De dónde sale `current`: node_modules, package.json o lo que la CLI agrega ahora. */
   source: 'installed' | 'declared' | 'added';
-  /** El mínimo que pide el registro (por ejemplo, 22.2.4 de `^22.2.4`). */
+  /** El mínimo que pide el registro (por ejemplo, 22.3.2 de `^22.3.2`). */
   required: string;
 }
 
@@ -284,6 +295,8 @@ function inspect(tree: Tree, options: UiOptions): Plan {
   const blocksDir = normalizePath(config.aliases?.blocks ?? defaultBlocksDir(componentsDir));
   const pagesDir = normalizePath(config.aliases?.pages ?? defaultPagesDir(componentsDir));
   const { pages, legacyPages } = planPages(tree, config, items, options.name, blocksDir, pagesDir);
+  const core = installed['@angular/core'];
+  const oldAngular = core ? angularBelowMinimum(tree, core) : null;
   const outdated = outdatedPeers(tree, items, installed, newPackages);
   const updatable = PEERS_WITH_MINIMUM.filter((name) => installed[name] || newPackages[name]);
   const missingExclusion = mimiExclusion(tree, config, installed);
@@ -299,6 +312,7 @@ function inspect(tree: Tree, options: UiOptions): Plan {
     implicit,
     installed,
     newPackages,
+    oldAngular,
     outdated,
     updatable,
     missingExclusion,
@@ -492,47 +506,10 @@ function mimiExclusion(
 /**
  * Paquetes cuya versión mínima se vigila. La CLI no los cambia si el proyecto ya los tiene (se
  * actualizan con `ng update`, junto con el resto de Angular), pero avisa si quedan por debajo de
- * lo que pide el registro: con aria y cdk 22.2.3, Combobox y Select lanzan NG0950
- * (angular/components, «#33974»).
+ * lo que pide el registro: con aria 22.3.0, Tab no entra por la pestaña elegida de Tabs, y con la
+ * 22.2.3, Combobox y Select lanzan NG0950 (angular/components, «#33974»).
  */
 const PEERS_WITH_MINIMUM = ['@angular/cdk', '@angular/aria'];
-
-type Version = [number, number, number];
-
-const RANGE = /^\s*(\^|~|>=|=)?\s*v?(\d+)\.(\d+)\.(\d+)\s*$/;
-
-function parseRange(range: string): { op: string; version: Version } | null {
-  const match = RANGE.exec(range);
-  if (!match) return null;
-  return { op: match[1] ?? '=', version: [+match[2], +match[3], +match[4]] };
-}
-
-function compare(a: Version, b: Version): number {
-  return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
-}
-
-/**
- * Si un rango puede instalar `required` o una posterior. Lo que no se entiende (`*`, `latest`,
- * `22.2.x`, `workspace:`…) cuenta como que sí: el aviso no da falsas alarmas.
- */
-function canReach(range: string, required: Version): boolean {
-  const parsed = parseRange(range);
-  if (!parsed) return true;
-  if (parsed.op === '>=' || compare(parsed.version, required) >= 0) return true;
-  // Por debajo del mínimo: llega solo si el tope del rango (exclusivo) queda por encima.
-  const [major, minor, patch] = parsed.version;
-  const upper: Version | null =
-    parsed.op === '^'
-      ? major > 0
-        ? [major + 1, 0, 0]
-        : minor > 0
-          ? [0, minor + 1, 0]
-          : [0, 0, patch + 1]
-      : parsed.op === '~'
-        ? [major, minor + 1, 0]
-        : null;
-  return upper !== null && compare(required, upper) < 0;
-}
 
 /** El mínimo que piden los ítems para cada paquete vigilado (aria implica el mismo cdk). */
 function requiredMinimums(items: string[]): Map<string, Version> {
@@ -584,13 +561,6 @@ const SOURCE_TEXT: Record<OutdatedPeer['source'], (current: string) => string> =
   declared: (current) => `"${current}" en package.json`,
   added: (current) => `"${current}", que se agrega ahora`,
 };
-
-function installedVersion(tree: Tree, name: string): string | null {
-  const file = tree.read(`node_modules/${name}/package.json`);
-  if (!file) return null;
-  const { version } = JSON.parse(file.toString('utf-8')) as { version?: string };
-  return version ?? null;
-}
 
 /**
  * @angular/aria pide como peer la versión exacta de @angular/cdk (22.1.7 → cdk 22.1.7). Si el cdk
@@ -923,6 +893,7 @@ function summary(plan: Plan, report: FileReport, options: UiOptions): Rule {
       log.info('Dependencias que se instalan:');
       for (const [name, version] of packages) log.info(`  ${name}@${version}`);
     }
+    if (plan.oldAngular) log.warn(angularMinimumMessage(plan.oldAngular));
     if (plan.outdated.length > 0) {
       const required = [...new Set(plan.outdated.map((peer) => peer.required))].join(', ');
       const lines = plan.outdated.map(

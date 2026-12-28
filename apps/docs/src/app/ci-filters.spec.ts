@@ -105,6 +105,27 @@ describe('filtros de la CI (14/12/2026)', () => {
     expect(strategy).toContain('pm: [npm, pnpm, yarn]');
   });
 
+  it('«Última versión de Angular»: solo con el cron y a mano; no bloquea ningún PR (0.13.0)', () => {
+    const file = '.github/workflows/angular-latest.yml';
+    const yml = ciRead(file);
+    expect(ciOnBlock(yml)).toBe("  schedule:\n    - cron: '47 6 * * 1'\n  workflow_dispatch:\n");
+    expect(yml).toContain('      - run: pnpm test:ui-core\n');
+    for (const name of ciCheckNames(file)) expect(REQUIRED_CHECKS).not.toContain(name);
+    // Instala la mayor que usa el repo, y todos los @angular/* que llevan la versión del framework.
+    const deps = JSON.parse(ciRead('package.json')) as {
+      dependencies: Record<string, string>;
+      devDependencies: Record<string, string>;
+    };
+    const major = /ANGULAR_MAJOR: '(\d+)'/.exec(yml)![1];
+    expect(deps.dependencies['@angular/core'].split('.')[0]).toBe(major);
+    const packages = Object.keys({ ...deps.dependencies, ...deps.devDependencies })
+      .filter((name) => name.startsWith('@angular/'))
+      .map((name) => name.slice('@angular/'.length))
+      .filter((name) => name !== 'build' && name !== 'cli');
+    const install = yml.slice(yml.indexOf('- name: Instalar la última'));
+    for (const name of packages) expect(install, name).toMatch(new RegExp(`\\b${name}\\b`));
+  });
+
   it('«CI»: en los PR y en main, sin filtros de rutas (los checks obligatorios siempre salen)', () => {
     const on = ciOnBlock(ciRead('.github/workflows/ci.yml'));
     expect(on).not.toMatch(/paths/);

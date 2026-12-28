@@ -15,7 +15,7 @@ export const INSTALLATION_EN: Translation<typeof INSTALLATION_ES> = {
     {
       title: 'Requirements',
       blocks: [
-        { text: 'Angular 22 or later and Tailwind CSS 4. For a new project:' },
+        { text: 'Angular 22.3 or later and Tailwind CSS 4. For a new project:' },
         { label: 'Create a project' },
         {
           text: 'If your project already exists and does not use Tailwind yet, follow the [Tailwind CSS guide for Angular](https://tailwindcss.com/docs/installation/framework-guides/angular). Mimi checks it before starting: if something is missing, it stops with a message that explains what to do and changes nothing.',

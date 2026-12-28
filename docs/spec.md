@@ -45,9 +45,9 @@ Librería de componentes UI para **Angular 22** y **Tailwind CSS 4** que se dist
 | ---------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Node.js                | 24.18.0           | Angular 22 exige `^22.22.3 \|\| ^24.15.0 \|\| ^26.0.0`                                                                                   |
 | pnpm                   | 12.5.1            | Fijada en `packageManager` del `package.json` raíz                                                                                       |
-| Angular (framework)    | 22.2.4            | `@angular/core`, `common`, `compiler`, `compiler-cli`, `forms`, `platform-browser`, `router`                                             |
-| Angular (herramientas) | 22.2.4            | `@angular/cli`, `@angular/build` (se versionan aparte del framework)                                                                     |
-| Angular CDK y Aria     | 22.2.4            | `@angular/cdk`, `@angular/aria` (aria exige la misma versión exacta que cdk)                                                             |
+| Angular (framework)    | 22.3.4            | `@angular/core`, `common`, `compiler`, `compiler-cli`, `forms`, `platform-browser`, `router`                                             |
+| Angular (herramientas) | 22.2.8            | `@angular/cli`, `@angular/build` (se versionan aparte del framework)                                                                     |
+| Angular CDK y Aria     | 22.3.5            | `@angular/cdk`, `@angular/aria` (aria exige la misma versión exacta que cdk)                                                             |
 | TypeScript             | 6.0.3             | Angular 22 exige `>=6.0.0 <6.1.0`                                                                                                        |
 | Tailwind CSS           | 4.3.3             | Con `@tailwindcss/postcss`                                                                                                               |
 | Vitest                 | 4.1.11            | Pruebas de docs y ui-core con `ng test` (con jsdom)                                                                                      |
@@ -61,6 +61,8 @@ El showcase se despliega solo con Cloudflare Workers Builds en cada push a `main
 pnpm 11+ bloquea los scripts de instalación: los autorizados están en `allowBuilds` de `pnpm-workspace.yaml` (`@parcel/watcher`, `esbuild`, `lmdb`, `msgpackr-extract`).
 
 **Versiones de Angular fijas (M.2, 05/11/2026).** Todos los `@angular/*` del `package.json` raíz van en una versión exacta (sin `^`): la mayor que core, cdk, aria, cli y build tienen en común (`npm view <paquete> version`). Con `^`, `pnpm dedupe` sube cdk, aria, cli y build a su última versión (22.2.6 y 22.2.5 el 05/11/2026) y deja a aria y cdk por delante de core. `@angular-devkit/core`, `@angular-devkit/schematics` y `@schematics/angular` siguen a `@angular/cli` con `overrides` en `pnpm-workspace.yaml`, porque `packages/cli` los declara con `^22.0.0` (el rango que se publica, que no cambia). Al subir Angular se cambian los dos sitios.
+
+- **Desde la 0.13.0 (28/12/2026), tres grupos de versiones y no una común:** framework 22.3.4, cdk y aria 22.3.5, y herramientas (`@angular/build`, `@angular/cli` y los devkit) **22.2.8**. `@angular/build` 22.3 junta todo el JS inicial en `main` (316,34 kB: rompe el error de 145 kB de su presupuesto, aunque el JS inicial completo no cambie), y ese presupuesto no se sube sin el usuario (sección 10). La 22.2.8 compila con el framework 22.3. Las herramientas pasan a la 22.3 cuando el usuario decida cómo se mide `main`. Después de subir versiones, `pnpm dedupe`: tiene que quedar una sola de cada `@angular/*`.
 
 ## 3. Estructura del monorepo
 
@@ -111,7 +113,7 @@ El showcase importa desde `ui-core` con alias de TypeScript, así lo que se ve e
 - **`ng add`:** `@angular/cli` lee del `package.json` el campo `"schematics"` y `"ng-add": { "save": … }`, y ejecuta el schematic `ng-add` (puede ser `hidden`). Mimi usa `"save": "devDependencies"`: la CLI solo se usa al desarrollar.
 - **Compilación** (`pnpm build:cli`, incluido en `pnpm build`): `scripts/build.mjs` limpia `dist/`, compila con `tsc`, copia `collection.json`, `registry.json` y los `schema.json`, copia `ui-core/src/lib/{components,utils,theme}` a `dist/templates/` (con `theme-base.css`, sin `*.spec.ts`) y copia `LICENSE` y `THIRD_PARTY_NOTICES.md` de la raíz (ignorados en git; npm solo publica lo que está dentro del paquete). Solo usa APIs de Node (`fs.rm`, `fs.cp`, `path.join`), sin `cp` ni `rm` de shell, para que funcione en Windows. Desde la IA.1, también escribe el catálogo (`dist/catalog.es.json` y `dist/catalog.en.json`; sección 5, «El manifiesto para IA») con `apps/docs/scripts/llms.mjs --catalog`: compilar la CLI lee las páginas de `apps/docs`, pero no necesita que el sitio esté compilado.
 - **Sin red:** las plantillas viajan dentro del paquete; los schematics las leen con `url('../templates')`.
-- **Dependencias:** `@angular-devkit/core`, `@angular-devkit/schematics` y `@schematics/angular`, con el mismo rango que ui-core declara para `@angular/core` (`^22.0.0`). `@schematics/angular` va en `dependencies` porque `init` lo usa en tiempo de ejecución: `readWorkspace` (leer `angular.json`), `addDependency` (agregar e instalar con el gestor del proyecto) y `JSONFile` (editar el tsconfig conservando comentarios).
+- **Dependencias:** `@angular-devkit/core`, `@angular-devkit/schematics` y `@schematics/angular`, con `^22.0.0` (las herramientas de Angular llevan su propia versión: el mínimo de 22.3 es del framework y lo comprueba `init`). `@schematics/angular` va en `dependencies` porque `init` lo usa en tiempo de ejecución: `readWorkspace` (leer `angular.json`), `addDependency` (agregar e instalar con el gestor del proyecto) y `JSONFile` (editar el tsconfig conservando comentarios).
   - **Aprobada, todavía sin instalar:** `@modelcontextprotocol/sdk`, también en `dependencies` (aprobada por el usuario el 14/12/2026), para el servidor MCP de la CLI. Se agrega con la tarea IA.3 ([`docs/plan/mimi-ia.md`](plan/mimi-ia.md)), no antes.
 - **Publicación** (tarea L.5): sin `"private"`. `prepublishOnly` ejecuta `scripts/build.mjs`, así que `npm publish` siempre publica un `dist/` recién compilado (está en `.gitignore`). La publica el dueño del proyecto desde `packages/cli` con `npm publish` y la verificación en dos pasos de npm. No con `pnpm publish`: da 404 aunque `npm whoami` funcione, porque pnpm 12 no usa la sesión de `npm login` (plan, tarea 0.1.1-3). Los pasos: `docs/proceso/release.md`.
 - **Pruebas** (`pnpm test:cli`, incluido en `pnpm test`): Vitest en Node, contra `dist/`. `registry.spec.ts` comprueba el registro contra el código real; `init.spec.ts` y `ui.spec.ts` usan `SchematicTestRunner` sobre un workspace creado en memoria con `@schematics/angular` (`workspace` + `application`), no jsdom.
@@ -473,9 +475,9 @@ Regla para los componentes nuevos: variante y tono desde el principio, sin varia
 - **Los tres choques del Select y cómo se contienen:**
   - **Valor (dos choques):** aria desmarca la opción elegida al volver a elegirla (`toggleOne` en la selección simple explícita) y vacía el valor del listbox cuando la opción elegida queda fuera del filtro o la lista está vacía. Mimi no usa el `value` del listbox como valor del Select: es solo lo que se pinta (el check y `aria-selected`), y se le vuelve a escribir cada vez que aria lo cambia. El valor real vive en `MimiSelect` y solo cambia cuando Mimi elige una opción.
   - **Opción activa al buscar (tercero, encontrado en esta revisión por una prueba de alarma):** mientras no se haya usado el teclado en la lista, aria vuelve a activar la opción elegida cada vez que cambian las opciones. Al escribir en el buscador, el diseño pide que quede activa la primera coincidencia; con la elegida todavía en la lista, aria la reponía después del `gotoFirst()` de Mimi (con México elegido, «i» y Enter no cambiaban nada). Mimi lo contiene con una marca en la lista (`keepFirst`): desde que cambia la búsqueda, repone la primera opción habilitada cada vez que cambian las opciones o aria mueve la activa, hasta que el usuario la mueve con las flechas o con el puntero. Usa solo `gotoFirst()` y `activeDescendant`, que son públicos.
-- **Los dos choques de Tabs (G1.9) y cómo se contienen:**
+- **Los dos choques de Tabs (G1.9): uno se contiene y el otro ya lo resolvió aria:**
   - **aria vacía el modelo** si el valor no coincide con una pestaña (pestañas que llegan después, o la elegida que se quita): el `afterRenderEffect` de `ngTabList` escribe `undefined`. Mimi aplica la regla general: el valor vive en `MimiTabs`, a aria se le pasa la pestaña que se pinta (la del valor, o la primera habilitada mientras llega) y nunca se toma su `undefined`.
-  - **El `tabindex="0"` no sigue al valor después de interactuar:** aria fija la pestaña activa solo mientras nadie interactuó (`setDefaultStateEffect` se apaga con `hasBeenInteracted`), y la API pública no permite moverla. Cambiar el valor desde el código dejaba Tab en la pestaña vieja, y quitar la activa dejaba la fila sin entrada con Tab. Mimi recrea el `ngTabList` (no los paneles ni el indicador) cuando el valor cambia desde fuera o cambian las pestañas, sin el foco dentro; aria vuelve a empezar y pone el `tabindex="0"` en la elegida. Mismo recurso que el `ngMenu` del Context Menu (G1.4).
+  - **El `tabindex="0"` no seguía al valor después de interactuar (resuelto en aria 22.3.2):** cambiar el valor desde el código dejaba Tab en la pestaña vieja, y quitar la activa dejaba la fila sin entrada con Tab. Hasta la 0.12.0, Mimi recreaba el `ngTabList` para que aria volviera a empezar. aria 22.3.2 ya lleva el `tabindex="0"` a la elegida cuando el foco no está en la fila (la 22.3.0, no), así que la 0.13.0 quita el rodeo y pide `^22.3.2` de cdk y aria.
   - Los dos tienen prueba de alarma en `tabs.spec.ts`, con aria directo. Borradores de los issues para angular/components: fuera del repo (los publica el autor).
 - **Pendiente:** con el panel cerrado, una letra no salta a la opción (el `<select>` nativo sí). aria no lo ofrece: habría que escribir la búsqueda por letra en Mimi. Una prueba de alarma avisa si aria empieza a hacerlo.
 - **Pruebas de alarma:** cada rodeo tiene una prueba que falla si aria cambia ese comportamiento (`dropdown-menu.spec.ts`, `context-menu.spec.ts` y `select.spec.ts`; las que no ejercitaba ninguna otra prueba llevan «alarma» en el nombre).
@@ -563,7 +565,7 @@ Y los de Tabs (G1.9), con la misma separación. Todos usan API pública.
 **Choque con el comportamiento de aria:**
 
 - **aria vacía el modelo** si el valor no coincide con una pestaña (pestañas que llegan después, o la elegida que se quita). Mimi aplica la regla general de la spec 4: el valor vive en Mimi y nunca se toma el `undefined` de aria. Alarma: «alarma (choque 1)» en `tabs.spec.ts`.
-- **El `tabindex="0"` no sigue al valor después de interactuar**, y quitar la pestaña activa deja la fila sin entrada con Tab. Mimi recrea el `ngTabList` cuando el valor cambia desde fuera o cambian las pestañas, sin el foco dentro. Alarma: «alarma (choque 2)» en `tabs.spec.ts`.
+- **El `tabindex="0"` no seguía al valor después de interactuar.** Resuelto en aria 22.3.2: sin rodeo desde la 0.13.0. Una prueba de `tabs.spec.ts` («alarma: con aria, después de interactuar…») falla si aria deja de hacerlo.
 
 **Comparado con el Select:** menos rodeos (4 y 2 frente a 9 y 3); ninguno usa API privada.
 
@@ -731,7 +733,7 @@ El schematic `mimi` acepta varios nombres (opción `components` de tipo `array` 
 **Primero verifica, sin modificar nada.** Si algo falla, termina con un mensaje claro y el proyecto queda como estaba:
 
 1. Proyecto: el de `--project`; si no, la única aplicación de `angular.json`; si hay varias, pide `--project`.
-2. Angular 22 o superior (`@angular/core` en `package.json`).
+2. Angular 22.3 o superior: manda la versión de `node_modules/@angular/core`; si no está instalado, el rango de `package.json` tiene que poder llegar (`^22.0.0` sí, `~22.2.0` no). El mensaje dice qué versión hay y cuál hace falta. `ng g mimi` da el mismo aviso y sigue: el proyecto ya tiene Mimi. El porqué del mínimo, en la sección 12, «Versiones de Angular soportadas».
 3. Tailwind 4: `tailwindcss` con versión mayor ≥ 4, y `@import "tailwindcss"` en el CSS global. El CSS global se busca en `angular.json` (`build` → `options` → `styles`, solo `.css`), no se supone `src/styles.css`. Si falta, explica cómo agregarlo (`ng add tailwindcss` o la guía de Tailwind para Angular); no lo instala.
 
 **Después configura:**
@@ -794,7 +796,7 @@ El schematic `mimi` acepta varios nombres (opción `components` de tipo `array` 
 
 **Nombres que cambiaron sin dar error (P5, 0.9.0):** las variables CSS abreviadas que pasaron al nombre del componente (`--mimi-btn-*` → `--mimi-button-*`, y las de Calendar, Date Picker, Date Range, File Upload, Number Input, Tags Input y Toggle Group) , sus clases de Tailwind de la zona de File Upload (`bg-dropzone*` → `bg-file-upload-dropzone*`, y las demás utilidades de color) y la salida `(datePick)` de Calendar (→ `(selected)`, P3) no dan error en el proyecto del usuario: su valor deja de aplicarse, o la salida deja de llamarse. Cuando `ng g mimi` actualiza algo (o no pudo, porque el usuario lo modificó), busca esos nombres en el CSS y las plantillas del proyecto (`.css`, `.scss`, `.sass`, `.less`, `.html` y `.ts`, fuera de `node_modules`, `dist`, `.angular` y `.mimi`; también en la carpeta de los componentes: lo que se actualizó ya lleva los nombres nuevos, y una copia que no se pudo actualizar, porque el usuario la modificó, es justo la que hay que revisar) y avisa con el archivo, la línea y el nombre nuevo, por orden de archivo, hasta 30 líneas; **no cambia sus archivos**. Las reglas están en `packages/cli/src/utils/renamed.ts` (cada una solo encuentra nombres viejos; lo prueba `renamed.spec.ts`).
 
-**Versión mínima de cdk y aria (M.4, desde la 0.3.0; decidido por el usuario el 05/11/2026: solo avisar).** `ng g mimi` no cambia un `@angular/cdk` ni un `@angular/aria` que el proyecto ya tenga (se actualizan con `ng update`, junto con el resto de Angular), pero avisa si quedan por debajo del mínimo que pide el registro para los ítems que se agregan: hoy **22.2.4** (el de `^22.2.4`; con 22.2.3, Combobox y Select lanzan `NG0950`, spec 4, «#33974»). El mínimo sale de los rangos del registro, no está escrito en el código; un ítem que pide aria pide también ese cdk. Qué se compara: si el paquete está declarado y en `node_modules`, la versión instalada; si no (declarado sin instalar, o lo que la CLI agrega ahora con el rango de `@angular/core` o la versión exacta del cdk), se avisa solo si el rango **no puede** llegar al mínimo (`22.2.3` fijo, `~22.1.0`, `^21.0.0`; `^22.0.0`, `~22.2.0` y `^23.0.0` no avisan, y lo que no se entiende, como `latest`, tampoco: sin falsas alarmas). El aviso nombra cada paquete con su versión y de dónde sale, y termina con `ng update` de los que el proyecto tenga o la CLI agregue (sin aria, solo `@angular/cdk`; con aria, los dos, porque aria pide el cdk exacto). Un componente sin cdk ni aria no avisa. Pruebas: `ui.spec.ts`, «M.4».
+**Versión mínima de cdk y aria (M.4, desde la 0.3.0; decidido por el usuario el 05/11/2026: solo avisar).** `ng g mimi` no cambia un `@angular/cdk` ni un `@angular/aria` que el proyecto ya tenga (se actualizan con `ng update`, junto con el resto de Angular), pero avisa si quedan por debajo del mínimo que pide el registro para los ítems que se agregan: hoy **22.3.2** (el de `^22.3.2`: con la 22.3.0, Tab no entra por la pestaña elegida de Tabs, y con la 22.2.3, Combobox y Select lanzan `NG0950`, spec 4, «#33974»). El mínimo sale de los rangos del registro, no está escrito en el código; un ítem que pide aria pide también ese cdk. Qué se compara: si el paquete está declarado y en `node_modules`, la versión instalada; si no (declarado sin instalar, o lo que la CLI agrega ahora con el rango de `@angular/core` o la versión exacta del cdk), se avisa solo si el rango **no puede** llegar al mínimo (`22.3.1` fijo, `~22.2.0`, `^21.0.0`; `^22.0.0`, `~22.3.0` y `^23.0.0` no avisan, y lo que no se entiende, como `latest`, tampoco: sin falsas alarmas). El aviso nombra cada paquete con su versión y de dónde sale, y termina con `ng update` de los que el proyecto tenga o la CLI agregue (sin aria, solo `@angular/cdk`; con aria, los dos, porque aria pide el cdk exacto). Un componente sin cdk ni aria no avisa. Pruebas: `ui.spec.ts`, «M.4».
 
 **`@source` de los Blocks con `source(none)` (G1, desde la 0.4.0).** Si `ng g mimi` copia un Block y el `@import "tailwindcss"` del CSS de `mimi.json` usa `source(none)`, agrega `@source "<ruta del CSS a aliases.blocks>";` (después del `@source` de componentes, o del tema) si falta (comillas simples o dobles cuentan), y lo dice en el resumen. Es lo que necesitan los proyectos de la 0.3.0 con `source(none)` (su `init` solo escribió el de componentes). Un componente solo no lo agrega. Pruebas: `blocks.spec.ts`, «G1».
 
@@ -869,7 +871,7 @@ Código: `packages/cli/src/theme/`. Pruebas: `theme.spec.ts`.
     "utils/field-state": {
       "type": "util",
       "files": ["utils/field-state.ts"],
-      "peerDependencies": { "@angular/forms": "^22.0.0" }
+      "peerDependencies": { "@angular/forms": "^22.3.0" }
     },
     "button": {
       "type": "component",
@@ -2043,9 +2045,13 @@ La versión está en un solo lugar: `packages/cli/package.json`. De ahí la toma
 
 Mimi soporta las versiones de Angular con soporte oficial (activo o LTS). Cuando Angular retira una, Mimi sube su mínimo en una versión **mayor** y actualiza:
 
-- la verificación de `init` (`MIN_ANGULAR` en `packages/cli/src/init/index.ts`);
+- la verificación de `init` y el aviso de `ng g mimi` (`MIN_ANGULAR` en `packages/cli/src/utils/versions.ts`);
 - el rango de la CLI (`@angular-devkit/*` y `@schematics/angular` en `packages/cli/package.json`) y las `peerDependencies` de ui-core;
 - la tabla de compatibilidad.
+
+**Mínimo de Angular: 22.3 (decidido por el usuario el 28/12/2026, 0.13.0).** Hasta la 0.12.0 bastaba con la 22. Con una versión anterior a la 22.3, en los controles propios (Select, Number Input…) `required` y los demás validadores escritos como atributo no validan nada, `updateOn` se ignora y `setValue` con `emitEvent: false` no cambia lo que se ve. Lo arregla Angular, no Mimi: `packages/ui-core/src/lib/angular-minimum.spec.ts` comprueba los casos.
+
+**La versión nueva de Angular, una vez por semana (0.13.0).** `.github/workflows/angular-latest.yml` instala la última versión menor publicada de Angular, cdk y aria dentro de la mayor actual y corre `pnpm test:ui-core`. Solo con el cron y a mano: no corre en los PR ni los bloquea. Si falla, se siguen los pasos de abajo.
 
 ### El código copiado es del usuario
 
@@ -2063,9 +2069,9 @@ Lo que se mantuvo de la 0.1.x se quitó en la **0.8.0** (M.28; absorbe las tarea
 
 ### Tabla de compatibilidad
 
-| Mimi | Angular | Tailwind CSS |
-| ---- | ------- | ------------ |
-| 0.x  | 22+     | 4            |
+| Mimi | Angular                     | Tailwind CSS |
+| ---- | --------------------------- | ------------ |
+| 0.x  | 22+ (22.3+ desde la 0.13.0) | 4            |
 
 ### Rutina ante una versión nueva de Angular
 

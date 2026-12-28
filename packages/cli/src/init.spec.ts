@@ -385,9 +385,37 @@ describe('init', () => {
     tree.overwrite('/package.json', JSON.stringify(pkg, null, 2));
     const before = snapshot(tree);
     await expect(run({}, tree)).rejects.toThrow(
-      'Mimi necesita Angular 22 o superior; este proyecto usa Angular 21',
+      'Mimi necesita Angular 22.3 o superior; este proyecto usa Angular ^21.2.0',
     );
     expect(snapshot(tree)).toEqual(before);
+  });
+
+  // El mínimo es una versión menor: manda la instalada; sin instalar, si el rango puede llegar.
+  it.each<[range: string, onDisk: string | null, current: string | null]>([
+    ['^22.0.0', '22.2.4', '22.2.4'],
+    ['~22.2.0', null, '~22.2.0'],
+    ['22.2.4', null, '22.2.4'],
+    ['^22.0.0', '22.3.0', null],
+    ['^22.0.0', null, null],
+    ['^22.4.0-next.0', '22.4.0-next.2', null],
+    ['^23.0.0', null, null],
+  ])('mínimo de Angular: "%s" con %s instalada → usa %s', async (range, onDisk, current) => {
+    const { runner, run } = harness();
+    const tree = await createWorkspace(runner);
+    const pkg = json(tree, '/package.json');
+    pkg.dependencies['@angular/core'] = range;
+    tree.overwrite('/package.json', JSON.stringify(pkg, null, 2));
+    if (onDisk) {
+      tree.create('/node_modules/@angular/core/package.json', JSON.stringify({ version: onDisk }));
+    }
+    if (!current) {
+      expect((await run({}, tree)).exists('/mimi.json')).toBe(true);
+      return;
+    }
+    await expect(run({}, tree)).rejects.toThrow(
+      `Mimi necesita Angular 22.3 o superior; este proyecto usa Angular ${current}. Actualízalo`,
+    );
+    expect(tree.exists('/mimi.json')).toBe(false);
   });
 
   it('usa la carpeta de mimi.json; las rutas escritas usan "/" aunque venga con "\\"', async () => {

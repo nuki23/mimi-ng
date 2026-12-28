@@ -533,7 +533,35 @@ describe('mimi (alias ui)', () => {
     });
   });
 
-  describe('M.4: aviso con cdk o aria anteriores a 22.2.4', () => {
+  describe('aviso con Angular anterior al mínimo (22.3)', () => {
+    const angularWarning = (warnings: string[]) =>
+      warnings.find((w) => w.startsWith('Mimi necesita Angular'));
+
+    it('dice qué versión hay y cuál hace falta, y copia el componente igual', async () => {
+      const { run, tree, warnings } = await initialized();
+      tree.create(
+        '/node_modules/@angular/core/package.json',
+        JSON.stringify({ version: '22.2.4' }),
+      );
+      const result = await run('mimi', { components: ['button'] }, tree);
+      expect(angularWarning(warnings())).toContain(
+        'Mimi necesita Angular 22.3 o superior; este proyecto usa Angular 22.2.4. Actualízalo con "ng update',
+      );
+      expect(result.exists(`/${UI}/button/button.ts`)).toBe(true);
+    });
+
+    it('con la 22.3.0 no avisa', async () => {
+      const { run, tree, warnings } = await initialized();
+      tree.create(
+        '/node_modules/@angular/core/package.json',
+        JSON.stringify({ version: '22.3.0' }),
+      );
+      await run('mimi', { components: ['button'] }, tree);
+      expect(angularWarning(warnings())).toBeUndefined();
+    });
+  });
+
+  describe('M.4: aviso con cdk o aria anteriores al mínimo del registro (22.3.2)', () => {
     const outdatedWarning = (warnings: string[]) =>
       warnings.find((w) => w.startsWith('Mimi necesita @angular/cdk y @angular/aria'));
 
@@ -549,7 +577,7 @@ describe('mimi (alias ui)', () => {
       expect(deps['@angular/cdk']).toBe('^22.2.0');
       expect(deps['@angular/aria']).toBe('22.2.3');
       expect(outdatedWarning(warnings())).toBe(
-        'Mimi necesita @angular/cdk y @angular/aria 22.2.4 o posterior (las anteriores tienen ' +
+        'Mimi necesita @angular/cdk y @angular/aria 22.3.2 o posterior (las anteriores tienen ' +
           'errores conocidos con sus componentes) y tu proyecto tiene:\n' +
           '  @angular/aria: "22.2.3", que se agrega ahora\n' +
           '  @angular/cdk: 22.2.3 instalada\n' +
@@ -558,7 +586,7 @@ describe('mimi (alias ui)', () => {
       );
     });
 
-    it('con cdk y aria 22.2.4 instalados no avisa', async () => {
+    it('con cdk y aria 22.3.2 instalados no avisa', async () => {
       const { run, tree, warnings } = await initialized();
       const pkg = json(tree, '/package.json');
       pkg.dependencies['@angular/cdk'] = '^22.2.0';
@@ -567,31 +595,31 @@ describe('mimi (alias ui)', () => {
       for (const name of ['cdk', 'aria']) {
         tree.create(
           `/node_modules/@angular/${name}/package.json`,
-          JSON.stringify({ version: '22.2.4' }),
+          JSON.stringify({ version: '22.3.2' }),
         );
       }
       await run('mimi', { components: ['select'] }, tree);
       expect(outdatedWarning(warnings())).toBeUndefined();
     });
 
-    it('instalado manda sobre el rango: 22.2.0 fijo con 22.2.6 en disco no avisa', async () => {
+    it('instalado manda sobre el rango: 22.2.0 fijo con 22.3.5 en disco no avisa', async () => {
       const { run, tree, warnings } = await initialized();
       const pkg = json(tree, '/package.json');
       pkg.dependencies['@angular/cdk'] = '22.2.0';
       tree.overwrite('/package.json', JSON.stringify(pkg, null, 2));
-      tree.create('/node_modules/@angular/cdk/package.json', JSON.stringify({ version: '22.2.6' }));
+      tree.create('/node_modules/@angular/cdk/package.json', JSON.stringify({ version: '22.3.5' }));
       await run('mimi', { components: ['popover'] }, tree);
       expect(outdatedWarning(warnings())).toBeUndefined();
     });
 
     // Un caso por prueba: cada uno corre init en un workspace nuevo.
     it.each<[string, boolean]>([
-      ['22.2.3', true],
-      ['~22.1.0', true],
+      ['22.3.1', true],
+      ['~22.2.0', true],
       ['^21.0.0', true],
       ['^22.0.0', false],
-      ['~22.2.0', false],
-      ['22.2.4', false],
+      ['~22.3.0', false],
+      ['22.3.2', false],
       ['^23.0.0', false],
       ['latest', false],
     ])('sin instalar, cdk "%s" en package.json: avisa = %s', async (range, warns) => {

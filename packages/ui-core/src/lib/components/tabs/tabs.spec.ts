@@ -63,7 +63,7 @@ class Host {
   ]);
 }
 
-/** aria directo, sin Mimi: para las alarmas de los dos choques. */
+/** aria directo, sin Mimi: para las alarmas. */
 @Component({
   imports: [Tabs, TabList, Tab, TabPanel, TabContent],
   template: `
@@ -266,7 +266,9 @@ describe('MimiTabs', { timeout: 20_000 }, () => {
     expect(h.value()).toBe('a');
   });
 
-  it('alarma (choque 2): con aria, después de interactuar el valor desde código no mueve el tabindex', async () => {
+  // Hasta aria 22.3.0 no lo hacía, y Mimi recreaba la fila para conseguirlo. Desde la 22.3.2 lo
+  // hace aria, que por eso es el mínimo del registro: si deja de hacerlo, vuelve a hacer falta.
+  it('alarma: con aria, después de interactuar, el valor desde código mueve el tabindex', async () => {
     const fixture = TestBed.createComponent(AriaHost);
     document.body.appendChild(fixture.nativeElement);
     await settle(fixture);
@@ -279,12 +281,13 @@ describe('MimiTabs', { timeout: 20_000 }, () => {
     fixture.componentInstance.selected.set('uno');
     await settle(fixture);
     expect(uno.getAttribute('aria-selected')).toBe('true');
-    // Si aria empieza a mover el tabindex, revisar el rodeo (recrear el ngTabList).
-    expect(dos.getAttribute('tabindex')).toBe('0');
+    expect(uno.getAttribute('tabindex')).toBe('0');
+    expect(dos.getAttribute('tabindex')).toBe('-1');
   });
 
-  it('choque 2 contenido: después de interactuar, el valor desde código mueve el tabindex', async () => {
-    const { fixture, h, tab, focusable } = await setup();
+  it('después de interactuar, el valor desde código mueve el tabindex, sin recrear la fila', async () => {
+    const { fixture, h, tab, focusable, tablist } = await setup();
+    const row = tablist();
     tab('b').focus();
     tab('b').click();
     await settle(fixture);
@@ -292,9 +295,10 @@ describe('MimiTabs', { timeout: 20_000 }, () => {
     h.value.set('d');
     await settle(fixture);
     expect(focusable()).toEqual([tab('d')]);
+    expect(tablist()).toBe(row);
   });
 
-  it('choque 2 contenido: quitar la pestaña activa deja otra alcanzable con Tab', async () => {
+  it('quitar la pestaña activa deja otra alcanzable con Tab', async () => {
     const { fixture, h, tab, focusable } = await setup();
     tab('d').focus();
     tab('d').click();
@@ -305,12 +309,15 @@ describe('MimiTabs', { timeout: 20_000 }, () => {
     expect(focusable()[0]).toBe(tab('a'));
   });
 
-  it('con el foco dentro no se recrea la fila (el foco no se pierde)', async () => {
-    const { fixture, h, tab } = await setup();
+  it('con el foco dentro, el valor desde código no lo mueve; al salir, Tab entra por la elegida', async () => {
+    const { fixture, h, tab, focusable } = await setup();
     tab('b').focus();
     h.value.set('d');
     await settle(fixture);
     expect(document.activeElement).toBe(tab('b'));
+    tab('b').blur();
+    await settle(fixture);
+    expect(focusable()).toEqual([tab('d')]);
   });
 
   it('variantes: clases del diseño y tokens; class y panelClass ganan; cambio en caliente', async () => {
