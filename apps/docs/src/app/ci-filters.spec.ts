@@ -59,8 +59,9 @@ const REQUIRED_CHECKS = [
 
 /**
  * Los nombres con que salen los checks de un workflow: el `name` de cada trabajo; con matriz de
- * `project`, GitHub le añade el proyecto («Playwright (chromium)»); y si el trabajo llama a otro
- * workflow (`uses:`), sale «llamador / llamado».
+ * `project`, GitHub le añade el proyecto («Playwright (chromium)»), y con `part`, también la parte
+ * («Playwright por partes (iphone, 1)»); y si el trabajo llama a otro workflow (`uses:`), sale
+ * «llamador / llamado».
  */
 function ciCheckNames(file: string): string[] {
   const yml = ciRead(file);
@@ -72,10 +73,22 @@ function ciCheckNames(file: string): string[] {
       const name = /\n {4}name: (.*)/.exec(block)?.[1] ?? '';
       const uses = /\n {4}uses: \.\/(\.github\/workflows\/.*\.yml)/.exec(block)?.[1];
       if (uses) return ciCheckNames(uses).map((called) => `${name} / ${called}`);
-      const projects = /\n {8}project: \[(.*)\]/.exec(block)?.[1];
-      return projects ? projects.split(', ').map((p) => `${name} (${p})`) : [name];
+      const projects = /\n {8}project: \[(.*)\]/.exec(block)?.[1].split(', ');
+      const parts = /\n {8}part: \[(.*)\]/.exec(block)?.[1].split(', ');
+      if (!projects) return [name];
+      return projects.flatMap((p) =>
+        parts ? parts.map((part) => `${name} (${p}, ${part})`) : [`${name} (${p})`],
+      );
     });
 }
+
+/** Los checks de «CI»: los obligatorios y las dos partes del iPhone, que reúne «Playwright (iphone)». */
+const CI_CHECKS = [
+  ...REQUIRED_CHECKS.slice(0, -1),
+  'Playwright por partes (iphone, 1)',
+  'Playwright por partes (iphone, 2)',
+  'Playwright (iphone)',
+];
 
 describe('filtros de la CI (14/12/2026)', () => {
   it('«CLI en proyectos limpios»: push y PR solo con cambios de la CLI; cron y manual, igual', () => {
@@ -193,7 +206,7 @@ describe('filtros de la CI (14/12/2026)', () => {
   it('nombres fijos, sin expresiones, también cuando un trabajo se omite', () => {
     expect(ciCheckNames('.github/workflows/ci-rama.yml')).toEqual([
       'Rama · ¿Corre?',
-      ...REQUIRED_CHECKS.map((name) => `Rama / ${name}`),
+      ...CI_CHECKS.map((name) => `Rama / ${name}`),
     ]);
     for (const file of ['.github/workflows/ci.yml', '.github/workflows/ci-rama.yml']) {
       const names = [...ciRead(file).matchAll(/\n {4}name: (.*)/g)].map((m) => m[1]);
@@ -220,9 +233,36 @@ describe('filtros de la CI (14/12/2026)', () => {
     const on = ciOnBlock(ciRead('.github/workflows/ci.yml'));
     expect(on).toContain('  pull_request:\n');
     expect(on).toContain('  push:\n    branches: [main]\n');
-    expect(ciCheckNames('.github/workflows/ci.yml')).toEqual(REQUIRED_CHECKS);
-    // Sin `if:` en los trabajos: en los PR y en main, siempre completo.
-    expect(ciRead('.github/workflows/ci.yml')).not.toMatch(/\n {4}if:/);
+    expect(ciCheckNames('.github/workflows/ci.yml')).toEqual(CI_CHECKS);
+    // Sin `if:` en los trabajos: en los PR y en main, siempre completo. El único es el de «Playwright
+    // (iphone)», que corre siempre.
+    expect(ciRead('.github/workflows/ci.yml').match(/\n {4}if:.*/g)).toEqual([
+      '\n    if: always()',
+    ]);
+  });
+
+  it('el iPhone, en dos partes, y su check solo pasa si las dos terminaron bien (0.13.0)', () => {
+    const yml = ciRead('.github/workflows/ci.yml');
+    const job = (id: string) =>
+      new RegExp(`\\n {2}${id}:\\n([\\s\\S]*?)(?=\\n {2}[a-z][\\w-]*:\\n|$)`).exec(yml)![1];
+    const parts = job('iphone-parts');
+    // Dos partes, cada una con sus 30 minutos, los pasos de los demás y su propio informe.
+    expect(parts).toContain('        project: [iphone]\n        part: [1, 2]\n');
+    expect(parts).toContain('    timeout-minutes: 30\n');
+    expect(parts).toContain('    steps: *playwright-steps');
+    expect(yml).toContain("${{ matrix.part && format('--shard={0}/2', matrix.part) }}\n");
+    expect(yml).toContain(
+      "name: playwright-${{ matrix.project }}${{ matrix.part && format('-{0}', matrix.part) }}\n",
+    );
+    expect(job('e2e')).not.toContain('iphone]');
+    // El final: depende de las dos, corre siempre, y solo vale «success» (ni failure, ni cancelled,
+    // ni skipped).
+    const check = job('iphone');
+    expect(check).toContain(
+      '    name: Playwright (iphone)\n    needs: iphone-parts\n    if: always()\n',
+    );
+    expect(check).toContain('RESULT: ${{ needs.iphone-parts.result }}\n');
+    expect(check).toContain('[ "$RESULT" = "success" ]');
   });
 
   // Lanza Node 15 veces: con la máquina cargada pasó de los 5 s por defecto (14/12/2026).
