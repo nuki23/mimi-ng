@@ -29,11 +29,12 @@ export const controlDisabledStyles =
   'disabled:cursor-not-allowed disabled:opacity-[var(--mimi-disabled-opacity,0.5)] aria-disabled:pointer-events-none aria-disabled:opacity-[var(--mimi-disabled-opacity,0.5)]';
 
 /**
- * Inválido: borde destructive fijo y halo destructive-ring solo al enfocar. Un tema puede además
- * hacer el borde más grueso (`--mimi-tone-border-width`).
+ * Inválido: borde destructive con un filo interior de 1px (`--mimi-tone-inset-width`; más grueso, para
+ * que no dependa solo del color, sin mover el texto) y halo destructive-ring solo al enfocar. Un tema
+ * puede hacer más grueso el borde (`--mimi-tone-border-width`).
  */
 export const controlInvalidStyles =
-  'aria-invalid:[--mimi-field-edge:var(--mimi-tone-border-width)] aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive-ring';
+  'aria-invalid:[--mimi-field-edge:var(--mimi-tone-border-width)] aria-invalid:inset-ring-[length:var(--mimi-tone-inset-width,1px)] aria-invalid:inset-ring-[color:var(--mimi-input-error,var(--mimi-destructive))] aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive-ring';
 
 /**
  * Clic de un control que funciona como botón (profundidad B, decidida por el usuario el

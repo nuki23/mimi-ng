@@ -618,7 +618,7 @@ const ITEM = {
         type="button"
         variant="outline"
         size="sm"
-        class="h-[var(--mimi-file-upload-action,30px)]"
+        class="h-[var(--mimi-file-upload-action,1.875rem)]"
         (click)="retry.emit()"
       >
         {{ texts.retry }}

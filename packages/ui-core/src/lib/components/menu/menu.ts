@@ -9,6 +9,7 @@ import {
   ElementRef,
   InjectionToken,
   Injector,
+  Renderer2,
   TemplateRef,
   ViewContainerRef,
   type WritableSignal,
@@ -54,6 +55,8 @@ const SHEET_LEVEL_CLASSES = '[&[data-sheet-level]>:not([data-level-open])]:hidde
 
 /** Separación entre un ítem y su submenú (la del diseño; la misma que en `panelClasses`). */
 const SUB_OFFSET = 10;
+/** Pausa que reinicia la búsqueda por letra (la de aria). */
+const TYPEAHEAD_DELAY = 500;
 
 let nextId = 0;
 
@@ -64,6 +67,8 @@ let nextId = 0;
 export interface MimiMenuHost {
   register(id: string, select: () => void): void;
   unregister(id: string): void;
+  /** Se está buscando por letra: Espacio es parte del texto, no elige. */
+  typing(event: KeyboardEvent): boolean;
 }
 
 /** @internal No está en el índice; no forma parte de la API de Mimi. */
@@ -188,7 +193,7 @@ export class MimiMenuPanel implements MimiMenuHost {
   protected readonly classes = computed(() =>
     cn(
       MIMI_MENU_PANEL_CLASSES,
-      'w-[var(--mimi-menu-width,240px)] max-w-[calc(100vw_-_16px)]',
+      'w-[var(--mimi-menu-width,15rem)] max-w-[calc(100vw_-_16px)]',
       MIMI_OVERLAY_FIT_CLASSES,
       this.userClass(),
       this.sheet() && SHEET_LEVEL_CLASSES,
@@ -205,6 +210,23 @@ export class MimiMenuPanel implements MimiMenuHost {
       .pipe(takeUntilDestroyed())
       .subscribe((modality) => this.nav.set(modality === 'keyboard' ? 'keyboard' : 'pointer'));
     this.focusItem();
+    // En captura: aria detiene la tecla en el menú (o el submenú) que la atiende.
+    const stop = inject(Renderer2).listen(
+      inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
+      'keydown',
+      (event: KeyboardEvent) => {
+        if (event.key.length === 1 && event.key !== ' ') this.typedAt = event.timeStamp;
+      },
+      { capture: true },
+    );
+    inject(DestroyRef).onDestroy(stop);
+  }
+
+  /** Última letra de la búsqueda por letra. */
+  private typedAt = -Infinity;
+
+  typing(event: KeyboardEvent): boolean {
+    return event.timeStamp - this.typedAt <= TYPEAHEAD_DELAY;
   }
 
   register(id: string, select: () => void): void {
@@ -400,7 +422,10 @@ export class MimiMenuItem {
   protected readonly shortcutClasses = SHORTCUT;
 }
 
-/** Ítem con casilla: `<mimi-menu-checkbox-item [(checked)]="…">`. Al marcarlo, el menú se cierra. */
+/**
+ * Ítem con casilla: `<mimi-menu-checkbox-item [(checked)]="…">`. Al marcarlo con el puntero o con
+ * Enter, el menú se cierra; con Espacio sigue abierto, para marcar varias (APG, «Menu»).
+ */
 @Component({
   selector: 'mimi-menu-checkbox-item',
   imports: [MenuItem],
@@ -408,6 +433,7 @@ export class MimiMenuItem {
     <div
       ngMenuItem
       role="menuitemcheckbox"
+      (keydown)="onKeydown($event)"
       [value]="value"
       [disabled]="disabled()"
       [searchTerm]="searchTerm()"
@@ -448,8 +474,18 @@ export class MimiMenuCheckboxItem {
   readonly userClass = input('', { alias: 'class' });
 
   private readonly label = viewChild<ElementRef<HTMLElement>>('label');
+  private readonly menu = inject(MIMI_MENU_HOST);
   protected readonly value = registerMenuItem(() => this.checked.update((checked) => !checked));
   protected readonly searchTerm = menuSearchTerm(this.textValue, this.label);
+
+  /** Espacio marca sin cerrar: se atiende aquí, antes de que aria elija el ítem. */
+  protected onKeydown(event: KeyboardEvent): void {
+    if (event.key !== ' ' || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (this.disabled() || this.menu.typing(event)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.repeat) this.checked.update((checked) => !checked);
+  }
 
   protected readonly classes = computed(() => cn(menuItemVariants(), this.userClass()));
   protected readonly iconClasses = cn(ICON_COLUMN, ICON_TONE.checked);

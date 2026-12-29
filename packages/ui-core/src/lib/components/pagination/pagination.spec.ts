@@ -331,7 +331,7 @@ describe('MimiPagination', { timeout: 20_000 }, () => {
       'size-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))]',
     );
     expect(next().classList).toContain('active:scale-(--mimi-press-scale-sm)');
-    expect(field().classList).toContain('w-[var(--mimi-pagination-input-width,44px)]');
+    expect(field().classList).toContain('w-[var(--mimi-pagination-input-width,2.75rem)]');
     expect(field().classList).not.toContain('w-full');
     h.size.set('md');
     h.variant.set('floating');
@@ -346,7 +346,7 @@ describe('MimiPagination', { timeout: 20_000 }, () => {
     );
     expect(nav.classList).toContain('p-2');
     expect(nav.classList).not.toContain('p-[var(--mimi-group-p,4px)]');
-    expect(field().classList).toContain('w-[var(--mimi-pagination-input-width,52px)]');
+    expect(field().classList).toContain('w-[var(--mimi-pagination-input-width,3.25rem)]');
     // lg: tercer tamaño de la escala.
     h.size.set('lg');
     await settle(fixture);
@@ -362,7 +362,7 @@ describe('MimiPagination', { timeout: 20_000 }, () => {
     expect(nav('alone').hasAttribute('data-size')).toBe(false);
     expect(nav('alone').classList).toContain('p-[var(--mimi-group-p,4px)]');
     expect(nav('alone').querySelector('input')!.classList).toContain(
-      'w-[var(--mimi-pagination-input-width,52px)]',
+      'w-[var(--mimi-pagination-input-width,3.25rem)]',
     );
     // Dentro de mimiSize="lg", el tamaño del contenedor.
     expect(nav('scoped').classList).toContain('p-[var(--mimi-group-p,5px)]');

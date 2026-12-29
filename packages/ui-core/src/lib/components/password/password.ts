@@ -227,7 +227,10 @@ let nextId = 0;
                     <circle cx="12" cy="12" r="10" />
                   </svg>
                 }
-                {{ rule.label }}
+                <span
+                  ><span class="sr-only">{{ rule.ok ? text.met : text.unmet }} </span
+                  >{{ rule.label }}</span
+                >
               </li>
             }
           </ul>

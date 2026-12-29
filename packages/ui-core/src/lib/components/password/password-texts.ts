@@ -22,6 +22,9 @@ export interface MimiPasswordText {
   uppercase: string;
   number: string;
   symbol: string;
+  /** Delante de cada regla, para el lector (a la vista, el ícono): si se cumple o falta. */
+  met?: string;
+  unmet?: string;
 }
 
 /** Textos predeterminados (inglés). */
@@ -35,6 +38,8 @@ export const MIMI_PASSWORD_TEXT_EN: MimiPasswordText = {
   uppercase: 'An uppercase letter',
   number: 'A number',
   symbol: 'A symbol',
+  met: 'Met:',
+  unmet: 'Not met:',
 };
 
 /** Textos en español: `provideMimiPasswordText(MIMI_PASSWORD_TEXT_ES)`. */
@@ -48,6 +53,8 @@ export const MIMI_PASSWORD_TEXT_ES: MimiPasswordText = {
   uppercase: 'Una mayúscula',
   number: 'Un número',
   symbol: 'Un símbolo',
+  met: 'Cumplido:',
+  unmet: 'Falta:',
 };
 
 /** Textos activos. Sin `provideMimiPasswordText`, los predeterminados en inglés. */

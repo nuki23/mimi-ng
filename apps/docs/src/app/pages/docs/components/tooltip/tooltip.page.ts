@@ -130,6 +130,7 @@ export const TOOLTIP_PAGE: DocPage = {
       'Con movimiento reducido, aparece y desaparece sin animación.',
     ],
     more: [
+      'El atajo de `mimiTooltipShortcut` va también en `aria-keyshortcuts`, salvo que pongas el tuyo.',
       'En una pantalla táctil con un teclado conectado, sí aparece al llegar con Tab.',
       'Una pulsación larga no lo abre: chocaría con el menú y la selección del sistema.',
     ],

@@ -42,6 +42,57 @@ for (const name of ['date-picker', 'date-range', 'time-picker', 'color-picker'])
   });
 }
 
+/** Los campos de escribir: el contorno, en el `<input>` o en la caja que lo rodea. */
+for (const name of [
+  'input',
+  'textarea',
+  'number-input',
+  'password',
+  'combobox',
+  'tags-input',
+  'input-mask',
+]) {
+  test(`${name}: el foco se ve (0.13.0)`, async ({ page }) => {
+    await openDoc(page, `/docs/components/${name}`);
+    const field = page
+      .locator('[data-slot="example-preview"] :is(input, textarea):enabled:visible')
+      .first();
+    await field.focus();
+    const outlined = () =>
+      field.evaluate((el) => {
+        for (let node: Element | null = el; node; node = node.parentElement) {
+          const { outlineStyle, outlineWidth } = getComputedStyle(node);
+          if (outlineStyle === 'solid' && parseFloat(outlineWidth) >= 2) return true;
+          if (node.matches('[data-slot="example-preview"]')) return false;
+        }
+        return false;
+      });
+    await expect.poll(outlined).toBe(true);
+    await field.blur();
+    await expect.poll(outlined).toBe(false);
+  });
+}
+
+test('Input OTP: se ven la casilla activa y el cursor (0.13.0)', async ({ page }) => {
+  await openDoc(page, '/docs/components/input-otp');
+  const otp = page.locator('[data-slot="example-preview"] mimi-input-otp').first();
+  await otp.locator('input').focus();
+  const active = otp.locator('[data-slot="box"][data-active]');
+  await expect(active).toHaveCSS('outline-style', 'solid');
+  await expect(otp.locator('[data-slot="box"]:not([data-active])').first()).toHaveCSS(
+    'outline-style',
+    'none',
+  );
+  // El cursor es un fondo: con un color del sistema no se borra.
+  const caret = otp.locator('[data-slot="caret"]');
+  if (await caret.count()) {
+    const [ink, paper] = await Promise.all(
+      [caret, active].map((el) => el.evaluate((e) => getComputedStyle(e).backgroundColor)),
+    );
+    expect(ink).not.toBe(paper);
+  }
+});
+
 test('Radio Group: el punto de la opción elegida se ve', async ({ page }) => {
   await openDoc(page, '/docs/components/radio-group');
   const radio = page.locator('[data-slot="example"] [role="radio"]').first();
@@ -176,7 +227,8 @@ test('Date Range: los extremos, los días de en medio y el atajo se distinguen (
   await preset.click();
   if (!(await panel.isVisible()))
     await piece(page, 'md', 'date-range').locator('button').first().click();
-  const chosen = panel.locator('[role="gridcell"][aria-selected="true"]');
+  // Los extremos: los días de en medio también llevan aria-selected, y se marcan con la línea.
+  const chosen = panel.locator('[role="gridcell"][data-selected]');
   await expect(chosen.first()).toBeVisible();
   for (const day of await chosen.all()) expect(await marked(day)).toBe(true);
   expect(await marked(panel.locator('[role="gridcell"][aria-selected="false"]').first())).toBe(
@@ -185,7 +237,7 @@ test('Date Range: los extremos, los días de en medio y el atajo se distinguen (
   const lines = await panel.locator('[role="gridcell"]').evaluateAll((days) =>
     days.map((day) => {
       const { borderBottomWidth } = getComputedStyle(day.parentElement!);
-      return { selected: day.getAttribute('aria-selected') === 'true', line: borderBottomWidth };
+      return { selected: day.hasAttribute('data-selected'), line: borderBottomWidth };
     }),
   );
   const first = lines.findIndex((day) => day.selected);

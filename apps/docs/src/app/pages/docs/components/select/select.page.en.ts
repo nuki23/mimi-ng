@@ -76,7 +76,7 @@ export const SELECT_PAGE_EN: Translation<typeof SELECT_PAGE> = {
     points: [
       'Name it with a `<label for>` (which also opens it), `aria-label` or `aria-labelledby`.',
       'On the trigger, Enter, Space, ↓ or ↑ open the panel at the chosen option.',
-      'In the list, ↑ and ↓ move through the enabled options, Home and End go to the ends, and a letter jumps to the option starting with it.',
+      'In the list, ↑ and ↓ move through the enabled options, Home and End go to the ends, Page Up and Page Down move by ten, and a letter jumps to the option starting with it.',
       'Enter picks and Escape closes without changing anything; focus returns to the trigger. Tab closes without picking.',
       'With `clearable`, Delete or Backspace on the trigger clears the value.',
       'With search, focus stays in the field and the active option is announced with `aria-activedescendant`.',

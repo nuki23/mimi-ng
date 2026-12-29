@@ -12,6 +12,7 @@ import {
   Injector,
   TemplateRef,
   ViewContainerRef,
+  afterEveryRender,
   afterNextRender,
   afterRenderEffect,
   booleanAttribute,
@@ -883,6 +884,25 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
     untracked(() => afterNextRender({ read: () => input.focus() }, { injector: this.injector }));
   });
 
+  /** Se abrió con Inicio o Fin: la lista empieza por ese extremo en cuanto existe. */
+  private readonly startAt = signal<'first' | 'last' | null>(null);
+  private readonly startAtEdge = effect(() => {
+    const list = this.list();
+    const edge = this.startAt();
+    if (!list || !edge) return;
+    if (edge === 'first') list.gotoFirst();
+    else list.gotoLast();
+    this.startAt.set(null);
+  });
+
+  /**
+   * Rodeo: aria pone `aria-autocomplete="list"` en todo combobox con lista. En un botón no se
+   * escribe nada, así que no lo lleva.
+   */
+  private readonly noAutocomplete = afterEveryRender({
+    mixedReadWrite: () => this.trigger().nativeElement.removeAttribute('aria-autocomplete'),
+  });
+
   /** Enfoca el disparador. Lo usa Signal Forms para llevar el foco al campo con error. */
   focus(options?: FocusOptions): void {
     this.trigger().nativeElement.focus(options);
@@ -973,6 +993,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
   }
 
   private hide(): void {
+    this.startAt.set(null);
     if (!this.rendered()) {
       this.state.set('closed');
       return;
@@ -1094,6 +1115,13 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
       // Rodeo: aria solo abre con ↓, Enter y Espacio (sin modificadores).
       if (key === 'ArrowUp' || (key === 'ArrowDown' && altKey)) {
         event.preventDefault();
+        this.setOpen(true);
+        return;
+      }
+      // Como el `<select>` nativo y la APG: Inicio y Fin abren en la primera o la última.
+      if ((key === 'Home' || key === 'End') && !altKey && !event.shiftKey && !this.readonly()) {
+        event.preventDefault();
+        this.startAt.set(key === 'Home' ? 'first' : 'last');
         this.setOpen(true);
         return;
       }

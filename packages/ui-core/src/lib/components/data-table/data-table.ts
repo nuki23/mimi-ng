@@ -18,9 +18,11 @@ import {
   inject,
   input,
   isDevMode,
+  linkedSignal,
   model,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { MimiCheckbox } from '@/components/ui/checkbox';
 import { MimiChip } from '@/components/ui/chip';
@@ -55,6 +57,7 @@ import { MIMI_DEFAULT_ROW_ID } from '@/components/ui/table/table-state';
 import { MimiToggleGroup, MimiToggleGroupItem } from '@/components/ui/toggle-group';
 import { cn } from '@/components/ui/utils/cn';
 import { MIMI_OVERLAY_CONFIG } from '@/components/ui/utils/overlay-config';
+import { injectScrollStop, scrollStopStyles } from '@/components/ui/utils/scroll-stop';
 import { MimiSized } from '@/components/ui/utils/size';
 import { MIMI_DATA_TABLE_TEXT } from './data-table-texts';
 
@@ -273,7 +276,7 @@ const TOOLBAR_CLASSES =
 /** La tarjeta de la tabla, dentro de la caja. En el teléfono, con `stack`, cada fila es la suya. */
 const SCROLL_CLASSES = cn(
   'overflow-x-auto overscroll-x-contain rounded-[var(--mimi-radius-table-body,0px)] border-[length:var(--mimi-box-edge,0px)] border-border',
-  'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:-outline-offset-2 focus-visible:outline-ring',
+  scrollStopStyles,
   // Lo enfocado con el teclado no queda debajo de la paginación que flota.
   '[&_:is(a,button,input)]:scroll-mb-[var(--mimi-box-footer-room,0px)]',
 );
@@ -348,7 +351,7 @@ const UI = {
     'sticky z-[1] focus-within:z-[3] box-border w-9 min-w-9 max-w-9 px-0',
   ),
   actionsCell: cn(CELL_CLASSES, 'px-2 text-center'),
-  clearSelection: cn(ICON_BUTTON_CLASSES, 'h-[30px] px-2.5 text-[0.8125rem] font-medium'),
+  clearSelection: cn(ICON_BUTTON_CLASSES, 'h-[1.875rem] px-2.5 text-[0.8125rem] font-medium'),
   clearSearch: cn(
     ICON_BUTTON_CLASSES,
     'absolute top-1/2 end-2 size-[22px] -translate-y-1/2 rounded-[var(--mimi-radius-full,9999px)] bg-muted [&_svg]:size-3',
@@ -463,7 +466,7 @@ interface ColumnView<T> {
         @if (selectable() && selection().length) {
           <div data-slot="selection" class="flex min-w-0 flex-1 items-center gap-2.5">
             <span
-              class="inline-flex h-[26px] items-center rounded-[var(--mimi-radius-full,9999px)] bg-primary-subtle px-2.5 text-[0.8125rem] font-bold text-[color:var(--mimi-primary-text,--theme(--color-primary))]"
+              class="inline-flex h-[1.625rem] items-center rounded-[var(--mimi-radius-full,9999px)] bg-primary-subtle px-2.5 text-[0.8125rem] font-bold text-[color:var(--mimi-primary-text,--theme(--color-primary))]"
               >{{ texts.selected(selection().length) }}</span
             >
             <button
@@ -585,7 +588,7 @@ interface ColumnView<T> {
               <button
                 type="button"
                 data-slot="clear-filters"
-                class="h-[26px] cursor-pointer rounded-[var(--mimi-radius-full,9999px)] px-2 text-[0.78125rem] font-medium text-muted-foreground underline underline-offset-[3px] hover:text-foreground focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring"
+                class="h-[1.625rem] cursor-pointer rounded-[var(--mimi-radius-full,9999px)] px-2 text-[0.78125rem] font-medium text-muted-foreground underline underline-offset-[3px] hover:text-foreground focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring"
                 (click)="clearFilters()"
               >
                 {{ texts.clearFilters }}
@@ -641,12 +644,14 @@ interface ColumnView<T> {
       </div>
     }
 
+    <!-- Solo es una región y una parada de Tab si de verdad se desplaza. -->
     <div
+      #scroller
       data-slot="scroll"
       [class]="scrollClasses"
-      role="region"
-      tabindex="0"
-      [attr.aria-label]="ariaLabel() || null"
+      [attr.role]="scrollStop() ? 'region' : null"
+      [attr.tabindex]="scrollStop() ? 0 : null"
+      [attr.aria-label]="(scrollStop() && ariaLabel()) || null"
       (scroll)="onScroll($event)"
     >
       <!-- En «stack» (teléfono), la tabla sigue siendo una tabla para el lector: roles explícitos
@@ -743,7 +748,7 @@ interface ColumnView<T> {
                         mimiDropdownMenuTrigger
                         data-slot="filter"
                         [class]="ui.filter"
-                        [attr.aria-label]="texts.filter(col.column.header)"
+                        [attr.aria-label]="filterLabel(col.column)"
                         [attr.data-active]="col.filtered ? '' : null"
                       >
                         <svg
@@ -1055,14 +1060,13 @@ interface ColumnView<T> {
               <fieldset data-slot="filter-group" class="m-0 min-w-0 border-0 p-0">
                 <legend class="mb-1 text-sm font-semibold">{{ column.header }}</legend>
                 @for (option of column.filterOptions; track $index) {
-                  <label class="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
-                    <mimi-checkbox
-                      [aria-label]="option.label"
-                      [checked]="isFiltered(column.id, option.value)"
-                      (checkedChange)="toggleFilter(column.id, option.value)"
-                    />
-                    <span aria-hidden="true">{{ option.label }}</span>
-                  </label>
+                  <!-- La etiqueta es la de Checkbox, de lado a lado: toda la fila se toca. -->
+                  <mimi-checkbox
+                    class="flex gap-3 text-sm [&>label]:flex [&>label]:min-h-11 [&>label]:flex-1 [&>label]:items-center"
+                    [checked]="isFiltered(column.id, option.value)"
+                    (checkedChange)="toggleFilter(column.id, option.value)"
+                    >{{ option.label }}</mimi-checkbox
+                  >
                 }
               </fieldset>
             }
@@ -1253,6 +1257,10 @@ export class MimiDataTable<T = any> {
 
   private readonly baseId = `mimi-data-table-${nextId++}`;
   protected readonly scrolled = signal(false);
+  private readonly scroller = viewChild.required<ElementRef<HTMLElement>>('scroller');
+  protected readonly scrollStop = injectScrollStop(() => this.scroller().nativeElement, {
+    axis: 'x',
+  });
 
   private readonly server = computed(() => this.total() !== null);
 
@@ -1374,9 +1382,23 @@ export class MimiDataTable<T = any> {
     return this.texts.range(from, to, count);
   });
 
-  /** Lo que oyen los lectores: las filas elegidas o, al buscar o filtrar, el rango. */
+  /** Nombre del botón de filtro, con cuántos hay puestos (el punto solo se ve). */
+  protected filterLabel(column: MimiTableColumn<T>): string {
+    const count = this.filters()[column.id]?.length ?? 0;
+    const name = this.texts.filter(column.header);
+    return count ? `${name}, ${this.texts.active(count)}` : name;
+  }
+
+  /** El orden que se acaba de poner, para el lector; se va con el siguiente cambio. */
+  private readonly sortSaid = linkedSignal({
+    source: () => [this.selection(), this.query(), this.filters(), this.loading()],
+    computation: () => '',
+  });
+
+  /** Lo que oyen los lectores: el orden, las filas elegidas o, al buscar o filtrar, el rango. */
   protected readonly liveText = computed(() => {
     if (this.loading()) return this.texts.loading;
+    if (this.sortSaid()) return this.sortSaid();
     const selected = this.selection().length;
     if (this.selectable() && selected) return this.texts.selected(selected);
     if (!this.narrowed()) return '';
@@ -1534,8 +1556,12 @@ export class MimiDataTable<T = any> {
 
   /** Sin orden → ascendente → descendente → sin orden. */
   protected toggleSort(column: string): void {
-    this.sort.set(mimiNextSort(this.sort(), column));
+    const next = mimiNextSort(this.sort(), column);
+    this.sort.set(next);
     this.page.set(1);
+    const header = this.columns().find((c) => c.id === column)?.header ?? column;
+    const direction = next?.direction === 'asc' ? this.texts.ascending : this.texts.descending;
+    this.sortSaid.set(next ? `${this.texts.sortBy} ${header}, ${direction}` : '');
   }
 
   protected toggleFilter(column: string, value: unknown): void {

@@ -205,6 +205,7 @@ export const MIMI_THEME_TINTA: MimiThemePreset = {
     '--mimi-hover-pattern-on': 1,
     '--mimi-track-line': '1px',
     '--mimi-tone-border-width': '2px',
+    '--mimi-tone-inset-width': '0px',
     '--mimi-heading-weight': 500,
     '--mimi-label-case': 'uppercase',
     '--mimi-label-tracking': '0.02em',

@@ -44,7 +44,7 @@ const STATES_CONTROLS: Record<string, [file: string, marks: string[]]> = {
   Checkbox: ['components/checkbox/checkbox.ts', ['choicePressStyles', 'aria-invalid:border']],
   Switch: [
     'components/switch/switch.ts',
-    ['choicePressStyles', 'aria-invalid:ring-[length:var(--mimi-border-width,1px)]'],
+    ['choicePressStyles', 'aria-invalid:ring-[length:var(--mimi-tone-border-width,'],
   ],
   'Toggle Group': [
     'components/toggle-group/toggle-group.ts',

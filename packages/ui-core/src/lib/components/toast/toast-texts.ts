@@ -11,18 +11,22 @@ export interface MimiToastText {
   region: (hotkey: string) => string;
   /** Nombre accesible del botón de cerrar (la X). */
   close: string;
+  /** Lo que se suma al anuncio de un toast con acción: qué hay y con qué tecla se llega. */
+  action?: (label: string, hotkey: string) => string;
 }
 
 /** Textos predeterminados (inglés). */
 export const MIMI_TOAST_TEXT_EN: MimiToastText = {
   region: (hotkey) => `Notifications (${hotkey})`,
   close: 'Close notification',
+  action: (label, hotkey) => `Action available: ${label} (${hotkey})`,
 };
 
 /** Textos en español: `provideMimiToastText(MIMI_TOAST_TEXT_ES)`. */
 export const MIMI_TOAST_TEXT_ES: MimiToastText = {
   region: (hotkey) => `Notificaciones (${hotkey})`,
   close: 'Cerrar notificación',
+  action: (label, hotkey) => `Acción disponible: ${label} (${hotkey})`,
 };
 
 /** Textos activos. Sin `provideMimiToastText`, los predeterminados en inglés. */

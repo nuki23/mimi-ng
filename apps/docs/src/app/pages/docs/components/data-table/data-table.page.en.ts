@@ -78,10 +78,10 @@ export const DATA_TABLE_PAGE_EN: Translation<typeof DATA_TABLE_PAGE> = {
   accessibility: {
     points: [
       'It is a native `<table>` with `scope="col"` headers: the buttons inside are reached with Tab, with no cell navigation.',
-      'The scrolling area is a region with the table’s name; Tab enters it and the arrows move it.',
+      'If the table scrolls, its area is a region with the table’s name; Tab enters it and the arrows move it.',
       'The sorted column has `aria-sort`; the detail arrow, `aria-expanded` and `aria-controls`.',
       'Each checkbox is named with a select label plus the first column’s value; the header one selects the page, with a partial state.',
-      'The selected rows, the range when searching or filtering and the loading message are announced in a status region; while loading, the table has `aria-busy`.',
+      'The selected rows, the sort order, the range when searching or filtering and the loading message are announced in a status region; while loading, the table has `aria-busy`.',
       'Name it with `aria-label`; icon-only buttons in your templates need one too. On the phone, the card is still a table (explicit roles and visually hidden headers).',
     ],
     more: [

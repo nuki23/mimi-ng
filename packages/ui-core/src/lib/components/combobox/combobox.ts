@@ -32,6 +32,7 @@ import { MimiChip } from '@/components/ui/chip';
 import { injectMimiChipAnnouncer } from '@/components/ui/chip/chip';
 import {
   MIMI_LIST_CREATE_KEY,
+  MimiCaretKeys,
   type MimiListFilter,
   type MimiListOption,
   type MimiListOptionContext,
@@ -240,6 +241,7 @@ export class MimiComboboxOption {
     MimiOptionList,
     MimiChip,
     MimiSheetOverlay,
+    MimiCaretKeys,
   ],
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiCombobox }],
   template: `
@@ -276,6 +278,7 @@ export class MimiComboboxOption {
         #field
         #combobox="ngCombobox"
         ngCombobox
+        mimiCaretKeys
         type="text"
         autocomplete="off"
         [id]="controlId()"
@@ -437,6 +440,7 @@ export class MimiComboboxOption {
             #sheetField
             #sheetCombobox="ngCombobox"
             ngCombobox
+            mimiCaretKeys
             type="text"
             autocomplete="off"
             [alwaysExpanded]="true"
@@ -782,12 +786,12 @@ export class MimiCombobox<T = unknown>
     const query = this.query().trim();
     return query ? this.texts.noResults(query) : this.texts.noOptions;
   });
-  /** Anuncio de la cantidad de resultados mientras se escribe. */
-  protected readonly status = computed(() =>
-    this.open() && this.query() && !this.loading() && this.count() > 0
-      ? this.texts.results(this.count())
-      : '',
-  );
+  /** Lo que se anuncia: que carga o, al escribir, la cantidad de resultados. */
+  protected readonly status = computed(() => {
+    if (!this.open()) return '';
+    if (this.loading()) return this.texts.loading;
+    return this.query() && this.count() > 0 ? this.texts.results(this.count()) : '';
+  });
 
   /** Abierto (aria-expanded). */
   protected readonly open = signal(false);

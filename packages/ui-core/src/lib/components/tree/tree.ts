@@ -197,6 +197,7 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
       [attr.aria-invalid]="showInvalid() || null"
       [attr.aria-required]="required() || null"
       [attr.aria-busy]="busy() || null"
+      [attr.aria-multiselectable]="multiple() || null"
       class="flex flex-col gap-px outline-none"
       [class]="pillStyles"
       [mimiListPill]="pillMode()"

@@ -9,6 +9,7 @@ import {
   Directive,
   type EmbeddedViewRef,
   ElementRef,
+  Renderer2,
   TemplateRef,
   ViewContainerRef,
   afterRenderEffect,
@@ -341,8 +342,34 @@ const NO_POPUP = {
 })
 export class MimiOptionListStandalone {}
 
+/**
+ * Uso interno (Combobox): aria se queda con Inicio y Fin para la lista. En un campo donde se escribe
+ * son del cursor del texto (la APG lo admite, y no hay otra forma de llegar al principio con el
+ * teclado): se paran antes de que las vea.
+ * @internal No forma parte de la API de Mimi.
+ */
+@Directive({ selector: 'input[mimiCaretKeys]' })
+export class MimiCaretKeys {
+  constructor() {
+    const field = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const stop = inject(Renderer2).listen(
+      field,
+      'keydown',
+      (event: KeyboardEvent) => {
+        if (event.key === 'Home' || event.key === 'End') event.stopPropagation();
+      },
+      { capture: true },
+    );
+    inject(DestroyRef).onDestroy(stop);
+  }
+}
+
 /** Pausa que reinicia la búsqueda por letra (la de aria): Espacio no elige mientras. */
 const TYPEAHEAD_DELAY = 500;
+/** Pausa sin escribir tras la que el lector lee el resultado de la búsqueda. */
+const TYPING_DELAY = 500;
+/** Lo que avanzan AvPág y RePág. */
+const PAGE = 10;
 
 /** Clave de la fila «Crear». No choca con las de las opciones (son números). */
 export const MIMI_LIST_CREATE_KEY = 'create';
@@ -540,6 +567,7 @@ const SKELETON_CLASSES =
     <div
       role="status"
       data-slot="status"
+      [attr.aria-busy]="typing() || null"
       [class]="empty() ? 'flex flex-col items-center gap-1 px-3 py-[18px] text-center' : 'sr-only'"
     >
       @if (empty()) {
@@ -668,9 +696,21 @@ export class MimiOptionList {
 
   /**
    * La primera opción habilitada sigue activa mientras se escribe, hasta que el usuario mueva la
-   * activa con el teclado o el puntero (rodeo `keepFirst` de Select).
+   * activa con el teclado o el puntero (rodeo `keepFirst` de Select). `last`, al abrir con Fin.
    */
-  protected readonly keepFirst = signal(false);
+  private readonly keep = signal<'first' | 'last' | null>(null);
+
+  /** Se está escribiendo: el lector espera a que se pare para leer el resultado (F 6a.5). */
+  protected readonly typing = signal(false);
+  private readonly watchTyping = effect((onCleanup) => {
+    if (!this.query()) {
+      this.typing.set(false);
+      return;
+    }
+    this.typing.set(true);
+    const timer = setTimeout(() => this.typing.set(false), TYPING_DELAY);
+    onCleanup(() => clearTimeout(timer));
+  });
 
   constructor() {
     this.modality.modalityDetected
@@ -678,11 +718,12 @@ export class MimiOptionList {
       .subscribe((modality) => this.nav.set(modality === 'keyboard' ? 'keyboard' : 'pointer'));
     afterRenderEffect({
       mixedReadWrite: () => {
-        if (!this.keepFirst()) return;
-        this.keys();
+        const keep = this.keep();
+        if (!keep) return;
+        const last = this.keys().length - 1;
         const listbox = this.listbox();
         listbox.activeDescendant();
-        untracked(() => listbox.gotoFirst());
+        untracked(() => (keep === 'first' ? listbox.gotoFirst() : this.goto(last, -1)));
       },
     });
     afterRenderEffect({
@@ -711,7 +752,31 @@ export class MimiOptionList {
 
   /** Activa la primera opción habilitada (al escribir). */
   gotoFirst(): void {
-    this.keepFirst.set(true);
+    this.keep.set('first');
+  }
+
+  /** Activa la última opción habilitada (al abrir con Fin). */
+  gotoLast(): void {
+    this.keep.set('last');
+  }
+
+  /**
+   * Activa la opción `index` (o el extremo, si se pasa); si está deshabilitada, la siguiente
+   * habilitada en el sentido `step` y, si no hay más, la más cercana del otro lado.
+   */
+  private goto(index: number, step: 1 | -1): void {
+    const rows = this.sections().flatMap((section) => section.rows);
+    const count = this.keys().length;
+    const from = Math.max(0, Math.min(index, count - 1));
+    // La fila «Crear» no está en `rows`: siempre se puede elegir.
+    const seek = (by: number) => {
+      let i = from;
+      while (i >= 0 && i < count && rows[i]?.option.disabled) i += by;
+      return i >= 0 && i < count ? i : -1;
+    };
+    const forward = seek(step);
+    const target = forward >= 0 ? forward : seek(-step);
+    if (target >= 0) this.listbox().gotoIndex(target);
   }
 
   private optionAt(event: Event): HTMLElement | null {
@@ -722,9 +787,19 @@ export class MimiOptionList {
   private typedAt = -Infinity;
 
   protected onKeydown(event: KeyboardEvent): void {
-    this.keepFirst.set(false);
-    if (!this.standalone() || event.altKey || event.ctrlKey || event.metaKey) return;
+    this.keep.set(null);
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const { key } = event;
+    // aria no las atiende: diez opciones, como el `<select>` nativo y la APG.
+    if (key === 'PageDown' || key === 'PageUp') {
+      event.preventDefault();
+      const step = key === 'PageDown' ? 1 : -1;
+      const active = this.activeKey();
+      const index = active === null ? -1 : this.keys().indexOf(active);
+      this.goto(index < 0 ? 0 : index + step * PAGE, step);
+      return;
+    }
+    if (!this.standalone()) return;
     if (key === 'Enter' || (key === ' ' && event.timeStamp - this.typedAt > TYPEAHEAD_DELAY)) {
       const active = this.activeKey();
       const option =
@@ -752,7 +827,7 @@ export class MimiOptionList {
     if (option?.getAttribute('aria-disabled') === 'true') return;
     this.nav.set('pointer');
     this.byPointer = true;
-    this.keepFirst.set(false);
+    this.keep.set(null);
     this.listbox().gotoIndex(this.keys().indexOf(key));
   }
 }

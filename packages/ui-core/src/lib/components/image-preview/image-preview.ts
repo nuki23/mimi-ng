@@ -428,8 +428,8 @@ export class MimiImagePreview {
   /** Cuánto está movida la imagen desde el centro. */
   protected readonly pan = signal(CENTER);
   protected readonly dragging = signal(false);
-  /** El zoom por anunciar, en porcentaje; null, se anuncia la imagen. */
-  private readonly zoomSaid = signal<number | null>(null);
+  /** El zoom o el giro por anunciar; null, se anuncia la imagen. */
+  private readonly said = signal<string | null>(null);
   /** Los dedos (o el ratón) sobre la imagen, por `pointerId`. */
   private readonly pointers = new Map<number, Point>();
   private downAt: Point | null = null;
@@ -464,8 +464,8 @@ export class MimiImagePreview {
     ),
   );
   protected readonly announcement = computed(() => {
-    const percent = this.zoomSaid();
-    if (percent !== null && this.text.zoomLevel) return this.text.zoomLevel(percent);
+    const said = this.said();
+    if (said !== null) return said;
     const image = this.current();
     return image
       ? `${this.text.counter(this.index() + 1, this.images().length)}, ${this.name(image)}`
@@ -552,7 +552,7 @@ export class MimiImagePreview {
     this.zoom.set(ZOOM_MIN);
     this.rotation.set(0);
     this.pan.set(CENTER);
-    this.zoomSaid.set(null);
+    this.said.set(null);
     this.pointers.clear();
     this.dragging.set(false);
     this.lastTap = null;
@@ -573,6 +573,7 @@ export class MimiImagePreview {
   protected rotate(): void {
     this.rotation.update((r) => r + 90);
     this.pan.set(CENTER);
+    this.said.set(this.text.rotated?.(this.rotation() % 360) ?? null);
   }
 
   /** Cambia el zoom sin mover el punto `at` (desde el centro del marco). */
@@ -588,7 +589,7 @@ export class MimiImagePreview {
   }
 
   private sayZoom(): void {
-    this.zoomSaid.set(Math.round(this.zoom() * 100));
+    this.said.set(this.text.zoomLevel?.(Math.round(this.zoom() * 100)) ?? null);
   }
 
   /** Mueve la imagen hasta `to`, sin pasarse de sus bordes; sin zoom, al centro. */

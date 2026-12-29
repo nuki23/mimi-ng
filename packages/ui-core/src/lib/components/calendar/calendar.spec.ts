@@ -275,7 +275,9 @@ describe('MimiCalendar', { timeout: 20_000 }, () => {
     await settle(fixture);
     expect(cell('2026-09-14').getAttribute('aria-selected')).toBe('true');
     expect(cell('2026-09-18').getAttribute('aria-selected')).toBe('true');
-    expect(cell('2026-09-16').getAttribute('aria-selected')).toBe('false');
+    // Los días de en medio también son del periodo: el lector los dice elegidos.
+    expect(cell('2026-09-16').getAttribute('aria-selected')).toBe('true');
+    expect(cell('2026-09-20').getAttribute('aria-selected')).toBe('false');
     expect(cell('2026-09-16').parentElement!.className).toContain('--mimi-calendar-range');
     expect(cell('2026-09-14').parentElement!.className).toContain('rounded-s-');
     expect(cell('2026-09-18').parentElement!.className).toContain('rounded-e-');

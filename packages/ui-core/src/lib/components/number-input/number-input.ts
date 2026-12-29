@@ -55,11 +55,13 @@ const BOX_CLASSES = cn(
   fieldBoxStyles,
 );
 
+// El valor pide su ancho (`flex-basis`): si no cabe (la letra del navegador al doble), ceden antes
+// los botones, hasta 24px.
 const INPUT_CLASSES =
   'h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-center font-[family-name:var(--mimi-font-number,revert-layer)] text-[length:var(--mimi-field-text,0.875rem)] leading-5 font-medium tabular-nums text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
 
 const BUTTON_CLASSES = cn(
-  'relative mimi-touch-y inline-flex shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 mimi-transition',
+  'relative mimi-touch-y inline-flex min-w-[24px] shrink-[99] cursor-pointer items-center justify-center border-0 bg-transparent p-0 mimi-transition',
   fieldButtonHoverStyles,
   // `max-h-full`: con un alto propio más pequeño, el botón no se sale de la caja.
   'max-h-full size-[var(--mimi-number-input-button-size,var(--mimi-group-piece-h,30px))] rounded-[var(--mimi-number-input-button-radius,var(--mimi-field-piece-radius,var(--mimi-radius-sm)))]',
@@ -121,6 +123,7 @@ const REPEAT_EVERY = 80;
       inputmode="decimal"
       autocomplete="off"
       [class]="inputClasses"
+      [style.flex-basis.ch]="display().length"
       [id]="controlId()"
       [value]="display()"
       [disabled]="disabled()"

@@ -327,8 +327,8 @@ export class MimiPagination {
     cn(
       INPUT_CLASSES,
       this.shownSize() === 'sm'
-        ? 'w-[var(--mimi-pagination-input-width,44px)]'
-        : 'w-[var(--mimi-pagination-input-width,52px)]',
+        ? 'w-[var(--mimi-pagination-input-width,2.75rem)]'
+        : 'w-[var(--mimi-pagination-input-width,3.25rem)]',
     ),
   );
   protected readonly errorClasses = ERROR_CLASSES;

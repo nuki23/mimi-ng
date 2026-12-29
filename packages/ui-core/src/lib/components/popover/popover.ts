@@ -24,6 +24,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { buttonFocusOutsideStyles } from '@/components/ui/utils/control-styles';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_OVERLAY_ANIMATION,
@@ -253,7 +254,9 @@ export class MimiPopover {
 
   protected readonly panelClasses = computed(() =>
     cn(
-      'relative flex w-[var(--mimi-popover-w,300px)] max-w-[calc(100vw_-_16px)] flex-col gap-3 outline-none',
+      'relative flex w-[var(--mimi-popover-w,300px)] max-w-[calc(100vw_-_16px)] flex-col gap-3',
+      // El panel recibe el foco si dentro no hay nada que enfocar: con el teclado, se ve.
+      buttonFocusOutsideStyles,
       'rounded-[var(--mimi-popover-radius,var(--mimi-radius-table,var(--mimi-radius)))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-popover-border,var(--mimi-rim,var(--mimi-border)))]',
       'bg-[color:var(--mimi-popover-bg,var(--mimi-popover))] text-popover-foreground',
       'p-[var(--mimi-popover-padding,16px)] shadow-[shadow:var(--mimi-popover-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',

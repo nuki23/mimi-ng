@@ -83,29 +83,30 @@ describe('escala de tamaños en el tema ([data-size])', () => {
 
   it('Tabs, Toggle Group y Badge: alto, relleno y texto por tamaño; md es el de siempre', () => {
     const at = (name: string) => [sm, md, lg].map((b) => scaleVar(b, name));
-    // Con el tema Mimi, el alto de un campo (34 / 44 / 50); el respaldo es el de «Simple».
+    // Con el tema Mimi, el alto de un campo (34 / 44 / 50); el respaldo es el de «Simple». En rem
+    // desde la 0.13.0, para que crezcan con la letra del navegador (36 / 44 / 52 y 30 / 34 / 40 px).
     expect(at('tabs-h-u')).toEqual([
-      'var(--mimi-group-line-h, 36px)',
-      'var(--mimi-tabs-height, var(--mimi-group-line-h, 44px))',
-      'var(--mimi-group-line-h, 52px)',
+      'var(--mimi-group-line-h, 2.25rem)',
+      'var(--mimi-tabs-height, var(--mimi-group-line-h, 2.75rem))',
+      'var(--mimi-group-line-h, 3.25rem)',
     ]);
     expect(at('tabs-h-p')).toEqual([
-      'var(--mimi-group-piece-h, 30px)',
-      'var(--mimi-group-piece-h, 34px)',
-      'var(--mimi-group-piece-h, 40px)',
+      'var(--mimi-group-piece-h, 1.875rem)',
+      'var(--mimi-group-piece-h, 2.125rem)',
+      'var(--mimi-group-piece-h, 2.5rem)',
     ]);
     expect(at('tabs-text-p')).toEqual(['0.78125rem', '0.84375rem', '0.9375rem']);
     expect(at('toggle-group-h').map((v) => v?.replace(/\s+/g, ' '))).toEqual([
-      'var(--mimi-group-piece-h, 28px)',
-      'var( --mimi-toggle-group-item-height, var(--mimi-group-item-height, var(--mimi-group-piece-h, 32px)) )',
-      'var(--mimi-group-piece-h, 40px)',
+      'var(--mimi-group-piece-h, 1.75rem)',
+      'var( --mimi-toggle-group-item-height, var(--mimi-group-item-height, var(--mimi-group-piece-h, 2rem)) )',
+      'var(--mimi-group-piece-h, 2.5rem)',
     ]);
     expect(at('toggle-group-px')).toEqual([
       '10px',
       'var(--mimi-toggle-group-item-px, 12px)',
       '16px',
     ]);
-    expect(at('badge-h')).toEqual(['18px', 'var(--mimi-badge-height, 22px)', '26px']);
+    expect(at('badge-h')).toEqual(['1.125rem', 'var(--mimi-badge-height, 1.375rem)', '1.625rem']);
     expect(at('badge-px-s')).toEqual(['0.5rem', 'var(--mimi-badge-px, 0.625rem)', '0.75rem']);
   });
 

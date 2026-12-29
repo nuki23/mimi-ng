@@ -84,6 +84,7 @@ export const COMBOBOX_PAGE_EN: Translation<typeof COMBOBOX_PAGE> = {
     ],
     more: [
       'Alt+↓ opens and Alt+↑ closes. With the list closed, Escape empties the field.',
+      'Page Up and Page Down move by ten options; Home and End move the text cursor.',
       'In multiple mode, Delete on an empty field removes all chips; Escape when closed only clears the typed text; removing a chip returns focus to the field. The hint below describes the field.',
       'The clear X shows on hover, with focus inside or with the panel open; on touch screens, whenever there is a value.',
     ],

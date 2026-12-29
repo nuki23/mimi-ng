@@ -225,7 +225,7 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
     await settle(fixture);
     expect(names()).toEqual(['Acme', 'Cóndor', 'Énfasis']);
     const filterBtn = head('Estado').querySelector('[data-slot="filter"]')!;
-    expect(filterBtn.getAttribute('aria-label')).toBe('Filter Estado');
+    expect(filterBtn.getAttribute('aria-label')).toBe('Filter Estado, 1 active');
     expect(filterBtn.hasAttribute('data-active')).toBe(true);
     const chips = Array.from(table.querySelectorAll('mimi-chip'));
     expect(chips.map((c) => c.textContent!.trim())).toEqual(['Estado: Activo']);
@@ -383,7 +383,7 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
   });
 
   it('columnas fijas: la casilla, el expandir y la primera columna con su left', async () => {
-    const { table } = await setup();
+    const { table, fixture } = await setup();
     const cells = table.querySelector('tbody tr')!.querySelectorAll<HTMLElement>('td');
     expect(cells[0].className).toContain('sticky');
     // Lógico (RTL): inset-inline-start y no left.
@@ -405,8 +405,13 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
     expect(cells[2].className).toContain('calc(6px_*_var(--sticky-dir,1))');
     expect(cells[3].className).not.toContain('sticky');
     expect(cells[4].className).toContain('text-end');
-    // La región de desplazamiento se alcanza con el teclado (Firefox y Safari) y tiene nombre.
+    // La región de desplazamiento se alcanza con el teclado (Firefox y Safari) y tiene nombre, si
+    // de verdad se desplaza (en jsdom no hay medidas: se simulan).
     const scroll = table.querySelector('[data-slot="scroll"]')!;
+    vi.spyOn(scroll, 'scrollWidth', 'get').mockReturnValue(900);
+    vi.spyOn(scroll, 'clientWidth', 'get').mockReturnValue(300);
+    scroll.dispatchEvent(new FocusEvent('blur'));
+    await settle(fixture);
     expect(scroll.getAttribute('tabindex')).toBe('0');
     expect(scroll.getAttribute('role')).toBe('region');
     expect(scroll.getAttribute('aria-label')).toBe('Clientes');

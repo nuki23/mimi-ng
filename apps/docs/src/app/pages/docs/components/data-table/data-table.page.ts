@@ -169,10 +169,10 @@ export const DATA_TABLE_PAGE: DocPage = {
   accessibility: {
     points: [
       'Es una `<table>` nativa con encabezados `scope="col"`: los botones de dentro se recorren con Tab, sin navegación por celdas.',
-      'El área que se desplaza es una región con el nombre de la tabla; entra con Tab y se mueve con las flechas.',
+      'Si la tabla se desplaza, su área es una región con el nombre de la tabla; entra con Tab y se mueve con las flechas.',
       'La columna ordenada lleva `aria-sort`; la flecha de detalle, `aria-expanded` y `aria-controls`.',
       'Cada casilla se llama «Seleccionar …» con el valor de la primera columna; la del encabezado marca la página, con estado parcial.',
-      'Las filas elegidas, el rango al buscar o filtrar y «Cargando…» se anuncian en una región de estado; al cargar, la tabla lleva `aria-busy`.',
+      'Las filas elegidas, el orden, el rango al buscar o filtrar y «Cargando…» se anuncian en una región de estado; al cargar, la tabla lleva `aria-busy`.',
       'Dale nombre con `aria-label`; los botones de solo ícono de tus plantillas también lo necesitan. En el teléfono, la tarjeta sigue siendo una tabla (roles explícitos y encabezados ocultos a la vista).',
     ],
     more: [

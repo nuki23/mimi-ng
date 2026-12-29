@@ -116,7 +116,7 @@ const ITEM_CLASSES = cn(
  * afuera, para no tapar el ícono.
  */
 const COUNT_CLASSES =
-  'pointer-events-none absolute -top-[max(3px,calc(11px_-_var(--mimi-toolbar-item-s,40px)*0.25))] -end-[max(3px,calc(11px_-_var(--mimi-toolbar-item-s,40px)*0.25))] inline-flex h-[min(18px,calc(var(--mimi-toolbar-item-s,40px)*0.375_+_6px))] min-w-[min(18px,calc(var(--mimi-toolbar-item-s,40px)*0.375_+_6px))] items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-primary px-[min(5px,calc(var(--mimi-toolbar-item-s,40px)*0.25_-_3px))] text-[length:min(0.65625rem,calc(var(--mimi-toolbar-item-s,2.5rem)*0.125_+_0.40625rem))] font-bold text-primary-foreground shadow-[shadow:var(--mimi-toolbar-count-shadow,0_0_0_2px_var(--mimi-background))]';
+  'pointer-events-none absolute -top-[max(3px,calc(11px_-_var(--mimi-toolbar-item-s,40px)*0.25))] -end-[max(3px,calc(11px_-_var(--mimi-toolbar-item-s,40px)*0.25))] inline-flex h-[min(1.125rem,calc(var(--mimi-toolbar-item-s,40px)*0.375_+_6px))] min-w-[min(1.125rem,calc(var(--mimi-toolbar-item-s,40px)*0.375_+_6px))] items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-primary px-[min(5px,calc(var(--mimi-toolbar-item-s,40px)*0.25_-_3px))] text-[length:min(0.65625rem,calc(var(--mimi-toolbar-item-s,2.5rem)*0.125_+_0.40625rem))] font-bold text-primary-foreground shadow-[shadow:var(--mimi-toolbar-count-shadow,0_0_0_2px_var(--mimi-background))]';
 
 /** La píldora de las herramientas (`kind="tool"`): solo va de la activa a la siguiente. Uso interno. */
 @Directive()

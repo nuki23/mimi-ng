@@ -20,9 +20,11 @@ import {
   output,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
+import { injectScrollStop, scrollStopStyles } from '@/components/ui/utils/scroll-stop';
 import {
   MIMI_OVERLAY_TEXT,
   MIMI_SHEET_LEVELS,
@@ -323,8 +325,8 @@ export class MimiSheetOverlay implements MimiSheetLevels {
     });
   }
 
-  /** El nombre accesible del diálogo. */
-  private labelledbyId(): string | null {
+  /** El nombre accesible del diálogo (y del cuerpo, si se desplaza con el teclado). */
+  labelledbyId(): string | null {
     if (this.header() && this.headerTitle()) return this.titleId;
     return this.labelledby() || null;
   }
@@ -493,7 +495,7 @@ const ICON_BUTTON_CLASSES = cn(
         @if (host.headerTitle()) {
           <h2
             data-slot="title"
-            class="min-w-0 flex-1 truncate font-[family-name:var(--mimi-font-heading,revert-layer)] text-base leading-tight font-[weight:var(--mimi-heading-weight,700)]"
+            class="line-clamp-2 min-w-0 flex-1 font-[family-name:var(--mimi-font-heading,revert-layer)] text-base leading-tight font-[weight:var(--mimi-heading-weight,700)]"
             [id]="host.titleId"
           >
             {{ host.headerTitle() }}
@@ -548,7 +550,18 @@ const ICON_BUTTON_CLASSES = cn(
         </svg>
       </button>
     }
-    <div data-slot="body" class="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
+    <!-- Con solo texto que no cabe, una parada de Tab: así se desplaza con el teclado. -->
+    <div
+      #body
+      data-slot="body"
+      [class]="bodyClasses"
+      [attr.role]="scrollStop() ? 'region' : null"
+      [attr.tabindex]="scrollStop() ? 0 : null"
+      [attr.aria-labelledby]="(scrollStop() && host.labelledbyId()) || null"
+      [attr.aria-label]="
+        (scrollStop() && !host.labelledbyId() && (host.ariaLabel() || host.title())) || null
+      "
+    >
       <ng-container [mimiSheetOutlet]="host.template" />
     </div>
     <!-- El cambio de nivel (entrar en un submenú o volver), para los lectores de pantalla. -->
@@ -656,6 +669,16 @@ export class MimiSheetFrame {
   private readonly checker = inject(InteractivityChecker);
   private readonly injector = inject(Injector);
 
+  private readonly body = viewChild.required<ElementRef<HTMLElement>>('body');
+  protected readonly bodyClasses = cn(
+    'flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain',
+    scrollStopStyles,
+  );
+  protected readonly scrollStop = injectScrollStop(() => this.body().nativeElement, {
+    axis: 'y',
+    whenEmpty: true,
+  });
+
   protected readonly side = computed(() => this.host.side());
   protected readonly iconButtonClasses = ICON_BUTTON_CLASSES;
   protected readonly floatingCloseClasses = cn(ICON_BUTTON_CLASSES, 'absolute top-3 right-3 z-10');
@@ -678,7 +701,10 @@ export class MimiSheetFrame {
   protected readonly classes = computed(() => {
     const side = this.side();
     return cn(
-      'relative flex flex-col overflow-hidden font-sans text-popover-foreground outline-none',
+      'relative flex flex-col overflow-hidden font-sans text-popover-foreground',
+      // El diálogo recibe el foco si dentro no hay nada que enfocar: el anillo va por dentro (la
+      // hoja puede ir de borde a borde).
+      '[.cdk-dialog-container:focus-visible_&]:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] [.cdk-dialog-container:focus-visible_&]:-outline-offset-2 [.cdk-dialog-container:focus-visible_&]:outline-ring',
       'bg-[color:var(--mimi-sheet-bg,var(--mimi-popover))]',
       side !== 'full' && [
         // Abajo, en paralelo con sus opciones de 44 px (0.11.1); a los lados, el de una tarjeta.

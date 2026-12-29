@@ -298,7 +298,7 @@ export class MimiDateRangePicker
       ? // En la hoja, una sola fila que se desliza de lado (el alto es del calendario; antes, con
         // flex-wrap, los atajos ocupaban dos o tres filas). Sin borde: la hoja ya separa.
         'flex w-full shrink-0 flex-row flex-nowrap gap-1.5 overflow-x-auto overscroll-x-contain px-[var(--mimi-date-picker-padding,12px)] pb-1 [scrollbar-width:none]'
-      : 'flex w-[var(--mimi-date-range-presets-width,max(130px,var(--mimi-list-h,0px)*4.2))] shrink-0 flex-col gap-0.5 border-e-[length:var(--mimi-border-width,1px)] border-border p-2',
+      : 'flex w-[var(--mimi-date-range-presets-width,max(8.125rem,var(--mimi-list-h,0px)*4.2))] shrink-0 flex-col gap-0.5 border-e-[length:var(--mimi-border-width,1px)] border-border p-2',
   );
   readonly fieldState = injectFieldState(() => this.reset());
   get controlElement(): HTMLElement {

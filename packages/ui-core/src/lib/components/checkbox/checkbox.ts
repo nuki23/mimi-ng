@@ -189,8 +189,8 @@ export class MimiCheckbox implements FormCheckboxControl, MimiFieldControl {
     'group-hover/checkbox:not-disabled:not-aria-readonly:not-data-[state=unchecked]:bg-[color:color-mix(in_oklab,var(--mimi-checkbox-checked-bg,var(--mimi-primary-solid,var(--mimi-primary)))_88%,var(--mimi-foreground))] group-hover/checkbox:not-disabled:not-aria-readonly:not-aria-invalid:not-data-[state=unchecked]:border-[color:var(--mimi-primary-edge,color-mix(in_oklab,var(--mimi-checkbox-checked-bg,var(--mimi-primary))_88%,var(--mimi-foreground)))]',
     // Y un halo suave alrededor (en la ranura `--tw-inset-shadow`, que `box-shadow` ya suma).
     'group-hover/checkbox:not-disabled:not-aria-readonly:[--tw-inset-shadow:var(--mimi-choice-halo,0_0_transparent)]',
-    // Error, la forma de todos los campos: borde rojo, también marcada o mixta.
-    'aria-invalid:border-[color:var(--mimi-input-error,var(--mimi-destructive))] not-data-[state=unchecked]:aria-invalid:border-[color:var(--mimi-input-error,var(--mimi-destructive))]',
+    // Error, la forma de todos los campos: borde rojo y más grueso, también marcada o mixta.
+    'aria-invalid:border-[length:var(--mimi-tone-border-width,calc(var(--mimi-border-width,1px)_+_1px))] aria-invalid:border-[color:var(--mimi-input-error,var(--mimi-destructive))] not-data-[state=unchecked]:aria-invalid:border-[color:var(--mimi-input-error,var(--mimi-destructive))]',
     // Con un tema cuyo error es del color de todo lo demás, un recuadro aparte.
     'data-[state=unchecked]:aria-invalid:shadow-[shadow:var(--mimi-choice-error-shadow,0_0_transparent)] not-data-[state=unchecked]:aria-invalid:shadow-[shadow:var(--mimi-choice-error-shadow,var(--mimi-choice-check-shadow,var(--mimi-shadow-primary)))]',
     // Por fuera: sobre el relleno violeta, un contorno por dentro no se vería.

@@ -82,6 +82,55 @@ function normalizeName(value: string): string {
   return value.trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
+/** Los símbolos y las abreviaturas de un atajo, con los nombres de `aria-keyshortcuts`. */
+const KEY_NAMES: Readonly<Record<string, string>> = {
+  '⌘': 'Meta',
+  cmd: 'Meta',
+  command: 'Meta',
+  meta: 'Meta',
+  '⌃': 'Control',
+  ctrl: 'Control',
+  control: 'Control',
+  '⇧': 'Shift',
+  shift: 'Shift',
+  '⌥': 'Alt',
+  alt: 'Alt',
+  option: 'Alt',
+  '⏎': 'Enter',
+  '↵': 'Enter',
+  enter: 'Enter',
+  '⌫': 'Backspace',
+  backspace: 'Backspace',
+  esc: 'Escape',
+  escape: 'Escape',
+  del: 'Delete',
+  delete: 'Delete',
+  supr: 'Delete',
+  space: 'Space',
+  tab: 'Tab',
+  '↑': 'ArrowUp',
+  '↓': 'ArrowDown',
+  '←': 'ArrowLeft',
+  '→': 'ArrowRight',
+};
+const MODIFIERS = ['Meta', 'Control', 'Shift', 'Alt'];
+
+/** «⌘B» o «Ctrl+Shift+Z» → «Meta+B», «Control+Shift+Z». `null` si no es un atajo de una tecla. */
+function ariaKeyShortcuts(shortcut: string): string | null {
+  const keys = shortcut
+    .replace(/[⌘⌃⇧⌥]/g, '$&+')
+    .split(/[+\s]+/)
+    .filter(Boolean)
+    .map(
+      (key) =>
+        KEY_NAMES[key.toLowerCase()] ??
+        (/^([^\s+]|f\d{1,2})$/i.test(key) ? key.toUpperCase() : null),
+    );
+  const last = keys.at(-1);
+  if (!last || MODIFIERS.includes(last)) return null;
+  return keys.slice(0, -1).every((key) => key && MODIFIERS.includes(key)) ? keys.join('+') : null;
+}
+
 /**
  * Panel del tooltip (uso interno: lo crea `mimiTooltip`).
  * @internal No está en el índice; no forma parte de la API de Mimi.
@@ -165,7 +214,7 @@ export class MimiTooltipPanel {
 @Directive({
   selector: '[mimiTooltip]',
   host: {
-    '[attr.aria-describedby]': 'describedBy()',
+    '[attr.aria-keyshortcuts]': 'keyShortcuts()',
     '[attr.data-tooltip-state]': 'visible() ? "open" : "closed"',
     '(pointerenter)': 'onPointerEnter($event)',
     '(pointerleave)': 'onPointerLeave($event)',
@@ -177,8 +226,8 @@ export class MimiTooltipPanel {
 export class MimiTooltip {
   private readonly injector = inject(Injector);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  /** aria-describedby que ya tenía el elemento: se conserva. */
-  private readonly ownDescribedBy = inject(new HostAttributeToken('aria-describedby'), {
+  /** aria-keyshortcuts escrito en el elemento: se conserva. */
+  private readonly ownKeyShortcuts = inject(new HostAttributeToken('aria-keyshortcuts'), {
     optional: true,
   });
 
@@ -228,11 +277,25 @@ export class MimiTooltip {
   private openTimer: ReturnType<typeof setTimeout> | undefined;
   private hiding = 0;
 
-  protected readonly describedBy = computed(() => {
-    const ids = this.ownDescribedBy ? [this.ownDescribedBy] : [];
-    // Si el texto ya es el nombre del elemento (botón de ícono), no se repite.
-    if (this.visible() && !this.textIsLabel()) ids.push(this.tooltipId);
-    return ids.length > 0 ? ids.join(' ') : null;
+  /** El atajo, para el lector: también cuando el tooltip está cerrado. Gana el que ya tuviera. */
+  protected readonly keyShortcuts = computed(
+    () => this.ownKeyShortcuts ?? ariaKeyShortcuts(this.shortcut()),
+  );
+
+  /**
+   * Suma o quita solo su id: en `aria-describedby` también escriben otros (la ayuda y el error de
+   * Form Field), y un enlace al atributo entero los borraba.
+   */
+  private readonly describe = effect(() => {
+    // Si el texto ya es el nombre del elemento (botón de ícono), no se repite, salvo que lleve un
+    // atajo que no se puede declarar.
+    const undeclared = !!this.shortcut().trim() && !this.keyShortcuts();
+    const on = this.visible() && (undeclared || !this.textIsLabel());
+    const ids = (this.element.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
+    if (on === ids.includes(this.tooltipId)) return;
+    const next = on ? [...ids, this.tooltipId] : ids.filter((id) => id !== this.tooltipId);
+    if (next.length) this.element.setAttribute('aria-describedby', next.join(' '));
+    else this.element.removeAttribute('aria-describedby');
   });
 
   private readonly syncPanel = effect(() => {

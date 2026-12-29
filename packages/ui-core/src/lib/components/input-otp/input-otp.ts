@@ -50,14 +50,15 @@ const BOX_STATE = {
   /** En reposo y editable: el borde de hover con el puntero sobre la fila. */
   idleHover:
     'border-[color:var(--mimi-otp-border,var(--mimi-input-border,var(--mimi-input)))] group-hover/otp:border-[color:var(--mimi-input-border-hover,var(--mimi-input-hover))]',
+  // En alto contraste no hay anillo (es una sombra): un contorno, como los demás campos.
   active:
-    'shadow-[shadow:var(--mimi-input-focus-shadow,var(--mimi-shadow-field,0_0_transparent))] border-[color:var(--mimi-input-border-focus,var(--mimi-ring))] ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] ring-ring-soft',
+    'forced-colors:[outline:2px_solid_Highlight] shadow-[shadow:var(--mimi-input-focus-shadow,var(--mimi-shadow-field,0_0_transparent))] border-[color:var(--mimi-input-border-focus,var(--mimi-ring))] ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] ring-ring-soft',
   success:
     '[--mimi-field-edge:var(--mimi-tone-border-width)] border-success ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] ring-success-ring',
   error:
-    '[--mimi-field-edge:var(--mimi-tone-border-width)] border-[color:var(--mimi-input-error,var(--mimi-destructive))]',
+    '[--mimi-field-edge:var(--mimi-tone-border-width,calc(var(--mimi-border-width,1px)_+_1px))] border-[color:var(--mimi-input-error,var(--mimi-destructive))]',
   errorActive:
-    'shadow-[shadow:var(--mimi-input-focus-shadow,var(--mimi-shadow-field,0_0_transparent))] [--mimi-field-edge:var(--mimi-tone-border-width)] border-[color:var(--mimi-input-error,var(--mimi-destructive))] ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] ring-destructive-ring',
+    'forced-colors:[outline:2px_solid_Highlight] shadow-[shadow:var(--mimi-input-focus-shadow,var(--mimi-shadow-field,0_0_transparent))] [--mimi-field-edge:var(--mimi-tone-border-width,calc(var(--mimi-border-width,1px)_+_1px))] border-[color:var(--mimi-input-error,var(--mimi-destructive))] ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))] ring-destructive-ring',
 } as const;
 
 /**
@@ -142,7 +143,7 @@ const SEPARATOR_CLASSES =
         @if (box.caret) {
           <span
             data-slot="caret"
-            class="h-[var(--mimi-otp-text,22px)] w-0.5 rounded-[1px] bg-[color:var(--mimi-otp-caret,var(--mimi-foreground))] animate-[mimi-caret_1s_steps(1)_infinite] motion-reduce:animate-none"
+            class="h-[var(--mimi-otp-text,22px)] w-0.5 rounded-[1px] bg-[color:var(--mimi-otp-caret,var(--mimi-foreground))] forced-colors:bg-[color:CanvasText] animate-[mimi-caret_1s_steps(1)_infinite] motion-reduce:animate-none"
           ></span>
         }
       </span>

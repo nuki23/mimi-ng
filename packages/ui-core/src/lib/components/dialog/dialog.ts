@@ -30,6 +30,7 @@ import {
 import { type Observable, Subject } from 'rxjs';
 import { cn } from '@/components/ui/utils/cn';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
+import { injectScrollStop, scrollStopStyles } from '@/components/ui/utils/scroll-stop';
 import type { MimiSize } from '@/components/ui/utils/size';
 import { MIMI_OVERLAY_ANIMATION, mimiWaitForExit } from '@/components/ui/utils/overlay';
 import { MIMI_DIALOG_TEXT } from './dialog-texts';
@@ -227,7 +228,8 @@ function validateInputs(
 let nextId = 0;
 
 const PANEL_CLASSES = cn(
-  'group/dialog relative flex max-h-[calc(100dvh_-_32px)] w-[var(--mimi-dialog-width,420px)] max-w-[calc(100vw_-_32px)] flex-col overflow-y-auto font-sans outline-none',
+  'group/dialog relative flex max-h-[calc(100dvh_-_32px)] w-[var(--mimi-dialog-width,420px)] max-w-[calc(100vw_-_32px)] flex-col overflow-y-auto font-sans',
+  '[.cdk-dialog-container:focus-visible_&]:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] [.cdk-dialog-container:focus-visible_&]:outline-offset-2 [.cdk-dialog-container:focus-visible_&]:outline-ring',
   'rounded-[var(--mimi-dialog-radius,var(--mimi-radius-table,var(--mimi-radius-card)))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-rim,var(--mimi-border))]',
   'bg-[color:var(--mimi-dialog-bg,var(--mimi-popover))] text-popover-foreground',
   'shadow-[shadow:var(--mimi-dialog-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
@@ -252,7 +254,10 @@ const BACKDROP_CLASSES = [
   'motion-reduce:duration-[1ms]!',
 ];
 
-/** El contenedor del CDK recibe el foco con `autoFocus: 'dialog'`: sin contorno del navegador. */
+/**
+ * El contenedor del CDK recibe el foco si dentro no hay nada que enfocar: su contorno sigue al panel
+ * (`PANEL_CLASSES`), que es lo que se ve.
+ */
 const PANE_CLASSES = ['[&>.cdk-dialog-container]:outline-none'];
 
 /**
@@ -760,18 +765,35 @@ export class MimiDialogDescription {
   }
 }
 
-/** Cuerpo: si el contenido no cabe, el scroll queda aquí y el encabezado y el pie no se mueven. */
+/**
+ * Cuerpo: si el contenido no cabe, el scroll queda aquí y el encabezado y el pie no se mueven. Si
+ * además es solo texto, recibe el foco con Tab para desplazarlo con el teclado, con el nombre del
+ * diálogo.
+ */
 @Component({
   selector: 'mimi-dialog-body',
   template: '<ng-content />',
-  host: { '[class]': 'classes()' },
+  host: {
+    '[class]': 'classes()',
+    '[attr.role]': 'scrollStop() ? "region" : null',
+    '[attr.tabindex]': 'scrollStop() ? 0 : null',
+    '[attr.aria-label]': '(scrollStop() && ariaLabel) || null',
+    '[attr.aria-labelledby]': '(scrollStop() && !ariaLabel && ref.titleId()) || null',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MimiDialogBody {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  protected readonly ref = inject<MimiDialogRef>(MimiDialogRef);
+  protected readonly ariaLabel = inject(MIMI_DIALOG_SHELL_OPTIONS, { optional: true })?.config
+    .ariaLabel;
+  protected readonly scrollStop = injectScrollStop(() => this.host, { axis: 'y', whenEmpty: true });
+
   readonly userClass = input('', { alias: 'class' });
   protected readonly classes = computed(() =>
     cn(
       'flex min-h-0 flex-1 flex-col gap-3.5 overflow-y-auto px-[var(--mimi-dialog-padding,24px)] py-4',
+      scrollStopStyles,
       this.userClass(),
     ),
   );
