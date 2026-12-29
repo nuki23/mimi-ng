@@ -36,10 +36,12 @@ export const NOTICE_STORAGE_KEY = 'mimi-docs-notice';
         [attr.aria-label]="t.notice"
         class="border-b bg-muted text-foreground"
       >
-        <div
-          class="mx-auto flex max-w-[1320px] items-center gap-1 pl-3.5 sm:gap-2 sm:px-6 lg:min-h-10"
-        >
-          <p class="min-w-0 flex-1 py-1 text-xs leading-normal lg:text-[0.8125rem]">
+        <div class="mx-auto flex max-w-[1320px] items-center pl-3.5 sm:gap-2 sm:px-6 lg:min-h-10">
+          <!-- En el teléfono, dos líneas con margen: letras algo más juntas, y el texto entra 8 px
+               en el aire del botón (44 px con una X de 16). En Linux, Poppins sale más ancha. -->
+          <p
+            class="min-w-0 flex-1 py-1 text-xs leading-normal max-sm:-mr-2 max-sm:tracking-tight lg:text-[0.8125rem]"
+          >
             {{ t.noticeText(next(), published()) }}
           </p>
           @defer (on idle) {
