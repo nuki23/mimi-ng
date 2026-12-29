@@ -32,6 +32,10 @@ export const SHELL_TEXT = {
     closeMenu: 'Cerrar menú',
     size: 'Tamaño',
     create: 'Crea el tuyo',
+    notice: 'Aviso de versión',
+    noticeText: (next: string, published: string) =>
+      `Estás viendo la próxima versión, la ${next}. En npm está la ${published}, y algunas cosas pueden verse distintas.`,
+    closeNotice: 'Cerrar el aviso',
     searchDialog: {
       placeholder: 'Buscar componentes, Blocks y guías…',
       label: 'Buscar en la documentación',
@@ -67,6 +71,10 @@ export const SHELL_TEXT = {
     closeMenu: 'Close menu',
     size: 'Size',
     create: 'Create your own',
+    notice: 'Version notice',
+    noticeText: (next: string, published: string) =>
+      `You are viewing the next version, ${next}. npm has ${published}, and some things may look different.`,
+    closeNotice: 'Close the notice',
     searchDialog: {
       placeholder: 'Search components, Blocks and guides…',
       label: 'Search the documentation',

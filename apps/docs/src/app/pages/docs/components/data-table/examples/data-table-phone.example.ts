@@ -16,6 +16,7 @@ import { COLUMNS, CUSTOMERS } from './customers';
       [data]="customers"
       [columns]="columns"
       [pageSize]="4"
+      [pageSizeOptions]="[4, 10, 25]"
       [(selection)]="selection"
       class="w-full"
     >

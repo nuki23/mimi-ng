@@ -71,7 +71,10 @@ test.describe('Tinta, sin pedir movimiento reducido', () => {
 
   test('lo elegido sigue en tinta sólida con el puntero encima', async ({ page }) => {
     await openWith(page, 'tinta', '/docs/components/select', 'light');
-    await page.locator('article [role=combobox]').first().click();
+    // Al centro: abajo del todo, la lista se abre fuera de la pantalla (también en la 0.12.0).
+    const field = page.locator('article [role=combobox]').first();
+    await field.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await field.click();
     const chosen = page.getByRole('listbox').first().locator('[aria-selected="true"]').first();
     await chosen.hover();
     const paint = await chosen.evaluate((el) => {

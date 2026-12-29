@@ -90,7 +90,7 @@ export const TREE_PAGE: DocPage = {
         id: 'states',
         title: 'Deshabilitado',
         sentence:
-          'Un nodo con `disabled` se enfoca y se abre, pero no se elige; con `disabled` en el árbol, se recorre sin cambiar nada.',
+          'Un nodo con `disabled` se enfoca y se abre, pero no se elige; con `disabled` en el árbol, no se enfoca ni cambia.',
         component: TreeStatesExample,
         source: statesSource as string,
       },
@@ -171,7 +171,19 @@ export const TREE_PAGE: DocPage = {
         name: 'disabled',
         type: 'boolean',
         default: 'false',
-        description: 'Se recorre, pero no se elige ni se abre.',
+        description: 'No se enfoca, no se elige ni se abre. Un formulario lo pasa solo.',
+      },
+      {
+        name: 'readonly',
+        type: 'boolean',
+        default: 'false',
+        description: 'Se recorre y se abre, pero no se elige.',
+      },
+      {
+        name: 'invalid, touched, dirty, required',
+        type: 'boolean',
+        default: 'false',
+        description: 'Los pone el formulario. El error se ve si es inválido y se tocó o cambió.',
       },
       {
         name: 'size',
@@ -216,6 +228,8 @@ export const TREE_PAGE: DocPage = {
     dataAttributes: [
       'data-multiple',
       'data-disabled',
+      'data-readonly',
+      'data-invalid',
       'data-size',
       'data-state (en el nodo)',
       'data-selected (en el nodo)',

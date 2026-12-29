@@ -46,7 +46,7 @@ export function groupDetails(blocks: readonly GuideBlock[]): Item[] {
           @for (details of item.items; track $index; let first = $first) {
             <details class="group" [class.border-t]="!first">
               <summary
-                class="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 text-[0.875rem] font-medium mimi-transition group-open:text-[color:var(--mimi-selected-fg,inherit)] hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-muted))] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden"
+                class="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 text-[0.875rem] font-medium mimi-transition group-open:text-[color:var(--mimi-primary-text,var(--mimi-selected-fg,inherit))] hover:bg-[color:var(--mimi-highlight-bg,var(--mimi-muted))] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden"
               >
                 {{ details.summary }}
                 <svg

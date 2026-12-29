@@ -22,7 +22,7 @@ export const INSTALLATION_ES: GuidePage = {
       title: 'Requisitos',
       step: 1,
       blocks: [
-        { kind: 'text', text: 'Angular 22 o superior y Tailwind CSS 4. Para un proyecto nuevo:' },
+        { kind: 'text', text: 'Angular 22.3 o superior y Tailwind CSS 4. Para un proyecto nuevo:' },
         {
           kind: 'code',
           code: 'ng new mi-app --style=tailwind',

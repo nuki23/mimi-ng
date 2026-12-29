@@ -542,7 +542,7 @@ interface ColumnView<T> {
               mimiInput
               type="search"
               data-slot="search"
-              class="h-9 pr-8 pl-8 text-[0.84375rem] [&::-webkit-search-cancel-button]:hidden"
+              class="h-9 pr-8 pl-8 text-[length:max(var(--mimi-touch-text,0rem),0.84375rem)] [&::-webkit-search-cancel-button]:hidden"
               [value]="query()"
               [attr.placeholder]="searchPlaceholder() || texts.search"
               [attr.aria-label]="searchPlaceholder() || texts.search"

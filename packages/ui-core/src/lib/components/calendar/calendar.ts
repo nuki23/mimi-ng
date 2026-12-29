@@ -26,6 +26,7 @@ import {
   mimiAddDays,
   mimiAddMonths,
   mimiFormatDate,
+  mimiIsDate,
   mimiStartOfMonth,
   mimiWeekStart,
   mimiWeekday,
@@ -135,6 +136,7 @@ const PICK = {
 let nextId = 0;
 
 const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase() + text.slice(1);
+const toDate = (value: unknown): MimiDate | null => (mimiIsDate(value) ? value : null);
 
 /**
  * Calendario de un mes, con vistas de meses y años:
@@ -399,11 +401,14 @@ export class MimiCalendar {
   private readonly firstDay = computed(() => this.weekStart() ?? mimiWeekStart(this.lang()));
   protected readonly today = computed(() => this.todayFn());
 
+  /** El valor, si es una fecha: un dato mal tipado se ve como vacío. */
+  private readonly picked = computed(() => toDate(this.value()));
+
   /** Vista actual. */
   readonly view = signal<MimiCalendarView>('days');
   /** Día con el foco (la parada de Tab de la cuadrícula). Sigue a la fecha elegida o a hoy. */
   protected readonly active = linkedSignal<MimiDate>(
-    () => this.value() ?? this.rangeStart() ?? this.today(),
+    () => this.picked() ?? toDate(this.rangeStart()) ?? this.today(),
   );
   /** Primer día del mes que se ve. */
   protected readonly month = linkedSignal(() => mimiStartOfMonth(this.active()));
@@ -448,7 +453,7 @@ export class MimiCalendar {
     const offset = (mimiWeekday(month) - this.firstDay() + 7) % 7;
     const first = mimiAddDays(month, -offset);
     const today = this.today();
-    const value = this.value();
+    const value = this.picked();
     const single = this.mode() === 'single';
     const start = this.rangeStart();
     const end = this.rangeEnd();
@@ -494,7 +499,7 @@ export class MimiCalendar {
 
   protected readonly months = computed(() => {
     const year = this.year();
-    const value = this.value();
+    const value = this.picked();
     const lang = this.lang();
     return Array.from({ length: 12 }, (_, i) => {
       const date = `${String(year).padStart(4, '0')}-${String(i + 1).padStart(2, '0')}-01`;
@@ -509,7 +514,7 @@ export class MimiCalendar {
 
   protected readonly years = computed(() => {
     const start = this.year() - (this.year() % 12);
-    const selected = this.value() ? +this.value()!.slice(0, 4) : null;
+    const selected = +(this.picked()?.slice(0, 4) ?? NaN);
     return Array.from({ length: 12 }, (_, i) => ({
       year: start + i,
       on: start + i === selected,

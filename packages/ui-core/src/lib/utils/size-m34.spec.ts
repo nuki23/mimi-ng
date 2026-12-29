@@ -33,11 +33,22 @@ describe('M.34: el tamaño sm, coherente', () => {
   it('la escala: los campos siguen la letra de los controles; Badge y Toggle Group, solo en sm', () => {
     // Desde la 0.10.0 (13,5 / 14,5 / 16 px). En «Simple», las tres --mimi-control-text* valen
     // initial: sm baja a la de la escala y md y lg vuelven al respaldo de siempre.
-    expect(at('field-text')).toEqual([
-      'var(--mimi-control-text-sm, var(--mimi-size-text))',
-      'var(--mimi-control-text)',
-      'var(--mimi-control-text-lg)',
+    // Con el dedo, 16 px como mínimo (0.13.0): --mimi-touch-text solo existe con puntero grueso.
+    const touch = 'var(--mimi-touch-text, 0rem)';
+    const flat = (name: string) => at(name).map((v) => v?.replace(/\s+/g, ' '));
+    expect(flat('field-text')).toEqual([
+      'var(--mimi-input-text)',
+      `max(${touch}, var(--mimi-control-text, 0.875rem))`,
+      `max(${touch}, var(--mimi-control-text-lg, 0.875rem))`,
     ]);
+    expect(flat('input-text')[0]).toBe(
+      `max( ${touch}, var(--mimi-control-text-sm, var(--mimi-size-text)) )`,
+    );
+    for (const name of ['input-text', 'command-text'])
+      for (const value of flat(name)) expect(value).toContain(touch);
+    expect(CSS).toMatch(
+      /@media \(pointer: coarse\) \{\s*:root \{[^}]*--mimi-touch-text: max\(1rem, 16px\);/,
+    );
     // Badge 12 → 11 px y Toggle Group 13,5 → 12,5 px (como la píldora de Tabs en sm).
     expect(at('badge-text')).toEqual(['0.6875rem', 'initial', 'initial']);
     expect(at('toggle-group-text')).toEqual(['0.78125rem', 'initial', 'initial']);
@@ -50,7 +61,7 @@ describe('M.34: el tamaño sm, coherente', () => {
   it('Textarea: --mimi-input-font-size del tema, y si no, la letra de la escala', () => {
     const variants = source('textarea/textarea.variants.ts');
     expect(variants).toContain(
-      'text-[length:var(--mimi-input-font-size,var(--mimi-field-text,0.875rem))]',
+      'text-[length:max(var(--mimi-touch-text,0rem),var(--mimi-input-font-size,var(--mimi-field-text,0.875rem)))]',
     );
   });
 

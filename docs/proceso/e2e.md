@@ -37,6 +37,10 @@ Lo que dejan (resultados, capturas y trazas de un fallo, el informe y la auditor
 - `audit.spec.ts` (los teléfonos; M.18): la auditoría a 360 px de cada página con `audit.ts`. Falla si algo se sale de la pantalla a lo ancho; los controles de menos de 24 px y de menos de 44 px se guardan en `tmp/e2e/audit/<proyecto>/<página>.json` (y en el adjunto de cada prueba) para revisarlos.
 - `asset-recovery.spec.ts` (25/12/2026): un JS o CSS que llega como `index.html`, como en un despliegue a medias: una sola recarga y, si sigue mal, el aviso. No usa `fixtures.ts`: necesita la caché del navegador, que `page.route` apaga, y levanta su propio servidor por prueba (`bad-deploy.ts`).
 
+## SSR e hidratación (`pnpm ssr`)
+
+Aparte de Playwright Test: compila `apps/ssr` y corre `apps/ssr/check.mjs` con Chromium (0.13.0; la spec 10 dice qué comprueba). `node apps/ssr/check.mjs c/tabs` mira solo las páginas que contienen ese texto. En la CI es un paso de «Playwright (firefox)»: es el trabajo más corto, y la imagen trae Chromium en todos.
+
 ## Reglas
 
 - Sin tiempos fijos: se espera una condición (`expect(...).toBeVisible()`, `expect.poll`). Sin reintentos, tampoco en la CI: una prueba inestable tiene que verse.
@@ -58,6 +62,8 @@ Los pasos:
 1. **Formato y build**: `pnpm install --frozen-lockfile`, `pnpm format:check`, `pnpm build` (con los presupuestos de `check-initial-js.mjs`); sube el sitio como artefacto.
 2. **Pruebas**: `pnpm test` (docs, ui-core y la CLI), en paralelo con el build.
 3. **Playwright**: un trabajo por proyecto, con el sitio del paso 1, dentro del contenedor oficial `mcr.microsoft.com/playwright:v<versión>-noble`, que ya trae los cinco navegadores y sus dependencias (sin `apt` ni `playwright install`; desde el 06/12/2026, porque en el PR #32 la instalación de WebKit se quedó 20 min en un espejo de Ubuntu lento). Corre con `--user 1001` (el usuario del runner: el espacio de trabajo y `HOME` son suyos, y Firefox no arranca si `HOME` es de otro) y `--ipc=host` (lo que recomienda Playwright para Chromium en Docker). Si falla, el artefacto `playwright-<proyecto>` trae el informe, las capturas y las trazas.
+   - **El iPhone, en dos partes** (decidido por el usuario el 28/12/2026: entero llegó a 29 de sus 30 minutos): «Playwright por partes (iphone, 1)» y «(iphone, 2)», con `--shard=1/2` y `--shard=2/2`, cada una con sus 30 minutos y su artefacto (`playwright-iphone-1` y `playwright-iphone-2`). Entre las dos corren las mismas pruebas, una vez cada una. `PWTEST_SHARD_WEIGHTS` las reparte 70:30: Playwright cuenta también las pruebas que se saltan, y casi todas están en los primeros archivos. Si una parte se acerca a los 30 minutos y la otra no, se cambia ese número.
+   - **«Playwright (iphone)»**, el check obligatorio, es un trabajo aparte que corre siempre y solo pasa si las dos partes terminaron bien. Si está en rojo, el registro que hay que mirar es el de las partes.
 
 Lo que hace el usuario en GitHub (el agente no puede): en **Settings → Branches**, una regla para `main` que exija los checks «Formato y build», «Pruebas» y los cinco «Playwright (…)» antes de fusionar (hecho por el usuario el 26/11/2026; es el ruleset `proteger-main`; «Pruebas» se llamaba «Pruebas (docs, ui-core y CLI)» hasta la M.51, y el usuario lo cambió en la regla el 17/12/2026). Con la M.53 la regla no cambia: los checks de las ramas («Rama / …») no están en ella. **No se cambian esos nombres** sin avisar al usuario: la regla dejaría de reconocerlos.
 

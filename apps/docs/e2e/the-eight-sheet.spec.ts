@@ -54,6 +54,10 @@ test('entra frenando, sin rebote', async ({ page }) => {
   await openSide(page, 'Abajo');
   // La animación, parada en 20 puntos: siempre baja y nunca pasa de su sitio.
   const tops = await frame(page).evaluate((el) => {
+    // Empieza de nuevo: con el equipo cargado, la de abrir ya terminó cuando se llega aquí.
+    el.style.animation = 'none';
+    el.getBoundingClientRect();
+    el.style.animation = '';
     const animation = el.getAnimations()[0];
     if (!animation) return [];
     animation.pause();

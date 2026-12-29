@@ -298,7 +298,10 @@ describe('MimiCommand', { timeout: 20_000 }, () => {
     const field = dialog.querySelector('input')!;
     expect(document.activeElement).toBe(field);
     expect(dialog.querySelector('[data-slot="esc"]')).not.toBeNull();
-    expect(dialog.querySelector('[data-slot="close"]')).toBeNull();
+    // La X de Dialog no: la suya va en el buscador y solo se ve con el dedo.
+    const closes = dialog.querySelectorAll('[data-slot="close"]');
+    expect(closes.length).toBe(1);
+    expect(closes[0].closest('[data-slot="search"]')).not.toBeNull();
     expect(dialog.querySelector('[data-test="dialog-icon"]')).not.toBeNull();
     const panel = dialog.querySelector<HTMLElement>('[data-mimi-overlay-panel]')!;
     expect(panel.className).toContain('top-[var(--mimi-command-top,36px)]');
@@ -318,6 +321,25 @@ describe('MimiCommand', { timeout: 20_000 }, () => {
     await press(document.body, 'k');
     await press(document.body, 'k', { ctrlKey: true, shiftKey: true });
     expect(host.open()).toBe(false);
+  });
+
+  it('diálogo: con el dedo, un botón con nombre lo cierra en el lugar de «esc»', async () => {
+    const { root, host, container, fixture } = await setup();
+    host.open.set(true);
+    await settle(fixture);
+    const close = container()!.querySelector<HTMLButtonElement>('button[data-slot="close"]')!;
+    expect(close.type).toBe('button');
+    expect(close.getAttribute('aria-label')).toBe('Close');
+    for (const cls of ['hidden', 'pointer-coarse:inline-flex', 'mimi-touch'])
+      expect(close.classList).toContain(cls);
+    expect(container()!.querySelector('[data-slot="esc"]')!.classList).toContain(
+      'pointer-coarse:hidden',
+    );
+    close.click();
+    await settle(fixture);
+    expect(host.open()).toBe(false);
+    // En la página no hay nada que cerrar.
+    expect(root.querySelector('mimi-command [data-slot="close"]')).toBeNull();
   });
 
   it('diálogo: ejecutar cierra y emite run', async () => {

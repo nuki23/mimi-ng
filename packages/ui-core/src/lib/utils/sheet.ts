@@ -419,10 +419,10 @@ const FOCUSABLE =
 /**
  * La X y «Atrás» de la cabecera: 30px, como Dialog y el diseño; en el teléfono (menos de 640px,
  * el corte de la hoja), 40px, para el dedo (22/11/2026, pedido del usuario). El ícono no cambia.
- * Redonda en «Mimi» (`--mimi-round`, 0.11.1).
+ * Redonda en «Mimi» (`--mimi-round`, 0.11.1). Con el dedo se toca en 44 px (`mimi-touch`).
  */
 const ICON_BUTTON_CLASSES = cn(
-  'inline-flex size-[30px] max-sm:size-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-round,var(--mimi-radius-sm))] bg-transparent text-muted-foreground',
+  'relative mimi-touch inline-flex size-[30px] max-sm:size-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--mimi-round,var(--mimi-radius-sm))] bg-transparent text-muted-foreground',
   'mimi-transition hover:bg-accent hover:text-foreground active:scale-(--mimi-press-scale-sm)',
   buttonFocusStyles,
 );

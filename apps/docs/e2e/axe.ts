@@ -34,16 +34,17 @@ export interface AxeViolation {
 const CONTRAST_EXCLUDE = ['[data-disabled]'];
 
 /**
- * Espera a los menús de la cabecera, que llegan en diferido: sus botones existen unos
+ * Espera a los menús de la cabecera y al botón del aviso, que llegan en diferido: existen unos
  * milisegundos (de 3 a 11, medidos) antes de recibir su nombre, y si axe cae justo ahí da
  * `button-name`.
  */
 async function headerReady(page: Page): Promise<void> {
   await page.waitForFunction(() => {
     if (!document.querySelector('app-site-header')) return true;
-    const buttons = [...document.querySelectorAll('app-site-header-menus button')];
+    const menus = document.querySelectorAll('app-site-header-menus button');
+    const buttons = [...menus, ...document.querySelectorAll('app-site-notice button')];
     return (
-      buttons.length > 0 &&
+      menus.length > 0 &&
       buttons.every((b) => b.getAttribute('aria-label') || b.textContent?.trim())
     );
   });

@@ -620,7 +620,7 @@ export class MimiCombobox<T = unknown>
   });
 
   /** Estado del formulario, con los errores, para el mensaje de mimi-form-field. */
-  readonly fieldState = injectFieldState();
+  readonly fieldState = injectFieldState(() => this.reset());
 
   /** El <input>: mimi-form-field le agrega el aria-describedby del mensaje. */
   get controlElement(): HTMLElement {
@@ -806,8 +806,8 @@ export class MimiCombobox<T = unknown>
     untracked(() => (open ? this.show() : this.hide()));
   });
 
-  private readonly closeWhenDisabled = effect(() => {
-    if (this.disabled()) untracked(() => this.open.set(false));
+  private readonly closeWhenLocked = effect(() => {
+    if (this.disabled() || this.readonly()) untracked(() => this.open.set(false));
   });
 
   /** En simple, el texto del campo sigue a la opción elegida, salvo mientras se escribe. */
@@ -862,6 +862,14 @@ export class MimiCombobox<T = unknown>
     const list = this.list();
     if (list && untracked(this.typed)) list.gotoFirst();
   });
+
+  /** Lo llama el formulario al reiniciarse: lo escrito sin elegir se descarta. */
+  reset(): void {
+    this.pendingCreate.set(null);
+    this.resetDraft();
+    // El valor puede no haber cambiado: el texto de la opción elegida se repone aquí.
+    if (!this.multiple()) this.draft.set(this.selectedOption()?.label ?? '');
+  }
 
   /** Enfoca el campo. Lo usa Signal Forms para llevar el foco al campo con error. */
   focus(options?: FocusOptions): void {
@@ -998,6 +1006,7 @@ export class MimiCombobox<T = unknown>
 
   /** Elige la opción de esa clave (o «Crear») y cierra. */
   protected pick(key: string): void {
+    if (this.disabled() || this.readonly()) return;
     if (key === MIMI_LIST_CREATE_KEY) {
       this.createFromText();
       return;
@@ -1040,7 +1049,7 @@ export class MimiCombobox<T = unknown>
 
   /** Quita el chip de esa posición. El foco va al campo antes (si no, caería a `body`). */
   removeAt(index: number): void {
-    if (this.disabled()) return;
+    if (this.disabled() || this.readonly()) return;
     const chip = this.chips()[index];
     if (!chip) return;
     // En la pantalla completa, a su campo de búsqueda.

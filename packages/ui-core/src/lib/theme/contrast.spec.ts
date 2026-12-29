@@ -8,6 +8,7 @@
  * nombres de nivel superior llevan el prefijo «contrast» para no chocar con los de ese archivo.
  */
 
+import { mimiButtonVariants } from '@/components/ui/button/button.variants';
 import { MIMI_THEME_MONO, MIMI_THEME_NEUTRAL } from './neutral';
 import { MIMI_THEME_NUBE } from './nube';
 import { MIMI_THEME_POP } from './pop';
@@ -505,7 +506,18 @@ describe('Contraste AA de los tokens (theme-base.css)', () => {
  * con las reglas del navegador: `:root` del preset va después de todo el tema base, también de su
  * `.dark`. Una variable en `initial` no existe: el componente usa su respaldo.
  */
+const CONTRAST_LINK_TONES = [
+  'primary',
+  'secondary',
+  'success',
+  'warning',
+  'info',
+  'danger',
+] as const;
+
 const CONTRAST_THEMES: readonly MimiThemePreset[] = [
+  // El estilo Mimi, sin preset: el tema base solo.
+  { name: 'mimi' },
   MIMI_THEME_MONO,
   MIMI_THEME_SIMPLE,
   MIMI_THEME_NUBE,
@@ -557,6 +569,21 @@ describe.each(CONTRAST_THEMES.map((t) => [t.name, t] as const))('Contraste: %s',
       const c = color(value);
       return srgb(c).map((v, i) => v * c.alpha + under[i] * (1 - c.alpha));
     };
+
+    // El color de verdad de Button: en Tinta, el de lo elegido es el del papel (0.13.0).
+    it(`${modeName}: Button y enlaces \`link\`, en cada tono, sobre fondo, tarjeta y ventana`, () => {
+      const low = CONTRAST_LINK_TONES.flatMap((tone) => {
+        const classes = mimiButtonVariants({ variant: 'link', tone });
+        const value = /(?:^| )text-\[color:([^\]]+)\]/.exec(classes)?.[1];
+        const token = /(?:^| )text-((?:\w+-soft-)?foreground)(?: |$)/.exec(classes)?.[1];
+        const ink = (value ?? `var(--mimi-${token})`).replaceAll(',', ', ');
+        return ['background', 'card', 'popover'].flatMap((surface) => {
+          const got = ratio(paint('background', surface, ink), paint('background', surface));
+          return got < 4.5 ? [`${tone}, en ${surface}: ${got.toFixed(2)}`] : [];
+        });
+      });
+      expect(low).toEqual([]);
+    });
 
     // Los puntos de la trama van debajo del texto: contra ellos también tiene que leerse.
     const dots = mode.get('hover-pattern')?.match(/(color-mix\(.+?, transparent\)) \d+%/)?.[1];

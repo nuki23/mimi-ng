@@ -47,7 +47,7 @@ export const TREE_PAGE_EN: Translation<typeof TREE_PAGE> = {
       {
         title: 'Disabled',
         sentence:
-          'A `disabled` node takes focus and opens, but cannot be selected; a `disabled` tree can be browsed but not changed.',
+          'A `disabled` node takes focus and opens, but cannot be selected; a `disabled` tree takes no focus and does not change.',
       },
     ],
     advanced: [
@@ -92,7 +92,12 @@ export const TREE_PAGE_EN: Translation<typeof TREE_PAGE> = {
         description:
           'Requests the children of a node with `hasChildren` the first time it opens (steps in "Usage").',
       },
-      { description: 'Can be browsed, but not selected or opened.' },
+      {
+        description:
+          'Takes no focus, and cannot be selected or opened. Forms set it automatically.',
+      },
+      { description: 'Can be browsed and opened, but not selected.' },
+      { description: 'The form sets them. The error shows when invalid and touched or changed.' },
       {
         default: "'md' (or the one from `mimiSize`)",
         description: 'The height of the rows and the text, following the theme scale.',
@@ -112,6 +117,8 @@ export const TREE_PAGE_EN: Translation<typeof TREE_PAGE> = {
       },
     ],
     dataAttributes: [
+      undefined,
+      undefined,
       undefined,
       undefined,
       undefined,

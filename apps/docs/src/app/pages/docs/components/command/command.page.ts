@@ -103,7 +103,7 @@ export const COMMAND_PAGE: DocPage = {
         id: 'phone',
         title: 'En el teléfono',
         sentence:
-          'Debajo de 640 px el diálogo ocupa la pantalla, con el buscador arriba; `presentation="fullscreen"` lo pide aquí.',
+          'Debajo de 640 px el diálogo ocupa la pantalla, con el buscador arriba y, con el dedo, una X para cerrar; `presentation="fullscreen"` lo pide aquí.',
         component: CommandPhoneExample,
         source: phoneSource as string,
       },

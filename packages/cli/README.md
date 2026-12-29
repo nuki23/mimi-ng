@@ -15,7 +15,7 @@ Documentation: **https://ng.mimiworks.dev/en**
 
 ### Requirements
 
-- Angular 22 (each Mimi version is tested with the current Angular major; see [Compatibility](https://ng.mimiworks.dev/en/docs/compatibility)).
+- Angular 22.3 or later (each Mimi version is tested with the current Angular major; see [Compatibility](https://ng.mimiworks.dev/en/docs/compatibility)).
 - Tailwind CSS 4. For a new project: `ng new my-app --style=tailwind`. For an existing one, follow the [Tailwind CSS guide for Angular](https://tailwindcss.com/docs/installation/framework-guides/angular).
 - Node.js `^22.22.3`, `^24.15.0` or `>=26` (the ones Angular 22 requires).
 
@@ -52,7 +52,7 @@ ng g mimi                     # a menu to choose (interactive terminal)
 ng g @mimi-ng/cli:ui button   # long form (if Mimi is not in schematicCollections)
 ```
 
-Each component is copied to `src/app/components/ui/<name>`, with whatever it needs, and missing dependencies are installed. Some use `@angular/cdk` and `@angular/aria` internally, official packages from the Angular team: `ng g mimi` installs them when needed (aria at the exact version of your cdk) and adds the CDK styles to your global CSS. Mimi needs `@angular/cdk` and `@angular/aria` 22.2.4 or later (with 22.2.3, Combobox and Select can fail when destroyed): if you already have an older version, `ng g mimi` warns you (it does not change them for you); update them with `ng update @angular/cdk @angular/aria`. More in [Foundations](https://ng.mimiworks.dev/en/docs/foundations).
+Each component is copied to `src/app/components/ui/<name>`, with whatever it needs, and missing dependencies are installed. Some use `@angular/cdk` and `@angular/aria` internally, official packages from the Angular team: `ng g mimi` installs them when needed (aria at the exact version of your cdk) and adds the CDK styles to your global CSS. Mimi needs `@angular/cdk` and `@angular/aria` 22.3.2 or later (with earlier ones, the keyboard in Tabs can enter through a tab that is not the selected one): if you already have an older version, `ng g mimi` warns you (it does not change them for you); update them with `ng update @angular/cdk @angular/aria`. More in [Foundations](https://ng.mimiworks.dev/en/docs/foundations).
 
 Then you import it like any other:
 
@@ -114,7 +114,7 @@ Documentación: **https://ng.mimiworks.dev**
 
 ### Requisitos
 
-- Angular 22 (cada versión de Mimi se prueba con la mayor actual de Angular; ver [Compatibilidad](https://ng.mimiworks.dev/docs/compatibility)).
+- Angular 22.3 o superior (cada versión de Mimi se prueba con la mayor actual de Angular; ver [Compatibilidad](https://ng.mimiworks.dev/docs/compatibility)).
 - Tailwind CSS 4. Para un proyecto nuevo: `ng new mi-app --style=tailwind`. Si tu proyecto ya existe, sigue la [guía de Tailwind CSS para Angular](https://tailwindcss.com/docs/installation/framework-guides/angular).
 - Node.js `^22.22.3`, `^24.15.0` o `>=26` (los que exige Angular 22).
 
@@ -151,7 +151,7 @@ ng g mimi                     # menú para elegir (terminal interactiva)
 ng g @mimi-ng/cli:ui button   # forma larga (si Mimi no está en schematicCollections)
 ```
 
-Cada componente se copia a `src/app/components/ui/<nombre>`, con lo que necesite, y se instalan las dependencias que falten. Algunos usan por dentro `@angular/cdk` y `@angular/aria`, paquetes oficiales del equipo de Angular: `ng g mimi` los instala cuando hacen falta (aria en la versión exacta de tu cdk) y agrega los estilos del CDK a tu CSS global. Mimi necesita `@angular/cdk` y `@angular/aria` 22.2.4 o posterior (con 22.2.3, Combobox y Select pueden fallar al destruirse): si ya los tienes en una versión anterior, `ng g mimi` te avisa (no los cambia por ti); actualízalos con `ng update @angular/cdk @angular/aria`. Más en [Fundamentos](https://ng.mimiworks.dev/docs/foundations).
+Cada componente se copia a `src/app/components/ui/<nombre>`, con lo que necesite, y se instalan las dependencias que falten. Algunos usan por dentro `@angular/cdk` y `@angular/aria`, paquetes oficiales del equipo de Angular: `ng g mimi` los instala cuando hacen falta (aria en la versión exacta de tu cdk) y agrega los estilos del CDK a tu CSS global. Mimi necesita `@angular/cdk` y `@angular/aria` 22.3.2 o posterior (con las anteriores, el teclado de Tabs puede entrar por una pestaña que no es la elegida): si ya los tienes en una versión anterior, `ng g mimi` te avisa (no los cambia por ti); actualízalos con `ng update @angular/cdk @angular/aria`. Más en [Fundamentos](https://ng.mimiworks.dev/docs/foundations).
 
 Después lo importas como cualquier otro:
 

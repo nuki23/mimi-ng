@@ -26,6 +26,7 @@ import {
   missingMimiExclusion,
   tailwindSupportsSourceNot,
 } from '../utils/tailwind';
+import { MIN_ANGULAR_TEXT, angularBelowMinimum, angularMinimumMessage } from '../utils/versions';
 import {
   BASE_DIR,
   type FileReport,
@@ -53,7 +54,6 @@ const INIT_PACKAGES = ['clsx', 'tailwind-merge', 'class-variance-authority'];
 const ICONS_PACKAGE = '@lucide/angular';
 /** Colección por defecto de la CLI de Angular (ng g component, service…). */
 const DEFAULT_COLLECTION = '@schematics/angular';
-const MIN_ANGULAR = 22;
 const MIN_TAILWIND = 4;
 
 /** Lo que init averigua antes de escribir nada. */
@@ -80,7 +80,7 @@ interface Plan {
 /**
  * `ng g @mimi-ng/cli:init` (también lo ejecuta `ng add @mimi-ng/cli`).
  *
- * Primero verifica todo (Angular 22+, Tailwind 4 y su `@import`) sin tocar nada; si algo falla,
+ * Primero verifica todo (Angular 22.3+, Tailwind 4 y su `@import`) sin tocar nada; si algo falla,
  * lanza un error claro y el proyecto queda como estaba. Después copia el tema y las utilidades,
  * importa el tema en el CSS global, agrega el alias al tsconfig, las dependencias y `mimi.json`.
  * Es idempotente: ejecutarlo dos veces no duplica nada.
@@ -118,18 +118,13 @@ async function inspect(tree: Tree, options: InitOptions): Promise<Plan> {
   }
   const deps = allDependencies(packageJson);
 
-  const angular = majorOf(deps['@angular/core']);
-  if (angular === null) {
+  if (majorOf(deps['@angular/core']) === null) {
     throw new SchematicsException(
-      'No se pudo leer la versión de @angular/core en package.json. Mimi necesita Angular 22 o superior.',
+      `No se pudo leer la versión de @angular/core en package.json. Mimi necesita Angular ${MIN_ANGULAR_TEXT} o superior.`,
     );
   }
-  if (angular < MIN_ANGULAR) {
-    throw new SchematicsException(
-      `Mimi necesita Angular ${MIN_ANGULAR} o superior; este proyecto usa Angular ${angular}. ` +
-        'Actualízalo con "ng update @angular/core @angular/cli".',
-    );
-  }
+  const oldAngular = angularBelowMinimum(tree, deps['@angular/core']);
+  if (oldAngular) throw new SchematicsException(angularMinimumMessage(oldAngular));
 
   const tailwind = majorOf(deps['tailwindcss']);
   if (tailwind === null || tailwind < MIN_TAILWIND) {

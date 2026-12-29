@@ -163,7 +163,7 @@ export class MimiListPill {
 
   /** Dónde va la píldora, o `null` si no se ve. */
   private target(): Element | null {
-    const nav = this.element.closest<HTMLElement>('[data-nav]')?.dataset['nav'];
+    const nav = this.element.closest('[data-nav]')?.getAttribute('data-nav');
     if (this.mode() === 'active') return this.find('[data-active="true"]');
     if (this.mode() === 'selected') return this.find(SELECTED);
     if (this.hovered?.isConnected && nav !== 'keyboard') return this.hovered;

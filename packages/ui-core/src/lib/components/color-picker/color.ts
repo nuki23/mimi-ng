@@ -26,7 +26,7 @@ const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 /** `#4f46e5`, `#fff` (con o sin `#`, mayúsculas o minúsculas) → hex de 6 dígitos, o null. */
 export function mimiNormalizeHex(text: string | null | undefined): string | null {
   // Un formulario puede mandar `null` o `undefined` (ngModel antes de escribir el valor).
-  const match = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec((text ?? '').trim());
+  const match = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(text ?? '').trim());
   if (!match) return null;
   const hex = match[1].toLowerCase();
   return '#' + (hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex);

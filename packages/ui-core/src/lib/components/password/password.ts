@@ -3,7 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  afterNextRender,
+  afterEveryRender,
   afterRenderEffect,
   booleanAttribute,
   effect,
@@ -345,13 +345,19 @@ export class MimiPassword {
   private typed = false;
 
   constructor() {
-    afterNextRender(() => {
-      const el = this.inputElement();
-      if (!el) return;
-      this.value.set(el.value);
-      this.announced = this.level();
-      this.nativeDisabled.set(el.disabled);
-      this.nativeReadonly.set(el.readOnly);
+    // El formulario escribe en el <input> sin disparar `input` (setValue, reset, otro control): se
+    // lee después de cada render. El nivel que sale de ahí no se anuncia, solo el de escribir.
+    afterEveryRender({
+      read: () => {
+        const el = this.inputElement();
+        if (!el) return;
+        if (el.value !== this.value()) {
+          this.value.set(el.value);
+          this.announced = this.level();
+        }
+        this.nativeDisabled.set(el.disabled);
+        this.nativeReadonly.set(el.readOnly);
+      },
     });
     // El medidor describe el input (sin borrar el aria-describedby del usuario ni el de
     // mimi-form-field).

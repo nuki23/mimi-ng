@@ -26,6 +26,11 @@ import { cn } from '@/components/ui/utils/cn';
 import { MimiLight, lightStyles } from '@/components/ui/utils/light';
 import { pillStyles } from '@/components/ui/utils/pill';
 import { MimiSized } from '@/components/ui/utils/size';
+import {
+  MIMI_FIELD_CONTROL,
+  type MimiFieldControl,
+  injectFieldState,
+} from '@/components/ui/utils/field-state';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 
 /*
@@ -210,6 +215,8 @@ export class MimiToggleGroupItem implements FocusableOption {
  */
 @Component({
   selector: 'mimi-toggle-group',
+  // mimi-form-field lo encuentra por este token: le pone el nombre, la ayuda y el error.
+  providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiToggleGroup }],
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }, MimiLight],
   template: `
     @if (!multiple()) {
@@ -253,7 +260,9 @@ export class MimiToggleGroupItem implements FocusableOption {
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MimiToggleGroup<T = unknown> implements FormValueControl<T | null | T[]> {
+export class MimiToggleGroup<T = unknown>
+  implements FormValueControl<T | null | T[]>, MimiFieldControl
+{
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   /** El elegido (`T | null`) o, con `multiple`, los elegidos (`T[]`). Admite `[(value)]`. */
@@ -280,6 +289,15 @@ export class MimiToggleGroup<T = unknown> implements FormValueControl<T | null |
 
   /** Se emite cuando el foco sale del grupo entero: marca el control como tocado. */
   readonly touch = output<void>();
+
+  /** Estado del formulario, con los errores, para el mensaje de mimi-form-field. */
+  readonly fieldState = injectFieldState();
+  /** El grupo: mimi-form-field le pone el id, el nombre y el aria-describedby del mensaje. */
+  get controlElement(): HTMLElement {
+    return this.host;
+  }
+  /** Con otro campo en el mismo mimi-form-field (moneda e importe), la etiqueta es del otro. */
+  readonly companion = true;
 
   private readonly found = contentChildren(MimiToggleGroupItem, { descendants: true });
   /** En el orden del documento. 4 es `Node.DOCUMENT_POSITION_FOLLOWING` (sin `Node` en el servidor). */
@@ -313,10 +331,8 @@ export class MimiToggleGroup<T = unknown> implements FormValueControl<T | null |
     const active = this.active();
     return active && items.includes(active) ? active : items[0];
   });
-  /** Error visible (inválido y tocado o modificado). */
-  protected readonly showInvalid = computed(
-    () => this.invalid() && (this.touched() || this.dirty()),
-  );
+  /** Error visible (inválido y tocado o modificado). Lo lee también mimi-form-field. */
+  readonly showInvalid = computed(() => this.invalid() && (this.touched() || this.dirty()));
 
   protected readonly indicatorClasses = computed(() =>
     cn(INDICATOR_CLASSES, SELECTED_SURFACE[this.variant()]),
@@ -336,6 +352,11 @@ export class MimiToggleGroup<T = unknown> implements FormValueControl<T | null |
     effect(() => this.manager.withHorizontalOrientation(this.dir()));
     inject(DestroyRef).onDestroy(() => this.manager.destroy());
     if (isDevMode()) afterRenderEffect({ read: () => this.warn(this.items(), this.value()) });
+  }
+
+  /** Enfoca la parada de Tab. Lo usa Signal Forms para llevar el foco al campo con error. */
+  focus(options?: FocusOptions): void {
+    this.tabStop()?.element.focus(options);
   }
 
   /** Uso interno: ¿está elegido este valor? */
@@ -408,7 +429,7 @@ export class MimiToggleGroup<T = unknown> implements FormValueControl<T | null |
       items.some((item) => !accessibleName(item.element)) &&
         'un botón sin texto visible no tiene aria-label',
       multiple &&
-        value !== null &&
+        value != null &&
         !Array.isArray(value) &&
         'con multiple, value tiene que ser un arreglo',
       !multiple && Array.isArray(value) && 'sin multiple, value no puede ser un arreglo',

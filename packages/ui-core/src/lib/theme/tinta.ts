@@ -101,6 +101,8 @@ const variables = (
     '--mimi-panel-field-ring': `0 0 0 1px ${ink}`,
     // Un error en Checkbox, Switch, Radio, Slider y File Upload: un recuadro aparte.
     '--mimi-choice-error-shadow': `0 0 0 2px ${paper}, 0 0 0 3px ${ink}`,
+    // Los enlaces y Button `link`: sin esto toman el texto de lo elegido, que aquí es de papel.
+    '--mimi-primary-text': ink,
     '--mimi-selected-over': ink,
     '--mimi-selected-muted': mutedOnInk,
     '--mimi-highlight-muted': ink,

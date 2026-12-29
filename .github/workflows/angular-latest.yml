@@ -1,0 +1,71 @@
+# La última versión de Angular (0.13.0, decidido por el usuario el 28/12/2026). El repo lleva Angular
+# en versiones exactas y quien usa Mimi instala la última: una vez por semana, este trabajo instala
+# la última 22.x publicada de Angular, el cdk y aria, y corre las pruebas de ui-core. Así se ve
+# antes que un usuario si una versión nueva rompe algo (las alarmas de aria, sobre todo).
+#
+# Avisa y no bloquea: solo corre con el cron y a mano, nunca en los PR ni en los push, y ningún
+# check obligatorio de main depende de él. Las herramientas (@angular/build, cli y ssr) se
+# quedan en la versión del repo (spec 2, «Versiones de Angular fijas»). Al adoptar una mayor nueva
+# se cambia ANGULAR_MAJOR.
+#
+# Sin secretos ni permisos de escritura: solo lee el repo, y no guarda lo que instala.
+name: Última versión de Angular
+
+on:
+  schedule:
+    - cron: '47 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: angular-latest-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NG_CLI_ANALYTICS: 'false'
+  CI: 'true'
+  ANGULAR_MAJOR: '22'
+  # pnpm no instala lo publicado hace menos de un día (`minimumReleaseAge`, 1440 minutos por
+  # defecto): si Angular publica un domingo, el lunes se instalaría la anterior.
+  PNPM_CONFIG_MINIMUM_RELEASE_AGE: '0'
+
+jobs:
+  ui-core:
+    name: ui-core con la última versión de Angular
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      # Sin dejar el token en .git/config: después se instalan paquetes que no están en el lockfile.
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # `update` y no `add`: `pnpm add "@angular/core@^22"` no cambia nada si la del repo ya cumple.
+      - name: Instalar la última versión publicada
+        run: |
+          packages=()
+          for name in aria cdk common compiler compiler-cli core forms platform-browser platform-server router; do
+            packages+=("@angular/$name@^$ANGULAR_MAJOR")
+          done
+          pnpm update --workspace-root "${packages[@]}"
+      # Sin esto, el trabajo podría dar verde probando otra vez las versiones del repo.
+      - name: Comprobar que se prueba la última publicada
+        run: |
+          pnpm list --depth 0 "@angular/*"
+          for name in aria cdk core; do
+            published=$(pnpm view "@angular/$name@^$ANGULAR_MAJOR" version)
+            latest=$(node .github/scripts/ultima-estable.mjs "$ANGULAR_MAJOR" <<< "$published")
+            installed=$(node -p "require('@angular/$name/package.json').version")
+            if [ "$installed" != "$latest" ]; then
+              echo "::error::@angular/$name: instalada $installed, última publicada $latest"
+              exit 1
+            fi
+          done
+      - run: pnpm test:ui-core

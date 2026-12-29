@@ -42,7 +42,7 @@ export const ACCESSIBILITY_ES: GuidePage = {
             'Foco visible: en botones y controles, un contorno de 2 px del color del anillo, solo con el teclado; en los campos (Input, Select y los demás), el borde del color del anillo y un halo de 3 px, también con el ratón.',
             'Roles, estados y nombres: cada control tiene su rol (`switch`, `checkbox`, `combobox`, `grid`…), sus estados (`aria-checked`, `aria-expanded`, `aria-invalid`) y un nombre que incluye lo que se ve (2.5.3).',
             'Contraste: la paleta por defecto cumple 4,5:1 para el texto y 3:1 para el anillo de foco y el borde de los campos (también con el ratón encima), en claro y en oscuro (lo calcula una prueba). Si cambias los colores, el contraste es tuyo ([Personalización](/docs/customization)).',
-            'Con el dedo, los controles de tamaño `md` miden 44 px de alto, y los botones de ícono, las casillas y las X tienen un área de 44 × 44; los de tamaño `sm` cumplen el mínimo de 24 px (2.5.8).',
+            'Con el dedo, los controles de tamaño `md` miden 44 px de alto, los campos tienen letra de 16 px o más (con menos, el iPhone acerca la página) y los botones de ícono, las casillas y las X tienen un área de 44 × 44; los de tamaño `sm` cumplen el mínimo de 24 px (2.5.8).',
             'Movimiento reducido: con `prefers-reduced-motion`, las animaciones se quitan, se cambian por un fundido o, en los indicadores de carga, laten.',
             'Formularios: el error se anuncia, se asocia al campo (`aria-describedby`) y no depende solo del color.',
             'Textos anunciados en inglés y en español, y cambiables (los `provideMimi…Text`).',

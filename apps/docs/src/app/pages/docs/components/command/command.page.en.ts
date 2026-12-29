@@ -50,7 +50,7 @@ export const COMMAND_PAGE_EN: Translation<typeof COMMAND_PAGE> = {
       {
         title: 'On the phone',
         sentence:
-          'Below 640 px the dialog fills the screen, search box on top; `presentation="fullscreen"` requests it here.',
+          'Below 640 px the dialog fills the screen, search box on top and, on touch, an X to close it; `presentation="fullscreen"` requests it here.',
       },
     ],
   },

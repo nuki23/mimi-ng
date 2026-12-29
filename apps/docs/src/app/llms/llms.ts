@@ -96,15 +96,23 @@ export interface LlmsOutput {
 /**
  * Los tres tipos de archivo. El índice sigue el orden del menú (`DOCS_NAV`): una sección por
  * grupo, con las páginas publicadas que tienen contenido. `origin` y `prefix` arman los enlaces
- * (`https://ng.mimiworks.dev` y `''` o `/en`).
+ * (`https://ng.mimiworks.dev` y `''` o `/en`). `notice` (`ahead.ts`), el aviso de que el sitio va por
+ * delante de npm: arriba, en los dos archivos.
  */
 export function buildLlms(
   entries: readonly ContentEntry[],
   text: LlmsText,
-  { nav = DOCS_NAV, origin = SITE_ORIGIN, prefix = '', t = SITE_TEXT_ES as SiteText } = {},
+  {
+    nav = DOCS_NAV,
+    origin = SITE_ORIGIN,
+    prefix = '',
+    t = SITE_TEXT_ES as SiteText,
+    notice = '',
+  } = {},
 ): LlmsOutput {
   const byPath = new Map(entries.map((entry) => [entry.path, entry]));
-  const index = [`# ${text.title}`, `> ${text.summary}`, text.details];
+  const head = [`# ${text.title}`, `> ${text.summary}`, ...(notice ? [notice] : [])];
+  const index = [...head, text.details];
   const ordered: ContentEntry[] = [];
   for (const section of nav) {
     const lines: string[] = [];
@@ -122,12 +130,7 @@ export function buildLlms(
     path: markdownPath(entry.path),
     content: pageMarkdown(entry, nav, t),
   }));
-  const full = [
-    `# ${text.title}`,
-    `> ${text.summary}`,
-    text.full,
-    ...files.map((f) => f.content.trim()),
-  ];
+  const full = [...head, text.full, ...files.map((f) => f.content.trim())];
   return {
     index: index.join('\n\n') + '\n',
     full: full.join('\n\n---\n\n') + '\n',

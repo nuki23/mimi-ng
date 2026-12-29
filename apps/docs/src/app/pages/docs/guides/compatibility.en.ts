@@ -17,12 +17,12 @@ export const COMPATIBILITY_EN: Translation<typeof COMPATIBILITY_ES> = {
             rows: [
               [
                 'Angular',
-                '22 or later',
-                '`ng add` checks it before touching anything. The components do not depend on Zone.js (they are tested in an app without it); there are no tests with Zone.js.',
+                '22.3 or later',
+                '`ng add` checks it before touching anything. With an earlier one, `required` and `updateOn` do not work in custom controls, such as Select. The components do not depend on Zone.js (they are tested in an app without it); there are no tests with Zone.js.',
               ],
               [
                 '`@angular/cdk` and `@angular/aria`',
-                '22.2.4 or later',
+                '22.3.2 or later',
                 'Earlier ones have known bugs with the components: `ng g mimi` warns you and gives you the `ng update`.',
               ],
               [
@@ -52,7 +52,7 @@ export const COMPATIBILITY_EN: Translation<typeof COMPATIBILITY_ES> = {
           items: [
             'Each Mimi version is tested with the current major version of Angular: today, 22.',
             'When the next Angular major comes out, a minor Mimi version adopts it (for example, from 1.2 to 1.3), with all its tests passing on it. Until then, it may work, but it is not checked.',
-            'Earlier majors are not tested. Since the components are yours, you can adapt them, but `ng add` requires 22.',
+            'Earlier majors are not tested. Since the components are yours, you can adapt them, but `ng add` requires 22.3.',
           ],
         },
       ],
@@ -110,11 +110,28 @@ export const COMPATIBILITY_EN: Translation<typeof COMPATIBILITY_ES> = {
       ],
     },
     {
+      title: 'Server-side rendering (SSR)',
+      blocks: [
+        {
+          text: 'It works with `@angular/ssr` and hydration, with nothing to configure. On every change, an app with a server opens every example and the Blocks at 1280 and 390 px: no server errors, no hydration warnings and the content already in the HTML, including that of the selected tab in Tabs.',
+        },
+        {
+          items: [
+            'Data Table: the server does not know the width and sends the whole table. On a phone it turns into cards on hydration, and the change is visible.',
+            'Command: the list appears on hydration. The other panels (Select, Dialog, Popover…) are created when opened.',
+            'Pagination: the page size picker arrives drawn and works after hydration.',
+            'Password: the meter appears on hydration.',
+            'Loading: if it is already active, the browser adds the overlay; the content underneath does arrive.',
+            'The saved mode (light or dark) lives in the browser: the server does not know it.',
+          ],
+        },
+      ],
+    },
+    {
       title: 'Not checked',
       blocks: [
         {
           items: [
-            'Server-side rendering (SSR) and hydration: no tests.',
             'Right to left (RTL): the keyboard of Slider, Tabs, Toggle Group, Toolbar, Tree and Sortable List and the Data Table are tested in RTL; the rest, without a test of their own.',
             'More than one application with its own components folder in the same workspace: one configuration per workspace only.',
           ],

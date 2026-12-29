@@ -223,6 +223,19 @@ Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están 
 - [ ] 5.15 Badge interactivo · después de la 1.0.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 - [ ] 5.18 Migraciones automáticas con `ng update` (idea, sin detallar; anotada el 16/11/2026) · después de la 1.0 · — · depende: — · [docs/plan/plataforma.md](plan/plataforma.md)
 
+## 0.13.0: las correcciones del usuario y las de las dos auditorías
+
+Detalle: [docs/plan/0.13.0.md](plan/0.13.0.md), con los hallazgos de cada tanda y las diez protecciones. Decidido por el usuario el 28/12/2026: ocho tandas, cada una con su rama y su PR, y **nada se publica hasta terminar la octava**. Sin rupturas; el mínimo de Angular sube a 22.3.
+
+- [x] 0.13.0-T1 Lo urgente, formularios y SSR (hecha el 28/12/2026 en `auto/0.13.0-t1-2026-12-28`, pendiente de comprobación manual en un iPhone real; [informe](auto/0.13.0-t1-2026-12-28.md)) · v0.13.0 · L · depende: — · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T2 Ventanas, accesibilidad, temas y rapidez · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T3 La CLI y la documentación · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T4 Construcción · v0.13.0 · L · depende: 0.13.0-T1, 0.13.0-T2 · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T5 El aspecto aprobado · v0.13.0 · L · depende: 0.13.0-T4 y los diseños que faltan · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T6 Los nueve Blocks · v0.13.0 · M · depende: 0.13.0-T5 · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T7 El sitio · v0.13.0 · L · depende: 0.13.0-T5 y los diseños que faltan · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [ ] 0.13.0-T8 Revisión final (automática y a mano) · v0.13.0 · L · depende: todas · [docs/plan/0.13.0.md](plan/0.13.0.md)
+
 ## Hasta la 1.0.0: 0.9.0, 0.9.x y 1.0.0
 
 Detalle: [docs/plan/version-1.0.md](plan/version-1.0.md) (plan escrito el 23/11/2026 a partir del inventario de la puerta de la 0.8.0, `docs/auto/0.8.0-puerta-2026-11-23.md`, sección 4, con lo que decidió el usuario ese día; cambiado por el usuario el 02/12/2026, D1 a D3, y el 07/12/2026, D9 a D13). **0.9.0:** CI, axe, la revisión completa de la API con las últimas rupturas, las páginas que faltan y la declaración de accesibilidad, en cuatro tandas. **0.9.x** (0.9.1… 0.9.9, 0.9.10, 0.9.11…): los arreglos de la M.20 manual del usuario, mejoras y componentes nuevos, **sin rupturas** (D2, para toda versión hasta la 1.0: si una mejora necesitara una, se para y se pregunta al usuario). **Antes de la 1.0:** la revisión final del usuario (hasta el 02/12/2026, en la 0.9.9). **1.0.0:** el lanzamiento, **aplazado: la fecha la decide el usuario** (D2), cuando entra en vigor la política de compatibilidad (spec 12).

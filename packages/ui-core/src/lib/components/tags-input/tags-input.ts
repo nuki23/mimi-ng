@@ -174,7 +174,7 @@ export class MimiTagsInput implements FormValueControl<string[]>, MimiFieldContr
   readonly touch = output<void>();
 
   private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
-  readonly fieldState = injectFieldState();
+  readonly fieldState = injectFieldState(() => this.reset());
   get controlElement(): HTMLElement {
     return this.field().nativeElement;
   }
@@ -229,6 +229,20 @@ export class MimiTagsInput implements FormValueControl<string[]>, MimiFieldContr
 
   protected readonly boxClasses = computed(() => cn(BOX_CLASSES, this.userClass()));
   protected readonly inputClasses = INPUT_CLASSES;
+
+  /** Enfoca el campo. Lo usa Signal Forms para llevar el foco al campo con error. */
+  focus(options?: FocusOptions): void {
+    this.field().nativeElement.focus(options);
+  }
+
+  /** Lo llama el formulario al reiniciarse: descarta lo escrito y su error. */
+  reset(): void {
+    this.draft.set('');
+    // `[value]` solo escribe si `draft` cambia, y al pegar o componer pueden no coincidir.
+    this.field().nativeElement.value = '';
+    this.localError.set(null);
+    this.conflict.set(null);
+  }
 
   /** Un clic en la caja enfoca el campo (no en un botón de quitar). */
   protected focusField(event: MouseEvent): void {
@@ -293,6 +307,7 @@ export class MimiTagsInput implements FormValueControl<string[]>, MimiFieldContr
 
   /** Agrega una etiqueta. Devuelve `false` si no se pudo (y deja el mensaje de error). */
   private add(raw: string): boolean {
+    if (this.disabled() || this.readonly()) return false;
     const tag = this.normalize()(raw);
     if (!tag) return true;
     if (this.full()) {

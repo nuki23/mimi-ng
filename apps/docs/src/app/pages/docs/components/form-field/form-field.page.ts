@@ -216,6 +216,13 @@ export const FORM_FIELD_PAGE: DocPage = {
           'Mensajes de este campo, por clave de error. El `message` del validador gana sobre ellos.',
       },
       {
+        name: 'showError',
+        type: 'boolean | undefined',
+        default: 'undefined',
+        description:
+          'Muestra el mensaje a mano, para un error del grupo; escribe el texto en `<mimi-form-error>`.',
+      },
+      {
         name: 'class',
         type: 'string',
         default: "''",

@@ -110,7 +110,7 @@ export const NUMBER_INPUT_PAGE: DocPage = {
         type: 'number',
         default: '—',
         description:
-          'Límites (también desde el formulario). Un valor fuera de rango se pinta acotado sin cambiar el modelo.',
+          'Límites (también desde el formulario). Un valor fuera de rango se ve tal cual y se acota al editarlo.',
       },
       {
         name: 'step',

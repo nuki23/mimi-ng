@@ -124,12 +124,18 @@ describe('Página «Estados»', () => {
       expect(el.querySelector('[data-test="depth"], [data-test="gray"]')).toBeNull();
       expect(grid.hasAttribute('data-depth')).toBe(false);
       expect(grid.getAttribute('style') ?? '').toBe('');
-      // Tree: en la cuadrícula, con el nodo elegido y el hover en el otro; sin solo lectura ni error.
+      // Tree: en la cuadrícula, con el nodo elegido y el hover en el otro; y, desde la 0.13.0, con
+      // solo lectura y error.
       const tree = cell('tree', 'hover').querySelector('mimi-tree')!;
       expect(tree.querySelector('[data-selected]')!.textContent).toContain('app.ts');
       expect(tree.querySelector('[data-force="hover"]')!.textContent).toContain('README.md');
-      expect(cell('tree', 'readonly').querySelector('mimi-tree')).toBeNull();
-      expect(el.querySelectorAll('mimi-tree').length).toBe(5);
+      expect(
+        cell('tree', 'readonly').querySelector('mimi-tree')!.hasAttribute('data-readonly'),
+      ).toBe(true);
+      expect(
+        cell('tree', 'error').querySelector('[role="tree"]')!.getAttribute('aria-invalid'),
+      ).toBe('true');
+      expect(el.querySelectorAll('mimi-tree').length).toBe(7);
       // Time Picker: el disparador de Date Picker, con sus estados.
       expect(cell('time', 'disabled').querySelector('button')!.disabled).toBe(true);
       expect(cell('time', 'error').querySelector('button')!.getAttribute('aria-invalid')).toBe(

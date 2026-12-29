@@ -150,6 +150,21 @@ describe('MimiNumberInput', () => {
     expect(host.value()).toBe(50);
   });
 
+  it('no baja del mínimo: ni escribiendo, ni con la flecha, ni con el botón (F 8.12)', async () => {
+    const { input, dec, host, fixture, type, blur } = await setup();
+    input.focus();
+    await type('-5');
+    await blur();
+    expect(host.value()).toBe(0);
+    input.focus();
+    key(input, 'ArrowDown');
+    await settle(fixture);
+    expect(host.value()).toBe(0);
+    dec.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await settle(fixture);
+    expect(host.value()).toBe(0);
+  });
+
   it('vacío es null; un texto que no es número se descarta', async () => {
     const { input, host, type, blur } = await setup();
     input.focus();
@@ -238,13 +253,22 @@ describe('MimiNumberInput', () => {
     expect(host.value()).toBe(value! + 1);
   });
 
-  it('un valor fuera de rango se pinta acotado sin reescribir el modelo', async () => {
+  it('un valor fuera de rango se ve tal cual y solo se acota al editarlo (F 5.4)', async () => {
     const { input, host, fixture } = await setup();
     host.value.set(25);
     await settle(fixture);
-    expect(input.value).toBe('10');
-    expect(input.getAttribute('aria-valuenow')).toBe('10');
+    expect(input.value).toBe('25');
+    expect(input.getAttribute('aria-valuenow')).toBe('25');
+    // Pasar por el campo sin escribir no cambia el valor.
+    input.focus();
+    await settle(fixture);
+    input.blur();
+    await settle(fixture);
     expect(host.value()).toBe(25);
+    input.focus();
+    key(input, 'ArrowDown');
+    await settle(fixture);
+    expect(host.value()).toBe(10);
   });
 
   it('deshabilitado y solo lectura', async () => {

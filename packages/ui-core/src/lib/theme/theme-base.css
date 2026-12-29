@@ -657,12 +657,16 @@
   --mimi-button-gap-s: var(--mimi-button-gap, var(--mimi-size-gap));
   --mimi-button-px-s: var(--mimi-button-px, var(--mimi-control-px, var(--mimi-size-px)));
   --mimi-input-h: var(--mimi-input-height, var(--mimi-size-height));
-  --mimi-input-text: var(--mimi-input-font-size, var(--mimi-control-text, var(--mimi-size-text)));
+  /* Donde se escribe, con el dedo, 16 px como mínimo (`--mimi-touch-text`, más abajo). */
+  --mimi-input-text: max(
+    var(--mimi-touch-text, 0rem),
+    var(--mimi-input-font-size, var(--mimi-control-text, var(--mimi-size-text)))
+  );
   /*
    * La letra de Textarea y de los campos con disparador, de Badge y de Toggle Group. Las dos
    * últimas, solo en `sm`: en `md` y `lg`, `initial` deja el respaldo de cada componente.
    */
-  --mimi-field-text: var(--mimi-control-text);
+  --mimi-field-text: max(var(--mimi-touch-text, 0rem), var(--mimi-control-text, 0.875rem));
   --mimi-badge-text: initial;
   --mimi-toggle-group-text: initial;
   --mimi-avatar-s: var(--mimi-avatar-size, 2.5rem);
@@ -730,7 +734,10 @@
   --mimi-sidebar-fold-w: calc(
     var(--mimi-list-row) + var(--mimi-sidebar-p) * 2 + var(--mimi-rim-width)
   );
-  --mimi-command-text: var(--mimi-command-input-font-size, var(--mimi-control-text, 0.9375rem));
+  --mimi-command-text: max(
+    var(--mimi-touch-text, 0rem),
+    var(--mimi-command-input-font-size, var(--mimi-control-text, 0.9375rem))
+  );
   --mimi-panel-field-px: calc(var(--mimi-list-px) - var(--mimi-panel-field-width));
   --mimi-tree-row-h: var(--mimi-tree-row-height, var(--mimi-list-row, 32px));
   --mimi-tree-text: var(--mimi-tree-font-size, var(--mimi-row-text, 0.84375rem));
@@ -790,8 +797,11 @@
   --mimi-button-gap-s: var(--mimi-size-gap);
   --mimi-button-px-s: var(--mimi-control-px-sm, var(--mimi-size-px));
   --mimi-input-h: var(--mimi-input-height-sm, var(--mimi-size-height));
-  --mimi-input-text: var(--mimi-control-text-sm, var(--mimi-size-text));
-  --mimi-field-text: var(--mimi-control-text-sm, var(--mimi-size-text));
+  --mimi-input-text: max(
+    var(--mimi-touch-text, 0rem),
+    var(--mimi-control-text-sm, var(--mimi-size-text))
+  );
+  --mimi-field-text: var(--mimi-input-text);
   --mimi-badge-text: 0.6875rem;
   --mimi-toggle-group-text: 0.78125rem;
   --mimi-avatar-s: var(--mimi-avatar-size-sm, 2rem);
@@ -842,7 +852,7 @@
   --mimi-sidebar-fold-w: calc(
     var(--mimi-list-row) + var(--mimi-sidebar-p) * 2 + var(--mimi-rim-width)
   );
-  --mimi-command-text: var(--mimi-control-text-sm, 0.875rem);
+  --mimi-command-text: max(var(--mimi-touch-text, 0rem), var(--mimi-control-text-sm, 0.875rem));
   --mimi-tree-row-h: var(--mimi-list-row, 28px);
   --mimi-tree-text: var(--mimi-row-text, 0.78125rem);
   --mimi-sortable-item-h: 44px;
@@ -893,8 +903,11 @@
   --mimi-button-gap-s: var(--mimi-size-gap);
   --mimi-button-px-s: var(--mimi-control-px-lg, var(--mimi-size-px));
   --mimi-input-h: var(--mimi-input-height-lg, var(--mimi-size-height));
-  --mimi-input-text: var(--mimi-control-text-lg, var(--mimi-size-text));
-  --mimi-field-text: var(--mimi-control-text-lg);
+  --mimi-input-text: max(
+    var(--mimi-touch-text, 0rem),
+    var(--mimi-control-text-lg, var(--mimi-size-text))
+  );
+  --mimi-field-text: max(var(--mimi-touch-text, 0rem), var(--mimi-control-text-lg, 0.875rem));
   --mimi-badge-text: initial;
   --mimi-toggle-group-text: initial;
   --mimi-avatar-s: var(--mimi-avatar-size-lg, 3.5rem);
@@ -945,7 +958,7 @@
   --mimi-sidebar-fold-w: calc(
     var(--mimi-list-row) + var(--mimi-sidebar-p) * 2 + var(--mimi-rim-width)
   );
-  --mimi-command-text: var(--mimi-control-text-lg, 1rem);
+  --mimi-command-text: max(var(--mimi-touch-text, 0rem), var(--mimi-control-text-lg, 1rem));
   --mimi-tree-row-h: var(--mimi-list-row, 36px);
   --mimi-tree-text: var(--mimi-row-text, 0.90625rem);
   --mimi-sortable-item-h: 68px;
@@ -1647,6 +1660,10 @@
     --mimi-control-height: 2.75rem;
     /* Para un tema con otro alto (Simple): `var(--mimi-control-height-touch, 2.5rem)`. */
     --mimi-control-height-touch: 2.75rem;
+    /* La letra de los campos donde se escribe, y la de los disparadores que van al lado: con menos
+       de 16 px, Safari acerca la página al tocarlos. Los 16 px son el límite del navegador, para
+       las páginas con un `rem` más chico; con la letra del usuario más grande, crece. */
+    --mimi-touch-text: max(1rem, 16px);
     /* Las filas de las listas del tema Mimi, también en `sm`. */
     --mimi-list-touch: 2.75rem;
   }

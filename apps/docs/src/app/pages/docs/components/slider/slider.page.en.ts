@@ -70,6 +70,10 @@ export const SLIDER_PAGE_EN: Translation<typeof SLIDER_PAGE> = {
       },
       { description: 'Two thumbs that do not cross ("Minimum" and "Maximum").' },
       { description: 'Limits. With `[formField]`, they come from the schema (`min` and `max`).' },
+      {
+        description:
+          'Both limits together; they win over `min` and `max`. For a `range` with `[formField]`, whose schema does not give them.',
+      },
       { description: 'Arrow-key step; Page Up and Page Down move ten steps.' },
       { description: 'Marks on the track, with their text below if they have one.' },
       { default: 'the number', description: 'Value text: `aria-valuetext` and the bubble.' },

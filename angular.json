@@ -146,6 +146,30 @@
         }
       }
     },
+    "ssr": {
+      "projectType": "application",
+      "root": "apps/ssr",
+      "sourceRoot": "apps/ssr/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/ssr",
+            "browser": "apps/ssr/src/main.ts",
+            "server": "apps/ssr/src/main.server.ts",
+            "outputMode": "server",
+            "ssr": { "entry": "apps/ssr/src/server.ts" },
+            "index": "apps/ssr/src/index.html",
+            "tsConfig": "apps/ssr/tsconfig.json",
+            "styles": ["apps/ssr/src/styles.css"],
+            "assets": [{ "glob": "**/*", "input": "apps/docs/public" }],
+            "optimization": false,
+            "extractLicenses": false
+          }
+        }
+      }
+    },
     "ui-core": {
       "projectType": "library",
       "root": "packages/ui-core",
