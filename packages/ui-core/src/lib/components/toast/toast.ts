@@ -278,7 +278,7 @@ class MimiToastIcon {
         @if (t.loading) {
           <span data-slot="icon" aria-hidden="true" [class]="iconClasses()">
             <svg
-              class="animate-[mimi-spin_0.8s_linear_infinite] text-muted-foreground"
+              class="animate-[mimi-spin_0.8s_linear_infinite] motion-reduce:animate-none text-muted-foreground"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

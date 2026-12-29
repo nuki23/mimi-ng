@@ -44,7 +44,7 @@ import {
     @if (loading()) {
       <svg
         data-slot="spinner"
-        class="absolute inset-0 m-auto animate-[mimi-spin_0.8s_linear_infinite]"
+        class="absolute inset-0 m-auto animate-[mimi-spin_0.8s_linear_infinite] motion-reduce:animate-none"
         xmlns="http://www.w3.org/2000/svg"
         width="16"
         height="16"

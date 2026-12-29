@@ -335,7 +335,9 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
             [style.padding-inline-start]="statusIndent(row.level)"
           >
             @if (row.kind === 'loading') {
-              <span class="h-[9px] w-[120px] animate-mimi-pulse rounded-[4px] bg-muted"></span>
+              <span
+                class="h-[9px] w-[120px] animate-mimi-pulse rounded-[4px] bg-muted motion-reduce:animate-none"
+              ></span>
               {{ text.loading }}
             } @else {
               {{ text.loadError }}

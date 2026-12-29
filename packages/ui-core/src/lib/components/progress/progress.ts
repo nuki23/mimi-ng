@@ -77,15 +77,15 @@ const BAR_FILL =
   'block h-full rounded-[var(--mimi-track-fill-radius,var(--mimi-radius-full,9999px))] shadow-[shadow:var(--mimi-track-edge,0_0_transparent)] [transition:width_calc(.35s*var(--mimi-motion-scale,1))_cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none';
 /**
  * Barra indeterminada: un tramo del 40 % que cruza (`mimi-indet`). Con movimiento reducido, la
- * barra entera late (la nota del diseño: «late en lugar de desplazarse»).
+ * barra entera se ve quieta y a media tinta: no es un avance del 100 %.
  */
 const BAR_INDETERMINATE =
-  'absolute inset-y-0 start-0 w-2/5 rounded-[var(--mimi-radius-full,9999px)] animate-[mimi-indet_1.4s_cubic-bezier(.4,0,.2,1)_infinite] rtl:-scale-x-100 motion-reduce:w-full motion-reduce:animate-mimi-pulse';
+  'absolute inset-y-0 start-0 w-2/5 rounded-[var(--mimi-radius-full,9999px)] animate-[mimi-indet_1.4s_cubic-bezier(.4,0,.2,1)_infinite] rtl:-scale-x-100 motion-reduce:w-full motion-reduce:animate-none motion-reduce:opacity-45';
 
-/** Arco del círculo: el trazo anima 0,4 s; indeterminado gira (con movimiento reducido, late). */
+/** Arco del círculo: el trazo anima 0,4 s; indeterminado gira (con movimiento reducido, no). */
 const ARC =
   'fill-none [stroke-linecap:round] [transition:stroke-dasharray_calc(.4s*var(--mimi-motion-scale,1))_cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none';
-const SPIN = 'animate-[mimi-spin_1s_linear_infinite] motion-reduce:animate-mimi-pulse';
+const SPIN = 'animate-[mimi-spin_1s_linear_infinite] motion-reduce:animate-none';
 
 /** Grosor del trazo, en unidades del `viewBox` de 36. */
 const STROKE: Record<MimiSize, string> = {

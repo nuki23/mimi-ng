@@ -604,7 +604,7 @@ const SKELETON_CLASSES =
       <div aria-hidden="true" data-slot="loading" class="flex flex-col gap-2 p-2">
         <span class="flex items-center gap-2 px-1 py-0.5 text-[0.8125rem] text-muted-foreground">
           <svg
-            class="size-3.5 shrink-0 animate-[mimi-spin_0.8s_linear_infinite]"
+            class="size-3.5 shrink-0 animate-[mimi-spin_0.8s_linear_infinite] motion-reduce:animate-none"
             fill="none"
             stroke="currentColor"
             stroke-width="2"

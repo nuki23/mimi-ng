@@ -50,7 +50,11 @@ export type MimiFileStatus = 'idle' | 'uploading' | 'done' | 'error';
 
 /**
  * `true` si el archivo cumple `accept` (como el del `<input type="file">`: extensiones,
- * `image/*` o tipos exactos). Sin tipo del navegador, se mira la extensión.
+ * `image/*` o tipos exactos). Las extensiones miran el nombre y los tipos, el que dice el
+ * navegador: si no dice ninguno, solo valen las extensiones.
+ *
+ * Es una ayuda para quien sube, no una protección: el nombre y el tipo los pone quien manda el
+ * archivo. Compruébalos otra vez en el servidor. `image/*` incluye SVG, que puede llevar código.
  */
 export function mimiFileMatchesAccept(file: File, accept: string): boolean {
   const rules = accept

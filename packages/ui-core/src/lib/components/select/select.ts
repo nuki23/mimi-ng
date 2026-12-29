@@ -374,7 +374,7 @@ const SEARCH_INPUT_CLASSES =
           <svg
             aria-hidden="true"
             data-slot="spinner"
-            class="size-4 shrink-0 animate-[mimi-spin_0.8s_linear_infinite] text-muted-foreground"
+            class="size-4 shrink-0 animate-[mimi-spin_0.8s_linear_infinite] motion-reduce:animate-none text-muted-foreground"
             fill="none"
             stroke="currentColor"
             stroke-width="2"

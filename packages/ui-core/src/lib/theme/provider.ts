@@ -1,4 +1,5 @@
 import {
+  CSP_NONCE,
   DOCUMENT,
   type EnvironmentProviders,
   InjectionToken,
@@ -152,21 +153,59 @@ const DATE_NAMES: Record<string, string> = {
 
 /** Caracteres que romperían el CSS o cerrarían la etiqueta <style>. */
 const UNSAFE_VALUE = /[;{}<]/;
+/** Lo que puede llevar el nombre de una variable. Una clave con `}` metería reglas enteras. */
+const SAFE_NAME = /^[-\w\u0080-\uffff]+$/;
+
+/**
+ * Lo que se cierra solo: cadenas, `url(…)` sin comillas, comentarios y caracteres escapados. Lo que
+ * quede suelto de esos tres (o un paréntesis sin pareja) se tragaría las variables siguientes.
+ */
+const CLOSED =
+  /"(?:[^"\\\n\r\f]|\\[^])*"|'(?:[^'\\\n\r\f]|\\[^])*'|(?<![-\w])url\(\s*(?!["'\s])(?:[^)\\]|\\[^])*\)|\/\*[^]*?\*\/|\\[^]/gi;
+
+function isSafeValue(value: string): boolean {
+  if (UNSAFE_VALUE.test(value)) return false;
+  let rest = value.replace(CLOSED, ' ');
+  if (/["'\\]|\/\*/.test(rest)) return false;
+  for (let before = ''; before !== rest;) {
+    before = rest;
+    rest = rest.replace(/\([^()[\]]*\)|\[[^()[\]]*\]/g, ' ');
+  }
+  return !/[()[\]]/.test(rest);
+}
+
+/** Lo que una transición puede seguir animando con movimiento reducido: no mueve ni escala nada. */
+const STILL_PROPERTY =
+  /^(color|background|background-color|border|border-color|box-shadow|opacity|outline|outline-color|fill|stroke)\s/;
+
+/** La transición del preset sin lo que mueve o escala. Se parte por las comas de fuera de `()`. */
+const stillTransition = (value: string): string =>
+  value
+    .split(/,(?![^(]*\))/)
+    .map((part) => part.trim())
+    .filter((part) => STILL_PROPERTY.test(part))
+    .join(', ') || 'none';
 
 /** Convierte el preset en CSS. Devuelve '' si no hay nada que aplicar. Función pura. */
 export function mimiThemeToCss(preset: MimiThemePreset): string {
   const declarations: Record<Scope, string[]> = { any: [], light: [], dark: [] };
+  /** La última `--mimi-transition` del preset: la que vale. */
+  let transition = '';
 
   const add = (scope: Scope, name: string, value: TokenValue): void => {
     if (value === undefined) return;
     const text = String(value).trim();
     if (text === '') return;
-    if (UNSAFE_VALUE.test(text)) {
-      if (isDevMode()) {
-        console.warn(`[Mimi] Theme: se ignora --mimi-${name}: el valor "${text}" no es seguro.`);
-      }
+    const problem = !SAFE_NAME.test(name)
+      ? 'el nombre no es válido'
+      : !isSafeValue(text)
+        ? `el valor "${text}" no es seguro`
+        : '';
+    if (problem) {
+      if (isDevMode()) console.warn(`[Mimi] Theme: se ignora --mimi-${name}: ${problem}.`);
       return;
     }
+    if (name === 'transition') transition = text;
     declarations[scope].push(`  --mimi-${name}: ${text};`);
   };
 
@@ -204,6 +243,7 @@ export function mimiThemeToCss(preset: MimiThemePreset): string {
 
   const components = preset.components ?? {};
   for (const component of Object.keys(components) as (keyof MimiComponentTokens)[]) {
+    if (!Object.hasOwn(COMPONENT_PREFIX, component)) continue;
     const tokens = components[component] as TokenGroup | undefined;
     for (const [key, value] of Object.entries(tokens ?? {})) {
       const name =
@@ -225,6 +265,7 @@ export function mimiThemeToCss(preset: MimiThemePreset): string {
   const has = (name: string) => declarations.any.some((d) => d.startsWith(`  --mimi-${name}:`));
   const reduced = [
     ...(hasMotion ? ['press-scale: 1', 'press-scale-sm: 1', 'lift: 0'] : []),
+    ...(transition ? [`transition: ${stillTransition(transition)}`] : []),
     ...(has('button-press-scale') ? ['button-press-scale: 1'] : []),
     ...(has('highlight-motion') ? ['highlight-motion: 0s'] : []),
     ...(has('motion-scale') ? ['motion-scale: 0'] : []),
@@ -241,10 +282,12 @@ export function mimiThemeToCss(preset: MimiThemePreset): string {
  * Aplica el preset en un <style id="mimi-theme"> al final del <head>, después del CSS global,
  * para ganarle a theme-base.css. Reutiliza el <style> si ya existe y lo vuelve a mover al
  * final. Un preset vacío lo elimina. Nunca usa estilos en línea: le ganarían a .dark.
+ * `nonce`: el de tu política de contenido (CSP), si la tienes; `provideMimiTheme` ya lo pasa.
  */
 export function applyMimiTheme(
   document: Document,
   preset: MimiThemePreset | null | undefined,
+  nonce?: string | null,
 ): void {
   const css = mimiThemeToCss(preset ?? {});
   let style = document.getElementById(MIMI_THEME_STYLE_ID);
@@ -258,6 +301,8 @@ export function applyMimiTheme(
     style = document.createElement('style');
     style.id = MIMI_THEME_STYLE_ID;
   }
+  // Antes del contenido: el navegador lo comprueba al insertarlo.
+  if (nonce) style.setAttribute('nonce', nonce);
   style.textContent = css;
   document.head.appendChild(style);
 }
@@ -266,6 +311,8 @@ export function applyMimiTheme(
 export function provideMimiTheme(preset: MimiThemePreset): EnvironmentProviders {
   return makeEnvironmentProviders([
     { provide: MIMI_THEME, useValue: preset },
-    provideAppInitializer(() => applyMimiTheme(inject(DOCUMENT), inject(MIMI_THEME))),
+    provideAppInitializer(() =>
+      applyMimiTheme(inject(DOCUMENT), inject(MIMI_THEME), inject(CSP_NONCE, { optional: true })),
+    ),
   ]);
 }
