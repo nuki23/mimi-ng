@@ -1,4 +1,11 @@
-import { type Signal, type WritableSignal, computed, isSignal, signal } from '@angular/core';
+import {
+  type Signal,
+  type WritableSignal,
+  computed,
+  isSignal,
+  linkedSignal,
+  signal,
+} from '@angular/core';
 
 /*
  * Estado «headless» de una tabla (decidido por el usuario el 09/11/2026):
@@ -119,13 +126,19 @@ export interface MimiTableState<T> {
 
 const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
+/** Uno para todas las comparaciones: `localeCompare` con opciones crea otro en cada una. */
+const COLLATOR = /* @__PURE__ */ new Intl.Collator(undefined, {
+  numeric: true,
+  sensitivity: 'base',
+});
+
 /** Compara dos valores: números como números, texto sin tildes ni mayúsculas, vacíos al final. */
 export function mimiCompareValues(a: unknown, b: unknown): number {
   if (a == null || a === '') return b == null || b === '' ? 0 : 1;
   if (b == null || b === '') return -1;
   if (typeof a === 'number' && typeof b === 'number') return a - b;
   if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
-  return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' });
+  return COLLATOR.compare(String(a), String(b));
 }
 
 /** `row.id` o, sin él, la propia fila: nunca `undefined`, que repetiría la clave de todas. */
@@ -210,6 +223,9 @@ export function mimiTableState<T>(
   const pageSize = signal(options.pageSize ?? Infinity);
   const selection = signal<readonly unknown[]>(initial.selection ?? []);
   const expanded = signal<readonly unknown[]>(initial.expanded ?? []);
+  /** Los mismos, para preguntar por cada fila sin recorrerlos. */
+  const selectedIds = computed(() => new Set(selection()));
+  const expandedIds = computed(() => new Set(expanded()));
 
   /**
    * Las columnas de cada pasada: las declaradas; sin ninguna, se busca en los valores propios de
@@ -243,22 +259,15 @@ export function mimiTableState<T>(
   });
   const currentPage = computed(() => Math.min(Math.max(1, page()), pageCount()));
 
-  /** Una fila por id, para que `rows()` devuelva los mismos objetos mientras no cambien. */
-  const cache = new Map<unknown, MimiTableRow<T> & { _data: T; _index: number }>();
-  const makeRow = (row: T, index: number): MimiTableRow<T> => {
-    const id = rowId(row);
-    const cached = cache.get(id);
-    if (cached && cached._data === row && cached._index === index) return cached;
-    const made = {
+  const makeRow = (id: unknown, row: T, index: number): MimiTableRow<T> => {
+    return {
       id,
       data: row,
       index,
-      _data: row,
-      _index: index,
-      selected: computed(() => selection().includes(id)),
-      expanded: computed(() => expanded().includes(id)),
+      selected: computed(() => selectedIds().has(id)),
+      expanded: computed(() => expandedIds().has(id)),
       toggle(open?: boolean) {
-        const isOpen = expanded().includes(id);
+        const isOpen = expandedIds().has(id);
         const next = open ?? !isOpen;
         if (next === isOpen) return;
         if (!next) expanded.update((ids) => ids.filter((x) => x !== id));
@@ -266,30 +275,40 @@ export function mimiTableState<T>(
         else expanded.update((ids) => [...ids, id]);
       },
       toggleSelected(selected?: boolean) {
-        const isSelected = selection().includes(id);
+        const isSelected = selectedIds().has(id);
         const next = selected ?? !isSelected;
         if (next === isSelected) return;
         selection.update((ids) => (next ? [...ids, id] : ids.filter((x) => x !== id)));
       },
     };
-    cache.set(id, made);
-    return made;
   };
 
-  const rows = computed(() => {
-    const all = allRows();
-    const size = pageSize();
-    const paged = server() || !Number.isFinite(size);
-    const start = paged ? 0 : (currentPage() - 1) * size;
-    const slice = paged ? all : all.slice(start, start + size);
-    return slice.map((row, i) => makeRow(row, start + i));
-  });
+  /**
+   * Las filas de la página. Una que no cambió es el mismo objeto que antes; las que ya no están no
+   * se guardan.
+   */
+  const rows = linkedSignal<{ start: number; slice: readonly T[] }, readonly MimiTableRow<T>[]>({
+    source: () => {
+      const all = allRows();
+      const size = pageSize();
+      const paged = server() || !Number.isFinite(size);
+      const start = paged ? 0 : (currentPage() - 1) * size;
+      return { start, slice: paged ? all : all.slice(start, start + size) };
+    },
+    computation: ({ start, slice }, previous) => {
+      const before = new Map(previous?.value.map((row) => [row.id, row]));
+      return slice.map((row, i) => {
+        const id = rowId(row);
+        const same = before.get(id);
+        return same?.data === row && same.index === start + i ? same : makeRow(id, row, start + i);
+      });
+    },
+  }).asReadonly();
 
   const pageSelection = computed<'all' | 'some' | 'none'>(() => {
-    const ids = rows().map((r) => r.id);
-    const chosen = selection();
-    const n = ids.filter((id) => chosen.includes(id)).length;
-    return n === 0 ? 'none' : n === ids.length ? 'all' : 'some';
+    const chosen = selectedIds();
+    const n = rows().filter((row) => chosen.has(row.id)).length;
+    return n === 0 ? 'none' : n === rows().length ? 'all' : 'some';
   });
 
   const handles = new Map<string, MimiTableSortHandle>();
@@ -331,10 +350,12 @@ export function mimiTableState<T>(
     },
     togglePage(selected: boolean) {
       const ids = rows().map((r) => r.id);
+      const page = new Set(ids);
+      const before = selectedIds();
       selection.update((chosen) =>
         selected
-          ? [...chosen, ...ids.filter((id) => !chosen.includes(id))]
-          : chosen.filter((id) => !ids.includes(id)),
+          ? [...chosen, ...ids.filter((id) => !before.has(id))]
+          : chosen.filter((id) => !page.has(id)),
       );
     },
     toggleFilter(column: string, value: unknown) {

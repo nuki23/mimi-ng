@@ -697,8 +697,7 @@ export class MimiTree<T = unknown>
       });
     walk(this.nodes());
     // Ids que ya no están en el árbol (de otra carga) se conservan al final.
-    for (const id of ids) if (!order.includes(id)) order.push(id);
-    this.value.set(order);
+    this.value.set([...new Set([...order, ...ids])]);
   }
 
   private isChecked(node: MimiTreeNode<T>, ids: Set<string>): boolean {

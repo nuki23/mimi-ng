@@ -67,6 +67,7 @@ import {
   mimiFilterSections,
   mimiListSections,
   mimiNormalizeText,
+  mimiRowFinder,
 } from '@/components/ui/option-list/option-list';
 import {
   MIMI_OVERLAY_CONFIG,
@@ -815,10 +816,13 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
     return value != null && this.compare()(option.value as T, value);
   }
 
+  private readonly find = computed(() =>
+    mimiRowFinder(this.rows() as MimiListRow<T>[], this.compare()),
+  );
+
   /** Rodeo: aria compara por identidad, así que cada opción lleva una clave interna. */
   protected readonly selectedKey = computed(() => {
-    const value = this.value();
-    return this.rows().find((row) => this.matches(row.option, value))?.key ?? null;
+    return this.find()(this.value())?.key ?? null;
   });
   /** Lo que pinta la lista (el check y `aria-selected`): la clave elegida, si la hay. */
   protected readonly selectedKeys = computed(() => {
@@ -831,12 +835,12 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
    * última para seguir mostrando su texto.
    */
   protected readonly selectedOption = linkedSignal<
-    { value: T | null; rows: MimiListRow[] },
+    { value: T | null; find: (value: T | null) => MimiListRow<T> | undefined },
     MimiOption | null
   >({
-    source: () => ({ value: this.value(), rows: this.rows() }),
-    computation: ({ value, rows }, previous) => {
-      const found = rows.find((row) => this.matches(row.option, value))?.option;
+    source: () => ({ value: this.value(), find: this.find() }),
+    computation: ({ value, find }, previous) => {
+      const found = find(value)?.option;
       if (found) return found;
       const last = previous?.value;
       return last && this.matches(last, value) ? last : null;

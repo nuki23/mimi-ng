@@ -41,6 +41,10 @@ Lo que dejan (resultados, capturas y trazas de un fallo, el informe y la auditor
 
 Aparte de Playwright Test: compila `apps/ssr` y corre `apps/ssr/check.mjs` con Chromium (0.13.0; la spec 10 dice qué comprueba). `node apps/ssr/check.mjs c/tabs` mira solo las páginas que contienen ese texto. En la CI es un paso de «Playwright (firefox)»: es el trabajo más corto, y la imagen trae Chromium en todos.
 
+## Listas y tablas largas (`pnpm bench`)
+
+También aparte: compila `apps/bench` y corre `apps/bench/measure.mjs` con Chromium (0.13.0; spec 6.10). Mide cuánto tardan Select, Combobox, Command, Data Table, `mimiTableState` y Tree con 1.000 y 10.000 filas, falla si algo pasa de su tope y comprueba el desplazamiento de una lista de 10.000 (`scroll.mjs`). `node apps/bench/measure.mjs select 3000` mide solo un caso y un tamaño.
+
 ## Reglas
 
 - Sin tiempos fijos: se espera una condición (`expect(...).toBeVisible()`, `expect.poll`). Sin reintentos, tampoco en la CI: una prueba inestable tiene que verse.

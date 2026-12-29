@@ -33,6 +33,7 @@ export const TREE_PAGE_EN: Translation<typeof TREE_PAGE> = {
         '`hasChildren`: it has children that are requested the first time it opens, with `loadChildren`.',
         '`loadChildren` receives the node and returns a promise with its children, for example `firstValueFrom(this.http.get(…))`.',
         'While they arrive, the node shows "Loading…"; if loading fails, it shows the error and retries when opened again.',
+        'It works well up to about 1,000 open rows at once. With more, request the branches with `loadChildren` and do not open them all.',
       ],
     },
   },

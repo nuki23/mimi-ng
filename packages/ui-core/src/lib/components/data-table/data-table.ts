@@ -308,6 +308,14 @@ const CELL_CLASSES = cn(
   'h-[calc(var(--mimi-table-row-h,var(--mimi-table-row-height,42px))+var(--mimi-table-density-shift,0px))]',
 );
 
+/**
+ * Con más filas que estas en la página, las filas y sus casillas cambian sin transición: «Elegir
+ * todas» animaba miles de elementos a la vez y la página se paraba varios segundos (F 9.12).
+ */
+const MANY_ROWS = 100;
+const STILL_CLASSES =
+  '[&_tr]:transition-none! [&_td]:transition-none! [&_[role=checkbox]]:transition-none! [&_[role=checkbox]_*]:transition-none! [&_[role=checkbox]_*]:animate-none!';
+
 const HEAD_CLASSES = cn(
   MIMI_TABLE_HEAD,
   'h-[calc(var(--mimi-table-head-h,var(--mimi-table-head-height,38px))+var(--mimi-table-density-shift,0px)/2)]',
@@ -796,7 +804,7 @@ interface ColumnView<T> {
             }
           </tr>
         </thead>
-        <tbody [class]="stacked() ? stack.body : ''" [attr.role]="stacked() ? 'rowgroup' : null">
+        <tbody [class]="bodyClasses()" [attr.role]="stacked() ? 'rowgroup' : null">
           @if (loading()) {
             @for (n of skeletonRows(); track n) {
               <tr aria-hidden="true" data-slot="skeleton" [attr.role]="stacked() ? 'row' : null">
@@ -1200,6 +1208,12 @@ export class MimiDataTable<T = any> {
       this.stacked() && cn(MIMI_TABLE_STACK.table, 'max-sm:min-w-0 max-sm:p-3'),
     ),
   );
+  protected readonly bodyClasses = computed(() =>
+    cn(
+      this.stacked() && MIMI_TABLE_STACK.body,
+      this.pageRows().length > MANY_ROWS && STILL_CLASSES,
+    ),
+  );
   /**
    * En «stack», la fila envuelve: la casilla y la flecha de detalle comparten la primera línea de
    * la tarjeta (`basis-auto`) y cada dato ocupa una línea entera (`basis-full`).
@@ -1347,10 +1361,13 @@ export class MimiDataTable<T = any> {
   });
 
   protected readonly pageIds = computed(() => this.pageRows().map((row) => this.rowId()(row)));
+  /** Los elegidos y los abiertos, para preguntar por cada fila sin recorrerlos. */
+  private readonly selectedIds = computed(() => new Set(this.selection()));
+  private readonly expandedIds = computed(() => new Set(this.expanded()));
   protected readonly pageState = computed<'all' | 'some' | 'none'>(() => {
     const ids = this.pageIds();
-    const selected = this.selection();
-    const n = ids.filter((id) => selected.includes(id)).length;
+    const selected = this.selectedIds();
+    const n = ids.filter((id) => selected.has(id)).length;
     return n === 0 ? 'none' : n === ids.length ? 'all' : 'some';
   });
 
@@ -1459,12 +1476,13 @@ export class MimiDataTable<T = any> {
 
   /** Un número por id de fila: el id del detalle sigue a la fila, no a su lugar en la página. */
   private readonly detailKeys = new Map<unknown, number>();
+  private nextDetail = 0;
 
   protected detailId(row: T): string {
     const id = this.rowId()(row);
     let key = this.detailKeys.get(id);
     if (key === undefined) {
-      key = this.detailKeys.size;
+      key = this.nextDetail++;
       this.detailKeys.set(id, key);
     }
     return `${this.baseId}-detail-${key}`;
@@ -1486,11 +1504,11 @@ export class MimiDataTable<T = any> {
   }
 
   protected isSelected(row: T): boolean {
-    return this.selection().includes(this.rowId()(row));
+    return this.selectedIds().has(this.rowId()(row));
   }
 
   protected isExpanded(row: T): boolean {
-    return this.expanded().includes(this.rowId()(row));
+    return this.expandedIds().has(this.rowId()(row));
   }
 
   protected isFiltered(column: string, value: unknown): boolean {
@@ -1503,11 +1521,12 @@ export class MimiDataTable<T = any> {
   }
 
   protected togglePage(checked: boolean): void {
-    const page = this.pageIds();
+    const page = new Set(this.pageIds());
+    const selected = this.selectedIds();
     this.selection.update((ids) =>
       checked
-        ? [...ids, ...page.filter((id) => !ids.includes(id))]
-        : ids.filter((id) => !page.includes(id)),
+        ? [...ids, ...[...page].filter((id) => !selected.has(id))]
+        : ids.filter((id) => !page.has(id)),
     );
   }
 
@@ -1524,6 +1543,13 @@ export class MimiDataTable<T = any> {
 
   /** Una función por id de fila, la misma en cada pintada (la usan las plantillas: `toggle()`). */
   private readonly toggles = new Map<unknown, () => void>();
+  /** De las filas que ya no están en la página no se guarda nada (F 4.9). */
+  private readonly forgetRows = effect(() => {
+    const page = new Set(this.pageIds());
+    for (const kept of [this.detailKeys, this.toggles]) {
+      for (const id of kept.keys()) if (!page.has(id)) kept.delete(id);
+    }
+  });
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
 

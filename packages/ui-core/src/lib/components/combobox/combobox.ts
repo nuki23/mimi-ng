@@ -48,6 +48,7 @@ import {
   mimiFilterSections,
   mimiListSections,
   mimiNormalizeText,
+  mimiRowFinder,
 } from '@/components/ui/option-list/option-list';
 import { cn } from '@/components/ui/utils/cn';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
@@ -730,11 +731,13 @@ export class MimiCombobox<T = unknown>
     return value == null || Array.isArray(value) ? [] : [value];
   });
 
+  private readonly find = computed(() => mimiRowFinder(this.rows(), this.compare()));
+
   /** Rodeo: aria compara por identidad, así que cada opción lleva una clave interna. */
   protected readonly selectedKeys = computed(() => {
-    const rows = this.rows();
+    const find = this.find();
     return this.values().flatMap((value) => {
-      const key = rows.find((row) => this.matches(row.option, value))?.key;
+      const key = find(value)?.key;
       return key === undefined ? [] : [key];
     });
   });
@@ -744,15 +747,14 @@ export class MimiCombobox<T = unknown>
    * el servidor), se conserva la última conocida para seguir mostrando su texto.
    */
   protected readonly chips = linkedSignal<
-    { values: T[]; rows: MimiListRow<T>[] },
+    { values: T[]; find: (value: T) => MimiListRow<T> | undefined },
     MimiListOption<T>[]
   >({
-    source: () => ({ values: this.values(), rows: this.rows() }),
-    computation: ({ values, rows }, previous) =>
+    source: () => ({ values: this.values(), find: this.find() }),
+    computation: ({ values, find }, previous) =>
       values.flatMap((value) => {
         const found =
-          rows.find((row) => this.matches(row.option, value))?.option ??
-          previous?.value.find((option) => this.matches(option, value));
+          find(value)?.option ?? previous?.value.find((option) => this.matches(option, value));
         return found ? [found] : [];
       }),
   });

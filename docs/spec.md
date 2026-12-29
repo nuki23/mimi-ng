@@ -78,6 +78,7 @@ mimi-ng/
 │   ├── .postcssrc.json        # @tailwindcss/postcss
 │   └── tsconfig.json, tsconfig.app.json, tsconfig.spec.json
 ├── apps/ssr/                  # App con servidor que solo sirve para probar (0.13.0; `pnpm ssr`)
+├── apps/bench/                # App solo para medir listas y tablas largas (0.13.0; `pnpm bench`)
 ├── packages/
 │   ├── ui-core/               # Proyecto "ui-core" (library): solo target test
 │   │   ├── tsconfig.json, tsconfig.spec.json
@@ -1649,6 +1650,16 @@ Valen para todos los componentes; las pruebas están en `components/accessibilit
 - **`aria-invalid` solo donde ARIA lo admite:** `group` no lo admite, así que el Toggle Group múltiple no lo lleva; su error lo dice el mensaje, que lo describe.
 - **Atajos:** `mimiTooltipShortcut` va también en `aria-keyshortcuts`, salvo que el usuario ponga el suyo. El Tooltip nunca borra los `aria-describedby` de otros.
 - **Toast** con acción: el anuncio dice qué acción hay y con qué tecla se llega.
+
+### 6.10 Listas y tablas largas (0.13.0, tanda 2)
+
+- **Select, Combobox y Command se pintan por partes con más de 150 opciones.** El coste de `@angular/aria` crece con el cuadrado de las opciones pintadas (cada una vuelve a ordenar todas las demás): 1.000 tardaban varios segundos en abrir y 3.000 paraban la página. `MimiOptionList` pinta de 30 en 30 las que se ven, una parte más a cada lado y la de la opción activa; el resto es un hueco del mismo alto. Hasta 150, la lista se pinta entera, como siempre. No hay entradas nuevas.
+  - **Todo cuenta las opciones enteras:** la búsqueda, las flechas (dan la vuelta y saltan las deshabilitadas), Inicio, Fin, Re Pág, Av Pág, las letras y lo elegido. Como aria solo conoce lo pintado, en este modo la activa la lleva la lista (`current`) y aria la sigue cuando su opción está en el DOM. El lector oye el total y el lugar de cada una con `aria-setsize` y `aria-posinset`.
+  - **La lista necesita un alto máximo** (lo lleva por defecto). Si una clase del usuario se lo quita, se ven todas las opciones y se pintan todas.
+  - Las filas pueden tener altos distintos (una plantilla propia): el hueco usa el alto de cada parte ya vista y, para las demás, la media de la primera.
+- **Tablas:** el orden de texto usa un solo `Intl.Collator` y la selección, conjuntos. Las filas que salen de la página no se guardan. Con más de 100 filas en la página, Data Table cambia de estado sin transiciones: «Elegir todas» animaba miles de elementos a la vez. Data Table no pinta por partes: con miles de filas, páginas (por defecto) o modo servidor.
+- **Tree** no pinta por partes: va bien hasta unas 1.000 filas abiertas a la vez. Con más, `loadChildren` y no abrirlo todo (dicho en su página).
+- **Se mide con `pnpm bench`** (`apps/bench`, app solo para probar): abre cada uno con 1.000 y 10.000 filas en Chromium, con topes holgados, y comprueba que al desplazar una lista de 10.000 nunca se ve un hueco.
 
 ## 7. Personalización (cuatro niveles)
 

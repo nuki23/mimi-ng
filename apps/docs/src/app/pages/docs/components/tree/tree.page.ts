@@ -72,6 +72,7 @@ export const TREE_PAGE: DocPage = {
         '`hasChildren`: tiene hijos que se piden la primera vez que se abre, con `loadChildren`.',
         '`loadChildren` recibe el nodo y devuelve una promesa con sus hijos, por ejemplo `firstValueFrom(this.http.get(…))`.',
         'Mientras llegan, el nodo muestra «Cargando…»; si la carga falla, muestra el error y se reintenta al volver a abrirlo.',
+        'Va bien hasta unas 1.000 filas abiertas a la vez. Con más, pide las ramas con `loadChildren` y no lo abras todo.',
       ],
     },
   },

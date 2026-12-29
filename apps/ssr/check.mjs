@@ -51,7 +51,8 @@ const BROWSER_ONLY = [
   {
     why: 'El medidor lee lo escrito en el campo.',
     route: /^\/c\/password$/,
-    item: /^«(Weak|Medium|Strong)»$/,
+    // «Met:», la marca de un requisito cumplido para el lector (0.13.0).
+    item: /^«(Weak|Medium|Strong|Met:)»$/,
   },
   {
     why: 'La cuenta atrás empieza en el navegador.',

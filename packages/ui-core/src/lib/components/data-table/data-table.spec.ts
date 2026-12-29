@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import {
+  MimiDataTable,
   MimiDataTableImports,
   type MimiTableColumn,
   type MimiTableFilters,
@@ -611,7 +613,7 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
   template: `
     <mimi-data-table
       aria-label="Clientes"
-      [data]="data"
+      [data]="data()"
       [columns]="columns"
       [toolbar]="false"
       [expandMode]="mode()"
@@ -641,7 +643,7 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
   `,
 })
 class ExpandHost {
-  readonly data = CLIENTS;
+  readonly data = signal(CLIENTS);
   readonly columns = COLUMNS;
   readonly mode = signal<'single' | 'multiple'>('multiple');
   readonly expanded = signal<unknown[]>([]);
@@ -686,6 +688,24 @@ describe('MimiDataTable: expandir fácil (R.20)', { timeout: 20_000 }, () => {
     await fixture.whenStable();
     expect(root.querySelector('[data-slot="detail"]')).toBeNull();
     expect(document.activeElement).toBe(root.querySelector('[data-slot="expand"]'));
+  });
+
+  it('con datos que se renuevan no guarda nada de las filas que ya no están (F 4.9, N 23)', async () => {
+    const { host, root, own, click, fixture } = await setup();
+    const table = fixture.debugElement.query(By.directive(MimiDataTable))
+      .componentInstance as MimiDataTable<Client>;
+    for (let i = 1; i <= 20; i++) {
+      host.data.set(CLIENTS.map((client) => ({ ...client, id: client.id + i * 10 })));
+      await fixture.whenStable();
+    }
+    expect(table['detailKeys'].size).toBeLessThanOrEqual(CLIENTS.length);
+    expect(table['toggles'].size).toBeLessThanOrEqual(CLIENTS.length);
+    // Los ids de los detalles abiertos siguen siendo distintos entre sí.
+    await click(own()[0]);
+    await click(own()[1]);
+    const ids = own().flatMap((button) => button.getAttribute('aria-controls') ?? []);
+    expect(new Set(ids).size).toBe(2);
+    for (const id of ids) expect(root.querySelector(`[id="${id}"]`)).not.toBeNull();
   });
 
   it('expandMode="single": abrir una cierra la otra; multiple (por defecto) las deja', async () => {

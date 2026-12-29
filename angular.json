@@ -170,6 +170,25 @@
         }
       }
     },
+    "bench": {
+      "projectType": "application",
+      "root": "apps/bench",
+      "sourceRoot": "apps/bench/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/bench",
+            "browser": "apps/bench/src/main.ts",
+            "index": "apps/bench/src/index.html",
+            "tsConfig": "apps/bench/tsconfig.json",
+            "styles": ["apps/bench/src/styles.css"],
+            "extractLicenses": false
+          }
+        }
+      }
+    },
     "ui-core": {
       "projectType": "library",
       "root": "packages/ui-core",
