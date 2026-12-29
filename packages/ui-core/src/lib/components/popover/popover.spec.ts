@@ -94,6 +94,48 @@ describe('MimiPopover', { timeout: 20_000 }, () => {
     expect(panel()).toBeNull();
   });
 
+  it('si el foco sale del panel (Tab), se cierra y el foco se queda donde llegó', async () => {
+    const { fixture, root, panel, open, host } = await setup();
+    await open();
+    panel()!.querySelector<HTMLElement>('[data-test=close]')!.focus();
+    const after = root.querySelector<HTMLElement>('[data-test=after]')!;
+    after.focus();
+    await settle(fixture);
+    expect(host.open()).toBe(false);
+    expect(panel()).toBeNull();
+    expect(document.activeElement).toBe(after);
+  });
+
+  it('entre el panel y el trigger no se cierra; al salir del trigger, sí', async () => {
+    const { fixture, root, trigger, panel, open, host } = await setup();
+    await open();
+    panel()!.querySelector<HTMLElement>('[data-test=email]')!.focus();
+    trigger.focus();
+    await settle(fixture);
+    expect(host.open()).toBe(true);
+    root.querySelector<HTMLElement>('[data-test=before]')!.focus();
+    await settle(fixture);
+    expect(host.open()).toBe(false);
+  });
+
+  it('si el foco pasa a otro panel abierto encima, o se pierde, no se cierra', async () => {
+    const { fixture, panel, open, host } = await setup();
+    await open();
+    const email = panel()!.querySelector<HTMLElement>('[data-test=email]')!;
+    const pane = document.body.appendChild(document.createElement('div'));
+    pane.className = 'cdk-overlay-pane';
+    const inner = pane.appendChild(document.createElement('button'));
+    email.focus();
+    inner.focus();
+    await settle(fixture);
+    expect(host.open()).toBe(true);
+    email.focus();
+    email.blur();
+    await settle(fixture);
+    expect(host.open()).toBe(true);
+    pane.remove();
+  });
+
   it('nombre accesible: mimiPopoverTitle (aria-labelledby) y mimiPopoverDescription', async () => {
     const { panel, open } = await setup();
     await open();

@@ -2,7 +2,6 @@ import { LiveAnnouncer } from '@angular/cdk/a11y';
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   Directive,
   ElementRef,
   LOCALE_ID,
@@ -716,15 +715,18 @@ export class MimiFileItem {
   );
 
   /** URL de la miniatura de una imagen (`URL.createObjectURL`), liberada al cambiar o destruir. */
-  private objectUrl: string | null = null;
-  protected readonly thumbnail = computed(() => {
-    if (this.thumbnailUrl()) return this.thumbnailUrl();
+  private readonly objectUrl = signal<string | null>(null);
+  private readonly syncObjectUrl = effect((onCleanup) => {
     const file = this.file();
-    untracked(() => this.revoke());
-    if (!file || !file.type.startsWith('image/')) return null;
-    this.objectUrl = URL.createObjectURL(file);
-    return this.objectUrl;
+    if (this.thumbnailUrl() || !file?.type.startsWith('image/')) return;
+    const url = URL.createObjectURL(file);
+    this.objectUrl.set(url);
+    onCleanup(() => {
+      this.objectUrl.set(null);
+      URL.revokeObjectURL(url);
+    });
   });
+  protected readonly thumbnail = computed(() => this.thumbnailUrl() || this.objectUrl());
 
   /** Anuncia «subido» y «con error» cuando el estado cambia (no el estado inicial). */
   private previous: MimiFileStatus | null = null;
@@ -739,15 +741,6 @@ export class MimiFileItem {
       void this.announcer.announce(this.texts.failed(name, untracked(this.error)), 'polite');
     }
   });
-
-  constructor() {
-    inject(DestroyRef).onDestroy(() => this.revoke());
-  }
-
-  private revoke(): void {
-    if (this.objectUrl) URL.revokeObjectURL(this.objectUrl);
-    this.objectUrl = null;
-  }
 
   /**
    * Quitar: si el foco está en este botón, pasa al botón de quitar del siguiente, del anterior o

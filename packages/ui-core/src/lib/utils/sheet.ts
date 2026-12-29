@@ -115,9 +115,14 @@ const BACKDROP_CLASSES = [
 /** El fondo mientras la hoja sale: transparente y sin recibir toques. */
 const BACKDROP_CLOSING = ['opacity-0!', 'pointer-events-none'];
 
-/** Hojas abiertas que bloquean el scroll de la página (una dentro de otra cuenta una vez). */
-let scrollLocks = 0;
-let savedScroll: { overflow: string; paddingRight: string; gap: string } | null = null;
+/**
+ * Por documento, las hojas abiertas que bloquean el scroll de la página (una dentro de otra cuenta
+ * una vez) y los estilos que tenía.
+ */
+const scrollLocks = new WeakMap<
+  Document,
+  { count: number; overflow: string; paddingRight: string; gap: string }
+>();
 
 /**
  * Bloquea el scroll de la página mientras la hoja está abierta (23/11/2026, error del usuario). La
@@ -139,16 +144,21 @@ export class MimiSheetScrollLock implements ScrollStrategy {
   enable(): void {
     if (this.active) return;
     this.active = true;
-    if (scrollLocks++ > 0) return;
+    const lock = scrollLocks.get(this.document);
+    if (lock) {
+      lock.count++;
+      return;
+    }
     const html = this.document.documentElement;
     const view = this.document.defaultView;
     // Sin maquetación (jsdom: clientWidth 0) no hay barra que medir.
     const gap = view && html.clientWidth > 0 ? Math.max(0, view.innerWidth - html.clientWidth) : 0;
-    savedScroll = {
+    scrollLocks.set(this.document, {
+      count: 1,
       overflow: html.style.overflow,
       paddingRight: html.style.paddingRight,
       gap: html.style.getPropertyValue('--mimi-scrollbar-gap'),
-    };
+    });
     if (gap > 0) {
       const current = view ? parseFloat(view.getComputedStyle(html).paddingRight) || 0 : 0;
       html.style.paddingRight = `${current + gap}px`;
@@ -160,13 +170,14 @@ export class MimiSheetScrollLock implements ScrollStrategy {
   disable(): void {
     if (!this.active) return;
     this.active = false;
-    if (scrollLocks === 0 || --scrollLocks > 0 || !savedScroll) return;
+    const lock = scrollLocks.get(this.document);
+    if (!lock || --lock.count > 0) return;
+    scrollLocks.delete(this.document);
     const html = this.document.documentElement;
-    html.style.overflow = savedScroll.overflow;
-    html.style.paddingRight = savedScroll.paddingRight;
-    if (savedScroll.gap) html.style.setProperty('--mimi-scrollbar-gap', savedScroll.gap);
+    html.style.overflow = lock.overflow;
+    html.style.paddingRight = lock.paddingRight;
+    if (lock.gap) html.style.setProperty('--mimi-scrollbar-gap', lock.gap);
     else html.style.removeProperty('--mimi-scrollbar-gap');
-    savedScroll = null;
   }
 
   detach(): void {
@@ -305,8 +316,10 @@ export class MimiSheetOverlay implements MimiSheetLevels {
   constructor() {
     inject(DestroyRef).onDestroy(() => {
       this.closing++;
-      this.ref?.close();
+      // Primero se olvida: al cerrarse no emite por salidas ya destruidas (NG0953).
+      const ref = this.ref;
       this.ref = null;
+      ref?.close();
     });
   }
 

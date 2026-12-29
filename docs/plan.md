@@ -80,6 +80,7 @@ Los comandos del punto 9 (y los 4 escenarios del punto 5) están en `docs/proces
 
 Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
+- 0.13.0-T2 · `auto/0.13.0-t2-2026-12-29` · modo autónomo · 29/12/2026
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
   (La 0.9.7 se publicó el 18/12/2026; registro en `docs/plan/version-1.0.md`.)
   (La 0.9.5 se publicó el 15/12/2026; registro en `docs/plan/version-1.0.md`.)
@@ -227,8 +228,8 @@ Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están 
 
 Detalle: [docs/plan/0.13.0.md](plan/0.13.0.md), con los hallazgos de cada tanda y las diez protecciones. Decidido por el usuario el 28/12/2026: ocho tandas, cada una con su rama y su PR, y **nada se publica hasta terminar la octava**. Sin rupturas; el mínimo de Angular sube a 22.3.
 
-- [x] 0.13.0-T1 Lo urgente, formularios y SSR (hecha el 28/12/2026 en `auto/0.13.0-t1-2026-12-28`, pendiente de comprobación manual en un iPhone real; [informe](auto/0.13.0-t1-2026-12-28.md)) · v0.13.0 · L · depende: — · [docs/plan/0.13.0.md](plan/0.13.0.md)
-- [ ] 0.13.0-T2 Ventanas, accesibilidad, temas y rapidez · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [x] 0.13.0-T1 Lo urgente, formularios y SSR (hecha el 28/12/2026 y en `main` desde el 29/12/2026, PR #56; pendiente de comprobación manual en un iPhone real; [informe](auto/0.13.0-t1-2026-12-28.md)) · v0.13.0 · L · depende: — · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [~] 0.13.0-T2 Ventanas, accesibilidad, temas y rapidez, con la lista de Select que se corta por abajo ([informe](auto/0.13.0-t2-2026-12-29.md)) · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
 - [ ] 0.13.0-T3 La CLI y la documentación · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
 - [ ] 0.13.0-T4 Construcción · v0.13.0 · L · depende: 0.13.0-T1, 0.13.0-T2 · [docs/plan/0.13.0.md](plan/0.13.0.md)
 - [ ] 0.13.0-T5 El aspecto aprobado · v0.13.0 · L · depende: 0.13.0-T4 y los diseños que faltan · [docs/plan/0.13.0.md](plan/0.13.0.md)

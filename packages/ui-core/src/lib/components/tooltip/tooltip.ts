@@ -295,7 +295,9 @@ export class MimiTooltip {
         read: () => {
           const panel = panelRef.location.nativeElement.firstElementChild as HTMLElement | null;
           void mimiWaitForExit(panel ?? undefined).then(() => {
-            if (hiding === this.hiding && !this.visible()) this.overlayRef?.detach();
+            if (hiding !== this.hiding || this.visible()) return;
+            this.overlayRef?.detach();
+            this.panelRef = null;
           });
         },
       },

@@ -139,8 +139,9 @@ const INPUT_MODE_CLASSES = {
   multiple: cn(INPUT_BASE, 'h-[var(--mimi-chip-h,var(--mimi-chip-height,26px))] min-w-20 px-1'),
 } as const;
 
+// En una ventana baja se achica la lista, que ya se desplaza.
 const PANEL_CLASSES =
-  'mimi-list-shape w-full overflow-hidden rounded-[var(--mimi-combobox-radius,var(--mimi-radius-panel,var(--mimi-list-panel-radius,var(--mimi-radius,0.75rem))))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-combobox-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
+  'mimi-list-shape flex max-h-[var(--mimi-overlay-room,none)] w-full flex-col overflow-hidden rounded-[var(--mimi-combobox-radius,var(--mimi-radius-panel,var(--mimi-list-panel-radius,var(--mimi-radius,0.75rem))))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-combobox-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
 
 const LIST_CLASSES = cn(
   'max-h-[var(--mimi-combobox-menu-max-height,228px)]',

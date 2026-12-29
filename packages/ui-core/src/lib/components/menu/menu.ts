@@ -28,7 +28,11 @@ import {
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
 import { MimiListPill, listPillStyles } from '@/components/ui/utils/list-pill';
-import { MIMI_OVERLAY_ANIMATION, MIMI_VIEWPORT_MARGIN } from '@/components/ui/utils/overlay';
+import {
+  MIMI_OVERLAY_ANIMATION,
+  MIMI_OVERLAY_FIT_CLASSES,
+  MIMI_VIEWPORT_MARGIN,
+} from '@/components/ui/utils/overlay';
 import { MIMI_SHEET_LEVELS, type MimiSheetLevel } from '@/components/ui/utils/overlay-config';
 
 /**
@@ -47,6 +51,9 @@ const SHEET_LEVEL_CLASSES = '[&[data-sheet-level]>:not([data-level-open])]:hidde
  * ítem pinta su `div ngMenuItem` con un `value` interno único; MimiMenuPanel traduce el
  * `itemSelected` de aria al ítem (MIMI_MENU_HOST). Nada de aria sale en la API pública.
  */
+
+/** Separación entre un ítem y su submenú (la del diseño; la misma que en `panelClasses`). */
+const SUB_OFFSET = 10;
 
 let nextId = 0;
 
@@ -182,6 +189,7 @@ export class MimiMenuPanel implements MimiMenuHost {
     cn(
       MIMI_MENU_PANEL_CLASSES,
       'w-[var(--mimi-menu-width,240px)] max-w-[calc(100vw_-_16px)]',
+      MIMI_OVERLAY_FIT_CLASSES,
       this.userClass(),
       this.sheet() && SHEET_LEVEL_CLASSES,
     ),
@@ -281,7 +289,7 @@ const DANGER = [
 ];
 
 const MENU_ITEM_BASE = [
-  'relative flex h-[var(--mimi-menu-item-h,var(--mimi-menu-item-height,32px))] cursor-pointer items-center gap-2 px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] text-[length:var(--mimi-menu-text,0.875rem)] outline-none select-none',
+  'relative flex h-[var(--mimi-menu-item-h,var(--mimi-menu-item-height,32px))] shrink-0 cursor-pointer items-center gap-2 px-[var(--mimi-list-item-px,var(--mimi-list-px,0.5rem))] text-[length:var(--mimi-menu-text,0.875rem)] outline-none select-none',
   'rounded-[var(--mimi-menu-item-radius,var(--mimi-radius-option,var(--mimi-list-radius,var(--mimi-radius-sm))))]',
   'transition-[background-color] duration-[calc(120ms*var(--mimi-motion-scale,1))] ease-[ease] active:scale-(--mimi-press-scale)',
   'data-[active=true]:bg-[image:var(--mimi-hover-pattern,none)] data-[active=true]:[background-size:var(--mimi-pattern-size,auto)]',
@@ -636,6 +644,10 @@ export class MimiMenuSubContent {
       [attr.data-in-sheet]="inSheet() ? '' : null"
       [attr.data-sheet-level]="inSheet() && openLevels() ? '' : null"
       [style.translate]="shiftY() ? '0 ' + -shiftY() + 'px' : null"
+      [style.position]="floating() ? 'fixed' : null"
+      [style.left.px]="floating()?.left"
+      [style.top.px]="floating()?.top"
+      [style.right]="floating() ? 'auto' : null"
       [class]="panelClasses()"
     >
       @if (content(); as content) {
@@ -675,6 +687,11 @@ export class MimiMenuSub {
   /** Cuánto sube el panel para no salir por abajo de la pantalla. */
   protected readonly shiftY = signal(0);
   /**
+   * Un menú que se desplaza por dentro recorta lo que sobresale: el submenú sale con posición fija
+   * (`left` y `top` respecto a su bloque contenedor).
+   */
+  protected readonly floating = signal<{ left: number; top: number } | null>(null);
+  /**
    * Dentro de la hoja del teléfono: el submenú es un nivel aparte, que ocupa la hoja (al
    * lado no cabe en 360 px y quedaba fuera de la pantalla).
    */
@@ -693,9 +710,11 @@ export class MimiMenuSub {
       // El primer ítem, a la altura del que lo abre: el relleno del panel y su borde, hacia arriba.
       'absolute top-[calc(var(--mimi-list-padding,0.25rem)_*_-1_-_1px)] z-10 w-[200px] cursor-default',
       'data-[side=right]:left-[calc(100%_+_10px)] data-[side=left]:right-[calc(100%_+_10px)]',
+      // Más alto que la ventana: se desplaza por dentro (`place`).
+      'max-h-[calc(100dvh_-_16px)] data-full:overflow-y-auto data-full:overscroll-contain',
       this.userClass(),
       this.inSheet() && [
-        'static z-auto m-0 w-auto border-0 bg-transparent p-0 shadow-none',
+        'static z-auto m-0 max-h-none w-auto border-0 bg-transparent p-0 shadow-none',
         SHEET_LEVEL_CLASSES,
       ],
     ),
@@ -718,13 +737,19 @@ export class MimiMenuSub {
     this.blockHoverInSheet();
     // Al abrir: a la derecha; si no cabe, a la izquierda. Sube si sale por abajo.
     const injector = inject(Injector);
-    effect(() => {
+    effect((onCleanup) => {
       if (!this.menu()?.visible()) return;
       untracked(() => {
         this.side.set('right');
         this.shiftY.set(0);
+        this.floating.set(null);
       });
       afterNextRender({ read: () => this.place() }, { injector });
+      // Con posición fija no sigue solo a su ítem cuando el menú de fuera se desplaza.
+      const outer = untracked(() => this.root?.element);
+      const follow = () => this.floating() && this.place();
+      outer?.addEventListener('scroll', follow, { capture: true, passive: true });
+      onCleanup(() => outer?.removeEventListener('scroll', follow, { capture: true }));
     });
   }
 
@@ -810,9 +835,30 @@ export class MimiMenuSub {
     if (!view || panel.hidden || this.inSheet()) return;
     const rect = panel.getBoundingClientRect();
     if (rect.width === 0) return;
+    const lowest = view.innerHeight - MIMI_VIEWPORT_MARGIN;
+    panel.toggleAttribute('data-full', panel.scrollHeight > panel.clientHeight + 1);
+    if (this.hostElement.parentElement?.closest('[data-full]')) {
+      this.float(panel, rect, view.innerWidth, lowest);
+      return;
+    }
     if (rect.right > view.innerWidth - MIMI_VIEWPORT_MARGIN) this.side.set('left');
-    const below = rect.bottom - (view.innerHeight - MIMI_VIEWPORT_MARGIN);
+    const below = rect.bottom - lowest;
     if (below > 0) this.shiftY.set(Math.min(below, Math.max(rect.top - MIMI_VIEWPORT_MARGIN, 0)));
+  }
+
+  /** Al lado de su ítem, con posición fija y dentro de la ventana. */
+  private float(panel: HTMLElement, rect: DOMRect, width: number, lowest: number): void {
+    const item = this.hostElement.getBoundingClientRect();
+    const right = item.right + SUB_OFFSET + rect.width <= width - MIMI_VIEWPORT_MARGIN;
+    const left = right ? item.right + SUB_OFFSET : item.left - SUB_OFFSET - rect.width;
+    const top = Math.max(Math.min(item.top - 5, lowest - rect.height), MIMI_VIEWPORT_MARGIN);
+    // El bloque contenedor no siempre es la ventana (el panel del CDK lleva `transform`): se mide.
+    const { cssText } = panel.style;
+    Object.assign(panel.style, { position: 'fixed', left: '0', top: '0', right: 'auto' });
+    const base = panel.getBoundingClientRect();
+    panel.style.cssText = cssText;
+    this.side.set(right ? 'right' : 'left');
+    this.floating.set({ left: left - base.left, top: top - base.top });
   }
 }
 

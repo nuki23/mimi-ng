@@ -180,6 +180,24 @@ describe('MimiContextMenu', { timeout: 20_000 }, () => {
     expect(host.open()).toBe(false);
   });
 
+  it('soltar el botón derecho que lo abrió no lo cierra (Mac y Linux abren al presionar)', async () => {
+    const { fixture, host, row, openAt } = await setup();
+    await openAt(row(1));
+    const release = (button: number) =>
+      document.body.dispatchEvent(new MouseEvent('auxclick', { bubbles: true, button }));
+    release(2);
+    await settle(fixture);
+    expect(host.open()).toBe(true);
+    // Un clic derecho fuera sí lo cierra (con su `contextmenu`), y uno con la rueda también.
+    rightClick(document.body);
+    await settle(fixture);
+    expect(host.open()).toBe(false);
+    await openAt(row(1));
+    release(1);
+    await settle(fixture);
+    expect(host.open()).toBe(false);
+  });
+
   it('teclado: Shift+F10 o la tecla de menú, y el contextmenu que sigue, abren una sola vez', async () => {
     const { fixture, row, focused, host } = await setup();
     row(2).focus();

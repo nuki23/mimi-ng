@@ -628,15 +628,25 @@ export class MimiDialog {
 
   protected readonly content = contentChild(MimiDialogContent);
   private ref: MimiDialogRef | null = null;
+  /** Se pidió abrir durante la animación de salida: se abre al terminar. */
+  private reopen = false;
+  private destroyed = false;
 
   private readonly syncOpen = effect(() => {
     const open = this.open();
-    untracked(() => (open ? this.show() : this.ref?.close()));
+    untracked(() => {
+      this.reopen = open && this.ref?.state() === 'closed';
+      if (open) this.show();
+      else this.ref?.close();
+    });
   });
 
   constructor() {
-    // Si se destruye abierto, se cierra sin animación.
-    inject(DestroyRef).onDestroy(() => this.ref?.finish());
+    // Si se destruye abierto, se cierra sin animación (y sin emitir por salidas ya destruidas).
+    inject(DestroyRef).onDestroy(() => {
+      this.destroyed = true;
+      this.ref?.finish();
+    });
   }
 
   private show(): void {
@@ -659,8 +669,11 @@ export class MimiDialog {
     this.ref = ref;
     ref.afterClosed().subscribe((result) => {
       this.ref = null;
-      this.open.set(false);
+      if (this.destroyed) return;
+      if (!this.reopen) this.open.set(false);
       this.closed.emit(result);
+      if (this.reopen && this.open()) this.show();
+      this.reopen = false;
     });
   }
 }

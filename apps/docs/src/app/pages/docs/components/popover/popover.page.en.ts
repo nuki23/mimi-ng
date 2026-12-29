@@ -63,7 +63,7 @@ export const POPOVER_PAGE_EN: Translation<typeof POPOVER_PAGE> = {
   accessibility: {
     points: [
       'The button has `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`; a click opens and closes.',
-      'The panel is a non-modal `role="dialog"`: Tab leaves the panel to the rest of the page, which stays available.',
+      'The panel is a non-modal `role="dialog"`: Tab moves on to the rest of the page, which stays available, and the panel closes.',
       'On opening, focus goes to the element with `autofocus` or to the first focusable one in the panel.',
       'Escape or a click outside closes it, and focus returns to the button.',
       'It needs a name: mark it with `mimiPopoverTitle` or use `aria-label`. In development mode, it warns in the console if missing.',

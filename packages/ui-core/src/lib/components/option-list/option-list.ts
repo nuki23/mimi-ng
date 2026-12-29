@@ -677,7 +677,7 @@ export class MimiOptionList {
       .pipe(takeUntilDestroyed())
       .subscribe((modality) => this.nav.set(modality === 'keyboard' ? 'keyboard' : 'pointer'));
     afterRenderEffect({
-      read: () => {
+      mixedReadWrite: () => {
         if (!this.keepFirst()) return;
         this.keys();
         const listbox = this.listbox();
@@ -686,7 +686,7 @@ export class MimiOptionList {
       },
     });
     afterRenderEffect({
-      read: () => {
+      mixedReadWrite: () => {
         const listbox = this.listbox();
         if (!listbox.activeDescendant()) return;
         if (this.byPointer) this.byPointer = false;

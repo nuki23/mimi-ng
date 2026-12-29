@@ -207,6 +207,16 @@ export class MimiLoadingService {
     () => this.detach(),
   );
 
+  private destroyed = false;
+
+  constructor() {
+    // Al destruir la app (varias en una página, o las pruebas) la página no se queda inerte.
+    inject(DestroyRef).onDestroy(() => {
+      this.destroyed = true;
+      this.gate.destroy();
+    });
+  }
+
   /** Si la capa se ve ahora. */
   get visible(): boolean {
     return this.gate.isVisible;
@@ -305,7 +315,7 @@ export class MimiLoadingService {
     this.overlayRef = null;
     this.component = null;
     this.announced = null;
-    void this.announcer.announce(this.lastTexts.done, 'polite');
+    if (!this.destroyed) void this.announcer.announce(this.lastTexts.done, 'polite');
     const target = this.focusBack;
     this.focusBack = null;
     const doc = target?.ownerDocument;

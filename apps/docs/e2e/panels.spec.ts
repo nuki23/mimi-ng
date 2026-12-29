@@ -66,6 +66,27 @@ const CASES: Case[] = [
   },
 ];
 
+for (const name of ['popover', 'date-picker', 'color-picker']) {
+  const c = CASES.find((item) => item.page === name)!;
+  test(`${name}: al salir con Tab, el panel se cierra y no tapa el foco`, async ({
+    page,
+  }, info) => {
+    test.skip(isPhone(info.project.name), 'en el teléfono es una hoja: el foco no sale');
+    await openDoc(page, `/docs/components/${name}`);
+    const trigger = page.locator(c.trigger).first();
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    const panel = page.locator('.cdk-overlay-pane').locator(c.panel).first();
+    await expect(panel).toBeVisible();
+    // Hacia atrás: el trigger va justo antes del panel, y lo anterior a él ya es la página.
+    await trigger.focus();
+    await expect(panel).toBeVisible();
+    await page.keyboard.press('Shift+Tab');
+    await expect(panel).toHaveCount(0);
+    await expect(trigger).not.toBeFocused();
+  });
+}
+
 for (const c of CASES) {
   for (const scheme of ['light', 'dark'] as const) {
     test(`${c.page}: el panel abre, pasa axe y Escape lo cierra (${scheme})`, async ({

@@ -346,7 +346,11 @@ export class MimiDateRangePicker
   protected readonly lang = computed(() => this.locale() || this.defaultLocale);
   protected readonly classes = computed(() => cn(MIMI_DATE_TRIGGER_CLASSES, this.userClass()));
   protected readonly panelClasses = computed(() =>
-    cn(MIMI_DATE_PANEL_CLASSES, 'flex-row gap-0 overflow-hidden p-0', this.panelClass()),
+    cn(
+      MIMI_DATE_PANEL_CLASSES,
+      'flex-row gap-0 overflow-hidden p-0 data-full:*:shrink',
+      this.panelClass(),
+    ),
   );
 
   private readonly range = computed(() => {

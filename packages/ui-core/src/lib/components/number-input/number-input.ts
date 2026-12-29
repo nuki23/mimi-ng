@@ -297,6 +297,8 @@ export class MimiNumberInput implements FormValueControl<number | null>, MimiFie
   protected readonly buttonClasses = BUTTON_CLASSES;
 
   private repeatTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Las escuchas del botón pulsado. */
+  private pressing: AbortController | null = null;
   private pointerStepped = false;
 
   constructor() {
@@ -397,8 +399,10 @@ export class MimiNumberInput implements FormValueControl<number | null>, MimiFie
     this.stopRepeat();
     const target = event.currentTarget as HTMLElement;
     const stop = () => this.stopRepeat();
+    // Las tres se quitan juntas: con `once` quedaban puestas las que no llegaron.
+    const { signal } = (this.pressing = new AbortController());
     for (const type of ['pointerup', 'pointerleave', 'pointercancel']) {
-      target.addEventListener(type, stop, { once: true });
+      target.addEventListener(type, stop, { signal });
     }
     const repeat = () => {
       if (!this.canStep(direction)) return this.stopRepeat();
@@ -427,6 +431,8 @@ export class MimiNumberInput implements FormValueControl<number | null>, MimiFie
   private stopRepeat(): void {
     clearTimeout(this.repeatTimer);
     this.repeatTimer = undefined;
+    this.pressing?.abort();
+    this.pressing = null;
   }
 
   private canStep(direction: 1 | -1): boolean {

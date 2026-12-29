@@ -252,8 +252,9 @@ const CHEVRON_WITH_CLEAR_CLASSES = cn(
   'group-hover/select:hidden group-data-[focus-keyboard]/select:hidden group-data-[state=open]/select:hidden [@media(hover:none)]:hidden',
 );
 
+// En una ventana baja se achica la lista (que ya se desplaza), no el buscador.
 const PANEL_CLASSES =
-  'mimi-list-shape w-full max-w-[calc(100vw_-_16px)] overflow-hidden rounded-[var(--mimi-select-radius,var(--mimi-radius-panel,var(--mimi-list-panel-radius,var(--mimi-radius,0.75rem))))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-select-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
+  'mimi-list-shape flex max-h-[var(--mimi-overlay-room,none)] w-full max-w-[calc(100vw_-_16px)] flex-col overflow-hidden rounded-[var(--mimi-select-radius,var(--mimi-radius-panel,var(--mimi-list-panel-radius,var(--mimi-radius,0.75rem))))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-select-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
 
 /**
  * La barra del buscador: del alto de una opción y con el ícono donde empieza su texto. En la hoja,
