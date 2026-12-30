@@ -86,7 +86,7 @@ const WIDTHS_FIXED_LENGTH = /(^|[^a-zA-Z0-9.-])(\d*\.?\d*[1-9]\d*)(px|rem|em)(?!
 function widthsKind(c: string): string | null {
   if (/^border(-[trblxyse])?(-\d+)?$/.test(c)) return /-0$/.test(c) ? null : 'borde';
   if (/^shadow(-(2xs|xs|sm|md|lg|xl|2xl))?$/.test(c)) return 'sombra';
-  if (/^(inset-)?ring(-\d+)?$/.test(c)) return c === 'ring-0' ? null : 'anillo';
+  if (/^(inset-)?ring(-\d+)?$/.test(c)) return /ring-0$/.test(c) ? null : 'anillo';
   if (/^ring-offset-\d+$/.test(c)) return c === 'ring-offset-0' ? null : 'anillo';
   if (/^outline(-\d+)?$/.test(c)) return c === 'outline-0' ? null : 'contorno';
   const arb = /^(border(?:-[trblxyse])?|shadow|(?:inset-)?ring|outline)-\[(.*)\]$/.exec(c);
@@ -135,7 +135,7 @@ describe('Grosores y sombras por el tema: ninguna clase fija en lo que copia la 
 
   it('el detector reconoce las clases fijas y deja pasar las del tema', () => {
     const fixed = widthsFixed(
-      `'border border-t-2 sm:border-e hover:shadow-sm shadow-[0_0_0_4px_var(--mimi-ring-soft)] focus-visible:ring-3 aria-invalid:ring-1 focus-visible:outline-2 border-[1.5px] ring-[2px]'`,
+      `'border border-t-2 sm:border-e hover:shadow-sm shadow-[0_0_0_4px_var(--mimi-ring-soft)] focus-visible:ring-3 aria-invalid:ring-1 inset-ring-2 focus-visible:outline-2 border-[1.5px] ring-[2px]'`,
     ).map((f) => f.split(': ')[1]);
     expect(fixed).toEqual([
       'border',
@@ -145,12 +145,13 @@ describe('Grosores y sombras por el tema: ninguna clase fija en lo que copia la 
       'shadow-[0_0_0_4px_var(--mimi-ring-soft)]',
       'focus-visible:ring-3',
       'aria-invalid:ring-1',
+      'inset-ring-2',
       'focus-visible:outline-2',
       'border-[1.5px]',
       'ring-[2px]',
     ]);
     const ok = widthsFixed(
-      `'border-0 ring-0 shadow-none outline-none border-border border-dashed ring-ring-soft outline-ring shadow-card border-[length:var(--mimi-border-width,1px)] border-[length:calc(var(--mimi-border-width,1px)*2)] ring-[length:var(--mimi-focus-ring-width,3px)] outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] shadow-[shadow:var(--mimi-x-shadow,0_0_0_4px_var(--mimi-ring-soft))] shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-border)] border-[color:var(--mimi-border)] variant="outline"'`,
+      `'border-0 ring-0 inset-ring-0 shadow-none outline-none border-border border-dashed ring-ring-soft outline-ring shadow-card border-[length:var(--mimi-border-width,1px)] border-[length:calc(var(--mimi-border-width,1px)*2)] ring-[length:var(--mimi-focus-ring-width,3px)] outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] shadow-[shadow:var(--mimi-x-shadow,0_0_0_4px_var(--mimi-ring-soft))] shadow-[shadow:inset_0_0_0_var(--mimi-border-width,1px)_var(--mimi-border)] border-[color:var(--mimi-border)] variant="outline"'`,
     );
     expect(ok).toEqual([]);
   });

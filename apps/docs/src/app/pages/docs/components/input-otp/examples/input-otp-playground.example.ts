@@ -9,7 +9,7 @@ import { MimiToggleGroupImports } from '@/components/ui/toggle-group';
   imports: [MimiInputOtp, MimiNumberInput, MimiSelectImports, MimiToggleGroupImports],
   template: `
     <div class="flex w-full max-w-2xl flex-col gap-6">
-      <div class="grid gap-4 sm:grid-cols-3">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div class="flex flex-col gap-1.5">
           <label for="otp-length" class="text-sm font-medium">Casillas</label>
           <mimi-number-input id="otp-length" [min]="1" [max]="12" [(value)]="length" />

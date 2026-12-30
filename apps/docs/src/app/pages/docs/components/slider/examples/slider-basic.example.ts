@@ -23,7 +23,7 @@ import type { MimiSize } from '@/components/ui/utils/size';
         />
       </div>
       <div class="flex flex-col gap-3">
-        <div class="flex justify-between text-sm">
+        <div class="mb-6 flex justify-between text-sm">
           <span id="opacity" class="font-medium">Opacidad · burbuja fija</span>
         </div>
         <mimi-slider

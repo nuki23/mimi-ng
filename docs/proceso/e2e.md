@@ -20,13 +20,18 @@ Lo que dejan (resultados, capturas y trazas de un fallo, el informe y la auditor
 
 ## Proyectos
 
-| Proyecto   | Motor    | Ventana                       |
-| ---------- | -------- | ----------------------------- |
-| `chromium` | Chromium | 1280 × 900                    |
-| `firefox`  | Firefox  | 1280 × 900                    |
-| `webkit`   | WebKit   | 1280 × 900                    |
-| `android`  | Chromium | 360 × 780, táctil (Pixel 7)   |
-| `iphone`   | WebKit   | 360 × 780, táctil (iPhone 13) |
+| Proyecto         | Motor    | Ventana                       |
+| ---------------- | -------- | ----------------------------- |
+| `chromium`       | Chromium | 1280 × 900                    |
+| `firefox`        | Firefox  | 1280 × 900                    |
+| `webkit`         | WebKit   | 1280 × 900                    |
+| `android`        | Chromium | 360 × 780, táctil (Pixel 7)   |
+| `iphone`         | WebKit   | 360 × 780, táctil (iPhone 13) |
+| `temas`          | Chromium | 1280 × 900                    |
+| `webkit-aparte`  | WebKit   | 1280 × 900                    |
+| `android-aparte` | Chromium | 360 × 780, táctil (Pixel 7)   |
+
+**Lo que va aparte (0.13.0).** Los trabajos de Chromium, WebKit y Android de la CI rozan los 22 de sus 30 minutos. Por eso `window-fit.spec.ts`, `accessibility.spec.ts`, `gestures.spec.ts` y las pruebas con la etiqueta `@aparte` no corren en esos tres proyectos, sino en `temas` (con `six-themes.spec.ts`), `webkit-aparte` y `android-aparte`. En `firefox` e `iphone`, que tienen margen, corren con el resto.
 
 ## Qué prueba cada archivo
 
@@ -36,6 +41,20 @@ Lo que dejan (resultados, capturas y trazas de un fallo, el informe y la auditor
 - `layout.spec.ts`: las líneas del Stepper (de círculo a círculo, mismo hueco), el Sheet (la página no se mueve ni se desplaza, el mismo margen, al cerrar nada salta) y, en los teléfonos, los estados de los Blocks que caben en su botón.
 - `audit.spec.ts` (los teléfonos; M.18): la auditoría a 360 px de cada página con `audit.ts`. Falla si algo se sale de la pantalla a lo ancho; los controles de menos de 24 px y de menos de 44 px se guardan en `tmp/e2e/audit/<proyecto>/<página>.json` (y en el adjunto de cada prueba) para revisarlos.
 - `asset-recovery.spec.ts` (25/12/2026): un JS o CSS que llega como `index.html`, como en un despliegue a medias: una sola recarga y, si sigue mal, el aviso. No usa `fixtures.ts`: necesita la caché del navegador, que `page.route` apaga, y levanta su propio servidor por prueba (`bad-deploy.ts`).
+- `window-fit.spec.ts` (0.13.0): cada panel cabe entero en la ventana, arriba, abajo y al cambiar de tamaño.
+- `accessibility.spec.ts` (0.13.0): lo que la revisión de accesibilidad encontró y solo se ve en un navegador (letra grande, foco, anuncios).
+- `gestures.spec.ts` (0.13.0): arrastrar en Sortable List, bajar la hoja con el puntero y hundirse al presionar.
+- `six-themes.spec.ts` (0.13.0): todos los componentes en los seis temas. Abajo.
+
+## Los seis temas
+
+Qué mide, en la spec 6.8. `pnpm e2e --project=temas -g " select: "` corre un solo componente (unos 40 s); todos, unos 12 minutos con cinco procesos. Lo medido queda en `tmp/e2e/themes/<componente>-<colores|movimiento|medidas>.txt`.
+
+- **Falla con «nada por debajo de lo que se pide»:** arréglalo. Solo si es de una tanda ya planeada va a `theme-exceptions.ts`, con sus temas, su motivo y su tanda.
+- **Falla con «excepciones que ya cumplen»:** quita ese tema de la excepción, o la excepción entera.
+- **Falla con «un panel que esta prueba no sabe abrir»:** el componente nuevo se abre de otra manera; agrégalo a `OPENERS`.
+
+`node apps/docs/e2e/looks.mjs sheets dist/docs/browser <carpeta>` hace doce láminas, una por tema y modo, con el primer ejemplo de cada componente. `node apps/docs/e2e/looks.mjs compare <sitio de main> dist/docs/browser <carpeta>` hace la misma imagen de cada ejemplo en los dos sitios y guarda solo las distintas, con un `resumen.md`. Las carpetas, siempre fuera del repo.
 
 ## SSR e hidratación (`pnpm ssr`)
 
@@ -68,6 +87,11 @@ Los pasos:
 3. **Playwright**: un trabajo por proyecto, con el sitio del paso 1, dentro del contenedor oficial `mcr.microsoft.com/playwright:v<versión>-noble`, que ya trae los cinco navegadores y sus dependencias (sin `apt` ni `playwright install`; desde el 06/12/2026, porque en el PR #32 la instalación de WebKit se quedó 20 min en un espejo de Ubuntu lento). Corre con `--user 1001` (el usuario del runner: el espacio de trabajo y `HOME` son suyos, y Firefox no arranca si `HOME` es de otro) y `--ipc=host` (lo que recomienda Playwright para Chromium en Docker). Si falla, el artefacto `playwright-<proyecto>` trae el informe, las capturas y las trazas.
    - **El iPhone, en dos partes** (decidido por el usuario el 28/12/2026: entero llegó a 29 de sus 30 minutos): «Playwright por partes (iphone, 1)» y «(iphone, 2)», con `--shard=1/2` y `--shard=2/2`, cada una con sus 30 minutos y su artefacto (`playwright-iphone-1` y `playwright-iphone-2`). Entre las dos corren las mismas pruebas, una vez cada una. `PWTEST_SHARD_WEIGHTS` las reparte 70:30: Playwright cuenta también las pruebas que se saltan, y casi todas están en los primeros archivos. Si una parte se acerca a los 30 minutos y la otra no, se cambia ese número.
    - **«Playwright (iphone)»**, el check obligatorio, es un trabajo aparte que corre siempre y solo pasa si las dos partes terminaron bien. Si está en rojo, el registro que hay que mirar es el de las partes.
+4. **Aparte, sin ser obligatorios en `main`** (0.13.0): si fallan se ven en rojo y hay que mirarlos, pero no impiden fusionar. Para que lo impidan, el usuario los agrega a la regla de la rama.
+   - **«Ventanas, accesibilidad y gestos (webkit-aparte)» y «(android-aparte)»**: lo que no cabe en los trabajos de WebKit y Android.
+   - **«Seis temas (temas, 1)», «(temas, 2)» y «(temas, 3)»**: el proyecto `temas`, en tres partes. El artefacto `playwright-temas-<parte>` trae el informe si falla.
+   - **«Listas y tablas largas»**: `pnpm bench`, con sus topes.
+   - **«Aspecto frente a main»**: compila `main`, compara los ejemplos y deja la lista en el resumen de la corrida y las imágenes en el artefacto `aspecto` (7 días). Informa: nunca pone la corrida en rojo.
 
 Lo que hace el usuario en GitHub (el agente no puede): en **Settings → Branches**, una regla para `main` que exija los checks «Formato y build», «Pruebas» y los cinco «Playwright (…)» antes de fusionar (hecho por el usuario el 26/11/2026; es el ruleset `proteger-main`; «Pruebas» se llamaba «Pruebas (docs, ui-core y CLI)» hasta la M.51, y el usuario lo cambió en la regla el 17/12/2026). Con la M.53 la regla no cambia: los checks de las ramas («Rama / …») no están en ella. **No se cambian esos nombres** sin avisar al usuario: la regla dejaría de reconocerlos.
 

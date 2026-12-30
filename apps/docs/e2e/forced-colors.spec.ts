@@ -7,7 +7,9 @@ import { openRows, piece } from './size-rows';
  * que lo elegido se marca también con un borde (transparente en los demás casos).
  */
 test.beforeEach(async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'chromium', 'los colores forzados se emulan en Chromium');
+  // `temas` es Chromium con lo que lleva la etiqueta `@aparte` (playwright.config.ts).
+  const chromium = ['chromium', 'temas'].includes(testInfo.project.name);
+  test.skip(!chromium, 'los colores forzados se emulan en Chromium');
   await page.emulateMedia({ forcedColors: 'active' });
 });
 
@@ -52,7 +54,7 @@ for (const name of [
   'tags-input',
   'input-mask',
 ]) {
-  test(`${name}: el foco se ve (0.13.0)`, async ({ page }) => {
+  test(`${name}: el foco se ve (0.13.0)`, { tag: '@aparte' }, async ({ page }) => {
     await openDoc(page, `/docs/components/${name}`);
     const field = page
       .locator('[data-slot="example-preview"] :is(input, textarea):enabled:visible')
@@ -73,7 +75,8 @@ for (const name of [
   });
 }
 
-test('Input OTP: se ven la casilla activa y el cursor (0.13.0)', async ({ page }) => {
+const OTP = 'Input OTP: se ven la casilla activa y el cursor (0.13.0)';
+test(OTP, { tag: '@aparte' }, async ({ page }) => {
   await openDoc(page, '/docs/components/input-otp');
   const otp = page.locator('[data-slot="example-preview"] mimi-input-otp').first();
   await otp.locator('input').focus();

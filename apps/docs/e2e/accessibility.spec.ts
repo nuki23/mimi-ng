@@ -204,3 +204,17 @@ test('Un campo con error se distingue también por su grosor (F 6b.10)', async (
   expect(await edge('input:not([aria-invalid]):not([type="checkbox"])')).toBe(1);
   expect(await edge('input[aria-invalid="true"]')).toBe(2);
 });
+
+for (const name of ['input-group', 'password'])
+  test(`${name}: con error, el marco es de la caja y no también del campo de dentro`, async ({
+    page,
+  }) => {
+    await openDoc(page, `/docs/components/${name}`);
+    const input = page.locator(`${PREVIEW} input`).first();
+    // Ninguna de sus sombras mide algo.
+    const drawn = await input.evaluate((el) => {
+      el.setAttribute('aria-invalid', 'true');
+      return getComputedStyle(el).boxShadow.replace(/(rgba?|oklch|oklab)\([^)]*\)/g, '');
+    });
+    expect(drawn).not.toMatch(/[1-9]\d*px/);
+  });

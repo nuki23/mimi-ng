@@ -1524,8 +1524,8 @@
       );
       inset: -1px;
       transition:
-        opacity 0.35s ease-out,
-        display 0.35s allow-discrete;
+        opacity calc(0.35s * var(--mimi-motion-scale, 1)) ease-out,
+        display calc(0.35s * var(--mimi-motion-scale, 1)) allow-discrete;
       padding: 1px;
       background: radial-gradient(
         var(--mimi-light-spot-edge) circle at var(--mimi-mx, 22%) var(--mimi-my, 20%),

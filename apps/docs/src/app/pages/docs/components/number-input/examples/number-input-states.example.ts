@@ -5,7 +5,7 @@ import { MimiNumberInput } from '@/components/ui/number-input';
   selector: 'app-number-input-states-example',
   imports: [MimiNumberInput],
   template: `
-    <div class="grid w-full max-w-2xl gap-5 sm:grid-cols-3">
+    <div class="grid w-full max-w-2xl grid-cols-1 gap-5 sm:grid-cols-3">
       <div class="flex flex-col gap-1.5">
         <span class="text-xs text-muted-foreground">Deshabilitado</span>
         <mimi-number-input aria-label="Deshabilitado" [value]="4" disabled />

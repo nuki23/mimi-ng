@@ -143,7 +143,7 @@ const SEPARATOR_CLASSES =
         @if (box.caret) {
           <span
             data-slot="caret"
-            class="h-[var(--mimi-otp-text,22px)] w-0.5 rounded-[1px] bg-[color:var(--mimi-otp-caret,var(--mimi-foreground))] forced-colors:bg-[color:CanvasText] animate-[mimi-caret_1s_steps(1)_infinite] motion-reduce:animate-none"
+            class="h-[var(--mimi-otp-text,22px)] w-0.5 rounded-[1px] bg-[color:var(--mimi-otp-caret,var(--mimi-foreground))] forced-colors:bg-[color:CanvasText] animate-[mimi-caret_calc(1s*var(--mimi-motion-scale,1))_steps(1)_infinite] motion-reduce:animate-none"
           ></span>
         }
       </span>
@@ -295,7 +295,7 @@ export class MimiInputOtp implements FormValueControl<string>, MimiFieldControl 
       'group/otp relative inline-flex max-w-full items-center gap-[var(--mimi-otp-gap-s,var(--mimi-otp-gap,8px))] align-middle font-sans',
       'data-[disabled]:opacity-[var(--mimi-disabled-opacity,0.5)]',
       // Error: la fila se sacude una vez (sin movimiento con «reducir movimiento»).
-      'data-[invalid]:animate-[mimi-shake_.4s] motion-reduce:data-[invalid]:animate-none',
+      'data-[invalid]:animate-[mimi-shake_calc(.4s*var(--mimi-motion-scale,1))] motion-reduce:data-[invalid]:animate-none',
       this.userClass(),
     ),
   );

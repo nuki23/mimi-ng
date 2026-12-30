@@ -6,7 +6,7 @@ import { MimiSeparator } from '@/components/ui/separator';
   selector: 'app-avatar-sizes-example',
   imports: [MimiAvatarImports, MimiSeparator],
   template: `
-    <div class="flex h-14 items-center gap-3">
+    <div class="flex h-14 items-center gap-1.5 sm:gap-3">
       <mimi-avatar size="sm">
         <img mimiAvatarImage src="/avatars/avatar-1.svg" alt="Lucía Pérez" />
         <mimi-avatar-fallback label="Lucía Pérez">LP</mimi-avatar-fallback>

@@ -246,6 +246,8 @@ export const MIMI_THEME_POP: MimiThemePreset = {
     '--mimi-heading-weight': 800,
     '--mimi-button-press-shift': '3px, 3px',
     '--mimi-button-press-shadow': NONE,
+    // El nombre de la pestaña elegida no toca el borde de 2 px de su píldora.
+    '--mimi-tabs-air': '4px',
     '--mimi-field-press': NONE,
     '--mimi-panel-filter': 'none',
     '--mimi-toolbar-solid': 1,

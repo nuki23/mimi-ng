@@ -18,6 +18,14 @@ const CI = !!process.env['CI'];
 
 const phone = { width: 360, height: 780 };
 
+/**
+ * Lo que va aparte (0.13.0): los trabajos de Chromium, WebKit y Android de la CI ya no tienen margen.
+ * Estos archivos y las pruebas con la etiqueta `@aparte` corren en `temas` (Chromium de escritorio,
+ * con los seis temas), `webkit-aparte` y `android-aparte`; en Firefox y el iPhone, con el resto.
+ */
+const SIX_THEMES = /six-themes\.spec/;
+const APART = /(six-themes|window-fit|accessibility|gestures)\.spec|@aparte/;
+
 export default defineConfig({
   testDir: 'apps/docs/e2e',
   outputDir: 'tmp/e2e/results',
@@ -43,18 +51,46 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      grepInvert: APART,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 } },
     },
     {
       name: 'firefox',
+      testIgnore: SIX_THEMES,
       use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 900 } },
     },
     {
       name: 'webkit',
+      grepInvert: APART,
       use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 900 } },
     },
-    { name: 'android', use: { ...devices['Pixel 7'], viewport: phone, screen: phone } },
-    { name: 'iphone', use: { ...devices['iPhone 13'], viewport: phone, screen: phone } },
+    {
+      name: 'android',
+      grepInvert: APART,
+      use: { ...devices['Pixel 7'], viewport: phone, screen: phone },
+    },
+    {
+      name: 'iphone',
+      testIgnore: SIX_THEMES,
+      use: { ...devices['iPhone 13'], viewport: phone, screen: phone },
+    },
+    {
+      name: 'temas',
+      grep: APART,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 } },
+    },
+    {
+      name: 'webkit-aparte',
+      testIgnore: SIX_THEMES,
+      grep: APART,
+      use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 900 } },
+    },
+    {
+      name: 'android-aparte',
+      testIgnore: SIX_THEMES,
+      grep: APART,
+      use: { ...devices['Pixel 7'], viewport: phone, screen: phone },
+    },
   ],
   webServer: {
     command: `node apps/docs/e2e/serve.mjs dist/docs/browser ${PORT}`,
