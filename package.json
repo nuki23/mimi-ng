@@ -16,6 +16,7 @@
     "e2e": "playwright test",
     "e2e:report": "playwright show-report tmp/e2e/report",
     "ssr": "ng build ssr && node apps/ssr/check.mjs",
+    "bench": "ng build bench && node apps/bench/measure.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

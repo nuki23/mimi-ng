@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DOCUMENT,
+  DestroyRef,
   ElementRef,
   Injector,
   type TemplateRef,
@@ -245,6 +246,8 @@ const STRIP_CURRENT = cn(
                 [class]="toolClasses"
                 [attr.aria-label]="text.download"
                 [href]="image.src"
+                [attr.target]="external() ? '_blank' : null"
+                [attr.rel]="external() ? 'noopener noreferrer' : null"
                 download
               >
                 <!-- Lucide download (ISC) -->
@@ -425,14 +428,28 @@ export class MimiImagePreview {
   /** Cuánto está movida la imagen desde el centro. */
   protected readonly pan = signal(CENTER);
   protected readonly dragging = signal(false);
-  /** El zoom por anunciar, en porcentaje; null, se anuncia la imagen. */
-  private readonly zoomSaid = signal<number | null>(null);
+  /** El zoom o el giro por anunciar; null, se anuncia la imagen. */
+  private readonly said = signal<string | null>(null);
   /** Los dedos (o el ratón) sobre la imagen, por `pointerId`. */
   private readonly pointers = new Map<number, Point>();
   private downAt: Point | null = null;
   private lastTap: (Point & { time: number }) | null = null;
 
   protected readonly current = computed(() => this.images()[this.index()] ?? null);
+  /**
+   * La imagen es de otro origen (un CDN): el navegador no la descarga, la abre. En otra pestaña,
+   * para no sacar de la app. Las `data:` y las `blob:` sí se descargan.
+   */
+  protected readonly external = computed(() => {
+    const src = this.current()?.src;
+    const { baseURI } = this.document;
+    try {
+      const { protocol, origin } = new URL(src ?? '', baseURI);
+      return /^https?:$/.test(protocol) && origin !== new URL(baseURI).origin;
+    } catch {
+      return false;
+    }
+  });
   protected readonly transform = computed(
     () => `scale(${this.zoom()}) rotate(${this.rotation()}deg)`,
   );
@@ -447,8 +464,8 @@ export class MimiImagePreview {
     ),
   );
   protected readonly announcement = computed(() => {
-    const percent = this.zoomSaid();
-    if (percent !== null && this.text.zoomLevel) return this.text.zoomLevel(percent);
+    const said = this.said();
+    if (said !== null) return said;
     const image = this.current();
     return image
       ? `${this.text.counter(this.index() + 1, this.images().length)}, ${this.name(image)}`
@@ -472,9 +489,15 @@ export class MimiImagePreview {
   private readonly strip = viewChild<ElementRef<HTMLElement>>('strip');
 
   constructor() {
+    // Si la galería se destruye con el visor abierto, se va con ella (como Dialog).
+    inject(DestroyRef).onDestroy(() => {
+      const ref = this.ref;
+      this.ref = null;
+      ref?.finish();
+    });
     // Si la tira no cabe, la miniatura actual queda a la vista (sin mover el foco ni la página).
     afterRenderEffect({
-      read: () => {
+      mixedReadWrite: () => {
         const index = this.index();
         const strip = this.strip()?.nativeElement;
         const thumb = strip?.querySelectorAll('button')[index];
@@ -512,6 +535,7 @@ export class MimiImagePreview {
     });
     this.ref = ref;
     ref.afterClosed().subscribe(() => {
+      if (this.ref !== ref) return;
       this.ref = null;
       if (orphan) this.thumbs()[opened]?.nativeElement.focus();
     });
@@ -528,7 +552,7 @@ export class MimiImagePreview {
     this.zoom.set(ZOOM_MIN);
     this.rotation.set(0);
     this.pan.set(CENTER);
-    this.zoomSaid.set(null);
+    this.said.set(null);
     this.pointers.clear();
     this.dragging.set(false);
     this.lastTap = null;
@@ -549,6 +573,7 @@ export class MimiImagePreview {
   protected rotate(): void {
     this.rotation.update((r) => r + 90);
     this.pan.set(CENTER);
+    this.said.set(this.text.rotated?.(this.rotation() % 360) ?? null);
   }
 
   /** Cambia el zoom sin mover el punto `at` (desde el centro del marco). */
@@ -564,7 +589,7 @@ export class MimiImagePreview {
   }
 
   private sayZoom(): void {
-    this.zoomSaid.set(Math.round(this.zoom() * 100));
+    this.said.set(this.text.zoomLevel?.(Math.round(this.zoom() * 100)) ?? null);
   }
 
   /** Mueve la imagen hasta `to`, sin pasarse de sus bordes; sin zoom, al centro. */

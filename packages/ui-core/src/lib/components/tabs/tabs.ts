@@ -580,7 +580,7 @@ export class MimiTabs implements MimiTabGroup {
     });
     // La elegida, a la vista en una fila que se desplaza (sin mover la página).
     afterRenderEffect({
-      read: () => {
+      mixedReadWrite: () => {
         const list = this.list()?.nativeElement;
         const tab = this.fit()?.scrolls
           ? list?.querySelectorAll<HTMLElement>('[role="tab"]')[this.paintedIndex()]

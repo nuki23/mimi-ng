@@ -94,4 +94,4 @@ export function example(page: Page, id: string): Locator {
 }
 
 export const isPhone = (projectName: string) =>
-  projectName === 'android' || projectName === 'iphone';
+  ['android', 'android-aparte', 'iphone'].includes(projectName);

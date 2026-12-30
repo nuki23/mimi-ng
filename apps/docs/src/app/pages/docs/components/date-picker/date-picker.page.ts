@@ -128,7 +128,7 @@ export const DATE_PICKER_PAGE: DocPage = {
       'Los días no disponibles se anuncian así y reciben el foco, pero no se eligen. El cambio de mes se anuncia.',
     ],
     more: [
-      'El botón del título cambia la vista: días, meses y años.',
+      'El botón del título cambia la vista: días, meses y años. Los meses y los años también se recorren con las flechas.',
       'En un documento de derecha a izquierda, ← y → se invierten.',
       'Con `readonly`, el botón se enfoca y lleva `aria-disabled` (un botón no admite `aria-readonly`), pero no abre el calendario.',
     ],

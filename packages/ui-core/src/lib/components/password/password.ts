@@ -65,7 +65,7 @@ const BOX_CLASSES = cn(
   '[&_input]:focus-visible:ring-0 [&_input]:disabled:opacity-100 [&_input::-ms-reveal]:hidden',
   // El halo (foco y clic), la luz y el hundirse son de la caja: el input de dentro nunca lleva los
   // suyos, ni su fondo de solo lectura.
-  '[&_input]:scale-100! [&_input]:ring-0! [&_input]:bg-transparent! [&_input]:bg-none! [&_input]:inset-shadow-none!',
+  '[&_input]:scale-100! [&_input]:ring-0! [&_input]:inset-ring-0! [&_input]:bg-transparent! [&_input]:bg-none! [&_input]:inset-shadow-none!',
 );
 
 const TOGGLE_CLASSES = cn(
@@ -227,7 +227,10 @@ let nextId = 0;
                     <circle cx="12" cy="12" r="10" />
                   </svg>
                 }
-                {{ rule.label }}
+                <span
+                  ><span class="sr-only">{{ rule.ok ? text.met : text.unmet }} </span
+                  >{{ rule.label }}</span
+                >
               </li>
             }
           </ul>

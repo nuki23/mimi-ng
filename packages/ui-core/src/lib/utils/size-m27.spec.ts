@@ -34,15 +34,16 @@ const at = (name: string) =>
 
 describe('M.27: Input OTP y File Upload en la escala del tema', () => {
   it('Input OTP: casilla del alto de un campo (40×46 / 46×54 / 52×62 con «Simple»), texto y hueco; md con sus tokens', () => {
+    // En rem desde la 0.13.0: 16 px = 1rem.
     expect(at('otp-w')).toEqual([
-      'var(--mimi-group-h, 40px)',
-      'var(--mimi-otp-width, var(--mimi-code-width, var(--mimi-group-h, 46px)))',
-      'var(--mimi-group-h, 52px)',
+      'var(--mimi-group-h, 2.5rem)',
+      'var(--mimi-otp-width, var(--mimi-code-width, var(--mimi-group-h, 2.875rem)))',
+      'var(--mimi-group-h, 3.25rem)',
     ]);
     expect(at('otp-h')).toEqual([
-      'var(--mimi-group-h, 46px)',
-      'var(--mimi-otp-height, var(--mimi-code-height, var(--mimi-group-h, 54px)))',
-      'var(--mimi-group-h, 62px)',
+      'var(--mimi-group-h, 2.875rem)',
+      'var(--mimi-otp-height, var(--mimi-code-height, var(--mimi-group-h, 3.375rem)))',
+      'var(--mimi-group-h, 3.875rem)',
     ]);
     expect(at('otp-text')).toEqual([
       'var(--mimi-code-text-sm, 1.125rem)',

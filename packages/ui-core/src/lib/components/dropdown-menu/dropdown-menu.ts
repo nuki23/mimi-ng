@@ -82,6 +82,7 @@ let nextId = 0;
       [mimiSheetSize]="sized.effective()"
       [mimiSheetClass]="sheetEdgeClasses()"
       (mimiSheetClose)="close()"
+      (mimiSheetDetach)="open.set(false)"
     >
       @if (content(); as content) {
         <mimi-menu-panel

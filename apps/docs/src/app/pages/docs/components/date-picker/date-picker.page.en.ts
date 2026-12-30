@@ -75,7 +75,7 @@ export const DATE_PICKER_PAGE_EN: Translation<typeof DATE_PICKER_PAGE> = {
       'Unavailable days are announced as such and receive focus, but cannot be selected. The month change is announced.',
     ],
     more: [
-      'The title button changes the view: days, months and years.',
+      'The title button changes the view: days, months and years. The arrows also move through months and years.',
       'In a right-to-left document, ← and → are swapped.',
       'With `readonly`, the button is focusable and has `aria-disabled` (a button does not support `aria-readonly`), but it does not open the calendar.',
     ],

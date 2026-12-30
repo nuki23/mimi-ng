@@ -66,6 +66,67 @@ const CASES: Case[] = [
   },
 ];
 
+for (const name of ['popover', 'date-picker', 'color-picker']) {
+  const c = CASES.find((item) => item.page === name)!;
+  const title = `${name}: al salir con Tab, el panel se cierra y no tapa el foco`;
+  test(title, { tag: '@aparte' }, async ({ page }, info) => {
+    test.skip(isPhone(info.project.name), 'en el teléfono es una hoja: el foco no sale');
+    await openDoc(page, `/docs/components/${name}`);
+    const trigger = page.locator(c.trigger).first();
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    const panel = page.locator('.cdk-overlay-pane').locator(c.panel).first();
+    await expect(panel).toBeVisible();
+    // Hacia atrás: el trigger va justo antes del panel, y lo anterior a él ya es la página.
+    await trigger.focus();
+    await expect(panel).toBeVisible();
+    await page.keyboard.press('Shift+Tab');
+    await expect(panel).toHaveCount(0);
+    await expect(trigger).not.toBeFocused();
+  });
+}
+
+// Trampa de foco (F 8.4): jsdom no sabe qué recorre Tab, así que ninguna prueba veía si el foco se
+// escapaba al fondo. En el teléfono, Select y Dropdown Menu son una hoja, también modal.
+const PREVIEW = '[data-slot="example-preview"]';
+for (const { name, path, trigger, phone } of [
+  { name: 'Dialog', path: 'dialog', trigger: 'button' },
+  { name: 'Confirm', path: 'confirm', trigger: 'button' },
+  { name: 'Command en un diálogo', path: 'command', trigger: 'button:has(kbd)' },
+  { name: 'Sheet', path: 'sheet', trigger: 'button' },
+  { name: 'Select en la hoja', path: 'select', trigger: '[role="combobox"]', phone: true },
+  {
+    name: 'Dropdown Menu en la hoja',
+    path: 'dropdown-menu',
+    trigger: 'button[aria-haspopup="menu"]',
+    phone: true,
+  },
+]) {
+  test(`${name}: Tab no sale, ni hacia atrás`, { tag: '@aparte' }, async ({ page }, info) => {
+    test.skip(!!phone && !isPhone(info.project.name), 'en escritorio no es modal');
+    await openDoc(page, `/docs/components/${path}`);
+    await page.locator(`${PREVIEW} ${trigger}`).first().focus();
+    await page.keyboard.press('Enter');
+    // El de Command no tiene caja propia (`display: contents`): se mira que esté, no que se vea.
+    const dialog = page
+      .locator('.cdk-overlay-container :is([role="dialog"], [role="alertdialog"])')
+      .last();
+    await expect(dialog).toBeAttached();
+    const inside = () => dialog.evaluate((el) => el.contains(document.activeElement));
+    await expect.poll(inside).toBe(true);
+    const stops = await dialog
+      .locator('button, input, a[href], select, textarea, [tabindex]:not([tabindex="-1"])')
+      .count();
+    for (const key of ['Tab', 'Shift+Tab'])
+      for (let i = 0; i < Math.min(stops, 12) + 2; i++) {
+        await page.keyboard.press(key);
+        expect(await inside(), `${key}, ${i + 1}.ª vez`).toBe(true);
+      }
+    // Y sigue abierto: Tab no lo cerró.
+    await expect(dialog).toBeAttached();
+  });
+}
+
 for (const c of CASES) {
   for (const scheme of ['light', 'dark'] as const) {
     test(`${c.page}: el panel abre, pasa axe y Escape lo cierra (${scheme})`, async ({

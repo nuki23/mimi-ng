@@ -62,7 +62,10 @@ export const FILE_UPLOAD_PAGE_EN: Translation<typeof FILE_UPLOAD_PAGE> = {
   api: {
     inputs: [
       { description: 'The chosen files. With `[(value)]` or a form. Rejected ones stay out.' },
-      { description: 'As in `<input type="file">`; also when dropping.' },
+      {
+        description:
+          'As in `<input type="file">`; also when dropping. It is not a protection: validate on the server.',
+      },
       { description: 'Several files. Otherwise a new file replaces the previous.' },
       { description: 'Bytes per file and maximum count (including the ones already there).' },
       {

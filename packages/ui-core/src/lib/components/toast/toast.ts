@@ -278,7 +278,7 @@ class MimiToastIcon {
         @if (t.loading) {
           <span data-slot="icon" aria-hidden="true" [class]="iconClasses()">
             <svg
-              class="animate-[mimi-spin_0.8s_linear_infinite] text-muted-foreground"
+              class="animate-[mimi-spin_0.8s_linear_infinite] motion-reduce:animate-none text-muted-foreground"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -906,11 +906,17 @@ class MimiToastStore {
   }
 
   /**
-   * Anuncia «Título. Descripción». Si llega otro antes de que el anterior se escriba (el
-   * LiveAnnouncer espera 100 ms), se anuncian juntos: ninguno se pierde.
+   * Anuncia «Título. Descripción» y, si lleva acción, cuál es y con qué tecla se llega: el toast no
+   * recibe el foco. Si llega otro antes de que el anterior se escriba (el LiveAnnouncer espera
+   * 100 ms), se anuncian juntos: ninguno se pierde.
    */
   private announce(toast: ToastRecord): void {
-    const text = toast.description ? `${toast.title}. ${toast.description}` : toast.title;
+    const action = toast.action && this.text.action?.(toast.action.label, this.config.hotkey);
+    const text = [toast.title, toast.description, action]
+      .filter(Boolean)
+      .join('. ')
+      // Lo que ya acababa en punto, sin otro detrás.
+      .replace(/([.!?…])\. /g, '$1 ');
     const pending = this.pendingAnnouncement;
     const texts = pending ? [...pending.texts, text] : [text];
     const assertive = (pending?.assertive ?? false) || toast.tone === 'danger';

@@ -9,6 +9,7 @@ import {
   Directive,
   type EmbeddedViewRef,
   ElementRef,
+  Renderer2,
   TemplateRef,
   ViewContainerRef,
   afterRenderEffect,
@@ -22,6 +23,7 @@ import {
   signal,
   untracked,
   viewChild,
+  viewChildren,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
 import {
@@ -220,6 +222,23 @@ export interface MimiListSection<T = unknown> {
   rows: MimiListRow<T>[];
 }
 
+/**
+ * Busca la fila de un valor (la primera, si se repite). Con la comparación por defecto, sin recorrer
+ * la lista en cada valor: con muchas opciones y muchas elegidas, eso crecía con el producto.
+ */
+export function mimiRowFinder<T>(
+  rows: readonly MimiListRow<T>[],
+  compare: (a: T, b: T) => boolean,
+): (value: T | null | undefined) => MimiListRow<T> | undefined {
+  if (compare !== Object.is) {
+    return (value) =>
+      value == null ? undefined : rows.find((row) => compare(row.option.value, value));
+  }
+  const byValue = new Map<T, MimiListRow<T>>();
+  for (const row of rows) if (!byValue.has(row.option.value)) byValue.set(row.option.value, row);
+  return (value) => (value == null ? undefined : byValue.get(value));
+}
+
 /** Arma las secciones (con claves internas) a partir de opciones sueltas o en grupos. */
 export function mimiListSections<T>(
   options: readonly (MimiListOption<T> | MimiListOptionGroup<T>)[],
@@ -341,8 +360,52 @@ const NO_POPUP = {
 })
 export class MimiOptionListStandalone {}
 
+/**
+ * Uso interno (Combobox): aria se queda con Inicio y Fin para la lista. En un campo donde se escribe
+ * son del cursor del texto (la APG lo admite, y no hay otra forma de llegar al principio con el
+ * teclado): se paran antes de que las vea.
+ * @internal No forma parte de la API de Mimi.
+ */
+@Directive({ selector: 'input[mimiCaretKeys]' })
+export class MimiCaretKeys {
+  constructor() {
+    const field = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const stop = inject(Renderer2).listen(
+      field,
+      'keydown',
+      (event: KeyboardEvent) => {
+        if (event.key === 'Home' || event.key === 'End') event.stopPropagation();
+      },
+      { capture: true },
+    );
+    inject(DestroyRef).onDestroy(stop);
+  }
+}
+
 /** Pausa que reinicia la búsqueda por letra (la de aria): Espacio no elige mientras. */
 const TYPEAHEAD_DELAY = 500;
+/** Pausa sin escribir tras la que el lector lee el resultado de la búsqueda. */
+const TYPING_DELAY = 500;
+/** Lo que avanzan AvPág y RePág. */
+const PAGE = 10;
+
+/**
+ * Con más opciones que estas, la lista se pinta por partes (0.13.0): el coste de aria crece con el
+ * cuadrado de las opciones pintadas (1.000 tardaban más de un segundo en abrir).
+ */
+const LARGE = 150;
+/** Las opciones de cada parte. Se pintan las que se ven, una más a cada lado y la de la activa. */
+const PART_SIZE = 30;
+/** El alto de una opción con su separación, hasta medir la primera. */
+const ROW_HEIGHT = 35;
+
+/** Un trozo de una sección. */
+interface ListPart {
+  /** Su lugar entre todas las partes, y el de su primera fila entre todas las opciones. */
+  index: number;
+  start: number;
+  rows: MimiListRow[];
+}
 
 /** Clave de la fila «Crear». No choca con las de las opciones (son números). */
 export const MIMI_LIST_CREATE_KEY = 'create';
@@ -383,6 +446,10 @@ const SKELETON_CLASSES =
  * El `value` del listbox es solo lo que se pinta (el check y `aria-selected`): el valor real es
  * del componente. Rodeo: aria desmarca la opción elegida al volver a elegirla y
  * vacía el valor cuando la opción queda fuera del filtro; aquí se le vuelve a escribir.
+ *
+ * Con más de `LARGE` opciones se pinta por partes: lo que no se ve es un hueco del mismo alto. aria
+ * solo conoce lo pintado, así que la activa la lleva la lista (`current`), que atiende ella las
+ * flechas, Inicio, Fin y las letras, siempre entre todas las opciones.
  * @internal No forma parte de la API de Mimi.
  */
 @Component({
@@ -411,8 +478,9 @@ const SKELETON_CLASSES =
       (click)="onClick($event)"
       (pointermove)="onPointerMove($event)"
       (keydown)="onKeydown($event)"
+      (scroll)="measure()"
     >
-      @for (section of sections(); track section.id) {
+      @for (section of views(); track section.id) {
         <div
           class="flex flex-col gap-px"
           [attr.role]="section.label ? 'group' : 'presentation'"
@@ -423,29 +491,75 @@ const SKELETON_CLASSES =
               section.label
             }}</span>
           }
-          @for (row of section.rows; track row.key) {
-            <div
-              ngOption
-              [id]="optionId(row.key)"
-              [value]="row.key"
-              [label]="row.option.label"
-              [disabled]="!!row.option.disabled"
-              [class]="optionClasses()"
-              [attr.data-key]="row.key"
-              [attr.data-state]="isSelected(row.key) ? 'checked' : 'unchecked'"
-              [attr.aria-current]="row.option.current || null"
-            >
-              @if (multi()) {
-                <span
-                  aria-hidden="true"
-                  data-slot="checkbox"
-                  [class]="isSelected(row.key) ? boxCheckedClasses : boxClasses"
+          @for (part of section.parts; track $index) {
+            @if (part.gap !== null) {
+              <div
+                role="presentation"
+                data-part
+                class="shrink-0"
+                [style.height.px]="part.gap"
+              ></div>
+            } @else {
+              @for (row of part.rows; track row.key) {
+                <div
+                  ngOption
+                  [id]="optionId(row.key)"
+                  [value]="row.key"
+                  [label]="row.option.label"
+                  [disabled]="!!row.option.disabled"
+                  [class]="optionClasses()"
+                  [attr.data-part]="large() && $first ? '' : null"
+                  [attr.data-key]="row.key"
+                  [attr.data-state]="isSelected(row.key) ? 'checked' : 'unchecked'"
+                  [attr.aria-current]="row.option.current || null"
+                  [attr.aria-setsize]="large() ? keys().length : null"
+                  [attr.aria-posinset]="large() ? part.start + $index + 1 : null"
                 >
-                  @if (isSelected(row.key)) {
+                  @if (multi()) {
+                    <span
+                      aria-hidden="true"
+                      data-slot="checkbox"
+                      [class]="isSelected(row.key) ? boxCheckedClasses : boxClasses"
+                    >
+                      @if (isSelected(row.key)) {
+                        <svg
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          [attr.viewBox]="icon.viewBox"
+                        >
+                          <path [attr.d]="icon.check" />
+                        </svg>
+                      }
+                    </span>
+                  }
+                  @if (optionTemplate(); as template) {
+                    <span class="flex min-w-0 flex-1 items-center gap-2">
+                      <ng-container
+                        [mimiListOutlet]="template"
+                        [mimiListOutletOption]="row.option"
+                        [mimiListOutletQuery]="query()"
+                      />
+                    </span>
+                  } @else {
+                    <mimi-highlight class="flex-1" [text]="row.option.label" [query]="query()" />
+                  }
+                  @if (row.option.hint) {
+                    <span
+                      class="shrink-0 text-xs text-[color:var(--mimi-muted-here,var(--mimi-highlight-muted,var(--mimi-muted-foreground)))]"
+                      >{{ row.option.hint }}</span
+                    >
+                  }
+                  @if (!multi() && isSelected(row.key)) {
                     <svg
+                      aria-hidden="true"
+                      data-slot="check"
+                      class="size-[var(--mimi-list-icon,1rem)] shrink-0 [display:var(--mimi-list-check,block)] forced-colors:block"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="3"
+                      stroke-width="2"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       [attr.viewBox]="icon.viewBox"
@@ -453,41 +567,9 @@ const SKELETON_CLASSES =
                       <path [attr.d]="icon.check" />
                     </svg>
                   }
-                </span>
+                </div>
               }
-              @if (optionTemplate(); as template) {
-                <span class="flex min-w-0 flex-1 items-center gap-2">
-                  <ng-container
-                    [mimiListOutlet]="template"
-                    [mimiListOutletOption]="row.option"
-                    [mimiListOutletQuery]="query()"
-                  />
-                </span>
-              } @else {
-                <mimi-highlight class="flex-1" [text]="row.option.label" [query]="query()" />
-              }
-              @if (row.option.hint) {
-                <span
-                  class="shrink-0 text-xs text-[color:var(--mimi-muted-here,var(--mimi-highlight-muted,var(--mimi-muted-foreground)))]"
-                  >{{ row.option.hint }}</span
-                >
-              }
-              @if (!multi() && isSelected(row.key)) {
-                <svg
-                  aria-hidden="true"
-                  data-slot="check"
-                  class="size-[var(--mimi-list-icon,1rem)] shrink-0 [display:var(--mimi-list-check,block)] forced-colors:block"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  [attr.viewBox]="icon.viewBox"
-                >
-                  <path [attr.d]="icon.check" />
-                </svg>
-              }
-            </div>
+            }
           }
         </div>
       }
@@ -500,6 +582,8 @@ const SKELETON_CLASSES =
           [label]="create"
           [class]="createClasses()"
           [attr.data-key]="createKey"
+          [attr.aria-setsize]="large() ? keys().length : null"
+          [attr.aria-posinset]="large() ? keys().length : null"
         >
           <svg
             aria-hidden="true"
@@ -521,7 +605,7 @@ const SKELETON_CLASSES =
       <div aria-hidden="true" data-slot="loading" class="flex flex-col gap-2 p-2">
         <span class="flex items-center gap-2 px-1 py-0.5 text-[0.8125rem] text-muted-foreground">
           <svg
-            class="size-3.5 shrink-0 animate-[mimi-spin_0.8s_linear_infinite]"
+            class="size-3.5 shrink-0 animate-[mimi-spin_0.8s_linear_infinite] motion-reduce:animate-none"
             fill="none"
             stroke="currentColor"
             stroke-width="2"
@@ -540,6 +624,7 @@ const SKELETON_CLASSES =
     <div
       role="status"
       data-slot="status"
+      [attr.aria-busy]="typing() || null"
       [class]="empty() ? 'flex flex-col items-center gap-1 px-3 py-[18px] text-center' : 'sr-only'"
     >
       @if (empty()) {
@@ -606,6 +691,9 @@ export class MimiOptionList {
   readonly pick = output<string>();
 
   private readonly listbox = viewChild.required<Listbox<string>>('listbox');
+  private readonly list = viewChild.required('listbox', { read: ElementRef<HTMLElement> });
+  /** Las opciones que ya están en el DOM: cambia después de pintar, no al decidir qué se pinta. */
+  private readonly painted = viewChildren(Option);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   protected readonly icon = ICON;
@@ -634,8 +722,9 @@ export class MimiOptionList {
   protected readonly boxCheckedClasses = BOX_CHECKED_CLASSES;
   protected readonly skeletonClasses = SKELETON_CLASSES;
 
-  private readonly keys = computed(() => {
-    const keys = this.sections().flatMap((section) => section.rows.map((row) => row.key));
+  private readonly rows = computed(() => this.sections().flatMap((section) => section.rows));
+  protected readonly keys = computed(() => {
+    const keys = this.rows().map((row) => row.key);
     if (this.createLabel()) keys.push(MIMI_LIST_CREATE_KEY);
     return keys;
   });
@@ -655,44 +744,205 @@ export class MimiOptionList {
   private readonly version = signal(0);
   protected readonly paintedKeys = computed(() => {
     this.version();
-    const keys = this.keys();
-    return this.selectedKeys().filter((key) => keys.includes(key));
+    const painted = new Set(
+      this.views().flatMap(({ parts }) =>
+        parts.flatMap((part) => (part.gap === null ? part.rows.map((row) => row.key) : [])),
+      ),
+    );
+    return this.selectedKeys().filter((key) => painted.has(key));
   });
 
+  private readonly selectedSet = computed(() => new Set(this.selectedKeys()));
+
   protected isSelected(key: string): boolean {
-    return this.selectedKeys().includes(key);
+    return this.selectedSet().has(key);
   }
+
+  /** Se pinta por partes. */
+  protected readonly large = computed(() => this.rows().length > LARGE);
+  /** Las secciones en partes; en una lista corta, una sola por sección. */
+  private readonly parts = computed(() => {
+    const size = this.large() ? PART_SIZE : Infinity;
+    let index = 0;
+    let start = 0;
+    return this.sections().map(({ id, label, rows }) => {
+      const parts: ListPart[] = [];
+      for (let i = 0; i < rows.length; i += size) {
+        parts.push({ index: index++, start: start + i, rows: rows.slice(i, i + size) });
+      }
+      start += rows.length;
+      return { id, label, parts };
+    });
+  });
+  /** Las partes que se ven (la primera y la última), o `null` si aún no se midió. */
+  private readonly inView = signal<{ from: number; to: number } | null>(null, {
+    equal: (a, b) => a?.from === b?.from && a?.to === b?.to,
+  });
+  private readonly rowHeight = signal<number | null>(null);
+  /** El alto de las partes que ya se pintaron. */
+  private readonly heights = new WeakMap<MimiListRow[], number>();
+
+  /** La opción a la que fue el usuario. La activa de verdad es `current` (o la de aria, en corto). */
+  private readonly wanted = signal<string | null>(null);
+  /**
+   * La opción activa de una lista larga: a la que fue el usuario; si no está, la primera elegida o
+   * la primera habilitada (como aria).
+   */
+  private readonly current = computed<string | null>(() => {
+    if (!this.large()) return null;
+    const keys = this.keys();
+    const keep = this.keep();
+    if (!keep) {
+      const wanted = this.wanted();
+      if (wanted !== null && keys.includes(wanted)) return wanted;
+      const selected = this.selectedSet();
+      const chosen =
+        selected.size && this.rows().find((row) => selected.has(row.key) && !row.option.disabled);
+      if (chosen) return chosen.key;
+    }
+    return keys[keep === 'last' ? this.seek(keys.length - 1, -1) : this.seek(0, 1)] ?? null;
+  });
+  private readonly currentPart = computed(() => {
+    // «Crear» va después de todas: le toca la última parte. Sin activa, la primera.
+    const at = this.keys().indexOf(this.current() ?? '');
+    const parts = this.parts().flatMap((section) => section.parts);
+    return Math.max(0, parts.filter((part) => part.start <= at).length - 1);
+  });
+
+  /** Lo que se pinta: cada parte con sus filas o, si no se ve, con el alto de su hueco (`gap`). */
+  protected readonly views = computed(() => {
+    const large = this.large();
+    const current = this.currentPart();
+    const { from, to } = this.inView() ?? { from: current, to: current };
+    const rowHeight = this.rowHeight() ?? ROW_HEIGHT;
+    const painted = ({ index }: ListPart) =>
+      !large || Math.abs(index - current) <= 1 || (index >= from - 1 && index <= to + 1);
+    return this.parts().map((section) => ({
+      ...section,
+      parts: section.parts.map((part) => ({
+        ...part,
+        gap: painted(part)
+          ? null
+          : (this.heights.get(part.rows) ?? part.rows.length * rowHeight - 1),
+      })),
+    }));
+  });
 
   /** El activo cambió con el puntero: no hace falta traerlo a la vista. */
   private byPointer = false;
 
   /**
    * La primera opción habilitada sigue activa mientras se escribe, hasta que el usuario mueva la
-   * activa con el teclado o el puntero (rodeo `keepFirst` de Select).
+   * activa con el teclado o el puntero. `last`, al abrir con Fin.
    */
-  protected readonly keepFirst = signal(false);
+  private readonly keep = signal<'first' | 'last' | null>(null);
+
+  /** Se está escribiendo: el lector espera a que se pare para leer el resultado (F 6a.5). */
+  protected readonly typing = signal(false);
+  private readonly watchTyping = effect((onCleanup) => {
+    if (!this.query()) {
+      this.typing.set(false);
+      return;
+    }
+    this.typing.set(true);
+    const timer = setTimeout(() => this.typing.set(false), TYPING_DELAY);
+    onCleanup(() => clearTimeout(timer));
+  });
 
   constructor() {
     this.modality.modalityDetected
       .pipe(takeUntilDestroyed())
       .subscribe((modality) => this.nav.set(modality === 'keyboard' ? 'keyboard' : 'pointer'));
     afterRenderEffect({
-      read: () => {
-        if (!this.keepFirst()) return;
-        this.keys();
+      mixedReadWrite: () => {
+        const keep = this.keep();
+        if (!keep || this.large()) return;
+        const last = this.keys().length - 1;
         const listbox = this.listbox();
         listbox.activeDescendant();
-        untracked(() => listbox.gotoFirst());
+        untracked(() => (keep === 'first' ? listbox.gotoFirst() : this.goto(last, -1)));
       },
     });
     afterRenderEffect({
-      read: () => {
+      mixedReadWrite: () => {
+        if (this.large()) return;
         const listbox = this.listbox();
-        if (!listbox.activeDescendant()) return;
+        // Si la lista crece y pasa a pintarse por partes, sigue en la misma.
+        const active = this.activeKey();
+        this.wanted.set(active);
+        if (active === null) return;
         if (this.byPointer) this.byPointer = false;
         else listbox.scrollActiveItemIntoView();
       },
     });
+    // En una lista larga, aria sigue a `current` en cuanto su opción está pintada. La tecla puede
+    // llegar entre dos pintados (aria la reenvía desde el campo): por eso también mira `painted`.
+    let shown = '';
+    afterRenderEffect({
+      mixedReadWrite: () => {
+        this.views();
+        const current = this.current();
+        const place = `${current} ${this.rowHeight()}`;
+        if (current === null) return;
+        this.painted();
+        const listbox = this.listbox();
+        const id = this.optionId(current);
+        const active = listbox.activeDescendant();
+        const options = this.host.querySelectorAll('[role="option"]');
+        const index = Array.from(options).findIndex((option) => option.id === id);
+        if (index < 0) return;
+        if (active !== id) untracked(() => listbox.gotoIndex(index));
+        // Solo al cambiar de opción: con la rueda se puede ir lejos de la activa.
+        if (place === shown) return;
+        shown = place;
+        if (this.byPointer) this.byPointer = false;
+        else listbox.scrollActiveItemIntoView();
+      },
+    });
+    afterRenderEffect({
+      read: () => {
+        this.views();
+        if (this.large()) this.painted();
+        untracked(() => this.measure());
+      },
+    });
+    const stop = inject(Renderer2).listen(
+      this.host,
+      'keydown',
+      (event: KeyboardEvent) => this.onLargeKeydown(event),
+      { capture: true },
+    );
+    inject(DestroyRef).onDestroy(stop);
+  }
+
+  /** En una lista larga: qué partes se ven y cuánto miden las pintadas. */
+  protected measure(): void {
+    if (!this.large()) return;
+    const list = this.list().nativeElement;
+    if (!list.clientHeight) return;
+    const option = (row: MimiListRow) =>
+      this.host.querySelector<HTMLElement>(`[id="${this.optionId(row.key)}"]`);
+    for (const { rows, gap } of this.views().flatMap((section) => section.parts)) {
+      if (gap !== null || this.heights.has(rows)) continue;
+      const first = option(rows[0]);
+      const last = option(rows[rows.length - 1]);
+      if (!first || !last) continue;
+      // Medidas de maqueta: la escala con la que entra el panel no las cambia.
+      const height = last.offsetTop + last.offsetHeight - first.offsetTop;
+      this.heights.set(rows, height);
+      if (this.rowHeight() === null) this.rowHeight.set((height + 1) / rows.length);
+    }
+    const { top, bottom } = list.getBoundingClientRect();
+    const parts = this.host.querySelectorAll('[data-part]');
+    let from = 0;
+    let to = 0;
+    for (let i = 0; i < parts.length; i++) {
+      const start = parts[i].getBoundingClientRect().top;
+      if (start >= bottom) break;
+      if (start <= top) from = i;
+      to = i;
+    }
+    this.inView.set({ from, to });
   }
 
   protected optionId(key: string): string {
@@ -705,13 +955,52 @@ export class MimiOptionList {
 
   /** Clave de la opción activa (la del `aria-activedescendant`), o null. */
   activeKey(): string | null {
+    if (this.large()) return this.current();
     const id = this.listbox().activeDescendant();
     return id ? id.slice(this.listId().length + 1) : null;
   }
 
   /** Activa la primera opción habilitada (al escribir). */
   gotoFirst(): void {
-    this.keepFirst.set(true);
+    this.keep.set('first');
+  }
+
+  /** Activa la última opción habilitada (al abrir con Fin). */
+  gotoLast(): void {
+    this.keep.set('last');
+  }
+
+  /**
+   * Activa la opción `index` (o el extremo, si se pasa); si está deshabilitada, la siguiente
+   * habilitada en el sentido `step` y, si no hay más, la más cercana del otro lado.
+   */
+  private goto(index: number, step: 1 | -1): void {
+    const from = Math.max(0, Math.min(index, this.keys().length - 1));
+    const forward = this.seek(from, step);
+    this.activate(forward >= 0 ? forward : this.seek(from, -step));
+  }
+
+  /** La primera opción habilitada desde `index` en el sentido `step`, o -1. */
+  private seek(index: number, step: number): number {
+    const rows = this.rows();
+    const count = this.keys().length;
+    let i = index;
+    // La fila «Crear» no está en `rows`: siempre se puede elegir.
+    while (i >= 0 && i < count && rows[i]?.option.disabled) i += step;
+    return i >= 0 && i < count ? i : -1;
+  }
+
+  private activate(index: number): void {
+    if (index < 0) return;
+    if (this.large()) this.wanted.set(this.keys()[index]);
+    else this.listbox().gotoIndex(index);
+  }
+
+  /** El usuario se mueve por la lista: la activa deja de ser siempre la primera (o la última). */
+  private release(): void {
+    if (!this.keep()) return;
+    this.wanted.set(this.current());
+    this.keep.set(null);
   }
 
   private optionAt(event: Event): HTMLElement | null {
@@ -720,11 +1009,71 @@ export class MimiOptionList {
 
   /** Última letra de la búsqueda por teclado: mientras dura, Espacio es parte del texto. */
   private typedAt = -Infinity;
+  /** Lo escrito en esa búsqueda y desde dónde se busca (solo en una lista larga). */
+  private typed = '';
+  private typedFrom = -1;
+
+  /**
+   * En una lista larga, las teclas que mueven la activa: aria las atendería solo entre lo pintado,
+   * así que se paran antes. Hace lo mismo que él: las flechas dan la vuelta y saltan las
+   * deshabilitadas, y las letras buscan el comienzo de la etiqueta desde la activa.
+   */
+  private onLargeKeydown(event: KeyboardEvent): void {
+    if (!this.large() || event.altKey || event.ctrlKey || event.metaKey) return;
+    const { key } = event;
+    const last = this.keys().length - 1;
+    if (key === 'ArrowDown' || key === 'ArrowUp') {
+      const step = key === 'ArrowDown' ? 1 : -1;
+      const active = this.current();
+      const index = active === null ? -1 : this.keys().indexOf(active);
+      const next = this.seek(index + step, step);
+      this.release();
+      this.activate(next >= 0 ? next : this.seek(step > 0 ? 0 : last, step));
+    } else if (key === 'Home' || key === 'End') {
+      this.release();
+      this.activate(key === 'Home' ? this.seek(0, 1) : this.seek(last, -1));
+    } else if (key.length !== 1 || !this.typeahead(key, event.timeStamp)) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  /** `false` si la tecla no es parte de una búsqueda (Espacio sin nada escrito). */
+  private typeahead(char: string, at: number): boolean {
+    if (at - this.typedAt > TYPEAHEAD_DELAY) {
+      if (char === ' ') return false;
+      this.typed = '';
+      this.typedFrom = this.keys().indexOf(this.current() ?? '');
+    }
+    this.typedAt = at;
+    this.typed += char.toLowerCase();
+    this.release();
+    const rows = this.rows();
+    for (let i = 1; i <= rows.length; i++) {
+      const index = (this.typedFrom + i) % rows.length;
+      const { label, disabled } = rows[index].option;
+      if (disabled || !label.toLowerCase().startsWith(this.typed)) continue;
+      this.activate(index);
+      break;
+    }
+    return true;
+  }
 
   protected onKeydown(event: KeyboardEvent): void {
-    this.keepFirst.set(false);
-    if (!this.standalone() || event.altKey || event.ctrlKey || event.metaKey) return;
+    this.release();
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const { key } = event;
+    // aria no las atiende: diez opciones, como el `<select>` nativo y la APG.
+    if (key === 'PageDown' || key === 'PageUp') {
+      event.preventDefault();
+      const step = key === 'PageDown' ? 1 : -1;
+      const active = this.activeKey();
+      const index = active === null ? -1 : this.keys().indexOf(active);
+      this.goto(index < 0 ? 0 : index + step * PAGE, step);
+      return;
+    }
+    if (!this.standalone()) return;
     if (key === 'Enter' || (key === ' ' && event.timeStamp - this.typedAt > TYPEAHEAD_DELAY)) {
       const active = this.activeKey();
       const option =
@@ -752,7 +1101,7 @@ export class MimiOptionList {
     if (option?.getAttribute('aria-disabled') === 'true') return;
     this.nav.set('pointer');
     this.byPointer = true;
-    this.keepFirst.set(false);
-    this.listbox().gotoIndex(this.keys().indexOf(key));
+    this.keep.set(null);
+    this.activate(this.keys().indexOf(key));
   }
 }

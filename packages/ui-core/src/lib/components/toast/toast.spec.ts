@@ -112,18 +112,19 @@ describe('injectMimiToast', { timeout: 20_000 }, () => {
 
   it('anuncia «Título. Descripción»: polite, assertive para error, y juntos si llegan seguidos', async () => {
     const { toast, announcer } = await setup();
+    vi.useFakeTimers();
     toast('Evento creado', { description: 'Viernes 3 de octubre' });
-    await wait(150);
+    await vi.advanceTimersByTimeAsync(150);
     expect(announcer()!.textContent).toBe('Evento creado. Viernes 3 de octubre');
     expect(announcer()!.getAttribute('aria-live')).toBe('polite');
 
     toast.error('No se pudo guardar');
-    await wait(150);
+    await vi.advanceTimersByTimeAsync(150);
     expect(announcer()!.getAttribute('aria-live')).toBe('assertive');
 
     toast.success('Uno');
     toast.info('Dos');
-    await wait(150);
+    await vi.advanceTimersByTimeAsync(150);
     expect(announcer()!.textContent).toBe('Uno Dos');
   });
 
@@ -281,15 +282,15 @@ describe('injectMimiToast', { timeout: 20_000 }, () => {
   });
 
   it('se cierra solo; con acción, Infinity o un valor enorme, no', async () => {
-    const { toast, settle, until, open, items } = await setup();
+    const { toast, open, items } = await setup();
+    vi.useFakeTimers();
     toast('Corto', { duration: 400 });
     toast('Sin fin', { duration: Infinity });
     toast('Enorme', { duration: 2 ** 40 });
     toast('Con acción', { action: { label: 'Ver', onClick: () => undefined } });
-    await settle();
+    await vi.advanceTimersByTimeAsync(300);
     expect(open().length).toBe(4);
-    await until(() => !items().some((li) => li.textContent!.includes('Corto')));
-    await wait(100);
+    await vi.advanceTimersByTimeAsync(60_000);
     expect(open().map((li) => li.textContent!.trim().split(/\s+/)[0])).toEqual([
       'Con',
       'Enorme',

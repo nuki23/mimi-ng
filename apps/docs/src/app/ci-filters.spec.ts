@@ -82,12 +82,24 @@ function ciCheckNames(file: string): string[] {
     });
 }
 
-/** Los checks de «CI»: los obligatorios y las dos partes del iPhone, que reúne «Playwright (iphone)». */
+/** Los que no exige `main`: van aparte porque Chromium, WebKit y Android ya no tienen margen (0.13.0). */
+const EXTRA_CHECKS = [
+  'Ventanas, accesibilidad y gestos (webkit-aparte)',
+  'Ventanas, accesibilidad y gestos (android-aparte)',
+  'Seis temas (temas, 1)',
+  'Seis temas (temas, 2)',
+  'Seis temas (temas, 3)',
+  'Listas y tablas largas',
+  'Aspecto frente a main',
+];
+
+/** Los checks de «CI»: los obligatorios, las dos partes del iPhone, que reúne «Playwright (iphone)», y los de aparte. */
 const CI_CHECKS = [
   ...REQUIRED_CHECKS.slice(0, -1),
   'Playwright por partes (iphone, 1)',
   'Playwright por partes (iphone, 2)',
   'Playwright (iphone)',
+  ...EXTRA_CHECKS,
 ];
 
 describe('filtros de la CI (14/12/2026)', () => {
@@ -250,7 +262,10 @@ describe('filtros de la CI (14/12/2026)', () => {
     expect(parts).toContain('        project: [iphone]\n        part: [1, 2]\n');
     expect(parts).toContain('    timeout-minutes: 30\n');
     expect(parts).toContain('    steps: *playwright-steps');
-    expect(yml).toContain("${{ matrix.part && format('--shard={0}/2', matrix.part) }}\n");
+    // El total, el de la matriz: dos en el iPhone, tres en los temas.
+    expect(yml).toContain(
+      "${{ matrix.part && format('--shard={0}/{1}', matrix.part, strategy.job-total) }}\n",
+    );
     expect(yml).toContain(
       "name: playwright-${{ matrix.project }}${{ matrix.part && format('-{0}', matrix.part) }}\n",
     );
@@ -263,6 +278,28 @@ describe('filtros de la CI (14/12/2026)', () => {
     );
     expect(check).toContain('RESULT: ${{ needs.iphone-parts.result }}\n');
     expect(check).toContain('[ "$RESULT" = "success" ]');
+  });
+
+  it('los seis temas, las listas largas y el aspecto van en trabajos aparte (0.13.0)', () => {
+    for (const name of EXTRA_CHECKS) expect(REQUIRED_CHECKS).not.toContain(name);
+    const yml = ciRead('.github/workflows/ci.yml');
+    expect(yml).toContain('        project: [temas]\n        part: [1, 2, 3]\n');
+    expect(yml).toContain('      - run: pnpm bench\n');
+    // Solo la comparación con main puede quedar en rojo sin que falle la corrida: informa.
+    expect(yml.match(/continue-on-error: true/g)).toHaveLength(1);
+    expect(yml).toMatch(/name: Aspecto frente a main\n(?: {4}.*\n)*? {4}continue-on-error: true\n/);
+    // Lo que Chromium, WebKit y Android se saltan es justo lo que corre aparte: ninguna prueba se
+    // queda sin correr. «Seis temas» va solo en Chromium.
+    const config = ciRead('playwright.config.ts');
+    for (const name of ['chromium', 'webkit', 'android'])
+      expect(config).toContain(`name: '${name}',\n      grepInvert: APART,`);
+    expect(config).toContain("name: 'temas',\n      grep: APART,");
+    for (const name of ['webkit-aparte', 'android-aparte'])
+      expect(config).toContain(
+        `name: '${name}',\n      testIgnore: SIX_THEMES,\n      grep: APART,`,
+      );
+    for (const name of ['firefox', 'iphone'])
+      expect(config).toContain(`name: '${name}',\n      testIgnore: SIX_THEMES,\n      use:`);
   });
 
   // Lanza Node 15 veces: con la máquina cargada pasó de los 5 s por defecto (14/12/2026).

@@ -168,6 +168,7 @@ let nextId = 0;
       (pointerdown)="onAreaPointer($event, true)"
       (pointermove)="onAreaPointer($event, false)"
       (pointerup)="endDrag($event)"
+      (pointercancel)="endDrag($event)"
       (focusout)="rememberRecent()"
     >
       <span
@@ -231,6 +232,7 @@ let nextId = 0;
         (pointerdown)="onHuePointer($event, true)"
         (pointermove)="onHuePointer($event, false)"
         (pointerup)="endDrag($event)"
+        (pointercancel)="endDrag($event)"
         (keydown)="onHueKeydown($event)"
         (focusout)="rememberRecent()"
       >

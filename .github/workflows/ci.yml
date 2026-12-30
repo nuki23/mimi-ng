@@ -128,7 +128,7 @@ jobs:
         with:
           name: sitio
           path: dist/docs/browser
-      - run: pnpm e2e --project=${{ matrix.project }} ${{ matrix.part && format('--shard={0}/2', matrix.part) }}
+      - run: pnpm e2e --project=${{ matrix.project }} ${{ matrix.part && format('--shard={0}/{1}', matrix.part, strategy.job-total) }}
       # Todos los ejemplos y los Blocks con servidor (apps/ssr; 0.13.0). Aquí porque este check ya es
       # obligatorio en main: un trabajo aparte no lo sería. Abre Chromium, que la imagen trae en
       # todos los trabajos; va en el de Firefox porque es el más corto (el de Chromium no tiene
@@ -179,3 +179,88 @@ jobs:
         run: |
           echo "Playwright por partes: $RESULT"
           [ "$RESULT" = "success" ]
+
+  # Lo de abajo no es un check obligatorio de main (0.13.0): va aparte porque Chromium, WebKit y
+  # Android ya no tienen margen. Si falla, se ve en rojo y hay que mirarlo, pero no impide fusionar.
+
+  # Las pruebas nuevas de ventanas, accesibilidad y gestos. En Chromium corren en «Seis temas»; en
+  # Firefox y el iPhone, con el resto, en sus checks obligatorios.
+  apart:
+    name: Ventanas, accesibilidad y gestos
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: *playwright-container
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [webkit-aparte, android-aparte]
+    steps: *playwright-steps
+
+  # La prueba de los seis temas, más las de arriba en Chromium.
+  themes:
+    name: Seis temas
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: *playwright-container
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [temas]
+        part: [1, 2, 3]
+    steps: *playwright-steps
+
+  # Cuánto tardan las listas de 1.000 opciones y las tablas de 10.000 filas, con topes holgados.
+  bench:
+    name: Listas y tablas largas
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: *playwright-container
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm bench
+
+  # La misma imagen de cada ejemplo en main y aquí, en los seis temas. Informa y no falla nunca: la
+  # lista sale en el resumen de la corrida, y las imágenes distintas, en el artefacto. En un push a
+  # main compara con lo que había antes del push.
+  looks:
+    name: Aspecto frente a main
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    container: *playwright-container
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && github.event.before || 'main' }}
+          path: tmp/main
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v7
+        with:
+          name: sitio
+          path: dist/docs/browser
+      - name: Compilar main
+        working-directory: tmp/main
+        run: pnpm install --frozen-lockfile && pnpm build:docs
+      - run: node apps/docs/e2e/looks.mjs compare tmp/main/dist/docs/browser dist/docs/browser tmp/looks
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: aspecto
+          path: tmp/looks
+          retention-days: 7

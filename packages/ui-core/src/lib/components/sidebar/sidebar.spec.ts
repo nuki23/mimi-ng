@@ -135,10 +135,13 @@ describe('MimiSidebar', { timeout: 20_000 }, () => {
     const item = q<HTMLButtonElement>('[data-test="ajustes"]');
     // jsdom decide :focus-visible por el último evento de teclado o de ratón (como Tooltip).
     document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    // Solo `setTimeout`: con el reloj entero parado, a veces se perdía un pintado de Angular.
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     item.focus();
-    await settle();
     // El retraso de Tooltip (300 ms por defecto).
-    await new Promise((r) => setTimeout(r, 400));
+    await vi.advanceTimersByTimeAsync(400);
+    TestBed.tick();
+    vi.useRealTimers();
     await settle();
     const tip = document.querySelector('[role="tooltip"]');
     expect(tip?.textContent).toContain('Ajustes de la cuenta');

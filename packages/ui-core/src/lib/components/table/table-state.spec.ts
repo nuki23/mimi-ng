@@ -172,6 +172,31 @@ describe('mimiTableState (R.20, PD-2 opción C)', () => {
     expect(table.query()).toBe('zzz');
   });
 
+  it('ordena negativos y decimales por su valor, no por su texto (F 8.11)', () => {
+    expect(mimiCompareValues(-10, -5)).toBeLessThan(0);
+    expect(mimiCompareValues(1.25, 1.5)).toBeLessThan(0);
+    const table = mimiTableState([{ id: -0.5 }, { id: 2 }, { id: -10 }, { id: 1.25 }, { id: 10 }], {
+      columns: ['id'],
+      initial: { sort: { column: 'id', direction: 'asc' } },
+    });
+    expect(table.allRows().map((row) => row.id)).toEqual([-10, -0.5, 1.25, 2, 10]);
+  });
+
+  it('no guarda las filas de las páginas que ya no se ven (N 23)', () => {
+    const page = signal(CLIENTS.slice(0, 2));
+    const table = mimiTableState(page, { total: signal(5) });
+    const [first] = table.rows();
+    page.set([...page()]);
+    // La misma fila en el mismo lugar es el mismo objeto.
+    expect(table.rows()[0]).toBe(first);
+    page.set(CLIENTS.slice(2, 4));
+    expect(table.rows().map((row) => row.id)).toEqual([3, 4]);
+    page.set(CLIENTS.slice(0, 2));
+    // Al volver, se hace de nuevo: la de antes no se había guardado.
+    expect(table.rows()[0]).not.toBe(first);
+    expect(table.rows()[0].data).toBe(first.data);
+  });
+
   it('funciones compartidas con la Data Table', () => {
     expect(mimiCompareValues('', 'a')).toBe(1);
     expect(mimiCompareValues(2, 10)).toBeLessThan(0);

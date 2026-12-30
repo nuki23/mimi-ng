@@ -58,7 +58,7 @@ export class MimiPaginationPageSize {
       // Sin borde, el foco no puede ser solo el halo (1,5:1): el contorno de los botones.
       'data-[focus-visible]:[outline:2px_solid_var(--mimi-ring)] data-[focus-visible]:outline-offset-[-2px]',
       // El chevron mira hacia arriba (el panel abre arriba) y mide 14px.
-      '[&>svg:last-child]:size-3.5 [&>svg:last-child]:-scale-y-100',
+      '[&_svg[data-slot=chevron]]:size-3.5 [&_svg[data-slot=chevron]]:-scale-y-100',
       // Alto y texto de la escala del tema: `data-size` está en el anfitrión de Pagination.
       'h-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] text-[length:var(--mimi-size-text,0.8125rem)]',
     ].join(' '),

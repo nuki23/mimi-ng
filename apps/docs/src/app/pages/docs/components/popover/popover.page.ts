@@ -128,7 +128,7 @@ export const POPOVER_PAGE: DocPage = {
   accessibility: {
     points: [
       'El botón lleva `aria-haspopup="dialog"`, `aria-expanded` y `aria-controls`; un clic abre y cierra.',
-      'El panel es un `role="dialog"` no modal: Tab sale del panel hacia el resto de la página, que sigue disponible.',
+      'El panel es un `role="dialog"` no modal: Tab sale hacia el resto de la página, que sigue disponible, y el panel se cierra.',
       'Al abrir, el foco va al elemento con `autofocus` o al primero enfocable del panel.',
       'Escape o un clic fuera lo cierran, y el foco vuelve al botón.',
       'Necesita un nombre: márcalo con `mimiPopoverTitle` o usa `aria-label`. En modo desarrollo, avisa en la consola si falta.',

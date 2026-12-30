@@ -41,14 +41,14 @@ export const PROGRESS_PAGE_EN: Translation<typeof PROGRESS_PAGE> = {
       {
         title: 'Indeterminate',
         sentence:
-          'Without `value`, a segment crosses the bar. With "reduce motion", the bar pulses instead of sliding.',
+          'Without `value`, a segment crosses the bar. With "reduce motion", the whole bar stays still and lighter.',
       },
     ],
     advanced: [
       {
         title: 'Circle',
         sentence:
-          '`shape="circle"` shows the value inside; `size="sm"` is 44 px. Indeterminate spins (with "reduce motion", it pulses).',
+          '`shape="circle"` shows the value inside; `size="sm"` is 44 px. Indeterminate spins (with "reduce motion", it does not).',
       },
     ],
     custom: [
@@ -64,7 +64,7 @@ export const PROGRESS_PAGE_EN: Translation<typeof PROGRESS_PAGE> = {
       '`role="progressbar"` with `aria-valuemin`, `aria-valuemax` and, if determinate, `aria-valuenow`; the indeterminate one has `aria-busy="true"`.',
       'It does not take focus. In development it warns if it has neither `aria-label` nor `aria-labelledby`.',
       'It does not announce changes: the screen reader reads the value when it reaches the bar. If the task finishes or fails, announce it yourself, for example with a [Toast](/docs/components/toast).',
-      'With "reduce motion", the indeterminate one pulses and progress is not animated.',
+      'With "reduce motion" nothing is animated: neither the indeterminate one nor the progress.',
     ],
   },
   api: {

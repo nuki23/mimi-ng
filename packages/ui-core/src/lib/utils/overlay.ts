@@ -81,6 +81,53 @@ export function mimiPointPositions(): ConnectedPosition[] {
   ];
 }
 
+/** Una caja, en coordenadas de la ventana (un `DOMRect` sirve; un punto es una caja sin tamaño). */
+type MimiBox = Pick<DOMRect, 'top' | 'right' | 'bottom' | 'left'>;
+
+/** Por debajo de esto un panel no se achica más: no se podría usar. */
+const MIN_ROOM = 96;
+
+/**
+ * El alto del que dispone un panel: el de la posición con más sitio, entre las que caben a lo
+ * ancho (o entre todas, si ninguna cabe). Con ese tope siempre hay una posición en la que el
+ * panel entra, y el CDK la encuentra; si el panel ya es más bajo, el tope no cambia nada.
+ */
+export function mimiOverlayRoom(
+  positions: readonly ConnectedPosition[],
+  origin: MimiBox,
+  panelWidth: number,
+  view: { width: number; height: number },
+  rtl = false,
+): number {
+  const edge = { top: MIMI_VIEWPORT_MARGIN, bottom: view.height - MIMI_VIEWPORT_MARGIN };
+  let best = 0;
+  let any = 0;
+  for (const { originX, originY, overlayX, overlayY, offsetX = 0, offsetY = 0 } of positions) {
+    const y =
+      offsetY +
+      (originY === 'center' ? (origin.top + origin.bottom) / 2 : origin[originY as 'top']);
+    const room =
+      overlayY === 'top'
+        ? edge.bottom - y
+        : overlayY === 'bottom'
+          ? y - edge.top
+          : 2 * Math.min(y - edge.top, edge.bottom - y);
+    any = Math.max(any, room);
+    const start = rtl ? 'end' : 'start';
+    const x =
+      offsetX +
+      (originX === 'center'
+        ? (origin.left + origin.right) / 2
+        : originX === start
+          ? origin.left
+          : origin.right);
+    const left =
+      overlayX === 'center' ? x - panelWidth / 2 : overlayX === start ? x : x - panelWidth;
+    if (left >= 0 && left + panelWidth <= view.width) best = Math.max(best, room);
+  }
+  return Math.max(Math.floor(best || any), MIN_ROOM);
+}
+
 /** Lado en el que quedó el overlay, según la posición que eligió el CDK. */
 export function mimiPlacedSide({
   originX,
@@ -232,6 +279,14 @@ export function mimiFollowScroll(
  * (`preventScroll`). Devolverlo con un `focus()` normal hacía que el navegador volviera al campo
  * con el scroll, y la página saltaba hacia atrás. Con Escape, al elegir o con clic fuera, el foco
  * lo maneja cada componente, como siempre.
+ *
+ * También hace que quepa en la ventana (0.13.0). El CDK elige el lado con el tamaño que el panel
+ * tiene al pintarse, y no vuelve a mirar: si la lista llega después (el buscador de Select), quedaba
+ * cortada abajo aunque arriba hubiera sitio. Aquí:
+ * - `--mimi-overlay-room`, en el panel del CDK, es el alto disponible (`mimiOverlayRoom`): cada panel
+ *   lo usa como `max-height`. Cuando lo alcanza lleva `data-full`, y entonces se desplaza por dentro.
+ * - Si el panel cambia de tamaño y se sale, o si cambian la ventana o el campo, se recoloca. Si se
+ *   achica no se mueve: al filtrar, la lista no salta de lado.
  */
 @Directive({ selector: '[cdkConnectedOverlay][mimiOverlayFollow]' })
 export class MimiOverlayFollow {
@@ -244,33 +299,83 @@ export class MimiOverlayFollow {
   readonly outOfView = output<void>({ alias: 'mimiOverlayOutOfView' });
 
   constructor() {
-    let stop: (() => void) | null = null;
+    let stops: (() => void)[] = [];
+    const stop = () => {
+      for (const end of stops) end();
+      stops = [];
+    };
     const attach = this.connected.attach.subscribe(() => {
-      stop?.();
+      stop();
       const origin = originElement(this.connected.origin);
-      stop = origin
-        ? mimiFollowScroll(
-            origin,
-            () => this.connected.overlayRef?.updatePosition(),
-            () => {
-              mimiReturnFocusInPlace(
-                this.connected.overlayRef?.overlayElement,
-                this.returnFocus() ?? origin,
-              );
-              this.outOfView.emit();
-            },
-          )
-        : null;
+      stops.push(this.keepInside(origin));
+      if (!origin) return;
+      stops.push(
+        mimiFollowScroll(
+          origin,
+          () => this.place(),
+          () => {
+            mimiReturnFocusInPlace(
+              this.connected.overlayRef?.overlayElement,
+              this.returnFocus() ?? origin,
+            );
+            this.outOfView.emit();
+          },
+        ),
+      );
     });
-    const detach = this.connected.detach.subscribe(() => {
-      stop?.();
-      stop = null;
-    });
+    const detach = this.connected.detach.subscribe(stop);
     inject(DestroyRef).onDestroy(() => {
       attach.unsubscribe();
       detach.unsubscribe();
-      stop?.();
+      stop();
     });
+  }
+
+  /** Sigue el tamaño del panel, del campo y de la ventana. Devuelve la función que deja de hacerlo. */
+  private keepInside(origin: HTMLElement | null): () => void {
+    const pane = this.connected.overlayRef?.overlayElement;
+    const view = pane?.ownerDocument.defaultView;
+    // El servidor (SSR) no maqueta.
+    if (!pane || !view || typeof ResizeObserver === 'undefined') return () => undefined;
+    this.measure(pane);
+    const place = () => this.place();
+    view.addEventListener('resize', place);
+    const sizes = new ResizeObserver((entries) => {
+      if (origin && entries.some((entry) => entry.target === origin)) return this.place();
+      const { height } = this.measure(pane);
+      const { top, bottom } = pane.getBoundingClientRect();
+      if (top < 0 || bottom > height) this.connected.overlayRef?.updatePosition();
+    });
+    sizes.observe(pane);
+    if (origin) sizes.observe(origin);
+    return () => {
+      view.removeEventListener('resize', place);
+      sizes.disconnect();
+    };
+  }
+
+  private place(): void {
+    const ref = this.connected.overlayRef;
+    if (!ref?.hasAttached()) return;
+    this.measure(ref.overlayElement);
+    ref.updatePosition();
+  }
+
+  /** Escribe el alto disponible en el panel, y si el panel lo llena. Devuelve el de la ventana. */
+  private measure(pane: HTMLElement): { height: number } {
+    const { clientWidth: width, clientHeight: height } = pane.ownerDocument.documentElement;
+    const room = mimiOverlayRoom(
+      this.connected.positions,
+      originBox(this.connected.origin),
+      pane.offsetWidth,
+      { width, height },
+      this.connected.overlayRef?.getDirection() === 'rtl',
+    );
+    pane.style.setProperty('--mimi-overlay-room', `${room}px`);
+    pane
+      .querySelector('[data-mimi-overlay-panel]')
+      ?.toggleAttribute('data-full', pane.offsetHeight >= room);
+    return { height };
   }
 }
 
@@ -298,6 +403,21 @@ function originElement(origin: CdkConnectedOverlay['origin']): HTMLElement | nul
   if (origin && 'elementRef' in origin) return origin.elementRef.nativeElement as HTMLElement;
   return null;
 }
+
+/** La caja del origen: la del elemento o, si es un punto (Context Menu), ese punto. */
+function originBox(origin: CdkConnectedOverlay['origin']): MimiBox {
+  const element = originElement(origin);
+  if (element) return element.getBoundingClientRect();
+  const { x = 0, y = 0, width = 0, height = 0 } = (origin ?? {}) as Partial<DOMRect>;
+  return { top: y, left: x, right: x + width, bottom: y + height };
+}
+
+/**
+ * Las clases de un panel que entra en la ventana: el alto disponible como tope y, solo cuando lo
+ * llena (`data-full`), el scroll por dentro (siempre puesto recortaría la flecha y los anillos).
+ */
+export const MIMI_OVERLAY_FIT_CLASSES =
+  'max-h-[var(--mimi-overlay-room,none)] data-full:overflow-y-auto data-full:overscroll-contain data-full:*:shrink-0';
 
 /**
  * Se resuelve cuando terminan las animaciones del elemento (la de salida). Sin animaciones

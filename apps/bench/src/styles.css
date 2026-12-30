@@ -1,0 +1,7 @@
+@import 'tailwindcss' source(none);
+@import '../../../packages/ui-core/src/lib/theme/theme-base.css';
+@import '@angular/cdk/overlay-prebuilt.css';
+
+@source '.';
+@source '../../../packages/ui-core/src';
+@source not '../../../packages/ui-core/src/**/*.spec.ts';

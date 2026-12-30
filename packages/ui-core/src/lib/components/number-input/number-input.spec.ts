@@ -232,18 +232,22 @@ describe('MimiNumberInput', () => {
     const { inc, host, fixture, root } = await setup();
     const before = root.querySelector<HTMLElement>('[data-test="before"]')!;
     before.focus();
+    vi.useFakeTimers();
     const down = new PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0 });
     inc.dispatchEvent(down);
     expect(down.defaultPrevented).toBe(true);
-    await settle(fixture);
+    await vi.advanceTimersByTimeAsync(20);
     expect(host.value()).toBe(4);
     expect(document.activeElement).toBe(before);
-    await new Promise((r) => setTimeout(r, 560));
+    await vi.advanceTimersByTimeAsync(560);
     inc.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
-    await settle(fixture);
-    expect(host.value()!).toBeGreaterThan(4);
-    // El click que sigue al pointerdown no suma otro paso.
     const value = host.value();
+    expect(value!).toBeGreaterThan(4);
+    // Al soltar, para.
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(host.value()).toBe(value);
+    vi.useRealTimers();
+    // El click que sigue al pointerdown no suma otro paso.
     inc.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     await settle(fixture);
     expect(host.value()).toBe(value);

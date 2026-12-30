@@ -196,11 +196,14 @@ const SEARCH_CLASSES = cn(
   lightStyles,
   'mimi-shape flex h-[var(--mimi-command-input-h,var(--mimi-command-input-height,52px))] shrink-0 items-center gap-2.5 pr-3.5 pl-[var(--mimi-panel-field-px,1rem)]',
   'rounded-[var(--mimi-field-radius,0px)] border-[length:var(--mimi-panel-field-width,0_0_var(--mimi-border-width,1px))] border-[color:var(--mimi-panel-field,var(--mimi-border))] bg-[color:var(--mimi-soft-bg,transparent)]',
+  // En alto contraste no hay anillo (es una sombra): un contorno, como los demás campos.
+  'forced-colors:focus-within:[outline:2px_solid_Highlight] forced-colors:outline-offset-[-2px]',
   'mimi-transition focus-within:border-[color:var(--mimi-panel-field-focus,var(--mimi-border))] focus-within:shadow-[shadow:var(--mimi-panel-field-ring,0_0_transparent)]',
 );
 
+// `w-full`: sin él, el ancho natural del <input> ensancha una columna estrecha.
 const INPUT_CLASSES =
-  'h-full min-w-0 flex-1 bg-transparent text-[length:var(--mimi-command-text,var(--mimi-command-input-font-size,0.9375rem))] text-foreground outline-none placeholder:text-muted-foreground';
+  'h-full w-full min-w-0 flex-1 bg-transparent text-[length:var(--mimi-command-text,var(--mimi-command-input-font-size,0.9375rem))] text-foreground outline-none placeholder:text-muted-foreground';
 
 const KBD_CLASSES =
   'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[min(5px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[5px] font-mono text-[0.6875rem] text-muted-foreground';
@@ -214,10 +217,10 @@ const CLOSE_CLASSES = cn(
 );
 
 const ESC_CLASSES =
-  'inline-flex pointer-coarse:hidden h-[22px] shrink-0 items-center rounded-[min(5px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[7px] font-mono text-[0.6875rem] text-muted-foreground';
+  'inline-flex pointer-coarse:hidden h-[1.375rem] shrink-0 items-center rounded-[min(5px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[7px] font-mono text-[0.6875rem] text-muted-foreground';
 
 const FOOTER_KBD_CLASSES =
-  'inline-flex h-[18px] items-center rounded-[min(4px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border px-[5px] font-mono text-[0.65625rem]';
+  'inline-flex h-[1.125rem] items-center rounded-[min(4px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border px-[5px] font-mono text-[0.65625rem]';
 
 const LIST_CLASSES =
   'mt-[var(--mimi-panel-gap,0px)] max-h-[var(--mimi-command-list-height,332px)] p-[var(--mimi-panel-list-p,0.375rem)]';
@@ -473,7 +476,7 @@ export class MimiCommand<T = unknown> {
   protected readonly kbdClasses = KBD_CLASSES;
   protected readonly footerKbdClasses = FOOTER_KBD_CLASSES;
   protected readonly footerClasses =
-    'mt-[var(--mimi-panel-gap,0px)] flex h-10 shrink-0 items-center gap-4 border-t-[length:var(--mimi-border-width,1px)] border-border px-4 text-xs text-muted-foreground';
+    'mt-[var(--mimi-panel-gap,0px)] flex min-h-10 shrink-0 flex-wrap content-center items-center gap-x-4 gap-y-1 py-1 border-t-[length:var(--mimi-border-width,1px)] border-border px-4 text-xs text-muted-foreground';
   protected readonly listClasses = LIST_CLASSES;
   protected readonly optionClasses = OPTION_CLASSES;
   protected readonly classes = computed(() => cn(HOST_CLASSES, this.userClass()));

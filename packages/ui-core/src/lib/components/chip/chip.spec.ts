@@ -54,7 +54,7 @@ describe('MimiChip', () => {
     expect(button()).toBeNull();
     expect(chip().className).toContain('bg-destructive-soft');
     expect(chip().className).toContain('h-8');
-    expect(chip().className).not.toContain('h-[var(--mimi-chip-height');
+    expect(chip().className).not.toContain('h-[var(--mimi-chip-h,');
   });
 
   it('anuncios de agregar y quitar en polite', async () => {

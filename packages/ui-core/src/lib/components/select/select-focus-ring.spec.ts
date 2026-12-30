@@ -94,6 +94,6 @@ describe('Select: anillo de foco solo con el teclado', () => {
     expect(box.className).toContain(
       'data-[focus-visible]:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))]',
     );
-    expect(box.className).not.toContain(':focus]:ring-3');
+    expect(box.className).not.toMatch(/:focus\]?:ring-/);
   });
 });

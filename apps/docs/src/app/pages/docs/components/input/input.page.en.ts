@@ -60,7 +60,7 @@ export const INPUT_PAGE_EN: Translation<typeof INPUT_PAGE> = {
     points: [
       'It is the native `<input>`: keyboard, focus, autofill and the screen reader work as usual.',
       'Name it with a `<label for>`, `aria-label` or `aria-labelledby`; inside `mimi-form-field`, the label is linked for you.',
-      'With an error, it has `aria-invalid="true"`; the `mimi-form-field` message goes in its `aria-describedby`.',
+      'With an error, it has `aria-invalid="true"`; the `mimi-form-field` message goes in its `aria-describedby`. Besides the red, a 1px inner edge; on a field with no border, remove it with `aria-invalid:inset-ring-0`.',
       'The red shows when the field is invalid and was already touched or modified, not on page load.',
     ],
   },

@@ -12,6 +12,7 @@ import {
   Injector,
   TemplateRef,
   ViewContainerRef,
+  afterEveryRender,
   afterNextRender,
   afterRenderEffect,
   booleanAttribute,
@@ -66,6 +67,7 @@ import {
   mimiFilterSections,
   mimiListSections,
   mimiNormalizeText,
+  mimiRowFinder,
 } from '@/components/ui/option-list/option-list';
 import {
   MIMI_OVERLAY_CONFIG,
@@ -252,8 +254,9 @@ const CHEVRON_WITH_CLEAR_CLASSES = cn(
   'group-hover/select:hidden group-data-[focus-keyboard]/select:hidden group-data-[state=open]/select:hidden [@media(hover:none)]:hidden',
 );
 
+// En una ventana baja se achica la lista (que ya se desplaza), no el buscador.
 const PANEL_CLASSES =
-  'mimi-list-shape w-full max-w-[calc(100vw_-_16px)] overflow-hidden rounded-[var(--mimi-select-radius,var(--mimi-radius-panel,var(--mimi-list-panel-radius,var(--mimi-radius,0.75rem))))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-select-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
+  'mimi-list-shape flex max-h-[var(--mimi-overlay-room,none)] w-full max-w-[calc(100vw_-_16px)] flex-col overflow-hidden rounded-[var(--mimi-select-radius,var(--mimi-radius-panel,var(--mimi-list-panel-radius,var(--mimi-radius,0.75rem))))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-select-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
 
 /**
  * La barra del buscador: del alto de una opción y con el ícono donde empieza su texto. En la hoja,
@@ -371,7 +374,7 @@ const SEARCH_INPUT_CLASSES =
           <svg
             aria-hidden="true"
             data-slot="spinner"
-            class="size-4 shrink-0 animate-[mimi-spin_0.8s_linear_infinite] text-muted-foreground"
+            class="size-4 shrink-0 animate-[mimi-spin_0.8s_linear_infinite] motion-reduce:animate-none text-muted-foreground"
             fill="none"
             stroke="currentColor"
             stroke-width="2"
@@ -813,10 +816,13 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
     return value != null && this.compare()(option.value as T, value);
   }
 
+  private readonly find = computed(() =>
+    mimiRowFinder(this.rows() as MimiListRow<T>[], this.compare()),
+  );
+
   /** Rodeo: aria compara por identidad, así que cada opción lleva una clave interna. */
   protected readonly selectedKey = computed(() => {
-    const value = this.value();
-    return this.rows().find((row) => this.matches(row.option, value))?.key ?? null;
+    return this.find()(this.value())?.key ?? null;
   });
   /** Lo que pinta la lista (el check y `aria-selected`): la clave elegida, si la hay. */
   protected readonly selectedKeys = computed(() => {
@@ -829,12 +835,12 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
    * última para seguir mostrando su texto.
    */
   protected readonly selectedOption = linkedSignal<
-    { value: T | null; rows: MimiListRow[] },
+    { value: T | null; find: (value: T | null) => MimiListRow<T> | undefined },
     MimiOption | null
   >({
-    source: () => ({ value: this.value(), rows: this.rows() }),
-    computation: ({ value, rows }, previous) => {
-      const found = rows.find((row) => this.matches(row.option, value))?.option;
+    source: () => ({ value: this.value(), find: this.find() }),
+    computation: ({ value, find }, previous) => {
+      const found = find(value)?.option;
       if (found) return found;
       const last = previous?.value;
       return last && this.matches(last, value) ? last : null;
@@ -880,6 +886,25 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
     const input = this.searchInput()?.nativeElement;
     if (!input || this.state() !== 'open') return;
     untracked(() => afterNextRender({ read: () => input.focus() }, { injector: this.injector }));
+  });
+
+  /** Se abrió con Inicio o Fin: la lista empieza por ese extremo en cuanto existe. */
+  private readonly startAt = signal<'first' | 'last' | null>(null);
+  private readonly startAtEdge = effect(() => {
+    const list = this.list();
+    const edge = this.startAt();
+    if (!list || !edge) return;
+    if (edge === 'first') list.gotoFirst();
+    else list.gotoLast();
+    this.startAt.set(null);
+  });
+
+  /**
+   * Rodeo: aria pone `aria-autocomplete="list"` en todo combobox con lista. En un botón no se
+   * escribe nada, así que no lo lleva.
+   */
+  private readonly noAutocomplete = afterEveryRender({
+    mixedReadWrite: () => this.trigger().nativeElement.removeAttribute('aria-autocomplete'),
   });
 
   /** Enfoca el disparador. Lo usa Signal Forms para llevar el foco al campo con error. */
@@ -972,6 +997,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
   }
 
   private hide(): void {
+    this.startAt.set(null);
     if (!this.rendered()) {
       this.state.set('closed');
       return;
@@ -1093,6 +1119,13 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
       // Rodeo: aria solo abre con ↓, Enter y Espacio (sin modificadores).
       if (key === 'ArrowUp' || (key === 'ArrowDown' && altKey)) {
         event.preventDefault();
+        this.setOpen(true);
+        return;
+      }
+      // Como el `<select>` nativo y la APG: Inicio y Fin abren en la primera o la última.
+      if ((key === 'Home' || key === 'End') && !altKey && !event.shiftKey && !this.readonly()) {
+        event.preventDefault();
+        this.startAt.set(key === 'Home' ? 'first' : 'last');
         this.setOpen(true);
         return;
       }

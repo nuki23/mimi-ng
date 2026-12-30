@@ -307,7 +307,7 @@ describe('MimiButton', () => {
     expect(button.classList).toContain('w-full');
     expect(button.classList).not.toContain('bg-primary');
     expect(button.classList).not.toContain(
-      'h-[var(--mimi-button-height,var(--mimi-control-height,2.5rem))]',
+      'h-[var(--mimi-button-h,var(--mimi-button-height,var(--mimi-control-height,2.5rem)))]',
     );
   });
 

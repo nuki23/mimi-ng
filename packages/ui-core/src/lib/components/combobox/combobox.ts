@@ -32,6 +32,7 @@ import { MimiChip } from '@/components/ui/chip';
 import { injectMimiChipAnnouncer } from '@/components/ui/chip/chip';
 import {
   MIMI_LIST_CREATE_KEY,
+  MimiCaretKeys,
   type MimiListFilter,
   type MimiListOption,
   type MimiListOptionContext,
@@ -47,6 +48,7 @@ import {
   mimiFilterSections,
   mimiListSections,
   mimiNormalizeText,
+  mimiRowFinder,
 } from '@/components/ui/option-list/option-list';
 import { cn } from '@/components/ui/utils/cn';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
@@ -131,16 +133,18 @@ const BOX_MODE_CLASSES = {
     'min-h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] flex-wrap gap-1.5 py-[5px] pl-1.5 in-data-[size=sm]:py-[3px]',
 } as const;
 
+// `w-full`: sin él, el ancho natural del <input> (unas 20 letras) ensancha una columna estrecha.
 const INPUT_BASE =
-  'min-w-0 flex-1 border-0 bg-transparent font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
+  'w-full min-w-0 flex-1 border-0 bg-transparent font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
 const INPUT_MODE_CLASSES = {
   single: cn(INPUT_BASE, 'h-full p-0'),
   // El alto del campo sigue al del chip (la escala del tema), para que la caja no crezca en `sm`.
   multiple: cn(INPUT_BASE, 'h-[var(--mimi-chip-h,var(--mimi-chip-height,26px))] min-w-20 px-1'),
 } as const;
 
+// En una ventana baja se achica la lista, que ya se desplaza.
 const PANEL_CLASSES =
-  'mimi-list-shape w-full overflow-hidden rounded-[var(--mimi-combobox-radius,var(--mimi-radius-panel,var(--mimi-list-panel-radius,var(--mimi-radius,0.75rem))))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-combobox-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
+  'mimi-list-shape flex max-h-[var(--mimi-overlay-room,none)] w-full flex-col overflow-hidden rounded-[var(--mimi-combobox-radius,var(--mimi-radius-panel,var(--mimi-list-panel-radius,var(--mimi-radius,0.75rem))))] border-[length:var(--mimi-border-width,1px)] border-border bg-[color:var(--mimi-combobox-menu-bg,var(--mimi-popover))] font-sans text-sm text-popover-foreground shadow-[shadow:var(--mimi-combobox-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))] outline-none';
 
 const LIST_CLASSES = cn(
   'max-h-[var(--mimi-combobox-menu-max-height,228px)]',
@@ -239,6 +243,7 @@ export class MimiComboboxOption {
     MimiOptionList,
     MimiChip,
     MimiSheetOverlay,
+    MimiCaretKeys,
   ],
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiCombobox }],
   template: `
@@ -275,6 +280,7 @@ export class MimiComboboxOption {
         #field
         #combobox="ngCombobox"
         ngCombobox
+        mimiCaretKeys
         type="text"
         autocomplete="off"
         [id]="controlId()"
@@ -309,7 +315,7 @@ export class MimiComboboxOption {
           <svg
             aria-hidden="true"
             data-slot="spinner"
-            class="size-4 shrink-0 animate-[mimi-spin_0.8s_linear_infinite] text-muted-foreground"
+            class="size-4 shrink-0 animate-[mimi-spin_0.8s_linear_infinite] motion-reduce:animate-none text-muted-foreground"
             fill="none"
             stroke="currentColor"
             stroke-width="2"
@@ -436,6 +442,7 @@ export class MimiComboboxOption {
             #sheetField
             #sheetCombobox="ngCombobox"
             ngCombobox
+            mimiCaretKeys
             type="text"
             autocomplete="off"
             [alwaysExpanded]="true"
@@ -725,11 +732,13 @@ export class MimiCombobox<T = unknown>
     return value == null || Array.isArray(value) ? [] : [value];
   });
 
+  private readonly find = computed(() => mimiRowFinder(this.rows(), this.compare()));
+
   /** Rodeo: aria compara por identidad, así que cada opción lleva una clave interna. */
   protected readonly selectedKeys = computed(() => {
-    const rows = this.rows();
+    const find = this.find();
     return this.values().flatMap((value) => {
-      const key = rows.find((row) => this.matches(row.option, value))?.key;
+      const key = find(value)?.key;
       return key === undefined ? [] : [key];
     });
   });
@@ -739,15 +748,14 @@ export class MimiCombobox<T = unknown>
    * el servidor), se conserva la última conocida para seguir mostrando su texto.
    */
   protected readonly chips = linkedSignal<
-    { values: T[]; rows: MimiListRow<T>[] },
+    { values: T[]; find: (value: T) => MimiListRow<T> | undefined },
     MimiListOption<T>[]
   >({
-    source: () => ({ values: this.values(), rows: this.rows() }),
-    computation: ({ values, rows }, previous) =>
+    source: () => ({ values: this.values(), find: this.find() }),
+    computation: ({ values, find }, previous) =>
       values.flatMap((value) => {
         const found =
-          rows.find((row) => this.matches(row.option, value))?.option ??
-          previous?.value.find((option) => this.matches(option, value));
+          find(value)?.option ?? previous?.value.find((option) => this.matches(option, value));
         return found ? [found] : [];
       }),
   });
@@ -781,12 +789,12 @@ export class MimiCombobox<T = unknown>
     const query = this.query().trim();
     return query ? this.texts.noResults(query) : this.texts.noOptions;
   });
-  /** Anuncio de la cantidad de resultados mientras se escribe. */
-  protected readonly status = computed(() =>
-    this.open() && this.query() && !this.loading() && this.count() > 0
-      ? this.texts.results(this.count())
-      : '',
-  );
+  /** Lo que se anuncia: que carga o, al escribir, la cantidad de resultados. */
+  protected readonly status = computed(() => {
+    if (!this.open()) return '';
+    if (this.loading()) return this.texts.loading;
+    return this.query() && this.count() > 0 ? this.texts.results(this.count()) : '';
+  });
 
   /** Abierto (aria-expanded). */
   protected readonly open = signal(false);

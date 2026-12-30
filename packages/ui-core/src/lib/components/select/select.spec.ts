@@ -356,15 +356,21 @@ describe('MimiSelect', { timeout: 20_000 }, () => {
   });
 
   it('Espacio abre y elige, pero dentro de una búsqueda por letra es parte del texto', async () => {
-    const { h, trigger, press } = await setup();
+    // Con la hora de cada tecla puesta: en una máquina lenta, «c» y el espacio podían quedar a más de
+    // 500 ms y la búsqueda ya había terminado (0.13.0).
+    const { fixture, h, trigger } = await setup();
     const btn = trigger('plain');
     btn.focus();
-    await press(btn, ' ');
+    await pressAt(fixture, btn, ' ', 10_000);
     expect(btn.getAttribute('aria-expanded')).toBe('true');
-    await press(btn, 'c');
-    await press(btn, ' ');
+    await pressAt(fixture, btn, 'c', 11_000);
+    await pressAt(fixture, btn, ' ', 11_100);
     expect(btn.getAttribute('aria-expanded')).toBe('true');
     expect(h.country()).toBeNull();
+    // Pasada la pausa, el espacio elige la activa.
+    await pressAt(fixture, btn, ' ', 12_000);
+    expect(btn.getAttribute('aria-expanded')).toBe('false');
+    expect(h.country()).toBe('CL');
   });
 
   it('Tab (el foco sale) cierra sin elegir y marca el control como tocado', async () => {
@@ -376,6 +382,15 @@ describe('MimiSelect', { timeout: 20_000 }, () => {
     await settle(fixture);
     expect(panel()).toBeNull();
     expect(h.country()).toBeNull();
+
+    const field = trigger('reactive');
+    field.focus();
+    await press(field, 'ArrowDown');
+    expect(h.group.controls.number.touched).toBe(false);
+    root.querySelector<HTMLElement>('[data-test="after"]')!.focus();
+    await settle(fixture);
+    expect(panel()).toBeNull();
+    expect(h.group.controls.number.touched).toBe(true);
   });
 
   it('limpiar: aparece con valor, quita el valor y deja el foco en el disparador', async () => {
@@ -764,7 +779,7 @@ describe('MimiSelect', { timeout: 20_000 }, () => {
     expect(panel()!.classList).toContain('rounded-none');
     expect(panel()!.classList).toContain('shadow-none');
     expect(panel()!.classList).not.toContain(
-      'shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-shadow-popover))]',
+      'shadow-[shadow:var(--mimi-select-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
     );
   });
 

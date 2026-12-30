@@ -92,7 +92,7 @@ describe('Table (R.20): directivas de estilo sobre la tabla nativa', () => {
     expect(all('thead th')[2].classList).toContain('text-end');
     await update(() => host.extra.set('text-base'));
     expect(table.classList).toContain('text-base');
-    expect(table.classList).not.toContain('text-[length:var(--mimi-table-font-size,13px)]');
+    expect(table.classList).not.toContain('text-[length:var(--mimi-table-font-size,0.8125rem)]');
   });
 
   it('@for y @if libres, y filas de otro tipo (la de totales, con th scope="row")', async () => {

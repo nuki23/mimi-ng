@@ -153,14 +153,15 @@ describe('MimiProgress', () => {
     expect(el().textContent!.trim()).toBe('');
   });
 
-  it('movimiento reducido: la barra y el círculo indeterminados laten', async () => {
+  it('movimiento reducido: la barra y el círculo indeterminados se quedan quietos', async () => {
     const { el, fill, host, update } = await setup();
     await update(() => host.value.set(null));
-    expect(fill().getAttribute('class')).toContain('motion-reduce:animate-mimi-pulse');
+    expect(fill().getAttribute('class')).toContain('motion-reduce:animate-none');
     expect(fill().getAttribute('class')).toContain('motion-reduce:w-full');
+    expect(fill().getAttribute('class')).toContain('motion-reduce:opacity-45');
     await update(() => host.shape.set('circle'));
     expect(el().querySelector('svg')!.getAttribute('class')).toContain(
-      'motion-reduce:animate-mimi-pulse',
+      'motion-reduce:animate-none',
     );
     // El determinado no anima su avance.
     await update(() => host.value.set(30));

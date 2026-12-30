@@ -52,20 +52,7 @@ export async function createWorkspace(
   return tree;
 }
 
-/**
- * Tiempo máximo de la **primera** prueba asíncrona de cada archivo que crea un workspace
- * (`init`, `ui`, `blocks`, `pages` y `renamed`; decidido por el usuario el 14/11/2026, M.12). Es
- * la primera que crea un workspace y corre un schematic en su worker: dentro de `pnpm test`
- * completo pasó de los 5 s de Vitest, aunque sola tarda 1–3 s. El resto sigue con 5 s.
- *
- * La causa (M.32, 09/12/2026): el arranque en frío del worker. La primera vez se cargan
- * `@angular-devkit/schematics/testing` (unos 350 ms en reposo) y el schematic `application` de
- * `@schematics/angular` (unos 220 ms la primera vez, 27 ms después); con el disco y la memoria
- * ocupados (servidor de e2e y Playwright a la vez) esa carga se multiplica. La carga de CPU sola no
- * lo reproduce (223 de 223 con 60 hilos ocupados). `init.spec.ts` era el único archivo sin este
- * límite: `cold-start.spec.ts` comprueba que ninguno lo pierda.
- */
-export const COLD_START_TIMEOUT = 20_000;
+export { COLD_START_TIMEOUT } from './timeouts';
 
 export const snapshot = (tree: UnitTestTree) =>
   Object.fromEntries(tree.files.map((file) => [file, tree.readContent(file)]));

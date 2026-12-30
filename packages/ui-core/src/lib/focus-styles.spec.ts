@@ -63,16 +63,16 @@ const ALLOWED: Record<string, { count: number; why: string }> = {
     why: 'Botón: el anillo lo pinta la caja con data-[focus-visible] (origen del foco, FocusMonitor). Panel: la opción activa lleva fondo (la lista es la de option-list desde la M.9). Buscador: tiene el cursor de texto y la opción activa.',
   },
   'components/popover/popover.ts': {
-    count: 2,
-    why: 'Panel (y su contenido en la hoja, R.34): recibe el foco al abrir solo si no hay nada enfocable dentro (cdk).',
+    count: 1,
+    why: 'El contenido en la hoja (R.34): el foco va al marco de la hoja, que tiene su anillo. El panel del escritorio lleva el suyo.',
   },
   'utils/sheet.ts': {
-    count: 2,
-    why: 'La hoja (R.34) y el contenedor del cdk: el contenedor recibe el foco al abrir si el contenido no tiene nada enfocable, como Dialog.',
+    count: 1,
+    why: 'El contenedor del cdk recibe el foco al abrir si el contenido no tiene nada enfocable: el anillo lo pinta el marco de la hoja, por dentro.',
   },
   'components/dialog/dialog.ts': {
-    count: 2,
-    why: 'Panel y contenedor del cdk: reciben el foco al abrir (autoFocus) para que el lector lea el título.',
+    count: 1,
+    why: 'El contenedor del cdk recibe el foco al abrir si no hay nada enfocable, para que el lector lea el título: el anillo lo pinta el panel.',
   },
   'components/image-preview/image-preview.ts': {
     count: 1,

@@ -69,6 +69,7 @@ export const TOOLTIP_PAGE_EN: Translation<typeof TOOLTIP_PAGE> = {
       'With reduced motion, it appears and disappears without animation.',
     ],
     more: [
+      'The `mimiTooltipShortcut` shortcut also goes in `aria-keyshortcuts`, unless you set your own.',
       'On a touch screen with a keyboard attached, it does appear when you reach it with Tab.',
       'A long press does not open it: it would clash with the system menu and selection.',
     ],

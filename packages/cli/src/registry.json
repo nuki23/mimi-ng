@@ -71,7 +71,16 @@
       "peerDependencies": {
         "@angular/cdk": "^22.3.2"
       },
-      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/overlay-config"]
+      "registryDependencies": [
+        "utils/cn",
+        "utils/control-styles",
+        "utils/overlay-config",
+        "utils/scroll-stop"
+      ]
+    },
+    "utils/scroll-stop": {
+      "type": "util",
+      "files": ["utils/scroll-stop.ts"]
     },
     "menu": {
       "type": "util",
@@ -247,7 +256,13 @@
         "@angular/cdk": "^22.3.2"
       },
       "cssImports": ["@angular/cdk/overlay-prebuilt.css"],
-      "registryDependencies": ["utils/cn", "utils/control-styles", "utils/overlay", "utils/size"]
+      "registryDependencies": [
+        "utils/cn",
+        "utils/control-styles",
+        "utils/overlay",
+        "utils/scroll-stop",
+        "utils/size"
+      ]
     },
     "tabs": {
       "type": "component",
@@ -322,6 +337,7 @@
         "toggle-group",
         "utils/cn",
         "utils/overlay-config",
+        "utils/scroll-stop",
         "utils/size"
       ]
     },
@@ -762,6 +778,7 @@
       "cssImports": ["@angular/cdk/overlay-prebuilt.css"],
       "registryDependencies": [
         "utils/cn",
+        "utils/control-styles",
         "utils/overlay",
         "utils/overlay-config",
         "utils/sheet",

@@ -165,6 +165,7 @@ export const COMBOBOX_PAGE: DocPage = {
     ],
     more: [
       'Alt+↓ abre y Alt+↑ cierra. Con la lista cerrada, Escape vacía el campo.',
+      'Re Pág y Av Pág avanzan diez opciones; Inicio y Fin mueven el cursor del texto.',
       'En el múltiple, Supr con el campo vacío quita todos los chips; Escape cerrado solo vacía lo escrito; al quitar un chip, el foco vuelve al campo. La ayuda de debajo describe al campo.',
       'La X de limpiar se ve con el ratón encima, con el foco dentro o con el panel abierto; en pantallas táctiles, siempre que haya valor.',
     ],

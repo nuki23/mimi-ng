@@ -87,7 +87,7 @@ export const PROGRESS_PAGE: DocPage = {
         id: 'indeterminate',
         title: 'Indeterminada',
         sentence:
-          'Sin `value`, un tramo cruza la barra. Con «reducir movimiento», la barra late en lugar de desplazarse.',
+          'Sin `value`, un tramo cruza la barra. Con «reducir movimiento», la barra entera se ve quieta y más clara.',
         component: ProgressIndeterminateExample,
         source: indeterminateSource as string,
       },
@@ -97,7 +97,7 @@ export const PROGRESS_PAGE: DocPage = {
         id: 'circle',
         title: 'Círculo',
         sentence:
-          '`shape="circle"` muestra el valor dentro; `size="sm"` mide 44 px. El indeterminado gira (con «reducir movimiento», late).',
+          '`shape="circle"` muestra el valor dentro; `size="sm"` mide 44 px. El indeterminado gira (con «reducir movimiento», no).',
         component: ProgressCircleExample,
         source: circleSource as string,
       },
@@ -118,7 +118,7 @@ export const PROGRESS_PAGE: DocPage = {
       '`role="progressbar"` con `aria-valuemin`, `aria-valuemax` y, si es determinado, `aria-valuenow`; el indeterminado lleva `aria-busy="true"`.',
       'No recibe el foco. En desarrollo avisa si no tiene `aria-label` ni `aria-labelledby`.',
       'No anuncia los cambios: el lector lee el valor cuando llega a la barra. Si la tarea termina o falla, avísalo tú, por ejemplo con un [Toast](/docs/components/toast).',
-      'Con «reducir movimiento», el indeterminado late y el avance no se anima.',
+      'Con «reducir movimiento» no se anima nada: ni el indeterminado ni el avance.',
     ],
   },
   api: {

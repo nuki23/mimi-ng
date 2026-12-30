@@ -121,7 +121,10 @@ describe('MimiInputOtp', () => {
     expect(active[0]).toBe(boxes('plain')[2]);
     expect(active[0].className).toContain('ring-ring-soft');
     const caret = active[0].querySelector('[data-slot="caret"]')!;
-    expect(caret.className).toContain('animate-[mimi-caret_1s_steps(1)_infinite]');
+    // En un tema sin movimiento (Tinta), ni parpadea ni se sacude: la escala la apaga.
+    expect(caret.className).toContain(
+      'animate-[mimi-caret_calc(1s*var(--mimi-motion-scale,1))_steps(1)_infinite]',
+    );
     expect(caret.className).toContain('motion-reduce:animate-none');
     input('plain').blur();
     await settle(fixture);
@@ -153,7 +156,9 @@ describe('MimiInputOtp', () => {
     expect(boxes('reactive').some((b) => b.className.includes('ring-destructive-ring'))).toBe(
       false,
     );
-    expect(reactive.className).toContain('data-[invalid]:animate-[mimi-shake_.4s]');
+    expect(reactive.className).toContain(
+      'data-[invalid]:animate-[mimi-shake_calc(.4s*var(--mimi-motion-scale,1))]',
+    );
     expect(reactive.className).toContain('motion-reduce:data-[invalid]:animate-none');
   });
 

@@ -24,9 +24,11 @@ import {
   viewChild,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { buttonFocusOutsideStyles } from '@/components/ui/utils/control-styles';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_OVERLAY_ANIMATION,
+  MIMI_OVERLAY_FIT_CLASSES,
   MIMI_VIEWPORT_MARGIN,
   MimiOverlayFollow,
   type MimiOverlayAlign,
@@ -111,6 +113,7 @@ export class MimiPopoverOutlet {
       [mimiSheetDescribedby]="descriptionId()"
       [mimiSheetSize]="sized.effective()"
       (mimiSheetClose)="close()"
+      (mimiSheetDetach)="close()"
     >
       <div data-mimi-popover-sheet-body [id]="panelId" [class]="sheetBodyClasses()">
         @if (content(); as content) {
@@ -153,6 +156,7 @@ export class MimiPopoverOutlet {
         [attr.data-size]="sized.effective()"
         [attr.inert]="state() === 'closed' ? '' : null"
         [style.--mimi-popover-arrow-offset]="arrowOffset()"
+        (focusout)="onFocusOut($event)"
       >
         @if (arrow()) {
           <span aria-hidden="true" [attr.data-side]="placedSide()" [class]="arrowClasses"></span>
@@ -250,10 +254,13 @@ export class MimiPopover {
 
   protected readonly panelClasses = computed(() =>
     cn(
-      'relative flex w-[var(--mimi-popover-w,300px)] max-w-[calc(100vw_-_16px)] flex-col gap-3 outline-none',
+      'relative flex w-[var(--mimi-popover-w,300px)] max-w-[calc(100vw_-_16px)] flex-col gap-3',
+      // El panel recibe el foco si dentro no hay nada que enfocar: con el teclado, se ve.
+      buttonFocusOutsideStyles,
       'rounded-[var(--mimi-popover-radius,var(--mimi-radius-table,var(--mimi-radius)))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-popover-border,var(--mimi-rim,var(--mimi-border)))]',
       'bg-[color:var(--mimi-popover-bg,var(--mimi-popover))] text-popover-foreground',
       'p-[var(--mimi-popover-padding,16px)] shadow-[shadow:var(--mimi-popover-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
+      MIMI_OVERLAY_FIT_CLASSES,
       this.userClass(),
     ),
   );
@@ -268,6 +275,8 @@ export class MimiPopover {
   );
 
   protected readonly arrowClasses = cn(
+    // El panel que se desplaza por dentro recorta lo que sobresale: sin flecha.
+    '[[data-full]>&]:hidden',
     'pointer-events-none absolute size-[var(--mimi-popover-arrow,10px)] rounded-tl-[2px] border-t-[length:var(--mimi-border-width,1px)] border-l-[length:var(--mimi-border-width,1px)]',
     'border-[color:var(--mimi-popover-border,var(--mimi-rim,var(--mimi-border)))] bg-[color:var(--mimi-popover-bg,var(--mimi-popover))]',
     'data-[side=bottom]:top-[calc(var(--mimi-popover-arrow,10px)/-2_-_1px)] data-[side=bottom]:left-[var(--mimi-popover-arrow-offset,50%)] data-[side=bottom]:-translate-x-1/2 data-[side=bottom]:rotate-45',
@@ -294,6 +303,25 @@ export class MimiPopover {
   /** Cierra. El foco vuelve al trigger si estaba dentro del panel o en ningún lado. */
   close(): void {
     this.open.set(false);
+  }
+
+  /** Si el próximo cierre devuelve el foco al trigger. */
+  private refocus = true;
+
+  /**
+   * @internal El foco salió del panel y del trigger (Tab): se cierra, como Select y Combobox, para
+   * no tapar el control que lo recibe. No cuenta el que pasa a otro panel abierto encima (un Dialog
+   * que se abre desde aquí), ni el que se pierde (`relatedTarget` vacío: cambiar de ventana).
+   */
+  onFocusOut(event: FocusEvent): void {
+    const next = event.relatedTarget;
+    const trigger = this.trigger()?.element;
+    if (!(next instanceof Element) || !this.open() || this.mode() !== 'popover') return;
+    if (trigger?.contains(next) || this.panel()?.nativeElement.contains(next)) return;
+    const pane = next.closest('.cdk-overlay-pane');
+    if (pane && !pane.contains(trigger ?? null)) return;
+    this.refocus = false;
+    this.close();
   }
 
   private show(): void {
@@ -334,9 +362,9 @@ export class MimiPopover {
     this.state.set('closed');
     const panel = this.panel()?.nativeElement;
     const active = this.document.activeElement;
-    if (!active || active === this.document.body || panel?.contains(active)) {
-      this.trigger()?.element.focus();
-    }
+    const focusInside = !active || active === this.document.body || panel?.contains(active);
+    if (this.refocus && focusInside) this.trigger()?.element.focus();
+    this.refocus = true;
     const closing = ++this.closing;
     afterNextRender(
       {
@@ -430,6 +458,7 @@ export class MimiPopover {
     '[attr.aria-controls]': 'popover.open() ? popover.panelId : null',
     '[attr.data-state]': 'popover.open() ? "open" : "closed"',
     '(click)': 'popover.toggle()',
+    '(focusout)': 'popover.onFocusOut($event)',
   },
 })
 export class MimiPopoverTrigger {

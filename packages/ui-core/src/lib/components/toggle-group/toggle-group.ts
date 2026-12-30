@@ -245,7 +245,8 @@ export class MimiToggleGroupItem implements FocusableOption {
     // aria-readonly vale en el radiogrupo (simple), no en el grupo de interruptores (múltiple).
     '[attr.aria-readonly]': 'readonly() && !multiple() ? "true" : null',
     '[attr.data-readonly]': 'readonly() ? "" : null',
-    '[attr.aria-invalid]': 'showInvalid() ? "true" : null',
+    // Tampoco lo admite `group`: en el múltiple, el error lo dice el mensaje (su descripción).
+    '[attr.aria-invalid]': 'showInvalid() && !multiple() ? "true" : null',
     '[attr.aria-required]': 'required() && !multiple() ? "true" : null',
     '[attr.data-variant]': 'variant()',
     '[attr.data-multiple]': 'multiple() ? "" : null',

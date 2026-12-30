@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MimiComboboxImports } from '@/components/ui/combobox';
+import { MimiFileUpload } from '@/components/ui/file-upload';
+import { MimiInput } from '@/components/ui/input';
 import { MimiInputMask } from '@/components/ui/input-mask';
 import { MimiInputOtp } from '@/components/ui/input-otp';
+import { MimiPassword } from '@/components/ui/password';
 import { MimiSelectImports } from '@/components/ui/select';
 import { MimiTagsInput } from '@/components/ui/tags-input';
 
@@ -22,43 +25,17 @@ const statesFs = statesNode.getBuiltinModule('node:fs') as {
 const STATES_LIB = `${statesNode.cwd()}/packages/ui-core/src/lib`;
 const statesSource = (file: string) => statesFs.readFileSync(`${STATES_LIB}/${file}`, 'utf8');
 
-/** Control → archivo y la pieza común (o la marca) que tiene que llevar. */
-const STATES_CONTROLS: Record<string, [file: string, marks: string[]]> = {
-  Input: ['components/input/input.variants.ts', ['fieldNativeStyles']],
-  Textarea: ['components/textarea/textarea.variants.ts', ['fieldNativeStyles']],
-  Select: ['components/select/select.ts', ['fieldTriggerBoxStyles', 'data-readonly]']],
-  Combobox: ['components/combobox/combobox.ts', ['fieldBoxStyles', 'data-readonly]']],
-  'Tags Input': ['components/tags-input/tags-input.ts', ['fieldBoxStyles', 'data-readonly]']],
-  'Number Input': ['components/number-input/number-input.ts', ['fieldBoxStyles']],
-  Password: ['components/password/password.ts', ['fieldBoxStyles', 'nativeReadonly']],
-  'Input Mask': ['components/input-mask/input-mask.ts', ['fieldBoxStyles', 'data-readonly]']],
-  'Input OTP': ['components/input-otp/input-otp.ts', ['var(--mimi-input-readonly)', 'errorActive']],
-  'Date Picker': ['components/date-picker/date-picker.ts', ['fieldTriggerStyles']],
-  'Date Range': ['components/date-range/date-range.ts', ['MIMI_DATE_TRIGGER_CLASSES']],
-  'Color Picker': ['components/color-picker/color-picker.ts', ['fieldTriggerStyles']],
-  'File Upload': [
-    'components/file-upload/file-upload.ts',
-    ['var(--mimi-input-readonly)', 'readonlyTitle', 'var(--mimi-input-error'],
-  ],
-  Slider: ['components/slider/slider.ts', ['not-aria-readonly:hover', 'not-aria-readonly:active']],
-  Checkbox: ['components/checkbox/checkbox.ts', ['choicePressStyles', 'aria-invalid:border']],
-  Switch: [
-    'components/switch/switch.ts',
-    ['choicePressStyles', 'aria-invalid:ring-[length:var(--mimi-border-width,1px)]'],
-  ],
-  'Toggle Group': [
-    'components/toggle-group/toggle-group.ts',
-    [
-      'in-data-readonly:cursor-default',
-      'active:ring-[length:var(--mimi-focus-ring-width,3px)]',
-      'opacity-[var(--mimi-disabled-opacity,0.5)]',
-    ],
-  ],
-  Button: ['components/button/button.variants.ts', ['controlDisabledStyles']],
-};
-
 @Component({
-  imports: [MimiSelectImports, MimiComboboxImports, MimiTagsInput, MimiInputMask, MimiInputOtp],
+  imports: [
+    MimiSelectImports,
+    MimiComboboxImports,
+    MimiTagsInput,
+    MimiInputMask,
+    MimiInputOtp,
+    MimiInput,
+    MimiPassword,
+    MimiFileUpload,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <mimi-select data-test="select" aria-label="a" readonly>
@@ -68,18 +45,16 @@ const STATES_CONTROLS: Record<string, [file: string, marks: string[]]> = {
     <mimi-tags-input data-test="tags" aria-label="c" readonly />
     <mimi-input-mask data-test="mask" aria-label="d" mask="000" readonly />
     <mimi-input-otp data-test="otp" aria-label="e" readonly />
+    <mimi-password data-test="password">
+      <input mimiInput type="password" aria-label="f" readonly />
+    </mimi-password>
+    <mimi-file-upload data-test="files" aria-label="g" readonly />
   `,
 })
 class ReadonlyHost {}
 
 describe('Estados de los campos: un solo juego (field-styles)', () => {
-  it('los 18 controles del inventario usan las piezas comunes', () => {
-    expect(Object.keys(STATES_CONTROLS).length).toBe(18);
-    for (const [name, [file, marks]] of Object.entries(STATES_CONTROLS)) {
-      const code = statesSource(file);
-      for (const mark of marks) expect(code, `${name}: ${mark}`).toContain(mark);
-    }
-  });
+  // Que los 18 controles del inventario lleven las piezas comunes: rendered-styles.spec.ts.
 
   it('ningún componente deja la opacidad de deshabilitado fija (el token --mimi-disabled-opacity)', () => {
     const wrong: string[] = [];
@@ -107,6 +82,10 @@ describe('Estados de los campos: un solo juego (field-styles)', () => {
     expect(q('[data-test="tags"] [data-slot="box"]').hasAttribute('data-readonly')).toBe(true);
     expect(q('[data-test="mask"]').hasAttribute('data-readonly')).toBe(true);
     expect(q('[data-test="otp"]').hasAttribute('data-readonly')).toBe(true);
+    // Password lo lee de su campo nativo.
+    expect(q('[data-test="password"] [data-readonly]')).not.toBeNull();
+    expect(q('[data-test="files"]').hasAttribute('data-readonly')).toBe(true);
+    expect(q('[data-test="files"] [data-slot="title"]').textContent).toBe('Files (read-only)');
     // Las casillas de OTP, con el fondo de solo lectura (desde la fila).
     expect(q('[data-test="otp"] [data-slot="box"]').className).toContain(
       'group-data-[readonly]/otp:bg-[color:var(--mimi-input-readonly)]',

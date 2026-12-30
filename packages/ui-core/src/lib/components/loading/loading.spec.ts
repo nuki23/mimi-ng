@@ -198,16 +198,19 @@ describe('Carga (R.23)', () => {
 
   describe('con el LiveAnnouncer real (revisión de accesibilidad de la tanda 3)', () => {
     beforeEach(() => {
+      vi.useFakeTimers();
       TestBed.resetTestingModule();
       TestBed.configureTestingModule({
         providers: [provideMimiLoading({ delay: 0, minDuration: 0 })],
       });
     });
+    /** El LiveAnnouncer escribe el mensaje a los 100 ms. */
+    const said = () => vi.advanceTimersByTimeAsync(150);
 
     it('la región de los anuncios no queda inerte ni con aria-busy (si no, «Loading…» no se oye)', async () => {
       const service = TestBed.inject(MimiLoadingService);
       const ref = service.show('Guardando…');
-      await new Promise((r) => setTimeout(r, 150));
+      await said();
       const region = document.querySelector<HTMLElement>('.cdk-live-announcer-element')!;
       expect(region).not.toBeNull();
       expect(region.closest('[inert], [aria-busy="true"]')).toBeNull();
@@ -219,14 +222,14 @@ describe('Carga (R.23)', () => {
       const service = TestBed.inject(MimiLoadingService);
       const outer = service.show('Subiendo archivos…');
       const inner = service.show('Generando la vista previa…');
-      await new Promise((r) => setTimeout(r, 150));
+      await said();
       const region = () => document.querySelector('.cdk-live-announcer-element')!.textContent;
       expect(region()).toContain('Generando la vista previa…');
       inner.hide();
-      await new Promise((r) => setTimeout(r, 150));
+      await said();
       expect(region()).toContain('Subiendo archivos…');
       outer.update('Casi listo…');
-      await new Promise((r) => setTimeout(r, 150));
+      await said();
       expect(region()).toContain('Casi listo…');
       outer.hide();
     });

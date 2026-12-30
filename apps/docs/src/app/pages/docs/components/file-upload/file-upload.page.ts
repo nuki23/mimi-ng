@@ -128,7 +128,8 @@ export const FILE_UPLOAD_PAGE: DocPage = {
         name: 'accept',
         type: 'string',
         default: "''",
-        description: 'Como en `<input type="file">`; vale también al soltar.',
+        description:
+          'Como en `<input type="file">`; vale también al soltar. No es una protección: valida en el servidor.',
       },
       {
         name: 'multiple',

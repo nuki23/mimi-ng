@@ -112,7 +112,7 @@ export const INPUT_PAGE: DocPage = {
     points: [
       'Es el `<input>` nativo: el teclado, el foco, el autocompletado y el lector funcionan como siempre.',
       'Nómbralo con un `<label for>`, `aria-label` o `aria-labelledby`; dentro de `mimi-form-field`, la etiqueta se enlaza sola.',
-      'Con error, lleva `aria-invalid="true"`; el mensaje de `mimi-form-field` va en su `aria-describedby`.',
+      'Con error, lleva `aria-invalid="true"`; el mensaje de `mimi-form-field` va en su `aria-describedby`. Además del rojo, un filo interior de 1px; en un campo sin borde, quítalo con `aria-invalid:inset-ring-0`.',
       'El rojo sale cuando el campo es inválido y ya se tocó o modificó, no al cargar la página.',
     ],
   },

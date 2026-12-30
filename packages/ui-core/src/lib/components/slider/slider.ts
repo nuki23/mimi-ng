@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  afterRenderEffect,
   booleanAttribute,
   computed,
   inject,
@@ -277,20 +278,38 @@ export class MimiSlider implements FormValueControl<MimiSliderValue>, MimiFieldC
   private readonly groupLabel = computed(() => {
     const label = this.ariaLabel()?.trim();
     if (label) return label;
+    this.labelVersion();
+    return this.labelElements()
+      .map((element) => element?.textContent?.trim() ?? '')
+      .join(' ')
+      .trim();
+  });
+
+  /** Sube cuando cambia el texto de la etiqueta (otro idioma): el DOM no es una señal. */
+  private readonly labelVersion = signal(0);
+  private readonly watchLabel = afterRenderEffect({
+    read: (onCleanup) => {
+      if (!this.range() || typeof MutationObserver === 'undefined') return;
+      const observer = new MutationObserver(() => this.labelVersion.update((v) => v + 1));
+      for (const element of this.labelElements()) {
+        if (element)
+          observer.observe(element, { childList: true, characterData: true, subtree: true });
+      }
+      onCleanup(() => observer.disconnect());
+    },
+  });
+
+  /** Los elementos de `aria-labelledby`. */
+  private labelElements(): (Element | null | undefined)[] {
     const ids = this.ariaLabelledby()?.trim();
-    if (!ids) return '';
+    if (!ids) return [];
     // Desde la raíz del componente: también funciona fuera del documento (en pruebas).
     // El DOM del servidor (SSR) no tiene `getRootNode`.
     const root = (this.host.getRootNode?.() ?? this.host.ownerDocument) as ParentNode;
     return ids
       .split(/\s+/)
-      .map(
-        (id) =>
-          root.querySelector?.(`[id="${id.replace(/["\\]/g, '\\$&')}"]`)?.textContent?.trim() ?? '',
-      )
-      .join(' ')
-      .trim();
-  });
+      .map((id) => root.querySelector?.(`[id="${id.replace(/["\\]/g, '\\$&')}"]`));
+  }
 
   protected readonly fillStart = computed(() =>
     this.range() ? this.percentOf(this.values()[0]) : 0,

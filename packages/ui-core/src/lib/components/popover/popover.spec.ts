@@ -94,6 +94,48 @@ describe('MimiPopover', { timeout: 20_000 }, () => {
     expect(panel()).toBeNull();
   });
 
+  it('si el foco sale del panel (Tab), se cierra y el foco se queda donde llegó', async () => {
+    const { fixture, root, panel, open, host } = await setup();
+    await open();
+    panel()!.querySelector<HTMLElement>('[data-test=close]')!.focus();
+    const after = root.querySelector<HTMLElement>('[data-test=after]')!;
+    after.focus();
+    await settle(fixture);
+    expect(host.open()).toBe(false);
+    expect(panel()).toBeNull();
+    expect(document.activeElement).toBe(after);
+  });
+
+  it('entre el panel y el trigger no se cierra; al salir del trigger, sí', async () => {
+    const { fixture, root, trigger, panel, open, host } = await setup();
+    await open();
+    panel()!.querySelector<HTMLElement>('[data-test=email]')!.focus();
+    trigger.focus();
+    await settle(fixture);
+    expect(host.open()).toBe(true);
+    root.querySelector<HTMLElement>('[data-test=before]')!.focus();
+    await settle(fixture);
+    expect(host.open()).toBe(false);
+  });
+
+  it('si el foco pasa a otro panel abierto encima, o se pierde, no se cierra', async () => {
+    const { fixture, panel, open, host } = await setup();
+    await open();
+    const email = panel()!.querySelector<HTMLElement>('[data-test=email]')!;
+    const pane = document.body.appendChild(document.createElement('div'));
+    pane.className = 'cdk-overlay-pane';
+    const inner = pane.appendChild(document.createElement('button'));
+    email.focus();
+    inner.focus();
+    await settle(fixture);
+    expect(host.open()).toBe(true);
+    email.focus();
+    email.blur();
+    await settle(fixture);
+    expect(host.open()).toBe(true);
+    pane.remove();
+  });
+
   it('nombre accesible: mimiPopoverTitle (aria-labelledby) y mimiPopoverDescription', async () => {
     const { panel, open } = await setup();
     await open();
@@ -233,13 +275,17 @@ describe('MimiPopover', { timeout: 20_000 }, () => {
     await open();
     const classes = panel()!.className.split(' ');
     expect(classes).toEqual(expect.arrayContaining(['w-80', 'p-2', 'shadow-none', 'rounded-none']));
-    expect(classes).not.toContain('w-[300px]');
+    expect(classes).not.toContain('w-[var(--mimi-popover-w,300px)]');
     expect(classes).not.toContain('p-[var(--mimi-popover-padding,16px)]');
     expect(classes).not.toContain(
-      'shadow-[shadow:var(--mimi-popover-shadow,var(--mimi-shadow-popover))]',
+      'shadow-[shadow:var(--mimi-popover-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
     );
-    expect(classes).not.toContain('rounded-[var(--mimi-popover-radius,var(--mimi-radius))]');
-    expect(classes).not.toContain('border-[color:var(--mimi-popover-border,var(--mimi-border))]');
+    expect(classes).not.toContain(
+      'rounded-[var(--mimi-popover-radius,var(--mimi-radius-table,var(--mimi-radius)))]',
+    );
+    expect(classes).not.toContain(
+      'border-[color:var(--mimi-popover-border,var(--mimi-rim,var(--mimi-border)))]',
+    );
   });
 
   it('class y aria-label estáticos van al panel, no al host', async () => {
@@ -257,7 +303,7 @@ describe('MimiPopover', { timeout: 20_000 }, () => {
     await settle(fixture);
     const panel = document.querySelector<HTMLElement>('[role=dialog]')!;
     expect(panel.className.split(' ')).toEqual(expect.arrayContaining(['w-96', 'text-lg']));
-    expect(panel.className).not.toContain('w-[300px]');
+    expect(panel.className).not.toContain('w-[var(--mimi-popover-w,300px)]');
     expect(panel.getAttribute('aria-label')).toBe('Prueba');
     // Si quedara en el host (display: contents), text-lg se heredaría al trigger.
     const host = (fixture.nativeElement as HTMLElement).querySelector('mimi-popover')!;

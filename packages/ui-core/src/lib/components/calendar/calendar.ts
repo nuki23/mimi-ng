@@ -176,12 +176,12 @@ const toDate = (value: unknown): MimiDate | null => (mimiIsDate(value) ? value :
         <button
           type="button"
           data-slot="title"
-          [id]="titleId"
           [class]="titleButtonClasses"
           [attr.aria-label]="title() + ', ' + texts.changeView"
           (click)="cycleView()"
         >
-          {{ title() }}
+          <!-- El nombre de la cuadrícula: solo el mes, sin lo que hace el botón. -->
+          <span [id]="titleId">{{ title() }}</span>
           <svg
             aria-hidden="true"
             fill="none"
@@ -221,6 +221,7 @@ const toDate = (value: unknown): MimiDate | null => (mimiIsDate(value) ? value :
           [mimiListPill]="mode() === 'range' ? 'fade' : 'return'"
           [class]="gridClasses()"
           [attr.aria-labelledby]="titleId"
+          [attr.aria-multiselectable]="mode() === 'range' || null"
           (keydown)="onGridKeydown($event)"
         >
           <div role="row" class="contents">
@@ -236,16 +237,18 @@ const toDate = (value: unknown): MimiDate | null => (mimiIsDate(value) ? value :
           @for (week of weeks(); track week[0].date) {
             <div role="row" class="contents">
               @for (day of week; track day.date) {
-                <div [class]="bandClasses[day.band ?? 'none']">
+                <!-- La franja del periodo es solo pintura: la celda cuelga de su fila. -->
+                <div role="none" [class]="bandClasses[day.band ?? 'none']">
                   <div
                     role="gridcell"
                     [attr.data-date]="day.date"
                     [attr.tabindex]="day.date === active() ? 0 : -1"
                     [attr.autofocus]="day.date === active() ? '' : null"
                     [attr.aria-label]="day.label"
-                    [attr.aria-selected]="day.selected"
+                    [attr.aria-selected]="day.selected || day.band === 'middle'"
                     [attr.aria-current]="day.today ? 'date' : null"
                     [attr.aria-disabled]="day.disabled || null"
+                    [attr.data-selected]="day.selected ? '' : null"
                     [attr.data-outside]="day.inMonth ? null : ''"
                     [class]="cellClasses(day)"
                     (focus)="active.set(day.date)"
@@ -266,10 +269,18 @@ const toDate = (value: unknown): MimiDate | null => (mimiIsDate(value) ? value :
         </div>
       }
       @case ('months') {
-        <div [class]="pickGridClasses()">
+        <div
+          role="group"
+          [attr.aria-labelledby]="titleId"
+          [class]="pickGridClasses()"
+          (keydown)="onPickKeydown($event)"
+        >
           @for (month of months(); track month.date) {
             <button
               type="button"
+              data-slot="pick"
+              [attr.tabindex]="$index === pickIndex() ? 0 : -1"
+              (focus)="pickIndex.set($index)"
               [class]="month.on ? pickOn : pickOff"
               [attr.aria-pressed]="month.on"
               [attr.data-active]="month.active ? '' : null"
@@ -281,10 +292,18 @@ const toDate = (value: unknown): MimiDate | null => (mimiIsDate(value) ? value :
         </div>
       }
       @case ('years') {
-        <div [class]="pickGridClasses()">
+        <div
+          role="group"
+          [attr.aria-labelledby]="titleId"
+          [class]="pickGridClasses()"
+          (keydown)="onPickKeydown($event)"
+        >
           @for (year of years(); track year.year) {
             <button
               type="button"
+              data-slot="pick"
+              [attr.tabindex]="$index === pickIndex() ? 0 : -1"
+              (focus)="pickIndex.set($index)"
               [class]="year.on ? pickOn : pickOff"
               [attr.aria-pressed]="year.on"
               [attr.data-active]="year.active ? '' : null"
@@ -394,7 +413,7 @@ export class MimiCalendar {
   );
   /** Meses y años: el ancho de siete días o, con `fill`, todo. */
   protected readonly pickGridClasses = computed(() =>
-    this.fill() ? 'grid w-full grid-cols-3 gap-1.5' : 'grid w-[252px] grid-cols-3 gap-1.5',
+    this.fill() ? 'grid w-full grid-cols-3 gap-1.5' : 'grid w-[15.75rem] grid-cols-3 gap-1.5',
   );
 
   private readonly lang = computed(() => this.locale() || this.defaultLocale);
@@ -521,6 +540,48 @@ export class MimiCalendar {
       active: start + i === this.year(),
     }));
   });
+
+  /** Mes o año con la parada de Tab de su vista: el activo o el último con el foco. */
+  protected readonly pickIndex = linkedSignal(() => {
+    const items = this.view() === 'months' ? this.months() : this.years();
+    return Math.max(
+      0,
+      items.findIndex((item) => item.active),
+    );
+  });
+
+  /**
+   * Teclado de las vistas de meses y años: el de la cuadrícula de los días. Las flechas se quedan
+   * en los doce que se ven; RePág y AvPág pasan de año o de docena.
+   */
+  protected onPickKeydown(event: KeyboardEvent): void {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const index = this.pickIndex();
+    const side = this.dir?.value === 'rtl' ? -1 : 1;
+    const targets: Record<string, number> = {
+      ArrowLeft: index - side,
+      ArrowRight: index + side,
+      ArrowUp: index - 3,
+      ArrowDown: index + 3,
+      Home: 0,
+      End: 11,
+      PageUp: index,
+      PageDown: index,
+    };
+    const next = targets[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    if (next < 0 || next > 11) return;
+    if (event.key === 'PageUp') this.move(-1);
+    if (event.key === 'PageDown') this.move(1);
+    this.pickIndex.set(next);
+    afterNextRender(
+      {
+        write: () => this.host.querySelectorAll<HTMLElement>('[data-slot="pick"]')[next]?.focus(),
+      },
+      { injector: this.injector },
+    );
+  }
 
   protected cellClasses(day: Day): string {
     const state = day.selected

@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/core';
+import { CSP_NONCE, DOCUMENT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   MIMI_THEME,
@@ -8,6 +8,7 @@ import {
   provideMimiTheme,
 } from './provider';
 import { MIMI_THEME_MONO, MIMI_THEME_NEUTRAL } from './neutral';
+import { MIMI_THEME_POP } from './pop';
 import { MIMI_THEME_SIMPLE } from './simple';
 import type { MimiCardTokens, MimiThemePreset } from './types';
 
@@ -335,6 +336,30 @@ describe('mimiThemeToCss', () => {
     );
   });
 
+  it('con movimiento reducido, la transición del preset pierde lo que mueve o escala (F 6b.9)', () => {
+    const reduced = (transition: string) =>
+      /reduced-motion[^]*--mimi-transition: ([^;]*);/.exec(
+        mimiThemeToCss({ motion: { transition } }),
+      )?.[1];
+    expect(reduced(MIMI_THEME_POP.motion?.transition ?? '')).toBe(
+      'box-shadow 0.12s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease',
+    );
+    expect(reduced('color .2s cubic-bezier(.2,.8,.2,1), scale .2s cubic-bezier(.2,.8,.2,1)')).toBe(
+      'color .2s cubic-bezier(.2,.8,.2,1)',
+    );
+    // Con paréntesis dentro de paréntesis, y con comas en un comentario.
+    expect(reduced('color .2s linear(0, calc(1 * .5), 1), scale .2s')).toBe(
+      'color .2s linear(0, calc(1 * .5), 1)',
+    );
+    expect(reduced('scale .2s cubic-bezier(var(--a), var(--b), 0, 1), color .2s')).toBe(
+      'color .2s',
+    );
+    expect(reduced('color .2s /* uno, dos */, scale .2s')).toBe('color .2s');
+    expect(reduced('all 0.2s')).toBe('none');
+    expect(reduced('0.2s ease')).toBe('none');
+    expect(reduced('none')).toBe('none');
+  });
+
   it('pressScaleSm va a --mimi-press-scale-sm y activa el bloque de movimiento reducido', () => {
     const css = mimiThemeToCss({ motion: { pressScaleSm: 0.85 } });
     expect(css).toContain(':root {\n  --mimi-press-scale-sm: 0.85;\n}');
@@ -354,6 +379,83 @@ describe('mimiThemeToCss', () => {
     expect(css).toBe(':root:not(.dark) {\n  --mimi-accent: blue;\n}\n');
     expect(warn).toHaveBeenCalledTimes(2);
     warn.mockRestore();
+  });
+
+  /** Un preset que no escribió la app (el tema de un cliente, el JSON de una API). F 2.1 y N 9. */
+  describe('un preset de fuera no puede salirse de sus variables', () => {
+    const BAD = 'x: red } body { display: none } :root { --y';
+    let warn: ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    });
+    afterEach(() => warn.mockRestore());
+
+    it.each([
+      ['variables', { variables: { [BAD]: '1px' } }],
+      ['darkVariables', { darkVariables: { [BAD]: '1px' } }],
+      ['colors', { colors: { [BAD]: 'red' } }],
+      ['shadows', { shadows: { [BAD]: 'none' } }],
+      ['controls', { controls: { [BAD]: '1px' } }],
+      ['un componente', { components: { button: { [BAD]: '1px' } } }],
+      ['un componente que no existe', { components: { [BAD]: { radius: '1px' } } }],
+      ['algo heredado de Object', { components: { constructor: { radius: '1px' } } }],
+      ['una clave heredada', { radii: { constructor: '1px' } }],
+    ])('las claves: %s', (_, preset) => {
+      expect(mimiThemeToCss(preset as MimiThemePreset)).not.toMatch(/display|undefined|function/);
+    });
+
+    it('un componente mal escrito se ignora, con un aviso', () => {
+      const preset = { components: { buton: { radius: '1px' } } } as unknown as MimiThemePreset;
+      expect(mimiThemeToCss(preset)).toBe('');
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(String(warn.mock.calls[0][0])).toContain('components.buton');
+    });
+
+    it('un valor enorme no para la página', () => {
+      const start = performance.now();
+      const nested = '('.repeat(20_000) + ')'.repeat(20_000);
+      const transition = 'color 1s,'.repeat(50_000) + 'color 1s';
+      mimiThemeToCss({ colors: { primary: nested }, motion: { transition } });
+      expect(performance.now() - start).toBeLessThan(1500);
+    });
+
+    it.each([
+      'rgb(1 2 3',
+      'rgb(1 2 3))',
+      'calc((1px + 2px)',
+      '"Inter',
+      "'Inter",
+      '"Inter\n"',
+      'red /* ',
+      'red \\',
+      'url(https://example.com/a.png',
+      '[a)',
+    ])('un valor sin cerrar se ignora y no se lleva a los demás: %s', (value) => {
+      const css = mimiThemeToCss({ colors: { primary: value, accent: 'blue' } });
+      expect(css).toBe(':root:not(.dark) {\n  --mimi-accent: blue;\n}\n');
+      expect(warn).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      'color-mix(in oklab, var(--mimi-primary) 12%, transparent)',
+      `'Geist Variable', "O'Neil Sans", sans-serif`,
+      'url(https://example.com/a@2x.png)',
+      'url(data:image/png;base64)'.replace(';', ','),
+      'url("https://example.com/(a).png")',
+      'red /* el de la marca */',
+      '"\\201C"',
+      'cubic-bezier(.2,.8,.2,1)',
+      '0 0 0 1px rgb(0 0 0 / .1), inset 0 1px 0 rgb(255 255 255 / .2)',
+    ])('lo que ya valía sigue valiendo, también url(): %s', (value) => {
+      expect(mimiThemeToCss({ colors: { primary: value } })).toContain(`--mimi-primary: ${value};`);
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    it('una variable propia, con mayúsculas, guion bajo o acentos, sigue valiendo', () => {
+      const css = mimiThemeToCss({ variables: { '--mimi-mi_Tamaño': '1px' } });
+      expect(css).toContain('--mimi-mi_Tamaño: 1px;');
+    });
   });
 });
 
@@ -832,6 +934,18 @@ describe('provideMimiTheme', () => {
     expect(TestBed.inject(MIMI_THEME)).toBe(preset);
     const style = TestBed.inject(DOCUMENT).getElementById(MIMI_THEME_STYLE_ID);
     expect(style?.textContent).toContain('--mimi-primary: red;');
+    expect(style?.hasAttribute('nonce')).toBe(false);
+  });
+
+  it('con una CSP con nonce, el <style> lo lleva (F 2.3)', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: CSP_NONCE, useValue: 'abc123' },
+        provideMimiTheme({ colors: { primary: 'red' } }),
+      ],
+    });
+    const style = TestBed.inject(DOCUMENT).getElementById(MIMI_THEME_STYLE_ID);
+    expect(style?.nonce || style?.getAttribute('nonce')).toBe('abc123');
   });
 
   it('sin provideMimiTheme no crea ningún <style>', () => {

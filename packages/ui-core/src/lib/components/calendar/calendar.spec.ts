@@ -125,7 +125,9 @@ describe('MimiCalendar', { timeout: 20_000 }, () => {
     const headers = Array.from(host.querySelectorAll('[role="columnheader"]'));
     expect(headers.map((h) => h.textContent?.trim())).toEqual(['L', 'M', 'X', 'J', 'V', 'S', 'D']);
     expect(headers[0].getAttribute('aria-label')).toBe('lunes');
-    expect(grid().getAttribute('aria-labelledby')).toBe(title().id);
+    // El texto del título, y no el botón entero, que añade «Cambiar vista».
+    const name = title().querySelector(`[id="${grid().getAttribute('aria-labelledby')}"]`);
+    expect(name?.textContent?.trim()).toBe('Septiembre de 2026');
   });
 
   it('en-US: la semana empieza el domingo y los nombres en inglés', async () => {
@@ -275,7 +277,9 @@ describe('MimiCalendar', { timeout: 20_000 }, () => {
     await settle(fixture);
     expect(cell('2026-09-14').getAttribute('aria-selected')).toBe('true');
     expect(cell('2026-09-18').getAttribute('aria-selected')).toBe('true');
-    expect(cell('2026-09-16').getAttribute('aria-selected')).toBe('false');
+    // Los días de en medio también son del periodo: el lector los dice elegidos.
+    expect(cell('2026-09-16').getAttribute('aria-selected')).toBe('true');
+    expect(cell('2026-09-20').getAttribute('aria-selected')).toBe('false');
     expect(cell('2026-09-16').parentElement!.className).toContain('--mimi-calendar-range');
     expect(cell('2026-09-14').parentElement!.className).toContain('rounded-s-');
     expect(cell('2026-09-18').parentElement!.className).toContain('rounded-e-');

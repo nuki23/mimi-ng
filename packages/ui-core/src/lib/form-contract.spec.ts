@@ -594,7 +594,9 @@ async function startUsing(rig: Rig, c: ControlCase): Promise<void> {
   await rig.settle();
 }
 
-const shows = (sut: Element) => !!sut.querySelector('[aria-invalid="true"]');
+/** El control con error. `role="group"` no admite aria-invalid (ARIA 1.2): lo dice `data-invalid`. */
+const INVALID = ':is([aria-invalid="true"], [role="group"][data-invalid])';
+const shows = (sut: Element) => !!sut.querySelector(INVALID);
 const message = (rig: Rig) =>
   rig.root.querySelector('mimi-form-error')?.textContent?.replace(/\s+/g, ' ').trim();
 
@@ -744,7 +746,7 @@ const CHECKS: Check[] = [
       const id = rig.root.querySelector('mimi-form-error')!.id;
       expect(id).toBeTruthy();
       expect(
-        rig.sut.querySelector(`[aria-invalid="true"][aria-describedby~="${id}"]`),
+        rig.sut.querySelector(`${INVALID}[aria-describedby~="${id}"]`),
         'el mensaje describe al control',
       ).not.toBeNull();
       rig.form.fail(false);

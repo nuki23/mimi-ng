@@ -351,7 +351,7 @@ describe('MimiDialog', { timeout: 20_000 }, () => {
       expect(el.classList).toContain(cls);
     expect(el.classList).not.toContain('w-[var(--mimi-dialog-width,420px)]');
     expect(el.classList).not.toContain(
-      'shadow-[shadow:var(--mimi-dialog-shadow,var(--mimi-shadow-popover))]',
+      'shadow-[shadow:var(--mimi-dialog-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
     );
     expect(el.style.width).toBe('640px');
     expect(el.style.maxWidth).toBe('min(90vw, calc(100vw - 32px))');

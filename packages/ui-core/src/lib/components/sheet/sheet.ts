@@ -68,6 +68,7 @@ let nextId = 0;
       [mimiSheetSize]="sized.effective()"
       [mimiSheetDismissable]="!disableClose()"
       (mimiSheetClose)="close()"
+      (mimiSheetDetach)="close()"
       (mimiSheetAttach)="warnMissingLabel()"
     >
       @if (content(); as content) {

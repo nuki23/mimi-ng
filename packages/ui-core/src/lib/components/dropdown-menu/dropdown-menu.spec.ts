@@ -382,12 +382,14 @@ describe('MimiDropdownMenu', { timeout: 20_000 }, () => {
     await settle(fixture);
     await open();
     expect(menu()!.className).toContain('w-80');
-    expect(menu()!.className).not.toContain('w-[var(--mimi-menu-width,240px)]');
+    expect(menu()!.className).not.toContain('w-[var(--mimi-menu-width,15rem)]');
     expect(menu()!.className).not.toContain(' p-1 ');
     expect(root.querySelector('mimi-dropdown-menu')!.hasAttribute('class')).toBe(false);
     const ajustes = item('Ajustes');
     expect(ajustes.className).toContain('h-10');
-    expect(ajustes.className).not.toContain('h-[var(--mimi-menu-item-height,32px)]');
+    expect(ajustes.className).not.toContain(
+      'h-[var(--mimi-menu-item-h,var(--mimi-menu-item-height,32px))]',
+    );
     expect(ajustes.className).toContain('rounded-none');
   });
 

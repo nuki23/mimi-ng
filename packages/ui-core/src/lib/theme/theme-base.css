@@ -388,12 +388,13 @@
   --mimi-code-text-lg: 1.25rem;
   /* Listas y menús: alto y relleno de una opción, relleno del panel y cómo se ve lo elegido (en
      negrita y sin marca; el fondo lo pone la píldora). `-touch`, el alto mínimo (44 con el dedo);
-     `-icon-scale`, el ícono de una opción, respecto al de su tamaño. */
+     `-icon-scale`, el ícono de una opción, respecto al de su tamaño. Los altos de lo que lleva texto
+     van en rem, aquí y en los tamaños: con la letra del navegador al doble, crecen con ella. */
   --mimi-list-touch: 0px;
   --mimi-list-icon-scale: 1;
-  --mimi-list-item-height: 40px;
-  --mimi-list-item-height-sm: 34px;
-  --mimi-list-item-height-lg: 46px;
+  --mimi-list-item-height: 2.5rem;
+  --mimi-list-item-height-sm: 2.125rem;
+  --mimi-list-item-height-lg: 2.875rem;
   --mimi-list-item-px: initial;
   --mimi-list-padding: 6px;
   --mimi-list-check: none;
@@ -520,7 +521,7 @@
   --mimi-sidebar-fg: var(--mimi-muted-foreground);
   --mimi-sidebar-fg-hover: var(--mimi-foreground);
   --mimi-sidebar-weight: 500;
-  --mimi-sidebar-badge-h: 20px;
+  --mimi-sidebar-badge-h: 1.25rem;
   --mimi-sidebar-badge-text: 0.71875rem;
   --mimi-sidebar-motion: calc(0.45s * var(--mimi-motion-scale)) var(--mimi-ease-glide);
   /* Las filas nuevas (Tree, archivos de File Upload) entran desde arriba. */
@@ -684,25 +685,25 @@
   --mimi-toast-circle: 34px;
   --mimi-toast-w: var(--mimi-toast-width, 340px);
   /* Tabs (alto de la pestaña subrayada y de la píldora, y texto de la píldora), Toggle Group, Badge. */
-  --mimi-tabs-h-u: var(--mimi-tabs-height, var(--mimi-group-line-h, 44px));
-  --mimi-tabs-h-p: var(--mimi-group-piece-h, 34px);
+  --mimi-tabs-h-u: var(--mimi-tabs-height, var(--mimi-group-line-h, 2.75rem));
+  --mimi-tabs-h-p: var(--mimi-group-piece-h, 2.125rem);
   --mimi-tabs-text-p: 0.84375rem;
   --mimi-toggle-group-h: var(
     --mimi-toggle-group-item-height,
-    var(--mimi-group-item-height, var(--mimi-group-piece-h, 32px))
+    var(--mimi-group-item-height, var(--mimi-group-piece-h, 2rem))
   );
   --mimi-toggle-group-px: var(--mimi-toggle-group-item-px, 12px);
-  --mimi-badge-h: var(--mimi-badge-height, 22px);
+  --mimi-badge-h: var(--mimi-badge-height, 1.375rem);
   --mimi-badge-px-s: var(--mimi-badge-px, 0.625rem);
-  --mimi-chip-h: var(--mimi-chip-height, 26px);
+  --mimi-chip-h: var(--mimi-chip-height, 1.625rem);
   --mimi-chip-text: var(--mimi-chip-font-size, 0.8125rem);
   --mimi-slider-h: var(--mimi-slider-height, 6px);
   --mimi-slider-thumb-s: var(--mimi-slider-thumb-size, 20px);
-  --mimi-toolbar-item-s: var(--mimi-toolbar-item-size, var(--mimi-group-piece-h, 40px));
+  --mimi-toolbar-item-s: var(--mimi-toolbar-item-size, var(--mimi-group-piece-h, 2.5rem));
   --mimi-toolbar-icon: 18px;
-  --mimi-calendar-cell: var(--mimi-calendar-cell-size, 36px);
-  --mimi-calendar-nav: 30px;
-  --mimi-menu-item-h: var(--mimi-menu-item-height, var(--mimi-list-h, 32px));
+  --mimi-calendar-cell: var(--mimi-calendar-cell-size, 2.25rem);
+  --mimi-calendar-nav: 1.875rem;
+  --mimi-menu-item-h: var(--mimi-menu-item-height, var(--mimi-list-h, 2rem));
   --mimi-menu-text: var(--mimi-list-text, 0.875rem);
   /* Listas, siempre del tamaño del campo que las abre: el alto de una opción (de él sale su radio:
      `mimi-list-shape`), su relleno, su texto y su ícono. En «Simple» solo vale el relleno. */
@@ -727,8 +728,8 @@
      relleno del buscador deja su ícono en la vertical de los de las filas. Sidebar y Tree, con las
      mismas filas y medio píxel menos de letra (`-row-text`); `-row-px` centra el ícono en ellas. */
   --mimi-list-row: max(var(--mimi-list-item-height), var(--mimi-list-touch));
-  --mimi-command-input-h: var(--mimi-command-input-height, var(--mimi-group-h, 52px));
-  --mimi-command-item-h: var(--mimi-command-item-height, var(--mimi-list-row, 40px));
+  --mimi-command-input-h: var(--mimi-command-input-height, var(--mimi-group-h, 3.25rem));
+  --mimi-command-item-h: var(--mimi-command-item-height, var(--mimi-list-row, 2.5rem));
   --mimi-row-text: calc(var(--mimi-control-text) - 0.5px);
   --mimi-row-px: calc((var(--mimi-list-row) - var(--mimi-row-icon)) / 2);
   --mimi-sidebar-fold-w: calc(
@@ -739,7 +740,7 @@
     var(--mimi-command-input-font-size, var(--mimi-control-text, 0.9375rem))
   );
   --mimi-panel-field-px: calc(var(--mimi-list-px) - var(--mimi-panel-field-width));
-  --mimi-tree-row-h: var(--mimi-tree-row-height, var(--mimi-list-row, 32px));
+  --mimi-tree-row-h: var(--mimi-tree-row-height, var(--mimi-list-row, 2rem));
   --mimi-tree-text: var(--mimi-tree-font-size, var(--mimi-row-text, 0.84375rem));
   --mimi-sortable-item-h: var(--mimi-sortable-item-height, 56px);
   --mimi-sortable-gap-s: var(--mimi-sortable-gap, 8px);
@@ -750,8 +751,8 @@
   --mimi-tooltip-px: 10px;
   --mimi-popover-w: 300px;
   /* Input OTP y File Upload: casilla, texto y hueco; alto mínimo, relleno, ícono y textos. */
-  --mimi-otp-w: var(--mimi-otp-width, var(--mimi-code-width, var(--mimi-group-h, 46px)));
-  --mimi-otp-h: var(--mimi-otp-height, var(--mimi-code-height, var(--mimi-group-h, 54px)));
+  --mimi-otp-w: var(--mimi-otp-width, var(--mimi-code-width, var(--mimi-group-h, 2.875rem)));
+  --mimi-otp-h: var(--mimi-otp-height, var(--mimi-code-height, var(--mimi-group-h, 3.375rem)));
   --mimi-otp-text: var(--mimi-otp-font-size, var(--mimi-code-text, 1.375rem));
   --mimi-otp-gap-s: var(--mimi-otp-gap, 8px);
   --mimi-file-upload-min-h: var(--mimi-file-upload-height, 176px);
@@ -772,7 +773,7 @@
   --mimi-accordion-text: var(--mimi-accordion-font-size, 0.90625rem);
   --mimi-accordion-content-text: 0.84375rem;
   /* Stepper: círculo del paso, su número, el título y el texto de debajo. */
-  --mimi-stepper-s: var(--mimi-stepper-indicator-size, 32px);
+  --mimi-stepper-s: var(--mimi-stepper-indicator-size, 2rem);
   --mimi-stepper-number: 0.8125rem;
   --mimi-stepper-text: var(--mimi-stepper-font-size, 0.8125rem);
   --mimi-stepper-hint: 0.71875rem;
@@ -817,22 +818,22 @@
   --mimi-toast-icon: 16px;
   --mimi-toast-circle: 28px;
   --mimi-toast-w: 288px;
-  --mimi-tabs-h-u: var(--mimi-group-line-h, 36px);
-  --mimi-tabs-h-p: var(--mimi-group-piece-h, 30px);
+  --mimi-tabs-h-u: var(--mimi-group-line-h, 2.25rem);
+  --mimi-tabs-h-p: var(--mimi-group-piece-h, 1.875rem);
   --mimi-tabs-text-p: 0.78125rem;
-  --mimi-toggle-group-h: var(--mimi-group-piece-h, 28px);
+  --mimi-toggle-group-h: var(--mimi-group-piece-h, 1.75rem);
   --mimi-toggle-group-px: 10px;
-  --mimi-badge-h: 18px;
+  --mimi-badge-h: 1.125rem;
   --mimi-badge-px-s: 0.5rem;
-  --mimi-chip-h: 22px;
+  --mimi-chip-h: 1.375rem;
   --mimi-chip-text: 0.75rem;
   --mimi-slider-h: 4px;
   --mimi-slider-thumb-s: 16px;
-  --mimi-toolbar-item-s: var(--mimi-group-piece-h, 32px);
+  --mimi-toolbar-item-s: var(--mimi-group-piece-h, 2rem);
   --mimi-toolbar-icon: 16px;
-  --mimi-calendar-cell: 32px;
-  --mimi-calendar-nav: 28px;
-  --mimi-menu-item-h: var(--mimi-list-h, 28px);
+  --mimi-calendar-cell: 2rem;
+  --mimi-calendar-nav: 1.75rem;
+  --mimi-menu-item-h: var(--mimi-list-h, 1.75rem);
   --mimi-menu-text: var(--mimi-list-text, 0.8125rem);
   --mimi-list-h: max(var(--mimi-list-item-height-sm), var(--mimi-list-touch));
   --mimi-list-px: var(--mimi-list-item-px, 14px);
@@ -845,15 +846,15 @@
   --mimi-group-h: calc(var(--mimi-group-piece-h) + var(--mimi-group-inset));
   --mimi-glow-band: 6px;
   --mimi-list-row: max(var(--mimi-list-item-height-sm), var(--mimi-list-touch));
-  --mimi-command-input-h: var(--mimi-group-h, 44px);
-  --mimi-command-item-h: var(--mimi-list-row, 34px);
+  --mimi-command-input-h: var(--mimi-group-h, 2.75rem);
+  --mimi-command-item-h: var(--mimi-list-row, 2.125rem);
   --mimi-row-text: calc(var(--mimi-control-text-sm) - 0.5px);
   --mimi-row-px: calc((var(--mimi-list-row) - var(--mimi-row-icon)) / 2);
   --mimi-sidebar-fold-w: calc(
     var(--mimi-list-row) + var(--mimi-sidebar-p) * 2 + var(--mimi-rim-width)
   );
   --mimi-command-text: max(var(--mimi-touch-text, 0rem), var(--mimi-control-text-sm, 0.875rem));
-  --mimi-tree-row-h: var(--mimi-list-row, 28px);
+  --mimi-tree-row-h: var(--mimi-list-row, 1.75rem);
   --mimi-tree-text: var(--mimi-row-text, 0.78125rem);
   --mimi-sortable-item-h: 44px;
   --mimi-sortable-gap-s: 6px;
@@ -863,8 +864,8 @@
   --mimi-tooltip-text: 0.71875rem;
   --mimi-tooltip-px: 8px;
   --mimi-popover-w: 260px;
-  --mimi-otp-w: var(--mimi-group-h, 40px);
-  --mimi-otp-h: var(--mimi-group-h, 46px);
+  --mimi-otp-w: var(--mimi-group-h, 2.5rem);
+  --mimi-otp-h: var(--mimi-group-h, 2.875rem);
   --mimi-otp-text: var(--mimi-code-text-sm, 1.125rem);
   --mimi-otp-gap-s: 6px;
   --mimi-file-upload-min-h: 136px;
@@ -879,7 +880,7 @@
   --mimi-accordion-px: 0.75rem;
   --mimi-accordion-text: 0.84375rem;
   --mimi-accordion-content-text: 0.8125rem;
-  --mimi-stepper-s: 28px;
+  --mimi-stepper-s: 1.75rem;
   --mimi-stepper-number: 0.75rem;
   --mimi-stepper-text: 0.78125rem;
   --mimi-stepper-hint: 0.6875rem;
@@ -923,22 +924,22 @@
   --mimi-toast-icon: 20px;
   --mimi-toast-circle: 40px;
   --mimi-toast-w: 400px;
-  --mimi-tabs-h-u: var(--mimi-group-line-h, 52px);
-  --mimi-tabs-h-p: var(--mimi-group-piece-h, 40px);
+  --mimi-tabs-h-u: var(--mimi-group-line-h, 3.25rem);
+  --mimi-tabs-h-p: var(--mimi-group-piece-h, 2.5rem);
   --mimi-tabs-text-p: 0.9375rem;
-  --mimi-toggle-group-h: var(--mimi-group-piece-h, 40px);
+  --mimi-toggle-group-h: var(--mimi-group-piece-h, 2.5rem);
   --mimi-toggle-group-px: 16px;
-  --mimi-badge-h: 26px;
+  --mimi-badge-h: 1.625rem;
   --mimi-badge-px-s: 0.75rem;
-  --mimi-chip-h: 30px;
+  --mimi-chip-h: 1.875rem;
   --mimi-chip-text: 0.875rem;
   --mimi-slider-h: 8px;
   --mimi-slider-thumb-s: 24px;
-  --mimi-toolbar-item-s: var(--mimi-group-piece-h, 48px);
+  --mimi-toolbar-item-s: var(--mimi-group-piece-h, 3rem);
   --mimi-toolbar-icon: 20px;
-  --mimi-calendar-cell: 40px;
-  --mimi-calendar-nav: 34px;
-  --mimi-menu-item-h: var(--mimi-list-h, 36px);
+  --mimi-calendar-cell: 2.5rem;
+  --mimi-calendar-nav: 2.125rem;
+  --mimi-menu-item-h: var(--mimi-list-h, 2.25rem);
   --mimi-menu-text: var(--mimi-list-text, 0.9375rem);
   --mimi-list-h: max(var(--mimi-list-item-height-lg), var(--mimi-list-touch));
   --mimi-list-px: var(--mimi-list-item-px, 22px);
@@ -951,15 +952,15 @@
   --mimi-group-h: calc(var(--mimi-group-piece-h) + var(--mimi-group-inset));
   --mimi-glow-band: 8px;
   --mimi-list-row: max(var(--mimi-list-item-height-lg), var(--mimi-list-touch));
-  --mimi-command-input-h: var(--mimi-group-h, 60px);
-  --mimi-command-item-h: var(--mimi-list-row, 46px);
+  --mimi-command-input-h: var(--mimi-group-h, 3.75rem);
+  --mimi-command-item-h: var(--mimi-list-row, 2.875rem);
   --mimi-row-text: calc(var(--mimi-control-text-lg) - 0.5px);
   --mimi-row-px: calc((var(--mimi-list-row) - var(--mimi-row-icon)) / 2);
   --mimi-sidebar-fold-w: calc(
     var(--mimi-list-row) + var(--mimi-sidebar-p) * 2 + var(--mimi-rim-width)
   );
   --mimi-command-text: max(var(--mimi-touch-text, 0rem), var(--mimi-control-text-lg, 1rem));
-  --mimi-tree-row-h: var(--mimi-list-row, 36px);
+  --mimi-tree-row-h: var(--mimi-list-row, 2.25rem);
   --mimi-tree-text: var(--mimi-row-text, 0.90625rem);
   --mimi-sortable-item-h: 68px;
   --mimi-sortable-gap-s: 10px;
@@ -969,8 +970,8 @@
   --mimi-tooltip-text: 0.84375rem;
   --mimi-tooltip-px: 12px;
   --mimi-popover-w: 360px;
-  --mimi-otp-w: var(--mimi-group-h, 52px);
-  --mimi-otp-h: var(--mimi-group-h, 62px);
+  --mimi-otp-w: var(--mimi-group-h, 3.25rem);
+  --mimi-otp-h: var(--mimi-group-h, 3.875rem);
   --mimi-otp-text: var(--mimi-code-text-lg, 1.625rem);
   --mimi-otp-gap-s: 10px;
   --mimi-file-upload-min-h: 216px;
@@ -985,7 +986,7 @@
   --mimi-accordion-px: 1.25rem;
   --mimi-accordion-text: 1rem;
   --mimi-accordion-content-text: 0.9375rem;
-  --mimi-stepper-s: 40px;
+  --mimi-stepper-s: 2.5rem;
   --mimi-stepper-number: 0.9375rem;
   --mimi-stepper-text: 0.9375rem;
   --mimi-stepper-hint: 0.8125rem;
@@ -1523,8 +1524,8 @@
       );
       inset: -1px;
       transition:
-        opacity 0.35s ease-out,
-        display 0.35s allow-discrete;
+        opacity calc(0.35s * var(--mimi-motion-scale, 1)) ease-out,
+        display calc(0.35s * var(--mimi-motion-scale, 1)) allow-discrete;
       padding: 1px;
       background: radial-gradient(
         var(--mimi-light-spot-edge) circle at var(--mimi-mx, 22%) var(--mimi-my, 20%),

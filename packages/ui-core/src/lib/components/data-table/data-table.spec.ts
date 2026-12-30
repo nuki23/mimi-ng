@@ -1,6 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import {
+  MimiDataTable,
   MimiDataTableImports,
   type MimiTableColumn,
   type MimiTableFilters,
@@ -225,7 +227,7 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
     await settle(fixture);
     expect(names()).toEqual(['Acme', 'Cóndor', 'Énfasis']);
     const filterBtn = head('Estado').querySelector('[data-slot="filter"]')!;
-    expect(filterBtn.getAttribute('aria-label')).toBe('Filter Estado');
+    expect(filterBtn.getAttribute('aria-label')).toBe('Filter Estado, 1 active');
     expect(filterBtn.hasAttribute('data-active')).toBe(true);
     const chips = Array.from(table.querySelectorAll('mimi-chip'));
     expect(chips.map((c) => c.textContent!.trim())).toEqual(['Estado: Activo']);
@@ -383,7 +385,7 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
   });
 
   it('columnas fijas: la casilla, el expandir y la primera columna con su left', async () => {
-    const { table } = await setup();
+    const { table, fixture } = await setup();
     const cells = table.querySelector('tbody tr')!.querySelectorAll<HTMLElement>('td');
     expect(cells[0].className).toContain('sticky');
     // Lógico (RTL): inset-inline-start y no left.
@@ -405,8 +407,13 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
     expect(cells[2].className).toContain('calc(6px_*_var(--sticky-dir,1))');
     expect(cells[3].className).not.toContain('sticky');
     expect(cells[4].className).toContain('text-end');
-    // La región de desplazamiento se alcanza con el teclado (Firefox y Safari) y tiene nombre.
+    // La región de desplazamiento se alcanza con el teclado (Firefox y Safari) y tiene nombre, si
+    // de verdad se desplaza (en jsdom no hay medidas: se simulan).
     const scroll = table.querySelector('[data-slot="scroll"]')!;
+    vi.spyOn(scroll, 'scrollWidth', 'get').mockReturnValue(900);
+    vi.spyOn(scroll, 'clientWidth', 'get').mockReturnValue(300);
+    scroll.dispatchEvent(new FocusEvent('blur'));
+    await settle(fixture);
     expect(scroll.getAttribute('tabindex')).toBe('0');
     expect(scroll.getAttribute('role')).toBe('region');
     expect(scroll.getAttribute('aria-label')).toBe('Clientes');
@@ -606,7 +613,7 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
   template: `
     <mimi-data-table
       aria-label="Clientes"
-      [data]="data"
+      [data]="data()"
       [columns]="columns"
       [toolbar]="false"
       [expandMode]="mode()"
@@ -636,7 +643,7 @@ describe('MimiDataTable', { timeout: 20_000 }, () => {
   `,
 })
 class ExpandHost {
-  readonly data = CLIENTS;
+  readonly data = signal(CLIENTS);
   readonly columns = COLUMNS;
   readonly mode = signal<'single' | 'multiple'>('multiple');
   readonly expanded = signal<unknown[]>([]);
@@ -681,6 +688,24 @@ describe('MimiDataTable: expandir fácil (R.20)', { timeout: 20_000 }, () => {
     await fixture.whenStable();
     expect(root.querySelector('[data-slot="detail"]')).toBeNull();
     expect(document.activeElement).toBe(root.querySelector('[data-slot="expand"]'));
+  });
+
+  it('con datos que se renuevan no guarda nada de las filas que ya no están (F 4.9, N 23)', async () => {
+    const { host, root, own, click, fixture } = await setup();
+    const table = fixture.debugElement.query(By.directive(MimiDataTable))
+      .componentInstance as MimiDataTable<Client>;
+    for (let i = 1; i <= 20; i++) {
+      host.data.set(CLIENTS.map((client) => ({ ...client, id: client.id + i * 10 })));
+      await fixture.whenStable();
+    }
+    expect(table['detailKeys'].size).toBeLessThanOrEqual(CLIENTS.length);
+    expect(table['toggles'].size).toBeLessThanOrEqual(CLIENTS.length);
+    // Los ids de los detalles abiertos siguen siendo distintos entre sí.
+    await click(own()[0]);
+    await click(own()[1]);
+    const ids = own().flatMap((button) => button.getAttribute('aria-controls') ?? []);
+    expect(new Set(ids).size).toBe(2);
+    for (const id of ids) expect(root.querySelector(`[id="${id}"]`)).not.toBeNull();
   });
 
   it('expandMode="single": abrir una cierra la otra; multiple (por defecto) las deja', async () => {

@@ -134,7 +134,7 @@ export const DROPDOWN_MENU_PAGE: DocPage = {
       'El botón lleva `aria-haspopup="menu"`, `aria-expanded` y `aria-controls`. Enter, Espacio o ↓ abren en el primer ítem; ↑, en el último.',
       'En el menú, ↑ y ↓ recorren los ítems (al llegar al final vuelven al principio); Inicio y Fin van a los extremos.',
       'Una letra salta al ítem que empieza por ella.',
-      'Enter o Espacio eligen el ítem. Escape cierra y devuelve el foco al botón.',
+      'Enter o Espacio eligen el ítem; en una casilla, Espacio la marca sin cerrar. Escape cierra y devuelve el foco al botón.',
       'Tab o un clic fuera cierran el menú sin mover el foco.',
       'Los ítems deshabilitados reciben el foco, pero no se pueden elegir.',
     ],

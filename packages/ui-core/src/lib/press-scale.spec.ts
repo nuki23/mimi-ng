@@ -35,9 +35,10 @@ describe('efecto de clic uniforme (R.9)', () => {
   const sources = [
     ...pressFiles(`${PRESS_ROOT}/components`),
     ...pressFiles(`${PRESS_ROOT}/blocks`),
+    ...pressFiles(`${PRESS_ROOT}/utils`),
   ];
 
-  it('ningún componente ni Block escribe un número en active:scale', () => {
+  it('ningún componente, Block ni pieza común escribe un número en active:scale', () => {
     const offenders = sources.filter((file) =>
       /active:scale-(\[?\d|\d)/.test(
         pressFs.readFileSync(file, 'utf8').replace(/active:scale-100/g, ''),
@@ -46,12 +47,5 @@ describe('efecto de clic uniforme (R.9)', () => {
     expect(offenders.map((f) => f.slice(PRESS_ROOT.length + 1))).toEqual([]);
   });
 
-  it('los dos tokens existen y el movimiento reducido los pone en 1', () => {
-    const css = pressFs.readFileSync(`${PRESS_ROOT}/theme/theme-base.css`, 'utf8');
-    expect(css).toMatch(/--mimi-press-scale:\s*0\.975;/);
-    expect(css).toMatch(/--mimi-press-scale-sm:\s*0\.9;/);
-    const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
-    expect(reduced).toMatch(/--mimi-press-scale:\s*1;/);
-    expect(reduced).toMatch(/--mimi-press-scale-sm:\s*1;/);
-  });
+  // Que se hunden, y que con movimiento reducido no, se mide en el navegador: e2e/gestures.spec.ts.
 });

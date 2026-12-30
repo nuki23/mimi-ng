@@ -69,7 +69,9 @@ const paginationVariants = cva(
 const ARROW_CLASSES =
   'relative mimi-touch size-[var(--mimi-pagination-item-size,calc(var(--mimi-size-height,2rem)_-_var(--mimi-group-inset,0px)))] rounded-[var(--mimi-group-piece-radius,9999px)] [&_svg]:size-[calc(var(--mimi-size-icon,0.875rem)_+_0.125rem)]';
 // 0,9 (la escala pequeña del tema); deshabilitado, sin escala (también con Espacio).
-const ARROW_PRESS = 'active:scale-(--mimi-press-scale-sm) aria-disabled:active:scale-100';
+// Con los modificadores del botón: si no, su propia escala (0,975) ganaba siempre.
+const ARROW_PRESS =
+  'active:not-aria-busy:scale-(--mimi-press-scale-sm) aria-disabled:active:not-aria-busy:scale-100';
 
 const INPUT_CLASSES = cn(
   // La página actual es la pieza elegida del grupo: fondo suave y texto en su color.
@@ -327,8 +329,8 @@ export class MimiPagination {
     cn(
       INPUT_CLASSES,
       this.shownSize() === 'sm'
-        ? 'w-[var(--mimi-pagination-input-width,44px)]'
-        : 'w-[var(--mimi-pagination-input-width,52px)]',
+        ? 'w-[var(--mimi-pagination-input-width,2.75rem)]'
+        : 'w-[var(--mimi-pagination-input-width,3.25rem)]',
     ),
   );
   protected readonly errorClasses = ERROR_CLASSES;

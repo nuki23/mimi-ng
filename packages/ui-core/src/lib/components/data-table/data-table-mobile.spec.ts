@@ -208,6 +208,9 @@ describe('Data Table en el teléfono (mobile)', { timeout: 20_000 }, () => {
     const filter = sheet.querySelector('fieldset[data-slot="filter-group"]')!;
     expect(filter.querySelector('legend')!.textContent).toContain('Estado');
     expect(filter.querySelectorAll('[role="checkbox"]').length).toBe(2);
+    // Cada casilla, con una sola etiqueta: una dentro de otra no es HTML válido (N 71).
+    expect(filter.querySelectorAll('label').length).toBe(2);
+    expect(filter.querySelector('label label')).toBeNull();
   });
 
   it('scroll: la tabla de siempre, con la primera columna de datos fija', async () => {

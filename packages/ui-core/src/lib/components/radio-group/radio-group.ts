@@ -374,8 +374,8 @@ export class MimiRadioGroup<T = unknown> implements FormValueControl<T | null>, 
     effect(() => this.manager.withHorizontalOrientation(this.dir()));
     inject(DestroyRef).onDestroy(() => this.manager.destroy());
     // Dentro de mimi-form-field, su <label for> no nombra a un elemento que no es un campo: si el
-    // grupo no tiene nombre propio, se nombra con esa etiqueta. En la fase de lectura, después de
-    // que el form-field le pone el id.
+    // grupo no tiene nombre propio, se nombra con esa etiqueta. Escribe en la fase de lectura a
+    // propósito: el form-field le pone el id en `mixedReadWrite`, y esto va después.
     afterRenderEffect({
       read: () => {
         if (this.ariaLabel() || this.ariaLabelledby() || !this.host.id) return;

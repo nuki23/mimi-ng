@@ -197,6 +197,7 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
       [attr.aria-invalid]="showInvalid() || null"
       [attr.aria-required]="required() || null"
       [attr.aria-busy]="busy() || null"
+      [attr.aria-multiselectable]="multiple() || null"
       class="flex flex-col gap-px outline-none"
       [class]="pillStyles"
       [mimiListPill]="pillMode()"
@@ -334,7 +335,9 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
             [style.padding-inline-start]="statusIndent(row.level)"
           >
             @if (row.kind === 'loading') {
-              <span class="h-[9px] w-[120px] animate-mimi-pulse rounded-[4px] bg-muted"></span>
+              <span
+                class="h-[9px] w-[120px] animate-mimi-pulse rounded-[4px] bg-muted motion-reduce:animate-none"
+              ></span>
               {{ text.loading }}
             } @else {
               {{ text.loadError }}
@@ -696,8 +699,7 @@ export class MimiTree<T = unknown>
       });
     walk(this.nodes());
     // Ids que ya no están en el árbol (de otra carga) se conservan al final.
-    for (const id of ids) if (!order.includes(id)) order.push(id);
-    this.value.set(order);
+    this.value.set([...new Set([...order, ...ids])]);
   }
 
   private isChecked(node: MimiTreeNode<T>, ids: Set<string>): boolean {

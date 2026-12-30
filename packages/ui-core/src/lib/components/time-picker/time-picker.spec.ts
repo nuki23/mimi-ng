@@ -190,9 +190,10 @@ describe('MimiTimePicker', { timeout: 20_000 }, () => {
       expect(classes).toContain('max-w-[var(--mimi-time-picker-column-max-width,7rem)]');
       expect(classes).toContain('min-w-[var(--mimi-time-picker-column-width,4.5rem)]');
       // Sin barra visible: ni la estándar ni la de ::-webkit-scrollbar.
-      expect(classes).toContain('[scrollbar-width:none]');
+      expect(classes.filter((cls) => cls.startsWith('[scrollbar-width:'))).toEqual([
+        '[scrollbar-width:none]',
+      ]);
       expect(classes).toContain('[&::-webkit-scrollbar]:hidden');
-      expect(classes).not.toContain('[scrollbar-width:thin]');
       // La opción elegida ocupa el ancho de su columna.
       const selected = column(part).querySelector<HTMLElement>('[aria-selected="true"]');
       if (selected) expect(selected.classList).toContain('w-full');

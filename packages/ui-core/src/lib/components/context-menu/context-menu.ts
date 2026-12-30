@@ -91,6 +91,7 @@ const handled = new WeakSet<Event>();
       [mimiSheetSize]="sized.effective()"
       [mimiSheetClass]="sheetEdgeClasses()"
       (mimiSheetClose)="close()"
+      (mimiSheetDetach)="open.set(false)"
     >
       @for (key of [openKey()]; track key) {
         @if (content(); as content) {
@@ -398,6 +399,9 @@ export class MimiContextMenu {
   /** Clic fuera cierra; un clic derecho sobre otro trigger lo reabre ahí (lo hace el trigger). */
   protected onOutsideClick(event: MouseEvent): void {
     const target = event.target as Node | null;
+    // Al soltar el botón derecho llega un `auxclick`. Donde el menú se abre al presionar (Mac,
+    // Linux), es el del clic que lo abrió; un clic derecho fuera ya avisa con su `contextmenu`.
+    if (event.type === 'auxclick' && event.button === 2) return;
     if (
       event.type === 'contextmenu' &&
       [...this.triggers].some((t) => t.element.contains(target))

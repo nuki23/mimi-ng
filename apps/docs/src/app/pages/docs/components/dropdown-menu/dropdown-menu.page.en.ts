@@ -65,7 +65,7 @@ export const DROPDOWN_MENU_PAGE_EN: Translation<typeof DROPDOWN_MENU_PAGE> = {
       'The button has `aria-haspopup="menu"`, `aria-expanded` and `aria-controls`. Enter, Space or ↓ open on the first item; ↑, on the last.',
       'In the menu, ↑ and ↓ move through the items (wrapping from the end to the start); Home and End go to the ends.',
       'A letter jumps to the item that starts with it.',
-      'Enter or Space pick the item. Escape closes and returns focus to the button.',
+      'Enter or Space pick the item; on a checkbox item, Space checks it without closing. Escape closes and returns focus to the button.',
       'Tab or a click outside closes the menu without moving focus.',
       'Disabled items receive focus, but cannot be picked.',
     ],

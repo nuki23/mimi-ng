@@ -154,7 +154,7 @@ export const SELECT_PAGE: DocPage = {
     points: [
       'Nómbralo con un `<label for>` (que también lo abre), `aria-label` o `aria-labelledby`.',
       'En el disparador, Enter, Espacio, ↓ o ↑ abren el panel en la opción elegida.',
-      'En la lista, ↑ y ↓ recorren las opciones habilitadas, Inicio y Fin van a los extremos y una letra salta a la que empieza por ella.',
+      'En la lista, ↑ y ↓ recorren las opciones habilitadas, Inicio y Fin van a los extremos, Re Pág y Av Pág avanzan diez y una letra salta a la que empieza por ella.',
       'Enter elige y Escape cierra sin cambiar nada; el foco vuelve al disparador. Tab cierra sin elegir.',
       'Con `clearable`, Supr o Retroceso en el disparador quitan el valor.',
       'Con buscador, el foco queda en el campo y la opción activa se anuncia con `aria-activedescendant`.',
