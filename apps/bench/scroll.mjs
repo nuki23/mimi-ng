@@ -102,6 +102,67 @@ export async function checkScroll(origin) {
       }
       await page.close();
     }
+
+    // Lo que se anuncia, se resalta y se elige es la misma opción, y la que toca, tecla a tecla.
+    const COUNT = 1000;
+    const walk = ['ArrowUp', 'PageUp', 'PageUp', 'ArrowDown', 'PageDown', 'PageDown', 'ArrowDown'];
+    const ends = ['End', 'ArrowUp', 'PageUp', 'Home', 'PageDown', 'End', 'Home', 'ArrowUp'];
+    const next = (at, key) =>
+      ({
+        ArrowDown: (at % COUNT) + 1,
+        ArrowUp: at === 1 ? COUNT : at - 1,
+        PageDown: Math.min(COUNT, at + 10),
+        PageUp: Math.max(1, at - 10),
+        Home: 1,
+        End: COUNT,
+      })[key];
+    for (const [query, width, keys] of [
+      ['select', 1280, [...ends, ...walk]],
+      ['select&plain', 1280, [...ends, ...walk]],
+      ['select', 390, [...ends, ...walk]],
+      ['select&plain', 390, [...ends, ...walk]],
+      ['command', 1280, [...ends, ...walk]],
+      // Aquí Inicio y Fin son del texto.
+      ['combobox', 1280, walk],
+    ]) {
+      const name = `${query} a ${width} px`;
+      const page = await browser.newPage({ viewport: { width, height: 800 } });
+      page.on('pageerror', (error) => failures.push(`${name}: ${error}`));
+      await page.goto(`${origin}/?c=${query}&n=${COUNT}`);
+      await page.keyboard.press('Tab');
+      if (!query.startsWith('command')) await page.keyboard.press('ArrowDown');
+      await page.locator('[role=option]').first().waitFor();
+      await page.waitForTimeout(500);
+      const announced = () =>
+        page.evaluate(() => {
+          const id = document.activeElement?.getAttribute('aria-activedescendant');
+          const option = id && document.getElementById(id);
+          return option
+            ? {
+                at: +option.getAttribute('aria-posinset'),
+                lit: option.dataset['active'] === 'true',
+                label: option.innerText.trim(),
+              }
+            : {};
+        });
+      let at = 1;
+      for (const [i, key] of keys.entries()) {
+        await page.keyboard.press(key);
+        await settle(page);
+        at = next(at, key);
+        const now = await announced();
+        const ok = now.at === at && now.lit && (await seen(page)).activeVisible;
+        check(`${name}, ${key} (${i})`, ok, `la activa es ${now.at} y debe ser ${at}`);
+      }
+      if (query.startsWith('select')) {
+        const { label } = await announced();
+        await page.keyboard.press('Enter');
+        await page.locator('[role=listbox]').waitFor({ state: 'detached' });
+        const shown = (await page.locator('button[role=combobox]').first().innerText()).trim();
+        check(name, shown === label, `Enter eligió «${shown}» y se anunciaba «${label}»`);
+      }
+      await page.close();
+    }
   } finally {
     await browser.close();
   }

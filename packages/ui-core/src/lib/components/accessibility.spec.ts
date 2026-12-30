@@ -174,6 +174,29 @@ describe('Accesibilidad de los componentes', { timeout: 20_000 }, () => {
       );
     });
 
+    it('también si los datos vienen del servidor, y al quitar el orden', async () => {
+      const { fixture, one } = await mount(MimiDataTable, inputs);
+      const said = () => one('[role=status], [aria-live=polite]').textContent?.trim();
+      const sort = async () => {
+        one('th button').click();
+        fixture.componentRef.setInput('loading', true);
+        await settle(fixture);
+        expect(said()).toBe('Loading…');
+        fixture.componentRef.setInput('loading', false);
+        await settle(fixture);
+      };
+      await sort();
+      expect(said()).toBe('Sort by Nombre, ascending');
+      await sort();
+      expect(said()).toBe('Sort by Nombre, descending');
+      await sort();
+      expect(said()).toBe('Nombre, not sorted');
+      // Con otro cambio, lo que se dice ya no es el orden.
+      fixture.componentRef.setInput('query', 'Café');
+      await settle(fixture);
+      expect(said()).not.toContain('Nombre');
+    });
+
     it('si no se desplaza, la región no es una parada de Tab', async () => {
       const { fixture, one } = await mount(MimiDataTable, inputs);
       const region = one('[data-slot=scroll]');
@@ -208,6 +231,21 @@ describe('Accesibilidad de los componentes', { timeout: 20_000 }, () => {
         '2026-12-10',
         '2026-12-11',
       ]);
+    });
+
+    it('la cuadrícula se llama como el mes, sin lo que hace el botón del título', async () => {
+      const { fixture, one } = await mount(MimiCalendar, { value: '2026-05-10' });
+      const button = one('[data-slot=title]');
+      const name = (selector: string) => {
+        const id = one(selector).getAttribute('aria-labelledby')!;
+        expect(button.id).not.toBe(id);
+        return document.getElementById(id)!.textContent!.trim();
+      };
+      expect(name('[role=grid]')).toMatch(/2026$/);
+      expect(button.getAttribute('aria-label')).toMatch(/2026, /);
+      button.click();
+      await settle(fixture);
+      expect(name('[role=group][aria-labelledby]')).toBe('2026');
     });
 
     it('meses y años: las flechas mueven el foco, con una sola parada de Tab', async () => {
@@ -277,6 +315,46 @@ describe('Accesibilidad de los componentes', { timeout: 20_000 }, () => {
       expect(one('#tres').hasAttribute('aria-keyshortcuts')).toBe(false);
     });
 
+    it('el aria-keyshortcuts propio se conserva, fijo o enlazado; el del atajo sigue a la entrada', async () => {
+      @Component({
+        imports: [MimiTooltip],
+        template: `<button id="enlazado" mimiTooltip="Guardar" [attr.aria-keyshortcuts]="own()">
+            G
+          </button>
+          <button
+            id="ambos"
+            mimiTooltip="Guardar"
+            mimiTooltipShortcut="⌘S"
+            [attr.aria-keyshortcuts]="own()"
+          >
+            G
+          </button>
+          <button
+            id="fijo"
+            mimiTooltip="Guardar"
+            mimiTooltipShortcut="⌘S"
+            aria-keyshortcuts="Control+S"
+          >
+            G
+          </button>
+          <button id="cambia" mimiTooltip="Guardar" [mimiTooltipShortcut]="shortcut()">G</button>`,
+      })
+      class Tools {
+        readonly own = signal('Control+S');
+        readonly shortcut = signal('⌘S');
+      }
+      const { fixture, component, one } = await mount(Tools);
+      const keys = (id: string) => one(`#${id}`).getAttribute('aria-keyshortcuts');
+      expect(['enlazado', 'ambos', 'fijo'].map(keys)).toEqual(Array(3).fill('Control+S'));
+      expect(keys('cambia')).toBe('Meta+S');
+      component.shortcut.set('⌘D');
+      await settle(fixture);
+      expect(keys('cambia')).toBe('Meta+D');
+      component.shortcut.set('');
+      await settle(fixture);
+      expect(keys('cambia')).toBeNull();
+    });
+
     it('dentro de Form Field no borra la ayuda, ni abierto ni al cerrarse', async () => {
       @Component({
         imports: [MimiFormFieldImports, MimiInput, MimiTooltip],
@@ -315,6 +393,12 @@ describe('Accesibilidad de los componentes', { timeout: 20_000 }, () => {
     const { component } = await mount(App);
     component.toast.error('No se guardó', { action: { label: 'Reintentar', onClick: () => {} } });
     expect(announce.mock.calls[0][0]).toMatch(/^No se guardó\. .*Reintentar.*F8/);
+    // Lo que ya acaba en punto no lleva dos.
+    component.toast.error('No se guardó', {
+      description: 'Inténtalo de nuevo.',
+      action: { label: 'Reintentar', onClick: () => {} },
+    });
+    expect(announce.mock.calls[1][0]).toMatch(/Inténtalo de nuevo\. [^.]*Reintentar/);
   });
 
   it('Password: cada requisito dice si se cumple', async () => {

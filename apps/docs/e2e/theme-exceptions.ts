@@ -181,7 +181,8 @@ export const EXCEPTIONS: readonly ThemeException[] = [
       'textarea',
       'time-picker',
     ],
-    / (input|textarea|combobox|spinbutton|button)\b/,
+    // Los campos y lo que se les parece. Un botón cualquiera, no: tiene su propio aro.
+    /( (input|textarea|combobox|spinbutton)\b|popovertrigger |groupbutton )/,
     HALO_AT,
     HALO,
   ),

@@ -12,7 +12,6 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
-  HostAttributeToken,
   Injector,
   afterNextRender,
   booleanAttribute,
@@ -214,7 +213,6 @@ export class MimiTooltipPanel {
 @Directive({
   selector: '[mimiTooltip]',
   host: {
-    '[attr.aria-keyshortcuts]': 'keyShortcuts()',
     '[attr.data-tooltip-state]': 'visible() ? "open" : "closed"',
     '(pointerenter)': 'onPointerEnter($event)',
     '(pointerleave)': 'onPointerLeave($event)',
@@ -226,10 +224,6 @@ export class MimiTooltipPanel {
 export class MimiTooltip {
   private readonly injector = inject(Injector);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  /** aria-keyshortcuts escrito en el elemento: se conserva. */
-  private readonly ownKeyShortcuts = inject(new HostAttributeToken('aria-keyshortcuts'), {
-    optional: true,
-  });
 
   /** Texto del tooltip. Vacío, no se muestra. */
   readonly text = input('', { alias: 'mimiTooltip' });
@@ -277,10 +271,20 @@ export class MimiTooltip {
   private openTimer: ReturnType<typeof setTimeout> | undefined;
   private hiding = 0;
 
-  /** El atajo, para el lector: también cuando el tooltip está cerrado. Gana el que ya tuviera. */
-  protected readonly keyShortcuts = computed(
-    () => this.ownKeyShortcuts ?? ariaKeyShortcuts(this.shortcut()),
-  );
+  /** El `aria-keyshortcuts` que escribió el tooltip. */
+  private keyShortcuts: string | null = null;
+  /**
+   * El atajo, para el lector: también cuando el tooltip está cerrado. Gana el del usuario, fijo o
+   * enlazado; por eso no es un enlace del host, que lo borraría. Va antes que `describe`, que lo lee.
+   */
+  private readonly declare = effect(() => {
+    const next = ariaKeyShortcuts(this.shortcut());
+    if (this.element.getAttribute('aria-keyshortcuts') !== this.keyShortcuts) return;
+    if (next === this.keyShortcuts) return;
+    this.keyShortcuts = next;
+    if (next) this.element.setAttribute('aria-keyshortcuts', next);
+    else this.element.removeAttribute('aria-keyshortcuts');
+  });
 
   /**
    * Suma o quita solo su id: en `aria-describedby` también escriben otros (la ayuda y el error de
@@ -289,7 +293,7 @@ export class MimiTooltip {
   private readonly describe = effect(() => {
     // Si el texto ya es el nombre del elemento (botón de ícono), no se repite, salvo que lleve un
     // atajo que no se puede declarar.
-    const undeclared = !!this.shortcut().trim() && !this.keyShortcuts();
+    const undeclared = !!this.shortcut().trim() && !this.element.hasAttribute('aria-keyshortcuts');
     const on = this.visible() && (undeclared || !this.textIsLabel());
     const ids = (this.element.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
     if (on === ids.includes(this.tooltipId)) return;

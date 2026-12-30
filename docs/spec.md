@@ -1329,12 +1329,12 @@ providers: [provideMimiTheme(mimiTheme)]; // opcional
 
 ### 6.4 `provideMimiTheme()` (`theme/provider.ts`)
 
-| Pieza                                      | Qué hace                                                                                                                                                                                         |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `mimiThemeToCss(preset)`                   | Función pura: convierte el preset en texto CSS. Devuelve `''` si no hay nada que aplicar.                                                                                                        |
-| `applyMimiTheme(document, preset, nonce?)` | Crea o reutiliza `<style id="mimi-theme">`, reemplaza su contenido y lo mueve al final del `<head>`. Con un preset vacío o `null` lo elimina. La usa también la página «Tema» (plan, 5.2).       |
-| `MIMI_THEME`                               | `InjectionToken<MimiThemePreset>` con el preset registrado.                                                                                                                                      |
-| `provideMimiTheme(preset)`                 | `makeEnvironmentProviders` con `MIMI_THEME` y un `provideAppInitializer` que llama a `applyMimiTheme(inject(DOCUMENT), inject(MIMI_THEME))`. Opcional: sin él, se usa `theme-base.css` tal cual. |
+| Pieza                                      | Qué hace                                                                                                                                                                                                           |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `mimiThemeToCss(preset)`                   | Función pura: convierte el preset en texto CSS. Devuelve `''` si no hay nada que aplicar.                                                                                                                          |
+| `applyMimiTheme(document, preset, nonce?)` | Crea o reutiliza `<style id="mimi-theme">`, reemplaza su contenido y lo mueve al final del `<head>`. Con un preset vacío o `null` lo elimina. La usa también la página «Tema» (plan, 5.2).                         |
+| `MIMI_THEME`                               | `InjectionToken<MimiThemePreset>` con el preset registrado.                                                                                                                                                        |
+| `provideMimiTheme(preset)`                 | `makeEnvironmentProviders` con `MIMI_THEME` y un `provideAppInitializer` que llama a `applyMimiTheme` con el documento, el preset y el `CSP_NONCE` de Angular. Opcional: sin él, se usa `theme-base.css` tal cual. |
 
 **Mapa de nombres.** No hay un `if` por token: la clave pasa a kebab-case y cada grupo le pone su prefijo.
 
@@ -1458,7 +1458,7 @@ Los estados, iguales en todos (tokens de Input: `--mimi-input-border`, `-border-
 
 **`field-state.ts`**: `injectFieldState()` devuelve el estado del campo del elemento actual como signals (`invalid`, `touched`, `dirty`, `disabled`, `showError` = inválido y tocado o modificado, y `errors`: los errores normalizados como `MimiFieldError`, con `kind` en minúsculas, `message` y `params` con los nombres de Reactive Forms) y, desde la 0.13.0, `pending` (falta un validador asíncrono). Acepta una función para cuando el formulario se reinicia (sección 8). También define el token `MIMI_FIELD_CONTROL`, que proveen los controles para `mimi-form-field`, sea cual sea el sistema de formularios (spec, sección 8). Lo usan Input y Textarea, y lo usará `mimi-form-error`.
 
-**Pruebas de ui-core:** corren con `ng test ui-core` (`pnpm test:ui-core`, incluido en `pnpm test`), con TestBed disponible.
+**Pruebas de ui-core:** corren con `ng test ui-core` (`pnpm test:ui-core`, incluido en `pnpm test`), con TestBed disponible. Desde la 0.13.0, un `console.error` hace fallar la prueba en la que sale (`src/test-setup.ts`).
 
 ### 6.6 Movimiento
 
@@ -1652,9 +1652,9 @@ Valen para todos los componentes; las pruebas están en `components/accessibilit
 - **El foco en alto contraste.** Las sombras no se pintan con `forced-colors`: los campos llevan ahí un contorno `Highlight`.
 - **Lo que se desplaza se alcanza con el teclado** (`utils/scroll-stop.ts`, `injectScrollStop`). La caja es una parada de Tab solo si desborda; el cuerpo de Dialog y Sheet, además, solo si dentro no hay nada que reciba el foco. Lleva `role="region"`, el nombre del panel o de la tabla y el anillo por dentro (`scrollStopStyles`). Un panel que recibe el foco porque dentro no hay nada enfocable también lleva anillo.
 - **Listas** (Select, Combobox, Command): Inicio y Fin van a los extremos y Re Pág y Av Pág avanzan diez opciones. En el Combobox, Inicio y Fin son del cursor del texto. Con el Select cerrado, Inicio y Fin abren en el extremo. Mientras se escribe, la lista lleva `aria-busy` medio segundo, para que el lector no anuncie cada resultado intermedio.
-- **Menús:** en una casilla, Espacio marca sin cerrar y Enter marca y cierra. Mientras se escribe para saltar a un ítem, el espacio es una letra más.
+- **Menús:** en una casilla, Espacio marca sin cerrar y Enter marca y cierra; en una opción de un grupo de radio, que solo admite una, los dos eligen y cierran. Mientras se escribe para saltar a un ítem, el espacio es una letra más.
 - **Calendario:** en un rango, la cuadrícula es `aria-multiselectable` y los días de en medio también llevan `aria-selected`; los extremos se distinguen con `data-selected`. Los meses y los años son un grupo con una sola parada de Tab y se recorren con las flechas.
-- **Data Table:** ordenar se anuncia, y el botón de un filtro dice cuántos valores tiene activos.
+- **Data Table:** ordenar y quitar el orden se anuncian (con datos del servidor, al llegar las filas), y el botón de un filtro dice cuántos valores tiene activos.
 - **`aria-invalid` solo donde ARIA lo admite:** `group` no lo admite, así que el Toggle Group múltiple no lo lleva; su error lo dice el mensaje, que lo describe.
 - **Atajos:** `mimiTooltipShortcut` va también en `aria-keyshortcuts`, salvo que el usuario ponga el suyo. El Tooltip nunca borra los `aria-describedby` de otros.
 - **Toast** con acción: el anuncio dice qué acción hay y con qué tecla se llega.
@@ -1667,7 +1667,7 @@ Valen para todos los componentes; las pruebas están en `components/accessibilit
   - Las filas pueden tener altos distintos (una plantilla propia): el hueco usa el alto de cada parte ya vista y, para las demás, la media de la primera.
 - **Tablas:** el orden de texto usa un solo `Intl.Collator` y la selección, conjuntos. Las filas que salen de la página no se guardan. Con más de 100 filas en la página, Data Table cambia de estado sin transiciones: «Elegir todas» animaba miles de elementos a la vez. Data Table no pinta por partes: con miles de filas, páginas (por defecto) o modo servidor.
 - **Tree** no pinta por partes: va bien hasta unas 1.000 filas abiertas a la vez. Con más, `loadChildren` y no abrirlo todo (dicho en su página).
-- **Se mide con `pnpm bench`** (`apps/bench`, app solo para probar): abre cada uno con 1.000 y 10.000 filas en Chromium, con topes holgados, y comprueba que al desplazar una lista de 10.000 nunca se ve un hueco.
+- **Se mide con `pnpm bench`** (`apps/bench`, app solo para probar): abre cada uno con 1.000 y 10.000 filas en Chromium, con topes holgados, y comprueba que al desplazar una lista de 10.000 nunca se ve un hueco y que, tecla a tecla, la opción anunciada, la resaltada y la que elige Enter son la misma.
 
 ## 7. Personalización (cuatro niveles)
 

@@ -125,7 +125,9 @@ describe('MimiCalendar', { timeout: 20_000 }, () => {
     const headers = Array.from(host.querySelectorAll('[role="columnheader"]'));
     expect(headers.map((h) => h.textContent?.trim())).toEqual(['L', 'M', 'X', 'J', 'V', 'S', 'D']);
     expect(headers[0].getAttribute('aria-label')).toBe('lunes');
-    expect(grid().getAttribute('aria-labelledby')).toBe(title().id);
+    // El texto del título, y no el botón entero, que añade «Cambiar vista».
+    const name = title().querySelector(`[id="${grid().getAttribute('aria-labelledby')}"]`);
+    expect(name?.textContent?.trim()).toBe('Septiembre de 2026');
   });
 
   it('en-US: la semana empieza el domingo y los nombres en inglés', async () => {

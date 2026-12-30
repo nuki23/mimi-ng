@@ -176,12 +176,12 @@ const toDate = (value: unknown): MimiDate | null => (mimiIsDate(value) ? value :
         <button
           type="button"
           data-slot="title"
-          [id]="titleId"
           [class]="titleButtonClasses"
           [attr.aria-label]="title() + ', ' + texts.changeView"
           (click)="cycleView()"
         >
-          {{ title() }}
+          <!-- El nombre de la cuadrícula: solo el mes, sin lo que hace el botón. -->
+          <span [id]="titleId">{{ title() }}</span>
           <svg
             aria-hidden="true"
             fill="none"

@@ -1406,9 +1406,12 @@ export class MimiDataTable<T = any> {
     return count ? `${name}, ${this.texts.active(count)}` : name;
   }
 
-  /** El orden que se acaba de poner, para el lector; se va con el siguiente cambio. */
+  /**
+   * El orden que se acaba de poner, para el lector; se va con el siguiente cambio. La carga no lo
+   * borra: con datos del servidor, se dice al llegar las filas.
+   */
   private readonly sortSaid = linkedSignal({
-    source: () => [this.selection(), this.query(), this.filters(), this.loading()],
+    source: () => [this.selection(), this.query(), this.filters(), this.page()],
     computation: () => '',
   });
 
@@ -1587,7 +1590,9 @@ export class MimiDataTable<T = any> {
     this.page.set(1);
     const header = this.columns().find((c) => c.id === column)?.header ?? column;
     const direction = next?.direction === 'asc' ? this.texts.ascending : this.texts.descending;
-    this.sortSaid.set(next ? `${this.texts.sortBy} ${header}, ${direction}` : '');
+    const { sortBy, unsorted } = this.texts;
+    const none = unsorted ? `${header}, ${unsorted}` : '';
+    this.sortSaid.set(next ? `${sortBy} ${header}, ${direction}` : none);
   }
 
   protected toggleFilter(column: string, value: unknown): void {

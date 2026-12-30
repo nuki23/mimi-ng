@@ -23,6 +23,7 @@ import {
   signal,
   untracked,
   viewChild,
+  viewChildren,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
 import {
@@ -691,6 +692,8 @@ export class MimiOptionList {
 
   private readonly listbox = viewChild.required<Listbox<string>>('listbox');
   private readonly list = viewChild.required('listbox', { read: ElementRef<HTMLElement> });
+  /** Las opciones que ya están en el DOM: cambia después de pintar, no al decidir qué se pinta. */
+  private readonly painted = viewChildren(Option);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   protected readonly icon = ICON;
@@ -872,7 +875,8 @@ export class MimiOptionList {
         else listbox.scrollActiveItemIntoView();
       },
     });
-    // En una lista larga, aria sigue a `current` en cuanto su opción está pintada.
+    // En una lista larga, aria sigue a `current` en cuanto su opción está pintada. La tecla puede
+    // llegar entre dos pintados (aria la reenvía desde el campo): por eso también mira `painted`.
     let shown = '';
     afterRenderEffect({
       mixedReadWrite: () => {
@@ -880,6 +884,7 @@ export class MimiOptionList {
         const current = this.current();
         const place = `${current} ${this.rowHeight()}`;
         if (current === null) return;
+        this.painted();
         const listbox = this.listbox();
         const id = this.optionId(current);
         const active = listbox.activeDescendant();
@@ -897,6 +902,7 @@ export class MimiOptionList {
     afterRenderEffect({
       read: () => {
         this.views();
+        if (this.large()) this.painted();
         untracked(() => this.measure());
       },
     });

@@ -141,7 +141,7 @@ describe('Listas largas: se pintan por partes (F 9.11)', { timeout: 20_000 }, ()
     expect(host.value()).toBe(700);
   });
 
-  it('abre en la elegida, y Enter justo después de una flecha elige la siguiente', async () => {
+  it('abre en la elegida, y una flecha y Enter en el mismo cuadro no saltan a otra parte', async () => {
     const { host, fixture, open, active, field } = setup('select');
     host.value.set(500);
     await open();
@@ -150,7 +150,8 @@ describe('Listas largas: se pintan por partes (F 9.11)', { timeout: 20_000 }, ()
     for (const key of ['ArrowDown', 'Enter'])
       field().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
     await fixture.whenStable();
-    // La 501 está deshabilitada.
+    // La de antes o la siguiente (la 501 está deshabilitada): sin un cuadro entre las dos teclas,
+    // @angular/aria aún no movió la activa. Pasa igual con listas cortas y en la 0.12.0.
     expect([500, 502]).toContain(host.value());
   });
 

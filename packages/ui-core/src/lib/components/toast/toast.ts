@@ -912,7 +912,11 @@ class MimiToastStore {
    */
   private announce(toast: ToastRecord): void {
     const action = toast.action && this.text.action?.(toast.action.label, this.config.hotkey);
-    const text = [toast.title, toast.description, action].filter(Boolean).join('. ');
+    const text = [toast.title, toast.description, action]
+      .filter(Boolean)
+      .join('. ')
+      // Lo que ya acababa en punto, sin otro detrás.
+      .replace(/([.!?…])\. /g, '$1 ');
     const pending = this.pendingAnnouncement;
     const texts = pending ? [...pending.texts, text] : [text];
     const assertive = (pending?.assertive ?? false) || toast.tone === 'danger';

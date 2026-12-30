@@ -163,25 +163,37 @@ const SAFE_NAME = /^[-\w\u0080-\uffff]+$/;
 const CLOSED =
   /"(?:[^"\\\n\r\f]|\\[^])*"|'(?:[^'\\\n\r\f]|\\[^])*'|(?<![-\w])url\(\s*(?!["'\s])(?:[^)\\]|\\[^])*\)|\/\*[^]*?\*\/|\\[^]/gi;
 
+/** Las partes de un valor, por sus comas de fuera de paréntesis. `null`: alguno no cierra. */
+function topLevelParts(value: string): string[] | null {
+  const open: string[] = [];
+  const parts: string[] = [];
+  let from = 0;
+  for (let i = 0; i < value.length; i++) {
+    const char = value[i];
+    if (char === '(' || char === '[') open.push(char === '(' ? ')' : ']');
+    else if (char === ')' || char === ']') {
+      if (open.pop() !== char) return null;
+    } else if (char === ',' && !open.length) {
+      parts.push(value.slice(from, i));
+      from = i + 1;
+    }
+  }
+  return open.length ? null : [...parts, value.slice(from)];
+}
+
 function isSafeValue(value: string): boolean {
   if (UNSAFE_VALUE.test(value)) return false;
-  let rest = value.replace(CLOSED, ' ');
-  if (/["'\\]|\/\*/.test(rest)) return false;
-  for (let before = ''; before !== rest;) {
-    before = rest;
-    rest = rest.replace(/\([^()[\]]*\)|\[[^()[\]]*\]/g, ' ');
-  }
-  return !/[()[\]]/.test(rest);
+  const rest = value.replace(CLOSED, ' ');
+  return !/["'\\]|\/\*/.test(rest) && topLevelParts(rest) !== null;
 }
 
 /** Lo que una transición puede seguir animando con movimiento reducido: no mueve ni escala nada. */
 const STILL_PROPERTY =
   /^(color|background|background-color|border|border-color|box-shadow|opacity|outline|outline-color|fill|stroke)\s/;
 
-/** La transición del preset sin lo que mueve o escala. Se parte por las comas de fuera de `()`. */
+/** La transición del preset sin lo que mueve o escala. */
 const stillTransition = (value: string): string =>
-  value
-    .split(/,(?![^(]*\))/)
+  (topLevelParts(value.replace(CLOSED, ' ')) ?? [])
     .map((part) => part.trim())
     .filter((part) => STILL_PROPERTY.test(part))
     .join(', ') || 'none';
@@ -243,7 +255,11 @@ export function mimiThemeToCss(preset: MimiThemePreset): string {
 
   const components = preset.components ?? {};
   for (const component of Object.keys(components) as (keyof MimiComponentTokens)[]) {
-    if (!Object.hasOwn(COMPONENT_PREFIX, component)) continue;
+    if (!Object.hasOwn(COMPONENT_PREFIX, component)) {
+      if (isDevMode())
+        console.warn(`[Mimi] Theme: se ignora components.${component}: no es un componente.`);
+      continue;
+    }
     const tokens = components[component] as TokenGroup | undefined;
     for (const [key, value] of Object.entries(tokens ?? {})) {
       const name =

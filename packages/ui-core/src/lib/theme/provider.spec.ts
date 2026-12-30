@@ -347,6 +347,14 @@ describe('mimiThemeToCss', () => {
     expect(reduced('color .2s cubic-bezier(.2,.8,.2,1), scale .2s cubic-bezier(.2,.8,.2,1)')).toBe(
       'color .2s cubic-bezier(.2,.8,.2,1)',
     );
+    // Con paréntesis dentro de paréntesis, y con comas en un comentario.
+    expect(reduced('color .2s linear(0, calc(1 * .5), 1), scale .2s')).toBe(
+      'color .2s linear(0, calc(1 * .5), 1)',
+    );
+    expect(reduced('scale .2s cubic-bezier(var(--a), var(--b), 0, 1), color .2s')).toBe(
+      'color .2s',
+    );
+    expect(reduced('color .2s /* uno, dos */, scale .2s')).toBe('color .2s');
     expect(reduced('all 0.2s')).toBe('none');
     expect(reduced('0.2s ease')).toBe('none');
     expect(reduced('none')).toBe('none');
@@ -395,6 +403,21 @@ describe('mimiThemeToCss', () => {
       ['una clave heredada', { radii: { constructor: '1px' } }],
     ])('las claves: %s', (_, preset) => {
       expect(mimiThemeToCss(preset as MimiThemePreset)).not.toMatch(/display|undefined|function/);
+    });
+
+    it('un componente mal escrito se ignora, con un aviso', () => {
+      const preset = { components: { buton: { radius: '1px' } } } as unknown as MimiThemePreset;
+      expect(mimiThemeToCss(preset)).toBe('');
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(String(warn.mock.calls[0][0])).toContain('components.buton');
+    });
+
+    it('un valor enorme no para la página', () => {
+      const start = performance.now();
+      const nested = '('.repeat(20_000) + ')'.repeat(20_000);
+      const transition = 'color 1s,'.repeat(50_000) + 'color 1s';
+      mimiThemeToCss({ colors: { primary: nested }, motion: { transition } });
+      expect(performance.now() - start).toBeLessThan(1500);
     });
 
     it.each([

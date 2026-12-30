@@ -48,7 +48,7 @@ Lo que dejan (resultados, capturas y trazas de un fallo, el informe y la auditor
 
 ## Los seis temas
 
-Qué mide, en la spec 6.8. `pnpm e2e --project=temas -g " select: "` corre un solo componente (unos 40 s); todos, unos 12 minutos con cinco procesos. Lo medido queda en `tmp/e2e/themes/<componente>-<colores|movimiento|medidas>.txt`.
+Qué mide, en la spec 6.8. `pnpm e2e --project=temas -g " select: "` corre un solo componente (unos 40 s); todos, de 6 a 12 minutos con cinco procesos. Lo medido queda en `tmp/e2e/themes/<componente>-<colores|movimiento|medidas>.txt`.
 
 - **Falla con «nada por debajo de lo que se pide»:** arréglalo. Solo si es de una tanda ya planeada va a `theme-exceptions.ts`, con sus temas, su motivo y su tanda.
 - **Falla con «excepciones que ya cumplen»:** quita ese tema de la excepción, o la excepción entera.
