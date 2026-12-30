@@ -187,7 +187,7 @@ describe('MimiInputMask', () => {
     const box = root.querySelector<HTMLElement>('[data-test="plain"]')!;
     expect(input('plain').readOnly).toBe(true);
     expect(box.className).toContain('h-12');
-    expect(box.className).not.toContain('h-[var(--mimi-input-height');
+    expect(box.className).not.toContain('h-[var(--mimi-input-h,');
     expect(box.className).toContain(
       'focus-within:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))]',
     );

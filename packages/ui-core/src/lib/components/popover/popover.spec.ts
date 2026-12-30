@@ -275,13 +275,17 @@ describe('MimiPopover', { timeout: 20_000 }, () => {
     await open();
     const classes = panel()!.className.split(' ');
     expect(classes).toEqual(expect.arrayContaining(['w-80', 'p-2', 'shadow-none', 'rounded-none']));
-    expect(classes).not.toContain('w-[300px]');
+    expect(classes).not.toContain('w-[var(--mimi-popover-w,300px)]');
     expect(classes).not.toContain('p-[var(--mimi-popover-padding,16px)]');
     expect(classes).not.toContain(
-      'shadow-[shadow:var(--mimi-popover-shadow,var(--mimi-shadow-popover))]',
+      'shadow-[shadow:var(--mimi-popover-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]',
     );
-    expect(classes).not.toContain('rounded-[var(--mimi-popover-radius,var(--mimi-radius))]');
-    expect(classes).not.toContain('border-[color:var(--mimi-popover-border,var(--mimi-border))]');
+    expect(classes).not.toContain(
+      'rounded-[var(--mimi-popover-radius,var(--mimi-radius-table,var(--mimi-radius)))]',
+    );
+    expect(classes).not.toContain(
+      'border-[color:var(--mimi-popover-border,var(--mimi-rim,var(--mimi-border)))]',
+    );
   });
 
   it('class y aria-label estáticos van al panel, no al host', async () => {
@@ -299,7 +303,7 @@ describe('MimiPopover', { timeout: 20_000 }, () => {
     await settle(fixture);
     const panel = document.querySelector<HTMLElement>('[role=dialog]')!;
     expect(panel.className.split(' ')).toEqual(expect.arrayContaining(['w-96', 'text-lg']));
-    expect(panel.className).not.toContain('w-[300px]');
+    expect(panel.className).not.toContain('w-[var(--mimi-popover-w,300px)]');
     expect(panel.getAttribute('aria-label')).toBe('Prueba');
     // Si quedara en el host (display: contents), text-lg se heredaría al trigger.
     const host = (fixture.nativeElement as HTMLElement).querySelector('mimi-popover')!;

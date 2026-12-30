@@ -79,6 +79,9 @@ describe('MimiTooltip', { timeout: 20_000 }, () => {
     vi.spyOn(Date, 'now').mockImplementation(() => now);
   });
   afterEach(() => {
+    // Antes de soltar el reloj: un tooltip abierto anota al destruirse la hora de su cierre y, con
+    // la de verdad, los de las pruebas siguientes abrirían sin retraso (F 8.17).
+    TestBed.resetTestingModule();
     vi.restoreAllMocks();
     document.querySelectorAll('.cdk-overlay-container').forEach((c) => c.remove());
   });
@@ -126,12 +129,15 @@ describe('MimiTooltip', { timeout: 20_000 }, () => {
   });
 
   it('espera el retraso antes de abrir', async () => {
-    const { fixture, host, button, tooltip, hover } = await setup();
+    const { fixture, host, button, tooltip } = await setup();
     host.delay.set(80);
     await settle(fixture);
-    await hover(button('copy'));
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    button('copy').dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+    await vi.advanceTimersByTimeAsync(79);
     expect(tooltip()).toBeNull();
-    await new Promise((r) => setTimeout(r, 120));
+    await vi.advanceTimersByTimeAsync(1);
+    vi.useRealTimers();
     await settle(fixture);
     expect(tooltip()).not.toBeNull();
   });

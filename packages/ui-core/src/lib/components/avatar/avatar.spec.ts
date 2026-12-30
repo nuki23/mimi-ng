@@ -170,7 +170,9 @@ describe('MimiAvatar', () => {
       host.fallbackExtra.set('bg-primary text-primary-foreground rounded-lg');
     });
     expect(avatar.classList).toContain('size-20');
-    expect(avatar.classList).not.toContain('size-[var(--mimi-avatar-size,2.5rem)]');
+    expect(avatar.classList).not.toContain(
+      'size-[var(--mimi-avatar-s,var(--mimi-avatar-size,2.5rem))]',
+    );
     expect(avatar.classList).toContain('text-2xl');
     expect(avatar.classList).not.toContain('text-sm');
     expect(avatar.classList).not.toContain(

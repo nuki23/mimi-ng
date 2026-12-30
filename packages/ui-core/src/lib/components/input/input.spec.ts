@@ -121,17 +121,16 @@ describe('MimiInput', () => {
     expect(el.classList).toContain('h-12');
     expect(el.classList).toContain('rounded-full');
     expect(el.classList).not.toContain(
-      'h-[var(--mimi-input-height,var(--mimi-control-height,2.5rem))]',
+      'h-[var(--mimi-input-h,var(--mimi-input-height,var(--mimi-control-height,2.5rem)))]',
     );
-    // El grosor del halo y la opacidad deshabilitada salen de los tokens del input.
-    expect(el.classList).toContain(
+    // El grosor del halo y la opacidad deshabilitada salen de los tokens del input, y de nada más.
+    const like = (pattern: RegExp) => [...el.classList].filter((cls) => pattern.test(cls));
+    expect(like(/^focus-visible:ring-(\d|\[length:)/)).toEqual([
       'focus-visible:ring-[length:var(--mimi-input-focus-ring-width,var(--mimi-focus-ring-width,3px))]',
-    );
-    expect(el.classList).not.toContain('focus-visible:ring-3');
-    expect(el.classList).toContain(
+    ]);
+    expect(like(/^disabled:opacity-/)).toEqual([
       'disabled:opacity-[var(--mimi-input-disabled-opacity,var(--mimi-disabled-opacity,0.5))]',
-    );
-    expect(el.classList).not.toContain('disabled:opacity-50');
+    ]);
   });
 
   describe('showError con tres estados', () => {

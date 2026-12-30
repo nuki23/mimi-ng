@@ -317,7 +317,7 @@ describe('MimiContextMenu', { timeout: 20_000 }, () => {
     await settle(fixture);
     await openAt(row(1));
     expect(menu()!.className).toContain('w-72');
-    expect(menu()!.className).not.toContain('w-[var(--mimi-menu-width,240px)]');
+    expect(menu()!.className).not.toContain('w-[var(--mimi-menu-width,15rem)]');
     expect(root.querySelector('mimi-context-menu')!.hasAttribute('class')).toBe(false);
   });
 });

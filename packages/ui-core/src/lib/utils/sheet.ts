@@ -637,8 +637,11 @@ const ICON_BUTTON_CLASSES = cn(
       animation-name: mimi-sheet-out-full;
       animation-duration: calc(0.15s * var(--mimi-motion-scale, 1));
     }
+    /* Con el ratón, Safari seleccionaba el texto al pasar, y arrastrar algo elegido cancela el gesto. */
     :host([data-dragging]) {
       animation: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
     @media (prefers-reduced-motion: reduce) {
       :host {

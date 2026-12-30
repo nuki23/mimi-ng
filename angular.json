@@ -200,7 +200,8 @@
           "options": {
             "buildTarget": "docs:build:development",
             "tsConfig": "packages/ui-core/tsconfig.spec.json",
-            "runnerConfig": "vitest-base.config.mts"
+            "runnerConfig": "vitest-base.config.mts",
+            "setupFiles": ["packages/ui-core/src/test-setup.ts"]
           }
         }
       }
