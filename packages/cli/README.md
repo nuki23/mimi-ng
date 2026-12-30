@@ -35,6 +35,10 @@ It checks Angular and Tailwind (if something is missing, it stops without changi
 
 With `--icons` it also installs [`@lucide/angular`](https://lucide.dev) for your icons.
 
+If `ng add` stops because Tailwind or something else is missing, the package is already in your `devDependencies` (the Angular CLI installs it before running it): fix what the message says and run `ng add @mimi-ng/cli` again.
+
+**Several apps in one workspace:** run `ng add @mimi-ng/cli --project=<app>` in each one. They share the components of the first one, not a copy each, and Mimi says so before writing.
+
 **If you set up the CSS by hand, or installed with 0.3.0 or earlier,** add this after `@import "tailwindcss"` (the path goes from your global CSS to the `.mimi/` folder at the root; with `src/styles.css`, like this):
 
 ```css
@@ -85,8 +89,10 @@ It copies that theme next to the other theme files and tells you the line for `a
 
 - Keep the `.mimi/` folder in git: it has the original copy of each file, and with it Mimi knows what you changed.
 - Components you modified are never overwritten unless you ask: `--overwrite` replaces them, and your version stays in `.mimi/base/<file>.modificado` to compare.
-- The ones you did not touch are updated when you run `ng g mimi` again with a new CLI version.
-- The update is all or nothing: if what you modified would stay on its version next to new pieces that do not fit (and the project might not compile), `ng g mimi` changes nothing and shows you the plan with the ways out: `--overwrite`, adapt it by hand, or `--partial` to apply what it can. A theme you modified does not stop it if the theme did not change in the new version. `--dry-run` shows the changes without writing.
+- To update, install the new CLI version and run `ng g mimi --all`: it updates everything you have from Mimi that you did not touch. Changing only the line endings or the format does not count as touching it.
+- `ng g mimi button --adapted` says that you already adapted your copy by hand to the new version: Mimi does not touch it and stops warning you.
+- To remove a component, delete its folder (`src/app/components/ui/<name>`). The next `ng g mimi` removes it from `mimi.json` and `.mimi/`.
+- The update is all or nothing: if what you modified would stay on its version next to new pieces that do not fit (and the project might not compile), `ng g mimi` changes nothing and shows you the plan with the ways out: `--overwrite`, adapt it by hand and say so with `--adapted`, or `--partial` to apply what it can. A theme you modified does not stop it if the theme did not change in the new version. `--dry-run` shows the changes without writing.
 
 ### If you use pnpm
 
@@ -133,6 +139,10 @@ Verifica Angular y Tailwind (si falta algo, se detiene sin modificar nada) y con
 - crea `mimi.json` y la carpeta `.mimi/`.
 
 Con `--icons` instala también [`@lucide/angular`](https://lucide.dev) para tus íconos.
+
+Si `ng add` se detiene porque falta Tailwind u otra cosa, el paquete ya queda en tus `devDependencies` (la CLI de Angular lo instala antes de ejecutarlo): arregla lo que dice el mensaje y vuelve a ejecutar `ng add @mimi-ng/cli`.
+
+**Varias aplicaciones en un workspace:** ejecuta `ng add @mimi-ng/cli --project=<app>` en cada una. Comparten los componentes de la primera, no una copia cada una, y Mimi lo dice antes de escribir.
 
 **Si configuraste el CSS a mano, o instalaste con la 0.3.0 o una anterior,** agrega después de `@import "tailwindcss"` (la ruta va de tu CSS global a la carpeta `.mimi/` de la raíz; con `src/styles.css`, así):
 
@@ -257,8 +267,10 @@ Copia ese tema junto a los demás archivos de tema y te dice la línea para `app
 
 - Guarda la carpeta `.mimi/` en git: tiene la copia original de cada archivo, y con ella Mimi sabe qué cambiaste tú.
 - Los componentes que modificaste nunca se sobrescriben sin que lo pidas: `--overwrite` los reemplaza, y tu versión queda en `.mimi/base/<archivo>.modificado` para comparar.
-- Los que no tocaste se actualizan al volver a ejecutar `ng g mimi` con una versión nueva de la CLI.
-- La actualización es de todo o nada: si lo que modificaste se quedaría en su versión junto a piezas nuevas que no encajan (y el proyecto podría no compilar), `ng g mimi` no cambia nada y te muestra el plan con las salidas: `--overwrite`, adaptarlo a mano, o `--partial` para aplicar lo posible. Un tema que modificaste no la detiene si el tema no cambió en la versión nueva. `--dry-run` muestra los cambios sin escribir.
+- Para actualizar, instala la versión nueva de la CLI y ejecuta `ng g mimi --all`: actualiza todo lo que tienes de Mimi y no tocaste. Cambiar solo los finales de línea o el formato no cuenta como tocarlo.
+- `ng g mimi button --adapted` dice que ya adaptaste a mano tu copia a la versión nueva: Mimi no la toca y deja de avisarte.
+- Para quitar un componente, borra su carpeta (`src/app/components/ui/<nombre>`). El siguiente `ng g mimi` lo quita de `mimi.json` y de `.mimi/`.
+- La actualización es de todo o nada: si lo que modificaste se quedaría en su versión junto a piezas nuevas que no encajan (y el proyecto podría no compilar), `ng g mimi` no cambia nada y te muestra el plan con las salidas: `--overwrite`, adaptarlo a mano y decirlo con `--adapted`, o `--partial` para aplicar lo posible. Un tema que modificaste no la detiene si el tema no cambió en la versión nueva. `--dry-run` muestra los cambios sin escribir.
 
 ### Si usas pnpm
 

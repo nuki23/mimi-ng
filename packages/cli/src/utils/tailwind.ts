@@ -1,6 +1,7 @@
 import type { Tree } from '@angular-devkit/schematics';
-import { findTailwindImport, hasDirective, insertAfterTheme } from '../init/css';
+import { findTailwindImport, hasDirective, insertAfterSource, insertAfterTheme } from '../init/css';
 import { dirnameOf, relativePath } from '../init/paths';
+import { installedVersion } from './versions';
 
 /** La carpeta de las copias originales (`.mimi/base/`), en la raíz del workspace. */
 const MIMI_DIR = '.mimi';
@@ -12,10 +13,7 @@ const MIMI_DIR = '.mimi';
  * la última 4.x, así que sí lo entiende.
  */
 export function tailwindSupportsSourceNot(tree: Tree, declared: string | undefined): boolean {
-  const file = tree.read('node_modules/tailwindcss/package.json');
-  const installed = file
-    ? (JSON.parse(file.toString('utf-8')) as { version?: string }).version
-    : undefined;
+  const installed = installedVersion(tree, 'tailwindcss');
   if (installed) return atLeast41(installed);
   if (!declared) return true;
   // Solo un rango exacto o con `~` fija el minor; `^4.0.17`, `>=4`, `^4`, `latest`: la última 4.x.
@@ -48,21 +46,12 @@ export function withFolderSource(
   const path = relativePath(cssDir, dir);
   if (hasDirective(css, '@source', path)) return null;
   const line = `@source "${path}";`;
-  let end = -1;
-  for (const after of afterDirs) {
-    const match = new RegExp(
-      String.raw`^[ \t]*@source\s+(["'])` +
-        relativePath(cssDir, after).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
-        String.raw`\1[^;\n]*;[^\n]*$`,
-      'm',
-    ).exec(css);
-    if (match) end = Math.max(end, match.index + match[0].length);
-  }
-  if (end >= 0) {
-    const eol = /\r\n/.test(css) ? '\r\n' : '\n';
-    return { css: css.slice(0, end) + eol + line + css.slice(end), line };
-  }
-  const updated = insertAfterTheme(css, [line]);
+  const updated =
+    insertAfterSource(
+      css,
+      afterDirs.map((after) => relativePath(cssDir, after)),
+      line,
+    ) ?? insertAfterTheme(css, [line]);
   return updated === null ? null : { css: updated, line };
 }
 

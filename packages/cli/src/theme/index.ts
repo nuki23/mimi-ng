@@ -1,14 +1,21 @@
 import { type Rule, SchematicsException, type Tree, chain } from '@angular-devkit/schematics';
 import { normalizePath } from '../init/paths';
 import { registry, resolveItems } from '../registry';
+import { exclusively } from '../utils/disk';
 import { type MimiConfig, assertAliases, readJson } from '../utils/project';
+import { readTextOrNull, writeText } from '../utils/text';
 import {
   BASE_DIR,
   type FileReport,
+  adaptedMessage,
+  assertAdapted,
+  assertNotOlder,
   blockedMessages,
   emptyReport,
   hasFileChanges,
   keptMessage,
+  recordedVersions,
+  savedMessage,
   updatedMessages,
   writeTemplates,
 } from '../utils/write-files';
@@ -17,6 +24,8 @@ import { THEMES, THEME_ALIASES, type ThemeInfo, installedThemes, themeVersions }
 export interface ThemeOptions {
   name?: string;
   overwrite?: boolean;
+  /** Tu copia ya está adaptada a esta versión: no se toca, y Mimi la sigue desde aquí. */
+  adapted?: boolean;
 }
 
 /** Lo que se averigua antes de escribir nada. */
@@ -40,28 +49,31 @@ interface Plan {
  * `app.config.ts`: dice la línea que falta y cómo agregar sus letras.
  */
 export function theme(options: ThemeOptions): Rule {
-  return (tree: Tree): Rule => {
-    const plan = inspect(tree, options);
-    const report = emptyReport();
-    return chain([
-      writeTemplates({
-        items: [...plan.items, ...plan.implicit],
-        implicit: plan.implicit,
-        roots: plan.items,
-        componentsDir: plan.componentsDir,
-        overwrite: options.overwrite ?? false,
-        version: registry.version,
-        report,
-        transactional: {
-          command: `ng g mimi-theme ${plan.name}`,
-          installed: Object.keys(plan.config.components ?? {}),
-          hasPartial: false,
-        },
-      }),
-      updateMimiConfig(plan, report),
-      summary(plan, report),
-    ]);
-  };
+  return (tree: Tree): Promise<Rule> =>
+    exclusively(tree, () => {
+      const plan = inspect(tree, options);
+      const report = emptyReport();
+      return chain([
+        writeTemplates({
+          items: [...plan.items, ...plan.implicit],
+          implicit: plan.implicit,
+          roots: plan.items,
+          componentsDir: plan.componentsDir,
+          overwrite: options.overwrite ?? false,
+          adapted: options.adapted ?? false,
+          recorded: recordedVersions(plan.config),
+          version: registry.version,
+          report,
+          transactional: {
+            command: `ng g mimi-theme ${plan.name}`,
+            installed: Object.keys(plan.config.components ?? {}),
+            hasPartial: false,
+          },
+        }),
+        updateMimiConfig(plan, report),
+        summary(plan, report, options),
+      ]);
+    });
 }
 
 function inspect(tree: Tree, options: ThemeOptions): Plan {
@@ -73,6 +85,8 @@ function inspect(tree: Tree, options: ThemeOptions): Plan {
     );
   }
   assertAliases(config);
+  assertAdapted(options);
+  assertNotOlder(tree, config, registry.version);
 
   const available = `Disponibles: ${Object.keys(THEMES).join(', ')}.`;
   const requested = (options.name ?? '').trim().toLowerCase();
@@ -124,19 +138,20 @@ function findAppConfig(tree: Tree, componentsDir: string): string | null {
 function updateMimiConfig(plan: Plan, report: FileReport): Rule {
   return (tree) => {
     const stale = new Set(report.blocked.map((b) => b.item));
-    for (const item of plan.items) {
-      if (registry.items[item].files.some((file) => report.skipped.includes(file))) stale.add(item);
+    const items = [...plan.items, ...plan.implicit];
+    const yours = new Set([...report.skipped, ...report.respected]);
+    for (const item of items) {
+      if (registry.items[item].files.some((file) => yours.has(file))) stale.add(item);
     }
-    const themes = themeVersions(plan.config, [...plan.items, ...plan.implicit], stale);
+    const themes = themeVersions(plan.config, items, stale);
     if (!themes) return;
-    const text = `${JSON.stringify({ ...plan.config, themes }, null, 2)}\n`;
-    if (tree.readText('mimi.json') !== text) tree.overwrite('mimi.json', text);
+    writeText(tree, 'mimi.json', `${JSON.stringify({ ...plan.config, themes }, null, 2)}\n`);
   };
 }
 
 // ── Mensaje final ─────────────────────────────────────────────────────────────────────
 
-function summary(plan: Plan, report: FileReport): Rule {
+function summary(plan: Plan, report: FileReport, options: ThemeOptions): Rule {
   return (tree, context) => {
     const log = context.logger;
     const { label, item } = plan.theme;
@@ -165,16 +180,14 @@ function summary(plan: Plan, report: FileReport): Rule {
     for (const message of blockedMessages(report, plan.componentsDir, registry.version)) {
       log.warn(message);
     }
-    if (report.saved.length > 0) {
-      log.info('Tu versión de lo que reemplazó --overwrite, para comparar:');
-      for (const file of report.saved) log.info(`  ${file}`);
-    }
+    if (report.saved.length > 0) log.info(savedMessage(report));
+    if (options.adapted) log.info(adaptedMessage(report.adapted.map(path), registry.version));
     // Si el tema no se agregó, no hay línea que poner.
     if (item && report.blocked.some((b) => b.item === item && !b.installed)) return;
     if (
       item &&
       !hasFileChanges(report) &&
-      report.skipped.length + report.blocked.length + report.kept.length === 0
+      [report.skipped, report.blocked, report.kept, report.adapted].every((l) => l.length === 0)
     ) {
       log.info(`Nada que hacer: ${label} ya está al día.`);
     }
@@ -206,11 +219,18 @@ function outdatedComponents(plan: Plan): string[] {
   ];
 }
 
+/** El código sin sus comentarios: un `// provideMimiTheme(…)` no es un tema puesto. */
+const codeOf = (source: string) =>
+  source.replace(
+    /'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\[\s\S]|[^`\\])*`|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
+    (part) => (part.startsWith('/') ? ' ' : part),
+  );
+
 /** Las líneas de `app.config.ts`, según lo que ya tenga. La CLI no lo edita. */
 function howToUse(plan: Plan, tree: Tree): string[] {
   const { label, preset, from } = plan.theme;
   const file = plan.appConfig ?? 'app.config.ts';
-  const source = plan.appConfig ? tree.readText(plan.appConfig) : '';
+  const source = plan.appConfig ? codeOf(readTextOrNull(tree, plan.appConfig) ?? '') : '';
   // `MIMI_THEME_NEUTRAL` es el nombre anterior de Mono: el mismo tema.
   const names = preset === 'MIMI_THEME_MONO' ? `(?:${preset}|MIMI_THEME_NEUTRAL)` : preset;
   if (new RegExp(`provideMimiTheme\\(\\s*${names}\\b`).test(source)) {

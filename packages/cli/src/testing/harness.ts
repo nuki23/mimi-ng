@@ -1,6 +1,8 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SchematicTestRunner, type UnitTestTree } from '@angular-devkit/schematics/testing';
+import { SchematicTestRunner, UnitTestTree } from '@angular-devkit/schematics/testing';
+import { beforeAll } from 'vitest';
+import { COLD_START_TIMEOUT } from './timeouts';
 
 /**
  * Ayudantes de las pruebas de schematics (no se compilan ni se publican). Corren contra dist/,
@@ -31,10 +33,31 @@ export function harness(collection: string = COLLECTION): Harness {
   };
 }
 
-/** Workspace de Angular en memoria con aplicaciones que usan Tailwind 4 (style: 'tailwind'). */
+const workspaces = new Map<string, Promise<UnitTestTree>>();
+
+/**
+ * Workspace de Angular en memoria con aplicaciones que usan Tailwind 4 (style: 'tailwind'). Se crea
+ * una vez por archivo de pruebas y cada prueba recibe una copia: lo que cambia en la suya no lo ven
+ * las demás (F 8.5).
+ */
 export async function createWorkspace(
   runner: SchematicTestRunner,
   apps: string[] = ['app'],
+): Promise<UnitTestTree> {
+  const key = apps.join(' ');
+  if (!workspaces.has(key)) workspaces.set(key, generateWorkspace(runner, apps));
+  return new UnitTestTree((await workspaces.get(key)!).branch());
+}
+
+// El arranque en frío del worker (cargar los schematics de Angular) se paga aquí, antes de la
+// primera prueba: con la máquina ocupada, las dos cosas juntas pasaban de su tiempo (F 8.5).
+beforeAll(async () => {
+  await createWorkspace(harness().runner);
+}, COLD_START_TIMEOUT);
+
+async function generateWorkspace(
+  runner: SchematicTestRunner,
+  apps: string[],
 ): Promise<UnitTestTree> {
   let tree = await runner.runExternalSchematic('@schematics/angular', 'workspace', {
     name: 'workspace',
@@ -52,7 +75,7 @@ export async function createWorkspace(
   return tree;
 }
 
-export { COLD_START_TIMEOUT } from './timeouts';
+export { COLD_START_TIMEOUT };
 
 export const snapshot = (tree: UnitTestTree) =>
   Object.fromEntries(tree.files.map((file) => [file, tree.readContent(file)]));

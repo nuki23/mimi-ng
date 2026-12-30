@@ -1,4 +1,10 @@
-import { type Rule, SchematicsException, type Tree, chain } from '@angular-devkit/schematics';
+import {
+  type Rule,
+  type SchematicContext,
+  SchematicsException,
+  type Tree,
+  chain,
+} from '@angular-devkit/schematics';
 import {
   DependencyType,
   ExistingBehavior,
@@ -10,6 +16,7 @@ import { INIT_ITEMS } from '../init/items';
 import { normalizePath, relativePath } from '../init/paths';
 import { isPageBlock, registry, resolveItems } from '../registry';
 import { installedThemes, themeVersions } from '../theme/themes';
+import { exclusively } from '../utils/disk';
 import {
   PAGE_NAME,
   type PageTarget,
@@ -31,6 +38,14 @@ import {
   defaultPagesDir,
   readJson,
 } from '../utils/project';
+import {
+  type Removed,
+  findRemoved,
+  forgetRemoved,
+  hasRemoved,
+  removedMessages,
+  withoutRemoved,
+} from '../utils/removed';
 import { findRenamed, renamedMessage } from '../utils/renamed';
 import {
   mimiSourceNotLine,
@@ -38,6 +53,7 @@ import {
   tailwindSupportsSourceNot,
   withFolderSource,
 } from '../utils/tailwind';
+import { readTextOrNull, writeText } from '../utils/text';
 import {
   type Version,
   angularBelowMinimum,
@@ -45,19 +61,29 @@ import {
   canReach,
   compare,
   installedVersion,
+  knownVersion,
   parseRange,
 } from '../utils/versions';
+import { hasContent } from '../utils/walk';
+import { sharedStylesheets, workspaceProjects } from '../utils/workspace';
 import {
   BASE_DIR,
   type FileReport,
   type Pages,
+  adaptedMessage,
+  assertAdapted,
+  assertNotOlder,
+  behindMessage,
   blockedMessages,
+  componentsBehind,
   staleCopyMessages,
   emptyReport,
   hasFileChanges,
   keptMessage,
   isBlockFile,
   itemFiles,
+  recordedVersions,
+  savedMessage,
   targetPathOf,
   updatedMessages,
   writeTemplates,
@@ -65,7 +91,11 @@ import {
 
 export interface UiOptions {
   components?: string[];
+  /** Actualiza todo lo que está en mimi.json, además de lo que se pida por nombre. */
+  all?: boolean;
   overwrite?: boolean;
+  /** Tu copia ya está adaptada a esta versión: no se toca, y Mimi la sigue desde aquí. */
+  adapted?: boolean;
   /** Nombre de la página, solo con un Block de tipo `page`: `--name admin-login`. */
   name?: string;
   /**
@@ -81,11 +111,45 @@ const namesOf = (type: 'component' | 'block') =>
     .map(([name]) => name)
     .sort();
 
-/**
- * Lo que se puede agregar: los ítems `component` del registro y, después, los `block` (el
- * mismo orden que el x-prompt).
- */
+/** Lo que se puede agregar: los ítems `component` del registro y, después, los `block`. */
 export const AVAILABLE = [...namesOf('component'), ...namesOf('block')];
+
+/**
+ * El menú de `ng g mimi` sin nombres. No está en `schema.json` porque Angular lo preguntaría
+ * siempre que falten nombres, también con `--all`: se pregunta desde aquí, con lo mismo que usa
+ * Angular para los suyos (sin terminal interactiva, no pregunta).
+ */
+export const COMPONENTS_PROMPT = {
+  message: '¿Qué componentes o Blocks quieres agregar?',
+  type: 'list',
+  multiselect: true,
+  items: AVAILABLE.map((name) => {
+    const { type } = registry.items[name];
+    const kind = isPageBlock(name) ? 'página' : 'sección';
+    return { value: name, label: type === 'block' ? `${name} (Block, ${kind})` : name };
+  }),
+} as const;
+
+interface PromptRegistry {
+  compile(schema: object): Promise<(data: object) => Promise<{ data: unknown }>>;
+}
+
+async function askComponents(context: SchematicContext): Promise<string[]> {
+  const workflow = context.engine.workflow as { registry?: PromptRegistry } | null;
+  if (!workflow?.registry) return [];
+  const ask = await workflow.registry.compile({
+    type: 'object',
+    properties: {
+      components: { type: 'array', items: { type: 'string' }, 'x-prompt': COMPONENTS_PROMPT },
+    },
+  });
+  const { data } = await ask({});
+  return (data as { components?: string[] }).components ?? [];
+}
+
+const cleanNames = (names: readonly string[] | undefined) => [
+  ...new Set((names ?? []).map((name) => name.trim()).filter(Boolean)),
+];
 
 /** Lo que ui averigua antes de escribir nada. */
 interface Plan {
@@ -127,6 +191,15 @@ interface Plan {
    * avisa, con la línea exacta (init la escribe; ng g mimi no toca esa parte del CSS).
    */
   missingExclusion: { cssPath: string; line: string } | null;
+  /**
+   * Los CSS globales que reciben los `@import` y los `@source`: el de mimi.json y los de otras
+   * aplicaciones del workspace que usan los mismos componentes.
+   */
+  stylesheets: string[];
+  /** Lo anotado en mimi.json que ya no está en el proyecto. */
+  removed: Removed;
+  /** Con `--all`, lo de mimi.json que esta versión no tiene: no se toca. */
+  unknown: string[];
 }
 
 interface OutdatedPeer {
@@ -141,7 +214,8 @@ interface OutdatedPeer {
 
 /**
  * `ng g mimi button input form-field`: copia los componentes y sus dependencias del registro a la
- * carpeta de mimi.json. Sin nombres, pregunta (x-prompt de selección múltiple).
+ * carpeta de mimi.json. Sin nombres, pregunta (un menú de selección múltiple); con `--all`, todo lo
+ * que ya está en mimi.json.
  *
  * Requiere init (mimi.json). Revisa también el tema y lo que copia init, y lo actualiza si el
  * usuario no lo modificó. Todo o nada por componente (ver writeTemplates): si el usuario modificó
@@ -150,38 +224,52 @@ interface OutdatedPeer {
  * componente en mimi.json. Instala las dependencias que falten con el gestor del proyecto.
  */
 export function ui(options: UiOptions): Rule {
-  return (tree: Tree): Rule => {
-    const plan = inspect(tree, options);
-    const report = emptyReport();
-    return chain([
-      writeTemplates({
-        items: [...plan.items, ...plan.implicit],
-        implicit: plan.implicit,
-        roots: plan.requested,
-        componentsDir: plan.componentsDir,
-        blocksDir: plan.blocksDir,
-        pages: plan.pages,
-        overwrite: options.overwrite ?? false,
-        version: registry.version,
-        report,
-        transactional: options.partial
-          ? undefined
-          : {
-              // Con sus opciones, para que «vuelve a ejecutar» dé el mismo comando.
-              command:
-                `ng g mimi ${plan.requested.join(' ')}` +
-                (options.name ? ` --name ${options.name}` : ''),
-              installed: Object.keys(plan.config.components ?? {}),
-            },
-      }),
-      updateMimiConfig(plan, report),
-      // Los @import, los @source y los paquetes, solo de lo que se escribió (antes se
-      // calculaban antes de decidir los bloqueos: un Confirm bloqueado agregaba el cdk).
-      updateGlobalCss(plan, report),
-      addFolderSources(plan, report),
-      addPackages(plan, report),
-      summary(plan, report, options),
-    ]);
+  return async (tree: Tree, context: SchematicContext): Promise<Rule> => {
+    assertConfigured(tree);
+    assertAdapted(options);
+    // Antes del bloqueo: el menú puede estar abierto un buen rato.
+    let names = cleanNames(options.components);
+    if (names.length === 0 && !options.all) names = cleanNames(await askComponents(context));
+
+    return exclusively(tree, () => {
+      const plan = inspect(tree, options, names);
+      const report = emptyReport();
+      return chain([
+        writeTemplates({
+          items: [...plan.items, ...plan.implicit],
+          implicit: plan.implicit,
+          roots: plan.requested,
+          componentsDir: plan.componentsDir,
+          blocksDir: plan.blocksDir,
+          pages: plan.pages,
+          overwrite: options.overwrite ?? false,
+          adapted: options.adapted ?? false,
+          recorded: recordedVersions(plan.config),
+          version: registry.version,
+          report,
+          transactional: options.partial
+            ? undefined
+            : {
+                // Con sus opciones, para que «vuelve a ejecutar» dé el mismo comando.
+                command: [
+                  'ng g mimi',
+                  ...names,
+                  ...(options.all ? ['--all'] : []),
+                  ...(options.name ? [`--name ${options.name}`] : []),
+                ].join(' '),
+                installed: Object.keys(plan.config.components ?? {}),
+              },
+        }),
+        updateMimiConfig(plan, report),
+        (host) => forgetRemoved(host, plan.removed),
+        // Los @import, los @source y los paquetes, solo de lo que se escribió (antes se
+        // calculaban antes de decidir los bloqueos: un Confirm bloqueado agregaba el cdk).
+        updateGlobalCss(plan, report),
+        addFolderSources(plan, report),
+        addPackages(plan, report),
+        summary(plan, report, options),
+      ]);
+    });
   };
 }
 
@@ -248,32 +336,48 @@ function packagesFor(
 
 // ── Verificaciones (sin escribir) ─────────────────────────────────────────────────────
 
-function inspect(tree: Tree, options: UiOptions): Plan {
-  const config = readJson<MimiConfig>(tree, 'mimi.json');
-  if (!config) {
-    throw new SchematicsException(
-      'Mimi no está configurado en este proyecto (falta mimi.json). Ejecuta primero:\n' +
-        '  ng add @mimi-ng/cli',
-    );
-  }
+function inspect(tree: Tree, options: UiOptions, names: string[]): Plan {
+  const config = assertConfigured(tree);
   assertAliases(config);
+  assertNotOlder(tree, config, registry.version);
 
-  const requested = [...new Set((options.components ?? []).map((name) => name.trim()))].filter(
-    Boolean,
-  );
-  if (requested.length === 0) {
+  if (names.length === 0 && !options.all) {
     throw new SchematicsException(
-      `Indica qué componentes agregar, por ejemplo: ng g mimi button\nDisponibles: ${AVAILABLE.join(', ')}.`,
+      `Indica qué componentes agregar, por ejemplo: ng g mimi button\nDisponibles: ${AVAILABLE.join(', ')}.\n` +
+        'Para actualizar todo lo que ya tienes: ng g mimi --all',
     );
   }
-  const unknown = requested.filter((name) => !AVAILABLE.includes(name));
-  if (unknown.length > 0) {
-    const lines = unknown.map((name) => {
+  if (options.all && options.name !== undefined) {
+    throw new SchematicsException(
+      '--name es el nombre de una página nueva, y --all actualiza las que ya tienes: no van ' +
+        'juntas. No se cambió nada.',
+    );
+  }
+  const notFound = names.filter((name) => !AVAILABLE.includes(name));
+  if (notFound.length > 0) {
+    const lines = notFound.map((name) => {
       const suggestion = closest(name);
       return `"${name}" no es un componente ni un Block de Mimi.${suggestion ? ` ¿Quisiste decir ${suggestion}?` : ''}`;
     });
     throw new SchematicsException(`${lines.join('\n')}\nDisponibles: ${AVAILABLE.join(', ')}.`);
   }
+
+  const componentsDir = normalizePath(config.aliases?.components ?? 'src/app/components/ui');
+  const blocksDir = normalizePath(config.aliases?.blocks ?? defaultBlocksDir(componentsDir));
+  const pagesDir = normalizePath(config.aliases?.pages ?? defaultPagesDir(componentsDir));
+  const removed = findRemoved(tree, config, { componentsDir, blocksDir }, names);
+
+  // Con --all, lo de mimi.json que sigue en el proyecto (lo que borraste no vuelve).
+  const gone = [...removed.components, ...removed.blocks, ...removed.moved.map(({ item }) => item)];
+  const recorded = options.all
+    ? [...Object.keys(config.components ?? {}), ...Object.keys(config.blocks ?? {})].filter(
+        (name) => !gone.includes(name),
+      )
+    : [];
+  const unknown = recorded.filter((name) => !AVAILABLE.includes(name));
+  const requested = [
+    ...new Set([...names, ...recorded.filter((name) => AVAILABLE.includes(name))]),
+  ];
 
   const items: string[] = [];
   for (const name of requested) {
@@ -285,21 +389,23 @@ function inspect(tree: Tree, options: UiOptions): Plan {
   // Lo que pedirían todos los ítems; addPackages lo recalcula con lo que de verdad se escribió.
   const newPackages = packagesFor(tree, items, installed);
 
-  const componentsDir = normalizePath(config.aliases?.components ?? 'src/app/components/ui');
   // Lo que copia init y los temas agregados con `ng g mimi-theme`.
   const implicit = [
     ...new Set(INIT_ITEMS.flatMap((item) => resolveItems(item))),
     ...installedThemes(tree, config, componentsDir),
   ].filter((item) => !items.includes(item));
 
-  const blocksDir = normalizePath(config.aliases?.blocks ?? defaultBlocksDir(componentsDir));
-  const pagesDir = normalizePath(config.aliases?.pages ?? defaultPagesDir(componentsDir));
   const { pages, legacyPages } = planPages(tree, config, items, options.name, blocksDir, pagesDir);
   const core = installed['@angular/core'];
   const oldAngular = core ? angularBelowMinimum(tree, core) : null;
   const outdated = outdatedPeers(tree, items, installed, newPackages);
   const updatable = PEERS_WITH_MINIMUM.filter((name) => installed[name] || newPackages[name]);
   const missingExclusion = mimiExclusion(tree, config, installed);
+  const mainCss = config.tailwind?.css && normalizePath(config.tailwind.css);
+  const stylesheets = [
+    ...(mainCss ? [mainCss] : []),
+    ...sharedStylesheets(tree, componentsDir, mainCss),
+  ];
   return {
     componentsDir,
     blocksDir,
@@ -316,7 +422,19 @@ function inspect(tree: Tree, options: UiOptions): Plan {
     outdated,
     updatable,
     missingExclusion,
+    stylesheets,
+    removed,
+    unknown,
   };
+}
+
+function assertConfigured(tree: Tree): MimiConfig {
+  const config = readJson<MimiConfig>(tree, 'mimi.json');
+  if (config) return config;
+  throw new SchematicsException(
+    'Mimi no está configurado en este proyecto (falta mimi.json). Ejecuta primero:\n' +
+      '  ng add @mimi-ng/cli',
+  );
 }
 
 // ── Páginas ────────────────────────────────────────────────────────────────────
@@ -374,7 +492,7 @@ function planPages(
     let target: PageTarget;
     if (entry?.path) {
       const dir = normalizePath(entry.path);
-      const trackedName = entry.name && PAGE_NAME.test(entry.name) ? entry.name : basename(dir);
+      const trackedName = trackedPageName(tree, item, entry, dir);
       if (name !== undefined && name !== trackedName) {
         throw new SchematicsException(
           `${item} ya es tu página ${trackedName} (${dir}/): Mimi la sigue por su nombre del ` +
@@ -425,17 +543,25 @@ function planPages(
 
 const basename = (path: string) => path.slice(path.lastIndexOf('/') + 1);
 
-/** ¿La carpeta existe y tiene algo dentro? (Un árbol de schematics no tiene carpetas vacías.) */
-function hasContent(tree: Tree, dir: string): boolean {
-  const entry = tree.getDir(dir);
-  return entry.subfiles.length + entry.subdirs.length > 0;
-}
-
-interface AngularJson {
-  projects?: Record<
-    string,
-    { root?: string; sourceRoot?: string; prefix?: unknown; projectType?: string }
-  >;
+/**
+ * El nombre con que se generó una página: el de mimi.json o, si falta o lo cambiaste por algo que no
+ * vale (saldría una clase que no compila), el de su archivo de rutas o el de su carpeta.
+ */
+function trackedPageName(tree: Tree, item: string, entry: BlockEntry, dir: string): string {
+  const routes = tree
+    .getDir(`/${dir}`)
+    .subfiles.map((file) => String(file))
+    .filter((file) => file.endsWith('.routes.ts'))
+    .map((file) => file.slice(0, -'.routes.ts'.length));
+  const name = [entry.name, ...routes, basename(dir)].find(
+    (candidate) => typeof candidate === 'string' && PAGE_NAME.test(candidate),
+  );
+  if (name) return name;
+  throw new SchematicsException(
+    `No se sabe con qué nombre se generó tu página de ${item} (${dir}/): escribe en mimi.json ` +
+      `blocks.${item}.name, el de sus archivos sin la extensión (por ejemplo, "login" si es ` +
+      'login.ts). No se cambió nada.',
+  );
 }
 
 /**
@@ -443,19 +569,11 @@ interface AngularJson {
  * contiene la carpeta de páginas o, si no, el de la única aplicación. Si no se sabe, `app`.
  */
 function projectPrefix(tree: Tree, dir: string): string {
-  let workspace: AngularJson | null = null;
-  try {
-    workspace = readJson<AngularJson>(tree, 'angular.json');
-  } catch {
-    return 'app';
-  }
-  const projects = Object.values(workspace?.projects ?? {});
-  const sourceOf = (project: (typeof projects)[number]) =>
-    normalizePath(project.sourceRoot ?? `${project.root ?? ''}/src`);
+  const projects = workspaceProjects(tree);
   const inside = projects
-    .filter((project) => `${dir}/`.startsWith(`${sourceOf(project)}/`))
-    .sort((a, b) => sourceOf(b).length - sourceOf(a).length);
-  const apps = projects.filter((project) => project.projectType === 'application');
+    .filter((project) => `${dir}/`.startsWith(`${project.sourceRoot}/`))
+    .sort((a, b) => b.sourceRoot.length - a.sourceRoot.length);
+  const apps = projects.filter((project) => project.isApplication);
   const project = inside[0] ?? (apps.length === 1 ? apps[0] : undefined);
   return typeof project?.prefix === 'string' && /^[a-z][a-z0-9-]*$|^$/.test(project.prefix)
     ? project.prefix
@@ -495,9 +613,10 @@ function mimiExclusion(
   installed: Record<string, string>,
 ): Plan['missingExclusion'] {
   const cssPath = config.tailwind?.css;
-  if (!cssPath || !tree.exists(cssPath)) return null;
+  const css = cssPath ? readTextOrNull(tree, cssPath) : null;
+  if (!cssPath || css === null) return null;
   if (!tailwindSupportsSourceNot(tree, installed['tailwindcss'])) return null;
-  if (!missingMimiExclusion(tree.readText(cssPath), cssPath)) return null;
+  if (!missingMimiExclusion(css, cssPath)) return null;
   return { cssPath, line: mimiSourceNotLine(cssPath) };
 }
 
@@ -569,12 +688,7 @@ const SOURCE_TEXT: Record<OutdatedPeer['source'], (current: string) => string> =
  * `@angular/core`, igual que el cdk que se agrega junto con él (lo declare otro ítem o no).
  */
 function ariaVersion(tree: Tree, installed: Record<string, string>, fallback: string): string {
-  const cdk = tree.read('node_modules/@angular/cdk/package.json');
-  if (cdk) {
-    const { version } = JSON.parse(cdk.toString('utf-8')) as { version?: string };
-    if (version) return version;
-  }
-  return installed['@angular/cdk'] ?? fallback;
+  return knownVersion(tree, '@angular/cdk', installed['@angular/cdk']) ?? fallback;
 }
 
 /**
@@ -582,17 +696,30 @@ function ariaVersion(tree: Tree, installed: Record<string, string>, fallback: st
  * versión de prueba (lleva «-», por ejemplo `^22.4.0-next.0`), la versión exacta: la de
  * `node_modules` si está instalado o, si no, la del rango sin `^` ni `~`. Con `^`, npm puede
  * elegir para aria y para el cdk dos `next` distintas, y aria `next.N` exige el cdk en su misma
- * versión exacta (ERESOLVE). Con una versión estable, el rango tal cual.
+ * versión exacta (ERESOLVE). Con una versión estable, el rango tal cual. Si no lleva números
+ * (`catalog:`, `workspace:*`, `latest`), copiarlo no sirve para otro paquete: `^` y la instalada.
  */
 function angularVersion(tree: Tree, installed: Record<string, string>): string | undefined {
   const range = installed['@angular/core'];
-  if (!range?.includes('-')) return range;
+  if (range && !/\d/.test(range)) {
+    const version = installedVersion(tree, '@angular/core');
+    return version === null ? undefined : version.includes('-') ? version : `^${version}`;
+  }
+  if (!range?.includes('-') || /\s-\s/.test(range)) return range;
   return installedVersion(tree, '@angular/core') ?? range.replace(/^\s*[\^~]\s*/, '');
 }
 
-/** El componente más parecido (distancia de edición ≤ 2, o que empiece igual). */
+/** Nombres que se usan para lo mismo en otras librerías y que no se parecen al de Mimi. */
+const KNOWN_AS: Readonly<Record<string, string>> = {
+  'date-range-picker': 'date-range',
+  drawer: 'sheet',
+  modal: 'dialog',
+};
+
+/** El componente que se llama de otra forma o el más parecido (≤ 2 cambios, o empieza igual). */
 function closest(name: string): string | null {
   const lower = name.toLowerCase();
+  if (Object.hasOwn(KNOWN_AS, lower)) return KNOWN_AS[lower];
   let best: { name: string; distance: number } | null = null;
   for (const candidate of AVAILABLE) {
     const distance = candidate.startsWith(lower) ? 1 : editDistance(lower, candidate);
@@ -644,7 +771,11 @@ function updateMimiConfig(plan: Plan, report: FileReport): Rule {
         : { version: registry.version };
     }
     const next: MimiConfig = { ...plan.config, components };
-    const themes = themeVersions(plan.config, plan.implicit, blocked);
+    // Un tema que se dejó como estaba (tuyo sin base) conserva su versión.
+    const respected = plan.implicit.filter((item) =>
+      registry.items[item].files.some((file) => report.respected.includes(file)),
+    );
+    const themes = themeVersions(plan.config, plan.implicit, new Set([...blocked, ...respected]));
     if (themes) next.themes = themes;
     // La 0.1.0 escribía "vivid": desde la 0.8.0 no es un sinónimo; se corrige al reescribir.
     if (next.style === 'vivid') next.style = 'mimi';
@@ -660,8 +791,11 @@ function updateMimiConfig(plan: Plan, report: FileReport): Rule {
         next.aliases = aliases;
       }
     }
-    const text = `${JSON.stringify(next, null, 2)}\n`;
-    if (tree.readText('mimi.json') !== text) tree.overwrite('mimi.json', text);
+    writeText(
+      tree,
+      'mimi.json',
+      `${JSON.stringify(withoutRemoved(next, plan.removed), null, 2)}\n`,
+    );
   };
 }
 
@@ -679,22 +813,23 @@ function updateGlobalCss(plan: Plan, report: FileReport): Rule {
       ...new Set(keptItems(plan, report).flatMap((item) => registry.items[item].cssImports ?? [])),
     ];
     if (imports.length === 0) return;
-    const cssPath = plan.config.tailwind?.css;
-    const css = cssPath && tree.exists(cssPath) ? tree.readText(cssPath) : null;
-    const missing = imports.filter((path) => !css || !hasDirective(css, '@import', path));
-    if (missing.length === 0) return;
-    const lines = missing.map((path) => `@import "${path}";`);
-    const updated = css === null ? null : insertAfterTheme(css, lines);
-    if (!cssPath || updated === null) {
-      context.logger.warn(
-        `No se encontró el CSS global${cssPath ? ` (${cssPath})` : ''} con el @import de ` +
-          `Tailwind. Agrega a mano, después del tema de Mimi:\n${lines.map((l) => `  ${l}`).join('\n')}`,
-      );
-      return;
+    for (const cssPath of plan.stylesheets.length > 0 ? plan.stylesheets : [null]) {
+      const css = cssPath ? readTextOrNull(tree, cssPath) : null;
+      const missing = imports.filter((path) => !css || !hasDirective(css, '@import', path));
+      if (missing.length === 0) continue;
+      const lines = missing.map((path) => `@import "${path}";`);
+      const updated = css === null ? null : insertAfterTheme(css, lines);
+      if (!cssPath || updated === null) {
+        context.logger.warn(
+          `No se encontró el CSS global${cssPath ? ` (${cssPath})` : ''} con el @import de ` +
+            `Tailwind. Agrega a mano, después del tema de Mimi:\n${lines.map((l) => `  ${l}`).join('\n')}`,
+        );
+        continue;
+      }
+      writeText(tree, cssPath, updated);
+      context.logger.info(`Agregado a ${cssPath}:`);
+      for (const line of lines) context.logger.info(`  ${line}`);
     }
-    tree.overwrite(cssPath, updated);
-    context.logger.info(`Agregado a ${cssPath}:`);
-    for (const line of lines) context.logger.info(`  ${line}`);
   };
 }
 
@@ -718,27 +853,28 @@ function addFolderSources(plan: Plan, report: FileReport): Rule {
       if (!dirs.includes(dir)) dirs.push(dir);
     }
     if (dirs.length === 0) return;
-    const cssPath = plan.config.tailwind?.css;
-    if (!cssPath || !tree.exists(cssPath)) return;
-    let css = tree.readText(cssPath);
-    const lines: string[] = [];
-    for (const dir of dirs) {
-      const result = withFolderSource(
-        css,
-        cssPath,
-        [plan.componentsDir, plan.blocksDir, plan.pagesDir],
-        dir,
+    for (const cssPath of plan.stylesheets) {
+      let css = readTextOrNull(tree, cssPath);
+      if (css === null) continue;
+      const lines: string[] = [];
+      for (const dir of dirs) {
+        const result = withFolderSource(
+          css,
+          cssPath,
+          [plan.componentsDir, plan.blocksDir, plan.pagesDir],
+          dir,
+        );
+        if (!result) continue;
+        css = result.css;
+        lines.push(result.line);
+      }
+      if (lines.length === 0) continue;
+      writeText(tree, cssPath, css);
+      context.logger.info(
+        `Agregado a ${cssPath} (tu @import de Tailwind usa source(none), así que Tailwind solo ` +
+          `escanea las carpetas que indicas):\n${lines.map((line) => `  ${line}`).join('\n')}`,
       );
-      if (!result) continue;
-      css = result.css;
-      lines.push(result.line);
     }
-    if (lines.length === 0) return;
-    tree.overwrite(cssPath, css);
-    context.logger.info(
-      `Agregado a ${cssPath} (tu @import de Tailwind usa source(none), así que Tailwind solo ` +
-        `escanea las carpetas que indicas):\n${lines.map((line) => `  ${line}`).join('\n')}`,
-    );
   };
 }
 
@@ -836,15 +972,22 @@ function summary(plan: Plan, report: FileReport, options: UiOptions): Rule {
           'avisos de arriba). Sin --partial, la CLI no habría cambiado nada.',
       );
     }
-    if (report.saved.length > 0) {
-      log.info('Tu versión de lo que reemplazó --overwrite, para comparar:');
-      for (const file of report.saved) log.info(`  ${file}`);
+    if (report.saved.length > 0) log.info(savedMessage(report));
+    if (options.adapted) log.info(adaptedMessage(report.adapted.map(path), registry.version));
+    for (const message of removedMessages(plan.removed)) log.warn(message);
+    if (plan.unknown.length > 0) {
+      log.warn(
+        `En mimi.json hay ítems que Mimi ${registry.version} no tiene, y no se tocaron: ` +
+          `${plan.unknown.join(', ')}.`,
+      );
     }
     // Al actualizar, los nombres viejos en el CSS y las plantillas del usuario (solo avisa).
     // También en la carpeta de los componentes: lo que se actualizó ya lleva los nombres nuevos, y
     // una copia que no se pudo actualizar (la modificaste) es justo la que hay que revisar.
     if (report.updated.length > 0 || report.blocked.some((b) => b.installed)) {
-      const renamed = renamedMessage(findRenamed(tree, []));
+      const renamed = renamedMessage(
+        findRenamed(tree, [plan.componentsDir, plan.blocksDir, plan.pagesDir]),
+      );
       if (renamed) log.warn(renamed);
     }
     // Una página nueva se enruta con la línea exacta; la CLI no edita app.routes.ts.
@@ -884,7 +1027,9 @@ function summary(plan: Plan, report: FileReport, options: UiOptions): Rule {
           `ng g mimi ${item}.`,
       );
     }
-    if (!hasFileChanges(report) && report.skipped.length === 0 && report.blocked.length === 0) {
+    const changed = hasFileChanges(report);
+    const quiet = [report.skipped, report.blocked, report.adapted].every((l) => l.length === 0);
+    if (!changed && quiet && !hasRemoved(plan.removed)) {
       log.info('Nada que hacer: los archivos ya están al día.');
     }
 
@@ -894,7 +1039,8 @@ function summary(plan: Plan, report: FileReport, options: UiOptions): Rule {
       for (const [name, version] of packages) log.info(`  ${name}@${version}`);
     }
     if (plan.oldAngular) log.warn(angularMinimumMessage(plan.oldAngular));
-    if (plan.outdated.length > 0) {
+    // Solo si se escribió algo que los usa: si todo quedó como estaba, no hay nada nuevo que decir.
+    if (plan.outdated.length > 0 && (changed || packages.length > 0)) {
       const required = [...new Set(plan.outdated.map((peer) => peer.required))].join(', ');
       const lines = plan.outdated.map(
         (peer) => `  ${peer.name}: ${SOURCE_TEXT[peer.source](peer.current)}`,
@@ -912,11 +1058,24 @@ function summary(plan: Plan, report: FileReport, options: UiOptions): Rule {
           `quizá ya no usas. Agrega a ${cssPath}, después de @import "tailwindcss":\n  ${line}`,
       );
     }
-    if (hasFileChanges(report)) {
+    if (changed) {
       log.info(
         `Guarda la carpeta ${BASE_DIR.split('/')[0]}/ en git: Mimi la usa para actualizar tus ` +
           'componentes sin perder tus cambios.',
       );
     }
+    // Lo último, para que se vea: lo que no se pidió y quedó en una versión anterior.
+    const behind = behindMessage(
+      report,
+      itemOf,
+      componentsBehind(
+        tree,
+        readJson<MimiConfig>(tree, 'mimi.json'),
+        plan.componentsDir,
+        registry.version,
+      ),
+      registry.version,
+    );
+    if (behind) log.warn(behind);
   };
 }

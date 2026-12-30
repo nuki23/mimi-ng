@@ -1,4 +1,10 @@
-import { type Rule, SchematicsException, type Tree, chain } from '@angular-devkit/schematics';
+import {
+  type Rule,
+  type SchematicContext,
+  SchematicsException,
+  type Tree,
+  chain,
+} from '@angular-devkit/schematics';
 import {
   DependencyType,
   ExistingBehavior,
@@ -10,6 +16,7 @@ import {
 } from '@schematics/angular/utility';
 import { JSONFile } from '@schematics/angular/utility/json-file';
 import { registry, resolveItems } from '../registry';
+import { exclusively } from '../utils/disk';
 import {
   MIMI_COLLECTION,
   type MimiConfig,
@@ -26,20 +33,33 @@ import {
   missingMimiExclusion,
   tailwindSupportsSourceNot,
 } from '../utils/tailwind';
-import { MIN_ANGULAR_TEXT, angularBelowMinimum, angularMinimumMessage } from '../utils/versions';
+import { readTextOrNull, writeText } from '../utils/text';
+import {
+  MIN_ANGULAR_TEXT,
+  angularBelowMinimum,
+  angularMinimumMessage,
+  knownVersion,
+} from '../utils/versions';
+import { stylesOf } from '../utils/workspace';
 import {
   BASE_DIR,
   type FileReport,
+  assertNotOlder,
+  behindMessage,
   blockedMessages,
+  componentsBehind,
   emptyReport,
   hasFileChanges,
   keptMessage,
+  recordedVersions,
+  savedMessage,
   updatedMessages,
   writeTemplates,
 } from '../utils/write-files';
 import { findTailwindImport, hasDirective, insertAfterTailwind } from './css';
 import { INIT_ITEMS } from './items';
-import { dirnameOf, normalizePath, relativePath } from './paths';
+import { dirnameOf, invalidAliasReason, normalizePath, relativePath } from './paths';
+import { aliasTargets, sameAlias } from './tsconfig';
 
 export interface InitOptions {
   project?: string;
@@ -55,6 +75,8 @@ const ICONS_PACKAGE = '@lucide/angular';
 /** Colección por defecto de la CLI de Angular (ng g component, service…). */
 const DEFAULT_COLLECTION = '@schematics/angular';
 const MIN_TAILWIND = 4;
+/** Cómo termina un mensaje que pide arreglar algo antes de instalar. */
+const AGAIN = `vuelve a ejecutar ng add ${MIMI_COLLECTION}`;
 
 /** Lo que init averigua antes de escribir nada. */
 interface Plan {
@@ -68,11 +90,15 @@ interface Plan {
   blocksDir: string;
   /** Carpeta de las páginas (la de mimi.json o la de por defecto). */
   pagesDir: string;
-  buildTsConfig?: string;
+  /** Los tsconfig que tienen que conocer el alias: el de la raíz, el del build y el de las pruebas. */
+  tsConfigs: string[];
   mimiConfig: MimiConfig | null;
-  sourceRoot: string;
+  /** Otra aplicación del workspace que ya usa esta carpeta de componentes (su CSS global). */
+  sharedWith: string | null;
   /** Dependencias que el proyecto ya tiene. */
   installed: Record<string, string>;
+  /** Los tsconfig donde se escribió el alias. */
+  aliasIn: string[];
   /** Alguna regla cambió algo (CSS, tsconfig, angular.json, mimi.json o package.json). */
   changed: boolean;
 }
@@ -86,26 +112,36 @@ interface Plan {
  * Es idempotente: ejecutarlo dos veces no duplica nada.
  */
 export function init(options: InitOptions): Rule {
-  return async (tree: Tree): Promise<Rule> => {
-    const plan = await inspect(tree, options);
-    const report = emptyReport();
-    return chain([
-      writeTemplates({
-        items: INIT_ITEMS.flatMap((item) => resolveItems(item)),
-        componentsDir: plan.componentsDir,
-        overwrite: options.overwrite ?? false,
-        version: registry.version,
-        report,
-      }),
-      updateGlobalCss(plan),
-      updateTsConfigs(plan),
-      registerCollection(plan),
-      writeMimiConfig(plan),
-      ...dependencies(plan, options.icons ?? false),
-      nextSteps(plan, report, options.icons ?? false),
-    ]);
-  };
+  return (tree: Tree, context: SchematicContext): Promise<Rule> =>
+    exclusively(tree, async () => {
+      const plan = await inspect(tree, options);
+      // Antes de escribir: con varias aplicaciones hay una sola configuración de Mimi.
+      if (plan.sharedWith) context.logger.warn(sharedMessage(plan));
+      const report = emptyReport();
+      return chain([
+        writeTemplates({
+          items: INIT_ITEMS.flatMap((item) => resolveItems(item)),
+          componentsDir: plan.componentsDir,
+          overwrite: options.overwrite ?? false,
+          recorded: recordedVersions(plan.mimiConfig),
+          version: registry.version,
+          report,
+        }),
+        updateGlobalCss(plan),
+        updateTsConfigs(plan),
+        registerCollection(plan),
+        writeMimiConfig(plan),
+        ...dependencies(plan, options.icons ?? false),
+        nextSteps(plan, report, options.icons ?? false),
+      ]);
+    });
 }
+
+const sharedMessage = (plan: Plan) =>
+  `Este workspace ya tiene Mimi en otra aplicación (${plan.sharedWith}), y mimi.json es uno solo: ` +
+  `"${plan.projectName}" va a usar los mismos componentes, los de ${plan.componentsDir}/, y no una ` +
+  'copia propia. Lo que agregues con ng g mimi sirve para las dos, y las páginas se generan en ' +
+  `${plan.pagesDir}/. Si no es lo que quieres, deshazlo con git.`;
 
 // ── Verificaciones (sin escribir) ─────────────────────────────────────────────────────
 
@@ -118,51 +154,80 @@ async function inspect(tree: Tree, options: InitOptions): Promise<Plan> {
   }
   const deps = allDependencies(packageJson);
 
-  if (majorOf(deps['@angular/core']) === null) {
+  // La versión instalada manda sobre lo declarado: con `catalog:` o `workspace:`, es la única.
+  const core = knownVersion(tree, '@angular/core', deps['@angular/core']);
+  if (core === null) {
     throw new SchematicsException(
-      `No se pudo leer la versión de @angular/core en package.json. Mimi necesita Angular ${MIN_ANGULAR_TEXT} o superior.`,
+      deps['@angular/core']
+        ? `package.json declara @angular/core como "${deps['@angular/core']}" y no está en ` +
+            'node_modules, así que no se sabe qué versión es. Instala las dependencias del ' +
+            `proyecto y ${AGAIN}. Mimi necesita Angular ${MIN_ANGULAR_TEXT} o superior.`
+        : `No se pudo leer la versión de @angular/core en package.json. Mimi necesita Angular ${MIN_ANGULAR_TEXT} o superior.`,
     );
   }
-  const oldAngular = angularBelowMinimum(tree, deps['@angular/core']);
+  const oldAngular = angularBelowMinimum(tree, core);
   if (oldAngular) throw new SchematicsException(angularMinimumMessage(oldAngular));
 
-  const tailwind = majorOf(deps['tailwindcss']);
+  const tailwindVersion = knownVersion(tree, 'tailwindcss', deps['tailwindcss']);
+  if (tailwindVersion === null && deps['tailwindcss']) {
+    throw new SchematicsException(
+      `package.json declara tailwindcss como "${deps['tailwindcss']}" y no está en node_modules, ` +
+        `así que no se sabe qué versión es. Instala las dependencias del proyecto y ${AGAIN}. ` +
+        `Mimi necesita Tailwind CSS ${MIN_TAILWIND}.`,
+    );
+  }
+  const tailwind = majorOf(tailwindVersion);
   if (tailwind === null || tailwind < MIN_TAILWIND) {
     throw new SchematicsException(
       `Mimi necesita Tailwind CSS ${MIN_TAILWIND}, y ${
         tailwind === null ? 'no está instalado' : `este proyecto usa Tailwind ${tailwind}`
       }. Agrégalo con "ng add tailwindcss" o sigue la guía de Tailwind para Angular ` +
-        '(https://tailwindcss.com/docs/installation/framework-guides/angular). Después vuelve a ejecutar init.',
+        `(https://tailwindcss.com/docs/installation/framework-guides/angular). Después ${AGAIN}.`,
     );
   }
 
   const workspace = await readWorkspace(tree);
   const { name, project } = selectProject(workspace, options.project);
   const build = project.targets.get('build');
-  const styles = ((build?.options?.['styles'] as unknown[] | undefined) ?? [])
-    .map((entry) => (typeof entry === 'string' ? entry : (entry as { input?: string })?.input))
-    .filter((path): path is string => typeof path === 'string')
-    .map(normalizePath);
+  const styles = stylesOf(build?.options?.['styles']);
 
   const cssFiles = styles.filter((path) => path.endsWith('.css') && tree.exists(path));
-  const withTailwind = cssFiles.find((path) => findTailwindImport(tree.readText(path)));
+  const withTailwind = cssFiles.find((path) =>
+    findTailwindImport(readTextOrNull(tree, path) ?? ''),
+  );
   if (!withTailwind) {
+    const sass = styles.filter((path) => /\.(scss|sass|less)$/.test(path));
+    const unreadable = cssFiles.filter((path) => readTextOrNull(tree, path) === null);
     throw new SchematicsException(
-      cssFiles.length === 0
-        ? `El proyecto "${name}" no tiene un CSS global en angular.json (build → options → styles). ` +
-            'Agrega uno (por ejemplo src/styles.css) con @import "tailwindcss"; y vuelve a ejecutar init.'
-        : `Falta @import "tailwindcss"; en el CSS global (${cssFiles.join(', ')}). ` +
-            'Agrégalo al principio del archivo y vuelve a ejecutar init.',
+      unreadable.length > 0
+        ? `${unreadable.join(', ')} no está en UTF-8, y Mimi no puede leerlo. Guárdalo en UTF-8 y ${AGAIN}.`
+        : cssFiles.length === 0 && sass.length > 0
+          ? `El estilo global de "${name}" es ${sass.join(', ')}, y Tailwind CSS 4 no funciona con ` +
+            'Sass ni con Less. Déjalo como está y agrega antes, en angular.json (build → options → ' +
+            `styles), un CSS aparte (por ejemplo src/tailwind.css) con @import "tailwindcss"; y ${AGAIN}.`
+          : cssFiles.length === 0
+            ? `El proyecto "${name}" no tiene un CSS global en angular.json (build → options → styles). ` +
+              `Agrega uno (por ejemplo src/styles.css) con @import "tailwindcss"; y ${AGAIN}.`
+            : `Falta @import "tailwindcss"; en el CSS global (${cssFiles.join(', ')}). ` +
+              `Agrégalo al principio del archivo y ${AGAIN}.`,
     );
   }
 
   const sourceRoot = normalizePath(project.sourceRoot ?? `${project.root}/src`);
   const mimiConfig = readJson<MimiConfig>(tree, 'mimi.json');
   if (mimiConfig) assertAliases(mimiConfig);
+  assertNotOlder(tree, mimiConfig, registry.version);
   const componentsDir = normalizePath(
     mimiConfig?.aliases?.components ?? `${sourceRoot}/app/components/ui`,
   );
-  const tsConfig = build?.options?.['tsConfig'];
+  const badPath = invalidAliasReason(componentsDir);
+  if (badPath) {
+    throw new SchematicsException(
+      `La carpeta de "${name}" en angular.json (sourceRoot) ${badPath}: ${JSON.stringify(sourceRoot)}. ` +
+        'No se cambió nada.',
+    );
+  }
+  const mainCss = mimiConfig?.tailwind?.css;
 
   return {
     projectName: name,
@@ -172,12 +237,24 @@ async function inspect(tree: Tree, options: InitOptions): Promise<Plan> {
     componentsDir,
     blocksDir: normalizePath(mimiConfig?.aliases?.blocks ?? defaultBlocksDir(componentsDir)),
     pagesDir: normalizePath(mimiConfig?.aliases?.pages ?? defaultPagesDir(componentsDir)),
-    buildTsConfig: typeof tsConfig === 'string' ? normalizePath(tsConfig) : undefined,
+    tsConfigs: tsConfigsOf(tree, project),
     mimiConfig,
-    sourceRoot,
+    sharedWith:
+      mainCss && !styles.includes(normalizePath(mainCss)) && tree.exists(mainCss) ? mainCss : null,
     installed: deps,
+    aliasIn: [],
     changed: false,
   };
+}
+
+/** Los tsconfig que compilan código que importa componentes: editor, build y pruebas. */
+function tsConfigsOf(tree: Tree, project: ProjectDefinition): string[] {
+  const configured = ['build', 'test']
+    .map((target) => project.targets.get(target)?.options?.['tsConfig'])
+    .filter((path): path is string => typeof path === 'string')
+    .map(normalizePath);
+  const spec = normalizePath(`${project.root}/tsconfig.spec.json`);
+  return [...new Set(['tsconfig.json', ...configured, spec])].filter((path) => tree.exists(path));
 }
 
 function selectProject(
@@ -216,6 +293,14 @@ function updateGlobalCss(plan: Plan): Rule {
     const lines: string[] = [];
 
     if (!hasDirective(css, '@import', themePath)) lines.push(`@import "${themePath}";`);
+    // Una segunda aplicación necesita también lo que ya pidieron los componentes que comparte.
+    for (const name of plan.sharedWith ? Object.keys(plan.mimiConfig?.components ?? {}) : []) {
+      if (!Object.hasOwn(registry.items, name)) continue;
+      for (const path of resolveItems(name).flatMap((i) => registry.items[i].cssImports ?? [])) {
+        const line = `@import "${path}";`;
+        if (!hasDirective(css, '@import', path) && !lines.includes(line)) lines.push(line);
+      }
+    }
     if (plan.sourceNone && !hasDirective(css, '@source', sourcePath)) {
       lines.push(`@source "${sourcePath}";`);
       context.logger.warn(
@@ -249,7 +334,7 @@ function updateGlobalCss(plan: Plan): Rule {
     }
     if (lines.length === 0) return;
     css = insertAfterTailwind(css, lines);
-    tree.overwrite(plan.cssPath, css);
+    writeText(tree, plan.cssPath, css);
     plan.changed = true;
   };
 }
@@ -257,49 +342,28 @@ function updateGlobalCss(plan: Plan): Rule {
 // ── tsconfig ──────────────────────────────────────────────────────────────────────────
 
 /**
- * El alias va en tsconfig.json (editor, pruebas). Si el tsconfig del build define su propio
- * compilerOptions.paths, ese reemplaza al de la raíz, así que también va ahí. JSONFile conserva
- * los comentarios (el tsconfig de Angular es JSONC).
+ * El alias va donde lo lee cada tsconfig que compila código con componentes (ver `aliasTargets`).
+ * JSONFile conserva los comentarios (el tsconfig de Angular es JSONC).
  */
 function updateTsConfigs(plan: Plan): Rule {
   return (tree, context) => {
-    const targets = ['tsconfig.json'];
-    if (
-      plan.buildTsConfig &&
-      plan.buildTsConfig !== 'tsconfig.json' &&
-      tree.exists(plan.buildTsConfig)
-    ) {
-      const own = new JSONFile(tree, plan.buildTsConfig).get(['compilerOptions', 'paths']);
-      if (own !== undefined) targets.push(plan.buildTsConfig);
+    const targets = aliasTargets(tree, ALIAS, plan.componentsDir, plan.tsConfigs);
+    if (targets.length === 0) {
+      context.logger.warn(`No se encontró tsconfig.json: agrega el alias ${ALIAS} a mano.`);
     }
-    for (const path of targets) {
-      if (!tree.exists(path)) {
-        context.logger.warn(`No se encontró ${path}: agrega el alias ${ALIAS} a mano.`);
-        continue;
-      }
-      const file = new JSONFile(tree, path);
-      const value = `${relativePath(dirnameOf(path), plan.componentsDir)}/*`;
-      const current = file.get(['compilerOptions', 'paths', ALIAS]);
+    for (const { file, value, current } of targets) {
       if (current === undefined) {
-        file.modify(['compilerOptions', 'paths', ALIAS], [value]);
+        new JSONFile(tree, file).modify(['compilerOptions', 'paths', ALIAS], [value]);
         plan.changed = true;
+        plan.aliasIn.push(file);
       } else if (!sameAlias(current, value)) {
         context.logger.warn(
-          `${path} ya tiene el alias ${ALIAS} con otro valor (${JSON.stringify(current)}); no se ` +
+          `${file} ya tiene el alias ${ALIAS} con otro valor (${JSON.stringify(current)}); no se ` +
             `cambió. Mimi espera ["${value}"].`,
         );
       }
     }
   };
-}
-
-function sameAlias(current: unknown, value: string): boolean {
-  return (
-    Array.isArray(current) &&
-    current.length === 1 &&
-    typeof current[0] === 'string' &&
-    normalizePath(current[0]) === normalizePath(value)
-  );
 }
 
 // ── schematicCollections ─────────────────────────────────────────────────
@@ -342,7 +406,6 @@ function writeMimiConfig(plan: Plan): Rule {
       aliases: {
         components: plan.componentsDir,
         utils: `${plan.componentsDir}/utils`,
-        theme: `${plan.sourceRoot}/app/mimi.preset.ts`,
         // Desde la 0.4.0. Los proyectos anteriores lo reciben con el primer Block.
         blocks: plan.blocksDir,
         // Desde que hay páginas. Los proyectos anteriores lo reciben con la primera página.
@@ -390,7 +453,7 @@ function dependencies(plan: Plan, icons: boolean): Rule[] {
 // ── Mensaje final ─────────────────────────────────────────────────────────────────────
 
 function nextSteps(plan: Plan, report: FileReport, icons: boolean): Rule {
-  return (_tree, context) => {
+  return (tree, context) => {
     for (const file of report.skipped) {
       context.logger.warn(
         `Omitido: ${plan.componentsDir}/${file} ya existe con otro contenido ` +
@@ -399,6 +462,9 @@ function nextSteps(plan: Plan, report: FileReport, icons: boolean): Rule {
     }
     for (const file of report.overwritten) {
       context.logger.info(`Reemplazado: ${plan.componentsDir}/${file}`);
+    }
+    if (report.saved.length > 0) {
+      context.logger.info(savedMessage(report));
     }
     const itemOf = (file: string) =>
       INIT_ITEMS.find((item) => registry.items[item].files.includes(file)) ?? file;
@@ -411,6 +477,13 @@ function nextSteps(plan: Plan, report: FileReport, icons: boolean): Rule {
     for (const message of blockedMessages(report, plan.componentsDir, registry.version)) {
       context.logger.warn(message);
     }
+    const behind = behindMessage(
+      report,
+      itemOf,
+      componentsBehind(tree, plan.mimiConfig, plan.componentsDir, registry.version),
+      registry.version,
+    );
+    if (behind) context.logger.warn(behind);
     if (!plan.changed && !hasFileChanges(report)) {
       context.logger.info('Mimi ya estaba configurado; no hubo cambios.');
       return;
@@ -419,7 +492,9 @@ function nextSteps(plan: Plan, report: FileReport, icons: boolean): Rule {
     context.logger.info(`Mimi quedó configurado en "${plan.projectName}":`);
     context.logger.info(`  · Tema y utilidades en ${plan.componentsDir}`);
     context.logger.info(`  · Tema importado en ${plan.cssPath}`);
-    context.logger.info(`  · Alias ${ALIAS} en el tsconfig`);
+    context.logger.info(
+      `  · Alias ${ALIAS} en ${plan.aliasIn.length > 0 ? plan.aliasIn.join(' y ') : 'el tsconfig'}`,
+    );
     context.logger.info(`  · Configuración en mimi.json y copias originales en ${BASE_DIR}/`);
     context.logger.info(`  · ${MIMI_COLLECTION} en schematicCollections de angular.json`);
     if (icons) context.logger.info(`  · ${ICONS_PACKAGE} para tus íconos`);

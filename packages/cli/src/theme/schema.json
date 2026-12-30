@@ -42,6 +42,11 @@
       "type": "boolean",
       "default": false,
       "description": "Reemplaza el tema aunque lo hayas modificado, y también los archivos del tema base si son de otra versión. Tu versión queda en .mimi/base/ (<archivo>.modificado), para comparar."
+    },
+    "adapted": {
+      "type": "boolean",
+      "default": false,
+      "description": "Ya adaptaste a mano el tema que modificaste: tu copia no se toca, y Mimi la da por puesta al día con esta versión."
     }
   }
 }

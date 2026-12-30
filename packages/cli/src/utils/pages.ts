@@ -113,15 +113,21 @@ export function renderPageFile(source: string, target: PageTarget): string {
   const { item, name } = target;
   const fromClass = pascal(item);
   const fromConstant = constantCase(item);
+  // Primero una marca por cada nombre y al final los nuevos: con `--name login01`, la clase nueva
+  // (`Login01Page`) empieza como la vieja, y la comprobación de abajo la tomaba por ella.
+  const names = [
+    pageSelector(target.prefix, name),
+    `./${name}.`,
+    pageClassName(name),
+    constantCase(pageClassName(name).replace(/([a-z0-9])([A-Z])/g, '$1-$2')),
+  ];
+  const mark = (index: number) => `\uE000${index}\uE001`;
   const result = source
     .split(`mimi-${item}`)
-    .join(pageSelector(target.prefix, name))
-    .replace(new RegExp(`(['"\`])\\./${escape(item)}\\.`, 'g'), `$1./${name}.`)
-    .replace(new RegExp(`\\b${escape(fromClass)}`, 'g'), pageClassName(name))
-    .replace(
-      new RegExp(`\\b${escape(fromConstant)}(?=_|\\b)`, 'g'),
-      constantCase(pageClassName(name).replace(/([a-z0-9])([A-Z])/g, '$1-$2')),
-    );
+    .join(mark(0))
+    .replace(new RegExp(`(['"\`])\\./${escape(item)}\\.`, 'g'), `$1${mark(1)}`)
+    .replace(new RegExp(`\\b${escape(fromClass)}`, 'g'), mark(2))
+    .replace(new RegExp(`\\b${escape(fromConstant)}(?=_|\\b)`, 'g'), mark(3));
   const left = [`mimi-${item}`, `./${item}.`].filter((text) => result.includes(text));
   if (new RegExp(`\\b${escape(fromClass)}`).test(result)) left.push(fromClass);
   if (new RegExp(`\\b${escape(fromConstant)}(?=_|\\b)`).test(result)) left.push(fromConstant);
@@ -131,7 +137,7 @@ export function renderPageFile(source: string, target: PageTarget): string {
         'avísanos en https://github.com/nuki23/mimi-ng/issues.',
     );
   }
-  return result;
+  return result.replace(/\uE000(\d)\uE001/g, (_, index: string) => names[Number(index)]);
 }
 
 /** `login.routes.ts`: la página en carga diferida, lista para `loadChildren`. */

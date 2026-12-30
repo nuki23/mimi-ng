@@ -1,4 +1,6 @@
-import type { DirEntry, Tree } from '@angular-devkit/schematics';
+import type { Tree } from '@angular-devkit/schematics';
+import { readTextOrNull } from './text';
+import { projectFiles } from './walk';
 
 /**
  * Nombres de Mimi que cambiaron en la 0.9.0 sin dar error en el proyecto del usuario: una
@@ -78,7 +80,6 @@ export const MIMI_RENAMES: readonly Rename[] = [
 
 /** Dónde se busca: el CSS y las plantillas (también las de un `.ts`, en línea). */
 const SCANNED = /\.(css|scss|sass|less|html|ts)$/;
-const SKIPPED_DIRS = new Set(['node_modules', 'dist', '.angular', '.git', '.mimi', '.nx']);
 
 export interface RenamedUse {
   file: string;
@@ -102,25 +103,16 @@ export function renamedIn(text: string): Omit<RenamedUse, 'file'>[] {
 }
 
 /**
- * Los usos de nombres viejos en el proyecto, fuera de `skip` y de `node_modules`, `dist`,
- * `.mimi`… (las copias originales de `.mimi/base/` son de Mimi, no del usuario).
+ * Los usos de nombres viejos en el código del usuario (ver `projectFiles`: sin `node_modules`,
+ * `dist`, `coverage`, `.mimi`…) y en las carpetas `dirs`. Un archivo que no es UTF-8 se salta: esto
+ * solo avisa, no puede detener una actualización.
  */
-export function findRenamed(tree: Tree, skip: readonly string[]): RenamedUse[] {
-  const skipped = skip.map((dir) => `/${dir.replace(/^\/+|\/+$/g, '')}`);
+export function findRenamed(tree: Tree, dirs: readonly string[] = []): RenamedUse[] {
   const found: RenamedUse[] = [];
-  const visit = (dir: DirEntry): void => {
-    if (skipped.includes(dir.path)) return;
-    for (const name of dir.subfiles) {
-      if (!SCANNED.test(name)) continue;
-      const path = `${dir.path === '/' ? '' : dir.path}/${name}`;
-      const text = tree.readText(path);
-      for (const use of renamedIn(text)) found.push({ file: path.slice(1), ...use });
-    }
-    for (const name of dir.subdirs) {
-      if (!SKIPPED_DIRS.has(name)) visit(dir.dir(name));
-    }
-  };
-  visit(tree.getDir('/'));
+  for (const file of projectFiles(tree, dirs)) {
+    if (!SCANNED.test(file)) continue;
+    for (const use of renamedIn(readTextOrNull(tree, file) ?? '')) found.push({ file, ...use });
+  }
   // Por archivo y línea: el mismo orden en cualquier sistema de archivos.
   return found.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line));
 }

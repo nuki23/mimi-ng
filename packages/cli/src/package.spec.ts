@@ -43,6 +43,10 @@ describe('package.json de @mimi-ng/cli', () => {
     expect(pkg.scripts.prepublishOnly).toBe('node scripts/build.mjs');
   });
 
+  it('npm pack también compila antes: el .tgz que se prueba es el que se publica (N 102)', () => {
+    expect((pkg.scripts as Record<string, string>)['prepack']).toBe('node scripts/build.mjs');
+  });
+
   it('engines.node es el mismo que exige @angular/core (spec, sección 12)', () => {
     expect(pkg.engines.node).toBe(angularCore.engines.node);
   });
