@@ -1640,13 +1640,14 @@ Los temas de la 0.12.0 (Nube, Tinta y Pop) **no están en `theme/index.ts`** ni 
 
 **La prueba de los seis temas (0.13.0, tanda 2):** `e2e/six-themes.spec.ts` recorre **todos** los componentes (la lista sale del menú del sitio: uno nuevo entra solo) en los seis temas, en claro y oscuro, con su panel abierto. Mide sobre lo pintado: texto 4,5:1; borde de los campos, íconos, pistas, lo elegido y el foco, 3:1. Con `sm`, `md` y `lg`, a 1280 y a 390 px, nada cortado ni salido. En Tinta no se mueve nada, salvo los indicadores de carga; con movimiento reducido, nada. Lo deshabilitado no se mide (exento por WCAG 1.4.3 y 1.4.11).
 
-- **Excepciones** (`e2e/theme-exceptions.ts`): lo que hoy no cumple, con sus temas, su motivo y cuándo se arregla (`tanda 5` o `permanente`). Si una ya cumple en alguno de sus temas, la prueba falla y se quita. Permanente por decisión del usuario: el borde suave de los campos de Nube.
+- **Excepciones** (`e2e/theme-exceptions.ts`): lo que hoy no cumple, con sus temas, su motivo y cuándo se arregla (`tanda 5` o `permanente`). Si una ya cumple en alguno de sus temas, la prueba falla y se quita; las que están en el límite y cambian con la letra del equipo llevan `varies` y no fallan por cumplir. Permanente por decisión del usuario: el borde suave de los campos de Nube.
 - **Las animaciones propias de un componente** (el cursor y la sacudida de Input OTP, la luz) multiplican su duración por `--mimi-motion-scale`, como las transiciones.
 
 ### 6.9 Reglas comunes de accesibilidad (0.13.0, tanda 2)
 
 Valen para todos los componentes; las pruebas están en `components/accessibility.spec.ts` (ui-core) y `e2e/accessibility.spec.ts`.
 
+- **El `<input>` de dentro de un campo lleva `w-full`**, además de `min-w-0 flex-1`. Sin él, su ancho natural (unas 20 letras, según la fuente) ensancha una columna estrecha y el campo se sale (Combobox, Tags Input, Command).
 - **La letra del navegador.** Lo que mide el alto de una caja con texto va en `rem` (los tres juegos de tamaños de `theme-base.css` y los respaldos de los componentes), para que crezca con la letra. Los valores en px de las tablas de tokens de la sección 13 son los de una letra de 16 px. Quedan en px los bordes, los anillos, las separaciones y los íconos. Lo que no crece: el texto de un disparador en una columna estrecha se corta con puntos suspensivos (su nombre accesible es completo).
 - **El error no depende solo del color.** Un campo con error suma al borde un filo interior de 1px (`--mimi-tone-inset-width`), que no mueve el texto. En Checkbox, Switch e Input OTP engrosa su borde o su anillo 1px (`--mimi-tone-border-width`).
 - **El foco en alto contraste.** Las sombras no se pintan con `forced-colors`: los campos llevan ahí un contorno `Highlight`.
@@ -2883,19 +2884,19 @@ Campo con relleno `0 10px 0 12px`, separación de 8px e íconos de 16px en `mute
 
 Diseño: `F3 Combobox Fechas Hora`, §2. **Una sola tabla para el calendario, el Date Picker y el Date Range** (decidido por defecto en la G2.9, 05/11/2026, pendiente de revisión: el calendario compartido pinta los días y la banda; solo `--mimi-date-range-presets-width` es propio del rango). **Nombres (P5, 29/11/2026):** cada variable lleva el nombre de su componente (`--mimi-calendar-*` los días y la banda, `--mimi-date-picker-*` el panel, `--mimi-date-range-*` los atajos); hasta la 0.8.0, todas `--mimi-date-*` y `--mimi-cal-*`. El grupo del preset sigue siendo `components.date`. Implementada en la G2.9a y la G2.9b (`MimiDateTokens`: `cellSize`, `cellRadius`, `padding` y `presetsWidth`; los colores, en el CSS). La banda usa `var(--mimi-calendar-range,var(--mimi-range,var(--mimi-accent)))`.
 
-| Variable                          | Qué controla              | Hereda de                   | Valor por defecto | Preset |
-| --------------------------------- | ------------------------- | --------------------------- | ----------------- | ------ |
-| `--mimi-calendar-cell-size`       | Tamaño del día            | —                           | `36px`            | Sí     |
-| `--mimi-calendar-cell-radius`     | Radio del día             | `--mimi-radius-sm`          | —                 | Sí     |
-| `--mimi-calendar-cell-hover`      | Día en hover              | `--mimi-accent`             | —                 | No     |
-| `--mimi-calendar-selected-bg`     | Día elegido               | `--mimi-primary`            | —                 | No     |
-| `--mimi-calendar-selected-fg`     | Texto del día elegido     | `--mimi-primary-foreground` | —                 | No     |
-| `--mimi-calendar-range`           | Banda del rango           | `--mimi-range`              | —                 | No     |
-| `--mimi-calendar-today-ring`      | Borde del día de hoy      | `--mimi-border`             | —                 | No     |
-| `--mimi-date-picker-menu-bg`      | Fondo del panel           | `--mimi-popover`            | —                 | No     |
-| `--mimi-date-picker-menu-shadow`  | Sombra del panel          | `--mimi-shadow-popover`     | —                 | No     |
-| `--mimi-date-picker-padding`      | Relleno del panel         | —                           | `12px`            | Sí     |
-| `--mimi-date-range-presets-width` | Columna de atajos (rango) | —                           | `130px`           | Sí     |
+| Variable                          | Qué controla                                                      | Hereda de                   | Valor por defecto | Preset |
+| --------------------------------- | ----------------------------------------------------------------- | --------------------------- | ----------------- | ------ |
+| `--mimi-calendar-cell-size`       | Tamaño del día                                                    | —                           | `36px`            | Sí     |
+| `--mimi-calendar-cell-radius`     | Radio del día                                                     | `--mimi-radius-sm`          | —                 | Sí     |
+| `--mimi-calendar-cell-hover`      | Día en hover                                                      | `--mimi-accent`             | —                 | No     |
+| `--mimi-calendar-selected-bg`     | Día elegido                                                       | `--mimi-primary`            | —                 | No     |
+| `--mimi-calendar-selected-fg`     | Texto del día elegido                                             | `--mimi-primary-foreground` | —                 | No     |
+| `--mimi-calendar-range`           | Banda del rango                                                   | `--mimi-range`              | —                 | No     |
+| `--mimi-calendar-today-ring`      | Borde del día de hoy                                              | `--mimi-border`             | —                 | No     |
+| `--mimi-date-picker-menu-bg`      | Fondo del panel                                                   | `--mimi-popover`            | —                 | No     |
+| `--mimi-date-picker-menu-shadow`  | Sombra del panel                                                  | `--mimi-shadow-popover`     | —                 | No     |
+| `--mimi-date-picker-padding`      | Relleno del panel                                                 | —                           | `12px`            | Sí     |
+| `--mimi-date-range-presets-width` | Columna de atajos (rango); crece si un atajo no cabe en una línea | —                           | `130px`           | Sí     |
 
 Día de 13,5px con cifras tabulares (600 si está elegido o es hoy); hoy lleva además un punto de 4px. Fuera del mes: opacidad 0,55 y `muted-foreground`; deshabilitado: 0,38 y tachado (el diseño no usa `--mimi-disabled-opacity`: D6). Encabezado de días de 28px (12px/500, `muted-foreground`); filas separadas 2px. Botones de mes anterior y siguiente de 30px con borde; título 14px/600. Vista de meses y años: 3 columnas de 44px de alto (252px de ancho). Pie con «Ir a hoy» de 28px. Rango: atajos de 32px (13px, elegido en `accent`) y la banda con el radio del día en sus extremos.
 

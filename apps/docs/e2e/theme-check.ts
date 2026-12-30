@@ -528,8 +528,18 @@ function createChecker() {
       const { left, top, right, bottom } = around(el);
       // En el filo de lo que lo recorta ya se ve la línea de esa caja, no el fondo.
       if (x < left + 3 || x > right - 3 || y < top + 3 || y > bottom - 3) return false;
-      const over = document.elementFromPoint(x, y);
-      return !over || over.contains(el) || el.contains(over);
+      const other = (dx: number, dy: number): Element | null => {
+        const over = document.elementFromPoint(x + dx, y + dy);
+        return !over || over.contains(el) || el.contains(over) ? null : over;
+      };
+      if (other(0, 0)) return false;
+      // La sombra de lo que flota (dura en Pop) también tapa, y ahí no hay elemento que encontrar.
+      const floats = (over: Element | null) => {
+        for (let node = over; node && !node.contains(el); node = node.parentElement)
+          if (/absolute|fixed|sticky/.test(getComputedStyle(node).position)) return true;
+        return false;
+      };
+      return ![other(-6, 0), other(6, 0), other(0, -6), other(0, 6), other(-6, -6)].some(floats);
     };
     for (const { rule, target, detail, min, box, color, el } of items) {
       let value: number;

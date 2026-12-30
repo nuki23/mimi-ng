@@ -133,8 +133,9 @@ const BOX_MODE_CLASSES = {
     'min-h-[var(--mimi-combobox-height,var(--mimi-size-height,var(--mimi-control-height,2.5rem)))] flex-wrap gap-1.5 py-[5px] pl-1.5 in-data-[size=sm]:py-[3px]',
 } as const;
 
+// `w-full`: sin él, el ancho natural del <input> (unas 20 letras) ensancha una columna estrecha.
 const INPUT_BASE =
-  'min-w-0 flex-1 border-0 bg-transparent font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
+  'w-full min-w-0 flex-1 border-0 bg-transparent font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed';
 const INPUT_MODE_CLASSES = {
   single: cn(INPUT_BASE, 'h-full p-0'),
   // El alto del campo sigue al del chip (la escala del tema), para que la caja no crezca en `sm`.

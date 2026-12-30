@@ -189,6 +189,49 @@ test('Command: en 220 px, el pie no se sale (F 6b.12)', async ({ page }) => {
   await expect.poll(over).toBeLessThanOrEqual(0);
 });
 
+for (const name of ['combobox', 'tags-input', 'command'])
+  test(`${name}: en una columna estrecha, el ancho natural del <input> no lo saca de ella`, async ({
+    page,
+  }) => {
+    await openDoc(page, `/docs/components/${name}`);
+    // Ese ancho depende de la letra: con Poppins en Linux, Combobox se salía 62 px a 390 px.
+    const over = await page
+      .locator(PREVIEW)
+      .locator(`mimi-${name}`)
+      .evaluateAll((fields) =>
+        fields.map((field) => {
+          const column = document.createElement('div');
+          column.style.cssText = 'display: grid; width: 260px; font-size: 16px';
+          field.replaceWith(column);
+          // Como en una app: dentro del bloque que lleva la etiqueta.
+          column.appendChild(document.createElement('div')).append(field);
+          for (const input of field.querySelectorAll('input')) input.style.font = '24px monospace';
+          return Math.round(field.getBoundingClientRect().width - 260);
+        }),
+      );
+    expect(over.length).toBeGreaterThan(0);
+    expect(Math.max(...over)).toBeLessThanOrEqual(0);
+  });
+
+test('Date Range: cada atajo va en una línea, también con una letra más ancha', async ({
+  page,
+}, testInfo) => {
+  test.skip(isPhone(testInfo.project.name), 'en la hoja van en una fila que se desliza');
+  await openDoc(page, '/docs/components/date-range');
+  await page.addStyleTag({ content: '[data-slot=presets] button { letter-spacing: 2px }' });
+  await page.locator(`${PREVIEW} mimi-date-range-picker button`).first().click();
+  const presets = page.locator('[data-slot="presets"] button');
+  await expect(presets.first()).toBeVisible();
+  const lines = await presets.evaluateAll((buttons) =>
+    buttons.map((button) => {
+      const range = document.createRange();
+      range.selectNodeContents(button);
+      return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+    }),
+  );
+  expect(Math.max(...lines)).toBe(1);
+});
+
 test('Un campo con error se distingue también por su grosor (F 6b.10)', async ({ page }) => {
   await openDoc(page, '/docs/components/input');
   const edge = (selector: string) =>

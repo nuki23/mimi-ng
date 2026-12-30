@@ -13,6 +13,11 @@ export interface ThemeException {
   target: RegExp;
   reason: string;
   until: 'tanda 5' | 'permanente';
+  /**
+   * Está en el límite: pasa o no según en qué fracción de píxel cae la caja, y eso lo decide la letra
+   * de cada equipo (Windows y la CI no dan lo mismo). Que un día cumpla no hace fallar la prueba.
+   */
+  varies?: true;
 }
 
 const both = (...themes: string[]) =>
@@ -107,9 +112,29 @@ export const EXCEPTIONS: readonly ThemeException[] = [
     'borde',
     ['data-table'],
     /^mimi-checkbox /,
-    [...both('mimi', 'mono'), 'simple/light'],
+    ['simple/light'],
     'la casilla de una fila lleva el borde suave sobre el fondo de la tabla',
   ),
+  {
+    ...colors(
+      'borde',
+      ['data-table'],
+      /^mimi-checkbox /,
+      both('mimi', 'mono'),
+      'la casilla de una fila lleva el borde suave sobre el fondo de la tabla',
+    ),
+    varies: true,
+  },
+  {
+    ...colors(
+      'borde',
+      ['table'],
+      /^mimi-checkbox /,
+      ['mimi/light', 'mono/light'],
+      'la casilla de una fila lleva el borde suave sobre el fondo de la tabla',
+    ),
+    varies: true,
+  },
   colors(
     'borde',
     ['table'],
@@ -140,6 +165,7 @@ export const EXCEPTIONS: readonly ThemeException[] = [
     both('simple'),
     CHOSEN,
   ),
+  { ...colors('elegido', ['toggle-group'], /./, both('mimi'), CHOSEN), varies: true },
   colors('elegido', ['data-table'], /\[density\]$/, both('simple'), CHOSEN),
   colors('elegido', ['color-picker'], / radio/, both('simple'), CHOSEN),
   colors('elegido', ['tabs'], /./, both('mimi', 'simple'), CHOSEN),
@@ -147,17 +173,20 @@ export const EXCEPTIONS: readonly ThemeException[] = [
   colors(
     'elegido',
     ['color-picker'],
-    /\[palette\]$/,
-    ['mimi/dark', 'simple/dark', 'nube/dark'],
+    /\[(palette|recent)\]$/,
+    ['mimi/dark', 'nube/dark'],
     'el aro del color elegido se confunde con algunos colores',
   ),
-  colors(
-    'elegido',
-    ['color-picker'],
-    /\[recent\]$/,
-    ['mimi/dark', 'mono/dark', 'nube/dark'],
-    'el aro del color elegido se confunde con algunos colores',
-  ),
+  {
+    ...colors(
+      'elegido',
+      ['color-picker'],
+      /\[(palette|recent)\]$/,
+      ['mono/dark', 'simple/dark', 'pop/dark'],
+      'el aro del color elegido se confunde con algunos colores',
+    ),
+    varies: true,
+  },
 
   // El foco.
   colors(

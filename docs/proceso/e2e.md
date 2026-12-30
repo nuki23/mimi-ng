@@ -52,6 +52,7 @@ Qué mide, en la spec 6.8. `pnpm e2e --project=temas -g " select: "` corre un so
 
 - **Falla con «nada por debajo de lo que se pide»:** arréglalo. Solo si es de una tanda ya planeada va a `theme-exceptions.ts`, con sus temas, su motivo y su tanda.
 - **Falla con «excepciones que ya cumplen»:** quita ese tema de la excepción, o la excepción entera.
+- **Pasa aquí y falla en la CI (o al revés):** en Linux la letra mide distinto y mueve las cajas. Una medida (`salido`, `cortado`) suele ser un fallo real: repítelo aquí con una letra más ancha. Un color que está en el límite de 3:1 va a las excepciones con `varies: true`. Lo que midió la CI está en el artefacto `playwright-temas-<parte>`, en `themes/`.
 - **Falla con «un panel que esta prueba no sabe abrir»:** el componente nuevo se abre de otra manera; agrégalo a `OPENERS`.
 
 `node apps/docs/e2e/looks.mjs sheets dist/docs/browser <carpeta>` hace doce láminas, una por tema y modo, con el primer ejemplo de cada componente. `node apps/docs/e2e/looks.mjs compare <sitio de main> dist/docs/browser <carpeta>` hace la misma imagen de cada ejemplo en los dos sitios y guarda solo las distintas, con un `resumen.md`. Las carpetas, siempre fuera del repo.

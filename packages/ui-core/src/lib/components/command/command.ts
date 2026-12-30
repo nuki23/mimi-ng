@@ -201,8 +201,9 @@ const SEARCH_CLASSES = cn(
   'mimi-transition focus-within:border-[color:var(--mimi-panel-field-focus,var(--mimi-border))] focus-within:shadow-[shadow:var(--mimi-panel-field-ring,0_0_transparent)]',
 );
 
+// `w-full`: sin él, el ancho natural del <input> ensancha una columna estrecha.
 const INPUT_CLASSES =
-  'h-full min-w-0 flex-1 bg-transparent text-[length:var(--mimi-command-text,var(--mimi-command-input-font-size,0.9375rem))] text-foreground outline-none placeholder:text-muted-foreground';
+  'h-full w-full min-w-0 flex-1 bg-transparent text-[length:var(--mimi-command-text,var(--mimi-command-input-font-size,0.9375rem))] text-foreground outline-none placeholder:text-muted-foreground';
 
 const KBD_CLASSES =
   'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[min(5px,calc(var(--mimi-radius)*100))] border-[length:var(--mimi-border-width,1px)] border-border bg-background px-[5px] font-mono text-[0.6875rem] text-muted-foreground';

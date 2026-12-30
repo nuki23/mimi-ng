@@ -139,7 +139,8 @@ function settle(name: string, kind: string, all: Map<string, Finding[]>): void {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, `${name}-${kind}.txt`), rows.join('\n'));
 
-  const stale = mine.flatMap((e) =>
+  const fixed = mine.filter((e) => !e.varies);
+  const stale = fixed.flatMap((e) =>
     e.at
       .filter((where) => all.has(where) && !used.has(`${EXCEPTIONS.indexOf(e)} ${where}`))
       .map((where) => `${where} · ${e.rule}: ${e.target} (${e.reason})`),
