@@ -7,13 +7,12 @@ import {
   afterEveryRender,
   booleanAttribute,
   computed,
-  effect,
   inject,
   input,
+  linkedSignal,
   model,
   output,
   signal,
-  untracked,
 } from '@angular/core';
 import {
   FormField,
@@ -217,9 +216,12 @@ export class Settings01 {
   protected readonly id = `mimi-settings-01-${nextId++}`;
   private readonly locale = inject(LOCALE_ID);
 
-  /** El valor de partida: el de las entradas o el último guardado. */
-  private readonly initial = signal<Settings01Value>(this.valueOf());
-  protected readonly model = signal<Settings01Value>(this.valueOf());
+  /**
+   * El valor de partida: el de las entradas o el último guardado. Datos nuevos desde fuera pasan a
+   * ser el valor de partida (sin cambios).
+   */
+  private readonly initial = linkedSignal<Settings01Value>(() => this.valueOf());
+  protected readonly model = linkedSignal<Settings01Value>(() => this.valueOf());
   protected readonly settings = form(this.model, (path) => {
     required(path.name, { message: 'Enter your name.' });
     required(path.username, { message: 'Choose a username.' });
@@ -296,14 +298,6 @@ export class Settings01 {
   );
 
   constructor() {
-    // Datos nuevos desde fuera: pasan a ser el valor de partida (sin cambios).
-    effect(() => {
-      const value = this.valueOf();
-      untracked(() => {
-        this.initial.set(value);
-        this.model.set(value);
-      });
-    });
     // El foco pendiente (M3) después de cada render: el panel de una sección se crea al mostrarse
     // (contenido diferido de Tabs), sin una señal que avise. La descripción de cada interruptor
     // va con la entrada aria-describedby de Switch (antes, se ponía aquí a mano).

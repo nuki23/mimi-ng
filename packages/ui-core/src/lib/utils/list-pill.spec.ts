@@ -165,6 +165,32 @@ describe('MimiListPill: la píldora de una lista', () => {
     expect(pill.hasAttribute('data-selected')).toBe(true);
   });
 
+  it('si empieza con `null` (un Tree deshabilitado), aparece en cuanto deja de serlo', async () => {
+    const fixture = TestBed.createComponent(ListHost);
+    fixture.componentInstance.mode.set(null);
+    const root = fixture.nativeElement as HTMLElement;
+    measure(root);
+    await fixture.whenStable();
+    const pill = () => root.querySelector('[role="listbox"] > [data-slot="pill"]');
+    expect(pill()).toBeNull();
+    fixture.componentInstance.mode.set('return');
+    await fixture.whenStable();
+    expect(pill()).not.toBeNull();
+  });
+
+  it('se mide una vez por cambio: moverse no la avisa a ella misma', async () => {
+    const { list, item, fire } = await setup();
+    await new Promise((done) => setTimeout(done));
+    const styles = vi.spyOn(globalThis, 'getComputedStyle');
+    fire(item('a'), 'pointerover');
+    await new Promise((done) => setTimeout(done));
+    expect(styles.mock.calls.filter(([element]) => element === list)).toHaveLength(1);
+    // Lo que cambia la lista después, sí.
+    item('a').setAttribute('aria-selected', 'true');
+    await new Promise((done) => setTimeout(done));
+    expect(styles.mock.calls.filter(([element]) => element === list)).toHaveLength(2);
+  });
+
   it('con `null` se quita y los ítems vuelven a pintar', async () => {
     const { fixture, list, pill } = await setup();
     fixture.componentInstance.mode.set(null);

@@ -9,6 +9,7 @@ import {
   computed,
   inject,
   input,
+  signal,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
 import { MimiOutlet } from '@/components/ui/utils/outlet';
@@ -87,19 +88,31 @@ export class MimiTable {
 
   constructor() {
     // En `stack`, cada celda lleva el texto del encabezado de su columna en `data-label`; un
-    // MutationObserver vuelve a etiquetar cuando cambian las filas (las pinta tu `@for`).
+    // MutationObserver vuelve a etiquetar cuando cambian las filas (las pinta tu `@for`). Solo en el
+    // teléfono: en una pantalla ancha esas etiquetas no se usan y no se vigila la tabla.
+    const media = this.host.ownerDocument.defaultView?.matchMedia?.('(max-width: 639.98px)');
+    const narrow = signal(media?.matches ?? true);
+    const onMedia = () => {
+      narrow.set(!!media?.matches);
+      // Ya mismo: al imprimir en una hoja estrecha, un efecto llegaría tarde.
+      if (media?.matches && this.stack()) mimiLabelCells(this.host);
+    };
+    media?.addEventListener('change', onMedia);
     let observer: MutationObserver | null = null;
     afterRenderEffect(() => {
-      const stack = this.stack();
+      const label = this.stack() && narrow();
+      if (observer && !label) mimiClearStackRoles(this.host);
       observer?.disconnect();
       observer = null;
-      if (!stack) mimiClearStackRoles(this.host);
-      if (!stack || typeof MutationObserver === 'undefined') return;
+      if (!label || typeof MutationObserver === 'undefined') return;
       mimiLabelCells(this.host);
       observer = new MutationObserver(() => mimiLabelCells(this.host));
       observer.observe(this.host, { childList: true, subtree: true, characterData: true });
     });
-    inject(DestroyRef).onDestroy(() => observer?.disconnect());
+    inject(DestroyRef).onDestroy(() => {
+      observer?.disconnect();
+      media?.removeEventListener('change', onMedia);
+    });
   }
 }
 

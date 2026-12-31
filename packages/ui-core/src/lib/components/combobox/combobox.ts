@@ -694,8 +694,14 @@ export class MimiCombobox<T = unknown>
   private readonly sections = computed(() => mimiListSections<T>(this.items(), this.listId));
   private readonly rows = computed(() => this.sections().flatMap((section) => section.rows));
 
-  /** El texto del campo. */
-  protected readonly draft = signal('');
+  /** El texto del campo. En simple sigue a la opción elegida, salvo mientras se escribe. */
+  protected readonly draft = linkedSignal<MimiListOption<T> | null | undefined, string>({
+    source: () => (this.multiple() ? undefined : this.selectedOption()),
+    computation: (option, previous) =>
+      option === undefined || untracked(this.typed)
+        ? (previous?.value ?? '')
+        : (option?.label ?? ''),
+  });
   /** Se escribió desde que se eligió por última vez: solo entonces se filtra. */
   private readonly typed = signal(false);
   /** Lo escrito que filtra la lista (vacío si el texto es el de la opción elegida). */
@@ -798,15 +804,6 @@ export class MimiCombobox<T = unknown>
 
   private readonly closeWhenLocked = effect(() => {
     if (this.disabled() || this.readonly()) untracked(() => this.open.set(false));
-  });
-
-  /** En simple, el texto del campo sigue a la opción elegida, salvo mientras se escribe. */
-  private readonly syncText = effect(() => {
-    if (this.multiple()) return;
-    const label = this.selectedOption()?.label ?? '';
-    untracked(() => {
-      if (!this.typed()) this.draft.set(label);
-    });
   });
 
   /** Elige (o, en el múltiple, agrega) la opción creada en cuanto la app la agrega a `options`. */

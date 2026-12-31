@@ -102,6 +102,38 @@ describe('Table en el teléfono (mobile)', () => {
     expect(cells()[2][0].getAttribute('data-label')).toBe('Cliente');
   });
 
+  it('stack: en una pantalla ancha no etiqueta ni vigila la tabla; al estrecharse, sí', async () => {
+    let change = () => {};
+    const media = {
+      matches: false,
+      addEventListener: (_: string, listener: () => void) => (change = listener),
+      removeEventListener: () => {},
+    };
+    vi.stubGlobal('matchMedia', () => media);
+    const observe = vi.spyOn(MutationObserver.prototype, 'observe');
+    try {
+      const { table, settle } = await setup([provideMimiTable({ table: 'stack' })]);
+      const cell = table.querySelector('tbody td')!;
+      expect(cell.hasAttribute('data-label')).toBe(false);
+      expect(observe.mock.calls.filter(([target]) => target === table)).toHaveLength(0);
+      // Los roles de tabla están siempre.
+      expect(cell.getAttribute('role')).toBe('cell');
+      media.matches = true;
+      change();
+      // Sin esperar: el navegador avisa justo antes de imprimir en una hoja estrecha.
+      expect(cell.getAttribute('data-label')).toBe('Cliente');
+      await settle();
+      expect(observe.mock.calls.filter(([target]) => target === table)).toHaveLength(1);
+      media.matches = false;
+      change();
+      await settle();
+      expect(cell.hasAttribute('data-label')).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+      observe.mockRestore();
+    }
+  });
+
   it('provideMimiTable cambia el modo por defecto; la entrada gana', async () => {
     const { fixture, table, settle } = await setup([provideMimiTable({ table: 'stack' })]);
     expect(table.dataset['mobile']).toBe('stack');

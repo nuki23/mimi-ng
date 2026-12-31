@@ -9,6 +9,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   numberAttribute,
   output,
   signal,
@@ -94,13 +95,16 @@ export class Otp01 {
   /** Se pulsó «Verify» con el código incompleto. */
   protected readonly incomplete = signal(false);
 
-  /** `status` vale para el código que se envió: al cambiarlo, vuelve a «idle». */
   /**
    * Enviado y sin respuesta todavía (M4): el `status` que hay es el del envío anterior. Se apaga
    * cuando tu app cambia `status` o `loading` (si respondes con el mismo `status`, pon `loading`
    * mientras compruebas).
    */
-  private readonly awaiting = signal(false);
+  private readonly awaiting = linkedSignal({
+    source: () => [this.status(), this.loading()],
+    computation: () => false,
+  });
+  /** `status` vale para el código que se envió: al cambiarlo, vuelve a «idle». */
   protected readonly shownStatus = computed<Otp01Status>(() =>
     this.awaiting() || this.loading() || this.code() !== this.sent() ? 'idle' : this.status(),
   );
@@ -148,12 +152,6 @@ export class Otp01 {
     effect(() => {
       const code = this.code();
       if (code.length === this.length()) untracked(() => this.send(code));
-    });
-    // La respuesta de tu app (un status o un loading nuevos) termina la espera del envío.
-    effect(() => {
-      this.status();
-      this.loading();
-      untracked(() => this.awaiting.set(false));
     });
     inject(DestroyRef).onDestroy(() => this.stopTimer());
     afterNextRender(() => {
