@@ -17,6 +17,7 @@ export function docTextsCode(texts: readonly DocTexts[], t: SiteText = SITE_TEXT
   const [first] = texts;
   return [
     '// app.config.ts',
+    "import type { ApplicationConfig } from '@angular/core';",
     ...texts.map(
       (x) => `import { ${x.constant}, ${x.provider} } from '@/components/ui/${x.path}';`,
     ),

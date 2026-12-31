@@ -382,6 +382,8 @@ Preparada el 26/12/2026 en `auto/temas-2026-12-26` (la 1.0-21; informe `docs/aut
   - El usuario revisa todas las decisiones por defecto que siguen «pendientes de revisión» (`docs/auto/decisiones-por-defecto.md`; lo pide la M.20, «antes de la 1.0»; hasta D2 decía «antes de la 0.9.9»), la API congelada (`docs/spec/api-1.0.md`), el sitio y la declaración de accesibilidad.
   - El agente hace los arreglos que pida (sin rupturas, D2) y esa 0.9.x sale como candidata a 1.0: si después no aparece nada, la 1.0.0 es esa versión con otro número.
 
+**Mejora anotada para la 1.0, sin hacer** (0.13.0-T3, hallazgo N 77): poner la librería en otro idioma exige registrar hasta 26 funciones `provideMimi…Text` de archivos distintos. Un proveedor por idioma (`provideMimiLocaleEs()`, por ejemplo), sin que traiga los textos de lo que no se instaló. Va con la API congelada, así que lo decide el usuario en la 1.0-13.
+
 ## 1.0.0: lanzamiento
 
 - [ ] **1.0-14** Lanzamiento de la 1.0.0, en la fecha que decida el usuario (D2, 02/12/2026).

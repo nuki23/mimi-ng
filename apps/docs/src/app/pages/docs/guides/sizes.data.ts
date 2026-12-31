@@ -104,7 +104,7 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   {
     component: 'File Upload',
     changes:
-      'Zona: alto mínimo 136 / 176 / 216 px, relleno 12 / 16 / 24 px, ícono 36 / 44 / 52 px y textos (título 13 / 14 / 15 px, ayuda 12 / 12,5 / 13,5 px). La lista de archivos no cambia.',
+      'Zona: alto mínimo 136 / 176 / 216 px, relleno 12 / 16 / 24 px, ícono 40 / 48 / 56 px y textos (título 13,5 / 14,5 / 16 px, ayuda 12 / 12,5 / 13,5 px). La lista de archivos no cambia.',
   },
   { component: 'Slider', changes: 'Pista 4 / 8 / 8 px y pulgar 16 / 24 / 24 px.' },
   { component: 'Rating', changes: 'Estrella 16 / 20 / 24 px.' },
@@ -127,9 +127,13 @@ export const SIZE_COMPONENTS: readonly SizeComponentRow[] = [
   },
   {
     component: 'Command',
-    changes: 'Buscador 44 / 52 / 60 px, ítem 34 / 40 / 46 px y texto 14 / 15 / 16 px.',
+    changes: 'Buscador 34 / 44 / 50 px, ítem 34 / 40 / 46 px y texto 13,5 / 14,5 / 16 px.',
   },
-  { component: 'Tree', changes: 'Fila 28 / 32 / 36 px y texto 12,5 / 13,5 / 14,5 px.' },
+  { component: 'Tree', changes: 'Fila 34 / 40 / 46 px y texto 13 / 14 / 15,5 px.' },
+  {
+    component: 'Sidebar',
+    changes: 'Ítem 34 / 40 / 46 px, texto 13 / 14 / 15,5 px y ancho plegada 55 / 61 / 67 px.',
+  },
   {
     component: 'Sortable List',
     changes: 'Alto mínimo del ítem 44 / 56 / 68 px y separación 6 / 8 / 10 px.',
@@ -184,7 +188,8 @@ export const SIZE_HOW = [
   '  <mimi-option value="admin">Admin</mimi-option>',
   '</mimi-select>',
   '',
-  '<!-- 2. En un contenedor: todos los controles de dentro, sin repetirlo -->',
+  '<!-- 2. En un contenedor: todos los controles de dentro, sin repetirlo. Necesita el import -->',
+  "<!--    import { MimiSizeScope } from '@/components/ui/utils/size'; -->",
   '<form mimiSize="sm">',
   '  <input mimiInput />',
   '  <mimi-select>',

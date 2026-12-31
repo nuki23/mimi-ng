@@ -1,6 +1,6 @@
 /**
  * Los componentes que instala `ng g mimi` (nombre del registro → nombre visible), en orden
- * alfabético. `page: false`: no tiene página propia (Calendar se documenta en Date Picker).
+ * alfabético. `page: false`: no tiene página propia (desde la 0.13.0 todos la tienen).
  */
 export const INTRODUCTION_COMPONENTS: readonly { id: string; name: string; page: boolean }[] = [
   { id: 'accordion', name: 'Accordion', page: true },
@@ -8,7 +8,7 @@ export const INTRODUCTION_COMPONENTS: readonly { id: string; name: string; page:
   { id: 'badge', name: 'Badge', page: true },
   { id: 'button', name: 'Button', page: true },
   { id: 'button-group', name: 'Button Group', page: true },
-  { id: 'calendar', name: 'Calendar', page: false },
+  { id: 'calendar', name: 'Calendar', page: true },
   { id: 'card', name: 'Card', page: true },
   { id: 'checkbox', name: 'Checkbox', page: true },
   { id: 'color-picker', name: 'Color Picker', page: true },

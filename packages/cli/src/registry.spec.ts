@@ -223,6 +223,18 @@ describe('registry.json', () => {
     expect(listed.filter((name) => !installable.includes(name))).toEqual([]);
   });
 
+  it('en el README, cada uno enlaza a su propia página (0.13.0, F 7.17)', () => {
+    const readme = readFileSync(join(here, '..', 'README.md'), 'utf8');
+    const links = [
+      ...readme.matchAll(
+        /`ng g mimi ([\w-]+)` · \[documentación\]\(\S+\/(components|blocks)\/([\w-]+)\)/g,
+      ),
+    ];
+    expect(links).toHaveLength(namesOf('component').length + namesOf('block').length);
+    const wrong = links.filter(([, name, , page]) => name !== page).map(([, name]) => name);
+    expect(wrong).toEqual([]);
+  });
+
   it('el menú de ng g mimi: los componentes y, después, los Blocks (B.1-c)', () => {
     const { items, multiselect } = COMPONENTS_PROMPT;
     expect(items.map((i) => i.value)).toEqual([...namesOf('component'), ...namesOf('block')]);

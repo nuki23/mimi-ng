@@ -78,7 +78,7 @@ export const FORM_FIELD_PAGE: DocPage = {
       "  readonly email = new FormControl('', [Validators.required, Validators.email]);",
       '}',
     ].join('\n'),
-    note: 'Funciona con Input, Textarea, Select, Switch y Checkbox, y con los tres sistemas de formularios de Angular.',
+    note: 'Funciona con todos los controles de formulario de Mimi y con los tres sistemas de formularios de Angular.',
     more: {
       summary: 'Qué mensaje de error se muestra',
       ordered: true,
@@ -247,7 +247,7 @@ export const FORM_FIELD_PAGE: DocPage = {
     {
       constant: 'MIMI_ERROR_MESSAGES_ES',
       provider: 'provideMimiErrorMessages',
-      path: 'form-field',
+      path: 'form-field/error-messages',
     },
   ],
   tokens: 'formField',

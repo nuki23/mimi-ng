@@ -53,6 +53,7 @@ export const DROPDOWN_MENU_PAGE: DocPage = {
   install: 'dropdown-menu',
   usage: {
     code: [
+      "import { MimiButton } from '@/components/ui/button';",
       "import { MimiDropdownMenuImports } from '@/components/ui/dropdown-menu';",
       '',
       '@Component({',
@@ -69,7 +70,10 @@ export const DROPDOWN_MENU_PAGE: DocPage = {
       '    </mimi-dropdown-menu>',
       '  `,',
       '})',
-      'export class ProjectMenuComponent {}',
+      'export class ProjectMenuComponent {',
+      '  openSettings() {}',
+      '  remove() {}',
+      '}',
     ].join('\n'),
     note: 'Al elegir un ítem, el menú se cierra y el foco vuelve al botón. `shortcut` muestra el atajo, sin registrarlo.',
   },
@@ -79,7 +83,7 @@ export const DROPDOWN_MENU_PAGE: DocPage = {
         id: 'sizes',
         title: 'Tamaños',
         sentence:
-          '`size` va en `<mimi-dropdown-menu>`: el botón de dentro lo hereda y los ítems miden 28, 32 o 36 px de alto.',
+          '`size` va en `<mimi-dropdown-menu>`: el botón de dentro lo hereda y los ítems miden 34, 40 o 46 px de alto.',
         component: DropdownMenuSizesExample,
         source: sizesSource as string,
       },

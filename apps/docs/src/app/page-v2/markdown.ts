@@ -2,6 +2,7 @@ import { trimCode } from '../code/code-block';
 import type { TokenComponent } from '../code/component-tokens';
 import { componentTokens } from '../code/css-variables';
 import { FORMS_KINDS, FORMS_SPECS, formsSnippet } from '../code/forms-snippets';
+import { copyable } from '../doc-page/copyable';
 import { plainText } from '../doc-page/doc-text';
 import {
   DOC_EXAMPLE_CATEGORIES,
@@ -93,7 +94,7 @@ export function docPageMarkdown(page: DocPage, t: SiteText = SITE_TEXT_ES): stri
   const c = t.columns;
   const parts = [`# ${page.name}`, md(page.lead), ...pieceGuideMarkdown(page, t)];
 
-  parts.push(`## ${t.sections.usage}`, fence(page.usage.code, 'ts'));
+  parts.push(`## ${t.sections.usage}`, fence(copyable(page.usage.code), 'ts'));
   if (page.usage.note) parts.push(md(page.usage.note));
   if (page.usage.more) {
     const { summary, items, ordered } = page.usage.more;
@@ -220,6 +221,8 @@ export function blockMarkdown(
     /** El nombre del menú; sin él, el título es el id. */
     title?: string;
     description: string;
+    /** Solo los que son una página: la línea que va en `app.routes.ts`. */
+    routeLine?: string;
     usage?: { note: string; code: string };
     accessibility?: readonly string[];
     components: readonly string[];
@@ -243,8 +246,19 @@ export function blockMarkdown(
       ...(hasPieceGuide(block) ? pieceGuideMarkdown(block, t) : []),
       `## ${t.sections.installation}`,
       fence(`ng g mimi ${block.name}`, 'bash'),
+      // Una página: la línea para tus rutas, como en el sitio.
+      ...(block.routeLine
+        ? [
+            fence(
+              copyable(
+                `// app.routes.ts\nexport const routes: Routes = [\n  ${block.routeLine}\n];`,
+              ),
+              'ts',
+            ),
+          ]
+        : []),
       ...(block.usage
-        ? [`## ${t.sections.usage}`, md(block.usage.note), fence(block.usage.code, 'ts')]
+        ? [`## ${t.sections.usage}`, md(block.usage.note), fence(copyable(block.usage.code), 'ts')]
         : []),
       ...(block.accessibility?.length
         ? [`## ${t.sections.accessibility}`, bullets(block.accessibility)]

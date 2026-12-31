@@ -323,6 +323,13 @@ describe('filtros de la CI (14/12/2026)', () => {
       expect(config).toContain(`name: '${name}',\n      testIgnore: SIX_THEMES,\n      use:`);
   });
 
+  it('el código de la documentación se compila en `pnpm test`, que es «Pruebas» (0.13.0)', () => {
+    const { scripts } = JSON.parse(ciRead('package.json')) as { scripts: Record<string, string> };
+    expect(scripts['test']).toMatch(/^pnpm test:docs-code && /);
+    expect(scripts['test:docs-code']).toBe('node apps/docs/scripts/docs-code.mjs');
+    expect(ciRead('.github/workflows/ci.yml')).toContain('      - run: pnpm test\n');
+  });
+
   // Lanza Node 15 veces: con la máquina cargada pasó de los 5 s por defecto (14/12/2026).
   it(
     'solo documentos: docs/ y los .md, salvo los que leen las pruebas o el build',

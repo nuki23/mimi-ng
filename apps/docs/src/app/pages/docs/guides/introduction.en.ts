@@ -92,6 +92,14 @@ export const INTRODUCTION_EN: Translation<typeof INTRODUCTION_ES> = {
               text: 'Your icons inside the components.',
             },
             {
+              title: 'Testing',
+              text: 'How to test a screen with Select, Confirm and Dialog.',
+            },
+            {
+              title: 'Updating',
+              text: 'Bring what you copied up to date, without losing your changes.',
+            },
+            {
               title: 'Accessibility',
               text: 'What Mimi meets, how it is checked and its limits.',
             },

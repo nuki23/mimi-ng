@@ -28,6 +28,8 @@ import { BADGE_PAGE } from '../pages/docs/components/badge/badge.page';
 import { BADGE_PAGE_EN } from '../pages/docs/components/badge/badge.page.en';
 import { BUTTON_PAGE } from '../pages/docs/components/button/button.page';
 import { BUTTON_PAGE_EN } from '../pages/docs/components/button/button.page.en';
+import { CALENDAR_PAGE } from '../pages/docs/components/calendar/calendar.page';
+import { CALENDAR_PAGE_EN } from '../pages/docs/components/calendar/calendar.page.en';
 import { CARD_PAGE } from '../pages/docs/components/card/card.page';
 import { CARD_PAGE_EN } from '../pages/docs/components/card/card.page.en';
 import { CHECKBOX_PAGE } from '../pages/docs/components/checkbox/checkbox.page';
@@ -152,6 +154,10 @@ import { MIGRATION_EN } from '../pages/docs/guides/migration.en';
 import { MIGRATION_ES } from '../pages/docs/guides/migration.es';
 import { SIZES_EN } from '../pages/docs/guides/sizes.en';
 import { SIZES_ES } from '../pages/docs/guides/sizes.es';
+import { TESTING_EN } from '../pages/docs/guides/testing.en';
+import { TESTING_ES } from '../pages/docs/guides/testing.es';
+import { UPDATING_EN } from '../pages/docs/guides/updating.en';
+import { UPDATING_ES } from '../pages/docs/guides/updating.es';
 import { STATES_EN } from '../pages/docs/states/states.en';
 import { STATES_ES } from '../pages/docs/states/states.es';
 import { THEME_EN } from '../pages/docs/theme/theme.en';
@@ -207,6 +213,8 @@ export const CONTENT_ES: readonly ContentEntry[] = [
   guide('/docs/states', STATES_ES, STATES_EN),
   guide('/docs/forms', FORMS_ES, FORMS_EN),
   guide('/docs/icons', ICONS_ES, ICONS_EN),
+  guide('/docs/updating', UPDATING_ES, UPDATING_EN),
+  guide('/docs/testing', TESTING_ES, TESTING_EN),
   guide('/docs/accessibility', ACCESSIBILITY_ES, ACCESSIBILITY_EN),
   guide('/docs/compatibility', COMPATIBILITY_ES, COMPATIBILITY_EN),
   guide('/docs/migration', MIGRATION_ES, MIGRATION_EN),
@@ -218,6 +226,7 @@ export const CONTENT_ES: readonly ContentEntry[] = [
       [AVATAR_PAGE, AVATAR_PAGE_EN],
       [BADGE_PAGE, BADGE_PAGE_EN],
       [BUTTON_PAGE, BUTTON_PAGE_EN],
+      [CALENDAR_PAGE, CALENDAR_PAGE_EN],
       [CARD_PAGE, CARD_PAGE_EN],
       [CHECKBOX_PAGE, CHECKBOX_PAGE_EN],
       [COLOR_PICKER_PAGE, COLOR_PICKER_PAGE_EN],

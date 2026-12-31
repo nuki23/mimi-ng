@@ -7,9 +7,9 @@ export const CATALOG_ES = {
   components: {
     lead: 'Todos los componentes de Mimi, por categoría. Abre uno para ver sus variantes y copiar su comando; para buscar, usa el buscador de arriba (Ctrl K).',
     items: {
-      input: 'Campo de texto con etiqueta, ayuda y error.',
+      input: 'Campo de texto de una línea.',
       'input-group': 'Campo con texto, íconos o botones dentro.',
-      textarea: 'Texto de varias líneas que crece al escribir.',
+      textarea: 'Texto de varias líneas, con alto ajustable.',
       password: 'Contraseña con botón para mostrarla.',
       'number-input': 'Números con botones para sumar y restar.',
       'input-mask': 'Formato fijo: teléfono, tarjeta, fecha.',
@@ -21,6 +21,7 @@ export const CATALOG_ES = {
       switch: 'Encender o apagar algo al instante.',
       slider: 'Elegir un valor o un rango arrastrando.',
       rating: 'Calificar con estrellas.',
+      calendar: 'Un mes a la vista para elegir un día.',
       'date-picker': 'Elegir una fecha con calendario.',
       'date-range': 'Elegir un rango de fechas.',
       'time-picker': 'Elegir una hora.',

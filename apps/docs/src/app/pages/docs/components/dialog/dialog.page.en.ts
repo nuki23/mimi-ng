@@ -94,17 +94,17 @@ export const DIALOG_PAGE_EN: Translation<typeof DIALOG_PAGE> = {
       },
       {
         description:
-          '`none`: the content is the whole panel, no X or padding. Explicit `closeButton` and `padding` win.',
+          '`none`: the content is the whole panel, no X or padding; explicit `closeButton` and `padding` win. Only with the service.',
       },
       {
         description: 'Data for the content: `inject(MIMI_DIALOG_DATA)`. Only with the service.',
       },
       {
-        description: 'Only with a component: its input values, set before it renders.',
+        description: 'The input values of the component you open. Only with the service.',
       },
       {
         description:
-          'Panel classes, merged with `cn()`: yours win. If you give both, `class` wins.',
+          'Panel classes, merged with `cn()`: yours win. `panelClass`, only with the service; if you give both, `class` wins.',
       },
       { description: 'Escape closes.' },
       { description: 'A backdrop click closes.' },

@@ -38,7 +38,14 @@ describe('Con formularios (R.13)', () => {
       expect(tree).toContain("import { MimiTree, type MimiTreeNode } from '@/components/ui/tree';");
       expect(tree).not.toMatch(/imports: \[[^\]]*type /);
     }
-    expect(formsSnippet(FORMS_SPECS['number-input'], 'signal')).not.toContain('[min]');
+    // Los límites (0.13.0, F 7.7): en el esquema con Signal Forms y en el control con los otros dos.
+    const number = (kind: (typeof FORMS_KINDS)[number]) =>
+      formsSnippet(FORMS_SPECS['number-input'], kind);
+    expect(number('signal')).not.toContain('[min]');
+    expect(number('signal')).toContain('min(path.seats, 1);');
+    expect(number('signal')).toContain('max(path.seats, 50);');
+    for (const kind of ['reactive', 'template'] as const)
+      expect(number(kind)).toContain('[min]="1" [max]="50"');
   });
 
   it('Select y Combobox usan <mimi-option> (la forma normal), sin [options]', () => {

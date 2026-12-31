@@ -1,5 +1,5 @@
 import type { BlockPage } from './block-page.types';
-import { pageFiles, pageInfo } from './page-code';
+import { pageFiles, pageUsage } from './page-code';
 // Los archivos reales del Block, como texto (spec 10: TypeScript no tipa los import attributes).
 // @ts-expect-error
 import tsSource from '@/blocks/login-01/login-01' with { loader: 'text' };
@@ -25,19 +25,13 @@ export const LOGIN_01_BLOCK: BlockPage = {
   keywords: ['inicio de sesión', 'login', 'acceso', 'entrar', 'google', 'github'],
   usage: {
     note: 'Es tu página: pega la línea en tus rutas y conecta el envío con tu autenticación en `login.ts` (o úsala dentro de otra página, con sus entradas y salidas). Los textos están en inglés y en la plantilla (`login.html`): cámbialos ahí. El formulario usa Signal Forms; los mensajes de error salen de `provideMimiErrorMessages`.',
-    code: [
-      '// app.routes.ts (la línea que te da ng g mimi)',
-      pageInfo('login-01').routeLine,
-      '',
-      '// O dentro de otra página tuya, con tu autenticación:',
-      '<app-login-page',
-      '  [loading]="auth.loading()"',
-      '  [error]="auth.error()"',
-      '  signupHref="/signup"',
-      '  (submitted)="auth.signIn($event)"',
-      '  (provider)="auth.signInWith($event)"',
-      '/>',
-    ].join('\n'),
+    code: pageUsage('login-01', 'Auth', [
+      '[loading]="auth.loading()"',
+      '[error]="auth.error()"',
+      'signupHref="/signup"',
+      '(submitted)="auth.signIn($event)"',
+      '(provider)="auth.signInWith($event)"',
+    ]),
   },
   accessibility: [
     'Un solo `h1`, que da nombre al formulario.',

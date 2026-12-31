@@ -65,12 +65,23 @@ const COMPONENTS: readonly (readonly string[])[] = [
   [p('badge', 'Badge'), '`p-badge`, `p-tag`', '`nz-badge`, `nz-tag`'],
   [p('card', 'Card'), '`p-card`', '`nz-card`'],
   [p('separator', 'Separator'), '`p-divider`', '`nz-divider`'],
+  [p('button-group', 'Button Group'), '`p-buttongroup`', '`nz-button-group`'],
+  [p('input-group', 'Input Group'), '`p-inputgroup`', '`nz-input-group`'],
+  [p('radio-group', 'Radio Group'), '`p-radiobutton`', '`nz-radio-group`'],
+  [p('time-picker', 'Time Picker'), '`p-datepicker [timeOnly]`', '`nz-time-picker`'],
+  [p('calendar', 'Calendar'), '`p-datepicker [inline]`', '`nz-calendar`'],
+  [p('rating', 'Rating'), '`p-rating`', '`nz-rate`'],
+  [p('image-preview', 'Image Preview'), '`p-image [preview]`, `p-galleria`', '`[nz-image]`'],
+  [p('empty', 'Empty'), '—', '`nz-empty`'],
+  [p('timeline', 'Timeline'), '`p-timeline`', '`nz-timeline`'],
+  [p('scroll-area', 'Scroll Area'), '`p-scrollpanel`', '—'],
+  [p('sidebar', 'Sidebar'), '`p-panelmenu`', '`nz-sider` with `nz-menu`'],
 ];
 
 /** API: lo mismo dicho en cada librería, en inglés. */
 const API: readonly (readonly string[])[] = [
   ['Open and close', '`[(visible)]`', '`[(nzVisible)]`', '`[(open)]`'],
-  ['Button text', '`label="Guardar"`', 'the content', 'the content'],
+  ['Button text', '`label="Save"`', 'the content', 'the content'],
   [
     'Icon',
     '`icon="pi pi-check"`',

@@ -64,6 +64,17 @@ const COMPONENTS: readonly (readonly string[])[] = [
   [p('badge', 'Badge'), '`p-badge`, `p-tag`', '`nz-badge`, `nz-tag`'],
   [p('card', 'Card'), '`p-card`', '`nz-card`'],
   [p('separator', 'Separator'), '`p-divider`', '`nz-divider`'],
+  [p('button-group', 'Button Group'), '`p-buttongroup`', '`nz-button-group`'],
+  [p('input-group', 'Input Group'), '`p-inputgroup`', '`nz-input-group`'],
+  [p('radio-group', 'Radio Group'), '`p-radiobutton`', '`nz-radio-group`'],
+  [p('time-picker', 'Time Picker'), '`p-datepicker [timeOnly]`', '`nz-time-picker`'],
+  [p('calendar', 'Calendar'), '`p-datepicker [inline]`', '`nz-calendar`'],
+  [p('rating', 'Rating'), '`p-rating`', '`nz-rate`'],
+  [p('image-preview', 'Image Preview'), '`p-image [preview]`, `p-galleria`', '`[nz-image]`'],
+  [p('empty', 'Empty'), '—', '`nz-empty`'],
+  [p('timeline', 'Timeline'), '`p-timeline`', '`nz-timeline`'],
+  [p('scroll-area', 'Scroll Area'), '`p-scrollpanel`', '—'],
+  [p('sidebar', 'Sidebar'), '`p-panelmenu`', '`nz-sider` con `nz-menu`'],
 ];
 
 /** API: lo mismo dicho en cada librería. */
@@ -139,14 +150,26 @@ const FORM = `<!-- PrimeNG -->
 const SERVICES = `// PrimeNG: this.confirmationService.confirm({ message, accept: () => this.delete() });
 // NG-ZORRO: this.modal.confirm({ nzTitle, nzOnOk: () => this.delete() });
 // Mimi: una promesa con la respuesta
-private readonly confirm = injectMimiConfirm();
-private readonly toast = injectMimiToast();
+import { Component } from '@angular/core';
+import { injectMimiConfirm } from '@/components/ui/confirm';
+import { injectMimiToast } from '@/components/ui/toast';
 
-async remove() {
-  if (await this.confirm({ title: '¿Borrar el proyecto?', tone: 'danger' })) {
-    this.delete();
-    this.toast.success('Proyecto borrado');
+@Component({
+  selector: 'app-remove-project',
+  template: \`<button (click)="remove()">Borrar</button>\`,
+})
+export class RemoveProjectComponent {
+  private readonly confirm = injectMimiConfirm();
+  private readonly toast = injectMimiToast();
+
+  async remove() {
+    if (await this.confirm({ title: '¿Borrar el proyecto?', tone: 'danger' })) {
+      this.delete();
+      this.toast.success('Proyecto borrado');
+    }
   }
+
+  private delete() {}
 }`;
 
 /** Migrar desde PrimeNG / NG-ZORRO (5.5): equivalencias de componentes y de API, con ejemplos. */

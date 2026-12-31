@@ -28,6 +28,7 @@ ng g mimi button input card
 ```
 
 ```ts
+import { Component } from '@angular/core';
 import { MimiButton } from '@/components/ui/button';
 
 @Component({
@@ -81,6 +82,7 @@ ng g mimi button input card
 ```
 
 ```ts
+import { Component } from '@angular/core';
 import { MimiButton } from '@/components/ui/button';
 
 @Component({

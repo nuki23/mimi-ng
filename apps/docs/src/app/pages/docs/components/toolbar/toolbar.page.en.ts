@@ -27,7 +27,7 @@ export const TOOLBAR_PAGE_EN: Translation<typeof TOOLBAR_PAGE> = {
       {
         title: 'Sizes',
         sentence:
-          '`sm`, `md` and `lg` change the button (32, 40 and 48 px) and the icon (16, 18 and 20 px).',
+          '`sm`, `md` and `lg` change the button (24, 34 and 40 px) and the icon (16, 18 and 20 px).',
       },
     ],
     variants: [

@@ -1,9 +1,12 @@
 import type { GuidePage } from '../../../guide-page/guide-page.types';
 
 const LUCIDE = `// npm i @lucide/angular
+import { Component } from '@angular/core';
 import { LucideMail, LucideSettings } from '@lucide/angular';
+import { MimiButton } from '@/components/ui/button';
 
 @Component({
+  selector: 'app-mail',
   imports: [MimiButton, LucideMail, LucideSettings],
   template: \`
     <button mimiBtn>
@@ -15,7 +18,8 @@ import { LucideMail, LucideSettings } from '@lucide/angular';
       <svg lucideSettings aria-hidden="true"></svg>
     </button>
   \`,
-})`;
+})
+export class MailComponent {}`;
 
 const SIZE = `<!-- Button dimensiona el svg que pongas: 16 px -->
 <button mimiBtn><svg lucidePlus aria-hidden="true"></svg> Nuevo</button>

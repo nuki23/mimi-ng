@@ -81,7 +81,7 @@ export const TREE_PAGE: DocPage = {
       {
         id: 'sizes',
         title: 'Tamaños',
-        sentence: '`sm`, `md` y `lg` cambian el alto de cada fila (28, 32 y 36 px) y su texto.',
+        sentence: '`sm`, `md` y `lg` cambian el alto de cada fila (34, 40 y 46 px) y su texto.',
         component: TreeSizesExample,
         source: sizesSource as string,
       },

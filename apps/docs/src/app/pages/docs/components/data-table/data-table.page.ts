@@ -217,7 +217,7 @@ export const DATA_TABLE_PAGE: DocPage = {
         type: "'stack' | 'scroll'",
         default: "'stack' (o el de provideMimiTable)",
         description:
-          'Debajo de 640 px: cada fila como tarjeta, o scroll lateral con la primera columna fija.',
+          "Debajo de 640 px: tarjetas, o deslizar. Para todas, `provideMimiTable({ dataTable: 'scroll' })`, de `@/components/ui/table/table-config`.",
       },
       {
         name: 'loading',

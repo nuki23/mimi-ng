@@ -16,7 +16,7 @@ export const LOGIN_02_BLOCK_EN: Translation<typeof LOGIN_02_BLOCK> = {
   ],
   keywords: ['sign in', 'login', 'two columns', 'image', 'testimonial', 'brand'],
   usage: {
-    note: 'It is your page: paste the line into your routes and give your image with `imageSrc`. Without an image you see a neutral gradient. The testimonial is written in the template: change it there. The Block ships no image files (the CLI only copies text).',
+    note: 'It is your page: paste the line into your routes and give your image with `imageSrc`. If you already have `login-01` in `pages/login`, give this one another name: `ng g mimi login-02 --name sign-in`. Without an image you see a neutral gradient. The testimonial is written in the template: change it there. The Block ships no image files (the CLI only copies text).',
   },
   accessibility: [
     'The image is decorative (`alt=""`) unless you set `imageAlt`.',

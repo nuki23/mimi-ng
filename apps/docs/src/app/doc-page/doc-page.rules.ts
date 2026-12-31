@@ -52,6 +52,7 @@ export const INTERNAL_NAMES = [
 /** Páginas cuya tabla de component-tokens.ts tiene otro nombre (la comparten o es más corto). */
 const TOKENS_ALIASES: Record<string, string> = {
   'sortable-list': 'sortable',
+  calendar: 'date',
   'date-picker': 'date',
   'date-range': 'date',
   'dropdown-menu': 'menu',
@@ -186,6 +187,10 @@ export function validateDocPage(page: DocPage): string[] {
     if (words > L.description)
       err(`API «${row.name}»: la descripción tiene ${words} palabras (${L.description})`);
   }
+
+  // Textos: el archivo de textos, no el índice, que mete el componente en el JS inicial (F 7.3).
+  for (const { path } of page.texts ?? [])
+    if (!path.includes('/')) err(`«texts»: «${path}» es el índice; pon su archivo de textos`);
 
   // Variables CSS: obligatorias si el componente tiene tabla.
   const key = tokensKey(page.install);

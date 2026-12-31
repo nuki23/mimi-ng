@@ -65,7 +65,7 @@ export const DATE_PICKER_PAGE: DocPage = {
         "`toMimiDate(new Date())` da el día local: `'2026-09-30'`.",
         "`toMimiDate(instant, 'America/Lima')` da el día en otra zona horaria.",
         "`fromMimiDate('2026-09-30')` da un `Date` a medianoche local.",
-        'Las tres funciones se importan de `@/components/ui/calendar`.',
+        'Las dos funciones se importan de `@/components/ui/calendar`.',
       ],
     },
   },

@@ -79,7 +79,7 @@ export const CUSTOMIZATION_EN: Translation<typeof CUSTOMIZATION_ES> = {
       title: 'Sizes',
       blocks: [
         {
-          text: 'A single scale, `sm | md | lg`, for every component. `size` on one, or `mimiSize` on a container for all the ones inside. Each component’s measurements are in [Sizes](/docs/sizes).',
+          text: 'A single scale, `sm | md | lg`, for every component. `size` on one, or `mimiSize` on a container for all the ones inside. `mimiSize` is a directive: import `MimiSizeScope` from `@/components/ui/utils/size`; without it there is no error, and nothing happens. Each component’s measurements are in [Sizes](/docs/sizes).',
         },
       ],
     },
@@ -88,6 +88,10 @@ export const CUSTOMIZATION_EN: Translation<typeof CUSTOMIZATION_ES> = {
       blocks: [
         {
           text: 'Every component accepts `class` and merges it with its own: if both touch the same thing (the radius, the padding), yours wins. The state is in `data-*` attributes (`data-state`, `data-size`, `data-disabled`), useful with Tailwind variants.',
+        },
+        {},
+        {
+          text: 'In Combobox, Tabs and the date, time and color pickers, `class` reaches a piece inside (the field, the button, the row of tabs), not the whole element. To place them (`flex-1`, `w-full`, `col-span-2`) or hide them (`hidden`), wrap them in a `<div>` with those classes.',
         },
       ],
     },

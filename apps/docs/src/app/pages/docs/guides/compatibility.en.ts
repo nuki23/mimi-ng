@@ -37,8 +37,8 @@ export const COMPATIBILITY_EN: Translation<typeof COMPATIBILITY_ES> = {
               ],
               [
                 'Package manager',
-                'npm or pnpm',
-                'Both are tested with the package of each version. Yarn and Bun: untested.',
+                'npm, pnpm or Yarn (classic)',
+                'All three are tested in a new project (CI). Bun is detected too, but there are no tests with it.',
               ],
             ],
           },
@@ -50,7 +50,7 @@ export const COMPATIBILITY_EN: Translation<typeof COMPATIBILITY_ES> = {
       blocks: [
         {
           items: [
-            'Each Mimi version is tested with the current major version of Angular: today, 22.',
+            'Each Mimi version is tested with the current major version of Angular: today, 22, from 22.3. Once a week, the components are also tested with its latest minor.',
             'When the next Angular major comes out, a minor Mimi version adopts it (for example, from 1.2 to 1.3), with all its tests passing on it. Until then, it may work, but it is not checked.',
             'Earlier majors are not tested. Since the components are yours, you can adapt them, but `ng add` requires 22.3.',
           ],
@@ -77,12 +77,12 @@ export const COMPATIBILITY_EN: Translation<typeof COMPATIBILITY_ES> = {
               ['Safari (WebKit)', 'Desktop, 1280 px', 'On every change (CI)'],
               ['Chrome on Android', 'Emulated (Pixel 7, 360 px, touch)', 'On every change (CI)'],
               ['Safari on iPhone', 'Emulated (iPhone 13, 360 px, touch)', 'On every change (CI)'],
-              ['Real phones', '—', 'Not checked yet (before 0.9.9)'],
+              ['Real phones', '—', 'Not checked yet'],
             ],
           },
         },
         {
-          text: 'Tailwind CSS 4 sets the minimum: Safari 16.4, Chrome 111 and Firefox 128, or later. The theme colors use `oklch()` and `color-mix()`, which earlier browsers do not understand.',
+          text: 'The minimum is the stricter of Angular 22 and Tailwind CSS 4: Chrome and Edge 119, Safari 17 and Firefox 128, or later. The theme colors use `oklch()` and `color-mix()`, which earlier browsers do not understand.',
         },
       ],
     },
@@ -97,9 +97,9 @@ export const COMPATIBILITY_EN: Translation<typeof COMPATIBILITY_ES> = {
             label: 'Screen readers',
             columns: ['Screen reader', 'With', 'Status'],
             rows: [
-              ['NVDA', 'Firefox and Chrome on Windows', 'Planned before 0.9.9'],
-              ['VoiceOver', 'Safari on macOS and iOS', 'Planned before 0.9.9'],
-              ['TalkBack', 'Chrome on Android', 'Planned before 0.9.9'],
+              ['NVDA', 'Firefox and Chrome on Windows', 'Pending'],
+              ['VoiceOver', 'Safari on macOS and iOS', 'Pending'],
+              ['TalkBack', 'Chrome on Android', 'Pending'],
               ['JAWS and Narrator', '—', 'No plans for now'],
             ],
           },

@@ -23,6 +23,7 @@ export const FORMS_EN: Translation<typeof FORMS_ES> = {
       blocks: [
         {
           items: [
+            'If the import of a Mimi control is missing, the build does not warn you: the error appears when the page opens, NG01203 (“No value accessor”) with `formControlName` and `[(ngModel)]`, or NG01914 with `[formField]`. Add the control to `imports`; do not write a `ControlValueAccessor`.',
             'With `[formField]`, disabled and read-only go in the schema: `disabled(p.field)` and `readonly(p.field)`. Angular does not allow `[disabled]` or `[readonly]` in the template next to `[formField]`.',
             'In Signal Forms, `required()` accepts an empty list. To ask for at least one item (multiple Combobox, Tags Input, Tree with checkboxes), use `minLength(p.field, 1)`. In Reactive Forms, `Validators.required` does reject it.',
             'A range [Slider](/docs/components/slider) with `[formField]` takes its limits from `[bounds]="[18, 99]"`: the schema’s `min()` and `max()` are for a single number.',

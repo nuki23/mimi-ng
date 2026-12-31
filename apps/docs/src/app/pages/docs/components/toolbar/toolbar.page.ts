@@ -48,9 +48,11 @@ export const TOOLBAR_PAGE: DocPage = {
   install: 'toolbar',
   usage: {
     code: [
+      "import { LucideBold, LucideTextAlignStart } from '@lucide/angular';",
       "import { MimiToolbarImports } from '@/components/ui/toolbar';",
       '',
       '@Component({',
+      "  selector: 'app-editor',",
       '  imports: [MimiToolbarImports, LucideBold, LucideTextAlignStart],',
       '  template: `',
       '    <mimi-toolbar aria-label="Formato" [(value)]="align" [(pressed)]="styles">',
@@ -77,7 +79,7 @@ export const TOOLBAR_PAGE: DocPage = {
         id: 'sizes',
         title: 'Tamaños',
         sentence:
-          '`sm`, `md` y `lg` cambian el botón (32, 40 y 48 px) y el ícono (16, 18 y 20 px).',
+          '`sm`, `md` y `lg` cambian el botón (24, 34 y 40 px) y el ícono (16, 18 y 20 px).',
         component: ToolbarSizesExample,
         source: sizesSource as string,
       },

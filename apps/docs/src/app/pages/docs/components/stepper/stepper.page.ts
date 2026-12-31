@@ -46,6 +46,7 @@ export const STEPPER_PAGE: DocPage = {
   install: 'stepper',
   usage: {
     code: [
+      "import { MimiButton } from '@/components/ui/button';",
       "import { MimiStepperImports } from '@/components/ui/stepper';",
       '',
       '@Component({',
@@ -59,6 +60,10 @@ export const STEPPER_PAGE: DocPage = {
       '    <button mimiBtn [mimiStepperNext]="pasos">Siguiente</button>',
       '  `,',
       '})',
+      'export class AltaComponent {',
+      '  paso = signal(0);',
+      "  datos = new FormControl('', Validators.required);",
+      '}',
     ].join('\n'),
     note: '`value` es el índice del paso, desde 0. Con `linear`, no se avanza desde un paso con su `form` inválido.',
   },

@@ -28,6 +28,8 @@ export interface FormsSpec {
   extra?: string;
   /** Mensaje de «obligatorio» de Signal Forms. */
   message: string;
+  /** Mínimo y máximo: en el esquema con Signal Forms, y en el control con los otros dos. */
+  limits?: readonly [number, number];
 }
 
 /** Los tres formularios, en el orden de las pestañas. */
@@ -49,7 +51,9 @@ const indent = (text: string, spaces: number): string =>
 
 /** El fragmento de una pestaña. */
 export function formsSnippet(spec: FormsSpec, kind: FormsKind): string {
-  const control = spec.markup.replace('{{attrs}}', attrsFor(kind, spec.field));
+  const [min, max] = spec.limits ?? [];
+  const inControl = spec.limits && kind !== 'signal' ? ` [min]="${min}" [max]="${max}"` : '';
+  const control = spec.markup.replace('{{attrs}}', attrsFor(kind, spec.field) + inControl);
   // El control puede ocupar varias líneas (Select y Combobox con sus <mimi-option>).
   const field = `<mimi-form-field label="${spec.label}">\n${indent(control, 2)}\n</mimi-form-field>`;
   const more = spec.more ?? [];
@@ -65,7 +69,7 @@ export function formsSnippet(spec: FormsSpec, kind: FormsKind): string {
   if (kind === 'signal') {
     return [
       "import { Component, signal } from '@angular/core';",
-      "import { FormField, form, required } from '@angular/forms/signals';",
+      `import { FormField, form, ${spec.limits ? 'max, min, ' : ''}required } from '@angular/forms/signals';`,
       lib,
       '',
       '@Component({',
@@ -78,6 +82,9 @@ export function formsSnippet(spec: FormsSpec, kind: FormsKind): string {
       `  protected readonly model = signal<{ ${spec.field}: ${spec.type} }>({ ${spec.field}: ${spec.init} });`,
       '  protected readonly f = form(this.model, (path) => {',
       `    required(path.${spec.field}, { message: '${spec.message}' });`,
+      ...(spec.limits
+        ? [`    min(path.${spec.field}, ${min});`, `    max(path.${spec.field}, ${max});`]
+        : []),
       '  });' + extra,
       '}',
     ].join('\n');
@@ -187,7 +194,8 @@ export const FORMS_SPECS: Record<string, FormsSpec> = {
     type: 'number | null',
     imports: ['MimiNumberInput'],
     path: 'number-input',
-    // Sin [min]/[max]: con Signal Forms van en el esquema (min(), max()), no en el control.
+    // Con Signal Forms van en el esquema (min(), max()): en el control, Angular da NG8022.
+    limits: [1, 50],
     markup: '<mimi-number-input {{attrs}} />',
     message: 'Indica cuántos asientos.',
   },

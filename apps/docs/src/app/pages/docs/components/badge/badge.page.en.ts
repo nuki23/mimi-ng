@@ -26,7 +26,7 @@ export const BADGE_PAGE_EN: Translation<typeof BADGE_PAGE> = {
       {
         title: 'Sizes',
         sentence:
-          '`sm`, `md` and `lg` change the height (18, 22 and 26 px) and padding; the text stays the same.',
+          '`sm`, `md` and `lg` change the height (18, 22 and 26 px) and padding; in `sm`, the text too (11 px).',
       },
     ],
     variants: [

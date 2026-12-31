@@ -1,5 +1,5 @@
 import type { BlockPage } from './block-page.types';
-import { pageFiles, pageInfo } from './page-code';
+import { pageFiles, pageUsage } from './page-code';
 // Los archivos reales del Block, como texto (spec 10: TypeScript no tipa los import attributes).
 // @ts-expect-error
 import tsSource from '@/blocks/kanban-01/kanban-01' with { loader: 'text' };
@@ -24,13 +24,11 @@ export const KANBAN_01_BLOCK: BlockPage = {
   keywords: ['tablero', 'kanban', 'tareas', 'columnas', 'arrastrar tarjetas', 'embudo'],
   usage: {
     note: 'Es tu página: pega la línea en tus rutas y dale tu tablero con `[(columns)]` (sin él, el del ejemplo). El Block no guarda nada: al mover una tarjeta cambia `columns` y `(moved)` te dice qué se movió y adónde, para tu servidor. Una columna con `limit` no acepta más tarjetas. En móvil, las columnas se desplazan en horizontal.',
-    code: [
-      '// app.routes.ts (la línea que te da ng g mimi)',
-      pageInfo('kanban-01').routeLine,
-      '',
-      '// O dentro de otra página tuya, con tus datos:',
-      '<app-kanban-page [(columns)]="board" (moved)="save($event)" (addCard)="create($event)" />',
-    ].join('\n'),
+    code: pageUsage('kanban-01', 'Board', [
+      '[(columns)]="board.columns"',
+      '(moved)="board.save($event)"',
+      '(addCard)="board.create($event)"',
+    ]),
   },
   accessibility: [
     'Un solo `h1`; cada columna, un `h2`, y su lista se nombra con el título y el número de tarjetas.',

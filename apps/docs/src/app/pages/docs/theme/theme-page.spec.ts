@@ -39,7 +39,12 @@ describe('ThemePage', () => {
       const fixture = TestBed.createComponent(ThemePage);
       await fixture.whenStable();
       const el = fixture.nativeElement as HTMLElement;
-      expect([...el.querySelectorAll('h2[id]')].map((h) => h.id)).toEqual(['themes', 'create']);
+      expect([...el.querySelectorAll('h2[id]')].map((h) => h.id)).toEqual([
+        'themes',
+        'create',
+        // Cambiar de tema en vivo, con `applyMimiTheme()` (0.13.0, F 7.11).
+        'live-change',
+      ]);
       const link = el.querySelector<HTMLAnchorElement>('app-theme-create a')!;
       expect(link.textContent!.trim()).toBe(name);
       expect(link.getAttribute('href')).toBe('/docs/theme/editor');

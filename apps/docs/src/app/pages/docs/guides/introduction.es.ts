@@ -111,6 +111,16 @@ export const INTRODUCTION_ES: GuidePage = {
               path: '/docs/icons',
             },
             {
+              title: 'Pruebas',
+              text: 'Cómo probar una pantalla con Select, Confirm y Dialog.',
+              path: '/docs/testing',
+            },
+            {
+              title: 'Actualizar',
+              text: 'Poner al día lo que ya copiaste, sin perder tus cambios.',
+              path: '/docs/updating',
+            },
+            {
               title: 'Accesibilidad',
               text: 'Qué cumple Mimi, cómo se comprueba y sus límites.',
               path: '/docs/accessibility',

@@ -31,6 +31,8 @@ export const NAV_TITLES_EN: Readonly<Record<string, string>> = {
   Tamaños: 'Sizes',
   Estados: 'States',
   Iconos: 'Icons',
+  Actualizar: 'Updating',
+  Pruebas: 'Testing',
   Accesibilidad: 'Accessibility',
   Compatibilidad: 'Compatibility',
   'Migrar desde PrimeNG / NG-ZORRO': 'Migrate from PrimeNG / NG-ZORRO',

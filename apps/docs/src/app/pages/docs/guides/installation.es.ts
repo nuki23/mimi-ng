@@ -31,7 +31,7 @@ export const INSTALLATION_ES: GuidePage = {
         },
         {
           kind: 'text',
-          text: 'Si tu proyecto ya existe y todavía no usa Tailwind, sigue la [guía de Tailwind CSS para Angular](https://tailwindcss.com/docs/installation/framework-guides/angular). Mimi lo verifica antes de empezar: si falta algo, se detiene con un mensaje que explica qué hacer y no modifica nada.',
+          text: 'Si tu proyecto ya existe y todavía no usa Tailwind, sigue la [guía de Tailwind CSS para Angular](https://tailwindcss.com/docs/installation/framework-guides/angular). Mimi lo verifica antes de empezar: si falta algo, se detiene con un mensaje que explica qué hacer. No cambia tus archivos; solo queda la CLI en tus `devDependencies`, porque Angular la instala antes de ejecutarla.',
         },
       ],
     },
@@ -94,7 +94,7 @@ export const INSTALLATION_ES: GuidePage = {
               ['`--project`', 'Elige la aplicación si el workspace tiene varias.'],
               [
                 '`--overwrite`',
-                'Reemplaza los archivos de Mimi que modificaste (pierdes tus cambios).',
+                'Reemplaza los archivos de Mimi que modificaste. Tu versión queda en `.mimi/base/`, para comparar.',
               ],
             ],
           },
@@ -145,6 +145,7 @@ export const INSTALLATION_ES: GuidePage = {
           lang: 'angular-ts',
           label: 'Usar Button',
           code: [
+            "import { Component } from '@angular/core';",
             "import { MimiButton } from '@/components/ui/button';",
             '',
             '@Component({',
@@ -167,7 +168,7 @@ export const INSTALLATION_ES: GuidePage = {
           blocks: [
             {
               kind: 'text',
-              text: 'Los componentes que modificaste nunca se sobrescriben: al volver a ejecutar `ng g mimi`, se omiten con un aviso. Con `--overwrite` se reemplazan por la versión de Mimi, y pierdes tus cambios.',
+              text: 'Los componentes que modificaste nunca se sobrescriben sin que lo pidas: al volver a ejecutar `ng g mimi`, se omiten con un aviso. Con `--overwrite` se reemplazan por la versión de Mimi, y tu copia queda en `.mimi/base/<archivo>.modificado`. Cómo pasar a una versión nueva, paso a paso, en [Actualizar](/docs/updating).',
             },
             {
               kind: 'code',
@@ -177,7 +178,7 @@ export const INSTALLATION_ES: GuidePage = {
             },
             {
               kind: 'text',
-              text: 'Los que no tocaste se actualizan solos cuando ejecutas `ng g mimi` con una versión nueva de la CLI, y te dice cuáles («button actualizado de 0.9.9 a 0.10.0»). Si tu Prettier les dio otro formato, no cuentan como modificados.',
+              text: 'Los que no tocaste se actualizan con `ng g mimi --all` y una versión nueva de la CLI, y te dice cuáles («button actualizado de 0.12.0 a 0.13.0»). Si solo cambió su formato (tu Prettier) o sus finales de línea, no cuentan como modificados.',
             },
             {
               kind: 'text',
@@ -185,11 +186,11 @@ export const INSTALLATION_ES: GuidePage = {
             },
             {
               kind: 'text',
-              text: 'Todo o nada: si modificaste un archivo de un componente de una versión anterior, no se actualiza ninguno de sus archivos (así no se mezclan versiones), ni los componentes que lo necesitan (Confirm usa Button). El aviso dice cuál no se actualizó y por qué. Para actualizarlo, guarda tus cambios (por ejemplo, en git), usa `--overwrite` y vuelve a aplicarlos, o combínalos a mano con la copia original de `.mimi/base/`. Con `--overwrite`, tu versión queda junto a la original, en `.mimi/base/<archivo>.modificado`.',
+              text: 'Todo o nada: si modificaste un archivo de un componente de una versión anterior, no se actualiza ninguno de sus archivos (así no se mezclan versiones), ni los componentes que lo necesitan (Confirm usa Button). El aviso dice cuál no se actualizó y por qué. Para actualizarlo, usa `--overwrite` y vuelve a aplicar tus cambios, o adáptalo a mano comparando con la copia original de `.mimi/base/`, y dilo con `--adapted`.',
             },
             {
               kind: 'text',
-              text: 'Sin piezas que no encajan: si lo que modificaste se quedaría en su versión mientras algo que usa se actualiza (tu Button de antes con el tema nuevo, o tu Data Table con la tabla nueva), la CLI no cambia nada y te muestra el plan con tres salidas: `--overwrite` en lo que modificaste, adaptarlo a mano y repetir, o `--partial` para aplicar lo posible (puede no compilar hasta que lo adaptes). Un Block que modificaste no lo detiene: es tu pantalla.',
+              text: 'Sin piezas que no encajan: si lo que modificaste se quedaría en su versión mientras algo que usa se actualiza (tu Button de antes con el tema nuevo, o tu Data Table con la tabla nueva), la CLI no cambia nada y te muestra el plan con tres salidas: `--overwrite` en lo que modificaste, adaptarlo a mano y decirlo con `--adapted`, o `--partial` para aplicar lo posible (puede no compilar hasta que lo adaptes). Un Block que modificaste no lo detiene: es tu pantalla.',
             },
             { kind: 'text', text: 'Para ver el plan sin cambiar nada, `--dry-run`:' },
             {
@@ -223,7 +224,6 @@ export const INSTALLATION_ES: GuidePage = {
                 '  "aliases": {',
                 '    "components": "src/app/components/ui",',
                 '    "utils": "src/app/components/ui/utils",',
-                '    "theme": "src/app/mimi.preset.ts",',
                 '    "blocks": "src/app/blocks",',
                 '    "pages": "src/app/pages"',
                 '  },',

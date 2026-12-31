@@ -110,7 +110,7 @@ export const NUMBER_INPUT_PAGE: DocPage = {
         type: 'number',
         default: '—',
         description:
-          'Límites (también desde el formulario). Un valor fuera de rango se ve tal cual y se acota al editarlo.',
+          'Límites: acotan el valor al editarlo. Con `[formField]` van en el esquema (`min()`, `max()`); aquí, Angular da NG8022.',
       },
       {
         name: 'step',

@@ -10,7 +10,7 @@ import {
   routeLine,
   routesFile,
 } from '../../../../../../../packages/cli/src/utils/pages';
-import type { BlockFile } from './block-page.types';
+import type { BlockFile, BlockPage } from './block-page.types';
 
 /** Nombres de la página que genera un Block (`login-01` → `login`, `LoginPage`…). */
 export function pageInfo(item: string) {
@@ -24,6 +24,37 @@ export function pageInfo(item: string) {
     selector: pageSelector('app', name),
     routeLine: routeLine(target, `./pages/${name}/${name}.routes`),
   };
+}
+
+/** La línea para `app.routes.ts` de un Block que es una página; una sección no la tiene. */
+export function blockRouteLine(block: Pick<BlockPage, 'name' | 'kind'>): string | undefined {
+  return block.kind === 'page' ? pageInfo(block.name).routeLine : undefined;
+}
+
+/**
+ * El código de «Uso» de una página: un componente tuyo que la muestra con los datos de un servicio
+ * tuyo (`service`, por ejemplo `Auth`, en `./auth`). La línea de las rutas va en «Instalación».
+ */
+export function pageUsage(item: string, service: string, bindings: readonly string[]): string {
+  const { name, className, selector } = pageInfo(item);
+  const field = service.toLowerCase();
+  return [
+    `import { ${className} } from './pages/${name}/${name}';`,
+    `import { ${service} } from './${field}';`,
+    '',
+    '@Component({',
+    `  selector: 'app-my-${name}',`,
+    `  imports: [${className}],`,
+    '  template: `',
+    `    <${selector}`,
+    ...bindings.map((binding) => `      ${binding}`),
+    '    />',
+    '  `,',
+    '})',
+    `export class My${className} {`,
+    `  protected readonly ${field} = inject(${service});`,
+    '}',
+  ].join('\n');
 }
 
 /** Los archivos de la página como los escribe `ng g mimi <item>` (sin `--name`). */

@@ -65,6 +65,7 @@ export const FORMS_ES: GuidePage = {
         {
           kind: 'list',
           items: [
+            'Si falta el import de un control de Mimi, la compilación no avisa: el error sale al abrir la página, NG01203 («No value accessor») con `formControlName` y `[(ngModel)]`, o NG01914 con `[formField]`. Agrega el control a `imports`; no escribas un `ControlValueAccessor`.',
             'Con `[formField]`, deshabilitar y solo lectura van en el esquema: `disabled(p.campo)` y `readonly(p.campo)`. Angular no deja escribir `[disabled]` ni `[readonly]` en la plantilla junto a `[formField]`.',
             'En Signal Forms, `required()` acepta una lista vacía. Para pedir al menos un elemento (Combobox múltiple, Tags Input, Tree con casillas), usa `minLength(p.campo, 1)`. En Reactive Forms, `Validators.required` sí la rechaza.',
             'Un [Slider](/docs/components/slider) de rango con `[formField]` toma sus límites de `[bounds]="[18, 99]"`: `min()` y `max()` del esquema son para un solo número.',

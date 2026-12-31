@@ -25,7 +25,7 @@
       <h2 id="installation" [class]="h2">{{ text.sections.installation }}</h2>
       <app-install-command [name]="p.install" />
       <app-install-extras [name]="p.install" />
-      <app-code-block [code]="p.usage.code" lang="angular-ts" [label]="text.usageCode" />
+      <app-code-block [code]="usageCode()" lang="angular-ts" [label]="text.usageCode" />
       @if (p.usage.note) {
         <p data-slot="usage-note" class="text-[0.875rem] text-pretty">
           <app-doc-text [text]="p.usage.note" />

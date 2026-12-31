@@ -37,7 +37,9 @@ const WIDTHS = `/* styles.css: bordes, foco y campos de toda la app */
 }`;
 
 const DARK = `// El modo oscuro es la clase dark en <html> (o en el contenedor que quieras).
-document.documentElement.classList.toggle('dark', isDark);`;
+export function setDark(isDark: boolean) {
+  document.documentElement.classList.toggle('dark', isDark);
+}`;
 
 const SIZES = `<button mimiBtn size="sm">Pequeño</button>
 
@@ -155,7 +157,7 @@ export const CUSTOMIZATION_ES: GuidePage = {
       blocks: [
         {
           kind: 'text',
-          text: 'Una sola escala, `sm | md | lg`, para todos los componentes. `size` en uno, o `mimiSize` en un contenedor para todos los de dentro. Las medidas de cada componente están en [Tamaños](/docs/sizes).',
+          text: 'Una sola escala, `sm | md | lg`, para todos los componentes. `size` en uno, o `mimiSize` en un contenedor para todos los de dentro. `mimiSize` es una directiva: importa `MimiSizeScope` de `@/components/ui/utils/size`; sin ella no hay ningún error, y no pasa nada. Las medidas de cada componente están en [Tamaños](/docs/sizes).',
         },
         { kind: 'code', code: SIZES, lang: 'angular-html' },
       ],
@@ -169,6 +171,10 @@ export const CUSTOMIZATION_ES: GuidePage = {
           text: 'Todos los componentes aceptan `class` y la mezclan con la suya: si las dos tocan lo mismo (el radio, el relleno), gana la tuya. El estado está en atributos `data-*` (`data-state`, `data-size`, `data-disabled`), útiles con las variantes de Tailwind.',
         },
         { kind: 'code', code: CLASS, lang: 'angular-html' },
+        {
+          kind: 'text',
+          text: 'En Combobox, Tabs y los selectores de fecha, hora y color, `class` llega a una pieza de dentro (el campo, el botón, la fila de pestañas), no al elemento entero. Para colocarlos (`flex-1`, `w-full`, `col-span-2`) u ocultarlos (`hidden`), envuélvelos en un `<div>` con esas clases.',
+        },
         { kind: 'code', code: STATE, lang: 'css' },
       ],
     },

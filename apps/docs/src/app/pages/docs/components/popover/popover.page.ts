@@ -49,6 +49,7 @@ export const POPOVER_PAGE: DocPage = {
   install: 'popover',
   usage: {
     code: [
+      "import { MimiButton } from '@/components/ui/button';",
       "import { MimiPopoverImports } from '@/components/ui/popover';",
       '',
       '@Component({',
@@ -146,6 +147,12 @@ export const POPOVER_PAGE: DocPage = {
         default: "'auto'",
         description:
           'Cómo se abre. `auto` es popover también en el teléfono; `sheet` pide la hoja.',
+      },
+      {
+        name: 'mobilePresentation',
+        type: "'popover' | 'sheet' | 'fullscreen'",
+        default: "'popover'",
+        description: 'Lo que usa `auto` en el teléfono; en pantalla ancha sigue siendo popover.',
       },
       {
         name: 'sheetTitle',

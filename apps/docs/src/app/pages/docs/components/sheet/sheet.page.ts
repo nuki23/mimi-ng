@@ -41,6 +41,7 @@ export const SHEET_PAGE: DocPage = {
   install: 'sheet',
   usage: {
     code: [
+      "import { MimiButton } from '@/components/ui/button';",
       "import { MimiSheetImports } from '@/components/ui/sheet';",
       '',
       '@Component({',

@@ -18,7 +18,7 @@ export const INSTALLATION_EN: Translation<typeof INSTALLATION_ES> = {
         { text: 'Angular 22.3 or later and Tailwind CSS 4. For a new project:' },
         { label: 'Create a project' },
         {
-          text: 'If your project already exists and does not use Tailwind yet, follow the [Tailwind CSS guide for Angular](https://tailwindcss.com/docs/installation/framework-guides/angular). Mimi checks it before starting: if something is missing, it stops with a message that explains what to do and changes nothing.',
+          text: 'If your project already exists and does not use Tailwind yet, follow the [Tailwind CSS guide for Angular](https://tailwindcss.com/docs/installation/framework-guides/angular). Mimi checks it before starting: if something is missing, it stops with a message that explains what to do. It does not change your files; only the CLI stays in your `devDependencies`, because Angular installs it before running it.',
         },
       ],
     },
@@ -71,7 +71,10 @@ export const INSTALLATION_EN: Translation<typeof INSTALLATION_ES> = {
                 'Installs `@lucide/angular` for your icons. If the terminal is interactive, it asks; if not, it does not install it.',
               ],
               ['`--project`', 'Picks the application if the workspace has several.'],
-              ['`--overwrite`', 'Replaces the Mimi files you modified (you lose your changes).'],
+              [
+                '`--overwrite`',
+                'Replaces the Mimi files you modified. Your version stays in `.mimi/base/`, to compare.',
+              ],
             ],
           },
         },
@@ -109,20 +112,20 @@ export const INSTALLATION_EN: Translation<typeof INSTALLATION_ES> = {
           summary: 'If you modified a component',
           blocks: [
             {
-              text: 'Components you modified are never overwritten: when you run `ng g mimi` again, they are skipped with a warning. With `--overwrite` they are replaced by the Mimi version, and you lose your changes.',
+              text: 'Components you modified are never overwritten unless you ask: when you run `ng g mimi` again, they are skipped with a warning. With `--overwrite` they are replaced by the Mimi version, and your copy stays in `.mimi/base/<file>.modificado`. How to move to a new version, step by step, is in [Updating](/docs/updating).',
             },
             { label: 'Replace a modified component' },
             {
-              text: 'The ones you did not touch are updated automatically when you run `ng g mimi` with a new version of the CLI, and it tells you which ones (for example, button from 0.9.9 to 0.10.0). If your Prettier reformatted them, they do not count as modified.',
+              text: 'The ones you did not touch are updated with `ng g mimi --all` and a new version of the CLI, and it tells you which ones (for example, button from 0.12.0 to 0.13.0). If only their format (your Prettier) or their line endings changed, they do not count as modified.',
             },
             {
               text: 'The theme is updated too (`components/ui/theme/` and the utilities that `ng add` copied), if you did not modify it: new components use new tokens. If you modified it, it is left alone: if it did not change in the new version, the update goes on and says so; if it did, the warning tells you what to do.',
             },
             {
-              text: 'All or nothing: if you modified a file of a component from an earlier version, none of its files is updated (so versions do not mix), nor the components that need it (Confirm uses Button). The warning says which one was not updated and why. To update it, save your changes (for example, in git), use `--overwrite` and apply them again, or merge them by hand with the original copy in `.mimi/base/`. With `--overwrite`, your version stays next to the original, in `.mimi/base/<file>.modificado`.',
+              text: 'All or nothing: if you modified a file of a component from an earlier version, none of its files is updated (so versions do not mix), nor the components that need it (Confirm uses Button). The warning says which one was not updated and why. To update it, use `--overwrite` and apply your changes again, or adapt it by hand comparing with the original copy in `.mimi/base/`, and say so with `--adapted`.',
             },
             {
-              text: 'No mismatched pieces: if what you modified would stay on its version while something it uses is updated (your old Button with the new theme, or your Data Table with the new table), the CLI changes nothing and shows you the plan with three ways out: `--overwrite` on what you modified, adapt it by hand and run it again, or `--partial` to apply what it can (it may not compile until you adapt it). A Block you modified does not stop it: it is your screen.',
+              text: 'No mismatched pieces: if what you modified would stay on its version while something it uses is updated (your old Button with the new theme, or your Data Table with the new table), the CLI changes nothing and shows you the plan with three ways out: `--overwrite` on what you modified, adapt it by hand and say so with `--adapted`, or `--partial` to apply what it can (it may not compile until you adapt it). A Block you modified does not stop it: it is your screen.',
             },
             { text: 'To see the plan without changing anything, `--dry-run`:' },
             { label: 'See the plan without changing anything' },

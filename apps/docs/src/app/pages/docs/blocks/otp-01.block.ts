@@ -1,5 +1,5 @@
 import type { BlockPage } from './block-page.types';
-import { pageFiles, pageInfo } from './page-code';
+import { pageFiles, pageUsage } from './page-code';
 // Los archivos reales del Block, como texto (spec 10: TypeScript no tipa los import attributes).
 // @ts-expect-error
 import tsSource from '@/blocks/otp-01/otp-01' with { loader: 'text' };
@@ -24,20 +24,14 @@ export const OTP_01_BLOCK: BlockPage = {
   keywords: ['verificación', 'código', 'otp', '2fa', 'reenviar código', 'doble factor'],
   usage: {
     note: '`verify` sale con el código al completar los dígitos o al pulsar «Verify», una sola vez por código. Tu app lo comprueba y responde con `status` (vale para ese código: al escribir otro, vuelve a «idle»). En la vista previa, una verificación de mentira acepta `246810`.',
-    code: [
-      '// app.routes.ts (la línea que te da ng g mimi)',
-      pageInfo('otp-01').routeLine,
-      '',
-      '// O dentro de otra página tuya, con tu verificación:',
-      '<app-otp-page',
-      '  [destination]="otp.maskedEmail()"',
-      '  [status]="otp.status()"',
-      '  [loading]="otp.checking()"',
-      '  (verify)="otp.check($event)"',
-      '  (resend)="otp.send()"',
-      '  (changeDestination)="router.navigate([\'/signup\'])"',
-      '/>',
-    ].join('\n'),
+    code: pageUsage('otp-01', 'Otp', [
+      '[destination]="otp.maskedEmail()"',
+      '[status]="otp.status()"',
+      '[loading]="otp.checking()"',
+      '(verify)="otp.check($event)"',
+      '(resend)="otp.send()"',
+      '(changeDestination)="otp.changeEmail()"',
+    ]),
   },
   accessibility: [
     'El foco empieza en el código, salvo que ya esté en otro lugar (por ejemplo, si el Block está en un diálogo); `[autofocus]="false"` lo apaga.',

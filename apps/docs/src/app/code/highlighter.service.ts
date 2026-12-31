@@ -6,6 +6,9 @@ import type { HighlighterCore } from 'shiki/core';
 export type CodeLang =
   'angular-html' | 'angular-ts' | 'html' | 'typescript' | 'css' | 'bash' | 'json';
 
+/** Cuántos códigos resaltados se guardan. */
+export const HIGHLIGHT_CACHE_MAX = 200;
+
 /**
  * Resaltado con Shiki. Se carga con import() dinámico la primera vez que se pide (no entra
  * en el bundle inicial) y todas las llamadas comparten una sola instancia. Usa el núcleo de
@@ -53,11 +56,14 @@ export class HighlighterService {
       // Solo los <span>: el <pre> es nuestro y usa el fondo del tema de Mimi (bg-muted).
       structure: 'inline',
     });
-    // Shiki pone los colores en atributos style, que el sanitizador de Angular eliminaría.
-    // Es seguro saltarlo aquí: el contenido es código fuente propio y estático del showcase
-    // (archivos del repositorio y cadenas escritas en el código), nunca texto del usuario, y
-    // Shiki escapa el código al generar el HTML.
+    // Shiki pone los colores en atributos style, que el sanitizador de Angular eliminaría. Saltarlo
+    // es seguro porque Shiki escapa el código al generar el HTML, y no porque el código sea nuestro:
+    // el editor de temas pasa valores que llegan de fuera (la dirección, «Pegar tema»), ya filtrados
+    // por `safe-value.ts`. Lo comprueba highlighter.service.spec.ts con un `<img onerror>`.
     const safe = this.sanitizer.bypassSecurityTrustHtml(html);
+    // Con un tope: en el editor, cada cambio es un código nuevo. Sale el más antiguo.
+    if (this.cache.size >= HIGHLIGHT_CACHE_MAX)
+      this.cache.delete(this.cache.keys().next().value as string);
     this.cache.set(key, safe);
     return safe;
   }

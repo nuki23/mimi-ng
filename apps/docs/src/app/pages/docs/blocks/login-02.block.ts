@@ -1,5 +1,5 @@
 import type { BlockPage } from './block-page.types';
-import { pageFiles, pageInfo } from './page-code';
+import { pageFiles, pageUsage } from './page-code';
 // Los archivos reales del Block, como texto (spec 10: TypeScript no tipa los import attributes).
 // @ts-expect-error
 import tsSource from '@/blocks/login-02/login-02' with { loader: 'text' };
@@ -23,21 +23,14 @@ export const LOGIN_02_BLOCK: BlockPage = {
   ],
   keywords: ['inicio de sesión', 'login', 'dos columnas', 'imagen', 'testimonio', 'marca'],
   usage: {
-    note: 'Es tu página: pega la línea en tus rutas y da tu imagen con `imageSrc`. Sin imagen se ve un degradado neutro. El testimonio está escrito en la plantilla: cámbialo ahí. El Block no trae archivos de imagen (la CLI solo copia texto).',
-    code: [
-      '// app.routes.ts (la línea que te da ng g mimi; con login-01 ya en pages/login, usa',
-      '// --name, por ejemplo ng g mimi login-02 --name sign-in)',
-      pageInfo('login-02').routeLine,
-      '',
-      '// O dentro de otra página tuya:',
-      '<app-login-page',
-      '  imageSrc="/img/login.jpg"',
-      '  [loading]="auth.loading()"',
-      '  [error]="auth.error()"',
-      '  (submitted)="auth.signIn($event)"',
-      '  (sso)="auth.signInWithSso()"',
-      '/>',
-    ].join('\n'),
+    note: 'Es tu página: pega la línea en tus rutas y da tu imagen con `imageSrc`. Si ya tienes `login-01` en `pages/login`, ponle otro nombre: `ng g mimi login-02 --name sign-in`. Sin imagen se ve un degradado neutro. El testimonio está escrito en la plantilla: cámbialo ahí. El Block no trae archivos de imagen (la CLI solo copia texto).',
+    code: pageUsage('login-02', 'Auth', [
+      'imageSrc="/img/login.jpg"',
+      '[loading]="auth.loading()"',
+      '[error]="auth.error()"',
+      '(submitted)="auth.signIn($event)"',
+      '(sso)="auth.signInWithSso()"',
+    ]),
   },
   accessibility: [
     'La imagen es decorativa (`alt=""`) salvo que des `imageAlt`.',

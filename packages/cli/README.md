@@ -61,6 +61,7 @@ Each component is copied to `src/app/components/ui/<name>`, with whatever it nee
 Then you import it like any other:
 
 ```ts
+import { Component } from '@angular/core';
 import { MimiButton } from '@/components/ui/button';
 
 @Component({
@@ -166,6 +167,7 @@ Cada componente se copia a `src/app/components/ui/<nombre>`, con lo que necesite
 Después lo importas como cualquier otro:
 
 ```ts
+import { Component } from '@angular/core';
 import { MimiButton } from '@/components/ui/button';
 
 @Component({
@@ -184,8 +186,8 @@ export class App {}
 - **Button**: `ng g mimi button` · [documentación](https://ng.mimiworks.dev/docs/components/button)
 - **Button Group**: `ng g mimi button-group` · [documentación](https://ng.mimiworks.dev/docs/components/button-group)
 - **Card**: `ng g mimi card` · [documentación](https://ng.mimiworks.dev/docs/components/card)
-- **Calendar**: `ng g mimi calendar` · [documentación](https://ng.mimiworks.dev/docs/components/date-picker)
-- **Checkbox**: `ng g mimi checkbox` · [documentación](https://ng.mimiworks.dev/docs/components/switch)
+- **Calendar**: `ng g mimi calendar` · [documentación](https://ng.mimiworks.dev/docs/components/calendar)
+- **Checkbox**: `ng g mimi checkbox` · [documentación](https://ng.mimiworks.dev/docs/components/checkbox)
 - **Color Picker**: `ng g mimi color-picker` · [documentación](https://ng.mimiworks.dev/docs/components/color-picker)
 - **Combobox**: `ng g mimi combobox` · [documentación](https://ng.mimiworks.dev/docs/components/combobox)
 - **Command**: `ng g mimi command` · [documentación](https://ng.mimiworks.dev/docs/components/command)
@@ -225,7 +227,7 @@ export class App {}
 - **Table**: `ng g mimi table` · [documentación](https://ng.mimiworks.dev/docs/components/table)
 - **Tabs**: `ng g mimi tabs` · [documentación](https://ng.mimiworks.dev/docs/components/tabs)
 - **Tags Input**: `ng g mimi tags-input` · [documentación](https://ng.mimiworks.dev/docs/components/tags-input)
-- **Textarea**: `ng g mimi textarea` · [documentación](https://ng.mimiworks.dev/docs/components/input)
+- **Textarea**: `ng g mimi textarea` · [documentación](https://ng.mimiworks.dev/docs/components/textarea)
 - **Time Picker**: `ng g mimi time-picker` · [documentación](https://ng.mimiworks.dev/docs/components/time-picker)
 - **Timeline**: `ng g mimi timeline` · [documentación](https://ng.mimiworks.dev/docs/components/timeline)
 - **Toast**: `ng g mimi toast` · [documentación](https://ng.mimiworks.dev/docs/components/toast)

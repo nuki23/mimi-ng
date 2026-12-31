@@ -78,6 +78,7 @@ export const POPOVER_PAGE_EN: Translation<typeof POPOVER_PAGE> = {
       {
         description: 'How it opens. `auto` stays a popover on phones; `sheet` requests the sheet.',
       },
+      { description: 'What `auto` uses on phones; on wide screens it is still a popover.' },
       { description: 'Title of the sheet. Without it, the `aria-label`.' },
       { description: 'Open or closed. `[(open)]` controls it from outside.' },
       {

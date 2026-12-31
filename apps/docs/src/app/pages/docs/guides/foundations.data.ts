@@ -1,3 +1,5 @@
+import { INTRODUCTION_COMPONENTS } from './introduction-components';
+
 /** Paquete de Angular que un componente instala además de los de `ng add`. */
 export type FoundationPackage = 'forms' | 'cdk' | 'aria';
 
@@ -63,6 +65,37 @@ export const FOUNDATION_PACKAGES: Record<string, readonly FoundationPackage[]> =
   tabs: ['cdk', 'aria'],
   pagination: ['forms', 'cdk', 'aria'],
 };
+
+/** Los grupos de la tabla «Base técnica», de menos a más paquetes. */
+const PACKAGE_GROUPS: readonly (readonly FoundationPackage[])[] = [
+  [],
+  ['forms'],
+  ['cdk'],
+  ['forms', 'cdk'],
+  ['cdk', 'aria'],
+  ['forms', 'cdk', 'aria'],
+];
+
+/**
+ * Las filas de la tabla «Base técnica», en el idioma de la guía: salen de `FOUNDATION_PACKAGES`, que
+ * la prueba compara con el registro (hasta la 0.12.0 se escribían a mano y cubrían 28 de los 55).
+ */
+export function foundationPackageRows(locale: 'es' | 'en'): string[][] {
+  // 'en-GB': sin la coma antes de «and», como en el resto del sitio.
+  const list = new Intl.ListFormat(locale === 'es' ? 'es' : 'en-GB');
+  return PACKAGE_GROUPS.map((group) => [
+    group.length
+      ? list.format(group.map((name) => `\`@angular/${name}\``))
+      : locale === 'es'
+        ? 'Solo Angular y Tailwind'
+        : 'Only Angular and Tailwind',
+    list.format(
+      INTRODUCTION_COMPONENTS.filter(
+        ({ id }) => FOUNDATION_PACKAGES[id]?.join() === group.join(),
+      ).map(({ name }) => name),
+    ),
+  ]);
+}
 
 /** Los `provide…` de textos de la página (los comprueba la prueba contra ui-core). */
 export const FOUNDATION_TEXTS = [
@@ -235,12 +268,16 @@ export class FoundationData {
     '│   ├── theme-base.css   # variables --mimi-*, modo oscuro y @theme inline',
     '│   ├── types.ts         # los tipos del preset',
     '│   ├── provider.ts      # provideMimiTheme()',
+    '│   ├── neutral.ts       # el tema «Mono»',
+    '│   ├── simple.ts        # el tema «Simple»',
     '│   └── index.ts',
     '├── utils/',
     '│   ├── cn.ts            # ng add: mezcla clases (clsx + tailwind-merge)',
     '│   ├── control-styles.ts # ng add: foco, deshabilitado y presión compartidos',
     '│   ├── field-state.ts   # con Select: el estado del formulario',
-    '│   └── overlay.ts       # con Select: posición y animación del panel',
+    '│   ├── overlay.ts       # con Select: posición y animación del panel',
+    '│   └── …                # con Select: las demás utilidades que usa',
+    '├── option-list/        # con Select: la lista de opciones',
     '└── select/             # ng g mimi select',
     '    ├── select.ts',
     '    ├── select-texts.ts',
@@ -248,11 +285,14 @@ export class FoundationData {
   ].join('\n');
 
   static readonly importsExample = [
+    "import { Component } from '@angular/core';",
+    "import { MimiButton } from '@/components/ui/button';",
     "import { MimiPopoverImports } from '@/components/ui/popover';",
     '',
     '@Component({',
+    "  selector: 'app-invite',",
     '  // Todas las piezas: mimi-popover, mimiPopoverTrigger, mimiPopoverContent…',
-    '  imports: [MimiPopoverImports],',
+    '  imports: [MimiButton, MimiPopoverImports],',
     '  template: `',
     '    <mimi-popover>',
     '      <button mimiBtn mimiPopoverTrigger>Invitar</button>',
@@ -260,6 +300,7 @@ export class FoundationData {
     '    </mimi-popover>',
     '  `,',
     '})',
+    'export class InviteComponent {}',
   ].join('\n');
 
   static readonly classPlaces = [
@@ -354,31 +395,6 @@ export class FoundationData {
     '  <mimi-option value="MX">México</mimi-option>',
     '</mimi-select>',
   ].join('\n');
-
-  static readonly packageRows = [
-    {
-      packages: 'Solo Angular y Tailwind',
-      components:
-        'Avatar, Badge, Button, Button Group, Card, Empty, Scroll Area, Separator, Skeleton y Timeline',
-    },
-    {
-      packages: '@angular/forms (ya está en tu proyecto)',
-      components: 'Input, Input Group, Textarea, Switch, Checkbox y FormField',
-    },
-    {
-      packages: '@angular/cdk',
-      components:
-        'Popover y Tooltip (posición), Dialog, Confirm e Image Preview (diálogo), Sheet y Sidebar (hoja), Toast (anuncios) y Toolbar (FocusKeyManager)',
-    },
-    {
-      packages: '@angular/aria y @angular/cdk',
-      components: 'Select, Dropdown Menu, Context Menu y Tabs',
-    },
-    {
-      packages: '@angular/cdk, más Select e Input',
-      components: 'Pagination (anuncios; el selector de registros llega con @defer)',
-    },
-  ];
 
   static readonly overlayImport = '@import "@angular/cdk/overlay-prebuilt.css";';
 }

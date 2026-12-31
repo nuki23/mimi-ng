@@ -1,4 +1,5 @@
 import { SITE_PRESETS } from '../core/site-preset.service';
+import { copyable } from '../doc-page/copyable';
 import { plainText } from '../doc-page/doc-text';
 import type { PieceGuide } from '../doc-page/piece-guide';
 import { pieceId, pieceName, piecesOf } from '../doc-page/piece-guide';
@@ -121,7 +122,7 @@ function piece(entry: ContentEntry, item: DocsNavItem, base: string): ManifestPi
       inputs: page.inputs.map(row),
       outputs: page.outputs.map(row),
       components: [...page.components],
-      example: page.usage.code.trim(),
+      example: copyable(page.usage.code).trim(),
       accessibility: page.accessibility.map(plainText),
     };
   }
@@ -140,7 +141,7 @@ function piece(entry: ContentEntry, item: DocsNavItem, base: string): ManifestPi
         }
       : {}),
     ...(api.service?.length ? { service: api.service.map(row) } : {}),
-    example: usage.code.trim(),
+    example: copyable(usage.code).trim(),
     accessibility: [...accessibility.points, ...(accessibility.more ?? [])].map(plainText),
   };
 }

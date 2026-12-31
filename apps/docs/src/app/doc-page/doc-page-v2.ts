@@ -10,6 +10,7 @@ import { docPageMarkdown } from '../page-v2/markdown';
 import { PageHead } from '../page-v2/page-head';
 import { PagePager } from '../page-v2/page-pager';
 import { ApiTable } from './api-table';
+import { copyable } from './copyable';
 import { DocText } from './doc-text';
 import {
   DOC_EXAMPLE_CATEGORIES,
@@ -66,6 +67,8 @@ export class DocPageV2View {
   protected readonly textsSentence = computed(() =>
     docTextsSentence(this.page().texts ?? [], this.text),
   );
+  /** El código de «Uso», con sus imports de Angular: se copia y compila. */
+  protected readonly usageCode = computed(() => copyable(this.page().usage.code));
   protected readonly textsCode = computed(() => docTextsCode(this.page().texts ?? [], this.text));
 
   protected readonly markdown = computed(() => docPageMarkdown(this.page(), this.text));
