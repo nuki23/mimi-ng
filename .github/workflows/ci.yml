@@ -9,7 +9,7 @@
 # main exige «Formato y build», «Pruebas» y «Playwright (<proyecto>)» (el ruleset proteger-main;
 # el navegador lo añade GitHub a partir de la matriz). Los nombres son fijos, sin expresiones
 # (M.51), y no se cambian sin avisar al usuario: la regla dejaría de reconocerlos. «Playwright
-# (iphone)» es un trabajo que reúne sus dos partes.
+# (iphone)» y «Playwright (webkit)» son trabajos que reúnen sus dos partes.
 #
 # Los push a las ramas del modo autónomo (auto/…) no corren aquí, sino en ci-rama.yml, que llama
 # a este workflow (workflow_call) y por eso sus checks salen como «Rama / Pruebas»: con otro
@@ -120,7 +120,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [chromium, firefox, webkit, android]
+        project: [chromium, firefox, android]
     # Los mismos pasos en «Playwright por partes», abajo: `matrix.part` solo existe allí.
     steps: &playwright-steps
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -159,7 +159,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container: *playwright-container
-    env:
+    env: &two-parts
       # Playwright reparte por número de pruebas, contando las que se saltan, y casi todas están en
       # los primeros archivos: sin pesos, una parte tardaría 5 minutos y la otra 23. Es una opción
       # de Playwright sin documentar; si un día deja de leerla, solo se pierde el reparto.
@@ -184,6 +184,36 @@ jobs:
       - name: Las dos partes terminaron bien
         env:
           RESULT: ${{ needs.iphone-parts.result }}
+        run: |
+          echo "Playwright por partes: $RESULT"
+          [ "$RESULT" = "success" ]
+
+  # WebKit, igual que el iPhone (autorizado por el usuario el 31/12/2026): entero llegó a 25 de sus
+  # 30 minutos. El mismo reparto, 70:30, sale en la mitad del tiempo para cada parte.
+  webkit-parts:
+    name: Playwright por partes
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: *playwright-container
+    env: *two-parts
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [webkit]
+        part: [1, 2]
+    steps: *playwright-steps
+
+  webkit:
+    name: Playwright (webkit)
+    needs: webkit-parts
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Las dos partes terminaron bien
+        env:
+          RESULT: ${{ needs.webkit-parts.result }}
         run: |
           echo "Playwright por partes: $RESULT"
           [ "$RESULT" = "success" ]
@@ -237,6 +267,30 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm bench
+
+  # Protección 9 (0.13.0): lo que suma cada componente a una app vacía, frente al punto de partida
+  # (apps/weight/baseline.json). La tabla sale en el resumen de la corrida.
+  weight:
+    name: Peso por componente
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Con el sitio: mide también components.css y blocks.css.
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: sitio
+          path: dist/docs/browser
+      - run: pnpm weight
 
   # La misma imagen de cada ejemplo en main y aquí, en los seis temas. Informa y no falla nunca: la
   # lista sale en el resumen de la corrida, y las imágenes distintas, en el artefacto. En un push a
