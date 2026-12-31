@@ -1691,7 +1691,12 @@ Valen para todos los componentes; las pruebas están en `components/accessibilit
   - **La lista necesita un alto máximo** (lo lleva por defecto). Si una clase del usuario se lo quita, se ven todas las opciones y se pintan todas.
   - Las filas pueden tener altos distintos (una plantilla propia): el hueco usa el alto de cada parte ya vista y, para las demás, la media de la primera.
 - **Tablas:** el orden de texto usa un solo `Intl.Collator` y la selección, conjuntos. Las filas que salen de la página no se guardan. Con más de 100 filas en la página, Data Table cambia de estado sin transiciones: «Elegir todas» animaba miles de elementos a la vez. Data Table no pinta por partes: con miles de filas, páginas (por defecto) o modo servidor.
-- **Tree** no pinta por partes: va bien hasta unas 1.000 filas abiertas a la vez. Con más, `loadChildren` y no abrirlo todo (dicho en su página).
+- **Tree se pinta por partes con más de 150 filas abiertas** (tanda 4), con las mismas medidas que las listas: de 30 en 30 las que se ven, una parte más a cada lado, la de la parada de Tab y la que tenga el foco dentro. Hasta 150, entero, como siempre. No hay entradas nuevas.
+  - **Se desplace lo que se desplace:** el árbol, una caja de fuera o la página. No hace falta un alto máximo.
+  - **Todo cuenta las filas enteras:** las teclas, las letras, las casillas y lo que oye el lector (`aria-level`, `aria-setsize`, `aria-posinset`). Al imprimir se pintan todas.
+  - **Las filas que aparecen al desplazar no entran con movimiento**; las de una rama que se abre, sí.
+  - **El hueco mide lo que dicen las variables del alto de la fila.** Con un alto puesto a mano en las filas, la barra de desplazamiento es aproximada.
+  - **Límite:** «Buscar en la página» del navegador no encuentra las filas que no están pintadas.
 - **Se mide con `pnpm bench`** (`apps/bench`, app solo para probar): abre cada uno con 1.000 y 10.000 filas en Chromium, con topes holgados, y comprueba que al desplazar una lista de 10.000 nunca se ve un hueco y que, tecla a tecla, la opción anunciada, la resaltada y la que elige Enter son la misma.
 
 ## 7. Personalización (cuatro niveles)

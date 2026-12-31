@@ -83,7 +83,6 @@ const CASES = {
   },
   tree: {
     query: 'c=tree',
-    max: 1000,
     steps: [
       ['abrir todo', (page) => page.locator('#open').click(), 3000],
       ['marcar una carpeta', (page) => page.locator('[role=treeitem]').first().click(), 1500],

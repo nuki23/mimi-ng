@@ -163,6 +163,66 @@ export async function checkScroll(origin) {
       }
       await page.close();
     }
+
+    // Tree (tanda 4): con su propia barra y con la de la página, siempre hay filas donde se mira.
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    page.on('pageerror', (error) => failures.push(`tree: ${error}`));
+    await page.goto(`${origin}/?c=tree&n=10000`);
+    await page.locator('#open').click();
+    const tree = page.locator('mimi-tree');
+    const look = async (where) => {
+      await settle(page);
+      const { gaps, rows, painted, focused } = await tree.evaluate((host) => {
+        const box = host.getBoundingClientRect();
+        const own = getComputedStyle(host).overflowY !== 'visible';
+        const inside = (element) => {
+          const { top, bottom } = element.getBoundingClientRect();
+          return (
+            bottom > Math.max(0, own ? box.top : 0) + 1 &&
+            top < Math.min(innerHeight, own ? box.bottom : innerHeight) - 1
+          );
+        };
+        const items = [...host.querySelectorAll('[role=treeitem]')];
+        return {
+          gaps: [...host.querySelectorAll('[data-slot=gap]')].filter(inside).length,
+          rows: items.filter(inside).length,
+          painted: items.length,
+          focused: inside(document.activeElement) && document.activeElement.dataset['id'],
+        };
+      });
+      check(`tree, ${where}`, gaps === 0, `se ven ${gaps} huecos sin pintar`);
+      check(`tree, ${where}`, rows >= 5, `solo se ven ${rows} filas`);
+      check(`tree, ${where}`, painted < 250, `pinta ${painted} filas`);
+      return focused;
+    };
+    await look('abrir');
+    for (const top of [0.25, 0.8, 1, 0]) {
+      await tree.evaluate((host, at) => (host.scrollTop = host.scrollHeight * at), top);
+      await look(`salto al ${top * 100} %`);
+    }
+    await tree.hover();
+    for (let i = 0; i < 12; i++) {
+      await page.mouse.wheel(0, 400);
+      await look(`rueda ${i}`);
+    }
+    await tree.locator('[tabindex="0"]').focus();
+    for (const [key, id] of [
+      ['End', '9-9-98'],
+      ['ArrowUp', '9-9-97'],
+      ['ArrowLeft', '9-9'],
+      ['Home', '0'],
+      ['ArrowDown', '0-0'],
+    ]) {
+      await page.keyboard.press(key);
+      const focused = await look(key);
+      check(`tree, ${key}`, focused === id, `el foco está en ${focused} y debe estar en ${id}`);
+    }
+    await tree.evaluate((host) => (host.style.cssText = 'height: auto; overflow: visible'));
+    for (const top of [20000, 150000, 90000]) {
+      await page.evaluate((y) => scrollTo(0, y), top);
+      await look(`con la página, a ${top} px`);
+    }
+    await page.close();
   } finally {
     await browser.close();
   }

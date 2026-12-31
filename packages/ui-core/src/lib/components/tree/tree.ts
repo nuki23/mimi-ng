@@ -1,6 +1,7 @@
 import { Directionality } from '@angular/cdk/bidi';
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   DestroyRef,
   Directive,
@@ -8,15 +9,18 @@ import {
   Injector,
   TemplateRef,
   afterNextRender,
+  afterRenderEffect,
   booleanAttribute,
   computed,
   contentChild,
   inject,
   input,
   isDevMode,
+  linkedSignal,
   model,
   output,
   signal,
+  untracked,
   viewChild,
   viewChildren,
 } from '@angular/core';
@@ -108,6 +112,24 @@ interface Row<T> {
   expanded: boolean;
 }
 
+/** Con más filas que estas, solo se pintan las que se ven (0.13.0), como en las listas. */
+const LARGE = 150;
+/** Las filas de cada parte. Se pintan las que se ven, una más a cada lado y la de la activa. */
+const PART_SIZE = 30;
+
+/** El hueco que ocupa el lugar de unas filas que no se pintan. */
+interface Gap {
+  kind: 'gap';
+  /** Su orden entre los huecos: lo identifica al volver a pintar. */
+  order: number;
+  count: number;
+  height: string;
+}
+
+/** Lo que miden unas filas seguidas: `nodes` nodos y `states` filas de carga o error. */
+const gapHeight = (nodes: number, states: number) =>
+  `calc(${nodes} * (var(--mimi-tree-row-h, var(--mimi-tree-row-height, 32px)) + 1px) + ${states} * (1.75rem + 1px) - 1px)`;
+
 /** La sangría de cada nivel: la tuya o la del tema. */
 const STEP = 'var(--mimi-tree-indent, var(--mimi-tree-step, 18px))';
 
@@ -155,11 +177,22 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
       class="flex flex-col gap-px outline-none"
       [class]="pillStyles"
       [mimiListPill]="pillMode()"
+      [style.--mimi-row-enter-opacity]="still() ? 1 : null"
+      [style.--mimi-row-enter-from]="still() ? 'none' : null"
       (keydown)="onKeydown($event)"
+      (focusin)="onFocusin($event)"
       (focusout)="onFocusout($event)"
     >
-      @for (row of rows(); track row.kind + ':' + row.node.id) {
-        @if (row.kind === 'node') {
+      @for (row of lines(); track row.kind === 'gap' ? row.order : row.kind + ':' + row.node.id) {
+        @if (row.kind === 'gap') {
+          <div
+            #item
+            aria-hidden="true"
+            data-slot="gap"
+            class="shrink-0"
+            [style.height]="row.height"
+          ></div>
+        } @else if (row.kind === 'node') {
           <div
             #item
             role="treeitem"
@@ -283,6 +316,7 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
           </div>
         } @else {
           <div
+            #item
             aria-hidden="true"
             [attr.data-slot]="row.kind === 'loading' ? 'loading' : 'error'"
             [class]="statusClasses"
@@ -314,6 +348,8 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
     '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
     '[attr.aria-describedby]': 'null',
+    '(window:beforeprint)': 'paintAll(true)',
+    '(window:afterprint)': 'paintAll(false)',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -354,6 +390,7 @@ export class MimiTree<T = unknown>
   private readonly dir = inject(Directionality, { optional: true });
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
+  private readonly changes = inject(ChangeDetectorRef);
   /** Una carga diferida que termina después de destruirse no escribe señales. */
   private destroyed = false;
   private readonly markDestroyed = inject(DestroyRef).onDestroy(() => (this.destroyed = true));
@@ -494,6 +531,141 @@ export class MimiTree<T = unknown>
   });
 
   private readonly nodeRows = computed(() => this.rows().filter((row) => row.kind === 'node'));
+
+  // ── Un árbol largo: solo las filas que se ven ────────────────────────────────────────
+
+  private readonly large = computed(() => this.rows().length > LARGE);
+  /** La primera y la última parte que se ven. */
+  private readonly inView = signal(
+    { from: 0, to: 0 },
+    {
+      equal: (a, b) => a.from === b.from && a.to === b.to,
+    },
+  );
+  /** El nodo con el foco dentro (un campo de tu plantilla): se queda pintado aunque no se vea. */
+  private readonly holds = signal<string | null>(null);
+  /** Se imprime: todas. */
+  private readonly all = signal(false);
+  /**
+   * Las filas que se pintan al desplazar el árbol, o que suben al cerrar una rama, no entran con el
+   * movimiento de las nuevas.
+   */
+  protected readonly still = linkedSignal<Row<T>[], boolean>({
+    source: this.rows,
+    computation: (rows, previous) =>
+      rows.length > LARGE && !!previous && rows.length < previous.source.length,
+  });
+
+  /** Lo que se pinta: las filas o, si son muchas, las que se ven y un hueco por las demás. */
+  protected readonly lines = computed<(Row<T> | Gap)[]>(() => {
+    const rows = this.rows();
+    if (!this.large() || this.all()) return rows;
+    const { from, to } = this.inView();
+    const kept = [this.tabStop(), this.holds()].map((id) =>
+      Math.floor(rows.findIndex((row) => row.node.id === id) / PART_SIZE),
+    );
+    const lines: (Row<T> | Gap)[] = [];
+    let order = 0;
+    let nodes = 0;
+    let states = 0;
+    const close = () => {
+      const count = nodes + states;
+      if (count)
+        lines.push({ kind: 'gap', order: order++, count, height: gapHeight(nodes, states) });
+      nodes = states = 0;
+    };
+    rows.forEach((row, index) => {
+      const part = Math.floor(index / PART_SIZE);
+      if ((part >= from - 1 && part <= to + 1) || kept.includes(part)) {
+        close();
+        lines.push(row);
+      } else if (row.kind === 'node') nodes++;
+      else states++;
+    });
+    close();
+    return lines;
+  });
+
+  constructor() {
+    // Con otras filas, enseguida (antes de que el navegador pinte)…
+    afterRenderEffect({
+      read: () => {
+        this.rows();
+        untracked(() => this.measure());
+      },
+    });
+    // …al desplazar lo que lo contiene, con tiempo; y cuando se llega a ver un hueco por lo que sea:
+    // cambia de tamaño una caja de fuera, se muestra una pestaña.
+    afterRenderEffect({
+      read: (onCleanup) => {
+        if (!this.large()) return;
+        const { ownerDocument } = this.host.nativeElement;
+        const scroll = (event: Event) => {
+          if ((event.target as Node).contains(this.host.nativeElement)) this.measure();
+        };
+        ownerDocument.addEventListener('scroll', scroll, { capture: true, passive: true });
+        onCleanup(() => ownerDocument.removeEventListener('scroll', scroll, { capture: true }));
+      },
+    });
+    afterRenderEffect({
+      read: (onCleanup) => {
+        const lines = this.lines();
+        if (!this.large() || typeof IntersectionObserver === 'undefined') return;
+        const seen = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) this.measure();
+        });
+        this.items().forEach(({ nativeElement }, i) => {
+          if (lines[i]?.kind === 'gap') seen.observe(nativeElement);
+        });
+        onCleanup(() => seen.disconnect());
+      },
+    });
+  }
+
+  /** Qué partes se ven, contando lo que recortan las cajas de fuera y la ventana. */
+  private measure(): void {
+    const lines = this.lines();
+    const items = this.items();
+    if (!this.large() || items.length !== lines.length) return;
+    const { body, defaultView } = this.host.nativeElement.ownerDocument;
+    let top = 0;
+    let bottom = defaultView?.innerHeight ?? 0;
+    for (
+      let box = this.tree().nativeElement.parentElement;
+      box && box !== body;
+      box = box.parentElement
+    ) {
+      if (getComputedStyle(box).overflowY === 'visible') continue;
+      const rect = box.getBoundingClientRect();
+      top = Math.max(top, rect.top);
+      bottom = Math.min(bottom, rect.bottom);
+    }
+    let first = -1;
+    let last = -1;
+    let start = 0;
+    lines.forEach((line, i) => {
+      const count = line.kind === 'gap' ? line.count : 1;
+      const box = items[i].nativeElement.getBoundingClientRect();
+      if (box.bottom > top && box.top < bottom) {
+        const at = (y: number) =>
+          start + Math.min(count - 1, Math.floor((count * (y - box.top)) / box.height));
+        if (first < 0) first = at(Math.max(top, box.top));
+        last = at(Math.min(bottom, box.bottom));
+      }
+      start += count;
+    });
+    if (first < 0) return;
+    const { from, to } = this.inView();
+    this.inView.set({ from: Math.floor(first / PART_SIZE), to: Math.floor(last / PART_SIZE) });
+    if (this.inView().from !== from || this.inView().to !== to) this.still.set(true);
+  }
+
+  /** El navegador imprime en cuanto terminan sus avisos: se pinta ya. */
+  protected paintAll(all: boolean): void {
+    if (!this.large()) return;
+    this.all.set(all);
+    this.changes.detectChanges();
+  }
 
   /** Ids marcados (múltiple). No se llama `checked`: lo reserva `FormValueControl`. */
   private readonly checkedIds = computed(() => {
@@ -681,8 +853,16 @@ export class MimiTree<T = unknown>
 
   /** Enfoca la parada de Tab. Lo usa Signal Forms para llevar el foco al campo con error. */
   focus(options?: FocusOptions): void {
-    const index = this.nodeRows().findIndex((row) => row.node.id === this.tabStop());
-    this.items()[index]?.nativeElement.focus(options);
+    const row = this.activeRow();
+    if (row) row.focus(options);
+    // Se acaba de elegir uno que no se veía: todavía no está pintado.
+    else if (this.large()) this.focusActive(options);
+  }
+
+  private activeRow(): HTMLElement | undefined {
+    const id = this.tabStop();
+    return this.items().find(({ nativeElement }) => nativeElement.dataset['id'] === id)
+      ?.nativeElement;
   }
 
   // ── Eventos ──────────────────────────────────────────────────────────────────────────
@@ -700,6 +880,11 @@ export class MimiTree<T = unknown>
     this.activeId.set(row.node.id);
     this.focusActive();
     if (!this.disabled()) this.toggleExpanded(row.node);
+  }
+
+  protected onFocusin(event: FocusEvent): void {
+    const row = (event.target as Element).closest<HTMLElement>('[role="treeitem"]');
+    this.holds.set(row?.dataset['id'] ?? null);
   }
 
   protected onFocusout(event: FocusEvent): void {
@@ -774,15 +959,8 @@ export class MimiTree<T = unknown>
   }
 
   /** Lleva el foco al nodo activo después de renderizar (puede aparecer o moverse). */
-  private focusActive(): void {
-    afterNextRender(
-      () => {
-        const id = this.tabStop();
-        const index = this.nodeRows().findIndex((row) => row.node.id === id);
-        this.items()[index]?.nativeElement.focus();
-      },
-      { injector: this.injector },
-    );
+  private focusActive(options?: FocusOptions): void {
+    afterNextRender(() => this.activeRow()?.focus(options), { injector: this.injector });
   }
 }
 

@@ -516,6 +516,142 @@ describe('MimiTree con formularios', () => {
   });
 });
 
+describe('MimiTree largo: solo las filas que se ven', () => {
+  /** 20 carpetas de 50 archivos. */
+  const MANY: MimiTreeNode[] = Array.from({ length: 20 }, (_, i) => ({
+    id: `c${i}`,
+    label: `Carpeta ${i}`,
+    children: Array.from({ length: 50 }, (_, j) => ({
+      id: `c${i}-${j}`,
+      label: `Archivo ${i}.${j}`,
+    })),
+  }));
+  const ALL = MANY.map((node) => node.id);
+  const ROW = 33;
+  let scrolled = 0;
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    scrolled = 0;
+  });
+
+  /** jsdom no maqueta: cada fila mide 33 px, y la caja del árbol, 330. */
+  function layout(): void {
+    const rowsOf = (el: Element) =>
+      el.matches('[data-slot="gap"]')
+        ? Number(/calc\((\d+) \*/.exec(el.getAttribute('style') ?? '')![1])
+        : 1;
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      let top = 0;
+      let height = 330;
+      if (this.parentElement?.matches('[role="tree"]')) {
+        top = -scrolled;
+        for (let el = this.previousElementSibling; el; el = el.previousElementSibling)
+          top += rowsOf(el) * ROW;
+        height = rowsOf(this) * ROW - 1;
+      }
+      return { top, height, bottom: top + height } as DOMRect;
+    });
+  }
+
+  async function mount(inputs: Record<string, unknown> = {}) {
+    layout();
+    const fixture = TestBed.createComponent(MimiTree);
+    for (const [name, value] of Object.entries({ nodes: MANY, expanded: ALL, ...inputs }))
+      fixture.componentRef.setInput(name, value);
+    const host = fixture.nativeElement as HTMLElement;
+    host.style.overflowY = 'auto';
+    document.body.append(host);
+    await settle(fixture);
+    const tree = host.querySelector<HTMLElement>('[role="tree"]')!;
+    const ids = () =>
+      Array.from(tree.querySelectorAll<HTMLElement>('[role="treeitem"]'), (el) => el.dataset['id']);
+    const item = (id: string) => tree.querySelector<HTMLElement>(`[data-id="${id}"]`);
+    const scrollTo = async (row: number) => {
+      scrolled = row * ROW;
+      host.dispatchEvent(new Event('scroll'));
+      await settle(fixture);
+    };
+    return { fixture, host, tree, ids, item, scrollTo };
+  }
+
+  it('pinta las que se ven y un hueco por las demás; al desplazar, las siguientes', async () => {
+    const { tree, ids, item, scrollTo } = await mount();
+    expect(ids()).toHaveLength(60);
+    expect(tree.querySelectorAll('[data-slot="gap"]')).toHaveLength(1);
+    await scrollTo(510); // La carpeta 10 (cada una ocupa 51 filas).
+    expect(item('c10')).not.toBeNull();
+    expect(item('c10-9')).not.toBeNull();
+    // El lector sigue diciendo el nivel, la posición y el total de verdad.
+    expect(item('c10')!.getAttribute('aria-posinset')).toBe('11');
+    expect(item('c10')!.getAttribute('aria-setsize')).toBe('20');
+    expect(item('c10-9')!.getAttribute('aria-level')).toBe('2');
+    expect(item('c10-9')!.getAttribute('aria-setsize')).toBe('50');
+    // Siguen siendo pocas, con la parada de Tab entre ellas, y no entran con movimiento.
+    expect(ids().length).toBeLessThan(200);
+    expect(item('c0')!.getAttribute('tabindex')).toBe('0');
+    expect(tree.style.getPropertyValue('--mimi-row-enter-opacity')).toBe('1');
+  });
+
+  it('el teclado y las letras van por todas las filas, también las que no se ven', async () => {
+    const { fixture, item, tree } = await mount();
+    item('c0')!.focus();
+    press(document.activeElement!, 'End');
+    await settle(fixture);
+    expect((document.activeElement as HTMLElement).dataset['id']).toBe('c19-49');
+    press(document.activeElement!, 'ArrowLeft');
+    await settle(fixture);
+    expect((document.activeElement as HTMLElement).dataset['id']).toBe('c19');
+    press(document.activeElement!, 'c');
+    await settle(fixture);
+    expect((document.activeElement as HTMLElement).dataset['id']).toBe('c0');
+    expect(tree.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+  });
+
+  it('la fila con el foco no se quita al desplazar', async () => {
+    const { item, scrollTo } = await mount();
+    item('c0-3')!.focus();
+    await scrollTo(800);
+    expect(item('c15-40')).not.toBeNull();
+    expect((document.activeElement as HTMLElement).dataset['id']).toBe('c0-3');
+  });
+
+  it('focus() va a la elegida aunque no se vea', async () => {
+    const { fixture } = await mount({ value: 'c0-1' });
+    fixture.componentRef.setInput('value', 'c12-7');
+    fixture.componentInstance.focus();
+    await settle(fixture);
+    expect((document.activeElement as HTMLElement).dataset['id']).toBe('c12-7');
+  });
+
+  it('marcar una carpeta marca también lo que no se ve', async () => {
+    const { fixture, item } = await mount({ multiple: true, value: [] });
+    item('c0')!.click();
+    await settle(fixture);
+    expect(fixture.componentInstance.value()).toHaveLength(51);
+    expect(item('c0')!.getAttribute('aria-checked')).toBe('true');
+  });
+
+  it('al imprimir, todas', async () => {
+    // Pocas más del límite: pintarlas en jsdom es lento.
+    const { ids } = await mount({ nodes: MANY.slice(0, 4) });
+    expect(ids()).toHaveLength(60);
+    window.dispatchEvent(new Event('beforeprint'));
+    // Sin esperar: el navegador imprime en cuanto terminan sus avisos.
+    expect(ids()).toHaveLength(204);
+    window.dispatchEvent(new Event('afterprint'));
+    expect(ids()).toHaveLength(60);
+  });
+
+  it('con pocas filas se pintan todas, sin huecos', async () => {
+    const { ids, tree } = await mount({ expanded: ['c0'] });
+    expect(ids()).toHaveLength(70);
+    expect(tree.querySelector('[data-slot="gap"]')).toBeNull();
+  });
+});
+
 describe('MimiTree deshabilitado entero', () => {
   it('se atenúa con el token de los controles y sus filas no responden al hover', async () => {
     const fixture = TestBed.createComponent(MimiTree);
