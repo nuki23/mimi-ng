@@ -41,17 +41,20 @@ import {
   MimiSheetHeader,
   MimiSheetTitle,
 } from '@/components/ui/sheet';
+// De Table, cada pieza de su archivo: el índice traería sus directivas, que aquí no se usan.
+import { MIMI_TABLE_CONFIG, type MimiTableMobile } from '@/components/ui/table/table-config';
 import {
-  MIMI_TABLE_CONFIG,
+  MIMI_DEFAULT_ROW_ID,
   type MimiTableFilters,
-  type MimiTableMobile,
   type MimiTableSort,
   mimiFilterSortRows,
   mimiNextSort,
-} from '@/components/ui/table';
-// Piezas internas de Table (api-1.0, C8): del archivo, no del índice.
-import { MIMI_TABLE_CELL, MIMI_TABLE_HEAD, MIMI_TABLE_STACK } from '@/components/ui/table/table';
-import { MIMI_DEFAULT_ROW_ID } from '@/components/ui/table/table-state';
+} from '@/components/ui/table/table-state';
+import {
+  MIMI_TABLE_CELL,
+  MIMI_TABLE_HEAD,
+  MIMI_TABLE_STACK,
+} from '@/components/ui/table/table-styles';
 import { MimiToggleGroup, MimiToggleGroupItem } from '@/components/ui/toggle-group';
 import { cn } from '@/components/ui/utils/cn';
 import { MimiOutlet } from '@/components/ui/utils/outlet';

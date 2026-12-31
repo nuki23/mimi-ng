@@ -11,7 +11,7 @@
   },
   "card": { "items": ["utils/light", "utils/size"], "packages": [], "css": [] },
   "checkbox": {
-    "items": ["utils/field-state", "utils/field-styles", "utils/size"],
+    "items": ["utils/checkbox-box", "utils/field-state", "utils/field-styles", "utils/size"],
     "packages": ["@angular/forms"],
     "css": []
   },
@@ -114,6 +114,7 @@
       "sheet",
       "table",
       "toggle-group",
+      "utils/checkbox-box",
       "utils/field-state",
       "utils/field-styles",
       "utils/light",
@@ -134,6 +135,7 @@
     "items": [
       "calendar",
       "popover",
+      "utils/date-field",
       "utils/field-state",
       "utils/field-styles",
       "utils/light",
@@ -153,8 +155,8 @@
   "date-range": {
     "items": [
       "calendar",
-      "date-picker",
       "popover",
+      "utils/date-field",
       "utils/field-state",
       "utils/field-styles",
       "utils/light",
@@ -367,6 +369,7 @@
   "time-picker": {
     "items": [
       "popover",
+      "utils/date-field",
       "utils/field-state",
       "utils/field-styles",
       "utils/light",
@@ -406,7 +409,7 @@
   },
   "tree": {
     "items": [
-      "checkbox",
+      "utils/checkbox-box",
       "utils/field-state",
       "utils/field-styles",
       "utils/list-pill",

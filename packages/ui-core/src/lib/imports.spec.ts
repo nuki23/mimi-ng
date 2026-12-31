@@ -1,8 +1,8 @@
 /**
  * Regla de importaciones de ui-core (CLAUDE.md, regla 9): los archivos se importan entre sí con
  * el alias y el archivo concreto (`@/components/ui/utils/cn`), nunca con el índice de utils o de
- * theme. El índice de utils reexporta field-state, que trae @angular/forms: si Button lo
- * importara, cualquier app que use solo Button cargaría los formularios completos.
+ * theme: en una app con `isolatedModules` (lo que pone `ng new`), importar un índice trae todas las
+ * clases de Angular que exporta, se usen o no.
  *
  * Las pruebas corren en Node (Vitest), así que leemos los archivos con fs sin importarlo: el
  * builder empaqueta la prueba para el navegador y no resolvería `node:fs`. Tampoco hay
@@ -60,6 +60,56 @@ describe('importaciones de ui-core', () => {
       .filter((file) => RELATIVE_OUTSIDE.test(fs.readFileSync(file, 'utf8')))
       .map((file) => path.relative(ROOT, file));
     expect(offenders).toEqual([]);
+  });
+
+  it('nadie carga un componente ajeno solo por una constante o una función suya (0.13.0-T4)', () => {
+    // Tree cargaba Checkbox por unas clases (17 kB); lo compartido va en utils o en un archivo aparte.
+    const read = (file: string) => fs.readFileSync(file, 'utf8');
+    const known = new Set(files);
+    const targets = (spec: string): string[] => {
+      const base = path.join(ROOT, ...`components/${spec}`.split('/'));
+      if (known.has(`${base}.ts`)) return [`${base}.ts`];
+      const index = path.join(base, 'index.ts');
+      if (!known.has(index)) return [];
+      return [...read(index).matchAll(/from\s+'\.\/([\w.-]+)'/g)].map(([, name]) =>
+        path.join(base, `${name}.ts`),
+      );
+    };
+    const statement =
+      /import\s*\{([^}]*)\}\s*from\s*'@\/components\/ui\/((?!utils\/|theme\/)[^']+)'/g;
+    const found: string[] = [];
+    let checked = 0;
+    for (const file of files.filter((name) => !name.endsWith('.spec.ts'))) {
+      const imports = [...read(file).matchAll(statement)].map(([, names, spec]) => ({
+        spec,
+        values: names
+          .split(',')
+          .map((name) => name.trim())
+          .filter((name) => name && !name.startsWith('type ')),
+      }));
+      // Con una clase (`MimiButton`) o un `Mimi…Imports`, el componente se usa de verdad.
+      const used = new Set(
+        imports
+          .filter(({ values }) => values.some((name) => /^[A-Z][a-z]/.test(name)))
+          .map(({ spec }) => spec.split('/')[0]),
+      );
+      for (const { spec, values } of imports) {
+        if (!values.length || used.has(spec.split('/')[0])) continue;
+        checked++;
+        if (targets(spec).some((target) => /^@(Component|Directive)\(/m.test(read(target)))) {
+          found.push(`${path.relative(ROOT, file)}: ${values.join(', ')} de ${spec}`);
+        }
+      }
+    }
+    expect(found).toEqual([]);
+    expect(checked).toBeGreaterThan(3);
+  });
+
+  it('field-state no carga Signal Forms: usa el token FORM_FIELD, no la clase FormField', () => {
+    const code = fs.readFileSync(path.join(ROOT, 'utils', 'field-state.ts'), 'utf8');
+    const [, names] = /import\s*\{([^}]*)\}\s*from\s*'@angular\/forms\/signals'/.exec(code) ?? [];
+    expect(names).toContain('FORM_FIELD');
+    expect(names).not.toMatch(/(^|,)\s*FormField\b/);
   });
 
   it('las plantillas se pintan con utils/outlet: ni una salida por componente ni @angular/common', () => {

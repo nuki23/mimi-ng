@@ -19,6 +19,16 @@
       "type": "util",
       "files": ["utils/field-styles.ts"]
     },
+    "utils/checkbox-box": {
+      "type": "util",
+      "files": ["utils/checkbox-box.ts"],
+      "registryDependencies": ["utils/cn", "utils/field-styles"]
+    },
+    "utils/date-field": {
+      "type": "util",
+      "files": ["utils/date-field.ts"],
+      "registryDependencies": ["utils/cn", "utils/field-styles"]
+    },
     "utils/field-state": {
       "type": "util",
       "files": ["utils/field-state.ts"],
@@ -221,10 +231,10 @@
         "@angular/forms": "^22.3.0"
       },
       "registryDependencies": [
+        "utils/checkbox-box",
         "utils/cn",
         "utils/control-styles",
         "utils/field-state",
-        "utils/field-styles",
         "utils/size"
       ]
     },
@@ -363,6 +373,7 @@
       "type": "component",
       "files": [
         "components/loading/loading.ts",
+        "components/loading/loading-gate.ts",
         "components/loading/block.ts",
         "components/loading/loading-overlay.ts",
         "components/loading/loading-texts.ts",
@@ -379,6 +390,7 @@
         "components/table/table.ts",
         "components/table/table-config.ts",
         "components/table/table-state.ts",
+        "components/table/table-styles.ts",
         "components/table/index.ts"
       ],
       "registryDependencies": ["utils/cn", "utils/outlet", "utils/size"]
@@ -564,8 +576,8 @@
         "calendar",
         "popover",
         "utils/cn",
+        "utils/date-field",
         "utils/field-state",
-        "utils/field-styles",
         "utils/overlay-config",
         "utils/light",
         "utils/size"
@@ -586,8 +598,8 @@
         "popover",
         "utils/cn",
         "utils/control-styles",
+        "utils/date-field",
         "utils/field-state",
-        "utils/field-styles",
         "utils/list-pill",
         "utils/overlay-config",
         "utils/light",
@@ -615,10 +627,10 @@
       },
       "registryDependencies": [
         "calendar",
-        "date-picker",
         "popover",
         "utils/cn",
         "utils/control-styles",
+        "utils/date-field",
         "utils/field-state",
         "utils/overlay-config",
         "utils/light",
@@ -928,7 +940,7 @@
         "@angular/forms": "^22.3.0"
       },
       "registryDependencies": [
-        "checkbox",
+        "utils/checkbox-box",
         "utils/cn",
         "utils/field-state",
         "utils/list-pill",

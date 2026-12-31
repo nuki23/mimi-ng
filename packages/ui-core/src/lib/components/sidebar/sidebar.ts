@@ -16,7 +16,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { mimiButtonVariants } from '@/components/ui/button';
+import { mimiButtonVariants } from '@/components/ui/button/button.variants';
 import { MimiSheet, MimiSheetContent } from '@/components/ui/sheet';
 import { MimiTooltip } from '@/components/ui/tooltip';
 import { cn } from '@/components/ui/utils/cn';

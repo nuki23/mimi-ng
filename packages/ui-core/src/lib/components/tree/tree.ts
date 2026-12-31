@@ -21,7 +21,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
-import { MIMI_CHECKBOX_BOX_STYLES } from '@/components/ui/checkbox/checkbox';
+import { MIMI_CHECKBOX_BOX_STYLES } from '@/components/ui/utils/checkbox-box';
 import { cn } from '@/components/ui/utils/cn';
 import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { MimiListPill, listPillStyles } from '@/components/ui/utils/list-pill';

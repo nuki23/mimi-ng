@@ -166,7 +166,7 @@ export const FOUNDATIONS_ES: GuidePage = {
         { kind: 'code', code: D.formsExample, lang: 'angular-html' },
         {
           kind: 'note',
-          text: 'Para reconocer Signal Forms, el estado del campo carga unos 10 kB de `@angular/forms/signals` aunque uses solo Reactive Forms o ngModel: es la forma documentada de hacerlo.',
+          text: 'Signal Forms solo se carga si lo usas: un Input suelto, con Reactive Forms o con `ngModel` no lo trae.',
         },
       ],
     },
@@ -245,7 +245,15 @@ export const FOUNDATIONS_ES: GuidePage = {
         },
         {
           kind: 'text',
-          text: 'Por ejemplo, Pagination carga el selector de registros por página (Select, aria y el overlay: unos 105 kB crudos, 28 kB gzip) con `@defer`, solo si usas `pageSizeOptions`. `@defer` suma una vez a tu app su parte de Angular (unos 6,5 kB crudos, 2,3 kB gzip).',
+          text: 'Por ejemplo, Pagination carga el selector de registros por página (Select, aria y el overlay: unos 170 kB crudos, 47 kB gzip) con `@defer`, solo si usas `pageSizeOptions`. `@defer` suma una vez a tu app su parte de Angular (unos 6,5 kB crudos, 2,3 kB gzip).',
+        },
+        {
+          kind: 'text',
+          text: 'Importar desde la carpeta de un componente lo trae entero. Dos piezas que se usan solas pesan mucho menos desde su archivo: `MimiBlock` de `@/components/ui/loading/block` (62 kB menos) y `mimiTableState` de `@/components/ui/table/table-state` (49 kB menos).',
+        },
+        {
+          kind: 'text',
+          text: 'El CSS es distinto: Tailwind genera las clases de todo lo que hay en `src/`, lo uses o no. Con todos los componentes copiados y un solo botón en pantalla son 279 kB de CSS de más (35 kB gzip), así que instala solo lo que uses y borra la carpeta de lo que dejes de usar.',
         },
         {
           kind: 'text',

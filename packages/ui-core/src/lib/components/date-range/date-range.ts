@@ -23,12 +23,12 @@ import {
   mimiFormatDate,
   mimiIsDate,
 } from '@/components/ui/calendar/dates';
+import { MimiPopover, MimiPopoverContent, MimiPopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/components/ui/utils/cn';
 import {
   MIMI_DATE_PANEL_CLASSES,
   MIMI_DATE_TRIGGER_CLASSES,
-} from '@/components/ui/date-picker/date-picker';
-import { MimiPopover, MimiPopoverContent, MimiPopoverTrigger } from '@/components/ui/popover';
-import { cn } from '@/components/ui/utils/cn';
+} from '@/components/ui/utils/date-field';
 import { MimiLight } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
 import type { MimiOverlayPresentation } from '@/components/ui/utils/overlay-config';

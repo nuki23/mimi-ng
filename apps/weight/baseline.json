@@ -5,8 +5,8 @@
     "jsGzip": 0,
     "later": 0,
     "laterGzip": 0,
-    "css": 59187,
-    "cssGzip": 8768
+    "css": 59150,
+    "cssGzip": 8765
   },
   "accordion": {
     "lines": 473,
@@ -14,8 +14,8 @@
     "jsGzip": 19947,
     "later": 0,
     "laterGzip": 0,
-    "css": 72093,
-    "cssGzip": 11228
+    "css": 72056,
+    "cssGzip": 11222
   },
   "stepper": {
     "lines": 734,
@@ -23,8 +23,8 @@
     "jsGzip": 27436,
     "later": 0,
     "laterGzip": 0,
-    "css": 75761,
-    "cssGzip": 11847
+    "css": 75724,
+    "cssGzip": 11841
   },
   "avatar": {
     "lines": 308,
@@ -32,8 +32,8 @@
     "jsGzip": 19996,
     "later": 0,
     "laterGzip": 0,
-    "css": 66230,
-    "cssGzip": 10187
+    "css": 66193,
+    "cssGzip": 10182
   },
   "badge": {
     "lines": 280,
@@ -41,8 +41,8 @@
     "jsGzip": 14668,
     "later": 0,
     "laterGzip": 0,
-    "css": 68941,
-    "cssGzip": 10589
+    "css": 68904,
+    "cssGzip": 10583
   },
   "button": {
     "lines": 649,
@@ -50,8 +50,8 @@
     "jsGzip": 20667,
     "later": 0,
     "laterGzip": 0,
-    "css": 92797,
-    "cssGzip": 13548
+    "css": 92760,
+    "cssGzip": 13542
   },
   "button-group": {
     "lines": 214,
@@ -59,8 +59,8 @@
     "jsGzip": 13912,
     "later": 0,
     "laterGzip": 0,
-    "css": 69117,
-    "cssGzip": 10295
+    "css": 69080,
+    "cssGzip": 10289
   },
   "card": {
     "lines": 372,
@@ -68,152 +68,152 @@
     "jsGzip": 14955,
     "later": 0,
     "laterGzip": 0,
-    "css": 76037,
-    "cssGzip": 11900
+    "css": 76000,
+    "cssGzip": 11895
   },
   "checkbox": {
-    "lines": 732,
-    "js": 115750,
-    "jsGzip": 36314,
+    "lines": 738,
+    "js": 98898,
+    "jsGzip": 31234,
     "later": 0,
     "laterGzip": 0,
-    "css": 99089,
-    "cssGzip": 13639
+    "css": 99052,
+    "cssGzip": 13636
   },
   "confirm": {
-    "lines": 2388,
-    "js": 181283,
-    "jsGzip": 54296,
+    "lines": 2416,
+    "js": 181671,
+    "jsGzip": 54421,
     "later": 0,
     "laterGzip": 0,
-    "css": 102062,
-    "cssGzip": 15384
+    "css": 102025,
+    "cssGzip": 15376
   },
   "context-menu": {
-    "lines": 3341,
-    "js": 263832,
-    "jsGzip": 74989,
+    "lines": 3422,
+    "js": 264033,
+    "jsGzip": 75145,
     "later": 0,
     "laterGzip": 0,
-    "css": 94659,
-    "cssGzip": 15145
+    "css": 94622,
+    "cssGzip": 15140
   },
   "dialog": {
-    "lines": 1612,
+    "lines": 1604,
     "js": 150885,
     "jsGzip": 45180,
     "later": 0,
     "laterGzip": 0,
-    "css": 77069,
-    "cssGzip": 12281
+    "css": 77032,
+    "cssGzip": 12275
   },
   "tabs": {
-    "lines": 941,
-    "js": 112736,
-    "jsGzip": 35768,
+    "lines": 977,
+    "js": 113124,
+    "jsGzip": 35897,
     "later": 0,
     "laterGzip": 0,
-    "css": 84289,
-    "cssGzip": 13410
+    "css": 84252,
+    "cssGzip": 13403
   },
   "toast": {
-    "lines": 2239,
-    "js": 121293,
-    "jsGzip": 38108,
+    "lines": 2254,
+    "js": 121410,
+    "jsGzip": 38141,
     "later": 0,
     "laterGzip": 0,
-    "css": 102617,
-    "cssGzip": 15093
+    "css": 102580,
+    "cssGzip": 15089
   },
   "pagination": {
-    "lines": 5831,
-    "js": 194881,
-    "jsGzip": 59847,
-    "later": 172985,
-    "laterGzip": 47406,
-    "css": 150184,
-    "cssGzip": 21359
+    "lines": 5857,
+    "js": 181214,
+    "jsGzip": 55786,
+    "later": 172159,
+    "laterGzip": 47423,
+    "css": 150147,
+    "cssGzip": 21357
   },
   "data-table": {
-    "lines": 10887,
-    "js": 423822,
-    "jsGzip": 118533,
-    "later": 68504,
-    "laterGzip": 19021,
-    "css": 189963,
+    "lines": 10803,
+    "js": 406742,
+    "jsGzip": 113823,
+    "later": 66476,
+    "laterGzip": 18634,
+    "css": 189926,
     "cssGzip": 27174
   },
   "sheet": {
-    "lines": 1480,
-    "js": 168486,
-    "jsGzip": 50001,
+    "lines": 1529,
+    "js": 168863,
+    "jsGzip": 50169,
     "later": 0,
     "laterGzip": 0,
-    "css": 82405,
-    "cssGzip": 13291
+    "css": 82368,
+    "cssGzip": 13285
   },
   "loading": {
-    "lines": 768,
+    "lines": 789,
     "js": 130201,
-    "jsGzip": 38822,
+    "jsGzip": 38842,
     "later": 0,
     "laterGzip": 0,
-    "css": 68705,
-    "cssGzip": 10521
+    "css": 68668,
+    "cssGzip": 10515
   },
   "table": {
-    "lines": 1008,
-    "js": 55767,
-    "jsGzip": 17778,
+    "lines": 1054,
+    "js": 55771,
+    "jsGzip": 17786,
     "later": 0,
     "laterGzip": 0,
-    "css": 74479,
-    "cssGzip": 11846
+    "css": 74442,
+    "cssGzip": 11840
   },
   "input-mask": {
     "lines": 875,
-    "js": 119599,
-    "jsGzip": 37472,
+    "js": 104519,
+    "jsGzip": 32968,
     "later": 0,
     "laterGzip": 0,
-    "css": 93634,
-    "cssGzip": 13462
+    "css": 93597,
+    "cssGzip": 13459
   },
   "input-otp": {
-    "lines": 687,
-    "js": 122763,
-    "jsGzip": 38832,
+    "lines": 721,
+    "js": 106298,
+    "jsGzip": 33950,
     "later": 0,
     "laterGzip": 0,
-    "css": 72938,
-    "cssGzip": 11571
+    "css": 72901,
+    "cssGzip": 11566
   },
   "input-group": {
     "lines": 887,
-    "js": 113986,
-    "jsGzip": 34670,
+    "js": 98940,
+    "jsGzip": 30294,
     "later": 0,
     "laterGzip": 0,
-    "css": 98386,
-    "cssGzip": 14007
+    "css": 98349,
+    "cssGzip": 14003
   },
   "number-input": {
-    "lines": 1078,
-    "js": 118005,
-    "jsGzip": 36978,
+    "lines": 1079,
+    "js": 102300,
+    "jsGzip": 32208,
     "later": 0,
     "laterGzip": 0,
-    "css": 93833,
-    "cssGzip": 13497
+    "css": 93796,
+    "cssGzip": 13493
   },
   "password": {
-    "lines": 1180,
-    "js": 140596,
-    "jsGzip": 44567,
+    "lines": 1181,
+    "js": 125555,
+    "jsGzip": 40253,
     "later": 0,
     "laterGzip": 0,
-    "css": 100185,
-    "cssGzip": 14357
+    "css": 100148,
+    "cssGzip": 14354
   },
   "progress": {
     "lines": 382,
@@ -221,44 +221,44 @@
     "jsGzip": 18388,
     "later": 0,
     "laterGzip": 0,
-    "css": 71174,
-    "cssGzip": 11211
+    "css": 71137,
+    "cssGzip": 11207
   },
   "sortable-list": {
-    "lines": 1242,
-    "js": 172763,
-    "jsGzip": 51156,
+    "lines": 1254,
+    "js": 173164,
+    "jsGzip": 51367,
     "later": 0,
     "laterGzip": 0,
-    "css": 74087,
-    "cssGzip": 11563
+    "css": 74050,
+    "cssGzip": 11557
   },
   "slider": {
-    "lines": 928,
-    "js": 124194,
-    "jsGzip": 39134,
+    "lines": 929,
+    "js": 109149,
+    "jsGzip": 34805,
     "later": 0,
     "laterGzip": 0,
-    "css": 77986,
-    "cssGzip": 12051
+    "css": 77949,
+    "cssGzip": 12045
   },
   "combobox": {
-    "lines": 4882,
-    "js": 328905,
-    "jsGzip": 95629,
+    "lines": 4942,
+    "js": 314919,
+    "jsGzip": 91652,
     "later": 0,
     "laterGzip": 0,
-    "css": 124519,
-    "cssGzip": 18608
+    "css": 124482,
+    "cssGzip": 18606
   },
   "command": {
-    "lines": 4008,
-    "js": 238573,
-    "jsGzip": 69697,
+    "lines": 3993,
+    "js": 238505,
+    "jsGzip": 69751,
     "later": 0,
     "laterGzip": 0,
-    "css": 104912,
-    "cssGzip": 16557
+    "css": 104875,
+    "cssGzip": 16551
   },
   "calendar": {
     "lines": 1431,
@@ -266,71 +266,71 @@
     "jsGzip": 28145,
     "later": 0,
     "laterGzip": 0,
-    "css": 83955,
-    "cssGzip": 12842
+    "css": 83918,
+    "cssGzip": 12833
   },
   "date-picker": {
-    "lines": 4156,
-    "js": 274277,
-    "jsGzip": 80641,
+    "lines": 4238,
+    "js": 260651,
+    "jsGzip": 76390,
     "later": 0,
     "laterGzip": 0,
-    "css": 124512,
-    "cssGzip": 18354
+    "css": 124475,
+    "cssGzip": 18352
   },
   "time-picker": {
-    "lines": 3453,
-    "js": 263309,
-    "jsGzip": 77621,
+    "lines": 3536,
+    "js": 248522,
+    "jsGzip": 73408,
     "later": 0,
     "laterGzip": 0,
-    "css": 120267,
-    "cssGzip": 17742
+    "css": 120810,
+    "cssGzip": 17808
   },
   "rating": {
-    "lines": 751,
-    "js": 129053,
-    "jsGzip": 40729,
+    "lines": 752,
+    "js": 114013,
+    "jsGzip": 36346,
     "later": 0,
     "laterGzip": 0,
-    "css": 68692,
-    "cssGzip": 10717
+    "css": 68655,
+    "cssGzip": 10710
   },
   "date-range": {
-    "lines": 4575,
-    "js": 283983,
-    "jsGzip": 82244,
+    "lines": 4362,
+    "js": 264524,
+    "jsGzip": 77529,
     "later": 0,
     "laterGzip": 0,
-    "css": 126458,
-    "cssGzip": 18618
+    "css": 126421,
+    "cssGzip": 18616
   },
   "file-upload": {
-    "lines": 1968,
-    "js": 167831,
-    "jsGzip": 52192,
+    "lines": 1969,
+    "js": 152788,
+    "jsGzip": 47278,
     "later": 0,
     "laterGzip": 0,
-    "css": 109589,
-    "cssGzip": 16326
+    "css": 109552,
+    "cssGzip": 16320
   },
   "color-picker": {
-    "lines": 3874,
-    "js": 278518,
-    "jsGzip": 80067,
+    "lines": 3937,
+    "js": 264844,
+    "jsGzip": 76231,
     "later": 0,
     "laterGzip": 0,
-    "css": 124477,
-    "cssGzip": 18567
+    "css": 124440,
+    "cssGzip": 18564
   },
   "tags-input": {
-    "lines": 1135,
-    "js": 139822,
-    "jsGzip": 45144,
+    "lines": 1137,
+    "js": 122963,
+    "jsGzip": 39894,
     "later": 0,
     "laterGzip": 0,
-    "css": 99580,
-    "cssGzip": 14379
+    "css": 99543,
+    "cssGzip": 14375
   },
   "scroll-area": {
     "lines": 213,
@@ -338,26 +338,26 @@
     "jsGzip": 14286,
     "later": 0,
     "laterGzip": 0,
-    "css": 75168,
-    "cssGzip": 10971
+    "css": 75131,
+    "cssGzip": 10965
   },
   "radio-group": {
-    "lines": 880,
-    "js": 128224,
-    "jsGzip": 39681,
+    "lines": 881,
+    "js": 113179,
+    "jsGzip": 35237,
     "later": 0,
     "laterGzip": 0,
-    "css": 77923,
-    "cssGzip": 11720
+    "css": 77886,
+    "cssGzip": 11712
   },
   "toggle-group": {
-    "lines": 949,
-    "js": 131330,
-    "jsGzip": 41179,
+    "lines": 950,
+    "js": 116285,
+    "jsGzip": 36722,
     "later": 0,
     "laterGzip": 0,
-    "css": 83308,
-    "cssGzip": 12929
+    "css": 83271,
+    "cssGzip": 12923
   },
   "toolbar": {
     "lines": 881,
@@ -365,53 +365,53 @@
     "jsGzip": 30382,
     "later": 0,
     "laterGzip": 0,
-    "css": 87666,
-    "cssGzip": 13170
+    "css": 87629,
+    "cssGzip": 13164
   },
   "dropdown-menu": {
-    "lines": 3220,
-    "js": 255908,
-    "jsGzip": 72480,
+    "lines": 3287,
+    "js": 256348,
+    "jsGzip": 72741,
     "later": 0,
     "laterGzip": 0,
-    "css": 95119,
-    "cssGzip": 15189
+    "css": 95082,
+    "cssGzip": 15184
   },
   "form-field": {
-    "lines": 718,
+    "lines": 720,
     "js": 70998,
     "jsGzip": 23195,
     "later": 0,
     "laterGzip": 0,
-    "css": 67365,
-    "cssGzip": 10422
+    "css": 67328,
+    "cssGzip": 10417
   },
   "input": {
-    "lines": 695,
-    "js": 97104,
-    "jsGzip": 30267,
+    "lines": 696,
+    "js": 80245,
+    "jsGzip": 25216,
     "later": 0,
     "laterGzip": 0,
-    "css": 92956,
-    "cssGzip": 13035
+    "css": 92919,
+    "cssGzip": 13032
   },
   "popover": {
-    "lines": 2211,
-    "js": 205335,
-    "jsGzip": 60169,
+    "lines": 2273,
+    "js": 205553,
+    "jsGzip": 60353,
     "later": 0,
     "laterGzip": 0,
-    "css": 86084,
-    "cssGzip": 13780
+    "css": 86047,
+    "cssGzip": 13774
   },
   "select": {
-    "lines": 4732,
-    "js": 317474,
-    "jsGzip": 90643,
+    "lines": 4757,
+    "js": 303294,
+    "jsGzip": 86781,
     "later": 0,
     "laterGzip": 0,
-    "css": 122133,
-    "cssGzip": 18218
+    "css": 122096,
+    "cssGzip": 18215
   },
   "separator": {
     "lines": 113,
@@ -419,8 +419,8 @@
     "jsGzip": 12727,
     "later": 0,
     "laterGzip": 0,
-    "css": 65742,
-    "cssGzip": 9971
+    "css": 65705,
+    "cssGzip": 9965
   },
   "skeleton": {
     "lines": 81,
@@ -428,8 +428,8 @@
     "jsGzip": 12042,
     "later": 0,
     "laterGzip": 0,
-    "css": 65573,
-    "cssGzip": 9994
+    "css": 65536,
+    "cssGzip": 9989
   },
   "empty": {
     "lines": 277,
@@ -437,8 +437,8 @@
     "jsGzip": 16139,
     "later": 0,
     "laterGzip": 0,
-    "css": 68115,
-    "cssGzip": 10588
+    "css": 68078,
+    "cssGzip": 10583
   },
   "timeline": {
     "lines": 303,
@@ -446,35 +446,35 @@
     "jsGzip": 16324,
     "later": 0,
     "laterGzip": 0,
-    "css": 70341,
-    "cssGzip": 11013
+    "css": 70304,
+    "cssGzip": 11007
   },
   "sidebar": {
-    "lines": 3732,
-    "js": 228953,
-    "jsGzip": 65498,
+    "lines": 3780,
+    "js": 225207,
+    "jsGzip": 64315,
     "later": 0,
     "laterGzip": 0,
-    "css": 128709,
-    "cssGzip": 19352
+    "css": 128672,
+    "cssGzip": 19349
   },
   "image-preview": {
-    "lines": 2414,
+    "lines": 2406,
     "js": 175250,
-    "jsGzip": 53252,
+    "jsGzip": 53254,
     "later": 0,
     "laterGzip": 0,
-    "css": 88798,
-    "cssGzip": 14185
+    "css": 88761,
+    "cssGzip": 14179
   },
   "switch": {
-    "lines": 683,
-    "js": 114390,
-    "jsGzip": 35815,
+    "lines": 684,
+    "js": 97529,
+    "jsGzip": 30689,
     "later": 0,
     "laterGzip": 0,
-    "css": 100915,
-    "cssGzip": 13880
+    "css": 100878,
+    "cssGzip": 13878
   },
   "tooltip": {
     "lines": 1100,
@@ -482,78 +482,105 @@
     "jsGzip": 35303,
     "later": 0,
     "laterGzip": 0,
-    "css": 74449,
-    "cssGzip": 11593
+    "css": 74412,
+    "cssGzip": 11586
   },
   "tree": {
-    "lines": 1891,
-    "js": 146798,
-    "jsGzip": 45455,
+    "lines": 1654,
+    "js": 122981,
+    "jsGzip": 39161,
     "later": 0,
     "laterGzip": 0,
-    "css": 114118,
-    "cssGzip": 16004
+    "css": 107392,
+    "cssGzip": 15428
   },
   "textarea": {
-    "lines": 671,
-    "js": 95059,
-    "jsGzip": 29535,
+    "lines": 672,
+    "js": 78201,
+    "jsGzip": 24496,
     "later": 0,
     "laterGzip": 0,
-    "css": 94426,
-    "cssGzip": 13281
+    "css": 94389,
+    "cssGzip": 13278
   },
   "input, con Reactive Forms": {
-    "lines": 695,
-    "js": 119328,
-    "jsGzip": 36168,
+    "lines": 696,
+    "js": 104183,
+    "jsGzip": 31274,
     "later": 0,
     "laterGzip": 0,
-    "css": 92956,
-    "cssGzip": 13035
+    "css": 92919,
+    "cssGzip": 13032
   },
   "input, con Signal Forms": {
-    "lines": 695,
+    "lines": 696,
     "js": 127531,
-    "jsGzip": 38693,
+    "jsGzip": 38694,
     "later": 0,
     "laterGzip": 0,
-    "css": 92956,
-    "cssGzip": 13035
+    "css": 92919,
+    "cssGzip": 13032
   },
   "pagination, con filas por página": {
-    "lines": 5831,
-    "js": 194915,
-    "jsGzip": 59861,
-    "later": 172985,
-    "laterGzip": 47407,
-    "css": 150184,
-    "cssGzip": 21359
+    "lines": 5857,
+    "js": 181248,
+    "jsGzip": 55789,
+    "later": 172159,
+    "laterGzip": 47426,
+    "css": 150147,
+    "cssGzip": 21357
   },
   "table, solo mimiTableState": {
-    "lines": 1008,
+    "lines": 1054,
     "js": 55415,
-    "jsGzip": 18261,
+    "jsGzip": 18248,
     "later": 0,
     "laterGzip": 0,
-    "css": 74479,
-    "cssGzip": 11846
+    "css": 74442,
+    "cssGzip": 11840
   },
-  "components.css del sitio": {
-    "css": 336086,
-    "cssGzip": 44401
+  "table, solo mimiTableState desde su archivo": {
+    "lines": 1054,
+    "js": 6557,
+    "jsGzip": 2481,
+    "later": 0,
+    "laterGzip": 0,
+    "css": 74442,
+    "cssGzip": 11840
   },
-  "blocks.css del sitio": {
-    "css": 325082,
-    "cssGzip": 42246
+  "loading, solo mimiBlock desde su archivo": {
+    "lines": 789,
+    "js": 67947,
+    "jsGzip": 22545,
+    "later": 0,
+    "laterGzip": 0,
+    "css": 68668,
+    "cssGzip": 10515
   },
   "nueve componentes juntos": {
-    "lines": 9737,
-    "js": 444401,
-    "jsGzip": 120339,
+    "lines": 9580,
+    "js": 427459,
+    "jsGzip": 115540,
     "later": 0,
     "laterGzip": 0,
-    "css": 172891,
-    "cssGzip": 24625
+    "css": 172854,
+    "cssGzip": 24622
+  },
+  "button, con todos copiados": {
+    "lines": 32425,
+    "js": 68073,
+    "jsGzip": 20667,
+    "later": 0,
+    "laterGzip": 0,
+    "css": 371743,
+    "cssGzip": 48834
+  },
+  "components.css del sitio": {
+    "css": 333886,
+    "cssGzip": 44284
+  },
+  "blocks.css del sitio": {
+    "css": 322666,
+    "cssGzip": 42101
   }
 }

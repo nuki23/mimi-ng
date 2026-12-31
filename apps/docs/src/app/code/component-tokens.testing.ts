@@ -77,8 +77,11 @@ export const FOLDER: Record<TokenComponent, string | readonly string[]> = {
  */
 const SHARED_SOURCES: Partial<Record<TokenComponent, readonly string[]>> = {
   input: ['utils/field-styles.ts'],
+  // La caja, que comparte con Tree, y el disparador de los campos de fecha y de hora.
+  checkbox: ['utils/checkbox-box.ts'],
+  date: ['utils/date-field.ts'],
   // Las celdas y encabezados de la Data Table son los de la capa base (R.20).
-  dataTable: ['components/table/table.ts'],
+  dataTable: ['components/table/table.ts', 'components/table/table-styles.ts'],
   // La hoja común (R.34): el Sheet público es una capa fina sobre ella.
   sheet: ['utils/sheet.ts'],
 };

@@ -132,6 +132,21 @@ const EXTRAS = {
     `{{ state.rows().length }}`,
     `protected readonly state = mimiTableState([{ id: 1 }]);`,
   ],
+  // Desde su archivo: el `index.ts` trae el componente entero.
+  'table, solo mimiTableState desde su archivo': [
+    'table',
+    ui('table/table-state', 'mimiTableState'),
+    '',
+    `{{ state.rows().length }}`,
+    `protected readonly state = mimiTableState([{ id: 1 }]);`,
+  ],
+  'loading, solo mimiBlock desde su archivo': [
+    'loading',
+    ui('loading/block', 'MimiBlock'),
+    'MimiBlock',
+    `<div [mimiBlock]="on()">Contenido</div>`,
+    `protected readonly on = signal(false);`,
+  ],
 };
 
 const app = ([
@@ -202,6 +217,13 @@ export function casesFor(components) {
   for (const [name, [component, ...use]] of Object.entries(EXTRAS)) {
     cases[name] = { install: [component], source: app(use) };
   }
-  if (components.length) cases['nueve componentes juntos'] = together();
+  if (components.length) {
+    cases['nueve componentes juntos'] = together();
+    // Lo copiado y no usado: no suma JS, pero Tailwind genera su CSS igual.
+    cases['button, con todos copiados'] = {
+      install: ['button', ...components],
+      source: app(USES.button),
+    };
+  }
   return cases;
 }
