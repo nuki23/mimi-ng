@@ -201,6 +201,29 @@ describe('ng g mimi-theme', () => {
     expect(forced.readContent('/.mimi/base/theme/nube.ts.modificado')).toBe(mine);
   });
 
+  it('un segundo --overwrite no pisa la copia que guardó el primero (0.13.0)', async () => {
+    const { run, tree, warnings } = await initialized();
+    let current = await run('mimi-theme', { name: 'nube' }, tree);
+    const file = `/${UI}/theme/nube.ts`;
+    const saved = '/.mimi/base/theme/nube.ts';
+    const overwriteWith = async (content: string) => {
+      current.overwrite(file, content);
+      current = await run('mimi-theme', { name: 'nube', overwrite: true }, current);
+    };
+    await overwriteWith('// lo primero\n');
+    await overwriteWith('// lo segundo\n');
+    expect(current.readContent(`${saved}.modificado`)).toBe('// lo primero\n');
+    expect(current.readContent(`${saved}.2.modificado`)).toBe('// lo segundo\n');
+    // Lo mismo otra vez no se guarda dos veces.
+    await overwriteWith('// lo segundo\n');
+    expect(current.exists(`${saved}.3.modificado`)).toBe(false);
+    // Al quitar el tema se conservan las dos, y se dice dónde están.
+    current.delete(file);
+    current = await run('mimi', { components: ['badge'] }, current);
+    expect(current.readContent(`${saved}.2.modificado`)).toBe('// lo segundo\n');
+    expect(warnings().join('\n')).toContain('.mimi/base/theme/nube.ts.2.modificado');
+  });
+
   it('modificado sobre una versión anterior: tampoco, y mimi.json conserva la suya', async () => {
     const { run, tree, warnings } = await initialized();
     const first = await run('mimi-theme', { name: 'nube' }, tree);
