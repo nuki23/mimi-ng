@@ -48,7 +48,12 @@ describe('MimiListPill: la píldora de una lista', () => {
       borderRadius: '16px',
     }));
   });
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    // Primero los espías: uno puesto sobre un `stubGlobal` lo vuelve a poner al restaurarse, y las
+    // pruebas comparten la ventana con los demás archivos de su proceso.
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
 
   /** jsdom no maqueta: cada ítem mide 200 × 40. En el elemento, no en el prototipo (es de todos). */
   function measure(root: HTMLElement) {
