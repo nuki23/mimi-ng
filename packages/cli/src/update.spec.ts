@@ -53,6 +53,17 @@ describe('ng g mimi --all', () => {
     expect(snapshot(result)).toEqual(upToDate);
     expect(text()).toContain(`badge actualizado de ${OLD} a ${VERSION}`);
     expect(text()).toContain(`card actualizado de ${OLD} a ${VERSION}`);
+    // El Block que usa badge ya es el de esta versión: no hay nada que revisar en él.
+    expect(text()).not.toContain('Tu Block');
+  });
+
+  it('un Block que modificaste y usa algo que cambió: ahí sí lo dice', async () => {
+    const { tree, update, text } = await project(['badge', 'pricing-01']);
+    makeOld(tree, ['badge/']);
+    const file = `/${APP}/blocks/pricing-01/pricing-01.html`;
+    tree.overwrite(file, `${tree.readContent(file)}<!-- mío -->\n`);
+    await update({ all: true });
+    expect(text()).toContain('Tu Block pricing-01 usa badge');
   });
 
   it('lo que modificaste sigue las reglas de siempre: no se toca nada sin que lo digas', async () => {

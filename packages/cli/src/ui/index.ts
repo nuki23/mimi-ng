@@ -891,9 +891,16 @@ function blocksUsingUpdated(
   itemOf: (file: string) => string,
 ): string[] {
   const updated = new Set(report.updated.map(({ file }) => itemOf(file)));
+  // Uno que se revisó y ya es el de esta versión no necesita nada (con --all, casi todos).
+  const upToDate = new Set([...report.unchanged, ...report.created, ...report.overwritten]);
   const messages: string[] = [];
   for (const block of Object.keys(plan.config.blocks ?? {}).sort()) {
     if (updated.has(block) || registry.items[block]?.type !== 'block') continue;
+    if (
+      plan.items.includes(block) &&
+      itemFiles(block, plan.pages).every((file) => upToDate.has(file))
+    )
+      continue;
     const used = resolveItems(block).filter(
       (item) => updated.has(item) && registry.items[item].type === 'component',
     );

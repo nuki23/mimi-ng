@@ -117,6 +117,27 @@ describe('filtros de la CI (14/12/2026)', () => {
     expect(on).toContain('  workflow_dispatch:');
   });
 
+  it('«Actualizar con la CLI»: Linux y Windows, con el mismo filtro, y sin ser obligatorio (0.13.0)', () => {
+    const file = '.github/workflows/cli-actualiza.yml';
+    const yml = ciRead(file);
+    const paths = [
+      "      - 'packages/**'",
+      "      - 'pnpm-lock.yaml'",
+      "      - 'package.json'",
+      "      - '.github/scripts/cli-actualiza.mjs'",
+      `      - '${file}'`,
+    ].join('\n');
+    expect(ciOnBlock(yml)).toContain(`  pull_request:\n    paths:\n${paths}`);
+    expect(ciOnBlock(yml)).toContain(
+      `  push:\n    branches: [main, 'auto/**']\n    paths:\n${paths}`,
+    );
+    expect(yml).toContain('        os: [ubuntu-latest, windows-latest]\n');
+    expect(yml).toContain('    timeout-minutes: 40\n');
+    expect(yml).toContain('node .github/scripts/cli-actualiza.mjs ');
+    expect(yml).not.toContain('continue-on-error');
+    for (const name of ciCheckNames(file)) expect(REQUIRED_CHECKS).not.toContain(name);
+  });
+
   it('«ng next · npm» corre solo con el cron y a mano, no en PR ni en push (M.38)', () => {
     const yml = ciRead('.github/workflows/cli-clean-projects.yml');
     const strategy = /\n {4}strategy:\n([\s\S]*?)\n {4}steps:/.exec(yml)![1];
