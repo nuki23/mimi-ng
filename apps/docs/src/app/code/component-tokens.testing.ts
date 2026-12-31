@@ -17,59 +17,15 @@ const LIB = `${tokensNode.cwd()}/packages/ui-core/src/lib`;
 /** Un archivo de ui-core, por su ruta desde `src/lib`. */
 export const readLib = (path: string) => tokensFs.readFileSync(`${LIB}/${path}`, 'utf8');
 
-/** Carpeta del componente; una lista si la tabla es de varios (el calendario y sus campos). */
-export const FOLDER: Record<TokenComponent, string | readonly string[]> = {
-  avatar: 'avatar',
-  badge: 'badge',
-  button: 'button',
-  card: 'card',
-  checkbox: 'checkbox',
-  formField: 'form-field',
-  input: 'input',
-  separator: 'separator',
-  skeleton: 'skeleton',
-  switch: 'switch',
-  textarea: 'textarea',
-  popover: 'popover',
-  tooltip: 'tooltip',
-  menu: 'menu',
-  select: 'select',
-  dialog: 'dialog',
-  confirm: 'confirm',
-  toast: 'toast',
-  tabs: 'tabs',
-  toolbar: 'toolbar',
-  pagination: 'pagination',
-  toggleGroup: 'toggle-group',
-  progress: 'progress',
-  numberInput: 'number-input',
-  password: 'password',
-  inputMask: 'input-mask',
-  inputOtp: 'input-otp',
-  chip: 'chip',
-  tagsInput: 'tags-input',
-  slider: 'slider',
-  combobox: 'combobox',
+/** Las tablas cuya carpeta no se llama como ellas (el calendario y sus campos comparten una). */
+const FOLDERS: Partial<Record<TokenComponent, readonly string[]>> = {
   date: ['calendar', 'date-picker', 'date-range'],
-  fileUpload: 'file-upload',
-  colorPicker: 'color-picker',
-  tree: 'tree',
-  sortable: 'sortable-list',
-  command: 'command',
-  dataTable: 'data-table',
-  loading: 'loading',
-  sheet: 'sheet',
-  accordion: 'accordion',
-  stepper: 'stepper',
-  empty: 'empty',
-  radioGroup: 'radio-group',
-  scrollArea: 'scroll-area',
-  timePicker: 'time-picker',
-  rating: 'rating',
-  timeline: 'timeline',
-  imagePreview: 'image-preview',
-  sidebar: 'sidebar',
+  sortable: ['sortable-list'],
 };
+
+/** Las carpetas de una tabla: su nombre con guiones (`inputOtp` → `input-otp`), si no dice otra. */
+const foldersOf = (component: TokenComponent) =>
+  FOLDERS[component] ?? [component.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)];
 
 /**
  * Utilidades que llevan los tokens de un componente: los estados de los campos
@@ -88,8 +44,7 @@ const SHARED_SOURCES: Partial<Record<TokenComponent, readonly string[]>> = {
 
 /** Código del componente (sin pruebas). */
 export function source(component: TokenComponent): string {
-  const folders = FOLDER[component];
-  const own = (typeof folders === 'string' ? [folders] : folders).flatMap((folder) =>
+  const own = foldersOf(component).flatMap((folder) =>
     tokensFs
       .readdirSync(`${LIB}/components/${folder}`)
       .filter((f) => f.endsWith('.ts') && !f.endsWith('.spec.ts'))

@@ -307,13 +307,16 @@ export class MimiHighlight {
 
 /**
  * Un popup de combobox que no hace nada: la lista de `ngComboboxWidget` lo pide por DI, y fuera de
- * un combobox no hay ninguno.
+ * un combobox no hay ninguno. Son miembros internos de aria, los únicos que usa Mimi: con su tipo de
+ * verdad, si una versión nueva los cambia, tu app lo dice al compilar.
  */
-const NO_POPUP = {
+const NO_POPUP: Pick<ComboboxPopup, '_registerWidget' | '_unregisterWidget'> & {
+  _pattern: Pick<ComboboxPopup['_pattern'], 'onFocusin' | 'onFocusout'>;
+} = {
   _registerWidget: () => undefined,
   _unregisterWidget: () => undefined,
   _pattern: { onFocusin: () => undefined, onFocusout: () => undefined },
-} as unknown as ComboboxPopup;
+};
 
 /**
  * Uso interno: una `mimi-option-list` dentro de este elemento funciona sola, sin combobox

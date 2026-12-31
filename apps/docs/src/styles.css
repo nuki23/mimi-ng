@@ -7,21 +7,19 @@
 @import '@angular/cdk/overlay-prebuilt.css';
 
 @source '.';
-/* Sin esto Tailwind no genera las clases que usan los componentes de ui-core */
-@source '../../../packages/ui-core/src';
+/* Sin esto Tailwind no genera las clases que usan los componentes de ui-core. Solo los que se ven
+   sin components.css (M.23): la cabecera, la portada y las guías. Los demás van en esa hoja, y un
+   componente nuevo no se agrega aquí, salvo que lo use la cabecera, la portada o una guía (desde
+   la 0.13.0; antes se escribían los 50 que no van).
+   Dropdown Menu y Menu: los menús «Idioma» y «Tema» de la cabecera, cuyo disparador lleva clases en
+   el botón de la cabecera, fuera del alcance de components.css. Sheet: el menú del teléfono. Toast:
+   su contenedor se monta en el body, y una regla de `@scope` no alcanza a la raíz de su ámbito.
+   Command no está: el buscador (Ctrl K) se abre cuando llega components.css
+   (`afterComponentsStyles`). Los Blocks tienen su propia hoja (blocks.css, B.1-h). */
+@source '../../../packages/ui-core/src/lib/{theme,utils}';
+@source '../../../packages/ui-core/src/lib/components/{badge,button,card,dropdown-menu,menu,sheet,tabs,toast}';
 @source not '../../../packages/ui-core/src/**/*.spec.ts';
-/* Los Blocks van en su propia hoja (blocks.css), que solo carga su vista previa (B.1-h). */
-@source not '../../../packages/ui-core/src/lib/blocks';
-/* Las páginas de componentes y los componentes que solo usan ellas van en components.css (M.23),
-   que carga /docs/components/…; aquí quedan los que usa el resto del sitio (shell, inicio, Tema,
-   Instalación y los Blocks). Un componente nuevo que use el resto del sitio se agrega a la
-   lista de «ya incluidos» (no se excluye). Dropdown Menu y Menu, desde el 08/12/2026: los menús
-   «Idioma» y «Tema» de la cabecera (diseño nuevo; el disparador lleva clases en el botón de la
-   cabecera, fuera del alcance de components.css). Sheet sigue aquí: el menú del teléfono.
-   Desde la 0.9.7 (M.55), fuera de esta hoja: Command (el buscador Ctrl K y el menú de secciones
-   solo lo pintan en un overlay, donde vale components.css; se abren cuando llega, con
-   `afterComponentsStyles`) y Accordion, Loading, Stepper y Table, que el sitio no usa fuera de
-   las páginas que ya cargan components.css. */
+/* Las páginas de componentes: también en components.css. */
 @source not './app/pages/docs/components';
 /* La plantilla de las páginas de componentes (app-doc-page, DP.0) solo la usan esas páginas. */
 @source not './app/doc-page';
@@ -32,20 +30,14 @@
 /* La app de ejemplo de la portada (1.0-16): también en components.css, que llega después del
    título; usa Calendar, Table, Pagination y otros que no están en esta hoja. */
 @source not './app/pages/home/live';
-/* Desde la 0.10.0, también fuera: Avatar, Checkbox, Confirm, Dialog, Popover y Switch (solo los usan
-   páginas de /docs que piden components.css) y las páginas «Estados» y «Tema». */
+/* Desde la 0.10.0, también fuera: las páginas «Estados» y «Tema», que piden components.css. */
 @source not './app/pages/docs/states';
 @source not './app/pages/docs/theme';
-@source not '../../../packages/ui-core/src/lib/components/{avatar,checkbox,confirm,dialog,popover,switch}';
-/* Desde la 0.11.0, también fuera: los campos (Input, Select, Form Field, Option List y sus estados,
-   `utils/field-styles.ts`) y Toggle Group, con el panel de «Uso» y la tarjeta de los ejemplos. La
-   primera pantalla no los usa. Las dos tarjetas de la portada que sí esperan a components.css
-   (`injectComponentsStyled`), y las páginas de los Blocks la piden. Toast se queda: su contenedor
-   se monta en el body, y una regla de `@scope` no alcanza a la raíz de su ámbito. */
-@source not '../../../packages/ui-core/src/lib/components/{form-field,input,option-list,select,toggle-group}';
+/* Desde la 0.11.0, también fuera: los estados de los campos, con el panel de «Uso» y la tarjeta de
+   los ejemplos. La primera pantalla no los usa. Las dos tarjetas de la portada que sí esperan a
+   components.css (`injectComponentsStyled`), y las páginas de los Blocks la piden. */
 @source not '../../../packages/ui-core/src/lib/utils/{checkbox-box,date-field,field-styles,picked}.ts';
 @source not './app/page-v2/{example-card,playground}.ts';
-@source not '../../../packages/ui-core/src/lib/components/{accordion,button-group,calendar,chip,color-picker,combobox,command,context-menu,data-table,date-picker,date-range,empty,file-upload,image-preview,input-group,input-mask,input-otp,loading,number-input,pagination,password,progress,radio-group,rating,scroll-area,separator,sidebar,skeleton,slider,sortable-list,stepper,table,tags-input,textarea,time-picker,timeline,toolbar,tooltip,tree}';
 
 /* El alto de la cabecera fija y un poco más: lo que recibe el foco (Mayús+Tab) o es el destino de
    un enlace no queda detrás de ella (WCAG 2.4.11). */

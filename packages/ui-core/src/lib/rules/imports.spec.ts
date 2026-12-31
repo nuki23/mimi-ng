@@ -195,6 +195,19 @@ describe('importaciones de ui-core', () => {
     expect(offenders).toEqual([]);
   });
 
+  it('un miembro interno de aria solo se toca en option-list (spec, 1)', () => {
+    // Leerlo (`popup._x`) o nombrarlo (`Pick<ComboboxPopup, '_x'>`).
+    const member = /\._[a-z]\w*|'_(?!blank)[a-z]\w*'/;
+    const users = files
+      .filter((file) => !file.endsWith('.spec.ts'))
+      .filter((file) => {
+        const code = fs.readFileSync(file, 'utf8');
+        return /from '@angular\//.test(code) && member.test(code);
+      })
+      .map((file) => path.relative(ROOT, file).replaceAll('\\', '/'));
+    expect(users).toEqual(['components/option-list/option-list.ts']);
+  });
+
   it('la regla detecta entry points y símbolos privados', () => {
     const from = (spec: string) => ` from '@angular/${spec}';`;
     expect(privateAngularImports(`import { X }${from('cdk/private')}`)).toEqual(['cdk/private']);

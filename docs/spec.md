@@ -22,6 +22,7 @@ Librería de componentes UI para **Angular 22** y **Tailwind CSS 4** que se dist
 ### Reglas del código que se entrega
 
 - **Solo APIs documentadas de Angular.** El código que la CLI copia queda en el proyecto de cada usuario: si dependiera de un detalle interno de Angular y ese detalle cambiara, tras un `ng update` el componente dejaría de funcionar sin ningún aviso, y la corrección de Mimi no le llegaría sola. Por eso no se usan símbolos `ɵ`, clases internas ni comportamientos no documentados, aunque ahorren código o peso. Ver el costo aceptado en la sección 8 (`field-state` y Signal Forms).
+  - **Una excepción, conocida desde la 0.13.0:** la hoja del teléfono de Select sin buscador. Ahí la lista funciona sin combobox, y `ngComboboxWidget` pide uno por DI: Mimi le da uno que no hace nada (`NO_POPUP`, en `option-list.ts`), con tres miembros internos de aria (`_registerWidget`, `_unregisterWidget` y `_pattern`). La forma pública es escribir dos veces la lista con sus más de veinte enlaces, una sin `ngComboboxWidget`: Angular no pone una directiva según una condición. Lleva el tipo real de aria, así que un cambio de nombre se ve al compilar, y dos pruebas de alarma: una por si aria pide algo más, otra por si otro archivo toca un miembro interno.
 
 ## 2. Stack
 
@@ -86,7 +87,10 @@ mimi-ng/
 │   │   └── src/lib/
 │   │       ├── theme/         # theme-base.css, types.ts, provider.ts
 │   │       ├── utils/         # cn.ts, control-styles.ts
-│   │       └── components/    # button/, input/, card/…
+│   │       ├── components/    # button/, input/, card/…, con sus pruebas al lado
+│   │       ├── blocks/        # login-01/, table-01/…
+│   │       ├── cross/         # pruebas de varios componentes a la vez (formularios, bordes, `readonly`…)
+│   │       └── rules/         # pruebas que leen el texto del código (importaciones, colores fijos…)
 │   └── cli/                   # @mimi-ng/cli (CommonJS, "type": "commonjs")
 │       ├── package.json       # "schematics": "./dist/collection.json", "ng-add": { "save": "devDependencies" }
 │       ├── tsconfig.json      # tsc → dist/ (module "nodenext" + package CJS = CommonJS)
@@ -105,7 +109,7 @@ mimi-ng/
 
 Angular CLI se ejecuta siempre desde la raíz. `ui-core` no tiene build propio: su target `test` compila con la configuración de `docs:build:development`. Hay un solo lockfile. Las dependencias de ui-core (`clsx`, `tailwind-merge`, `class-variance-authority`) están en su `package.json` y también en el de la raíz, porque las pruebas las resuelven desde la raíz del workspace (igual que en un proyecto real, donde las instala la app).
 
-Como Angular corre desde la raíz, el `styles.css` del showcase usa `@import 'tailwindcss' source(none)` y declara sus fuentes a mano (`apps/docs/src` y `packages/ui-core/src`, sin los `.spec.ts`); si no, Tailwind escanearía todo el repositorio (`docs/`, `CLAUDE.md`…) y generaría clases de más.
+Como Angular corre desde la raíz, el `styles.css` del showcase usa `@import 'tailwindcss' source(none)` y declara sus fuentes a mano (`apps/docs/src` y lo que usa de `packages/ui-core/src`, sin los `.spec.ts`; sección 6.1); si no, Tailwind escanearía todo el repositorio (`docs/`, `CLAUDE.md`…) y generaría clases de más.
 
 El showcase importa desde `ui-core` con alias de TypeScript, así lo que se ve en la documentación es exactamente lo que entrega la CLI. La versión de Mimi está solo en `packages/cli/package.json` (ui-core no tiene `version`; ver sección 12).
 
@@ -476,7 +480,7 @@ Regla para los componentes nuevos: variante y tono desde el principio, sin varia
   - **Formularios:** el Select funciona con Signal Forms, Reactive Forms y `ngModel`, con pruebas de los tres.
   - **Bundle:** aria y el CDK quedan en las rutas diferidas. El JS inicial solo sumó una vez los 2 kB de `hostDirectives` (G1.3).
   - **Lector de pantalla:** el autor probó con NVDA la página del Select (prueba general) y lee bien los componentes, sin problemas detectados. El árbol de accesibilidad de Chrome se revisó además por CDP (G1.5).
-  - **Rodeos:** todos usan API pública de aria (ningún entry point `private` ni símbolo `_`/`ɵ`). El Select necesita más que el menú, casi todos por el buscador dentro del panel. La lista completa, separada en «pegamento» y «choque», está más abajo, en «Rodeos de aria» (antes estaba en el plan, G1.5b).
+  - **Rodeos:** todos usan API pública de aria (ningún entry point `private` ni símbolo `_`/`ɵ`), menos la lista sin combobox del teléfono (sección 1, «Reglas del código que se entrega»). El Select necesita más que el menú, casi todos por el buscador dentro del panel. La lista completa, separada en «pegamento» y «choque», está más abajo, en «Rodeos de aria» (antes estaba en el plan, G1.5b).
 - **Los tres choques del Select y cómo se contienen:**
   - **Valor (dos choques):** aria desmarca la opción elegida al volver a elegirla (`toggleOne` en la selección simple explícita) y vacía el valor del listbox cuando la opción elegida queda fuera del filtro o la lista está vacía. Mimi no usa el `value` del listbox como valor del Select: es solo lo que se pinta (el check y `aria-selected`), y se le vuelve a escribir cada vez que aria lo cambia. El valor real vive en `MimiSelect` y solo cambia cuando Mimi elige una opción.
   - **Opción activa al buscar (tercero, encontrado en esta revisión por una prueba de alarma):** mientras no se haya usado el teclado en la lista, aria vuelve a activar la opción elegida cada vez que cambian las opciones. Al escribir en el buscador, el diseño pide que quede activa la primera coincidencia; con la elegida todavía en la lista, aria la reponía después del `gotoFirst()` de Mimi (con México elegido, «i» y Enter no cambiaban nada). Mimi lo contiene con una marca en la lista (`keep`): desde que cambia la búsqueda, repone la primera opción habilitada cada vez que cambian las opciones o aria mueve la activa, hasta que el usuario la mueve con las flechas o con el puntero. Al abrir con Fin (0.13.0), la misma marca repone la última. Usa solo `gotoFirst()`, `gotoIndex()` y `activeDescendant`, que son públicos.
@@ -970,9 +974,13 @@ El tema vive en `packages/ui-core/src/lib/theme/theme-base.css` (sus valores par
 @import 'tailwindcss' source(none);
 @import '@mimi-ng/ui-core/theme.css';
 @source '.';
-@source '../../../packages/ui-core/src';
+@source '../../../packages/ui-core/src/lib/{theme,utils}';
+@source '../../../packages/ui-core/src/lib/components/{badge,button,card,dropdown-menu,menu,sheet,tabs,toast}';
 @source not '../../../packages/ui-core/src/**/*.spec.ts';
+/* y los `@source not` de lo que va en components.css (sección 10) */
 ```
+
+Solo escanea los componentes que se ven sin `components.css`; un componente nuevo no toca este archivo, salvo que lo use la cabecera, la portada o una guía (0.13.0).
 
 **Variables `--mimi-*`** (todas en `:root`; las marcadas con ◐ se redefinen en `.dark`):
 
@@ -1478,7 +1486,7 @@ Los estados, iguales en todos (tokens de Input: `--mimi-input-border`, `-border-
 
 **La opción o el ítem activo con el teclado (22/11/2026, pedido del usuario).** El fondo suave (`accent`) da 1,1:1 a 1,2:1 frente al panel: no basta como indicador (WCAG 1.4.11 y 2.4.7). Con el teclado, la opción activa lleva además un **anillo interior de 2 px con el color del foco** (`shadow-[shadow:inset_0_0_0_2px_var(--mimi-ring)]`, el de Tree): 3,6:1 frente al panel y 3,3:1 frente al fondo suave en claro, 6,0:1 y 5,2:1 en oscuro (`theme/contrast.spec.ts`). **Con el puntero no cambia nada**: el hover sigue siendo solo el fondo. Cómo se sabe: la lista o el menú lleva `data-nav="keyboard" | "pointer"`, que cambia con el `InputModalityDetector` del CDK (una tecla → `keyboard`; ratón o toque → `pointer`) y con mover el puntero sobre la lista (→ `pointer`). En las listas con `aria-activedescendant` (`option-list`: Select, Combobox, Command) la clase es `in-data-[nav=keyboard]:data-[active=true]:…` (`MIMI_ACTIVE_RING_CLASSES`); en los menús con foco itinerante (`menu`: Dropdown y Context Menu, y sus submenús, que van dentro del panel) es `in-data-[nav=keyboard]:focus-visible:…`; Tree ya lo tenía con `focus-visible:`. En la hoja del teléfono (toque), sin anillo. Prueba: `active-ring.spec.ts`.
 
-- `packages/ui-core/src/lib/focus-styles.spec.ts` lo comprueba: cada `outline-none` está en una lista con el motivo (uno nuevo falla hasta revisarlo), y ninguno comparte bloque (líneas seguidas, una constante, un `cn()` o un `cva()`) con un anillo de contorno.
+- `packages/ui-core/src/lib/rules/focus-styles.spec.ts` lo comprueba: cada `outline-none` está en una lista con el motivo (uno nuevo falla hasta revisarlo), y ninguno comparte bloque (líneas seguidas, una constante, un `cn()` o un `cva()`) con un anillo de contorno.
 
 **`field-state.ts`**: `injectFieldState()` devuelve el estado del campo del elemento actual como signals (`invalid`, `touched`, `dirty`, `disabled`, `showError` = inválido y tocado o modificado, y `errors`: los errores normalizados como `MimiFieldError`, con `kind` en minúsculas, `message` y `params` con los nombres de Reactive Forms) y, desde la 0.13.0, `pending` (falta un validador asíncrono). Acepta una función para cuando el formulario se reinicia (sección 8). También define el token `MIMI_FIELD_CONTROL`, que proveen los controles para `mimi-form-field`, sea cual sea el sistema de formularios (spec, sección 8). Lo usan Input y Textarea, y lo usará `mimi-form-error`.
 
@@ -1730,7 +1738,7 @@ Son directivas de atributo sobre el elemento nativo, así que funcionan con los 
 
 Implementan **`FormValueControl<T>`** (o `FormCheckboxControl` para un booleano con `checked`) de `@angular/forms/signals`: un `value = model<T>()` (o `checked = model<boolean>()`), un `touch` output y, opcionalmente, los inputs `invalid`, `touched`, `disabled` y `required`, que Angular les pasa solo.
 
-**El contrato de los controles (0.13.0).** `packages/ui-core/src/lib/form-contract.spec.ts` recorre todos los controles con los tres sistemas. La lista sale del código: un control nuevo que no esté en la prueba la hace fallar. Lo que promete cada uno:
+**El contrato de los controles (0.13.0).** `packages/ui-core/src/lib/cross/form-contract.spec.ts` recorre todos los controles con los tres sistemas. La lista sale del código: un control nuevo que no esté en la prueba la hace fallar. Lo que promete cada uno:
 
 - **Valor:** se pinta el del formulario, y usar el control lo cambia y lo ensucia. Un valor vacío o de otro tipo no rompe la vista.
 - **Tocado:** al salir con Tab, aunque no se abra ni se cambie nada.
@@ -1759,7 +1767,7 @@ Verificado en Angular 22.3 con una prueba real: un control que implementa solo `
 - **El nombre de lo que un `<label for>` no alcanza** (Slider, Toggle Group, Tree, Rating…): Form Field pone `aria-labelledby` con su etiqueta, si el control no trae nombre propio, y lo quita cuando ya no hace falta. En un Slider de rango, en el grupo; la ayuda y el error describen a los dos pulgares.
 - `label` dibuja un `<label for>`. Un `<label>` propio (hijo directo) sin `for` también se enlaza. Si el control no tiene `id`, recibe uno. El mensaje se agrega al `aria-describedby` del control sin borrar el que tenga.
 - **`required` y los controles que son un `<button>`** (M.15, 23/11/2026; lo encontró axe, `aria-allowed-attr`): `aria-required` no está permitido en `role="button"`. Form Field lo pone solo en controles que lo admiten; si el control es un botón (Date Picker, Date Range, `mimi-color-input`, File Upload), agrega a su `aria-describedby` un texto oculto con el mensaje `required` de `provideMimiErrorMessages` («Este campo es obligatorio.»). Esos cuatro, con su propio `required` (Signal Forms), tampoco escriben `aria-required`: agregan a su descripción el texto `required` de sus textos (`MimiCalendarText`, `MimiColorPickerText` y `MimiFileUploadText`: «obligatorio»).
-- **Entradas comunes de los controles** (M.16, 26/11/2026; la prueba es `packages/ui-core/src/lib/common-inputs.spec.ts`). `aria-describedby` va en el elemento que se enfoca, con los ids del usuario delante de los propios, y Form Field suma los suyos sin repetir; el anfitrión no se queda con el atributo. `aria-labelledby` reemplaza el nombre (en los disparadores con valor visible, se le suma el valor; ver abajo).
+- **Entradas comunes de los controles** (M.16, 26/11/2026; la prueba es `packages/ui-core/src/lib/cross/common-inputs.spec.ts`). `aria-describedby` va en el elemento que se enfoca, con los ids del usuario delante de los propios, y Form Field suma los suyos sin repetir; el anfitrión no se queda con el atributo. `aria-labelledby` reemplaza el nombre (en los disparadores con valor visible, se le suma el valor; ver abajo).
 
   | Control                                                           | `readonly`                                                                                                | `aria-labelledby`                                                           | `aria-describedby`                                                                                                                            |
   | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2063,7 +2071,7 @@ Si el crecimiento es CSS de componentes o APIs de Angular, se sube el límite co
 ### Blocks (B.1)
 
 - **Vista previa en `iframe` (B.1-g).** Un Block responde al ancho de la ventana (`md:`, `lg:`): dentro de la página de docs se vería siempre en escritorio. `BlockFrame` (`pages/docs/blocks/block-frame.ts`) carga `/preview/blocks/<nombre>` en un `iframe` de 760px de alto con `title` «Vista previa de &lt;nombre&gt;», con selectores de ancho (Escritorio · Móvil, 375px), de modo (Claro · Oscuro; por defecto el del sitio) y de estado, y el enlace «Abrir en una pestaña». El modo se aplica en el `<html>` del documento del `iframe` (mismo origen); la vista previa sigue además la elección guardada del sitio (evento `storage`).
-- **Hoja aparte (B.1-h, decidido por el usuario el 07/11/2026; spike superado el 07/11/2026).** Las clases de los Blocks no van en el CSS global del sitio: `styles.css` excluye `packages/ui-core/src/lib/blocks` con `@source not`, y `apps/docs/src/blocks.css` (entrada de `styles` en `angular.json` con `bundleName: "blocks"` e `inject: false`, en la configuración por defecto y en la de producción) las genera con `@import 'tailwindcss/theme.css' layer(theme)`, `@import 'tailwindcss/utilities.css' layer(utilities) source(none)`, `@reference` al tema de Mimi (sin volver a emitir sus variables) y `@source` solo hacia los Blocks. La vista previa agrega `<link rel="stylesheet" href="blocks.css?v=<versión>">` al cargar (una vez). El build no le pone hash a esa hoja ni la enlaza en `index.html`; por eso el `href` lleva la versión de la CLI (`SITE.version`; M.22, opción elegida por el usuario el 07/12/2026): con cada versión publicada, el navegador pide la hoja nueva en vez de usar la de su caché. Un despliegue del sitio sin cambiar la versión sigue pudiendo servir la vieja hasta que caduque. Resultado del spike: con un Block de prueba con clases únicas, el CSS global quedó idéntico (mismo hash, 153,15 kB) y las clases salieron solo en `blocks.css`. **Límite conocido:** `blocks.css` va después del CSS global, así que una utilidad que esté en las dos hojas (por ejemplo, `flex-col` en un Block y en un componente) gana, en la vista previa, a una variante responsiva que solo esté en el CSS global (`sm:flex-row` interna de un componente) aplicada **al mismo elemento**. En el proyecto del usuario hay una sola hoja y no pasa. Cada Block se revisa en la vista previa.
+- **Hoja aparte (B.1-h, decidido por el usuario el 07/11/2026; spike superado el 07/11/2026).** Las clases de los Blocks no van en el CSS global del sitio: `styles.css` no escanea `packages/ui-core/src/lib/blocks`, y `apps/docs/src/blocks.css` (entrada de `styles` en `angular.json` con `bundleName: "blocks"` e `inject: false`, en la configuración por defecto y en la de producción) las genera con `@import 'tailwindcss/theme.css' layer(theme)`, `@import 'tailwindcss/utilities.css' layer(utilities) source(none)`, `@reference` al tema de Mimi (sin volver a emitir sus variables) y `@source` solo hacia los Blocks. La vista previa agrega `<link rel="stylesheet" href="blocks.css?v=<versión>">` al cargar (una vez). El build no le pone hash a esa hoja ni la enlaza en `index.html`; por eso el `href` lleva la versión de la CLI (`SITE.version`; M.22, opción elegida por el usuario el 07/12/2026): con cada versión publicada, el navegador pide la hoja nueva en vez de usar la de su caché. Un despliegue del sitio sin cambiar la versión sigue pudiendo servir la vieja hasta que caduque. Resultado del spike: con un Block de prueba con clases únicas, el CSS global quedó idéntico (mismo hash, 153,15 kB) y las clases salieron solo en `blocks.css`. **Límite conocido:** `blocks.css` va después del CSS global, así que una utilidad que esté en las dos hojas (por ejemplo, `flex-col` en un Block y en un componente) gana, en la vista previa, a una variante responsiva que solo esté en el CSS global (`sm:flex-row` interna de un componente) aplicada **al mismo elemento**. En el proyecto del usuario hay una sola hoja y no pasa. Cada Block se revisa en la vista previa.
 - **JS:** el Block se crea con `ViewContainerRef.createComponent` (no con `NgComponentOutlet`, que vive en `@angular/common`, en el chunk inicial, y sumaba ~2,4 kB al JS inicial); cada Block se carga diferido desde `BLOCK_PREVIEWS`.
 
 ### Despliegue
@@ -2125,7 +2133,7 @@ Mimi usa versionado semántico propio, independiente del de Angular: `0.x` mient
 
 ### La API que queda fija en la 1.0 (1.0-6, 26/11/2026)
 
-`docs/spec/api-1.0.md`: la convención de nombres (piezas, selectores, tipos `Mimi*`, valores `mimi*`, entradas comunes, eventos, textos, configuración global y tokens), los cambios de la 0.9.0 que la aplican (C1 a C9) y el inventario de cada componente, con los exports de su `index.ts`. `packages/ui-core/src/lib/api-1.0.spec.ts` compara esos exports con los `index.ts`: lo que entre o salga de la API pública pasa por el documento. Lo que solo usan otros componentes de Mimi no va en el índice: se importa del archivo (`@/components/ui/table/table`).
+`docs/spec/api-1.0.md`: la convención de nombres (piezas, selectores, tipos `Mimi*`, valores `mimi*`, entradas comunes, eventos, textos, configuración global y tokens), los cambios de la 0.9.0 que la aplican (C1 a C9) y el inventario de cada componente, con los exports de su `index.ts`. `packages/ui-core/src/lib/rules/api-1.0.spec.ts` compara esos exports con los `index.ts`: lo que entre o salga de la API pública pasa por el documento. Lo que solo usan otros componentes de Mimi no va en el índice: se importa del archivo (`@/components/ui/table/table`).
 
 ### Rupturas y obsoletos (decidido por el usuario el 16/11/2026)
 
@@ -2159,7 +2167,7 @@ Lo que la CLI copia al proyecto es código del usuario: se actualiza con `ng upd
 
 ### Compatibilidad quitada antes de la 1.0
 
-Lo que se mantuvo de la 0.1.x se quitó en la **0.8.0** (M.28; absorbe las tareas 1.0-1 a 1.0-4), en un solo paso y con su «Cómo actualizar» en el CHANGELOG. Lo comprueba `packages/ui-core/src/lib/no-deprecated.spec.ts`, que falla si vuelve a aparecer en ui-core, la CLI o el sitio algo marcado como obsoleto («@deprecated», «hasta la 1.0»…) o uno de estos nombres:
+Lo que se mantuvo de la 0.1.x se quitó en la **0.8.0** (M.28; absorbe las tareas 1.0-1 a 1.0-4), en un solo paso y con su «Cómo actualizar» en el CHANGELOG. Lo comprueba `packages/ui-core/src/lib/rules/no-deprecated.spec.ts`, que falla si vuelve a aparecer en ui-core, la CLI o el sitio algo marcado como obsoleto («@deprecated», «hasta la 1.0»…) o uno de estos nombres:
 
 - **`destructive-soft` es el fondo suave** (como `<tono>-soft` en los demás tonos) y `destructive-soft-bg` desaparece. En la 0.1.0, `--mimi-destructive-soft` (y `ring-destructive-soft`) era el anillo; desde la T.1 el anillo es `--mimi-destructive-ring` y hasta la 0.7.0 `destructive-soft` fue su alias. **Trampa:** el código copiado que use `ring-destructive-soft` sigue compilando, pero con el color del fondo suave; el CHANGELOG pide buscarlo y cambiarlo por `ring-destructive-ring` (y `destructive-soft-bg` por `destructive-soft`). Cuando exista `mimi update` (tarea 5.4), que avise si encuentra esa clase.
 - **`"style": "vivid"`** de `mimi.json` (0.1.0) deja de ser un sinónimo: `ng g mimi` lo cambia por `"mimi"` (sección 5).

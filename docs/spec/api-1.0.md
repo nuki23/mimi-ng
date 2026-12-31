@@ -5,7 +5,7 @@ Revisión de la API de ui-core de la tanda 2 de la 0.9.0 (26/11/2026, modo autó
 1. La **convención**: nombres, sufijos, entradas comunes, eventos, textos, configuración global y tokens.
 2. Los **cambios** que la aplican (C1 a C9), con su motivo y si son RUPTURA (todos con su «Cómo actualizar» en el CHANGELOG «Por publicar»).
 3. Las **decisiones del usuario** (P1 a P6, del 29/11/2026): cosas de gusto que quedaron pendientes en la revisión y que se aplicaron después.
-4. El **inventario**, componente por componente: piezas, selectores, entradas, salidas, textos, variables propias y exports del `index.ts`. Los exports son la lista fija: `packages/ui-core/src/lib/api-1.0.spec.ts` la compara con los `index.ts` y falla si algo entra o sale sin pasar por aquí.
+4. El **inventario**, componente por componente: piezas, selectores, entradas, salidas, textos, variables propias y exports del `index.ts`. Los exports son la lista fija: `packages/ui-core/src/lib/rules/api-1.0.spec.ts` la compara con los `index.ts` y falla si algo entra o sale sin pasar por aquí.
 
 El inventario se escribió **antes de cambiar nada**, con cada inconsistencia marcada (⚠C1… ⚠P6); después de aplicar un cambio, la marca pasa a ✔ y el nombre a su forma nueva.
 

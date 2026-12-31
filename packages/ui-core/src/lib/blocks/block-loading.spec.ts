@@ -1,14 +1,14 @@
 import { type Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Login01 } from './blocks/login-01/login-01';
-import { Login02 } from './blocks/login-02/login-02';
-import { Otp01 } from './blocks/otp-01/otp-01';
-import { Pricing01 } from './blocks/pricing-01/pricing-01';
-import { Settings01 } from './blocks/settings-01/settings-01';
-import { Signup01 } from './blocks/signup-01/signup-01';
-import { Table01 } from './blocks/table-01/table-01';
-import { Kanban01 } from './blocks/kanban-01/kanban-01';
-import { Dashboard01 } from './blocks/dashboard-01/dashboard-01';
+import { Login01 } from './login-01/login-01';
+import { Login02 } from './login-02/login-02';
+import { Otp01 } from './otp-01/otp-01';
+import { Pricing01 } from './pricing-01/pricing-01';
+import { Settings01 } from './settings-01/settings-01';
+import { Signup01 } from './signup-01/signup-01';
+import { Table01 } from './table-01/table-01';
+import { Kanban01 } from './kanban-01/kanban-01';
+import { Dashboard01 } from './dashboard-01/dashboard-01';
 
 /**
  * R.11: mientras un Block carga (o guarda), nada se puede editar, pulsar ni enfocar. El anfitrión

@@ -37,7 +37,7 @@ describe('sin obsoletos antes de la 1.0 (M.28)', () => {
     path.join(cwd, 'apps', 'docs', 'src'),
   ];
   const extensions = ['.ts', '.html', '.css', '.json'];
-  const self = 'packages/ui-core/src/lib/no-deprecated.spec.ts';
+  const self = 'packages/ui-core/src/lib/rules/no-deprecated.spec.ts';
 
   // Las expresiones se arman por partes; este archivo, además, no se revisa (nombra lo que busca).
   const one = String.raw`1\.0`;

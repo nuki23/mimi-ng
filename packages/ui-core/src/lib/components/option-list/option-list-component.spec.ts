@@ -1,5 +1,7 @@
+import { COMBOBOX_POPUP } from '@angular/aria/combobox';
 import { Component, computed, signal, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import {
   MIMI_LIST_CREATE_KEY,
   MimiOptionList,
@@ -192,6 +194,48 @@ describe('MimiOptionList', { timeout: 20_000 }, () => {
     expect(box.getAttribute('aria-busy')).toBe('true');
     expect(root.textContent).toContain('Cargando…');
     expect(region()).not.toContain('Sin resultados');
+  });
+
+  it('alarma: aria solo le pide al popup lo que tiene el de mentira (NO_POPUP)', async () => {
+    // Si falla con una versión nueva de aria, la lista de Select en el teléfono puede estar rota.
+    const popup = TestBed.createComponent(Host)
+      .debugElement.query(By.directive(MimiOptionListStandalone))
+      .injector.get(COMBOBOX_POPUP);
+    // Lo que el objeto no tiene se busca en su prototipo: ahí se anota.
+    const missing: string[] = [];
+    const note = () =>
+      new Proxy(
+        {},
+        {
+          get: (target, key) => {
+            // `constructor` lo mira vi.spyOn, no aria.
+            if (key in target) return Reflect.get(target, key);
+            missing.push(String(key));
+            return () => undefined;
+          },
+        },
+      );
+    const objects = [popup, popup._pattern];
+    const before = objects.map((object) => Object.getPrototypeOf(object));
+    objects.forEach((object) => Object.setPrototypeOf(object, note()));
+    const register = vi.spyOn(popup, '_registerWidget');
+    const focusin = vi.spyOn(popup._pattern, 'onFocusin');
+    try {
+      const { box, press, option } = await setup();
+      await press('ArrowDown');
+      option('Coco').click();
+      box.blur();
+      TestBed.resetTestingModule();
+      expect(register).toHaveBeenCalled();
+      expect(focusin).toHaveBeenCalled();
+      expect(missing).toEqual([]);
+      // Y sí anota lo que falta.
+      void (popup as unknown as Record<string, unknown>)['algoNuevo'];
+      expect(missing).toEqual(['algoNuevo']);
+    } finally {
+      vi.restoreAllMocks();
+      objects.forEach((object, i) => Object.setPrototypeOf(object, before[i]));
+    }
   });
 
   it('resalta lo escrito', async () => {
