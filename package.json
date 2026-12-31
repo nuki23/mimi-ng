@@ -42,11 +42,11 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
-    "@angular/build": "22.2.8",
-    "@angular/cli": "22.2.8",
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "22.3.4",
     "@angular/platform-server": "22.3.4",
-    "@angular/ssr": "22.2.8",
+    "@angular/ssr": "22.3.2",
     "@fontsource/jetbrains-mono": "^6.0.0",
     "@fontsource/poppins": "^6.0.0",
     "@fontsource/schibsted-grotesk": "^6.0.0",

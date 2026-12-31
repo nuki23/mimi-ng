@@ -64,12 +64,6 @@
                 },
                 {
                   "type": "bundle",
-                  "name": "main",
-                  "maximumWarning": "140kB",
-                  "maximumError": "145kB"
-                },
-                {
-                  "type": "bundle",
                   "name": "styles",
                   "maximumWarning": "180kB",
                   "maximumError": "195kB"

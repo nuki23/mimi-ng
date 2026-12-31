@@ -47,7 +47,7 @@ Librería de componentes UI para **Angular 22** y **Tailwind CSS 4** que se dist
 | Node.js                | 24.18.0           | Angular 22 exige `^22.22.3 \|\| ^24.15.0 \|\| ^26.0.0`                                                                                   |
 | pnpm                   | 12.31.0           | Fijada en `packageManager` del `package.json` raíz                                                                                       |
 | Angular (framework)    | 22.3.4            | `@angular/core`, `common`, `compiler`, `compiler-cli`, `forms`, `platform-browser`, `router`                                             |
-| Angular (herramientas) | 22.2.8            | `@angular/cli`, `@angular/build` (se versionan aparte del framework)                                                                     |
+| Angular (herramientas) | 22.3.2            | `@angular/cli`, `@angular/build` (se versionan aparte del framework)                                                                     |
 | Angular CDK y Aria     | 22.3.5            | `@angular/cdk`, `@angular/aria` (aria exige la misma versión exacta que cdk)                                                             |
 | TypeScript             | 6.0.3             | Angular 22 exige `>=6.0.0 <6.1.0`                                                                                                        |
 | Tailwind CSS           | 4.3.3             | Con `@tailwindcss/postcss`                                                                                                               |
@@ -63,7 +63,7 @@ pnpm 11+ bloquea los scripts de instalación: los autorizados están en `allowBu
 
 **Versiones de Angular fijas (M.2, 05/11/2026).** Todos los `@angular/*` del `package.json` raíz van en una versión exacta (sin `^`): la mayor que core, cdk, aria, cli y build tienen en común (`npm view <paquete> version`). Con `^`, `pnpm dedupe` sube cdk, aria, cli y build a su última versión (22.2.6 y 22.2.5 el 05/11/2026) y deja a aria y cdk por delante de core. `@angular-devkit/core`, `@angular-devkit/schematics` y `@schematics/angular` siguen a `@angular/cli` con `overrides` en `pnpm-workspace.yaml`, porque `packages/cli` los declara con `^22.0.0` (el rango que se publica, que no cambia). Al subir Angular se cambian los dos sitios.
 
-- **Desde la 0.13.0 (28/12/2026), tres grupos de versiones y no una común:** framework 22.3.4, cdk y aria 22.3.5, y herramientas (`@angular/build`, `@angular/cli` y los devkit) **22.2.8**. `@angular/build` 22.3 junta todo el JS inicial en `main` (316,34 kB: rompe el error de 145 kB de su presupuesto, aunque el JS inicial completo no cambie), y ese presupuesto no se sube sin el usuario (sección 10). La 22.2.8 compila con el framework 22.3. Las herramientas siguen en la 22.2.8 hasta la tanda 4 de la 0.13.0, que le propone al usuario el límite de peso nuevo; hasta entonces no cambia ningún presupuesto (decidido por el usuario el 28/12/2026). Después de subir versiones, `pnpm dedupe`: tiene que quedar una sola de cada `@angular/*`.
+- **Desde la 0.13.0 (28/12/2026), tres grupos de versiones y no una común:** framework 22.3.4, cdk y aria 22.3.5, y herramientas (`@angular/build`, `@angular/cli`, `@angular/ssr` y los devkit) 22.3.2. Las herramientas se quedaron en la 22.2.8 hasta la tanda 4: `@angular/build` 22.3 junta todo el JS inicial en `main`, y el presupuesto de ese archivo dejó de servir (sección 10). Después de subir versiones, `pnpm dedupe`: tiene que quedar una sola de cada `@angular/*`.
 - **Los pasos completos**, con lo que se aprendió en esa subida, en `docs/proceso/angular.md`.
 
 ## 3. Estructura del monorepo
@@ -2001,16 +2001,17 @@ import buttonVariantsSource from './examples/button-variants.example' with { loa
 
 | Qué mide                                  | Dónde                                    | Aviso  | Error  | Al separarlos (crudo / gzip) |
 | ----------------------------------------- | ---------------------------------------- | ------ | ------ | ---------------------------- |
-| JS inicial completo                       | `apps/docs/scripts/check-initial-js.mjs` | 345 kB | 360 kB | 318.11 / 100.24 kB           |
-| `main` (JS de la app)                     | `angular.json`, budget `bundle` `main`   | 140 kB | 145 kB | 135.68 kB                    |
+| JS inicial completo                       | `apps/docs/scripts/check-initial-js.mjs` | 320 kB | 325 kB | 318.11 / 100.24 kB           |
 | CSS global                                | `angular.json`, budget `bundle` `styles` | 180 kB | 195 kB | 80.77 / 12.24 kB             |
 | Todo lo inicial (JS inicial + CSS global) | `angular.json`, budget `initial`         | 525 kB | 555 kB | 398.88 kB                    |
 
 **Las columnas «Aviso» y «Error» de esta tabla son lo que vale hoy**; las viñetas de abajo, con otras cifras, cuentan cómo se llegó a ellas.
 
-**Regla del `initial`:** es la suma de los avisos y la suma de los errores del JS inicial y del CSS global (aviso 345 + 180 = 525 kB; error 360 + 195 = 555 kB). Si cambia uno de los dos, el `initial` se actualiza con la misma fórmula.
+**Regla del `initial`:** es la suma de los avisos y la suma de los errores del JS inicial y del CSS global (aviso 345 + 180 = 525 kB; error 360 + 195 = 555 kB). Si cambia uno de los dos, el `initial` se actualiza con la misma fórmula. **En la 0.13.0 no se actualizó** (sería 500 y 520): el usuario autorizó cambiar solo el del JS inicial. No tapa nada: el script falla antes.
 
-- **Por qué un script para el JS inicial.** Ningún tipo de budget de Angular lo mide solo: `initial` suma el CSS, `bundle` solo encuentra archivos con nombre y el chunk compartido inicial (donde está `@angular/core` y donde cae lo que se cuela) no lo tiene, y `anyScript` mide cada archivo por separado. El script suma lo que `index.html` carga al inicio (el `<script type="module">` y los `<link rel="modulepreload">`) y corre después de `ng build docs` en `pnpm build:docs`, así que también en `pnpm build` (al cerrar cada tarea) y en el build de Cloudflare. Lo prueba `apps/docs/src/app/initial-js.spec.ts`.
+- **0.13.0: 325 kB para el JS inicial completo, y ninguno para `main` (decidido por el usuario el 31/12/2026).** Con las herramientas de Angular 22.3, todo el JS inicial sale en un solo archivo, `main`: su límite de 140/145 kB ya no medía el código del sitio. El aviso baja a 320 kB (por defecto, pendiente de revisión del usuario). Al ponerlo: 319,99 kB crudo y 100,75 en gzip (con la 22.2.8, 317,10 y 101,93: es el mismo código, con nombres algo más largos por ir en un solo archivo, y comprime mejor). Lo que se cuenta abajo de `main` y su reparto es de antes.
+
+- **Por qué un script para el JS inicial.** Ningún tipo de budget de Angular lo mide solo: `initial` suma el CSS, `bundle` solo mide un archivo con nombre, y el reparto del JS inicial cambia con la versión de Angular, y `anyScript` mide cada archivo por separado. El script suma lo que `index.html` carga al inicio (el `<script type="module">` y los `<link rel="modulepreload">`) y corre después de `ng build docs` en `pnpm build:docs`, así que también en `pnpm build` (al cerrar cada tarea) y en el build de Cloudflare. Lo prueba `apps/docs/src/app/initial-js.spec.ts`.
 - **El CSS tiene margen para el Grupo 1:** 80.77 kB, más 2.13 kB de `@angular/cdk/overlay-prebuilt.css`, más unos 12 componentes a 1–1.5 kB cada uno, da unos 98–101 kB. En gzip crece muy poco.
 - **Cómo se informa:** el script da crudo, gzip y brotli del JS inicial y del CSS global. Los umbrales son sobre el crudo, como los budgets. La columna «Estimated transfer size» del build de Angular es **brotli**, no gzip: las cifras «gzip» de las tareas anteriores (98.96 kB, etc.) eran en realidad brotli. Al separarlos, el inicial era 98.97 kB en brotli y el JS inicial 100.24 kB en gzip.
 - No se sube ninguno sin decidirlo. Si el JS inicial crece, primero se investiga (`ng build docs --stats-json`).
