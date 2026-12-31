@@ -56,6 +56,7 @@ describe('archivos de apps/docs/public', () => {
     const lines = headers.split(/\r?\n/).filter((line) => line && !line.startsWith('#'));
     const values = lines.filter((line) => /cache-control/i.test(line));
     expect(lines.filter((line) => line.startsWith('/'))).toEqual([
+      '/*',
       '/main-*',
       '/chunk-*',
       '/polyfills-*',
@@ -65,6 +66,13 @@ describe('archivos de apps/docs/public', () => {
     expect(new Set(values)).toEqual(
       new Set(['  Cache-Control: public, max-age=0, must-revalidate']),
     );
+    // Lo de todo el sitio (0.13.0, F 2.7): sin caché, y con los marcos del propio sitio.
+    expect(lines.slice(1, lines.indexOf('/main-*'))).toEqual([
+      '  X-Content-Type-Options: nosniff',
+      '  Referrer-Policy: strict-origin-when-cross-origin',
+      '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+      '  X-Frame-Options: SAMEORIGIN',
+    ]);
   });
 
   describe('el script', () => {

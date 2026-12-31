@@ -3,6 +3,8 @@
 # el sitio compilado en tres motores de escritorio y dos teléfonos emulados.
 # Sin secretos ni permisos de escritura: solo lee el repo y sube artefactos (las capturas y el
 # informe de Playwright de un fallo, nunca al repo; CLAUDE.md, A10).
+# Las acciones van por el SHA de su commit, con la versión al lado: una etiqueta se puede mover. Y
+# ningún checkout deja el token en .git/config (0.13.0; docs/proceso/e2e.md, «Subir una acción»).
 #
 # main exige «Formato y build», «Pruebas» y «Playwright (<proyecto>)» (el ruleset proteger-main;
 # el navegador lo añade GitHub a partir de la matriz). Los nombres son fijos, sin expresiones
@@ -49,9 +51,11 @@ jobs:
     outputs:
       playwright: ${{ steps.playwright.outputs.version }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -72,7 +76,7 @@ jobs:
       - run: pnpm build
       # 14 días: un «Re-run failed jobs» una o dos semanas después sigue encontrando el sitio
       # (con 3, el del PR #32 falló). Si caducó, «Re-run all jobs» (docs/proceso/e2e.md).
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sitio
           path: dist/docs/browser
@@ -83,9 +87,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -117,14 +123,16 @@ jobs:
         project: [chromium, firefox, webkit, android]
     # Los mismos pasos en «Playwright por partes», abajo: `matrix.part` solo existe allí.
     steps: &playwright-steps
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: sitio
           path: dist/docs/browser
@@ -137,7 +145,7 @@ jobs:
         if: matrix.project == 'firefox'
         run: pnpm ssr
       - if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-${{ matrix.project }}${{ matrix.part && format('-{0}', matrix.part) }}
           path: tmp/e2e
@@ -219,9 +227,11 @@ jobs:
     timeout-minutes: 20
     container: *playwright-container
     steps:
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -239,18 +249,21 @@ jobs:
     continue-on-error: true
     container: *playwright-container
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
           ref: ${{ github.ref == 'refs/heads/main' && github.event.before || 'main' }}
           path: tmp/main
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: sitio
           path: dist/docs/browser
@@ -259,7 +272,7 @@ jobs:
         run: pnpm install --frozen-lockfile && pnpm build:docs
       - run: node apps/docs/e2e/looks.mjs compare tmp/main/dist/docs/browser dist/docs/browser tmp/looks
       - if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: aspecto
           path: tmp/looks

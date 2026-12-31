@@ -138,10 +138,14 @@ describe('MimiSidebar', { timeout: 20_000 }, () => {
     // Solo `setTimeout`: con el reloj entero parado, a veces se perdía un pintado de Angular.
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     item.focus();
+    // Paso a paso: el 30/12/2026 falló una vez, con la suite entera, y no se supo en cuál.
+    expect(document.activeElement, 'el ítem tiene el foco').toBe(item);
+    expect(item.matches(':focus-visible'), 'y es del teclado').toBe(true);
     // El retraso de Tooltip (300 ms por defecto).
     await vi.advanceTimersByTimeAsync(400);
     TestBed.tick();
     vi.useRealTimers();
+    expect(document.querySelector('[role="tooltip"]'), 'sale tras el retraso').not.toBeNull();
     await settle();
     const tip = document.querySelector('[role="tooltip"]');
     expect(tip?.textContent).toContain('Ajustes de la cuenta');

@@ -10,7 +10,7 @@ Mimi es una biblioteca de UI para Angular 22 + Tailwind CSS 4 con el modelo de c
 
 ## Entorno
 
-- Node 24.18.0 (.node-version) y pnpm 12.5.1. Comprueba `node -v` antes de nada; si no es 24.18.0, detente: es la de la CI. (Las pruebas de docs pasaron también con Node 26.13.1 el 23/11/2026, M.17; desde entonces nadie las corrió con la 26.)
+- Node 24.18.0 (.node-version) y pnpm 12.31.0. Comprueba `node -v` antes de nada; si no es 24.18.0, detente: es la de la CI. (Las pruebas de docs pasaron también con Node 26.13.1 el 23/11/2026, M.17; desde entonces nadie las corrió con la 26.)
 - Windows + PowerShell. Comandos: pnpm build, pnpm test (docs, ui-core, cli), pnpm format:check.
 - Trabaja siempre en el repo C:\dev\mimi-ng, no en otras carpetas.
 

@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDoc, test } from './fixtures';
+import { expect, openDoc, still as settle, test } from './fixtures';
 
 /**
  * El brillo de los botones sólidos (0.12.0): siempre encendido. En reposo, arriba a la izquierda;
@@ -73,8 +73,8 @@ test.describe('con movimiento', () => {
       await expect.poll(inverted).toBeGreaterThan(30);
       await page.mouse.move(2, 2);
       await expect(button).not.toHaveAttribute('data-light');
-      // Pasado el tiempo de cualquier transición, sigue donde la dejó.
-      await page.waitForTimeout(600);
+      // Terminada cualquier transición, sigue donde la dejó.
+      await settle(page);
       expect(await inverted()).toBeGreaterThan(30);
       expect(await light(button)).toMatchObject({ band: 1, edge: 1 });
     });

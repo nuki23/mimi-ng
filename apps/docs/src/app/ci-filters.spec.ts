@@ -330,6 +330,27 @@ describe('filtros de la CI (14/12/2026)', () => {
     expect(ciRead('.github/workflows/ci.yml')).toContain('      - run: pnpm test\n');
   });
 
+  it('las acciones van por SHA, con su versión al lado, y ningún checkout deja el token (0.13.0)', () => {
+    const versions = new Map<string, string>();
+    for (const file of CI_WORKFLOWS) {
+      const yml = ciRead(file);
+      for (const [, uses] of yml.matchAll(/\n\s+(?:- )?uses: (.*)/g)) {
+        if (uses.startsWith('./')) continue;
+        expect(uses, file).toMatch(/^[\w-]+\/[\w-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/);
+        // La misma acción, en la misma versión en todos los workflows.
+        const name = uses.split('@')[0];
+        expect(uses, file).toBe(versions.get(name) ?? uses);
+        versions.set(name, uses);
+      }
+      const checkouts = yml.match(/uses: actions\/checkout@/g)?.length ?? 0;
+      const safe = yml.match(
+        /uses: actions\/checkout@.*\n {8}with:\n {10}persist-credentials: false\n/g,
+      );
+      expect(safe?.length ?? 0, file).toBe(checkouts);
+    }
+    expect(versions.size).toBeGreaterThan(0);
+  });
+
   // Lanza Node 15 veces: con la máquina cargada pasó de los 5 s por defecto (14/12/2026).
   it(
     'solo documentos: docs/ y los .md, salvo los que leen las pruebas o el build',

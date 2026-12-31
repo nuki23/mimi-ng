@@ -369,9 +369,12 @@ Preparada el 26/12/2026 en `auto/los-ocho-2026-12-25` (la 1.0-28, la 1.0-29 y «
 - Paquete en npm, `latest`: 228 archivos, 2 189 733 bytes sin empaquetar, shasum `924f4b9fdcc7c32108bc9b84f029cb9b032c82e2`.
 - Etiqueta anotada `v0.11.1` sobre `424aaa25` (la fusión del PR #53 en `main`).
 
-## Publicación de la 0.12.0 (pendiente)
+## Publicación de la 0.12.0 (registro)
 
-Preparada el 26/12/2026 en `auto/temas-2026-12-26` (la 1.0-21; informe `docs/auto/temas-2026-12-26.md`, sección «T10. Cierre»). **Sin publicar:** la publica el usuario al fusionar, con `docs/proceso/release.md`. Los datos de npm y de git se anotan aquí cuando la publique.
+Preparada el 26/12/2026 en `auto/temas-2026-12-26` (la 1.0-21; informe `docs/auto/temas-2026-12-26.md`, sección «T10. Cierre»). La publicó el usuario el 26/12/2026 a las 23:21 (27/12, 04:21 UTC). Los datos, comprobados por Claude el 30/12/2026 con `npm view` y `git ls-remote`:
+
+- Paquete en npm, `latest`: 234 archivos, 2 253 605 bytes sin empaquetar, shasum `a1cc826b518edfafa7495327dc50b9f04a342bc5`.
+- Etiqueta anotada `v0.12.0` sobre `949e8d49` (la fusión del PR #54 en `main`).
 
 ## Antes de la 1.0: revisión final del usuario
 

@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDoc, test } from './fixtures';
+import { expect, openDoc, still, test } from './fixtures';
 
 /**
  * El estilo Mimi (0.10.0) en el navegador: lo que jsdom no puede medir (altos, luz, foco).
@@ -253,7 +253,7 @@ test('Toggle Group mide 44 px y su píldora solo se mueve al elegir', async ({ p
   const items = group.locator('button');
   const before = (await box(pill)).x;
   await items.last().hover();
-  await page.waitForTimeout(300);
+  await still(page);
   expect((await box(pill)).x, 'con el puntero encima no se mueve').toBe(before);
   await items.last().click();
   await expect
@@ -473,8 +473,8 @@ test.describe('la luz', () => {
         const rest = await sideColors(page, target);
         const changed = async (px: number) => {
           await page.mouse.move(x + px, y + height / 2);
-          // La luz tarda 0,35 s en encenderse.
-          await page.waitForTimeout(500);
+          // La luz tarda 0,35 s en encenderse: hasta que termine.
+          await still(page);
           const now = await sideColors(page, target);
           return now.map((rgb, i) => Math.max(...rgb.map((v, c) => Math.abs(v - rest[i][c]))));
         };
@@ -590,11 +590,11 @@ test.describe('la luz', () => {
           value,
         );
       await rest('0');
-      await page.waitForTimeout(500);
+      await still(page);
       const off = await near();
       await rest('1');
       await page.mouse.move(b.x + 6, b.y + middle);
-      await page.waitForTimeout(500);
+      await still(page);
       const lit = await near();
       expect(lit[0] - off[0], 'junto al puntero').toBeGreaterThan(40);
       expect(lit[1] - off[1], 'al otro lado').toBeLessThan(12);

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { describeViolations, runAxe } from './axe';
-import { expect, openDoc, test } from './fixtures';
+import { expect, openDoc, still, test } from './fixtures';
 
 /** Lo que quedó pendiente en la 0.11.1 (revisión de accesibilidad); cada prueba fallaba con ella. */
 
@@ -59,7 +59,7 @@ for (const scheme of ['light', 'dark'] as const) {
       el.dispatchEvent(new DragEvent('dragenter', init));
     });
     await expect(zone).toHaveAttribute('data-state', 'over');
-    await page.waitForTimeout(400);
+    await still(page);
     // Medido aquí: axe no puede con la zona (su borde de luz es un `::before` encima).
     const ratio = await zone.evaluate((el) => {
       const canvas = document.createElement('canvas');

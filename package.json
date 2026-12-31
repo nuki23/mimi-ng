@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "license": "MIT",
   "private": true,
-  "packageManager": "pnpm@12.5.1",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "ng": "ng",
     "dev": "ng serve docs",
@@ -59,6 +59,6 @@
     "prettier": "^3.9.8",
     "tailwindcss": "^4.1.12",
     "typescript": "~6.0.2",
-    "vitest": "^4.0.8"
+    "vitest": "^4.1.12"
   }
 }

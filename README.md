@@ -47,7 +47,7 @@ The repository holds the docs site (`apps/docs`), the component source (`package
 
 ### Contributing
 
-Bugs and suggestions go to the [repository issues](https://github.com/nuki23/mimi-ng/issues), in English or Spanish.
+Bugs and suggestions go to the [repository issues](https://github.com/nuki23/mimi-ng/issues), in English or Spanish. To send code, start with [`CONTRIBUTING.md`](CONTRIBUTING.md). Security problems go in private: [`SECURITY.md`](SECURITY.md).
 
 ### License
 
@@ -142,7 +142,7 @@ pnpm format         # formatear con Prettier (pnpm format:check solo revisa)
 
 ### Contribuir
 
-Los errores y las sugerencias van en los [issues del repositorio](https://github.com/nuki23/mimi-ng/issues).
+Los errores y las sugerencias van en los [issues del repositorio](https://github.com/nuki23/mimi-ng/issues). Para enviar código, empieza por [`CONTRIBUTING.md`](CONTRIBUTING.md). Los problemas de seguridad van en privado: [`SECURITY.md`](SECURITY.md).
 
 ### Documentación del proyecto
 

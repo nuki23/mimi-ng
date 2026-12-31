@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { describeViolations, runAxe } from './axe';
-import { expect, openDoc, test } from './fixtures';
+import { expect, openDoc, still, test } from './fixtures';
 
 /**
  * Los temas de la 0.12.0 (1.0-21), cada uno en claro y oscuro, sobre los componentes de verdad:
@@ -278,7 +278,7 @@ async function cardLooks(page: Page): Promise<Record<string, unknown>> {
   await expect
     .poll(async () => {
       const before = JSON.stringify(await read());
-      await page.waitForTimeout(200);
+      await still(page);
       return JSON.stringify(await read()) === before;
     })
     .toBe(true);

@@ -97,7 +97,15 @@ Los pasos:
 
 Lo que hace el usuario en GitHub (el agente no puede): en **Settings → Branches**, una regla para `main` que exija los checks «Formato y build», «Pruebas» y los cinco «Playwright (…)» antes de fusionar (hecho por el usuario el 26/11/2026; es el ruleset `proteger-main`; «Pruebas» se llamaba «Pruebas (docs, ui-core y CLI)» hasta la M.51, y el usuario lo cambió en la regla el 17/12/2026). Con la M.53 la regla no cambia: los checks de las ramas («Rama / …») no están en ella. **No se cambian esos nombres** sin avisar al usuario: la regla dejaría de reconocerlos.
 
-Las acciones van en sus versiones con Node 24 (`actions/checkout@v6`, `actions/setup-node@v6`, `pnpm/action-setup@v6`, `actions/upload-artifact@v7`, `actions/download-artifact@v7`): con las v4, GitHub avisaba en cada trabajo que Node 20 está obsoleto.
+Las acciones van en sus versiones con Node 24 (`actions/checkout`, `actions/setup-node` y `pnpm/action-setup`, la 6; `actions/upload-artifact` y `actions/download-artifact`, la 7): con las v4, GitHub avisaba en cada trabajo que Node 20 está obsoleto.
+
+### Subir una acción
+
+Cada `uses:` lleva el SHA de su commit y la versión en un comentario (0.13.0): una etiqueta se puede mover, un SHA no. Para subirla:
+
+1. Lee qué cambia en la página de sus releases.
+2. Busca el SHA de la etiqueta: `git ls-remote --tags https://github.com/actions/checkout "v6.1.0*"`. Si sale una línea con `^{}`, el SHA es el de esa línea.
+3. Cámbialo en todos los workflows, con su comentario. `ci-filters.spec.ts` falla si uno se queda en otra versión, si falta el SHA o si un checkout no lleva `persist-credentials: false`.
 
 ### Subir Playwright
 

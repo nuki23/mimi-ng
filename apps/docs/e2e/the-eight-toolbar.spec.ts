@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { expect, isPhone, openDoc, test } from './fixtures';
+import { expect, isPhone, openDoc, still, test } from './fixtures';
 
 /**
  * Toolbar en el estilo «Mimi» (0.11.1): una píldora de vidrio del alto de un campo, con botones
@@ -52,7 +52,7 @@ for (const name of ['toggle', 'vertical'] as const) {
     await bar.scrollIntoViewIfNeeded();
     await expect.poll(() => covers(pill, tools.first())).toBe(true);
     await tools.nth(1).hover();
-    await page.waitForTimeout(500);
+    await still(page);
     expect(await covers(pill, tools.first())).toBe(true);
     await tools.nth(1).click();
     await expect(tools.nth(1)).toHaveAttribute('aria-pressed', 'true');

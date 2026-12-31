@@ -3,6 +3,9 @@
  * sacan sus colores del tema: ni hex, ni rgb(), ni clases de la paleta de Tailwind (`blue-500`,
  * `gray-200`…), ni `bg-white`/`text-black`. Las excepciones van con su razón. Lee los archivos
  * con fs, como imports.spec.ts (nombres propios para no chocar con otras pruebas).
+ *
+ * Desde la 0.13.0 mira todo lo que la CLI copia: también los Blocks (con su `.html`), `utils/` y el
+ * tema. Los presets no: es donde se escriben los colores.
  */
 interface FixedDirent {
   name: string;
@@ -19,27 +22,23 @@ const fixedPath = fixedNode.getBuiltinModule('node:path') as {
   join(...parts: string[]): string;
   relative(from: string, to: string): string;
 };
-const FIXED_ROOT = fixedPath.join(
-  fixedNode.cwd(),
-  'packages',
-  'ui-core',
-  'src',
-  'lib',
-  'components',
-);
+const FIXED_LIB = fixedPath.join(fixedNode.cwd(), 'packages', 'ui-core', 'src', 'lib');
+const FIXED_ROOT = fixedPath.join(FIXED_LIB, 'components');
+const FIXED_PRESETS = ['neutral.ts', 'simple.ts', 'nube.ts', 'tinta.ts', 'pop.ts'];
 
 function fixedSources(dir: string): string[] {
   return fixedFs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = fixedPath.join(dir, entry.name);
     if (entry.isDirectory()) return fixedSources(full);
-    return entry.name.endsWith('.ts') && !entry.name.endsWith('.spec.ts') ? [full] : [];
+    return /\.(ts|html)$/.test(entry.name) && !entry.name.endsWith('.spec.ts') ? [full] : [];
   });
 }
 
 const FIXED_PALETTE =
   'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose';
 const FIXED_PATTERNS: [string, RegExp][] = [
-  ['hex', /#[0-9a-fA-F]{3,8}\b(?![-\w])/g],
+  // `#0000` es transparente: «sin sombra», el mismo valor que pone Tailwind.
+  ['hex', /#(?!0000\b)[0-9a-fA-F]{3,8}\b(?![-\w])/g],
   ['rgb()', /\brgba?\(/g],
   ['paleta de Tailwind', new RegExp(`\\b[a-z]+-(?:${FIXED_PALETTE})-\\d{2,3}\\b`, 'g')],
   ['blanco o negro', /\b(?:bg|text|border|ring|fill|stroke)-(?:white|black)\b/g],
@@ -63,12 +62,32 @@ const FIXED_ALLOWED: Record<string, { count: number; why: string }> = {
 };
 
 describe('Colores fijos en los componentes', () => {
-  const found = fixedSources(FIXED_ROOT).map((file) => {
+  const sources = [
+    ...fixedSources(FIXED_ROOT),
+    ...['blocks', 'utils', 'theme'].flatMap((dir) => fixedSources(fixedPath.join(FIXED_LIB, dir))),
+  ].filter(
+    (file) => !FIXED_PRESETS.some((preset) => file === fixedPath.join(FIXED_LIB, 'theme', preset)),
+  );
+  const found = sources.map((file) => {
     const text = fixedFs.readFileSync(file, 'utf8');
     const hits = FIXED_PATTERNS.flatMap(([kind, re]) =>
       [...text.matchAll(re)].map((m) => `${kind}: ${m[0]}`),
     );
     return { file: fixedPath.relative(FIXED_ROOT, file).replaceAll('\\', '/'), hits };
+  });
+
+  it('mira los componentes, los Blocks, utils y el tema', () => {
+    for (const name of [
+      'button/button.ts',
+      '../blocks/login-01/login-01.html',
+      '../utils/field-styles.ts',
+      '../theme/provider.ts',
+    ]) {
+      expect(
+        found.map((f) => f.file),
+        name,
+      ).toContain(name);
+    }
   });
 
   it('ningún componente usa colores fijos fuera de las excepciones', () => {

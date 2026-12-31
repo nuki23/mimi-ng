@@ -28,6 +28,22 @@ if (!fs.existsSync(path.join(root, 'index.html'))) {
   process.exit(1);
 }
 
+// Las cabeceras que Cloudflare pone en todo el sitio (la regla `/*` de `_headers`): así, todas las
+// pruebas corren con ellas.
+const headersFile = path.join(root, '_headers');
+const rule = fs.existsSync(headersFile)
+  ? /^\/\*\r?\n((?:[ \t]+.*\r?\n?)+)/m.exec(fs.readFileSync(headersFile, 'utf8'))
+  : null;
+const siteHeaders = Object.fromEntries(
+  (rule?.[1] ?? '')
+    .split(/\r?\n/)
+    .filter((line) => line.trim())
+    .map((line) => [
+      line.slice(0, line.indexOf(':')).trim(),
+      line.slice(line.indexOf(':') + 1).trim(),
+    ]),
+);
+
 http
   .createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
@@ -38,6 +54,7 @@ http
       file = fs.existsSync(index) ? index : path.join(root, 'index.html');
     }
     res.writeHead(200, {
+      ...siteHeaders,
       'content-type': types[path.extname(file)] ?? 'application/octet-stream',
       'cache-control': 'no-store',
     });

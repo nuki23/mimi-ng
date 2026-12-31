@@ -18,3 +18,9 @@ overrides:
   '@angular-devkit/core': 22.2.8
   '@angular-devkit/schematics': 22.2.8
   '@schematics/angular': 22.2.8
+  # Avisos de seguridad (0.13.0-T3, F 2.5): @angular/build y @angular/cli 22.2.8 fijan versiones con
+  # avisos conocidos. Van en la que ya usa la 22.3 (vite) y en el parche siguiente (semver). Se
+  # quitan al subir las herramientas de Angular.
+  '@angular/build>vite': 8.3.8
+  '@angular/build>semver': 7.8.6
+  '@angular/cli>semver': 7.8.6

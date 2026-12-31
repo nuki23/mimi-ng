@@ -1,4 +1,13 @@
-# Cloudflare: los archivos con hash de Angular (outputHashing: all) se revalidan en cada carga; si
+# Cloudflare. Todo el sitio (0.13.0): no adivinar el tipo de un archivo, no mandar la ruta a otros
+# sitios, nada de cámara, micrófono, ubicación, pagos ni USB, y que solo el propio sitio lo ponga en
+# un marco (las vistas previas de los Blocks lo hacen).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Frame-Options: SAMEORIGIN
+
+# Los archivos con hash de Angular (outputHashing: all) se revalidan en cada carga; si
 # no cambiaron, con el ETag la respuesta es un 304 sin cuerpo.
 # No llevan «immutable» aunque su contenido no cambie nunca: durante un despliegue, a un archivo que
 # el servidor todavía no tiene (o ya no tiene) le contesta index.html con 200 (not_found_handling),

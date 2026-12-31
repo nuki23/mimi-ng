@@ -1,0 +1,19 @@
+name: Idea · Idea
+description: A component, an option or a page that is missing. · Un componente, una opción o una página que falta.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are building, and what gets in the way · Qué estás haciendo, y qué te lo impide
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How you would like to use it · Cómo te gustaría usarlo
+      description: A bit of template is enough. · Basta con un trozo de plantilla.
+  - type: textarea
+    id: today
+    attributes:
+      label: How you solve it today · Cómo lo resuelves hoy

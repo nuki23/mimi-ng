@@ -6,7 +6,7 @@ En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.10.0`) y `X.Y.W` la ant
 
 ## Antes de publicar
 
-1. La puerta del grupo (`G<n>.P`; en la 0.4.0, la de los Blocks, `B.P`; en la 0.5.0, la `G3.P`; en la 0.6.0, la del refinamiento, `R.P6`; en la 0.7.0, `R.P7`; en la 0.8.0, `G4.P`; en la 0.9.0, `1.0-P9`; las 0.9.x no tienen puerta: basta lo demás de esta lista) recorrida, con `/cerrar-grupo`, y todo lo suyo hecho: spec, CHANGELOG, conteos, `pnpm build`, `pnpm test` y `pnpm format:check` en verde.
+1. Todo lo de la versión hecho: spec, CHANGELOG, conteos, `pnpm build`, `pnpm test` y `pnpm format:check` en verde. Si la versión cierra un grupo del plan, además su puerta (`G<n>.P`), con `/cerrar-grupo`. Desde la 0.9.1 ninguna la tiene (tampoco la 0.10.0, la 0.11.x ni la 0.12.0): basta lo demás de esta lista.
 2. La versión en `packages/cli/package.json` (`"version": "X.Y.Z"`) y la sección `## X.Y.Z (DD/MM/AAAA): …` en `CHANGELOG.md`. El CHANGELOG no tiene sección «Sin publicar»: lo que cambia entre versiones se anota en la sección «Para el CHANGELOG» del informe de cada tanda (`docs/auto/…`), y la preparación de la versión lo pasa de ahí a la sección nueva.
 3. **`NEXT_VERSION` vacía** (`apps/docs/src/app/next-version.ts`, `''`): quita el aviso de arriba de la cabecera, el de `mimi.json` y el de `llms.txt`, que dicen que el sitio va por delante de npm. Va en el mismo commit que la versión; si se olvida, falla `site-notice.spec.ts`. Si después el sitio vuelve a adelantarse, se escribe la versión siguiente.
 4. El commit de la versión hecho y subido (`git status --short` sin cambios pendientes). La etiqueta va sobre ese commit.
@@ -55,6 +55,8 @@ En los comandos, `X.Y.Z` es la versión (por ejemplo, `0.10.0`) y `X.Y.W` la ant
    git tag -a vX.Y.Z -m "X.Y.Z" <ese SHA>
    git push origin vX.Y.Z
    ```
+
+   El `-a` hace falta: sin él, la etiqueta no guarda quién la puso ni cuándo (pasó de la `v0.9.4` a la `v0.9.8`; se quedan así, porque mover una etiqueta publicada es peor). `git cat-file -t vX.Y.Z` tiene que decir `tag`, no `commit`.
 
    Comprobarlo, con la versión anterior al lado: los dos SHA tienen que ser **distintos**, y el de `vX.Y.Z^{}` (el commit de una etiqueta anotada), el del paso anterior.
 
@@ -120,7 +122,9 @@ En cada uno: `ng build` sin avisos y `ng serve` abre la página.
 
 ## Dónde se anota el resultado
 
-En el historial del grupo, `docs/historial/plan-grupo-<n>.md` (la 0.4.0, en `docs/historial/plan-blocks.md`; la 0.5.0, en `docs/historial/plan-grupo-3.md`, que se crea sin esa sección: agrégala al registrar; la 0.6.0, en `docs/historial/plan-refinamiento-0.6.0.md`; la 0.7.0, en `docs/historial/plan-refinamiento-0.7.0.md`; la 0.8.0, en `docs/historial/plan-grupo-4.md`, que ya tiene la sección vacía; la 0.9.0, en `docs/historial/plan-0.9.0.md`, que se crea sin esa sección: agrégala al registrar; las 0.9.x, sin puerta de grupo, en `docs/plan/version-1.0.md`, una sección por versión debajo del plan de la 0.9.x), en una sección «Publicación de la X.Y.Z (registro)» como la de la 0.2.0 en `plan-grupo-1.md`: fecha y hora de `npm publish`, que es `latest`, la etiqueta y su commit, si hubo release en GitHub, el despliegue y los escenarios con su resultado. Lo escribe Claude con los datos que dé el usuario, al cerrar la puerta.
+En `docs/plan/version-1.0.md`, una sección «Publicación de la X.Y.Z (registro)» por versión: fecha y hora de `npm publish`, que es `latest`, la etiqueta y su commit, si hubo release en GitHub, el despliegue y los escenarios con su resultado. Las versiones hasta la 0.9.0 están en `docs/historial/`, cada una en el plan de su grupo.
+
+Lo escribe Claude, y no espera a la versión siguiente: quien prepare una rama después de publicar comprueba `npm view @mimi-ng/cli dist-tags --prefer-online` y, si falta el registro, lo pone. (El de la 0.12.0 siguió diciendo «sin publicar» hasta el 30/12/2026.)
 
 ## Si algo sale mal
 
