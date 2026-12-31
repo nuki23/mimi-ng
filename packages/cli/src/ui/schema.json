@@ -28,7 +28,7 @@
     "adapted": {
       "type": "boolean",
       "default": false,
-      "description": "Ya adaptaste a mano lo que modificaste: tu copia no se toca, y Mimi la da por puesta al día con esta versión."
+      "description": "Ya adaptaste a mano lo que modificaste: tu copia no se toca, y Mimi la da por puesta al día con esta versión. Solo lo que nombras (el tema es \"theme\"); con --all, todo menos los Blocks."
     },
     "partial": {
       "type": "boolean",

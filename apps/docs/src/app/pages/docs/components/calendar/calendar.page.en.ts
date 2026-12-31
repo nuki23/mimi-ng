@@ -62,6 +62,10 @@ export const CALENDAR_PAGE_EN: Translation<typeof CALENDAR_PAGE> = {
         description: 'First day of the week (1 = Monday, 7 = Sunday).',
       },
       { description: 'Takes the full width: the columns share the space.' },
+      {
+        default: "'md' (or the container’s, with mimiSize)",
+        description: 'Size of the cells.',
+      },
       { description: 'Classes of the calendar, merged with `cn()`: yours win.' },
     ],
     outputs: [{ description: 'An available day was picked, with the pointer, Enter or Space.' }],

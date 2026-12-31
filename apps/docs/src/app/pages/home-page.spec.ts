@@ -91,7 +91,7 @@ describe('HomePage: el primer bloque', () => {
 });
 
 describe('los números y los datos de la portada', () => {
-  it('54 componentes y 9 Blocks son los del menú', () => {
+  it('los componentes y los Blocks que cuenta son los del menú', () => {
     const ready = (kind: string) =>
       DOCS_NAV.filter((s) => s.kind === kind)
         .flatMap((s) => s.items)

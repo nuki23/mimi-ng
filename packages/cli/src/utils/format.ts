@@ -14,6 +14,8 @@ import { createRequire } from 'node:module';
 export function sameFormat(file: string, a: string, b: string): boolean {
   const [x, y] = [withLf(a), withLf(b)];
   if (x === y) return true;
+  // Los usan las marcas de abajo; en un archivo de código no hay ninguno.
+  if (/[\u0001-\u0004]/.test(x + y)) return false;
   if (file.endsWith('.ts')) return sameTypeScript(x, y);
   if (file.endsWith('.html')) return sameHtml(x, y);
   if (file.endsWith('.css')) return sameCode(x, y);
@@ -36,6 +38,14 @@ export function eolOf(text: string): '\r\n' | '\n' {
 export const withEolOf = (text: string, like: string) =>
   eolOf(like) === '\r\n' ? withLf(text).replace(/\n/g, '\r\n') : withLf(text);
 
+/**
+ * Los espacios que pone un formateador. **No `\s`:** incluye el de no separación (`10 €`), que se ve
+ * y lo escribió alguien.
+ */
+const SPACES = /[ \t\r\n\f]+/g;
+const EDGES = /^[ \t\r\n\f]+|[ \t\r\n\f]+$/g;
+const spaces = (text: string) => text.replace(SPACES, ' ').replace(EDGES, '');
+
 // ── CSS ───────────────────────────────────────────────────────────────────────────────
 
 /**
@@ -55,18 +65,17 @@ function plainCode(text: string): string {
     );
     return `\u0001${kept.length - 1}\u0002`;
   });
-  return rest
-    .replace(/\s+/g, ' ')
-    .replace(/ ?([{};,]) ?/g, '$1')
-    .replace(/([([]) /g, '$1')
-    .replace(/ ([)\]])/g, '$1')
-    .replace(/,(?=[)\]}])/g, '')
-    .replace(/;(?=})/g, '')
-    .replace(/\u0001(\d+)\u0002/g, (_, index: string) => kept[Number(index)])
-    .trim();
+  return (
+    spaces(rest)
+      .replace(/ ?([{};,]) ?/g, '$1')
+      .replace(/([([]) /g, '$1')
+      .replace(/ ([)\]])/g, '$1')
+      // La de `var(--x,)` no es una coma de más: es un valor vacío.
+      .replace(/,(?=[\]}])/g, '')
+      .replace(/;(?=})/g, '')
+      .replace(/\u0001(\d+)\u0002/g, (_, index: string) => kept[Number(index)])
+  );
 }
-
-const spaces = (text: string) => text.replace(/\s+/g, ' ').trim();
 
 /** El valor de una cadena: `'a\'b'` y `"a'b"` son la misma. */
 const unquote = (text: string) => text.slice(1, -1).replace(/\\(["'])/g, '$1');
@@ -75,17 +84,29 @@ const unquote = (text: string) => text.slice(1, -1).replace(/\\(["'])/g, '$1');
 
 /** Atributos cuyo valor es una expresión o una lista de clases: un salto de línea no cambia nada. */
 const LOOSE_ATTRIBUTE = /^(?:[[(*@#]|class$|style$)/;
-const TAG = /<!--[\s\S]*?-->|<\/?[a-zA-Z][^\s/>]*(?:"[^"]*"|'[^']*'|[^"'>])*>/g;
-const ATTRIBUTE = /([^\s=/>"']+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s"'>]+))?/g;
+const TAG = /<!--[\s\S]*?-->|<\/?[a-zA-Z][^ \t\r\n\f/>]*(?:"[^"]*"|'[^']*'|[^"'>])*>/g;
+const ATTRIBUTE =
+  /([^ \t\r\n\f=/>"']+)(?:[ \t\r\n\f]*=[ \t\r\n\f]*("[^"]*"|'[^']*'|[^ \t\r\n\f"'>]+))?/g;
+
+/** Los textos de Angular con plurales, y lo que cambia cómo se leen los espacios de todo el archivo. */
+const LITERAL =
+  /ngPreserveWhitespaces|ngNonBindable|<(?:script|style|template)\b|\{[^{}]*,\s*(?:plural|select|selectordinal)\s*,/;
 
 export const sameHtml = (a: string, b: string): boolean => plainTemplate(a) === plainTemplate(b);
 
 /** Donde los espacios se ven, cuentan: en todo el archivo o en lo de dentro de ese elemento. */
 function plainTemplate(html: string): string {
-  if (/ngPreserveWhitespaces|ngNonBindable/.test(html)) return html;
+  if (LITERAL.test(html)) return html;
   const visible = html.match(/>[^<]*<\/textarea>|<pre\b[\s\S]*?<\/pre>/g) ?? [];
   return JSON.stringify([plainHtml(html), ...visible]);
 }
+
+/**
+ * Con esto también se ve el espacio al empezar o al terminar un bloque: en todo lo de dentro (los
+ * de `white-space` se heredan) o en el propio elemento, si está en línea.
+ */
+const EDGES_SHOW = /whitespace-(?:pre|break)|white-space/;
+const INLINE = /(?<![\w-])(?:inline|contents)(?![\w-])/;
 
 function plainHtml(html: string): string {
   const out: string[] = [];
@@ -101,8 +122,12 @@ function plainHtml(html: string): string {
   }
   text(html.slice(last));
   // Al empezar y al terminar un bloque, un espacio no se ve (y Prettier los pone y los quita).
+  const edges = EDGES_SHOW.test(html);
+  const open: string[] = [];
   const plain = out.map((part, i) => {
-    if (!part.startsWith('T')) return part;
+    if (BLOCK_START.test(part) && !part.endsWith('/')) open.push(part);
+    if (BLOCK_END.test(part)) open.pop();
+    if (edges || !part.startsWith('T') || INLINE.test(open.at(-1) ?? '')) return part;
     const start = BLOCK_START.test(out[i - 1] ?? '') ? part.replace(/^T /, 'T') : part;
     return BLOCK_END.test(out[i + 1] ?? '') ? start.replace(/ $/, '') : start;
   });
@@ -115,43 +140,62 @@ const BLOCKS =
 const BLOCK_START = new RegExp(`^<(?:${BLOCKS}) `);
 const BLOCK_END = new RegExp(`^</(?:${BLOCKS}) `);
 
-/** Una expresión de la plantilla: las comillas y los espacios junto a los paréntesis son formato. */
-const plainExpression = (text: string) =>
-  text
-    .replace(/'([^'"\\]*)'/g, '"$1"')
-    .replace(/\( /g, '(')
-    .replace(/ \)/g, ')');
+/**
+ * Un código de la plantilla sin su formato, con las cadenas aparte: sus espacios, sus paréntesis y
+ * sus llaves son del usuario. `null` si no se sabe dónde empieza o termina una cadena.
+ */
+function plainExpression(text: string, format: (code: string) => string): string | null {
+  const kept: string[] = [];
+  const code = text.replace(/'((?:\\[\s\S]|[^'\\])*)'|"(?:\\[\s\S]|[^"\\])*"/g, (part, inner) => {
+    // Las comillas son formato si dentro no hay otras.
+    const plain = typeof inner === 'string' && !/["\\]/.test(inner) ? `"${inner}"` : part;
+    return `\u0003${kept.push(plain) - 1}\u0004`;
+  });
+  if (/["'`]|&(?:quot|apos|#)/.test(code)) return null;
+  return format(spaces(code)).replace(/\u0003(\d+)\u0004/g, (_, index) => kept[Number(index)]);
+}
+
+const plainParens = (code: string) => code.replace(/\( /g, '(').replace(/ \)/g, ')');
 
 /**
  * Un texto de la plantilla: Angular quita los que solo tienen espacios y junta los seguidos. Los
  * de dentro de `{{ }}` y los que rodean las llaves de `@if`, `@for`… son formato, salvo junto a una
- * palabra (se ven). Con una cadena con espacios seguidos, tal cual: ahí cuentan.
+ * palabra (se ven). Si alguna expresión no se entiende, el texto tal cual.
  */
 function plainText(value: string): string {
-  if (/"[^"\n]* {2,}[^"\n]*"|'[^'\n]* {2,}[^'\n]*'/.test(value)) return value;
-  return value
-    .replace(/\s+/g, ' ')
-    .replace(/\{\{ ?/g, '\u0001')
-    .replace(/ ?\}\}/g, '\u0002')
-    .replace(/ \{/g, '{')
+  const kept: string[] = [];
+  let known = true;
+  const keep = (part: string, format: (code: string) => string) => {
+    const plain = plainExpression(part, (code) => plainParens(format(code)));
+    if (plain === null) known = false;
+    return `\u0001${kept.push(plain ?? part) - 1}\u0002`;
+  };
+  const text = value
+    .replace(/\{\{[\s\S]*?\}\}/g, (part) =>
+      keep(part, (code) => code.replace(/^\{\{ /, '{{').replace(/ \}\}$/, '}}')),
+    )
+    // `@if (…) {`: la arroba y la llave quedan a la vista, para los espacios de alrededor.
+    .replace(/@([a-zA-Z][^{}]*)\{/g, (_, head: string) => `@${keep(head, (code) => code)}{`);
+  if (!known) return value;
+  return text
+    .replace(SPACES, ' ')
     .replace(/(^|[{}]) (?=[@}]|$)/g, '$1')
-    .replace(/\u0001[^\u0002]*\u0002|@[a-z][^{}]*\{/g, plainExpression);
+    .replace(/\u0001(\d+)\u0002/g, (_, index) => kept[Number(index)]);
 }
 
 function plainTag(tag: string): string {
-  const name = /^<\/?[a-zA-Z][^\s/>]*/.exec(tag)![0];
+  const name = /^<\/?[a-zA-Z][^ \t\r\n\f/>]*/.exec(tag)![0];
   const closed = tag.endsWith('/>') ? '/' : '';
   const body = tag.slice(name.length, tag.length - 1 - closed.length);
   const attributes = [...body.matchAll(ATTRIBUTE)].map(([, key, raw]) => {
     if (raw === undefined) return key;
     const value = /^["']/.test(raw) ? raw.slice(1, -1) : raw;
-    const quoted = /["']/.test(value);
-    const loose = LOOSE_ATTRIBUTE.test(key);
-    // En una expresión, los espacios de una cadena cuentan: ahí solo se juntan los saltos de línea.
-    const plain = !loose ? value : quoted ? value.trim().replace(/\s*\n\s*/g, ' ') : spaces(value);
-    return `${key}=${JSON.stringify(plain)}`;
+    const plain = LOOSE_ATTRIBUTE.test(key) ? plainExpression(value, (code) => code) : null;
+    return `${key}=${JSON.stringify(plain ?? value)}`;
   });
-  return `${name} ${JSON.stringify(attributes)}${closed}`;
+  // Lo que no es un atributo (una comilla suelta) también cuenta.
+  const rest = spaces(body.replace(ATTRIBUTE, ''));
+  return `${name} ${JSON.stringify(attributes)}${rest}${closed}`;
 }
 
 // ── TypeScript ────────────────────────────────────────────────────────────────────────
@@ -246,8 +290,8 @@ function plainTypeScript(ts: TypeScript, text: string): string | null {
   };
 
   const comment = (node: TsNode): void => {
-    const comments = text.slice(node.getFullStart(), node.getStart(source)).trim();
-    if (comments) out.push(`// ${comments.replace(/\s*\n[\s*]*/g, ' ').replace(/\s+/g, ' ')}`);
+    const comments = text.slice(node.getFullStart(), node.getStart(source)).replace(EDGES, '');
+    if (comments) out.push(`// ${spaces(comments.replace(/[ \t]*\n[ \t\n*]*/g, ' '))}`);
   };
 
   const leaf = (node: TsNode): void => {

@@ -113,7 +113,7 @@ interface Plan {
  */
 export function init(options: InitOptions): Rule {
   return (tree: Tree, context: SchematicContext): Promise<Rule> =>
-    exclusively(tree, async () => {
+    exclusively(tree, async (writable) => {
       const plan = await inspect(tree, options);
       // Antes de escribir: con varias aplicaciones hay una sola configuración de Mimi.
       if (plan.sharedWith) context.logger.warn(sharedMessage(plan));
@@ -132,6 +132,7 @@ export function init(options: InitOptions): Rule {
         registerCollection(plan),
         writeMimiConfig(plan),
         ...dependencies(plan, options.icons ?? false),
+        writable,
         nextSteps(plan, report, options.icons ?? false),
       ]);
     });

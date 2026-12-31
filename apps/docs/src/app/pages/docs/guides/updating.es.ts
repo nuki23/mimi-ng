@@ -62,7 +62,7 @@ export const UPDATING_ES: GuidePage = {
               [
                 'Conservar la tuya, ya adaptada',
                 '`ng g mimi button --adapted`',
-                'Tu copia no se toca, y Mimi la da por puesta al día. Antes, pásale a mano lo que cambió.',
+                'Tu copia no se toca, y Mimi la da por puesta al día. Antes, pásale a mano lo que cambió. Solo vale para lo que nombras; el tema se llama `theme`.',
               ],
               [
                 'Avanzar con lo demás',

@@ -80,7 +80,6 @@ Los comandos del punto 9 (y los 4 escenarios del punto 5) están en `docs/proces
 
 Formato de cada fila: `- ID · rama · quién · desde (DD/MM/AAAA)`.
 
-- 0.13.0-T3 · `auto/0.13.0-t3-2026-12-30` · modo autónomo · 30/12/2026
 - 1.0-11 · `auto/0.9.0-tanda2-2026-11-26` · modo autónomo · 02/12/2026 · a falta de comprobación del usuario (la declaración sale con lo comprobado; se completa con la M.20)
   (La 0.9.7 se publicó el 18/12/2026; registro en `docs/plan/version-1.0.md`.)
   (La 0.9.5 se publicó el 15/12/2026; registro en `docs/plan/version-1.0.md`.)
@@ -230,7 +229,7 @@ Detalle: [docs/plan/0.13.0.md](plan/0.13.0.md), con los hallazgos de cada tanda 
 
 - [x] 0.13.0-T1 Lo urgente, formularios y SSR (hecha el 28/12/2026 y en `main` desde el 29/12/2026, PR #56; pendiente de comprobación manual en un iPhone real; [informe](auto/0.13.0-t1-2026-12-28.md)) · v0.13.0 · L · depende: — · [docs/plan/0.13.0.md](plan/0.13.0.md)
 - [x] 0.13.0-T2 Ventanas, accesibilidad, temas y rapidez, con la lista de Select que se corta por abajo (hecha el 29/12/2026 y en `main` desde el 30/12/2026, PR #57; pendiente de comprobación manual con lectores de pantalla y el contraste alto de Windows; [informe](auto/0.13.0-t2-2026-12-29.md)) · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
-- [~] 0.13.0-T3 La CLI y la documentación ([informe](auto/0.13.0-t3-2026-12-30.md)) · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [x] 0.13.0-T3 La CLI y la documentación (hecha el 31/12/2026; falta fusionarla; [informe](auto/0.13.0-t3-2026-12-30.md)) · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
 - [ ] 0.13.0-T4 Construcción · v0.13.0 · L · depende: 0.13.0-T1, 0.13.0-T2 · [docs/plan/0.13.0.md](plan/0.13.0.md)
 - [ ] 0.13.0-T5 El aspecto aprobado · v0.13.0 · L · depende: 0.13.0-T4 y los diseños que faltan · [docs/plan/0.13.0.md](plan/0.13.0.md)
 - [ ] 0.13.0-T6 Los nueve Blocks · v0.13.0 · M · depende: 0.13.0-T5 · [docs/plan/0.13.0.md](plan/0.13.0.md)

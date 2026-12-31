@@ -268,7 +268,8 @@ export const EXCEPTIONS: readonly ThemeException[] = [
   ),
   colors(
     'foco',
-    ['date-range'],
+    // El mismo calendario: Calendar tiene página, y se mide, desde la 0.13.0-T3.
+    ['calendar', 'date-range'],
     / gridcell/,
     ['mimi/light'],
     'el aro del foco se queda corto sobre el día elegido',

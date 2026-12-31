@@ -15,21 +15,12 @@ const files = readdirSync(UI_CORE_LIB, { recursive: true, encoding: 'utf8' })
   .filter((file) => /\.(ts|css|html)$/.test(file) && !file.endsWith('.spec.ts'));
 const read = (file: string) => readFileSync(join(UI_CORE_LIB, file), 'utf8');
 
-/** Los archivos que Prettier deja como otro código, según `sameFormat`. */
-async function notRecognized(options: Options) {
-  const missed: string[] = [];
-  for (const file of files) {
-    const source = read(file);
-    const html = file.endsWith('.html');
-    const formatted = await format(source, {
-      ...options,
-      filepath: file,
-      ...(html && { parser: 'angular' }),
-    });
-    if (!sameFormat(file, source, formatted)) missed.push(file);
-  }
-  return missed;
-}
+const PRETTIER: Record<string, Options> = {
+  'comillas dobles y tabuladores': { printWidth: 100, useTabs: true },
+  'sin punto y coma ni comas finales': { printWidth: 100, semi: false, trailingComma: 'none' },
+  'paréntesis solo si hacen falta': { printWidth: 100, arrowParens: 'avoid' },
+  'a 80 columnas (la opción por defecto)': {},
+};
 
 describe('el formato no cuenta como cambio', () => {
   it('con los saltos de línea de Windows, ningún archivo cambia', () => {
@@ -39,16 +30,17 @@ describe('el formato no cuenta como cambio', () => {
     }
   });
 
-  it.each<[string, Options]>([
-    ['comillas dobles y tabuladores', { printWidth: 100, useTabs: true }],
-    ['sin punto y coma ni comas finales', { printWidth: 100, semi: false, trailingComma: 'none' }],
-    ['paréntesis solo si hacen falta', { printWidth: 100, arrowParens: 'avoid' }],
-  ])('con otro Prettier (%s) se reconoce todo lo que copia la CLI', async (_, options) => {
-    expect(await notRecognized(options)).toEqual([]);
-  });
-
-  it('a 80 columnas (la opción por defecto de Prettier) también', async () => {
-    expect(await notRecognized({})).toEqual([]);
+  // Una prueba por archivo: todos en una sola pasaban de los 20 s con la máquina ocupada.
+  it.each(files)('con otro Prettier se reconoce %s', async (file) => {
+    const source = read(file);
+    for (const [name, options] of Object.entries(PRETTIER)) {
+      const formatted = await format(source, {
+        ...options,
+        filepath: file,
+        ...(file.endsWith('.html') && { parser: 'angular' }),
+      });
+      expect(sameFormat(file, source, formatted), name).toBe(true);
+    }
   });
 });
 
@@ -79,6 +71,23 @@ describe('un cambio del usuario sí cuenta', () => {
     ['otra condición', '@if (a) { <p>x</p> }', '@if (b) { <p>x</p> }'],
     ['texto preformateado', '<pre>a\n b</pre>', '<pre>a\nb</pre>'],
     ['una cadena', "<p>{{ a ? 'x  y' : '' }}</p>", "<p>{{ a ? 'x y' : '' }}</p>"],
+    ['un espacio de no separación', '<p>10 €</p>', '<p>10\u00a0€</p>'],
+    ['uno al empezar', '<p>a</p>', '<p>\u00a0a</p>'],
+    ['uno entre dos etiquetas', '<b>a</b><b>b</b>', '<b>a</b>\u00a0<b>b</b>'],
+    ['uno en una clase', '<p class="a b">x</p>', '<p class="a\u00a0b">x</p>'],
+    ['un paréntesis en una cadena', "<p>{{ '( a' }}</p>", "<p>{{ '(a' }}</p>"],
+    ['una llave en una cadena', "<p>{{ x + ' {' }}</p>", "<p>{{ x + '{' }}</p>"],
+    ['una cadena en un @if', "@if (a === ' (x') { b }", "@if (a === ' ( x') { b }"],
+    ['una cadena en un atributo', '<p [a]="b(\' x\')"></p>', '<p [a]="b(\'x\')"></p>'],
+    ['una cadena entre acentos graves', '<p>{{ \\`a  b\\` }}</p>', '<p>{{ \\`a b\\` }}</p>'],
+    [
+      'un espacio que el CSS muestra',
+      '<p class="whitespace-pre"> a</p>',
+      '<p class="whitespace-pre">a</p>',
+    ],
+    ['uno en un bloque en línea', 'x<p class="md:inline"> a</p>', 'x<p class="md:inline">a</p>'],
+    ['un texto antes de un plural', 'a {n, plural, other {x}}', 'a{n, plural, other {x}}'],
+    ['algo suelto en una etiqueta', '<p "a">x</p>', '<p "b">x</p>'],
   ])('en una plantilla: %s', (_, a, b) => {
     expect(sameFormat('a.html', a, b)).toBe(false);
     expect(sameFormat('a.ts', component(a), component(b))).toBe(false);
@@ -88,6 +97,8 @@ describe('un cambio del usuario sí cuenta', () => {
     const same = (a: string, b: string) => sameFormat('a.css', a, b);
     expect(same('.a [x] { b: c }', '.a[x] { b: c }')).toBe(false);
     expect(same('.a { b: "x  y" }', '.a { b: "x y" }')).toBe(false);
+    expect(same('.a { b: var(--y,) }', '.a { b: var(--y) }')).toBe(false);
+    expect(same('.a { b: c d }', '.a { b: c\u00a0d }')).toBe(false);
     expect(same(".a { b: 'x' } /* it's */", '.a { b: "x" }\n/* it\'s */')).toBe(true);
   });
 

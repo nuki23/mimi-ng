@@ -210,7 +210,7 @@ describe('--adapted: ya adapté mi copia', () => {
     const { tree, update, run } = await project(['button']);
     makeOld(tree, ['theme/', 'button/'], ['theme/theme-base.css']);
     const mine = read(tree, 'theme/theme-base.css');
-    const result = await update({ components: ['button'], adapted: true });
+    const result = await update({ components: ['theme'], adapted: true });
     expect(read(result, 'theme/theme-base.css')).toBe(mine);
     expect(json(result, MANIFEST).files['theme/theme-base.css']).toBe(VERSION);
     const both = { adapted: true, overwrite: true };
@@ -218,6 +218,65 @@ describe('--adapted: ya adapté mi copia', () => {
     await expect(run('mimi-theme', { name: 'nube', ...both }, tree)).rejects.toThrow(
       'no van juntas',
     );
+  });
+
+  const versions = (from: UnitTestTree) => json(from, MANIFEST).files;
+  const theme = 'theme/theme-base.css';
+
+  it('si también modificaste el tema, no lo marca sin decirlo: lo nombra', async () => {
+    const { tree, update } = await project(['badge']);
+    makeOld(tree, ['theme/', 'badge/'], [theme, 'badge/badge.ts']);
+    await expect(update({ components: ['badge'], adapted: true })).rejects.toThrow(
+      'dilo con: ng g mimi badge theme --adapted. No toca tu copia. Después, vuelve a ejecutar: ' +
+        'ng g mimi badge\n',
+    );
+    const both = await update({ components: ['badge', 'theme'], adapted: true });
+    expect(versions(both)[theme]).toBe(VERSION);
+    expect(versions(both)['badge/badge.ts']).toBe(VERSION);
+  });
+
+  it('una dependencia que modificaste y no nombraste, tampoco', async () => {
+    const { tree, update, warnings } = await project(['confirm']);
+    makeOld(tree, ['button/button.ts'], ['button/button.ts']);
+    const result = await update({ components: ['confirm'], adapted: true });
+    expect(versions(result)['button/button.ts']).toBe(OLD);
+    expect(warnings().join('\n')).toContain('button no se actualizó');
+  });
+
+  it('con --all, todo menos los Blocks, y el aviso de antes nombra lo que modificaste', async () => {
+    const { tree, update } = await project(['badge', 'card', 'pricing-01']);
+    const block = 'blocks/pricing-01/pricing-01.ts';
+    makeOld(tree, ['theme/', 'badge/', 'card/'], [theme, 'badge/badge.ts']);
+    const manifest = json(tree, MANIFEST);
+    manifest.files[block] = OLD;
+    save(tree, MANIFEST, manifest);
+    tree.overwrite(`/.mimi/base/${block}`, '// de antes\n');
+    const screen = `/${APP}/${block}`;
+    tree.overwrite(screen, `${tree.readContent(screen)}// lo mío\n`);
+    await expect(update({ all: true })).rejects.toThrow(
+      'También modificaste, y se quedarían como están: badge y pricing-01.',
+    );
+    const all = await update({ all: true, adapted: true });
+    expect(versions(all)['badge/badge.ts']).toBe(VERSION);
+    expect(versions(all)[theme]).toBe(VERSION);
+    expect(versions(all)[block]).toBe(OLD);
+    const named = await update({ components: ['pricing-01'], adapted: true }, all);
+    expect(versions(named)[block]).toBe(VERSION);
+  });
+});
+
+describe('lo que solo parece formato', () => {
+  it('un espacio de no separación que escribiste no se pisa', async () => {
+    const { tree, update } = await project(['pricing-01']);
+    const path = `/${APP}/blocks/pricing-01/pricing-01.ts`;
+    const mine = tree.readContent(path).replace(/(>[^<{]*\w) (\w)/, '$1\u00a0$2');
+    expect(mine).toContain('\u00a0');
+    tree.overwrite(path, mine);
+    const manifest = json(tree, MANIFEST);
+    manifest.files['blocks/pricing-01/pricing-01.ts'] = OLD;
+    save(tree, MANIFEST, manifest);
+    const result = await update({ components: ['pricing-01'] });
+    expect(result.readContent(path)).toBe(mine);
   });
 });
 
@@ -259,6 +318,41 @@ describe('quitar un componente', () => {
     save(tree, '/mimi.json', config);
     const moved = await update({ components: ['badge'] });
     expect(json(moved, '/mimi.json').components.card).toBeDefined();
+  });
+
+  it('con "components" en otra carpeta, se detiene y no olvida nada', async () => {
+    const { tree, update } = await project(['card', 'badge']);
+    const config = json(tree, '/mimi.json');
+    config.aliases.components = `${APP}/components`;
+    save(tree, '/mimi.json', config);
+    const before = snapshot(tree);
+    await expect(update({ components: ['badge'] })).rejects.toThrow(
+      `en ${APP}/components/, y no están ahí: parecen estar en ${UI}/`,
+    );
+    expect(snapshot(tree)).toEqual(before);
+  });
+
+  it('un componente que moviste no se olvida, y tu copia guardada no se borra', async () => {
+    const { tree, update, warnings } = await project(['card', 'badge']);
+    const saved = '/.mimi/base/card/card.ts.modificado';
+    tree.create(saved, '// lo mío');
+    for (const file of tree.files.filter((f) => f.startsWith(`/${UI}/card/`))) {
+      tree.create(file.replace('/card/', '/tarjeta/'), tree.readContent(file));
+      tree.delete(file);
+    }
+    const moved = await update({ components: ['badge'] });
+    expect(json(moved, '/mimi.json').components.card).toBeDefined();
+    expect(moved.exists('/.mimi/base/card/card.ts')).toBe(true);
+    expect(warnings().join('\n')).toContain(
+      `card no está en ${UI}/card/ y parece estar en ${UI}/tarjeta/.`,
+    );
+
+    remove(moved, `${UI}/tarjeta`);
+    const gone = await update({ components: ['badge'] }, moved);
+    expect(json(gone, '/mimi.json').components.card).toBeUndefined();
+    expect(gone.exists('/.mimi/base/card/card.ts')).toBe(false);
+    expect(gone.readContent(saved)).toBe('// lo mío');
+    expect(warnings().join('\n')).toContain('Se conserva lo que escribiste tú: .mimi/base/card/');
   });
 
   it('una página que moviste no se da por quitada: dice dónde está', async () => {

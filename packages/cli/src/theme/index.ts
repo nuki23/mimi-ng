@@ -50,7 +50,7 @@ interface Plan {
  */
 export function theme(options: ThemeOptions): Rule {
   return (tree: Tree): Promise<Rule> =>
-    exclusively(tree, () => {
+    exclusively(tree, (writable) => {
       const plan = inspect(tree, options);
       const report = emptyReport();
       return chain([
@@ -60,7 +60,8 @@ export function theme(options: ThemeOptions): Rule {
           roots: plan.items,
           componentsDir: plan.componentsDir,
           overwrite: options.overwrite ?? false,
-          adapted: options.adapted ?? false,
+          // Mono y Simple vienen con el tema base: nombrarlos es nombrarlo.
+          adapted: options.adapted ? (plan.items.length > 0 ? plan.items : ['theme']) : [],
           recorded: recordedVersions(plan.config),
           version: registry.version,
           report,
@@ -71,6 +72,7 @@ export function theme(options: ThemeOptions): Rule {
           },
         }),
         updateMimiConfig(plan, report),
+        writable,
         summary(plan, report, options),
       ]);
     });

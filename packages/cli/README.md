@@ -91,7 +91,7 @@ It copies that theme next to the other theme files and tells you the line for `a
 - Keep the `.mimi/` folder in git: it has the original copy of each file, and with it Mimi knows what you changed.
 - Components you modified are never overwritten unless you ask: `--overwrite` replaces them, and your version stays in `.mimi/base/<file>.modificado` to compare.
 - To update, install the new CLI version and run `ng g mimi --all`: it updates everything you have from Mimi that you did not touch. Changing only the line endings or the format does not count as touching it.
-- `ng g mimi button --adapted` says that you already adapted your copy by hand to the new version: Mimi does not touch it and stops warning you.
+- `ng g mimi button --adapted` says that you already adapted your copy by hand to the new version: Mimi does not touch it and stops warning you. It only marks what you name (the theme is `theme`); with `--all`, everything but the Blocks.
 - To remove a component, delete its folder (`src/app/components/ui/<name>`). The next `ng g mimi` removes it from `mimi.json` and `.mimi/`.
 - The update is all or nothing: if what you modified would stay on its version next to new pieces that do not fit (and the project might not compile), `ng g mimi` changes nothing and shows you the plan with the ways out: `--overwrite`, adapt it by hand and say so with `--adapted`, or `--partial` to apply what it can. A theme you modified does not stop it if the theme did not change in the new version. `--dry-run` shows the changes without writing.
 
@@ -270,7 +270,7 @@ Copia ese tema junto a los demás archivos de tema y te dice la línea para `app
 - Guarda la carpeta `.mimi/` en git: tiene la copia original de cada archivo, y con ella Mimi sabe qué cambiaste tú.
 - Los componentes que modificaste nunca se sobrescriben sin que lo pidas: `--overwrite` los reemplaza, y tu versión queda en `.mimi/base/<archivo>.modificado` para comparar.
 - Para actualizar, instala la versión nueva de la CLI y ejecuta `ng g mimi --all`: actualiza todo lo que tienes de Mimi y no tocaste. Cambiar solo los finales de línea o el formato no cuenta como tocarlo.
-- `ng g mimi button --adapted` dice que ya adaptaste a mano tu copia a la versión nueva: Mimi no la toca y deja de avisarte.
+- `ng g mimi button --adapted` dice que ya adaptaste a mano tu copia a la versión nueva: Mimi no la toca y deja de avisarte. Solo marca lo que nombras (el tema es `theme`); con `--all`, todo menos los Blocks.
 - Para quitar un componente, borra su carpeta (`src/app/components/ui/<nombre>`). El siguiente `ng g mimi` lo quita de `mimi.json` y de `.mimi/`.
 - La actualización es de todo o nada: si lo que modificaste se quedaría en su versión junto a piezas nuevas que no encajan (y el proyecto podría no compilar), `ng g mimi` no cambia nada y te muestra el plan con las salidas: `--overwrite`, adaptarlo a mano y decirlo con `--adapted`, o `--partial` para aplicar lo posible. Un tema que modificaste no la detiene si el tema no cambió en la versión nueva. `--dry-run` muestra los cambios sin escribir.
 

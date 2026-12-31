@@ -9,7 +9,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { type Rule, SchematicsException, type Tree, chain } from '@angular-devkit/schematics';
+import { type Rule, SchematicsException, type Tree } from '@angular-devkit/schematics';
 
 /**
  * Lo que el árbol del schematic no puede saber: si otro comando está escribiendo a la vez y si se
@@ -97,14 +97,19 @@ export function takeLock(root: string): (() => void) | null {
 }
 
 /**
- * Corre las reglas de `plan` como el único comando de Mimi en el proyecto, y al final comprueba que
- * se pueda escribir en todo lo que cambia. Dos comandos a la vez leen el mismo `mimi.json`, y el
- * último que escribe borra lo que anotó el otro: por eso el bloqueo se toma antes de leer nada. Se
- * suelta al terminar el proceso, cuando Angular ya escribió los archivos.
+ * Corre las reglas de `plan` como el único comando de Mimi en el proyecto. Dos comandos a la vez leen
+ * el mismo `mimi.json`, y el último que escribe borra lo que anotó el otro: por eso el bloqueo se
+ * toma antes de leer nada. Se suelta al terminar el proceso, cuando Angular ya escribió los archivos.
+ *
+ * `plan` recibe la regla que comprueba que se pueda escribir en todo lo que cambia: va después de la
+ * última que cambia algo y antes del resumen, que si no diría «actualizado» de lo que no se escribió.
  */
-export async function exclusively(tree: Tree, plan: () => Rule | Promise<Rule>): Promise<Rule> {
+export async function exclusively(
+  tree: Tree,
+  plan: (writable: Rule) => Rule | Promise<Rule>,
+): Promise<Rule> {
   const root = workspaceRoot(tree);
-  if (!root) return plan();
+  if (!root) return plan(() => undefined);
   const release = takeLock(root);
   if (!release) {
     throw new SchematicsException(
@@ -114,7 +119,7 @@ export async function exclusively(tree: Tree, plan: () => Rule | Promise<Rule>):
     );
   }
   process.once('exit', release);
-  return chain([await plan(), (after: Tree) => assertWritable(after, root)]);
+  return plan((after) => assertWritable(after, root));
 }
 
 function assertWritable(tree: Tree, root: string): void {

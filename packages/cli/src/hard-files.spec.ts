@@ -345,11 +345,13 @@ describe('en el disco: dos comandos a la vez y archivos de solo lectura', () => 
   });
 
   it('un archivo de solo lectura: lo dice antes de escribir nada', async () => {
-    const { update } = await onDisk();
+    const { update, logs } = await onDisk();
     chmodSync(join(dir, 'mimi.json'), 0o444);
     await expect(update({ components: ['card'] })).rejects.toThrow(
       'No se puede escribir en mimi.json: es de solo lectura',
     );
+    // Y sin haber dicho antes que lo agregó.
+    expect(logs.map(({ message }) => message).join('\n')).not.toContain('Agregado');
   });
 });
 

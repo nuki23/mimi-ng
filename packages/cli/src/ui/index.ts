@@ -231,8 +231,12 @@ export function ui(options: UiOptions): Rule {
     let names = cleanNames(options.components);
     if (names.length === 0 && !options.all) names = cleanNames(await askComponents(context));
 
-    return exclusively(tree, () => {
-      const plan = inspect(tree, options, names);
+    // Con --adapted se pueden nombrar también el tema y las utilidades: no se agregan, se marcan.
+    const pieces = options.adapted ? names.filter(isPiece) : [];
+    names = names.filter((name) => !pieces.includes(name));
+
+    return exclusively(tree, (writable) => {
+      const plan = inspect(tree, options, names, pieces);
       const report = emptyReport();
       return chain([
         writeTemplates({
@@ -243,7 +247,7 @@ export function ui(options: UiOptions): Rule {
           blocksDir: plan.blocksDir,
           pages: plan.pages,
           overwrite: options.overwrite ?? false,
-          adapted: options.adapted ?? false,
+          adapted: options.adapted ? adaptedItems(plan, options, [...names, ...pieces]) : [],
           recorded: recordedVersions(plan.config),
           version: registry.version,
           report,
@@ -254,7 +258,7 @@ export function ui(options: UiOptions): Rule {
                 command: [
                   'ng g mimi',
                   ...names,
-                  ...(options.all ? ['--all'] : []),
+                  ...(options.all || names.length === 0 ? ['--all'] : []),
                   ...(options.name ? [`--name ${options.name}`] : []),
                 ].join(' '),
                 installed: Object.keys(plan.config.components ?? {}),
@@ -267,10 +271,25 @@ export function ui(options: UiOptions): Rule {
         updateGlobalCss(plan, report),
         addFolderSources(plan, report),
         addPackages(plan, report),
+        writable,
         summary(plan, report, options),
       ]);
     });
   };
+}
+
+/** El tema y las utilidades: partes de Mimi que no se piden solas. */
+const isPiece = (name: string) =>
+  Object.hasOwn(registry.items, name) && ['theme', 'util'].includes(registry.items[name].type);
+
+/**
+ * Lo que `--adapted` da por adaptado: solo lo que se nombró. Con `--all`, todo menos los Blocks, que
+ * son tus pantallas: lo normal es que los hayas cambiado, no que los hayas puesto al día.
+ */
+function adaptedItems(plan: Plan, options: UiOptions, named: string[]): string[] {
+  if (!options.all) return named;
+  const pieces = [...plan.items, ...plan.implicit];
+  return [...named, ...pieces.filter((item) => registry.items[item].type !== 'block')];
 }
 
 /**
@@ -336,12 +355,12 @@ function packagesFor(
 
 // ── Verificaciones (sin escribir) ─────────────────────────────────────────────────────
 
-function inspect(tree: Tree, options: UiOptions, names: string[]): Plan {
+function inspect(tree: Tree, options: UiOptions, names: string[], pieces: string[]): Plan {
   const config = assertConfigured(tree);
   assertAliases(config);
   assertNotOlder(tree, config, registry.version);
 
-  if (names.length === 0 && !options.all) {
+  if (names.length + pieces.length === 0 && !options.all) {
     throw new SchematicsException(
       `Indica qué componentes agregar, por ejemplo: ng g mimi button\nDisponibles: ${AVAILABLE.join(', ')}.\n` +
         'Para actualizar todo lo que ya tienes: ng g mimi --all',
@@ -380,7 +399,9 @@ function inspect(tree: Tree, options: UiOptions, names: string[]): Plan {
   ];
 
   const items: string[] = [];
-  for (const name of requested) {
+  // El tema y lo que copia init se revisan siempre (`implicit`); una utilidad suelta, si se nombra.
+  const utils = pieces.filter((name) => registry.items[name].type === 'util');
+  for (const name of [...requested, ...utils]) {
     for (const item of resolveItems(name)) if (!items.includes(item)) items.push(item);
   }
 

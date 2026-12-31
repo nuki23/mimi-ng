@@ -133,12 +133,18 @@ describe('MimiSidebar', { timeout: 20_000 }, () => {
     collapse().click();
     await settle();
     const item = q<HTMLButtonElement>('[data-test="ajustes"]');
-    // jsdom decide :focus-visible por el último evento de teclado o de ratón (como Tooltip).
-    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    // Los archivos de prueba comparten la página: otro pudo quitar lo que tenía el foco, y jsdom lo
+    // deja en `body`. Aquí se hace siempre; antes fallaba según qué archivo iba delante.
+    const gone = document.body.appendChild(document.createElement('input'));
+    gone.focus();
+    gone.matches(':focus-visible');
+    gone.remove();
+    // jsdom decide :focus-visible por el último evento de teclado o de ratón (como Tooltip). En
+    // `<html>`: si la tecla cae en lo que tenía el foco, no la cuenta.
+    document.documentElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }));
     // Solo `setTimeout`: con el reloj entero parado, a veces se perdía un pintado de Angular.
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     item.focus();
-    // Paso a paso: el 30/12/2026 falló una vez, con la suite entera, y no se supo en cuál.
     expect(document.activeElement, 'el ítem tiene el foco').toBe(item);
     expect(item.matches(':focus-visible'), 'y es del teclado').toBe(true);
     // El retraso de Tooltip (300 ms por defecto).

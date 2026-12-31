@@ -36,6 +36,9 @@ export type Pages = Record<string, PageTarget>;
 export const itemFiles = (item: string, pages: Pages = {}) =>
   pages[item] ? pageKeys(item, registry.items[item].files) : registry.items[item].files;
 
+/** Dónde están los archivos de la versión nueva, para comparar. */
+const TEMPLATES_DIR = 'node_modules/@mimi-ng/cli/dist/templates';
+
 /** Carpeta de las copias originales, en la raíz del workspace. Debe quedar en git. */
 export const BASE_DIR = '.mimi/base';
 
@@ -86,7 +89,17 @@ export function transactionMessage(
   updates: readonly string[],
   version: string,
   command: string,
-  hasPartial = true,
+  {
+    hasPartial = true,
+    adapted = [],
+    others = [],
+  }: {
+    hasPartial?: boolean;
+    /** Lo que ya se dio por adaptado en este comando: va también en el que lo repite. */
+    adapted?: readonly string[];
+    /** Lo que también modificaste y no detiene nada. */
+    others?: readonly string[];
+  } = {},
 ): string {
   const list = (names: readonly string[]) =>
     names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} y ${names.at(-1)}`;
@@ -97,6 +110,14 @@ export function transactionMessage(
   const direct = modified.every((item) => registry.items[item]?.type === 'component');
   const again = direct ? `ng g mimi ${modified.join(' ')}` : command;
   const overwrite = `${again} --overwrite`;
+  // Con --adapted sí se nombran el tema y las utilidades: solo se marca lo que se nombra.
+  // Solas, van detrás de la opción: sin ella, `ng g mimi theme` no existe.
+  const names = [...new Set([...adapted, ...modified])];
+  const adapt =
+    registry.items[names[0]]?.type === 'component'
+      ? `ng g mimi ${names.join(' ')} --adapted`
+      : `ng g mimi --adapted ${names.join(' ')}`;
+  const rest = others.filter((item) => !modified.includes(item));
   const lines = conflicts.map((c) => {
     const why = c.noBase
       ? `falta su copia original en ${BASE_DIR}/ y no se sabe si lo modificaste`
@@ -113,13 +134,19 @@ export function transactionMessage(
       `encajan, y podría no compilar.`,
     ...lines,
     `Si sigues, se actualizarían: ${updates.length ? list(updates.map(label)) : 'nada más'}.`,
+    ...(rest.length > 0
+      ? [
+          `También modificaste, y se ${rest.length === 1 ? 'quedaría como está' : 'quedarían como están'}: ` +
+            `${list(rest.map(label))}.`,
+        ]
+      : []),
     'Salidas:',
     `  1. ${overwrite}: reemplaza tu copia por la ${version}; tu ` +
       `versión queda en ${BASE_DIR}/ (<archivo>.modificado) para comparar y volver a aplicar tus ` +
       `cambios. Después, vuelve a ejecutar: ${command}`,
-    `  2. Adapta tu copia a mano a la ${version} (compara ${BASE_DIR}/ con la versión nueva y lee ` +
-      `el CHANGELOG) y dilo con: ${again} --adapted. No toca tu copia` +
-      (again === command ? '.' : `. Después, vuelve a ejecutar: ${command}`),
+    `  2. Adapta tu copia a mano a la ${version} (compara ${BASE_DIR}/ con la versión nueva, que ` +
+      `está en ${TEMPLATES_DIR}/, y lee el CHANGELOG) y dilo con: ${adapt}. No toca tu copia` +
+      (adapt === `${command} --adapted` ? '.' : `. Después, vuelve a ejecutar: ${command}`),
     ...(hasPartial
       ? [
           `  3. ${command} --partial: aplica lo posible, como hasta la 0.8.0; lo que modificaste se ` +
@@ -306,9 +333,10 @@ export function writeTemplates(options: {
   overwrite: boolean;
   /**
    * El usuario ya adaptó a mano lo que modificó de una versión anterior: su copia no se toca, y la
-   * base y la versión pasan a las de ahora. Lo que no modificó de ese ítem se actualiza.
+   * base y la versión pasan a las de ahora. Lo que no modificó de ese ítem se actualiza. Solo estos
+   * ítems: marcar uno que no nombró lo dejaría viejo sin decirlo nunca más.
    */
-  adapted?: boolean;
+  adapted?: readonly string[];
   /** La versión que `mimi.json` anota de cada componente, para cuando falta su base. */
   recorded?: Readonly<Record<string, string>>;
   version: string;
@@ -335,6 +363,7 @@ export function writeTemplates(options: {
   };
 }): Rule {
   const items = [...new Set(options.items)];
+  const adapted = new Set(options.adapted);
   const implicit = new Set(options.implicit ?? []);
   const pages = options.pages ?? {};
   const filesOf = (item: string) => itemFiles(item, pages);
@@ -443,7 +472,8 @@ export function writeTemplates(options: {
     const blocked = new Map<string, BlockedItem>();
     const installedItem = (item: string) => states.get(item)!.some((s) => s.state !== 'new');
     if (!options.overwrite) {
-      for (const item of options.adapted ? [] : items) {
+      for (const item of items) {
+        if (adapted.has(item)) continue;
         const modified = states.get(item)!.filter((s) => s.state === 'modifiedOld');
         if (modified.length > 0) {
           blocked.set(item, {
@@ -557,13 +587,12 @@ export function writeTemplates(options: {
       if (conflicts.length > 0) {
         const updates = items.filter((i) => !blocked.has(i) && willChange(i));
         throw new SchematicsException(
-          transactionMessage(
-            conflicts,
-            updates,
-            options.version,
-            options.transactional.command,
-            options.transactional.hasPartial,
-          ),
+          transactionMessage(conflicts, updates, options.version, options.transactional.command, {
+            hasPartial: options.transactional.hasPartial,
+            // Con `--all --adapted` ya van todos los componentes: basta con lo que falta.
+            adapted: (options.roots ?? []).filter((item) => adapted.has(item)),
+            others: [...blocked.values()].filter((b) => b.files.length > 0).map((b) => b.item),
+          }),
         );
       }
     }
@@ -640,7 +669,7 @@ export function writeTemplates(options: {
               // Sobre la versión nueva sin haber cambiado: solo se anota.
               options.report.kept.push(file);
               writeBase(file, content);
-            } else if (state === 'modifiedOld' && options.adapted) {
+            } else if (state === 'modifiedOld' && adapted.has(item)) {
               options.report.adapted.push(file);
               writeBase(file, content);
             } else if (implicit.has(item)) {

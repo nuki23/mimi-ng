@@ -93,7 +93,8 @@ describe('MimiTooltip', { timeout: 20_000 }, () => {
     await settle(fixture);
     // jsdom decide :focus-visible por el último evento de teclado o de ratón del documento, que
     // puede venir de otro archivo de pruebas. Un Tab deja la modalidad en teclado, como en uso real.
-    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    // En `<html>`: si la tecla cae en lo que tenía el foco (`body`, si se quitó), no la cuenta.
+    document.documentElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' }));
     const button = (name: string) => root.querySelector<HTMLElement>(`[data-test=${name}]`)!;
     const tooltip = () => document.querySelector<HTMLElement>('[role=tooltip]');
     const hover = async (el: HTMLElement, pointerType = 'mouse') => {

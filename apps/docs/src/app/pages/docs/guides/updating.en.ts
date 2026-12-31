@@ -42,7 +42,7 @@ export const UPDATING_EN: Translation<typeof UPDATING_ES> = {
               [
                 'To keep yours, already adapted',
                 '`ng g mimi button --adapted`',
-                'Your copy is not touched, and Mimi takes it as up to date. Before that, bring over what changed by hand.',
+                'Your copy is not touched, and Mimi takes it as up to date. Before that, bring over what changed by hand. It only counts for what you name; the theme is called `theme`.',
               ],
               [
                 'To go on with the rest',

@@ -342,6 +342,13 @@ describe('Plantilla de las páginas de componentes (doc-pages)', () => {
         if (hasTexts) expect(page.texts?.length, 'falta «texts»').toBeGreaterThan(0);
       });
 
+      it('su API tiene `size` si el componente lo acepta', () => {
+        // Llega por una directiva de fuera (`MimiSized`): no se ve entre las entradas del archivo.
+        if (!/inputs: \['size'\]/.test(read(`${UI_DIR}${dir}/${dir}.ts`))) return;
+        // En «Entradas» o, si lo acepta una pieza, en «Piezas».
+        expect(JSON.stringify([page.api.inputs, page.api.parts])).toMatch(/\bsize\b/);
+      });
+
       it('los controles de «Uso» salen de la API y la demo tiene sus entradas', () => {
         if (!page.playground) return;
         const demoInputs = (reflectComponentType(page.demo.component)?.inputs ?? []).map(

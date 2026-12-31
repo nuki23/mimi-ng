@@ -142,6 +142,12 @@ export const CALENDAR_PAGE: DocPage = {
         description: 'Ocupa todo el ancho: las columnas se reparten el espacio.',
       },
       {
+        name: 'size',
+        type: "'sm' | 'md' | 'lg'",
+        default: "'md' (o el del contenedor con mimiSize)",
+        description: 'Tamaño de las celdas.',
+      },
+      {
         name: 'class',
         type: 'string',
         default: "''",
