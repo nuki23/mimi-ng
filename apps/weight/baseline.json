@@ -546,5 +546,14 @@
   "blocks.css del sitio": {
     "css": 325082,
     "cssGzip": 42246
+  },
+  "nueve componentes juntos": {
+    "lines": 9737,
+    "js": 444401,
+    "jsGzip": 120339,
+    "later": 0,
+    "laterGzip": 0,
+    "css": 172891,
+    "cssGzip": 24625
   }
 }

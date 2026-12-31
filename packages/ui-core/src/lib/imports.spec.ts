@@ -62,14 +62,22 @@ describe('importaciones de ui-core', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('solo Data Table importa @angular/common: las salidas de plantillas usan mimiSheetOutlet', () => {
-    // Si dos componentes de carga diferida usan NgTemplateOutlet, el empaquetador lo sube al
-    // trozo compartido de @angular/common, que carga el JS inicial del sitio (+1,3 kB, G5.1).
-    const common = new RegExp(String.raw`from\s+['"]@angular/` + String.raw`common['"]`);
-    const offenders = files
-      .filter((file) => !file.endsWith('.spec.ts') && common.test(fs.readFileSync(file, 'utf8')))
-      .map((file) => path.relative(ROOT, file).replaceAll('\\', '/'));
-    expect(offenders).toEqual(['components/data-table/data-table.ts']);
+  it('las plantillas se pintan con utils/outlet: ni una salida por componente ni @angular/common', () => {
+    // Hubo 14 salidas iguales (0.13.0-T4). NgTemplateOutlet suma 1,7 kB a una app que no lo usa.
+    const own = /\.createEmbeddedView\(/;
+    const read = (file: string) => fs.readFileSync(file, 'utf8');
+    const sources = files.filter((file) => !file.endsWith('.spec.ts'));
+    const names = (list: string[]) =>
+      list.map((file) => path.relative(ROOT, file).replaceAll('\\', '/')).sort();
+    expect(names(sources.filter((file) => own.test(read(file))))).toEqual([
+      // Pinta también un componente, con sus entradas y el inyector del diálogo.
+      'components/dialog/dialog.ts',
+      'utils/outlet.ts',
+      // MimiSheetOutlet: sin uso en Mimi, para las copias modificadas que la importan.
+      'utils/sheet.ts',
+    ]);
+    const common = /from\s+['"]@angular\/common['"]/;
+    expect(names(sources.filter((file) => common.test(read(file))))).toEqual([]);
   });
 
   it('el índice de utils no reexporta archivos que dependan de cdk, aria ni forms', () => {

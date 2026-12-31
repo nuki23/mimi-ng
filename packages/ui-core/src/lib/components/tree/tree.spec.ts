@@ -394,8 +394,8 @@ describe('MimiTree', () => {
   });
 
   it('regresión NG0103: la plantilla propia no repite la detección de cambios sin fin', async () => {
-    // MimiTreeOutlet recibía un objeto de contexto nuevo en cada detección de cambios y su
-    // efecto se repetía sin fin (NG0103, G3.2). Recibe cada dato por separado y reutiliza la vista.
+    // La salida recibía un contexto nuevo en cada detección de cambios y su efecto se repetía sin fin
+    // (NG0103, G3.2). Además, reutiliza la vista.
     const errors = vi.spyOn(console, 'error');
     const { fixture, tree, item } = await setup();
     const custom = () => Array.from(tree('custom').querySelectorAll('[data-test="custom-label"]'));

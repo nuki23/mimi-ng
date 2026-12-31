@@ -8,13 +8,10 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
-  type EmbeddedViewRef,
   Injector,
   TemplateRef,
-  ViewContainerRef,
   afterEveryRender,
   afterNextRender,
-  afterRenderEffect,
   booleanAttribute,
   computed,
   contentChild,
@@ -31,6 +28,7 @@ import {
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { MimiLight } from '@/components/ui/utils/light';
 import { listItemActiveStyles } from '@/components/ui/utils/list-pill';
 import { MimiSized } from '@/components/ui/utils/size';
@@ -49,7 +47,6 @@ import {
   type MimiOverlaySide,
   mimiConnectedPositions,
   mimiPlacedSide,
-  mimiWaitForExit,
 } from '@/components/ui/utils/overlay';
 import {
   MimiHighlight,
@@ -69,17 +66,12 @@ import {
   mimiNormalizeText,
   mimiRowFinder,
 } from '@/components/ui/option-list/option-list';
-import {
-  MIMI_OVERLAY_CONFIG,
-  type MimiOverlayPresentation,
-  type MimiResolvedPresentation,
-  mimiResolvePresentation,
-} from '@/components/ui/utils/overlay-config';
+import type { MimiOverlayPresentation } from '@/components/ui/utils/overlay-config';
+import { MimiPresence } from '@/components/ui/utils/presence';
 import {
   MIMI_SHEET_EDGE_CLASSES,
   MIMI_SHEET_ITEM_CLASSES,
   MIMI_SHEET_SCROLL_HINT_CLASSES,
-  MimiSheetOutlet,
   MimiSheetOverlay,
 } from '@/components/ui/utils/sheet';
 import { MIMI_SELECT_TEXT } from './select-texts';
@@ -174,41 +166,6 @@ export class MimiSelectOption {
   ): context is MimiSelectOptionContext {
     return true;
   }
-}
-
-/**
- * Uso interno (no está en los Imports; se exporta porque el compilador lo exige): pinta la
- * plantilla `mimiSelectOption` y actualiza su contexto sin recrearla. Hace lo mismo que
- * NgTemplateOutlet, sin @angular/common.
- * @internal No está en el índice; no forma parte de la API de Mimi.
- */
-@Directive({ selector: '[mimiSelectOutlet]' })
-export class MimiSelectOutlet {
-  readonly template = input.required<TemplateRef<MimiSelectOptionContext>>({
-    alias: 'mimiSelectOutlet',
-  });
-  readonly option = input.required<MimiOption>({ alias: 'mimiSelectOutletOption' });
-  readonly query = input('', { alias: 'mimiSelectOutletQuery' });
-  readonly trigger = input(false, { alias: 'mimiSelectOutletTrigger' });
-
-  private readonly viewContainer = inject(ViewContainerRef);
-  private view: EmbeddedViewRef<MimiSelectOptionContext> | null = null;
-  private rendered: TemplateRef<MimiSelectOptionContext> | null = null;
-
-  private readonly render = effect(() => {
-    const template = this.template();
-    const context = { $implicit: this.option(), query: this.query(), trigger: this.trigger() };
-    untracked(() => {
-      if (this.view && this.rendered === template) {
-        Object.assign(this.view.context, context);
-        this.view.markForCheck();
-        return;
-      }
-      this.viewContainer.clear();
-      this.rendered = template;
-      this.view = this.viewContainer.createEmbeddedView(template, context);
-    });
-  });
 }
 
 /** La lista (la de `option-list`): 280px de alto como máximo, como el diseño. */
@@ -307,9 +264,8 @@ const SEARCH_INPUT_CLASSES =
     MimiOverlayFollow,
     MimiOptionList,
     MimiOptionListStandalone,
-    MimiSelectOutlet,
     MimiSheetOverlay,
-    MimiSheetOutlet,
+    MimiOutlet,
   ],
   // mimi-form-field lo encuentra por este token para mostrar el mensaje de error.
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiSelect }],
@@ -352,9 +308,8 @@ const SEARCH_INPUT_CLASSES =
           @if (optionTemplate(); as template) {
             <span class="flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap">
               <ng-container
-                [mimiSelectOutlet]="template.templateRef"
-                [mimiSelectOutletOption]="option"
-                [mimiSelectOutletTrigger]="true"
+                [mimiOutlet]="template.templateRef"
+                [mimiOutletContext]="{ $implicit: option, query: '', trigger: true }"
               />
             </span>
           } @else {
@@ -437,7 +392,7 @@ const SEARCH_INPUT_CLASSES =
         [mimiOverlayReturnFocus]="trigger"
         (mimiOverlayOutOfView)="setOpen(false)"
         [cdkConnectedOverlayOrigin]="box"
-        [cdkConnectedOverlayOpen]="rendered()"
+        [cdkConnectedOverlayOpen]="presence.rendered()"
         [cdkConnectedOverlayPositions]="positions()"
         [cdkConnectedOverlayViewportMargin]="viewportMargin"
         [cdkConnectedOverlayDisableClose]="true"
@@ -459,14 +414,14 @@ const SEARCH_INPUT_CLASSES =
             [class]="panelClasses()"
             [attr.aria-label]="ariaLabelledby() ? null : panelLabel() || null"
             [attr.aria-labelledby]="ariaLabelledby() || null"
-            [attr.data-state]="state()"
+            [attr.data-state]="presence.state()"
             [attr.data-side]="placedSide()"
             [attr.data-size]="sized.effective()"
-            [attr.inert]="state() === 'closed' ? '' : null"
+            [attr.inert]="presence.state() === 'closed' ? '' : null"
             (mousedown)="onPanelMousedown($event)"
             (focusout)="onFocusOut($event)"
           >
-            <ng-container [mimiSheetOutlet]="searchContent" />
+            <ng-container [mimiOutlet]="searchContent" />
           </div>
         } @else {
           <div
@@ -474,10 +429,10 @@ const SEARCH_INPUT_CLASSES =
             data-mimi-overlay-panel
             data-mimi-spring
             [class]="panelClasses()"
-            [attr.data-state]="state()"
+            [attr.data-state]="presence.state()"
             [attr.data-side]="placedSide()"
             [attr.data-size]="sized.effective()"
-            [attr.inert]="state() === 'closed' ? '' : null"
+            [attr.inert]="presence.state() === 'closed' ? '' : null"
             (mousedown)="onPanelMousedown($event)"
           >
             <mimi-option-list
@@ -566,7 +521,7 @@ const SEARCH_INPUT_CLASSES =
     <ng-template
       mimiSheet
       [mimiSheetOpen]="sheetOpen()"
-      [mimiSheetSide]="mode() === 'fullscreen' ? 'full' : 'bottom'"
+      [mimiSheetSide]="presence.mode() === 'fullscreen' ? 'full' : 'bottom'"
       [mimiSheetTitle]="sheetTitle() || panelLabel()"
       [mimiSheetSize]="sized.effective()"
       [mimiSheetClass]="sheetClasses()"
@@ -575,7 +530,7 @@ const SEARCH_INPUT_CLASSES =
     >
       @if (search()) {
         <div data-slot="sheet-search" class="flex min-h-0 flex-1 flex-col">
-          <ng-container [mimiSheetOutlet]="searchContent" />
+          <ng-container [mimiOutlet]="searchContent" />
         </div>
       } @else {
         <div mimiOptionListStandalone class="flex min-h-0 flex-1 flex-col">
@@ -610,7 +565,7 @@ const SEARCH_INPUT_CLASSES =
     '[attr.aria-describedby]': 'null',
     // `align` es un atributo HTML antiguo: el navegador lo convierte en text-align (se heredaría).
     '[attr.align]': 'null',
-    '[attr.data-presentation]': 'open() ? mode() : null',
+    '[attr.data-presentation]': 'open() ? presence.mode() : null',
     '(focusout)': 'onFocusOut($event)',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -759,12 +714,11 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
   protected readonly sheetListClasses = SHEET_LIST_CLASSES;
   protected readonly sheetOptionClasses = SHEET_OPTION_CLASSES;
   protected readonly sized = inject(MimiSized);
-  private readonly overlayConfig = inject(MIMI_OVERLAY_CONFIG);
   private readonly document = inject(DOCUMENT);
-  /** La presentación de esta apertura (se elige al abrir). */
-  protected readonly mode = signal<MimiResolvedPresentation>('popover');
-  /** La hoja está abierta. */
-  protected readonly sheetOpen = computed(() => this.open() && this.mode() !== 'popover');
+  /** Abierto (aria-expanded). */
+  protected readonly open = signal(false);
+  protected readonly presence = new MimiPresence(this.open);
+  protected readonly sheetOpen = this.presence.inSheet;
   protected readonly searchBarClasses = computed(() =>
     this.sheetOpen() ? SHEET_SEARCH_BAR_CLASSES : SEARCH_BAR_CLASSES,
   );
@@ -857,18 +811,10 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
     this.loading() ? 'loading' : this.showClear() ? 'clear' : 'chevron',
   );
 
-  /** Abierto (aria-expanded). */
-  protected readonly open = signal(false);
-  /** El panel está en el DOM (también mientras dura la animación de salida). */
-  protected readonly rendered = signal(false);
-  /** Estado ya pintado: cambia después de `open`, en el siguiente ciclo. */
-  protected readonly state = signal<'open' | 'closed'>('closed');
   protected readonly placedSide = linkedSignal<MimiOverlaySide>(() => this.side());
   /** Nombre del panel y de la lista: el del disparador. */
   protected readonly panelLabel = signal('');
 
-  /** Cuenta los cierres: si se vuelve a abrir durante la animación de salida, no se desmonta. */
-  private closing = 0;
   /** Última letra de la búsqueda por teclado: mientras dura, Espacio es parte del texto. */
   private typedAt = -Infinity;
 
@@ -884,7 +830,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
   /** Rodeo: con buscador, el foco pasa al input al abrir (aria no lo mueve). */
   private readonly focusSearch = effect(() => {
     const input = this.searchInput()?.nativeElement;
-    if (!input || this.state() !== 'open') return;
+    if (!input || this.presence.state() !== 'open') return;
     untracked(() => afterNextRender({ read: () => input.focus() }, { injector: this.injector }));
   });
 
@@ -943,31 +889,15 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
   }
 
   private show(): void {
-    this.closing++;
     const trigger = this.trigger().nativeElement;
     this.boxWidth.set(this.box().nativeElement.getBoundingClientRect().width || null);
     this.panelLabel.set(
       this.ariaLabel() || trigger.labels?.[0]?.textContent?.trim() || this.placeholder(),
     );
-    if (!this.rendered()) {
-      this.mode.set(
-        mimiResolvePresentation(
-          this.presentation(),
-          'sheet',
-          this.overlayConfig,
-          this.document.defaultView,
-        ),
-      );
-    }
-    this.state.set('open');
-    // En la hoja, la abre y la cierra `mimiSheet`; el foco va adentro y vuelve solo (cdk).
-    if (this.mode() !== 'popover') {
-      this.centerSelected();
-      return;
-    }
-    this.rendered.set(true);
+    // En la hoja, el foco va adentro y vuelve solo (cdk).
+    if (this.presence.enter(this.presentation(), 'sheet') === 'sheet') this.centerSelected();
     // Safari no enfoca un botón al hacer clic: sin foco no habría teclado.
-    if (!this.search()) this.refocus({ preventScroll: true });
+    else if (!this.search()) this.refocus({ preventScroll: true });
   }
 
   /**
@@ -998,27 +928,10 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
 
   private hide(): void {
     this.startAt.set(null);
-    if (!this.rendered()) {
-      this.state.set('closed');
-      return;
-    }
-    this.state.set('closed');
-    const panel = this.panel()?.nativeElement;
-    const closing = ++this.closing;
-    afterNextRender(
-      {
-        read: () => {
-          void mimiWaitForExit(panel).then(() => {
-            if (closing === this.closing) this.unmount();
-          });
-        },
-      },
-      { injector: this.injector },
-    );
+    this.presence.exit(this.panel()?.nativeElement, { unmounted: () => this.resetQuery() });
   }
 
-  private unmount(): void {
-    this.rendered.set(false);
+  private resetQuery(): void {
     if (this.query()) {
       this.query.set('');
       this.searchChange.emit('');
@@ -1026,8 +939,8 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
   }
 
   protected onDetach(): void {
-    this.unmount();
-    if (this.open()) this.open.set(false);
+    this.resetQuery();
+    this.presence.detached();
   }
 
   /**
@@ -1035,12 +948,9 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
    * vuelve a vacío, como al desmontar el panel. Con el dedo o el ratón, sin el anillo del foco.
    */
   protected onSheetDetach(): void {
-    if (this.query()) {
-      this.query.set('');
-      this.searchChange.emit('');
-    }
+    this.resetQuery();
     if (this.modality.mostRecentModality !== 'keyboard') this.focusVisible.set(false);
-    if (this.open() && this.mode() !== 'popover') this.open.set(false);
+    if (this.sheetOpen()) this.open.set(false);
   }
 
   protected onPositionChange({ connectionPair }: ConnectedOverlayPositionChange): void {
@@ -1109,7 +1019,7 @@ export class MimiSelect<T = unknown> implements FormValueControl<T | null>, Mimi
   protected onTriggerKeydown(event: KeyboardEvent): void {
     if (this.disabled() || event.ctrlKey || event.metaKey) return;
     const { key, altKey } = event;
-    if (this.state() !== 'open') {
+    if (this.presence.state() !== 'open') {
       // Supr o Retroceso en el disparador quitan el valor, si se puede limpiar.
       if ((key === 'Delete' || key === 'Backspace') && this.showClear()) {
         event.preventDefault();

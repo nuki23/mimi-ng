@@ -169,6 +169,29 @@ const EMPTY = `import { Component } from '@angular/core';
 export class App {}
 `;
 
+/** Una app corriente, con varios a la vez: lo que comparten se paga una sola vez. */
+const TOGETHER = ['button', 'input', 'checkbox', 'select', 'popover', 'dropdown-menu', 'dialog'];
+const together = () => {
+  const uses = [
+    ...TOGETHER.map((name) => USES[name]),
+    [
+      ui('tabs', 'MimiTabsImports'),
+      'MimiTabsImports',
+      `<mimi-tabs aria-label="Secciones"><ng-template mimiTab="a" label="Uno">Texto</ng-template></mimi-tabs>`,
+    ],
+    [
+      ui('table', 'MimiTableImports'),
+      'MimiTableImports',
+      `<table mimiTable><thead mimiThead><tr><th mimiTh>Tarea</th></tr></thead></table>`,
+    ],
+  ];
+  const all = (part) => uses.map((use) => use[part] ?? '').filter(Boolean);
+  return {
+    install: [...TOGETHER, 'tabs', 'table'],
+    source: app([all(0).join('\n'), all(1).join(', '), all(2).join('\n'), all(3).join('\n')]),
+  };
+};
+
 /** Los casos de una lista de componentes: `{ nombre: { install, source } }`. */
 export function casesFor(components) {
   const cases = { 'app vacía, con el tema': { install: [], source: EMPTY } };
@@ -179,5 +202,6 @@ export function casesFor(components) {
   for (const [name, [component, ...use]] of Object.entries(EXTRAS)) {
     cases[name] = { install: [component], source: app(use) };
   }
+  if (components.length) cases['nueve componentes juntos'] = together();
   return cases;
 }

@@ -141,7 +141,7 @@ export function mimiCompareValues(a: unknown, b: unknown): number {
   return COLLATOR.compare(String(a), String(b));
 }
 
-/** `row.id` o, sin él, la propia fila: nunca `undefined`, que repetiría la clave de todas. */
+/** @internal `row.id` o, sin él, la propia fila: nunca `undefined`, que repetiría la clave de todas. */
 export const MIMI_DEFAULT_ROW_ID = (row: unknown): unknown =>
   (row as { id?: unknown } | null)?.id ?? row;
 

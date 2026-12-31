@@ -6,6 +6,7 @@ import { MimiDatePicker } from '@/components/ui/date-picker';
 import { MimiDateRangePicker } from '@/components/ui/date-range';
 import { MimiSelect } from '@/components/ui/select';
 import { MimiSwitch } from '@/components/ui/switch';
+import { MimiTimePicker } from '@/components/ui/time-picker';
 
 /**
  * R.12: `readonly` en los controles de formulario que no lo tenían. Como el `readonly` de un
@@ -19,6 +20,7 @@ import { MimiSwitch } from '@/components/ui/switch';
     MimiDateRangePicker,
     MimiSelect,
     MimiSwitch,
+    MimiTimePicker,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -40,6 +42,7 @@ import { MimiSwitch } from '@/components/ui/switch';
     />
     <mimi-date-picker data-test="date" aria-label="d" [(value)]="date" [readonly]="ro()" />
     <mimi-date-range-picker data-test="range" aria-label="r" [readonly]="ro()" />
+    <mimi-time-picker data-test="time" aria-label="t" [readonly]="ro()" />
   `,
 })
 class Host {
@@ -111,6 +114,18 @@ describe('readonly en los controles (R.12)', () => {
     await fixture.whenStable();
     expect(host.sel()).toBe('a');
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('Date Picker, Date Range y Time Picker: data-readonly en el anfitrión, como Color Input', async () => {
+    const { fixture, host, q } = await setup();
+    for (const t of ['date', 'range', 'time']) {
+      expect(q(t).hasAttribute('data-readonly'), t).toBe(true);
+    }
+    host.ro.set(false);
+    await fixture.whenStable();
+    for (const t of ['date', 'range', 'time']) {
+      expect(q(t).hasAttribute('data-readonly'), t).toBe(false);
+    }
   });
 
   it('Date Picker y Date Range: el panel no se abre', async () => {

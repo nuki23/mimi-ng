@@ -1,4 +1,3 @@
-// Solo la API pública: MimiSortableOutlet es interno (se queda en './sortable-list').
 export {
   MimiSortableItemTemplate,
   type MimiSortableItemContext,

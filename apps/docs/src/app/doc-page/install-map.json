@@ -22,10 +22,12 @@
       "utils/field-state",
       "utils/field-styles",
       "utils/light",
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
       "utils/picked",
       "utils/pill",
+      "utils/presence",
       "utils/scroll-stop",
       "utils/sheet",
       "utils/size"
@@ -41,9 +43,11 @@
       "utils/field-styles",
       "utils/light",
       "utils/list-pill",
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
       "utils/pill",
+      "utils/presence",
       "utils/scroll-stop",
       "utils/sheet",
       "utils/size"
@@ -57,6 +61,7 @@
       "option-list",
       "utils/light",
       "utils/list-pill",
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
       "utils/pill",
@@ -71,6 +76,7 @@
       "button",
       "dialog",
       "utils/light",
+      "utils/outlet",
       "utils/overlay",
       "utils/scroll-stop",
       "utils/size"
@@ -82,9 +88,11 @@
     "items": [
       "menu",
       "utils/list-pill",
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
       "utils/pill",
+      "utils/presence",
       "utils/scroll-stop",
       "utils/sheet",
       "utils/size"
@@ -110,9 +118,11 @@
       "utils/field-styles",
       "utils/light",
       "utils/list-pill",
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
       "utils/pill",
+      "utils/presence",
       "utils/scroll-stop",
       "utils/sheet",
       "utils/size"
@@ -128,9 +138,11 @@
       "utils/field-styles",
       "utils/light",
       "utils/list-pill",
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
       "utils/pill",
+      "utils/presence",
       "utils/scroll-stop",
       "utils/sheet",
       "utils/size"
@@ -147,9 +159,11 @@
       "utils/field-styles",
       "utils/light",
       "utils/list-pill",
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
       "utils/pill",
+      "utils/presence",
       "utils/scroll-stop",
       "utils/sheet",
       "utils/size"
@@ -166,9 +180,11 @@
     "items": [
       "menu",
       "utils/list-pill",
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
       "utils/pill",
+      "utils/presence",
       "utils/scroll-stop",
       "utils/sheet",
       "utils/size"
@@ -204,7 +220,7 @@
     "css": []
   },
   "input-otp": {
-    "items": ["utils/field-state", "utils/size"],
+    "items": ["utils/field-state", "utils/outlet", "utils/size"],
     "packages": ["@angular/forms"],
     "css": []
   },
@@ -224,9 +240,11 @@
       "utils/field-styles",
       "utils/light",
       "utils/list-pill",
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
       "utils/pill",
+      "utils/presence",
       "utils/scroll-stop",
       "utils/sheet",
       "utils/size"
@@ -241,8 +259,10 @@
   },
   "popover": {
     "items": [
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
+      "utils/presence",
       "utils/scroll-stop",
       "utils/sheet",
       "utils/size"
@@ -269,9 +289,11 @@
       "utils/field-styles",
       "utils/light",
       "utils/list-pill",
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
       "utils/pill",
+      "utils/presence",
       "utils/scroll-stop",
       "utils/sheet",
       "utils/size"
@@ -281,7 +303,13 @@
   },
   "separator": { "items": [], "packages": [], "css": [] },
   "sheet": {
-    "items": ["utils/overlay-config", "utils/scroll-stop", "utils/sheet", "utils/size"],
+    "items": [
+      "utils/outlet",
+      "utils/overlay-config",
+      "utils/scroll-stop",
+      "utils/sheet",
+      "utils/size"
+    ],
     "packages": ["@angular/cdk"],
     "css": ["@angular/cdk/overlay-prebuilt.css"]
   },
@@ -292,6 +320,7 @@
       "tooltip",
       "utils/light",
       "utils/list-pill",
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
       "utils/pill",
@@ -308,16 +337,20 @@
     "packages": ["@angular/cdk", "@angular/forms"],
     "css": []
   },
-  "sortable-list": { "items": ["utils/size"], "packages": ["@angular/cdk"], "css": [] },
+  "sortable-list": {
+    "items": ["utils/outlet", "utils/size"],
+    "packages": ["@angular/cdk"],
+    "css": []
+  },
   "stepper": { "items": ["utils/size"], "packages": [], "css": [] },
   "switch": {
     "items": ["utils/field-state", "utils/field-styles", "utils/size"],
     "packages": ["@angular/forms"],
     "css": []
   },
-  "table": { "items": ["utils/size"], "packages": [], "css": [] },
+  "table": { "items": ["utils/outlet", "utils/size"], "packages": [], "css": [] },
   "tabs": {
-    "items": ["utils/light", "utils/pill", "utils/size"],
+    "items": ["utils/light", "utils/outlet", "utils/pill", "utils/size"],
     "packages": ["@angular/aria"],
     "css": []
   },
@@ -338,9 +371,11 @@
       "utils/field-styles",
       "utils/light",
       "utils/list-pill",
+      "utils/outlet",
       "utils/overlay",
       "utils/overlay-config",
       "utils/pill",
+      "utils/presence",
       "utils/scroll-stop",
       "utils/sheet",
       "utils/size"
@@ -350,7 +385,7 @@
   },
   "timeline": { "items": [], "packages": [], "css": [] },
   "toast": {
-    "items": ["button", "utils/light", "utils/overlay", "utils/size"],
+    "items": ["button", "utils/light", "utils/outlet", "utils/overlay", "utils/size"],
     "packages": ["@angular/cdk"],
     "css": []
   },
@@ -375,6 +410,7 @@
       "utils/field-state",
       "utils/field-styles",
       "utils/list-pill",
+      "utils/outlet",
       "utils/pill",
       "utils/size"
     ],

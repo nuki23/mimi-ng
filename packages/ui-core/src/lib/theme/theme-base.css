@@ -148,11 +148,11 @@
      2 px, el doble); los anillos de foco y de clic, `--mimi-focus-ring-width`; los contornos de
      foco, un píxel menos; los campos, `--mimi-shadow-field`. `--mimi-input-border-width` y
      `--mimi-input-focus-ring-width` heredan de las dos primeras en las clases de los campos.
-     La sombra de los campos va en el mismo `box-shadow` que el anillo de foco: para quitarla se
-     escribe `0 0 transparent`, no `none` (con `none`, el anillo de foco no se pinta). */
+     La sombra de los campos (más abajo, con la línea de luz) va en el mismo `box-shadow` que el
+     anillo de foco: para quitarla se escribe `0 0 transparent`, no `none` (con `none`, el anillo
+     de foco no se pinta). */
   --mimi-border-width: 1px;
   --mimi-focus-ring-width: 3px;
-  --mimi-shadow-field: 0 0 transparent;
 
   /* Compartidos por los controles */
   --mimi-focus-ring: 0 0 0 var(--mimi-focus-ring-width) var(--mimi-ring-soft);

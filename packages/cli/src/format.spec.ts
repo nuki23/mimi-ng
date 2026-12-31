@@ -44,6 +44,14 @@ describe('el formato no cuenta como cambio', () => {
   });
 });
 
+it('la coma final de un objeto de la plantilla es formato; la de una clase, no', () => {
+  expect(
+    sameFormat('a.html', '<p [x]="{ a: 1, b: 2 }"></p>', '<p [x]="{ a: 1, b: 2, }"></p>'),
+  ).toBe(true);
+  expect(sameFormat('a.html', '<p class="a-[f(1,)]"></p>', '<p class="a-[f(1)]"></p>')).toBe(false);
+  expect(sameFormat('a.html', '<p class="a-[1,]"></p>', '<p class="a-[1]"></p>')).toBe(false);
+});
+
 describe('un cambio del usuario sí cuenta', () => {
   const ts = "const a = f(1, 'x y'); // nota\n";
   it.each([

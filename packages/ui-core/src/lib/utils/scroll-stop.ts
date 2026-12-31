@@ -1,12 +1,4 @@
-import {
-  DOCUMENT,
-  DestroyRef,
-  type Signal,
-  afterNextRender,
-  afterRenderEffect,
-  inject,
-  signal,
-} from '@angular/core';
+import { DOCUMENT, type Signal, afterRenderEffect, inject, signal } from '@angular/core';
 
 /*
  * Lo que se desplaza se tiene que poder desplazar con el teclado (WCAG 2.1.1). Si dentro hay algo

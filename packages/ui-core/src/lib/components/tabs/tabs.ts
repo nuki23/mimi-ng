@@ -7,7 +7,6 @@ import {
   InjectionToken,
   type Signal,
   TemplateRef,
-  ViewContainerRef,
   afterRenderEffect,
   booleanAttribute,
   computed,
@@ -25,6 +24,7 @@ import {
 } from '@angular/core';
 import { cva } from 'class-variance-authority';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { pillStyles } from '@/components/ui/utils/pill';
 import { MimiLight, lightStyles } from '@/components/ui/utils/light';
 import { MimiSized } from '@/components/ui/utils/size';
@@ -161,25 +161,6 @@ export class MimiTabLabel {
   readonly value = input('', { alias: 'mimiTabLabel' });
   /** Uso interno: la etiqueta. */
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
-}
-
-/**
- * Uso interno (se exporta porque el compilador lo exige): crea una plantilla del usuario. Hace lo
- * mismo que NgTemplateOutlet, sin @angular/common.
- * @internal No está en el índice; no forma parte de la API de Mimi.
- */
-@Directive({ selector: '[mimiTabsOutlet]' })
-export class MimiTabsOutlet {
-  readonly template = input.required<TemplateRef<unknown>>({ alias: 'mimiTabsOutlet' });
-  private readonly viewContainer = inject(ViewContainerRef);
-
-  private readonly render = effect(() => {
-    const template = this.template();
-    untracked(() => {
-      this.viewContainer.clear();
-      this.viewContainer.createEmbeddedView(template);
-    });
-  });
 }
 
 /**
@@ -328,7 +309,7 @@ const COUNT_CLASSES =
   selector: 'mimi-tabs',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   providers: [{ provide: MIMI_TAB_GROUP, useExisting: forwardRef(() => MimiTabs) }],
-  imports: [Tabs, TabList, Tab, TabPanel, TabContent, MimiLight, MimiTabsOutlet],
+  imports: [Tabs, TabList, Tab, TabPanel, TabContent, MimiLight, MimiOutlet],
   template: `
     <div ngTabs class="contents">
       @if (tabs().length) {
@@ -379,7 +360,7 @@ const COUNT_CLASSES =
               >
                 @if (labelFor(tab); as label) {
                   <span data-slot="label" class="inline-flex min-w-0 items-center gap-[inherit]">
-                    <ng-container [mimiTabsOutlet]="label" />
+                    <ng-container [mimiOutlet]="label" />
                   </span>
                 } @else {
                   <span data-slot="label" class="truncate">{{ tab.label() }}</span>
@@ -405,7 +386,7 @@ const COUNT_CLASSES =
                del servidor (SSR). Su plantilla, vacía: aria la pide y avisa si falta. -->
           <ng-template ngTabContent />
           @if (created().has(tab.value())) {
-            <ng-container [mimiTabsOutlet]="tab.template" />
+            <ng-container [mimiOutlet]="tab.template" />
           }
         </div>
       }

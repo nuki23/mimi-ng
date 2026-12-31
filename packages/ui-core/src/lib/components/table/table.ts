@@ -4,17 +4,14 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
-  TemplateRef,
-  ViewContainerRef,
   afterRenderEffect,
   booleanAttribute,
   computed,
-  effect,
   inject,
   input,
-  untracked,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { MimiSized } from '@/components/ui/utils/size';
 import { MIMI_TABLE_CONFIG, type MimiTableMobile } from './table-config';
 import type { MimiTableRow, MimiTableSortHandle } from './table-state';
@@ -292,36 +289,18 @@ export class MimiTd {
 }
 
 /**
- * Uso interno: pinta una plantilla sin contexto (el texto del encabezado, dentro o fuera del botón).
- * Sin `NgTemplateOutlet`: lleva `@angular/common` al JS inicial del sitio.
- * @internal No forma parte de la API de Mimi.
- */
-@Directive({ selector: '[mimiThOutlet]' })
-export class MimiThOutlet {
-  readonly template = input.required<TemplateRef<unknown>>({ alias: 'mimiThOutlet' });
-  private readonly viewContainer = inject(ViewContainerRef);
-  private readonly render = effect(() => {
-    const template = this.template();
-    untracked(() => {
-      this.viewContainer.clear();
-      this.viewContainer.createEmbeddedView(template);
-    });
-  });
-}
-
-/**
  * `<th mimiTh>`: encabezado de columna (`scope="col"` por defecto). Con `[sort]="tabla.sort('empresa')"`
  * su texto va dentro de un botón que ordena, y el encabezado lleva `aria-sort` (APG, «Sortable
  * Table»).
  */
 @Component({
   selector: 'th[mimiTh]',
-  imports: [MimiThOutlet],
+  imports: [MimiOutlet],
   template: `
     <ng-template #label><ng-content /></ng-template>
     @if (sort(); as handle) {
       <button type="button" data-slot="sort" [class]="sortButton" (click)="handle.toggle()">
-        <ng-container [mimiThOutlet]="label" />
+        <ng-container [mimiOutlet]="label" />
         <svg
           aria-hidden="true"
           class="size-[13px]"
@@ -338,7 +317,7 @@ export class MimiThOutlet {
         </svg>
       </button>
     } @else {
-      <ng-container [mimiThOutlet]="label" />
+      <ng-container [mimiOutlet]="label" />
     }
   `,
   host: {

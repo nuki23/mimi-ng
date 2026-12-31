@@ -30,6 +30,7 @@ let nextId = 0;
  * dentro; con el tema «Simple», 16px y `primary` con su sombra), según su
  * `data-state="checked | indeterminate | unchecked"`. La usa también el Tree para dibujar sus
  * casillas sin un control enfocable dentro del nodo.
+ * @internal
  */
 export const MIMI_CHECKBOX_BOX_STYLES = cn(
   'relative mimi-touch inline-flex size-[var(--mimi-checkbox-s,var(--mimi-checkbox-size,1rem))] shrink-0 items-center justify-center rounded-[var(--mimi-checkbox-radius,var(--mimi-radius-sm))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-checkbox-border,var(--mimi-input))] bg-input-background text-[color:var(--mimi-checkbox-check,var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground)))]',

@@ -1,14 +1,12 @@
-import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   DestroyRef,
   Directive,
   ElementRef,
-  type EmbeddedViewRef,
   Injector,
   TemplateRef,
-  ViewContainerRef,
   afterNextRender,
   booleanAttribute,
   computed,
@@ -56,6 +54,7 @@ import { MIMI_TABLE_CELL, MIMI_TABLE_HEAD, MIMI_TABLE_STACK } from '@/components
 import { MIMI_DEFAULT_ROW_ID } from '@/components/ui/table/table-state';
 import { MimiToggleGroup, MimiToggleGroupItem } from '@/components/ui/toggle-group';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { MIMI_OVERLAY_CONFIG } from '@/components/ui/utils/overlay-config';
 import { injectScrollStop, scrollStopStyles } from '@/components/ui/utils/scroll-stop';
 import { MimiSized } from '@/components/ui/utils/size';
@@ -187,50 +186,6 @@ export class MimiTableBulk {
 /** Lo que va debajo de «sin datos» o «sin resultados»: `<button mimiBtn mimiTableEmpty>`. */
 @Directive({ selector: '[mimiTableEmpty]', host: { 'data-slot': 'empty-action' } })
 export class MimiTableEmpty {}
-
-/**
- * Uso interno: pinta una plantilla con su contexto. Recibe cada dato por separado (la fila es el
- * mismo objeto de `data`): un contexto nuevo en cada detección de cambios repetiría el efecto sin
- * fin (NG0103); sin `NgTemplateOutlet`, que lleva `@angular/common` al JS inicial.
- * @internal No forma parte de la API de Mimi.
- */
-@Directive({ selector: '[mimiTableOutlet]' })
-export class MimiTableOutlet {
-  readonly template = input.required<TemplateRef<any>>({ alias: 'mimiTableOutlet' });
-  readonly item = input.required<unknown>({ alias: 'mimiTableOutletItem' });
-  readonly value = input<unknown>(undefined, { alias: 'mimiTableOutletValue' });
-  readonly density = input.required<MimiTableDensity>({ alias: 'mimiTableOutletDensity' });
-  readonly expanded = input(false, { alias: 'mimiTableOutletExpanded' });
-  /** Una función estable por fila (la Data Table la guarda por id): no repite el efecto. */
-  readonly toggle = input<() => void>(NOOP, { alias: 'mimiTableOutletToggle' });
-  readonly detailId = input('', { alias: 'mimiTableOutletDetailId' });
-
-  private readonly viewContainer = inject(ViewContainerRef);
-  private view: EmbeddedViewRef<MimiTableCellContext & MimiTableRowContext> | null = null;
-  private rendered: TemplateRef<unknown> | null = null;
-
-  private readonly render = effect(() => {
-    const template = this.template();
-    const context: MimiTableCellContext & MimiTableRowContext = {
-      $implicit: this.item(),
-      value: this.value(),
-      density: this.density(),
-      expanded: this.expanded(),
-      toggle: this.toggle(),
-      detailId: this.detailId(),
-    };
-    untracked(() => {
-      if (this.view && this.rendered === template) {
-        Object.assign(this.view.context, context);
-        this.view.markForCheck();
-        return;
-      }
-      this.viewContainer.clear();
-      this.rendered = template;
-      this.view = this.viewContainer.createEmbeddedView(template, { ...context });
-    });
-  });
-}
 
 const NOOP = (): void => undefined;
 
@@ -449,9 +404,9 @@ interface ColumnView<T> {
     MimiSheetFooter,
     MimiSheetHeader,
     MimiSheetTitle,
-    MimiTableOutlet,
     MimiToggleGroup,
     MimiToggleGroupItem,
+    MimiOutlet,
   ],
   template: `
     <span role="status" class="sr-only">{{ liveText() }}</span>
@@ -489,9 +444,14 @@ interface ColumnView<T> {
             @if (bulk(); as bulk) {
               <span class="flex items-center gap-2">
                 <ng-container
-                  [mimiTableOutlet]="bulk.templateRef"
-                  [mimiTableOutletItem]="selection()"
-                  [mimiTableOutletDensity]="density()"
+                  [mimiOutlet]="bulk.templateRef"
+                  [mimiOutletContext]="{
+                    $implicit: selection(),
+                    density: density(),
+                    expanded: false,
+                    toggle: noop,
+                    detailId: '',
+                  }"
                 />
               </span>
             }
@@ -878,10 +838,12 @@ interface ColumnView<T> {
                   >
                     @if (col.cell; as cell) {
                       <ng-container
-                        [mimiTableOutlet]="cell"
-                        [mimiTableOutletItem]="row"
-                        [mimiTableOutletValue]="valueOf(col.column, row)"
-                        [mimiTableOutletDensity]="density()"
+                        [mimiOutlet]="cell"
+                        [mimiOutletContext]="{
+                          $implicit: row,
+                          value: valueOf(col.column, row),
+                          density: density(),
+                        }"
                       />
                     } @else {
                       {{ valueOf(col.column, row) }}
@@ -891,12 +853,14 @@ interface ColumnView<T> {
                 @if (actions(); as actions) {
                   <td [class]="actionsCellClasses()" [attr.role]="stacked() ? 'cell' : null">
                     <ng-container
-                      [mimiTableOutlet]="actions.templateRef"
-                      [mimiTableOutletItem]="row"
-                      [mimiTableOutletDensity]="density()"
-                      [mimiTableOutletExpanded]="isExpanded(row)"
-                      [mimiTableOutletToggle]="toggleFor(row)"
-                      [mimiTableOutletDetailId]="detailId(row)"
+                      [mimiOutlet]="actions.templateRef"
+                      [mimiOutletContext]="{
+                        $implicit: row,
+                        density: density(),
+                        expanded: isExpanded(row),
+                        toggle: toggleFor(row),
+                        detailId: detailId(row),
+                      }"
                     />
                   </td>
                 }
@@ -916,12 +880,14 @@ interface ColumnView<T> {
                     >
                       <div class="sticky start-0 w-fit max-w-full px-5 py-4" [id]="detailId(row)">
                         <ng-container
-                          [mimiTableOutlet]="detail.templateRef"
-                          [mimiTableOutletItem]="row"
-                          [mimiTableOutletDensity]="density()"
-                          [mimiTableOutletExpanded]="true"
-                          [mimiTableOutletToggle]="toggleFor(row)"
-                          [mimiTableOutletDetailId]="detailId(row)"
+                          [mimiOutlet]="detail.templateRef"
+                          [mimiOutletContext]="{
+                            $implicit: row,
+                            density: density(),
+                            expanded: true,
+                            toggle: toggleFor(row),
+                            detailId: detailId(row),
+                          }"
                         />
                       </div>
                     </td>
@@ -1110,6 +1076,7 @@ interface ColumnView<T> {
 })
 export class MimiDataTable<T = any> {
   protected readonly texts = inject(MIMI_DATA_TABLE_TEXT);
+  protected readonly noop = NOOP;
 
   /** Las filas (o, con `total`, las de la página actual). */
   readonly data = input<readonly T[]>([]);

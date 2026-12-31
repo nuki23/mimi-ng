@@ -6,14 +6,12 @@ import {
   type ComponentRef,
   DOCUMENT,
   DestroyRef,
-  Directive,
   ElementRef,
   EnvironmentInjector,
   Injectable,
   Injector,
   PLATFORM_ID,
-  TemplateRef,
-  ViewContainerRef,
+  type TemplateRef,
   afterNextRender,
   assertInInjectionContext,
   computed,
@@ -25,9 +23,9 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { cva } from 'class-variance-authority';
 import { MimiButton } from '@/components/ui/button';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import type { MimiSize } from '@/components/ui/utils/size';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 import { mimiWaitForExit } from '@/components/ui/utils/overlay';
@@ -201,29 +199,10 @@ const ICON_TONE_CLASSES = {
   danger: 'text-destructive-soft-foreground',
 } as const satisfies Record<ToastTone, string>;
 
-const toastVariants = cva(
-  [
-    // 12px arriba y abajo: con una línea de descripción mide los 68px de la pila del diseño.
-    // Alto mínimo, relleno y texto salen de la escala del tema por `data-size`.
-    'relative flex min-h-[var(--mimi-toast-min-h,68px)] items-center gap-3 py-[var(--mimi-toast-py,0.75rem)] pr-10 pl-[var(--mimi-toast-pl,0.875rem)] text-left font-sans [overflow-wrap:anywhere]',
-    'rounded-[var(--mimi-toast-radius,var(--mimi-radius))]',
-  ],
-  {
-    variants: {
-      variant: { neutral: '', outline: '', solid: '' },
-      tone: { success: '', warning: '', info: '', danger: '' },
-    },
-    compoundVariants: Object.entries(TONE_CLASSES).flatMap(([tone, byVariant]) =>
-      Object.entries(byVariant).map(([variant, cls]) => ({
-        tone: tone as ToastTone,
-        variant: variant as MimiToastVariant,
-        class: cls,
-      })),
-    ),
-    // Sin tono no hay combinación: la tarjeta (OUTLINE) la agrega MimiToastItem.
-    defaultVariants: { variant: 'outline' },
-  },
-);
+// 12px arriba y abajo: con una línea de descripción mide los 68px de la pila del diseño.
+// Alto mínimo, relleno y texto salen de la escala del tema por `data-size`.
+const ROW_CLASSES =
+  'pointer-events-auto relative flex min-h-[var(--mimi-toast-min-h,68px)] items-center gap-3 rounded-[var(--mimi-toast-radius,var(--mimi-radius))] py-[var(--mimi-toast-py,0.75rem)] pr-10 pl-[var(--mimi-toast-pl,0.875rem)] text-left font-sans [overflow-wrap:anywhere]';
 
 const POSITION_CLASSES = {
   'top-left': 'top-[var(--mimi-toast-offset,16px)] left-[var(--mimi-toast-offset,16px)]',
@@ -247,25 +226,10 @@ const CLOSE_CLASSES = cn(
   buttonFocusStyles,
 );
 
-/** Crea la plantilla del ícono. Hace lo mismo que NgTemplateOutlet, sin @angular/common. */
-@Directive({ selector: '[mimiToastIcon]' })
-class MimiToastIcon {
-  readonly template = input.required<TemplateRef<unknown>>({ alias: 'mimiToastIcon' });
-  private readonly viewContainer = inject(ViewContainerRef);
-
-  private readonly render = effect(() => {
-    const template = this.template();
-    untracked(() => {
-      this.viewContainer.clear();
-      this.viewContainer.createEmbeddedView(template);
-    });
-  });
-}
-
 /** Un toast de la pila. */
 @Component({
   selector: 'li[mimiToastItem]',
-  imports: [MimiButton, MimiToastIcon],
+  imports: [MimiButton, MimiOutlet],
   template: `
     @let t = toast();
     <!-- Recorta a los de atrás al alto del de adelante (pila colapsada). -->
@@ -292,7 +256,7 @@ class MimiToastIcon {
           </span>
         } @else if (t.icon) {
           <span data-slot="icon" aria-hidden="true" [class]="iconClasses()">
-            <ng-container [mimiToastIcon]="t.icon" />
+            <ng-container [mimiOutlet]="t.icon" />
           </span>
         } @else if (t.icon !== false) {
           <span data-slot="icon" aria-hidden="true" [class]="iconClasses()">
@@ -454,14 +418,10 @@ class MimiToastItem {
       'focus-visible:outline-[length:calc(var(--mimi-focus-ring-width,3px)_-_1px)] focus-visible:outline-offset-[var(--mimi-focus-offset,2px)] focus-visible:outline-ring',
     ),
   );
-  protected readonly rowClasses = computed(() =>
-    cn(
-      'pointer-events-auto',
-      toastVariants({ variant: this.variant(), tone: this.toast().tone }),
-      !this.toast().tone && OUTLINE,
-      this.toast().class,
-    ),
-  );
+  protected readonly rowClasses = computed(() => {
+    const { tone, class: userClass } = this.toast();
+    return cn(ROW_CLASSES, tone ? TONE_CLASSES[tone][this.variant()] : OUTLINE, userClass);
+  });
   protected readonly iconClasses = computed(() => {
     if (this.solid()) {
       return 'inline-flex size-[var(--mimi-toast-circle,34px)] shrink-0 items-center justify-center rounded-[var(--mimi-radius-full,9999px)] bg-[color-mix(in_oklch,currentColor_16%,transparent)] [&_svg]:size-[var(--mimi-toast-icon,18px)]';

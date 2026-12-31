@@ -645,7 +645,7 @@ Agregado en la 0.9.4 (G5.1, D14), después de congelar la API: es una adición, 
 
 - **Variables propias** (`--mimi-…`): table-bg, table-cell-px, table-font-size, table-head-bg, table-head-h, table-head-height, table-row-h, table-row-height, table-row-hover, table-row-selected.
 - **Exports** (`index.ts`): `MIMI_TABLE_CONFIG`, `MIMI_TABLE_CONFIG_DEFAULT`, `MimiCaption`, `MimiRowColumn`, `MimiRowToggle`, `MimiTable`, `MimiTableConfig`, `MimiTableFilters`, `MimiTableImports`, `MimiTableMobile`, `MimiTableRow`, `MimiTableSort`, `MimiTableSortHandle`, `MimiTableState`, `MimiTableStateColumn`, `MimiTableStateOptions`, `MimiTbody`, `MimiTd`, `MimiTh`, `MimiThead`, `MimiTr`, `mimiCompareValues`, `mimiFilterSortRows`, `mimiNextSort`, `mimiTableState`, `provideMimiTable`.
-- Fuera del índice (✔C8, en `table.ts` y `table-state.ts`; los usa Data Table): MIMI_TABLE_CELL, MIMI_TABLE_CELL_BG, MIMI_TABLE_HEAD, MIMI_TABLE_SCROLL_CELL, MIMI_TABLE_SORT_BUTTON, MIMI_TABLE_SORT_ICON, MIMI_TABLE_STACK, MimiThOutlet (la usa la plantilla de `MimiTh`), mimiLabelCells, mimiClearStackRoles y MIMI_DEFAULT_ROW_ID.
+- Fuera del índice (✔C8, en `table.ts` y `table-state.ts`; los usa Data Table): MIMI_TABLE_CELL, MIMI_TABLE_CELL_BG, MIMI_TABLE_HEAD, MIMI_TABLE_SCROLL_CELL, MIMI_TABLE_SORT_BUTTON, MIMI_TABLE_SORT_ICON, MIMI_TABLE_STACK, mimiLabelCells, mimiClearStackRoles y MIMI_DEFAULT_ROW_ID.
 
 ### tabs
 
@@ -657,7 +657,7 @@ Agregado en la 0.9.4 (G5.1, D14), después de congelar la API: es una adición, 
 | `MimiTabs`       | `mimi-tabs`                 | `size`, `[(value)]`, `variant`, `orientation`, `preserveContent`, `panelClass`, comunes: aria-label, aria-labelledby, class | —       |
 
 - **Variables propias** (`--mimi-…`): tabs-active-fg, tabs-count, tabs-fg, tabs-h-p, tabs-h-u, tabs-height, tabs-index, tabs-indicator, tabs-pill-active, tabs-pill-bg, tabs-pill-shadow, tabs-spring, tabs-text-p.
-- **Exports** (`index.ts`): `MimiTab`, `MimiTabElement`, `MimiTabLabel`, `MimiTabs`, `MimiTabsImports`, `MimiTabsVariant`.
+- **Exports** (`index.ts`): `MimiTab`, `MimiTabElement`, `MimiTabLabel`, `MimiTabs`, `MimiTabsImports`, `MimiTabsOrientation`, `MimiTabsVariant`.
 
 ### tags-input
 

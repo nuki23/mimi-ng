@@ -11,7 +11,6 @@ import {
   Injector,
   Renderer2,
   TemplateRef,
-  ViewContainerRef,
   type WritableSignal,
   afterNextRender,
   booleanAttribute,
@@ -28,6 +27,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { MimiListPill, listPillStyles } from '@/components/ui/utils/list-pill';
 import {
   MIMI_OVERLAY_ANIMATION,
@@ -75,29 +75,6 @@ export interface MimiMenuHost {
 export const MIMI_MENU_HOST = new InjectionToken<MimiMenuHost>('MimiMenuHost');
 
 /**
- * Uso interno (no está en los Imports; se exporta porque el compilador lo exige): pinta el
- * contenido del usuario con el injector de este punto, dentro del `ngMenu`, para que los ítems
- * encuentren su menú. Hace lo mismo que NgTemplateOutlet con `injector`, sin @angular/common.
- * `mimiMenuOutletContext` llega al contenido como `let-x` (el dato de la fila en Context Menu).
- * @internal No está en el índice; no forma parte de la API de Mimi.
- */
-@Directive({ selector: '[mimiMenuOutlet]' })
-export class MimiMenuOutlet {
-  readonly template = input.required<TemplateRef<unknown>>({ alias: 'mimiMenuOutlet' });
-  readonly context = input<unknown>(undefined, { alias: 'mimiMenuOutletContext' });
-  private readonly viewContainer = inject(ViewContainerRef);
-  private readonly injector = inject(Injector);
-  private readonly render = effect(() => {
-    const template = this.template();
-    const context = { $implicit: this.context() };
-    untracked(() => {
-      this.viewContainer.clear();
-      this.viewContainer.createEmbeddedView(template, context, { injector: this.injector });
-    });
-  });
-}
-
-/**
  * Panel del menú y del submenú: fondo, borde, radio y sombra de la spec 13.
  * @internal No está en el índice; no forma parte de la API de Mimi.
  */
@@ -113,7 +90,7 @@ export const MIMI_MENU_PANEL_CLASSES = `${listPillStyles} mimi-list-shape flex f
  */
 @Component({
   selector: 'mimi-menu-panel',
-  imports: [Menu, MimiListPill, MimiMenuOutlet],
+  imports: [Menu, MimiListPill, MimiOutlet],
   template: `
     <div
       ngMenu
@@ -139,7 +116,12 @@ export const MIMI_MENU_PANEL_CLASSES = `${listPillStyles} mimi-list-shape flex f
       (focusout)="onFocusOut($event)"
       (contextmenu)="onContextMenu($event)"
     >
-      <ng-container [mimiMenuOutlet]="template()" [mimiMenuOutletContext]="context()" />
+      <!-- Con el inyector de aquí, dentro del ngMenu: así los ítems encuentran su menú. -->
+      <ng-container
+        [mimiOutlet]="template()"
+        [mimiOutletContext]="{ $implicit: context() }"
+        mimiOutletHere
+      />
     </div>
   `,
   styles: MIMI_OVERLAY_ANIMATION,
@@ -638,7 +620,7 @@ export class MimiMenuSubContent {
  */
 @Component({
   selector: 'mimi-menu-sub',
-  imports: [Menu, MenuItem, MimiListPill, MimiMenuOutlet],
+  imports: [Menu, MenuItem, MimiListPill, MimiOutlet],
   template: `
     <div
       ngMenuItem
@@ -687,7 +669,7 @@ export class MimiMenuSubContent {
       [class]="panelClasses()"
     >
       @if (content(); as content) {
-        <ng-container [mimiMenuOutlet]="content.templateRef" />
+        <ng-container [mimiOutlet]="content.templateRef" mimiOutletHere />
       }
     </div>
   `,

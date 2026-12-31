@@ -34,7 +34,10 @@ import {
  * en un Popover (`role="dialog"`). No se escribe la fecha a mano en la 0.3.0 (como el diseño).
  */
 
-/** El disparador: la caja de Input con un botón (los estados de Input, spec 13, «Campos»). */
+/**
+ * El disparador: la caja de Input con un botón (los estados de Input, spec 13, «Campos»).
+ * @internal Lo usa también Date Range.
+ */
 export const MIMI_DATE_TRIGGER_CLASSES = cn(
   'flex h-[var(--mimi-size-height,var(--mimi-control-height,2.5rem))] w-full min-w-0 cursor-pointer items-center gap-2 px-[var(--mimi-input-px,var(--mimi-input-px-s,0.75rem))] text-left font-sans text-[length:var(--mimi-field-text,0.875rem)] leading-5 text-foreground',
   'rounded-[var(--mimi-input-radius,var(--mimi-field-radius,var(--mimi-radius,0.75rem)))] [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground',
@@ -43,7 +46,10 @@ export const MIMI_DATE_TRIGGER_CLASSES = cn(
   fieldTriggerStyles,
 );
 
-/** El panel del Popover con los tokens del calendario. */
+/**
+ * El panel del Popover con los tokens del calendario.
+ * @internal Lo usa también Date Range.
+ */
 export const MIMI_DATE_PANEL_CLASSES =
   'w-auto gap-2 p-[var(--mimi-date-picker-padding,12px)] bg-[color:var(--mimi-date-picker-menu-bg,var(--mimi-popover))] shadow-[shadow:var(--mimi-date-picker-menu-shadow,var(--mimi-float-shadow,var(--mimi-shadow-popover)))]';
 
@@ -165,6 +171,7 @@ const toDate = (value: unknown): MimiDate | undefined =>
     '[attr.data-state]': 'open() ? "open" : "closed"',
     '[attr.data-invalid]': 'showInvalid() ? "" : null',
     '[attr.data-disabled]': 'disabled() ? "" : null',
+    '[attr.data-readonly]': 'readonly() ? "" : null',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

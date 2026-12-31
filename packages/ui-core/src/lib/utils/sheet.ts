@@ -23,6 +23,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 import { injectScrollStop, scrollStopStyles } from '@/components/ui/utils/scroll-stop';
 import {
@@ -188,8 +189,8 @@ export class MimiSheetScrollLock implements ScrollStrategy {
 }
 
 /**
- * Pinta una plantilla donde está (sin @angular/common, como las demás salidas de Mimi). La usan la
- * hoja y los componentes que pintan el mismo contenido en el popover y en la hoja.
+ * Pinta una plantilla donde está. Mimi ya no la usa (desde la 0.13.0, `utils/outlet`): queda para
+ * quien modificó su copia de Select, Sheet o Sidebar, que la importa, y actualiza este archivo.
  * @internal No forma parte de la API de Mimi.
  */
 @Directive({ selector: '[mimiSheetOutlet]' })
@@ -449,7 +450,7 @@ const ICON_BUTTON_CLASSES = cn(
  */
 @Component({
   selector: 'mimi-sheet-frame',
-  imports: [MimiSheetOutlet],
+  imports: [MimiOutlet],
   template: `
     @if (side() === 'bottom') {
       <div
@@ -562,7 +563,7 @@ const ICON_BUTTON_CLASSES = cn(
         (scrollStop() && !host.labelledbyId() && (host.ariaLabel() || host.title())) || null
       "
     >
-      <ng-container [mimiSheetOutlet]="host.template" />
+      <ng-container [mimiOutlet]="host.template" />
     </div>
     <!-- El cambio de nivel (entrar en un submenú o volver), para los lectores de pantalla. -->
     <span data-slot="announce" class="sr-only" aria-live="polite">{{ host.announcement() }}</span>

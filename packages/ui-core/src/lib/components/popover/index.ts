@@ -1,4 +1,3 @@
-// Solo la API pública: MimiPopoverOutlet es interno (se queda en './popover').
 export {
   MimiPopover,
   type MimiPopoverAlign,

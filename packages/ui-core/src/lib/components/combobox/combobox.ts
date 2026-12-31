@@ -4,7 +4,6 @@ import { CdkConnectedOverlay, type ConnectedOverlayPositionChange } from '@angul
 import {
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
   DestroyRef,
   Directive,
   ElementRef,
@@ -69,14 +68,9 @@ import {
   type MimiOverlaySide,
   mimiConnectedPositions,
   mimiPlacedSide,
-  mimiWaitForExit,
 } from '@/components/ui/utils/overlay';
-import {
-  MIMI_OVERLAY_CONFIG,
-  type MimiOverlayPresentation,
-  type MimiResolvedPresentation,
-  mimiResolvePresentation,
-} from '@/components/ui/utils/overlay-config';
+import type { MimiOverlayPresentation } from '@/components/ui/utils/overlay-config';
+import { MimiPresence } from '@/components/ui/utils/presence';
 import { MimiSheetOverlay } from '@/components/ui/utils/sheet';
 import { MIMI_COMBOBOX_TEXT } from './combobox-texts';
 
@@ -377,14 +371,14 @@ export class MimiComboboxOption {
         [mimiOverlayReturnFocus]="field"
         (mimiOverlayOutOfView)="setOpen(false)"
         [cdkConnectedOverlayOrigin]="box"
-        [cdkConnectedOverlayOpen]="rendered()"
+        [cdkConnectedOverlayOpen]="presence.rendered()"
         [cdkConnectedOverlayPositions]="positions()"
         [cdkConnectedOverlayViewportMargin]="viewportMargin"
         [cdkConnectedOverlayDisableClose]="true"
         [cdkConnectedOverlayMatchWidth]="true"
         cdkConnectedOverlayUsePopover="inline"
         cdkConnectedOverlayTransformOriginOn="[data-mimi-overlay-panel]"
-        (detach)="onDetach()"
+        (detach)="presence.detached()"
         (overlayOutsideClick)="onOutsideClick($event)"
         (positionChange)="onPositionChange($event)"
       >
@@ -393,10 +387,10 @@ export class MimiComboboxOption {
           data-mimi-overlay-panel
           data-mimi-spring
           [class]="panelClasses()"
-          [attr.data-state]="state()"
+          [attr.data-state]="presence.state()"
           [attr.data-side]="placedSide()"
           [attr.data-size]="sized.effective()"
-          [attr.inert]="state() === 'closed' ? '' : null"
+          [attr.inert]="presence.state() === 'closed' ? '' : null"
           (mousedown)="$event.preventDefault()"
         >
           <mimi-option-list
@@ -429,7 +423,7 @@ export class MimiComboboxOption {
     <ng-template
       mimiSheet
       [mimiSheetOpen]="sheetOpen()"
-      [mimiSheetSide]="presentationMode() === 'sheet' ? 'bottom' : 'full'"
+      [mimiSheetSide]="presence.mode() === 'sheet' ? 'bottom' : 'full'"
       [mimiSheetTitle]="sheetTitle() || panelLabel()"
       [mimiSheetSize]="sized.effective()"
       [mimiSheetClass]="panelClass()"
@@ -503,7 +497,7 @@ export class MimiComboboxOption {
     '[attr.aria-describedby]': 'null',
     // `align` es un atributo HTML antiguo: el navegador lo convierte en text-align (se heredaría).
     '[attr.align]': 'null',
-    '[attr.data-presentation]': 'open() ? presentationMode() : null',
+    '[attr.data-presentation]': 'open() ? presence.mode() : null',
     '(focusin)': 'focused.set(true)',
     '(focusout)': 'onFocusOut($event)',
   },
@@ -673,19 +667,16 @@ export class MimiCombobox<T = unknown>
   protected readonly sheetOptionClasses = SHEET_OPTION_CLASSES;
   protected readonly sheetOptionMultipleClasses = SHEET_OPTION_MULTIPLE_CLASSES;
   protected readonly sized = inject(MimiSized);
-  private readonly overlayConfig = inject(MIMI_OVERLAY_CONFIG);
-  private readonly document = inject(DOCUMENT);
   private readonly sheetField = viewChild<ElementRef<HTMLInputElement>>('sheetField');
-  /** La presentación de esta apertura (se elige al abrir). */
-  protected readonly presentationMode = signal<MimiResolvedPresentation>('popover');
+  /** Abierto (aria-expanded). */
+  protected readonly open = signal(false);
+  protected readonly presence = new MimiPresence(this.open);
+  protected readonly sheetOpen = this.presence.inSheet;
   /**
    * La descripción del campo (la ayuda y el mensaje de error que le pone mimi-form-field), leída
    * al abrir, para el buscador de la pantalla completa (a11y H7).
    */
   protected readonly sheetDescribedby = signal<string | null>(null);
-  protected readonly sheetOpen = computed(
-    () => this.open() && this.presentationMode() !== 'popover',
-  );
   protected readonly positions = computed(() =>
     mimiConnectedPositions(this.side(), this.align(), OFFSET).slice(0, 6),
   );
@@ -796,22 +787,13 @@ export class MimiCombobox<T = unknown>
     return this.query() && this.count() > 0 ? this.texts.results(this.count()) : '';
   });
 
-  /** Abierto (aria-expanded). */
-  protected readonly open = signal(false);
-  /** El panel está en el DOM (también mientras dura la animación de salida). */
-  protected readonly rendered = signal(false);
-  /** Estado ya pintado: cambia después de `open`, en el siguiente ciclo. */
-  protected readonly state = signal<'open' | 'closed'>('closed');
   protected readonly placedSide = linkedSignal<MimiOverlaySide>(() => this.side());
   /** Nombre de la lista: el del campo. */
   protected readonly panelLabel = signal('');
 
-  /** Cuenta los cierres: si se vuelve a abrir durante la animación de salida, no se desmonta. */
-  private closing = 0;
-
   private readonly syncOpen = effect(() => {
     const open = this.open();
-    untracked(() => (open ? this.show() : this.hide()));
+    untracked(() => (open ? this.show() : this.presence.exit(this.panel()?.nativeElement)));
   });
 
   private readonly closeWhenLocked = effect(() => {
@@ -891,51 +873,12 @@ export class MimiCombobox<T = unknown>
   }
 
   private show(): void {
-    this.closing++;
     const field = this.field().nativeElement;
     this.panelLabel.set(
       this.ariaLabel() || field.labels?.[0]?.textContent?.trim() || this.placeholder(),
     );
     this.sheetDescribedby.set(field.getAttribute('aria-describedby'));
-    if (!this.rendered()) {
-      this.presentationMode.set(
-        mimiResolvePresentation(
-          this.presentation(),
-          'fullscreen',
-          this.overlayConfig,
-          this.document.defaultView,
-        ),
-      );
-    }
-    this.state.set('open');
-    // En la pantalla completa, la abre y la cierra `mimiSheet` (el foco va a su campo y vuelve).
-    if (this.presentationMode() !== 'popover') return;
-    this.rendered.set(true);
-  }
-
-  private hide(): void {
-    if (!this.rendered()) {
-      this.state.set('closed');
-      return;
-    }
-    this.state.set('closed');
-    const panel = this.panel()?.nativeElement;
-    const closing = ++this.closing;
-    afterNextRender(
-      {
-        read: () => {
-          void mimiWaitForExit(panel).then(() => {
-            if (closing === this.closing) this.rendered.set(false);
-          });
-        },
-      },
-      { injector: this.injector },
-    );
-  }
-
-  protected onDetach(): void {
-    this.rendered.set(false);
-    if (this.open()) this.open.set(false);
+    this.presence.enter(this.presentation(), 'fullscreen');
   }
 
   /**
@@ -955,7 +898,7 @@ export class MimiCombobox<T = unknown>
 
   /** La pantalla completa se fue (si la cerró el cdk, el Combobox también se cierra). */
   protected onSheetDetach(): void {
-    if (this.open() && this.presentationMode() !== 'popover') this.closeSheet();
+    if (this.sheetOpen()) this.closeSheet();
   }
 
   /** Teclas del campo de la pantalla completa: Enter elige; Retroceso vacío quita el último chip. */
@@ -1132,7 +1075,7 @@ export class MimiCombobox<T = unknown>
     }
     // `state` todavía es «open» si esta misma tecla acaba de cerrar (Escape), y «closed» si
     // acaba de abrir (↓): es el estado de antes de la tecla.
-    if (this.state() !== 'open') {
+    if (this.presence.state() !== 'open') {
       if (key === 'ArrowUp' || (key === 'ArrowDown' && altKey)) {
         // Rodeo: aria solo abre con ↓ sin modificadores.
         event.preventDefault();

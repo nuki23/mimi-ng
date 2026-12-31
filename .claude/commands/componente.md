@@ -32,7 +32,7 @@ Crea el componente **$ARGUMENTS** de Mimi. Sigue el protocolo de `CLAUDE.md`, «
 - Movimiento: `mimi-transition` + `active:scale-(--mimi-press-scale)`. Nunca `active:[transform:...]` (la transición anima `scale`, spec 6.6).
 - Colores e íconos: `CLAUDE.md`, estilos 1 (cero colores fijos) y estilos 9 (íconos internos en SVG con los trazos de Lucide; los del usuario por `ng-content`).
 - Accesibilidad: `CLAUDE.md`, estilos 11 (accesibilidad: foco visible, roles ARIA, teclado).
-- `index.ts` que exporte todo; si tiene subcomponentes, también `Mimi<Nombre>Imports`. Expórtalo desde `packages/ui-core/src/index.ts`.
+- `index.ts` que exporte todo; si tiene subcomponentes, también `Mimi<Nombre>Imports`. Lo que el archivo exporta y el `index.ts` no, lleva `@internal` (`api-1.0.spec.ts`).
 - Pruebas con TestBed junto al código (`*.spec.ts`): variantes, tamaños, estados, `class` del usuario, `data-*`, accesibilidad y teclado. Durante el desarrollo usa `pnpm test:ui-core`.
 
 **Lo que comprueban las pruebas (0.13.0), y con lo que se cuenta desde el principio:**

@@ -194,9 +194,11 @@ describe('theme-base.css: grosores y sombra de los campos', () => {
   it('los valores por defecto no cambian el aspecto', () => {
     expect(light.get('border-width')).toBe('1px');
     expect(light.get('focus-ring-width')).toBe('3px');
-    // Sin sombra: una sombra vacía (como `shadow-none` de Tailwind), no `none`, para que el
-    // anillo de foco, que va en el mismo `box-shadow`, se siga pintando.
-    expect(light.get('shadow-field')).toBe('0 0 transparent');
+    // La línea de luz (0.10.0), escrita una sola vez: la 0.12.0 tenía además un valor sin efecto.
+    // Nunca `none`: el anillo de foco va en el mismo `box-shadow` y dejaría de pintarse.
+    const shadows = [...css.matchAll(/^ {2}--mimi-shadow-field:\s*([^;]+);/gm)].map((m) => m[1]);
+    expect(shadows).toEqual(['var(--mimi-top-light)']);
+    expect(css).not.toMatch(/--mimi-top-light:\s*none/);
   });
 
   it('el oscuro no los cambia (son grosores, no colores)', () => {

@@ -1,4 +1,3 @@
-// Solo la API pública: MimiCommandOutlet es interno (se queda en './command').
 export {
   MimiCommand,
   MimiCommandDialog,

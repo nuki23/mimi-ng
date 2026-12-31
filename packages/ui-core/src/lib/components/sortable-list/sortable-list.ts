@@ -13,10 +13,8 @@ import {
   DestroyRef,
   Directive,
   ElementRef,
-  type EmbeddedViewRef,
   Injector,
   TemplateRef,
-  ViewContainerRef,
   afterNextRender,
   booleanAttribute,
   computed,
@@ -28,10 +26,10 @@ import {
   model,
   output,
   signal,
-  untracked,
   viewChildren,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { MimiSized } from '@/components/ui/utils/size';
 import { MIMI_SORTABLE_TEXT } from './sortable-list-texts';
 import {
@@ -87,46 +85,6 @@ export class MimiSortableItemTemplate<T = any> {
   }
 }
 
-/**
- * Pinta la plantilla de un elemento con su contexto, sin `NgTemplateOutlet` (lo lleva al JS
- * inicial del sitio; spec 10). Recibe cada dato por separado: un objeto nuevo en cada
- * detección de cambios haría que el efecto se repitiera sin fin (NG0103).
- *
- * @internal No forma parte de la API de Mimi.
- */
-@Directive({ selector: '[mimiSortableOutlet]' })
-export class MimiSortableOutlet<T = unknown> {
-  readonly template = input.required<TemplateRef<MimiSortableItemContext<T>>>({
-    alias: 'mimiSortableOutlet',
-  });
-  readonly item = input.required<T>({ alias: 'mimiSortableOutletItem' });
-  readonly index = input.required<number>({ alias: 'mimiSortableOutletIndex' });
-  readonly grabbed = input.required<boolean>({ alias: 'mimiSortableOutletGrabbed' });
-
-  private readonly viewContainer = inject(ViewContainerRef);
-  private view: EmbeddedViewRef<MimiSortableItemContext<T>> | null = null;
-  private rendered: TemplateRef<MimiSortableItemContext<T>> | null = null;
-
-  private readonly render = effect(() => {
-    const template = this.template();
-    const context: MimiSortableItemContext<T> = {
-      $implicit: this.item(),
-      index: this.index(),
-      grabbed: this.grabbed(),
-    };
-    untracked(() => {
-      if (this.view && this.rendered === template) {
-        Object.assign(this.view.context, context);
-        this.view.markForCheck();
-        return;
-      }
-      this.viewContainer.clear();
-      this.rendered = template;
-      this.view = this.viewContainer.createEmbeddedView(template, { ...context });
-    });
-  });
-}
-
 /** Lucide grip-vertical. */
 const GRIP = [
   'M9 12h.01',
@@ -175,7 +133,7 @@ let nextId = 0;
   // La zona de soltar es el componente entero (cabecera, lista, pie y el hueco que quede), no solo
   // el ul, que mide lo que sus elementos: los elementos van en el ul (`elementContainerSelector`).
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }, CdkDropList],
-  imports: [CdkDrag, CdkDragHandle, CdkDragPlaceholder, CdkDragPreview, MimiSortableOutlet],
+  imports: [CdkDrag, CdkDragHandle, CdkDragPlaceholder, CdkDragPreview, MimiOutlet],
   template: `
     <ng-content select="[mimiSortableHeader]" />
     <ul
@@ -230,10 +188,12 @@ let nextId = 0;
           </button>
           @if (itemTemplate(); as custom) {
             <ng-container
-              [mimiSortableOutlet]="custom.template"
-              [mimiSortableOutletItem]="item"
-              [mimiSortableOutletIndex]="index"
-              [mimiSortableOutletGrabbed]="grabbedIndex() === index"
+              [mimiOutlet]="custom.template"
+              [mimiOutletContext]="{
+                $implicit: item,
+                index: index,
+                grabbed: grabbedIndex() === index,
+              }"
             />
           } @else {
             <span class="min-w-0 flex-1 truncate text-sm font-semibold">{{ labelOf(item) }}</span>
@@ -269,10 +229,8 @@ let nextId = 0;
                 </span>
                 @if (itemTemplate(); as custom) {
                   <ng-container
-                    [mimiSortableOutlet]="custom.template"
-                    [mimiSortableOutletItem]="item"
-                    [mimiSortableOutletIndex]="index"
-                    [mimiSortableOutletGrabbed]="true"
+                    [mimiOutlet]="custom.template"
+                    [mimiOutletContext]="{ $implicit: item, index: index, grabbed: true }"
                   />
                 } @else {
                   <span class="min-w-0 flex-1 truncate text-sm font-semibold">{{

@@ -15,8 +15,9 @@ import {
   signal,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { MimiSized } from '@/components/ui/utils/size';
-import { MimiSheetOutlet, MimiSheetOverlay } from '@/components/ui/utils/sheet';
+import { MimiSheetOverlay } from '@/components/ui/utils/sheet';
 
 /*
  * Sheet / Drawer: un panel modal pegado a un lado de la pantalla, flotante (separado de los bordes, con
@@ -52,7 +53,7 @@ let nextId = 0;
   selector: 'mimi-sheet',
   exportAs: 'mimiSheet',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
-  imports: [MimiSheetOverlay, MimiSheetOutlet],
+  imports: [MimiSheetOverlay, MimiOutlet],
   template: `
     <ng-content />
     <ng-template
@@ -72,7 +73,7 @@ let nextId = 0;
       (mimiSheetAttach)="warnMissingLabel()"
     >
       @if (content(); as content) {
-        <ng-container [mimiSheetOutlet]="content.templateRef" />
+        <ng-container [mimiOutlet]="content.templateRef" />
       }
     </ng-template>
   `,

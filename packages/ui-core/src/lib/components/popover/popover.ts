@@ -3,13 +3,11 @@ import { InteractivityChecker } from '@angular/cdk/a11y';
 import {
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
   DestroyRef,
   Directive,
   ElementRef,
   Injector,
   TemplateRef,
-  ViewContainerRef,
   afterNextRender,
   booleanAttribute,
   computed,
@@ -24,6 +22,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { buttonFocusOutsideStyles } from '@/components/ui/utils/control-styles';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
@@ -36,14 +35,12 @@ import {
   mimiArrowOffset,
   mimiConnectedPositions,
   mimiPlacedSide,
-  mimiWaitForExit,
 } from '@/components/ui/utils/overlay';
-import {
-  MIMI_OVERLAY_CONFIG,
-  type MimiOverlayPresentation,
-  type MimiResolvedPresentation,
-  mimiResolvePresentation,
+import type {
+  MimiOverlayPresentation,
+  MimiResolvedPresentation,
 } from '@/components/ui/utils/overlay-config';
+import { MimiPresence } from '@/components/ui/utils/presence';
 import { MimiSheetOverlay } from '@/components/ui/utils/sheet';
 
 /**
@@ -73,26 +70,6 @@ const OFFSET = 12;
 let nextId = 0;
 
 /**
- * Uso interno de mimi-popover (no está en MimiPopoverImports; se exporta porque el compilador de
- * Angular lo exige): pinta el contenido del usuario dentro del panel. Hace lo mismo que
- * NgTemplateOutlet, pero sin importar @angular/common: esbuild pondría ese módulo en el chunk
- * inicial del proyecto, aunque Popover sea lazy (spec 10).
- * @internal No está en el índice; no forma parte de la API de Mimi.
- */
-@Directive({ selector: '[mimiPopoverOutlet]' })
-export class MimiPopoverOutlet {
-  readonly template = input.required<TemplateRef<unknown>>({ alias: 'mimiPopoverOutlet' });
-  private readonly viewContainer = inject(ViewContainerRef);
-  private readonly render = effect(() => {
-    const template = this.template();
-    untracked(() => {
-      this.viewContainer.clear();
-      this.viewContainer.createEmbeddedView(template);
-    });
-  });
-}
-
-/**
  * Contenedor del popover: un trigger (`[mimiPopoverTrigger]`) y el contenido en un
  * `<ng-template mimiPopoverContent>`. No dibuja nada propio (`display: contents`): su `class` y
  * su `aria-label` van al panel.
@@ -100,14 +77,14 @@ export class MimiPopoverOutlet {
 @Component({
   selector: 'mimi-popover',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
-  imports: [CdkConnectedOverlay, MimiOverlayFollow, MimiPopoverOutlet, MimiSheetOverlay],
+  imports: [CdkConnectedOverlay, MimiOverlayFollow, MimiSheetOverlay, MimiOutlet],
   template: `
     <ng-content />
     <!-- En el teléfono: la hoja común, con el mismo contenido. -->
     <ng-template
       mimiSheet
-      [mimiSheetOpen]="mode() !== 'popover' && open()"
-      [mimiSheetSide]="mode() === 'fullscreen' ? 'full' : 'bottom'"
+      [mimiSheetOpen]="presence.inSheet()"
+      [mimiSheetSide]="presence.mode() === 'fullscreen' ? 'full' : 'bottom'"
       [mimiSheetTitle]="sheetTitle() || ariaLabel() || null"
       [mimiSheetLabelledby]="titleId()"
       [mimiSheetDescribedby]="descriptionId()"
@@ -117,7 +94,7 @@ export class MimiPopoverOutlet {
     >
       <div data-mimi-popover-sheet-body [id]="panelId" [class]="sheetBodyClasses()">
         @if (content(); as content) {
-          <ng-container [mimiPopoverOutlet]="content.templateRef" />
+          <ng-container [mimiOutlet]="content.templateRef" />
         }
       </div>
     </ng-template>
@@ -127,14 +104,14 @@ export class MimiPopoverOutlet {
       [mimiOverlayReturnFocus]="trigger()?.element"
       (mimiOverlayOutOfView)="close()"
       [cdkConnectedOverlayOrigin]="originElement()!"
-      [cdkConnectedOverlayOpen]="rendered() && mode() === 'popover'"
+      [cdkConnectedOverlayOpen]="presence.rendered()"
       [cdkConnectedOverlayPositions]="positions()"
       [cdkConnectedOverlayViewportMargin]="viewportMargin"
       [cdkConnectedOverlayDisableClose]="true"
       cdkConnectedOverlayUsePopover="inline"
       cdkConnectedOverlayTransformOriginOn="[data-mimi-overlay-panel]"
-      (attach)="onAttach()"
-      (detach)="onDetach()"
+      (attach)="focusPanel()"
+      (detach)="presence.detached()"
       (overlayKeydown)="onKeydown($event)"
       (overlayOutsideClick)="close()"
       (positionChange)="onPositionChange($event)"
@@ -150,11 +127,11 @@ export class MimiPopoverOutlet {
         [attr.aria-label]="ariaLabel() || null"
         [attr.aria-labelledby]="ariaLabel() ? null : titleId()"
         [attr.aria-describedby]="descriptionId()"
-        [attr.data-state]="state()"
+        [attr.data-state]="presence.state()"
         [attr.data-side]="placedSide()"
         [attr.data-align]="align()"
         [attr.data-size]="sized.effective()"
-        [attr.inert]="state() === 'closed' ? '' : null"
+        [attr.inert]="presence.state() === 'closed' ? '' : null"
         [style.--mimi-popover-arrow-offset]="arrowOffset()"
         (focusout)="onFocusOut($event)"
       >
@@ -162,7 +139,7 @@ export class MimiPopoverOutlet {
           <span aria-hidden="true" [attr.data-side]="placedSide()" [class]="arrowClasses"></span>
         }
         @if (content(); as content) {
-          <ng-container [mimiPopoverOutlet]="content.templateRef" />
+          <ng-container [mimiOutlet]="content.templateRef" />
         }
       </div>
     </ng-template>
@@ -174,7 +151,7 @@ export class MimiPopoverOutlet {
     '[attr.class]': 'null',
     '[attr.aria-label]': 'null',
     '[attr.data-state]': 'open() ? "open" : "closed"',
-    '[attr.data-presentation]': 'open() ? mode() : null',
+    '[attr.data-presentation]': 'open() ? presence.mode() : null',
     '[attr.data-side]': 'side()',
     '[attr.data-align]': 'align()',
     // `align` es un atributo HTML antiguo: el navegador lo convierte en text-align (se heredaría).
@@ -183,7 +160,6 @@ export class MimiPopoverOutlet {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MimiPopover {
-  private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
   private readonly checker = inject(InteractivityChecker);
 
@@ -217,14 +193,12 @@ export class MimiPopover {
   /** Título visible de la hoja. Sin él, el `aria-label`. */
   readonly sheetTitle = input<string>();
 
-  private readonly overlayConfig = inject(MIMI_OVERLAY_CONFIG);
-  /** La presentación de esta apertura (se elige al abrir). */
-  protected readonly mode = signal<MimiResolvedPresentation>('popover');
+  protected readonly presence = new MimiPresence(this.open);
   /**
    * Cómo se abrió la última vez (`popover`, `sheet` o `fullscreen`). Lo leen Date Picker y Date
    * Range para estirar el calendario en la hoja.
    */
-  readonly presentationMode = this.mode.asReadonly();
+  readonly presentationMode = this.presence.mode.asReadonly();
 
   protected readonly trigger = contentChild(MimiPopoverTrigger);
   protected readonly content = contentChild(MimiPopoverContent);
@@ -236,9 +210,6 @@ export class MimiPopover {
   readonly titleId = signal<string | null>(null);
   readonly descriptionId = signal<string | null>(null);
 
-  /** El panel está en el DOM (también mientras dura la animación de salida). */
-  protected readonly rendered = signal(false);
-  protected readonly state = signal<'open' | 'closed'>('closed');
   protected readonly placedSide = signal<MimiPopoverSide>('bottom');
   protected readonly arrowOffset = signal<string | null>(null);
   protected readonly viewportMargin = MIMI_VIEWPORT_MARGIN;
@@ -285,8 +256,6 @@ export class MimiPopover {
     'data-[side=left]:right-[calc(var(--mimi-popover-arrow,10px)/-2_-_1px)] data-[side=left]:top-[var(--mimi-popover-arrow-offset,50%)] data-[side=left]:-translate-y-1/2 data-[side=left]:rotate-[135deg]',
   );
 
-  /** Cuenta los cierres: si se vuelve a abrir durante la animación de salida, no se desmonta. */
-  private closing = 0;
   private warnedLabel = false;
 
   private readonly syncOpen = effect(() => {
@@ -316,7 +285,7 @@ export class MimiPopover {
   onFocusOut(event: FocusEvent): void {
     const next = event.relatedTarget;
     const trigger = this.trigger()?.element;
-    if (!(next instanceof Element) || !this.open() || this.mode() !== 'popover') return;
+    if (!(next instanceof Element) || !this.open() || this.presence.inSheet()) return;
     if (trigger?.contains(next) || this.panel()?.nativeElement.contains(next)) return;
     const pane = next.closest('.cdk-overlay-pane');
     if (pane && !pane.contains(trigger ?? null)) return;
@@ -325,68 +294,18 @@ export class MimiPopover {
   }
 
   private show(): void {
-    this.closing++;
-    if (!this.rendered()) {
-      this.mode.set(
-        mimiResolvePresentation(
-          this.presentation(),
-          this.mobilePresentation(),
-          this.overlayConfig,
-          this.document.defaultView,
-        ),
-      );
-    }
-    // En la hoja no hay panel conectado: la abre y la cierra `mimiSheet` (con su animación).
-    if (this.mode() !== 'popover') {
-      this.state.set('open');
-      return;
-    }
     this.placedSide.set(this.side());
-    this.state.set('open');
-    if (this.rendered()) {
-      // Se reabrió durante la salida: el panel sigue montado, así que no habrá (attach).
+    // Reabierto durante la salida, el panel sigue montado y no habrá (attach). La hoja, con su foco,
+    // la lleva `mimiSheet`.
+    if (this.presence.enter(this.presentation(), this.mobilePresentation()) === 'mounted') {
       this.focusPanel();
-    } else {
-      this.rendered.set(true);
     }
   }
 
   private hide(): void {
-    if (this.mode() !== 'popover') {
-      // La hoja devuelve el foco a donde estaba al abrir (el trigger). `mode` se queda hasta la
-      // próxima apertura: la hoja lo lee durante su animación de salida.
-      this.state.set('closed');
-      return;
-    }
-    if (!this.rendered()) return;
-    this.state.set('closed');
-    const panel = this.panel()?.nativeElement;
-    const active = this.document.activeElement;
-    const focusInside = !active || active === this.document.body || panel?.contains(active);
-    if (this.refocus && focusInside) this.trigger()?.element.focus();
+    const focus = this.refocus ? () => this.trigger()?.element.focus() : undefined;
     this.refocus = true;
-    const closing = ++this.closing;
-    afterNextRender(
-      {
-        read: () => {
-          // Espera la animación de salida (sin animación, como con movimiento reducido, no hay).
-          void mimiWaitForExit(panel).then(() => {
-            if (closing === this.closing) this.rendered.set(false);
-          });
-        },
-      },
-      { injector: this.injector },
-    );
-  }
-
-  protected onAttach(): void {
-    this.focusPanel();
-  }
-
-  protected onDetach(): void {
-    // El CDK lo desmontó por su cuenta (p. ej. al destruirse): se sincroniza el estado.
-    this.rendered.set(false);
-    if (this.open()) this.open.set(false);
+    this.presence.exit(this.panel()?.nativeElement, { focus });
   }
 
   protected onKeydown(event: KeyboardEvent): void {
@@ -413,12 +332,12 @@ export class MimiPopover {
    * Al abrir, el foco va al elemento con `autofocus` del panel (el día elegido del calendario)
    * o, si no hay, al primer elemento enfocable o al panel.
    */
-  private focusPanel(): void {
+  protected focusPanel(): void {
     afterNextRender(
       {
         write: () => {
           const panel = this.panel()?.nativeElement;
-          if (!panel || this.state() !== 'open') return;
+          if (!panel || this.presence.state() !== 'open') return;
           this.warnMissingLabel();
           const preferred = panel.querySelector<HTMLElement>('[autofocus]');
           const first =

@@ -230,6 +230,7 @@ let nextId = 0;
     '[attr.data-state]': 'open() ? "open" : "closed"',
     '[attr.data-invalid]': 'showInvalid() ? "" : null',
     '[attr.data-disabled]': 'disabled() ? "" : null',
+    '[attr.data-readonly]': 'readonly() ? "" : null',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

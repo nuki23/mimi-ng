@@ -9,24 +9,21 @@ import {
   TemplateRef,
   afterNextRender,
   booleanAttribute,
-  type EmbeddedViewRef,
-  ViewContainerRef,
   computed,
   contentChild,
-  effect,
   inject,
   input,
   isDevMode,
   model,
   output,
   signal,
-  untracked,
   viewChild,
   viewChildren,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { MIMI_CHECKBOX_BOX_STYLES } from '@/components/ui/checkbox/checkbox';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { MimiListPill, listPillStyles } from '@/components/ui/utils/list-pill';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
@@ -96,49 +93,6 @@ export class MimiTreeNodeTemplate<T = any> {
   }
 }
 
-/**
- * Pinta la plantilla del nodo con su contexto. Se usa en vez de `NgTemplateOutlet`: con él, el
- * optimizador de chunks llevaba `NgTemplateOutlet` al JS inicial del sitio (+1,6 kB; spec
- * 10, «Trampas de tamaño»). Recibe cada dato por separado: un objeto de contexto nuevo en cada
- * detección de cambios haría que el efecto se repitiera sin fin (NG0103).
- *
- * @internal No forma parte de la API de Mimi.
- */
-@Directive({ selector: '[mimiTreeOutlet]' })
-export class MimiTreeOutlet<T = unknown> {
-  readonly template = input.required<TemplateRef<MimiTreeNodeContext<T>>>({
-    alias: 'mimiTreeOutlet',
-  });
-  readonly node = input.required<MimiTreeNode<T>>({ alias: 'mimiTreeOutletNode' });
-  readonly level = input.required<number>({ alias: 'mimiTreeOutletLevel' });
-  readonly expanded = input.required<boolean>({ alias: 'mimiTreeOutletExpanded' });
-  readonly selected = input.required<boolean>({ alias: 'mimiTreeOutletSelected' });
-
-  private readonly viewContainer = inject(ViewContainerRef);
-  private view: EmbeddedViewRef<MimiTreeNodeContext<T>> | null = null;
-  private rendered: TemplateRef<MimiTreeNodeContext<T>> | null = null;
-
-  private readonly render = effect(() => {
-    const template = this.template();
-    const context: MimiTreeNodeContext<T> = {
-      $implicit: this.node(),
-      level: this.level(),
-      expanded: this.expanded(),
-      selected: this.selected(),
-    };
-    untracked(() => {
-      if (this.view && this.rendered === template) {
-        Object.assign(this.view.context, context);
-        this.view.markForCheck();
-        return;
-      }
-      this.viewContainer.clear();
-      this.rendered = template;
-      this.view = this.viewContainer.createEmbeddedView(template, { ...context });
-    });
-  });
-}
-
 type CheckState = 'checked' | 'unchecked' | 'indeterminate';
 type LoadStatus = 'loading' | 'error';
 
@@ -185,7 +139,7 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
   // mimi-form-field lo encuentra por este token: le pone el nombre, la ayuda y el error.
   providers: [{ provide: MIMI_FIELD_CONTROL, useExisting: MimiTree }],
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
-  imports: [MimiTreeOutlet, MimiListPill],
+  imports: [MimiOutlet, MimiListPill],
   template: `
     <div
       #tree
@@ -309,11 +263,13 @@ const fold = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
             }
             @if (nodeTemplate(); as custom) {
               <ng-container
-                [mimiTreeOutlet]="custom.template"
-                [mimiTreeOutletNode]="row.node"
-                [mimiTreeOutletLevel]="row.level"
-                [mimiTreeOutletExpanded]="row.expanded"
-                [mimiTreeOutletSelected]="isSelected(row.node)"
+                [mimiOutlet]="custom.template"
+                [mimiOutletContext]="{
+                  $implicit: row.node,
+                  level: row.level,
+                  expanded: row.expanded,
+                  selected: isSelected(row.node),
+                }"
               />
             } @else {
               <span class="min-w-0 flex-1 truncate">{{ row.node.label }}</span>
