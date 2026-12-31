@@ -1,5 +1,5 @@
 import type { BlockPage } from './block-page.types';
-import { pageFiles, pageInfo } from './page-code';
+import { pageFiles, pageUsage } from './page-code';
 // Los archivos reales del Block, como texto (spec 10: TypeScript no tipa los import attributes).
 // @ts-expect-error
 import tsSource from '@/blocks/table-01/table-01' with { loader: 'text' };
@@ -26,19 +26,13 @@ export const TABLE_01_BLOCK: BlockPage = {
   keywords: ['clientes', 'listado', 'gestión', 'crud', 'filtros', 'tabla responsive'],
   usage: {
     note: 'Es tu página: pega la línea en tus rutas, dale tus clientes con `customers` (sin ellos, los 36 del ejemplo) y conecta las acciones con tu servicio. Para miles de clientes, pasa la Data Table a modo servidor (`[total]`) en `table.html`. Cambia el ancho entre las dos vistas con el punto de corte `md` de la plantilla.',
-    code: [
-      '// app.routes.ts (la línea que te da ng g mimi)',
-      pageInfo('table-01').routeLine,
-      '',
-      '// O dentro de otra página tuya, con tus datos:',
-      '<app-table-page',
-      '  [customers]="customers()"',
-      '  currency="EUR"',
-      '  [(selection)]="selection"',
-      '  (newCustomer)="create()"',
-      '  (deleted)="remove($event)"',
-      '/>',
-    ].join('\n'),
+    code: pageUsage('table-01', 'Customers', [
+      '[customers]="customers.list()"',
+      'currency="EUR"',
+      '[(selection)]="customers.selection"',
+      '(newCustomer)="customers.create()"',
+      '(deleted)="customers.remove($event)"',
+    ]),
   },
   accessibility: [
     'Un solo `h1`; el Block no pone `main`.',

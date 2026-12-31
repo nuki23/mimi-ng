@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { CodeBlock } from '../../../code/code-block';
 import { InstallCommand } from '../../../code/install-command';
 import { ScrollRegion } from '../../../core/scroll-region';
+import { copyable } from '../../../doc-page/copyable';
 import { DocText } from '../../../doc-page/doc-text';
 import { injectSiteText } from '../../../i18n/site-text';
 import { blockTitle } from '../../../layout/docs-nav';
@@ -12,7 +13,7 @@ import { PageHead } from '../../../page-v2/page-head';
 import { PagePager } from '../../../page-v2/page-pager';
 import { BlockFrame } from './block-frame';
 import type { BlockPage } from './block-page.types';
-import { pageInfo } from './page-code';
+import { blockRouteLine, pageInfo } from './page-code';
 
 /**
  * La página de un Block con la plantilla nueva (1.0-20; diseño, «Plantilla de Block»). La página
@@ -207,7 +208,7 @@ import { pageInfo } from './page-code';
 
       <h2 id="usage" [class]="h2">{{ text.sections.usage }}</h2>
       <p data-slot="usage-note" [class]="prose"><app-doc-text [text]="b.usage.note" /></p>
-      <app-code-block [code]="b.usage.code" lang="angular-ts" [label]="text.usageCode" />
+      <app-code-block [code]="usageCode()" lang="angular-ts" [label]="text.usageCode" />
       <h3 id="accessibility" [class]="h3">{{ text.sections.accessibility }}</h3>
       <ul data-slot="accessibility" [class]="list">
         @for (point of b.accessibility; track $index) {
@@ -296,10 +297,13 @@ export class BlockDoc {
   /** El nombre del Block en el menú del sitio («Inicio de sesión»; D-4). */
   protected readonly title = computed(() => blockTitle(this.block().name));
 
+  /** El código de «Uso», con sus imports de Angular: se copia y compila. */
+  protected readonly usageCode = computed(() => copyable(this.block().usage.code));
+
   /** «Copiar como Markdown»: la página entera, el mismo texto que su `.md` (1.0-18). */
   protected readonly markdown = computed(() => {
     const b = this.block();
-    return blockMarkdown({ ...b, title: this.title() }, this.text);
+    return blockMarkdown({ ...b, title: this.title(), routeLine: blockRouteLine(b) }, this.text);
   });
 
   protected readonly page = computed(() =>

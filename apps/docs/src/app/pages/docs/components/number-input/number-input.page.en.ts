@@ -62,7 +62,7 @@ export const NUMBER_INPUT_PAGE_EN: Translation<typeof NUMBER_INPUT_PAGE> = {
       },
       {
         description:
-          'Limits (also from the form). An out-of-range value shows as it is and is clamped when edited.',
+          'Limits: they clamp the value when edited. With `[formField]` they go in the schema (`min()`, `max()`); here, NG8022.',
       },
       {
         description: 'Step for ↑/↓ and for − and +; on leaving the field, the value rounds to it.',

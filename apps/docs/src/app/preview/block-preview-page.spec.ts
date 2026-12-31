@@ -78,6 +78,17 @@ describe('/preview/blocks/:name', () => {
     expect(harness.routeNativeElement?.textContent).toContain('There is no Block called “nope”');
   });
 
+  it('un nombre que tiene cualquier objeto tampoco existe: ni página en blanco ni error (0.13.0)', async () => {
+    for (const name of ['constructor', 'toString', '__proto__']) {
+      const harness = await open(`/preview/blocks/${name}`);
+      expect(harness.routeNativeElement?.textContent).toContain(
+        `There is no Block called “${name}”`,
+      );
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    }
+  });
+
   it('?theme=dark pone .dark en el <html> del documento', async () => {
     await open('/preview/blocks/fake-01?theme=dark');
     expect(TestBed.inject(DOCUMENT).documentElement.classList).toContain('dark');

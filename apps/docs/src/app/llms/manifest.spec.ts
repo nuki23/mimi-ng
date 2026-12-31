@@ -1,4 +1,5 @@
 import registry from '@mimi-ng/cli/registry.json';
+import { copyable } from '../doc-page/copyable';
 import { type PieceGuide, pieceId, validatePieceGuide } from '../doc-page/piece-guide';
 import { SITE_TEXT_EN } from '../i18n/en/site';
 import { missingTranslations } from '../i18n/translate';
@@ -126,7 +127,10 @@ describe('el manifiesto, mimi.json (IA.1)', () => {
     expect(select.inputs.map((i) => [i.name, i.type])).toEqual(
       page.page.api.inputs.map((i) => [i.name, i.type]),
     );
-    expect(select.example).toBe(page.page.usage.code.trim());
+    // El mismo código, con los imports de Angular que la página da por sabidos.
+    expect(select.example).toBe(copyable(page.page.usage.code).trim());
+    expect(select.example.endsWith(page.page.usage.code.trim())).toBe(true);
+    expect(select.example).toMatch(/^import \{ Component\b.* \} from '@angular\/core';\n/);
     expect(select.url).toBe('https://ng.mimiworks.dev/docs/components/select');
 
     const english = en.components.find((p) => p.id === 'select')!;

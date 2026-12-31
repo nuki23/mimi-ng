@@ -117,6 +117,27 @@ describe('filtros de la CI (14/12/2026)', () => {
     expect(on).toContain('  workflow_dispatch:');
   });
 
+  it('«Actualizar con la CLI»: Linux y Windows, con el mismo filtro, y sin ser obligatorio (0.13.0)', () => {
+    const file = '.github/workflows/cli-actualiza.yml';
+    const yml = ciRead(file);
+    const paths = [
+      "      - 'packages/**'",
+      "      - 'pnpm-lock.yaml'",
+      "      - 'package.json'",
+      "      - '.github/scripts/cli-actualiza.mjs'",
+      `      - '${file}'`,
+    ].join('\n');
+    expect(ciOnBlock(yml)).toContain(`  pull_request:\n    paths:\n${paths}`);
+    expect(ciOnBlock(yml)).toContain(
+      `  push:\n    branches: [main, 'auto/**']\n    paths:\n${paths}`,
+    );
+    expect(yml).toContain('        os: [ubuntu-latest, windows-latest]\n');
+    expect(yml).toContain('    timeout-minutes: 40\n');
+    expect(yml).toContain('node .github/scripts/cli-actualiza.mjs ');
+    expect(yml).not.toContain('continue-on-error');
+    for (const name of ciCheckNames(file)) expect(REQUIRED_CHECKS).not.toContain(name);
+  });
+
   it('«ng next · npm» corre solo con el cron y a mano, no en PR ni en push (M.38)', () => {
     const yml = ciRead('.github/workflows/cli-clean-projects.yml');
     const strategy = /\n {4}strategy:\n([\s\S]*?)\n {4}steps:/.exec(yml)![1];
@@ -300,6 +321,34 @@ describe('filtros de la CI (14/12/2026)', () => {
       );
     for (const name of ['firefox', 'iphone'])
       expect(config).toContain(`name: '${name}',\n      testIgnore: SIX_THEMES,\n      use:`);
+  });
+
+  it('el código de la documentación se compila en `pnpm test`, que es «Pruebas» (0.13.0)', () => {
+    const { scripts } = JSON.parse(ciRead('package.json')) as { scripts: Record<string, string> };
+    expect(scripts['test']).toMatch(/^pnpm test:docs-code && /);
+    expect(scripts['test:docs-code']).toBe('node apps/docs/scripts/docs-code.mjs');
+    expect(ciRead('.github/workflows/ci.yml')).toContain('      - run: pnpm test\n');
+  });
+
+  it('las acciones van por SHA, con su versión al lado, y ningún checkout deja el token (0.13.0)', () => {
+    const versions = new Map<string, string>();
+    for (const file of CI_WORKFLOWS) {
+      const yml = ciRead(file);
+      for (const [, uses] of yml.matchAll(/\n\s+(?:- )?uses: (.*)/g)) {
+        if (uses.startsWith('./')) continue;
+        expect(uses, file).toMatch(/^[\w-]+\/[\w-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/);
+        // La misma acción, en la misma versión en todos los workflows.
+        const name = uses.split('@')[0];
+        expect(uses, file).toBe(versions.get(name) ?? uses);
+        versions.set(name, uses);
+      }
+      const checkouts = yml.match(/uses: actions\/checkout@/g)?.length ?? 0;
+      const safe = yml.match(
+        /uses: actions\/checkout@.*\n {8}with:\n {10}persist-credentials: false\n/g,
+      );
+      expect(safe?.length ?? 0, file).toBe(checkouts);
+    }
+    expect(versions.size).toBeGreaterThan(0);
   });
 
   // Lanza Node 15 veces: con la máquina cargada pasó de los 5 s por defecto (14/12/2026).

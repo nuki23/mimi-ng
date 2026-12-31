@@ -18,7 +18,7 @@ export const FORM_FIELD_PAGE_EN: Translation<typeof FORM_FIELD_PAGE> = {
     sentence: 'Type an invalid email or submit with the field empty.',
   },
   usage: {
-    note: 'It works with Input, Textarea, Select, Switch and Checkbox, and with Angular’s three form systems.',
+    note: 'It works with every Mimi form control and with Angular’s three form systems.',
     more: {
       summary: 'Which error message is shown',
       items: [

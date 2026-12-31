@@ -33,7 +33,100 @@ function value(body: string, name: string): string {
   return new RegExp(`--mimi-${parts[1]}:\\s*([^;]+);`).exec(CSS)?.[1].trim() ?? parts[2].trim();
 }
 
+/** Una medida del tema Mimi en píxeles, con `var()`, `calc()` y `max()` resueltos (0.13.0, N 76). */
+function px(name: string, size: 'sm' | 'md' | 'lg'): number {
+  const body = block(size === 'md' ? ":root,\n[data-size='md']" : `[data-size='${size}']`);
+  // Con dos espacios: lo de un `@media` (el dedo, el movimiento reducido) lleva cuatro y no cuenta.
+  const own = (text: string, variable: string) =>
+    new RegExp(`\\n  --mimi-${variable}:\\s*([^;]+);`).exec(text)?.[1].trim();
+  const resolve = (text: string): string => {
+    const expression = text.replace(/\s+/g, ' ').replace(/\( /g, '(');
+    const at = expression.indexOf('var(--mimi-');
+    if (at === -1) return expression;
+    let end = at + 4;
+    for (let depth = 1; depth > 0; end++)
+      depth += expression[end] === '(' ? 1 : expression[end] === ')' ? -1 : 0;
+    const inner = expression.slice(at + 4, end - 1);
+    const comma = inner.indexOf(',');
+    const variable = (comma === -1 ? inner : inner.slice(0, comma)).trim().slice('--mimi-'.length);
+    const found = own(body, variable) ?? own(CSS, variable);
+    const used =
+      found && found !== 'initial' ? found : comma === -1 ? '' : inner.slice(comma + 1).trim();
+    expect(used, `--mimi-${variable} (${name}, ${size})`).not.toBe('');
+    return resolve(`${expression.slice(0, at)}(${resolve(used)})${expression.slice(end)}`);
+  };
+  const flat = resolve(`var(--mimi-${name})`)
+    .replace(/([\d.]+)rem/g, (_, n: string) => String(Number(n) * 16))
+    .replace(/([\d.]+)px/g, '$1')
+    .replace(/calc\(/g, '(')
+    .replace(/max\(/g, 'Math.max(');
+  expect(flat).toMatch(/^[\d\s.,+\-*/()Mathmax]+$/);
+  return Number(new Function(`return ${flat}`)());
+}
+
+/** Las medidas que dice la guía y la variable de la que sale cada terna, en su orden. */
+const MEASURES: Readonly<Record<string, readonly string[]>> = {
+  Checkbox: ['checkbox-s'],
+  Chip: ['chip-h', 'chip-text'],
+  'Input OTP': ['otp-w', 'otp-text', 'otp-gap-s'],
+  'File Upload': [
+    'file-upload-min-h',
+    'file-upload-p',
+    'file-upload-icon-s',
+    'file-upload-title',
+    'file-upload-hint',
+  ],
+  Slider: ['slider-h', 'slider-thumb-s'],
+  Rating: ['rating-s'],
+  Toolbar: ['size-height', 'toolbar-item-s', 'toolbar-icon'],
+  'Calendar, Date Picker, Date Range': ['calendar-cell', 'calendar-nav'],
+  'Dropdown Menu, Context Menu': ['menu-item-h', 'menu-text'],
+  Command: ['command-input-h', 'command-item-h', 'command-text'],
+  Tree: ['tree-row-h', 'tree-text'],
+  Sidebar: ['list-row', 'row-text', 'sidebar-fold-w'],
+  'Sortable List': ['sortable-item-h', 'sortable-gap-s'],
+  Table: ['table-row-h', 'table-head-h'],
+  Popover: ['popover-w'],
+  Accordion: ['accordion-h', 'accordion-px', 'accordion-text', 'accordion-content-text'],
+  Stepper: ['stepper-s', 'stepper-number', 'stepper-text', 'stepper-hint'],
+  Empty: ['empty-p', 'empty-icon-s', 'empty-title', 'empty-text'],
+};
+
+/** Las páginas de componentes que dicen sus medidas en la frase de «Tamaños» o en la API. */
+const PAGE_MEASURES: Readonly<Record<string, string>> = {
+  'context-menu': 'menu-item-h',
+  'dropdown-menu': 'menu-item-h',
+  'toggle-group': 'toggle-group-h',
+  toolbar: 'toolbar-item-s',
+  tree: 'tree-row-h',
+  badge: 'badge-h',
+};
+
 describe('página de Tamaños', () => {
+  it('las medidas de cada componente son las del tema (0.13.0, N 76)', () => {
+    for (const [component, variables] of Object.entries(MEASURES)) {
+      const row = SIZE_COMPONENTS.find((r) => r.component === component);
+      const said = [...(row?.changes ?? '').matchAll(/[\d,]+ \/ [\d,]+ \/ [\d,]+/g)].map((m) =>
+        m[0].replace(/,/g, '.'),
+      );
+      const real = variables.map((v) => `${px(v, 'sm')} / ${px(v, 'md')} / ${px(v, 'lg')}`);
+      expect(said, component).toEqual(real);
+    }
+  });
+
+  it('las páginas de los componentes dicen las mismas medidas, en español y en inglés', () => {
+    for (const [page, variable] of Object.entries(PAGE_MEASURES)) {
+      const [sm, md, lg] = [px(variable, 'sm'), px(variable, 'md'), px(variable, 'lg')];
+      for (const file of [`${page}.page.ts`, `${page}.page.en.ts`]) {
+        const text = sizesFs.readFileSync(
+          `${sizesNode.cwd()}/apps/docs/src/app/pages/docs/components/${page}/${file}`,
+          'utf8',
+        );
+        expect(text, file).toMatch(new RegExp(`${sm}, ${md} (o|y|or|and) ${lg} px`));
+      }
+    }
+  });
+
   it('la receta de «una zona» se apoya en el tema: cada [data-size] recalcula desde el token', () => {
     // Lo que documenta la página: con data-size en el contenedor, el token de la zona llega.
     expect(block(":root,\n[data-size='md']")).toMatch(

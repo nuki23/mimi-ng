@@ -59,13 +59,15 @@ export class BlockPreviewPage {
     this.document.documentElement.lang = 'en';
     this.addStylesheet();
     this.followTheme();
-    const preview = BLOCK_PREVIEWS[this.name];
-    if (!preview) {
+    // Los nombres salen de la dirección: `constructor` o `toString` los tiene cualquier objeto.
+    if (!Object.hasOwn(BLOCK_PREVIEWS, this.name)) {
       this.missing.set(true);
       return;
     }
+    const preview = BLOCK_PREVIEWS[this.name];
+    const states = preview.states ?? {};
     const state = this.route.snapshot.queryParamMap.get('state');
-    const inputs = (state && preview.states?.[state]) || {};
+    const inputs = state && Object.hasOwn(states, state) ? states[state] : {};
     void preview.load().then((block) => {
       const ref = this.outlet.createComponent(block);
       for (const [name, value] of Object.entries(inputs)) ref.setInput(name, value);

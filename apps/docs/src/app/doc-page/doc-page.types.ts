@@ -169,7 +169,7 @@ export interface DocPage extends PieceGuide {
   };
   /**
    * Los textos propios: por cada proveedor, la constante en español, el proveedor y el archivo
-   * (`select`, o `combobox/combobox-texts` para no traer el componente entero). El código lo arma
+   * (`combobox/combobox-texts`; el índice traería el componente entero). El código lo arma
    * la página. Varios si el componente usa los textos de otro (Combobox múltiple, los del chip).
    */
   texts?: readonly DocTexts[];

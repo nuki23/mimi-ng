@@ -62,7 +62,7 @@ export const BADGE_PAGE: DocPage = {
         id: 'sizes',
         title: 'Tamaños',
         sentence:
-          '`sm`, `md` y `lg` cambian el alto (18, 22 y 26 px) y el relleno; la letra queda igual.',
+          '`sm`, `md` y `lg` cambian el alto (18, 22 y 26 px) y el relleno; en `sm`, también la letra (11 px).',
         component: BadgeSizesExample,
         source: sizesSource as string,
       },

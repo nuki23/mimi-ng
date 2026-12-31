@@ -23,7 +23,7 @@ export const ACCESSIBILITY_ES: GuidePage = {
         },
         {
           kind: 'note',
-          text: 'Declaración parcial (versión 0.9.0, 02/12/2026): cubre lo que se comprueba en cada cambio, pero todavía no las pruebas con lectores de pantalla y teléfonos reales. Lee las limitaciones conocidas, abajo. Se completa antes de la 0.9.9.',
+          text: 'Declaración parcial (versión 0.9.0, 02/12/2026): cubre lo que se comprueba en cada cambio, pero todavía no las pruebas con lectores de pantalla y teléfonos reales. Lee las limitaciones conocidas, abajo. Se completa cuando se hagan esas pruebas.',
         },
         {
           kind: 'note',
@@ -88,7 +88,7 @@ export const ACCESSIBILITY_ES: GuidePage = {
               [
                 'Lectores de pantalla y teléfonos reales',
                 'NVDA, VoiceOver y TalkBack',
-                'Todavía no: antes de la 0.9.9',
+                'Todavía no',
               ],
             ],
           },

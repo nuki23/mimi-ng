@@ -1,5 +1,5 @@
 import type { BlockPage } from './block-page.types';
-import { pageFiles, pageInfo } from './page-code';
+import { pageFiles, pageUsage } from './page-code';
 // Los archivos reales del Block, como texto (spec 10: TypeScript no tipa los import attributes).
 // @ts-expect-error
 import tsSource from '@/blocks/dashboard-01/dashboard-01' with { loader: 'text' };
@@ -24,13 +24,11 @@ export const DASHBOARD_01_BLOCK: BlockPage = {
   keywords: ['panel', 'dashboard', 'métricas', 'administración', 'inicio', 'kpi'],
   usage: {
     note: 'Es tu página: pega la línea en tus rutas y dale tus datos con sus entradas (sin ellas, los del ejemplo). El menú cambia `[(active)]`: conéctalo a tus rutas. Los números son fijos y la actividad es una lista: cuando lleguen Number Ticker y Timeline, puedes cambiarlos.',
-    code: [
-      '// app.routes.ts (la línea que te da ng g mimi)',
-      pageInfo('dashboard-01').routeLine,
-      '',
-      '// O dentro de otra página tuya, con tus datos:',
-      '<app-dashboard-page [stats]="stats" [customers]="recent" (newCustomer)="create()" />',
-    ].join('\n'),
+    code: pageUsage('dashboard-01', 'Sales', [
+      '[stats]="sales.stats()"',
+      '[customers]="sales.recent()"',
+      '(newCustomer)="sales.create()"',
+    ]),
   },
   accessibility: [
     'Un solo `h1`; cada tarjeta, un `h2` que nombra su región o su tabla.',

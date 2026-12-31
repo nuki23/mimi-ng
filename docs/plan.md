@@ -228,8 +228,8 @@ Detalle: [docs/plan/plataforma.md](plan/plataforma.md). La 5.2 y la 5.17 están 
 Detalle: [docs/plan/0.13.0.md](plan/0.13.0.md), con los hallazgos de cada tanda y las diez protecciones. Decidido por el usuario el 28/12/2026: ocho tandas, cada una con su rama y su PR, y **nada se publica hasta terminar la octava**. Sin rupturas; el mínimo de Angular sube a 22.3.
 
 - [x] 0.13.0-T1 Lo urgente, formularios y SSR (hecha el 28/12/2026 y en `main` desde el 29/12/2026, PR #56; pendiente de comprobación manual en un iPhone real; [informe](auto/0.13.0-t1-2026-12-28.md)) · v0.13.0 · L · depende: — · [docs/plan/0.13.0.md](plan/0.13.0.md)
-- [x] 0.13.0-T2 Ventanas, accesibilidad, temas y rapidez, con la lista de Select que se corta por abajo (hecha el 29/12/2026; pendiente de comprobación manual con lectores de pantalla y el contraste alto de Windows; [informe](auto/0.13.0-t2-2026-12-29.md)) · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
-- [ ] 0.13.0-T3 La CLI y la documentación · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [x] 0.13.0-T2 Ventanas, accesibilidad, temas y rapidez, con la lista de Select que se corta por abajo (hecha el 29/12/2026 y en `main` desde el 30/12/2026, PR #57; pendiente de comprobación manual con lectores de pantalla y el contraste alto de Windows; [informe](auto/0.13.0-t2-2026-12-29.md)) · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
+- [x] 0.13.0-T3 La CLI y la documentación (hecha el 31/12/2026; falta fusionarla; [informe](auto/0.13.0-t3-2026-12-30.md)) · v0.13.0 · L · depende: 0.13.0-T1 · [docs/plan/0.13.0.md](plan/0.13.0.md)
 - [ ] 0.13.0-T4 Construcción · v0.13.0 · L · depende: 0.13.0-T1, 0.13.0-T2 · [docs/plan/0.13.0.md](plan/0.13.0.md)
 - [ ] 0.13.0-T5 El aspecto aprobado · v0.13.0 · L · depende: 0.13.0-T4 y los diseños que faltan · [docs/plan/0.13.0.md](plan/0.13.0.md)
 - [ ] 0.13.0-T6 Los nueve Blocks · v0.13.0 · M · depende: 0.13.0-T5 · [docs/plan/0.13.0.md](plan/0.13.0.md)

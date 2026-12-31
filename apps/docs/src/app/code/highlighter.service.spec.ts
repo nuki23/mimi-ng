@@ -1,7 +1,7 @@
 import { SecurityContext } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
-import { HighlighterService } from './highlighter.service';
+import { HIGHLIGHT_CACHE_MAX, HighlighterService } from './highlighter.service';
 
 /** Texto HTML de un SafeHtml marcado como seguro (el sanitizador lo devuelve sin tocar). */
 function html(value: SafeHtml): string {
@@ -47,6 +47,30 @@ describe('HighlighterService (Shiki real)', () => {
     expect(await service.highlight('let x = 1;', 'typescript')).toBe(first);
     // Otro lenguaje, otra entrada.
     expect(service.peek('let x = 1;', 'json')).toBeNull();
+  }, 30_000);
+
+  it('escapa el código: un valor hostil sale como texto, no como HTML (0.13.0, F 2.9)', async () => {
+    const service = TestBed.inject(HighlighterService);
+    const hostile = '<img src=x onerror="alert(1)"><script>alert(2)</script>';
+    for (const [code, lang] of [
+      [`:root { --mimi-primary: ${hostile}; }`, 'css'],
+      [`export const TEMA = { primary: '${hostile}' };`, 'typescript'],
+      [hostile, 'angular-html'],
+    ] as const) {
+      const box = document.createElement('div');
+      box.innerHTML = html(await service.highlight(code, lang));
+      expect(box.querySelectorAll('img, script'), lang).toHaveLength(0);
+      expect(box.textContent, lang).toContain('onerror');
+      expect([...box.querySelectorAll('*')].every((el) => el.localName === 'span')).toBe(true);
+    }
+  }, 30_000);
+
+  it('no guarda más de HIGHLIGHT_CACHE_MAX códigos: sale el más antiguo (0.13.0, N 101)', async () => {
+    const service = TestBed.inject(HighlighterService);
+    for (let i = 0; i <= HIGHLIGHT_CACHE_MAX; i++) await service.highlight(`${i}`, 'json');
+    expect(service.peek('0', 'json')).toBeNull();
+    expect(service.peek('1', 'json')).not.toBeNull();
+    expect(service.peek(`${HIGHLIGHT_CACHE_MAX}`, 'json')).not.toBeNull();
   }, 30_000);
 
   it('reutiliza la misma instancia y resalta plantillas de Angular', async () => {

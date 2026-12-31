@@ -496,7 +496,9 @@ test('el tema se guarda solo: al recargar, al volver y en la dirección, para co
   await guest.goto('about:blank');
   await guest.goto(link);
   await expect.poll(() => canvasCss(guest)).toBe(css);
-  // Mirarlo no pisa el suyo: también se recupera después de recargar.
+  // Mirarlo no pisa el suyo: también se recupera después de recargar. El editor guarda a los 300 ms
+  // del último cambio y aquí no debe guardar nada: no hay condición que esperar, solo el tiempo. Si
+  // la máquina va lenta, la prueba no falla por eso.
   await guest.waitForTimeout(600);
   await guest.reload();
   await expect.poll(() => canvasCss(guest)).toBe(css);
@@ -590,19 +592,19 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-test('«Sorpréndeme» siempre da un tema que se lee, en los dos modos', async ({
-  page,
-  browserName,
-}) => {
-  test.skip(browserName !== 'chromium', 'axe corre en chromium y android');
-  test.setTimeout(240_000);
-  await openEditor(page);
-  // Al azar, pero siempre igual.
-  await page.evaluate(() => {
-    let state = 20261227;
-    Math.random = () => (state = (state * 1103515245 + 12345) % 2147483648) / 2147483648;
-  });
-  for (const theme of ['Mimi', 'Tinta', 'Pop']) {
+for (const [index, theme] of ['Mimi', 'Tinta', 'Pop'].entries()) {
+  test(`«Sorpréndeme» siempre da un tema que se lee, en los dos modos: ${theme}`, async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== 'chromium', 'axe corre en chromium y android');
+    test.setTimeout(120_000);
+    await openEditor(page);
+    // Al azar, pero siempre igual, y distinto en cada tema.
+    await page.evaluate((seed) => {
+      let state = seed;
+      Math.random = () => (state = (state * 1103515245 + 12345) % 2147483648) / 2147483648;
+    }, 20261227 + index);
     if (theme !== 'Mimi') await startFrom(page, theme);
     for (const mode of ['Claro', 'Oscuro']) {
       await choose(page, 'Modo', mode);
@@ -617,8 +619,8 @@ test('«Sorpréndeme» siempre da un tema que se lee, en los dos modos', async (
       const violations = await runAxe(page);
       expect(violations, `${theme}, ${mode}\n${describeViolations(violations)}`).toEqual([]);
     }
-  }
-});
+  });
+}
 
 // ── Hallazgos de las revisiones del 27/12/2026 ──
 

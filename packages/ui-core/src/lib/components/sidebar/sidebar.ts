@@ -39,7 +39,7 @@ let nextId = 0;
  * La barra:
  *
  * ```html
- * <mimi-sidebar aria-label="Menú de la app" [(collapsed)]="plegado">
+ * <mimi-sidebar #barra="mimiSidebar" aria-label="Menú de la app" [(collapsed)]="plegado">
  *   <div mimiSidebarHeader>…<button mimiSidebarCollapse></button></div>
  *   <div mimiSidebarContent>
  *     <div mimiSidebarGroup>
@@ -51,7 +51,7 @@ let nextId = 0;
  *   </div>
  *   <div mimiSidebarFooter>…</div>
  * </mimi-sidebar>
- * <button mimiSidebarTrigger [sidebar]="…"></button>  <!-- en el teléfono -->
+ * <button [mimiSidebarTrigger]="barra"></button>  <!-- en el teléfono -->
  * ```
  *
  * Es una región de navegación (`role="navigation"`) con tu `aria-label`. Plegada, cada texto

@@ -28,7 +28,7 @@ export const DATE_PICKER_PAGE_EN: Translation<typeof DATE_PICKER_PAGE> = {
         "`toMimiDate(new Date())` gives the local day: `'2026-09-30'`.",
         "`toMimiDate(instant, 'America/Lima')` gives the day in another time zone.",
         "`fromMimiDate('2026-09-30')` gives a `Date` at local midnight.",
-        'The three functions are imported from `@/components/ui/calendar`.',
+        'Both functions are imported from `@/components/ui/calendar`.',
       ],
     },
   },

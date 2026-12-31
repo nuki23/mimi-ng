@@ -21,7 +21,7 @@ export const SIDEBAR_PAGE_EN: Translation<typeof SIDEBAR_PAGE> = {
       'Press the header button to collapse it: the icons stay, and each name shows in a tooltip.',
   },
   usage: {
-    note: 'The items are your links or buttons; `mimiSidebarTrigger` opens it as a sheet on phones.',
+    note: 'The items are your links or buttons; `[mimiSidebarTrigger]`, with the bar, opens it as a sheet on phones.',
   },
   examples: {
     states: [
@@ -68,6 +68,10 @@ export const SIDEBAR_PAGE_EN: Translation<typeof SIDEBAR_PAGE> = {
       {
         default: 'its `mimiSidebarLabel`',
         description: 'On `mimiSidebarItem`: the tooltip text when collapsed.',
+      },
+      {
+        description:
+          'The bar the button opens: `[mimiSidebarTrigger]="barra"`, with `#barra="mimiSidebar"`. Required.',
       },
       { description: 'On every part. Merged with `cn()`: your classes win.' },
     ],

@@ -67,6 +67,8 @@ import { SORTABLE_LIST_PAGE } from '../pages/docs/components/sortable-list/sorta
 import { SortableListPage } from '../pages/docs/components/sortable-list/sortable-list-page';
 import { PAGINATION_PAGE } from '../pages/docs/components/pagination/pagination.page';
 import { PaginationPage } from '../pages/docs/components/pagination/pagination-page';
+import { CALENDAR_PAGE } from '../pages/docs/components/calendar/calendar.page';
+import { CalendarPage } from '../pages/docs/components/calendar/calendar-page';
 import { DATE_PICKER_PAGE } from '../pages/docs/components/date-picker/date-picker.page';
 import { DatePickerPage } from '../pages/docs/components/date-picker/date-picker-page';
 import { DATE_RANGE_PAGE } from '../pages/docs/components/date-range/date-range.page';
@@ -161,6 +163,7 @@ const PAGES: Record<string, { page: DocPage; component: Type<unknown> }> = {
   'file-upload': { page: FILE_UPLOAD_PAGE, component: FileUploadPage },
   'color-picker': { page: COLOR_PICKER_PAGE, component: ColorPickerPage },
   'date-range': { page: DATE_RANGE_PAGE, component: DateRangePage },
+  calendar: { page: CALENDAR_PAGE, component: CalendarPage },
   'date-picker': { page: DATE_PICKER_PAGE, component: DatePickerPage },
   pagination: { page: PAGINATION_PAGE, component: PaginationPage },
   'sortable-list': { page: SORTABLE_LIST_PAGE, component: SortableListPage },
@@ -337,6 +340,13 @@ describe('Plantilla de las páginas de componentes (doc-pages)', () => {
           docFs.existsSync(`${UI_DIR}${dir}/${dir}-texts.ts`) ||
           /provideMimi\w+Text\(/.test(read(`${base}-page.ts`));
         if (hasTexts) expect(page.texts?.length, 'falta «texts»').toBeGreaterThan(0);
+      });
+
+      it('su API tiene `size` si el componente lo acepta', () => {
+        // Llega por una directiva de fuera (`MimiSized`): no se ve entre las entradas del archivo.
+        if (!/inputs: \['size'\]/.test(read(`${UI_DIR}${dir}/${dir}.ts`))) return;
+        // En «Entradas» o, si lo acepta una pieza, en «Piezas».
+        expect(JSON.stringify([page.api.inputs, page.api.parts])).toMatch(/\bsize\b/);
       });
 
       it('los controles de «Uso» salen de la API y la demo tiene sus entradas', () => {

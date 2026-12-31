@@ -47,6 +47,7 @@ export const INPUT_GROUP_PAGE: DocPage = {
     code: [
       "import { MimiInput } from '@/components/ui/input';",
       "import { MimiInputGroupImports } from '@/components/ui/input-group';",
+      '',
       '@Component({',
       "  selector: 'app-website',",
       '  imports: [MimiInputGroupImports, MimiInput],',
@@ -58,6 +59,7 @@ export const INPUT_GROUP_PAGE: DocPage = {
       '    </div>',
       '  `,',
       '})',
+      'export class WebsiteComponent {}',
     ].join('\n'),
     note: 'El `<input mimiInput>` es tuyo, con su formulario. El orden de las piezas es el que escribas.',
   },

@@ -48,6 +48,7 @@ export const BUTTON_GROUP_PAGE: DocPage = {
     code: [
       "import { MimiButton } from '@/components/ui/button';",
       "import { MimiButtonGroup } from '@/components/ui/button-group';",
+      '',
       '@Component({',
       "  selector: 'app-pager',",
       '  imports: [MimiButtonGroup, MimiButton],',
@@ -58,6 +59,7 @@ export const BUTTON_GROUP_PAGE: DocPage = {
       '    </div>',
       '  `,',
       '})',
+      'export class PagerComponent {}',
     ].join('\n'),
     note: 'Es una directiva sobre tu elemento: `[mimiButtonGroup]`. Dale un nombre con `aria-label`.',
   },

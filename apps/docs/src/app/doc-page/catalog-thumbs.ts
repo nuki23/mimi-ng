@@ -91,6 +91,7 @@ export const COMPONENT_THUMBS: Readonly<Record<string, Thumb>> = {
   rating: component(
     times(5, (i) => label(i < 4 ? 'warning' : 'hint', 58 + i * 26, 73, '★', 26, true)),
   ),
+  calendar: component(calendar(0)),
   'date-picker': component(calendar(0)),
   'date-range': component(calendar(4)),
   'time-picker': component(field('09:30', 'text'), dot('track', 160, 58, 12)),

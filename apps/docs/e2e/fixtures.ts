@@ -84,6 +84,30 @@ export async function openDoc(page: Page, path: string, scheme: 'light' | 'dark'
 }
 
 /**
+ * Espera a que la página se quede quieta, en lugar de un tiempo fijo (0.13.0): dos fotogramas, para
+ * que empiece lo que tenga que empezar, y ninguna animación ni transición en marcha (tampoco en los
+ * `::before`). Las que no terminan nunca, como un indicador de carga, no cuentan.
+ */
+export async function still(page: Page) {
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+        await frame();
+        await frame();
+        return document
+          .getAnimations()
+          .filter(
+            ({ playState, pending, effect }) =>
+              (playState === 'running' || pending) &&
+              Number.isFinite(Number(effect?.getComputedTiming().endTime)),
+          ).length;
+      }),
+    )
+    .toBe(0);
+}
+
+/**
  * La vista previa de un ejemplo de la plantilla, por el id de su encabezado (`h3#id`): el h3 va
  * en un div y la tarjeta es la hermana siguiente de ese div (1.0-20).
  */

@@ -88,7 +88,7 @@ export const CONTEXT_MENU_PAGE_EN: Translation<typeof CONTEXT_MENU_PAGE> = {
       { description: 'No custom menu: right-click shows the browser’s.' },
       {
         default: "'md' (or the container’s, with mimiSize)",
-        description: 'Item height (28, 32 or 36 px) and text size.',
+        description: 'Item height (34, 40 or 46 px) and text size.',
       },
       { description: 'Panel classes, merged with `cn()`: yours win.' },
       { description: 'On the trigger: the data the content receives (`let-dato`).' },

@@ -342,7 +342,7 @@ export interface MimiMenuTokens {
   radius?: string;
   /** Ancho del panel (240px). */
   width?: string;
-  /** Alto de cada ítem (32px). */
+  /** Alto de cada ítem (40px; sm 34px, lg 46px). */
   itemHeight?: string;
   itemRadius?: string;
 }
@@ -356,7 +356,7 @@ export interface MimiSelectTokens {
   radius?: string;
   /** Alto del disparador (el de los controles). */
   height?: string;
-  /** Alto de cada opción (34px). */
+  /** Alto de cada opción (40px; sm 34px, lg 46px). */
   optionHeight?: string;
   optionRadius?: string;
 }
@@ -382,7 +382,7 @@ export interface MimiDialogTokens {
  * `-icon-fg`).
  */
 export interface MimiConfirmTokens {
-  /** Ancho del panel (380px). */
+  /** Ancho del panel (el de Dialog en su `size`; `sm` por defecto, 360px). */
   width?: string;
 }
 
@@ -404,7 +404,7 @@ export interface MimiToastTokens {
  * `-active-fg`, `-indicator`, `-pill-bg`, `-pill-active`).
  */
 export interface MimiTabsTokens {
-  /** Alto de las pestañas subrayadas (44px). */
+  /** Alto de las pestañas subrayadas (43px, más 1px de la línea: el de un campo). */
   height?: string;
   /** Curva del indicador (`cubic-bezier(.3, 1.35, .5, 1)`). */
   spring?: string;
@@ -415,7 +415,7 @@ export interface MimiTabsTokens {
  * (`--mimi-toolbar-bg`, `-border`, `-shadow`, `-active-bg`, `-active-fg`, `-ring`, `-pressed-bg`).
  */
 export interface MimiToolbarTokens {
-  /** Tamaño de cada botón (40px). */
+  /** Tamaño de cada botón (34px; sm 24px, lg 40px). */
   itemSize?: string;
   /** Desenfoque del fondo (el global `effects.glassBlur`). */
   blur?: string;
@@ -426,7 +426,7 @@ export interface MimiToolbarTokens {
  * `-border`, `-shadow`, `-error`).
  */
 export interface MimiPaginationTokens {
-  /** Tamaño de ← y → y alto del selector (el alto de control: sm 32px, md 40px). */
+  /** Tamaño de ← y → y alto del selector (34px; sm 24px, lg 40px: 10 menos que un campo). */
   itemSize?: string;
   /** Ancho del campo de página (sm 44px, md 52px). */
   inputWidth?: string;
@@ -441,11 +441,11 @@ export interface MimiPaginationTokens {
 export interface MimiToggleGroupTokens {
   /** Radio de cada ítem y del indicador (sale del alto); el del grupo es radio + relleno. */
   radius?: string;
-  /** Relleno del grupo (3px). */
+  /** Relleno del grupo (4px). */
   padding?: string;
   /** Separación entre ítems (2px). */
   gap?: string;
-  /** Alto de cada ítem (32px). */
+  /** Alto de cada ítem (34px; sm 24px, lg 40px). */
   itemHeight?: string;
   /** Relleno horizontal de cada ítem (12px). */
   itemPx?: string;
@@ -520,15 +520,15 @@ export interface MimiInputMaskTokens {
  * `-separator`, `-caret`).
  */
 export interface MimiInputOtpTokens {
-  /** Ancho de la casilla (46px). */
+  /** Ancho de la casilla (44px). */
   width?: string;
-  /** Alto de la casilla (54px). */
+  /** Alto de la casilla (44px). */
   height?: string;
   /** Separación entre casillas (8px). */
   gap?: string;
   /** Radio (el global `radius`). */
   radius?: string;
-  /** Tamaño del carácter (22px). */
+  /** Tamaño del carácter (18px). */
   fontSize?: string;
 }
 
@@ -559,9 +559,9 @@ export interface MimiTagsInputTokens {
  * `-thumb`, `-thumb-shadow`); la burbuja usa los colores de Tooltip.
  */
 export interface MimiSliderTokens {
-  /** Grosor de la pista (6px). */
+  /** Grosor de la pista (8px). */
   height?: string;
-  /** Tamaño del pulgar (20px). */
+  /** Tamaño del pulgar (24px). */
   thumbSize?: string;
 }
 
@@ -576,7 +576,7 @@ export interface MimiComboboxTokens {
   radius?: string;
   /** Alto máximo del panel (228px). */
   menuMaxHeight?: string;
-  /** Alto mínimo de cada opción (34px). */
+  /** Alto mínimo de cada opción (40px; sm 34px, lg 46px). */
   optionHeight?: string;
   /** Radio de cada opción (el global `radius-sm`). */
   optionRadius?: string;
@@ -595,7 +595,7 @@ export interface MimiDateTokens {
   cellRadius?: string;
   /** Relleno del panel (12px): `--mimi-date-picker-padding`. */
   padding?: string;
-  /** Ancho de la columna de atajos del rango (130px): `--mimi-date-range-presets-width`. */
+  /** Ancho de la columna de atajos del rango (168px): `--mimi-date-range-presets-width`. */
   presetsWidth?: string;
 }
 
@@ -645,13 +645,13 @@ export interface MimiColorPickerTokens {
 export interface MimiTreeTokens {
   /** Relleno del contenedor (6px). */
   padding?: string;
-  /** Alto de cada nodo (32px). */
+  /** Alto de cada nodo (40px; sm 34px, lg 46px). */
   rowHeight?: string;
   /** Radio del nodo (el global `radius-sm`). */
   rowRadius?: string;
-  /** Sangría por nivel (18px). */
+  /** Sangría por nivel (30px). */
   indent?: string;
-  /** Tamaño de texto (13.5px). */
+  /** Tamaño de texto (14px). */
   fontSize?: string;
 }
 
@@ -680,9 +680,9 @@ export interface MimiCommandTokens {
   width?: string;
   /** Distancia del panel al borde superior en el diálogo (36px). */
   top?: string;
-  /** Alto de la fila del buscador (52px). */
+  /** Alto de la fila del buscador (44px). */
   inputHeight?: string;
-  /** Tamaño del texto del buscador (15px). */
+  /** Tamaño del texto del buscador (14.5px). */
   inputFontSize?: string;
   /** Alto máximo de la lista (332px). */
   listHeight?: string;
@@ -690,7 +690,7 @@ export interface MimiCommandTokens {
   itemHeight?: string;
   /** Radio del comando (el global `radius-sm`). */
   itemRadius?: string;
-  /** Caja del ícono del comando (26px). */
+  /** Caja del ícono del comando (18px). */
   iconSize?: string;
 }
 
@@ -778,17 +778,17 @@ export interface MimiComponentTokens {
  * (`--mimi-sidebar-bg`, `-border`, `-item-hover`, `-item-current`, `-badge-bg`, `-badge-fg`).
  */
 export interface MimiSidebarTokens {
-  /** Ancho abierta (14.5rem, 232 px). */
+  /** Ancho abierta (14.75rem, 236 px). */
   width?: string;
-  /** Ancho plegada (3.75rem, 60 px). */
+  /** Ancho plegada (61 px). */
   widthCollapsed?: string;
   /** Ancho de la hoja en el teléfono (18rem). */
   sheetWidth?: string;
-  /** Relleno de la barra (0.5rem). */
+  /** Relleno de la barra (10px). */
   padding?: string;
-  /** Alto de cada ítem (2.125rem, 34 px). */
+  /** Alto de cada ítem (40px; sm 34px, lg 46px). */
   itemHeight?: string;
-  /** Tamaño del texto de los ítems (0.8125rem). */
+  /** Tamaño del texto de los ítems (14px). */
   text?: string;
   /** Tamaño de los botones de plegar y de abrir (1.875rem, 30 px). */
   button?: string;
@@ -843,7 +843,7 @@ export interface MimiTimePickerTokens {
   columnMaxWidth?: string;
   /** Espacio entre las columnas (0.5rem). */
   gap?: string;
-  /** Alto de cada opción (2rem). */
+  /** Alto de cada opción de la hora (40px; sm 34px, lg 46px). */
   optionHeight?: string;
 }
 

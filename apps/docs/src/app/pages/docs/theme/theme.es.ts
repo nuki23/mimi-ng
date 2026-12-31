@@ -2,12 +2,40 @@ import type { GuidePage } from '../../../guide-page/guide-page.types';
 import { ThemeCreate } from './theme-create';
 import { ThemeGallery } from './theme-gallery';
 
-const NUBE_CODE = `import { provideMimiTheme } from '@/components/ui/theme';
+const NUBE_CODE = `// app.config.ts
+import type { ApplicationConfig } from '@angular/core';
+import { provideMimiTheme } from '@/components/ui/theme';
 import { MIMI_THEME_NUBE } from '@/components/ui/theme/nube';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideMimiTheme(MIMI_THEME_NUBE)],
 };`;
+
+const LIVE_CODE = `import { Component, DOCUMENT, inject } from '@angular/core';
+import { MimiButton } from '@/components/ui/button';
+import { applyMimiTheme } from '@/components/ui/theme';
+import { MIMI_THEME_NUBE } from '@/components/ui/theme/nube';
+
+@Component({
+  selector: 'app-theme-menu',
+  imports: [MimiButton],
+  template: \`
+    <button mimiBtn (click)="nube()">Nube</button>
+    <button mimiBtn variant="outline" (click)="mimi()">Mimi</button>
+  \`,
+})
+export class ThemeMenu {
+  private readonly document = inject(DOCUMENT);
+
+  nube() {
+    applyMimiTheme(this.document, MIMI_THEME_NUBE);
+  }
+
+  /** Sin preset vuelve el tema por defecto. */
+  mimi() {
+    applyMimiTheme(this.document, null);
+  }
+}`;
 
 /**
  * Tema (plan 5.2; spec 11), con la plantilla nueva de guía (1.0-20, segunda parte). Los textos,
@@ -65,7 +93,7 @@ export const THEME_ES: GuidePage = {
         },
         {
           kind: 'text',
-          text: 'Nube, Tinta y Pop tienen sus propias letras. Mimi no las instala: el comando te dice cuáles son y cómo agregarlas. Sin ellas se ve la letra del sistema. Si prefieres el `.css`, impórtalo después de `theme-base.css` en lugar de usar `provideMimiTheme()`.',
+          text: 'Nube, Tinta y Pop tienen sus propias letras. Mimi no las instala: el comando te dice cuáles son y cómo agregarlas. Sin ellas se ve la letra del sistema. Si prefieres un `.css`, bájalo de esta página («Descargar .css», en cada tema; el comando no lo crea) e impórtalo después de `theme-base.css` en lugar de usar `provideMimiTheme()`.',
         },
       ],
     },
@@ -92,6 +120,21 @@ export const THEME_ES: GuidePage = {
         {
           kind: 'text',
           text: 'El preset va en `app.config.ts` con `provideMimiTheme()`; el CSS, en tu `styles.css`, después de `theme-base.css`. Usa uno de los dos.',
+        },
+      ],
+    },
+    {
+      id: 'live-change',
+      title: 'Cambiar de tema en vivo',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'Para un menú de temas en tu app, llama a `applyMimiTheme()` con el preset: reemplaza al que puso `provideMimiTheme()`, sin recargar. No guarda la elección: guárdala tú y vuelve a aplicarla al arrancar.',
+        },
+        { kind: 'code', code: LIVE_CODE, lang: 'angular-ts', label: 'theme-menu.ts' },
+        {
+          kind: 'text',
+          text: 'Si tu política de contenido (CSP) pide un `nonce`, pásalo como tercer argumento: `inject(CSP_NONCE)`. El modo oscuro es aparte: la clase `dark` ([Personalización](/docs/customization)).',
         },
       ],
     },

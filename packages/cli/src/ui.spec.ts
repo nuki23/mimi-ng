@@ -12,7 +12,7 @@ import {
   nodeTasks,
   snapshot,
 } from './testing/harness';
-import { sameCode } from './utils/write-files';
+import { sameCode } from './utils/format';
 
 /** Pruebas de ui con SchematicTestRunner, sobre un workspace en memoria ya inicializado. */
 
@@ -1170,7 +1170,7 @@ describe('ng g mimi: todo o nada por componente', () => {
           'Si sigues, se actualizarían: utils/size.',
           'Salidas:',
           `  1. ng g mimi button --overwrite: reemplaza tu copia por la ${registry.version}; tu versión queda en .mimi/base/ (<archivo>.modificado) para comparar y volver a aplicar tus cambios. Después, vuelve a ejecutar: ng g mimi pagination`,
-          `  2. Adapta tu copia a mano a la ${registry.version} (compara .mimi/base/ con la versión nueva y lee el CHANGELOG) y vuelve a ejecutar.`,
+          `  2. Adapta tu copia a mano a la ${registry.version} (compara .mimi/base/ con la versión nueva, que está en node_modules/@mimi-ng/cli/dist/templates/, y lee el CHANGELOG) y dilo con: ng g mimi button --adapted. No toca tu copia. Después, vuelve a ejecutar: ng g mimi pagination`,
           '  3. ng g mimi pagination --partial: aplica lo posible, como hasta la 0.8.0; lo que modificaste se queda en su versión y el proyecto puede no compilar hasta que lo adaptes.',
           'Para ver qué haría el modo parcial sin cambiar nada: ng g mimi pagination --partial --dry-run.',
         ].join('\n'),

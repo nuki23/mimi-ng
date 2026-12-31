@@ -83,6 +83,7 @@ Los pasos:
 0. **Rama · ¿Corre?** (solo en `ci-rama.yml`): busca un PR abierto de esa rama (`gh pr list`, con permiso de solo lectura); si lo hay, «Rama» no corre (lo corre `ci.yml` en el evento del PR). Al abrir el PR, el evento del PR vuelve a correr el último commit (una vez).
    - **Solo documentos** (desde el 14/12/2026): en un push a `auto/…` sin PR abierto, si desde la última corrida en verde de «CI · rama» en la rama (o desde `main`, si no hay ninguna) solo cambiaron documentos que nada lee, «Rama» tampoco corre. El veredicto lo da `.github/scripts/solo-documentos.mjs`, con los archivos de la API de comparación de GitHub. Cuentan como código los documentos que lee una prueba o el build (`CLAUDE.md`, `.claude/agents/`, los dos README, `docs/spec.md`, `docs/spec/api-1.0.md` y `docs/brand/`), y lo prueba `apps/docs/src/app/ci-filters.spec.ts`. En los PR y en `main`, sin filtro.
    - **«CLI en proyectos limpios»** (`cli-clean-projects.yml`, que no es un check obligatorio) corre en los push y los PR solo si cambian `packages/**`, `pnpm-lock.yaml`, `package.json` o el propio workflow. El cron semanal y el manual, siempre.
+   - **«Actualizar con la CLI»** (`cli-actualiza.yml`, 0.13.0; tampoco es obligatorio), con el mismo filtro, en Linux y en Windows: una app nueva con la última versión publicada en npm, lo que le pasa a un proyecto real (CRLF, archivos que no son UTF-8, un componente modificado, un tema) y la actualización con el paquete del commit. Termina con `ng build` de los 55 componentes y los 9 Blocks. En local: `pnpm build:cli`, `npm pack` en `packages/cli` y `node .github/scripts/cli-actualiza.mjs <paquete.tgz>` (unos 6 minutos; usa una carpeta temporal y la borra).
 1. **Formato y build**: `pnpm install --frozen-lockfile`, `pnpm format:check`, `pnpm build` (con los presupuestos de `check-initial-js.mjs`); sube el sitio como artefacto.
 2. **Pruebas**: `pnpm test` (docs, ui-core y la CLI), en paralelo con el build.
 3. **Playwright**: un trabajo por proyecto, con el sitio del paso 1, dentro del contenedor oficial `mcr.microsoft.com/playwright:v<versión>-noble`, que ya trae los cinco navegadores y sus dependencias (sin `apt` ni `playwright install`; desde el 06/12/2026, porque en el PR #32 la instalación de WebKit se quedó 20 min en un espejo de Ubuntu lento). Corre con `--user 1001` (el usuario del runner: el espacio de trabajo y `HOME` son suyos, y Firefox no arranca si `HOME` es de otro) y `--ipc=host` (lo que recomienda Playwright para Chromium en Docker). Si falla, el artefacto `playwright-<proyecto>` trae el informe, las capturas y las trazas.
@@ -96,7 +97,15 @@ Los pasos:
 
 Lo que hace el usuario en GitHub (el agente no puede): en **Settings → Branches**, una regla para `main` que exija los checks «Formato y build», «Pruebas» y los cinco «Playwright (…)» antes de fusionar (hecho por el usuario el 26/11/2026; es el ruleset `proteger-main`; «Pruebas» se llamaba «Pruebas (docs, ui-core y CLI)» hasta la M.51, y el usuario lo cambió en la regla el 17/12/2026). Con la M.53 la regla no cambia: los checks de las ramas («Rama / …») no están en ella. **No se cambian esos nombres** sin avisar al usuario: la regla dejaría de reconocerlos.
 
-Las acciones van en sus versiones con Node 24 (`actions/checkout@v6`, `actions/setup-node@v6`, `pnpm/action-setup@v6`, `actions/upload-artifact@v7`, `actions/download-artifact@v7`): con las v4, GitHub avisaba en cada trabajo que Node 20 está obsoleto.
+Las acciones van en sus versiones con Node 24 (`actions/checkout`, `actions/setup-node` y `pnpm/action-setup`, la 6; `actions/upload-artifact` y `actions/download-artifact`, la 7): con las v4, GitHub avisaba en cada trabajo que Node 20 está obsoleto.
+
+### Subir una acción
+
+Cada `uses:` lleva el SHA de su commit y la versión en un comentario (0.13.0): una etiqueta se puede mover, un SHA no. Para subirla:
+
+1. Lee qué cambia en la página de sus releases.
+2. Busca el SHA de la etiqueta: `git ls-remote --tags https://github.com/actions/checkout "v6.1.0*"`. Si sale una línea con `^{}`, el SHA es el de esa línea.
+3. Cámbialo en todos los workflows, con su comentario. `ci-filters.spec.ts` falla si uno se queda en otra versión, si falta el SHA o si un checkout no lleva `persist-credentials: false`.
 
 ### Subir Playwright
 

@@ -49,9 +49,10 @@ export const PAGINATION_PAGE: DocPage = {
   install: 'pagination',
   usage: {
     code: [
-      "import { MimiPagination } from '@/components/ui/pagination';",
+      "import { MimiPagination, type MimiPaginationEvent } from '@/components/ui/pagination';",
       '',
       '@Component({',
+      "  selector: 'app-clients',",
       '  imports: [MimiPagination],',
       '  template: `',
       '    <mimi-pagination',
@@ -67,6 +68,8 @@ export const PAGINATION_PAGE: DocPage = {
       '  page = signal(1);',
       '  pageSize = signal(10);',
       '  total = signal(240);',
+      '',
+      '  load({ page, pageSize }: MimiPaginationEvent) {}',
       '}',
     ].join('\n'),
     note: '`total` es el número de registros, no de páginas; la página empieza en 1. `(paginate)` avisa una vez por acción.',

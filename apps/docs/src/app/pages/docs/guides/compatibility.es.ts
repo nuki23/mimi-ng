@@ -38,8 +38,8 @@ export const COMPATIBILITY_ES: GuidePage = {
               ],
               [
                 'Gestor de paquetes',
-                'npm o pnpm',
-                'Los dos se prueban con el paquete de cada versión. Yarn y Bun: sin probar.',
+                'npm, pnpm o Yarn (el clásico)',
+                'Los tres se prueban en un proyecto nuevo (CI). Bun también se reconoce, pero no hay pruebas con él.',
               ],
             ],
           },
@@ -53,7 +53,7 @@ export const COMPATIBILITY_ES: GuidePage = {
         {
           kind: 'list',
           items: [
-            'Cada versión de Mimi se prueba con la versión mayor actual de Angular: hoy, la 22.',
+            'Cada versión de Mimi se prueba con la versión mayor actual de Angular: hoy, la 22, desde la 22.3. Una vez por semana, los componentes se prueban también con su última versión menor.',
             'Cuando sale la siguiente mayor de Angular, la adopta una versión menor de Mimi (por ejemplo, de la 1.2 a la 1.3), con todas sus pruebas pasando con ella. Hasta entonces, puede funcionar, pero no está comprobado.',
             'Las mayores anteriores no se prueban. Como los componentes son tuyos, puedes adaptarlos, pero `ng add` pide la 22.3.',
           ],
@@ -83,13 +83,13 @@ export const COMPATIBILITY_ES: GuidePage = {
               ['Safari (WebKit)', 'Escritorio, 1280 px', 'En cada cambio (CI)'],
               ['Chrome en Android', 'Emulado (Pixel 7, 360 px, táctil)', 'En cada cambio (CI)'],
               ['Safari en iPhone', 'Emulado (iPhone 13, 360 px, táctil)', 'En cada cambio (CI)'],
-              ['Teléfonos reales', '—', 'Sin comprobar todavía (antes de la 0.9.9)'],
+              ['Teléfonos reales', '—', 'Sin comprobar todavía'],
             ],
           },
         },
         {
           kind: 'text',
-          text: 'El mínimo lo pone Tailwind CSS 4: Safari 16.4, Chrome 111 y Firefox 128, o posteriores. Los colores del tema usan `oklch()` y `color-mix()`, que los navegadores anteriores no entienden.',
+          text: 'El mínimo es el más estricto entre Angular 22 y Tailwind CSS 4: Chrome y Edge 119, Safari 17 y Firefox 128, o posteriores. Los colores del tema usan `oklch()` y `color-mix()`, que los navegadores anteriores no entienden.',
         },
       ],
     },
@@ -107,9 +107,9 @@ export const COMPATIBILITY_ES: GuidePage = {
             label: 'Lectores de pantalla',
             columns: ['Lector', 'Con', 'Estado'],
             rows: [
-              ['NVDA', 'Firefox y Chrome en Windows', 'Previsto antes de la 0.9.9'],
-              ['VoiceOver', 'Safari en macOS e iOS', 'Previsto antes de la 0.9.9'],
-              ['TalkBack', 'Chrome en Android', 'Previsto antes de la 0.9.9'],
+              ['NVDA', 'Firefox y Chrome en Windows', 'Pendiente'],
+              ['VoiceOver', 'Safari en macOS e iOS', 'Pendiente'],
+              ['TalkBack', 'Chrome en Android', 'Pendiente'],
               ['JAWS y Narrador', '—', 'Sin planes por ahora'],
             ],
           },

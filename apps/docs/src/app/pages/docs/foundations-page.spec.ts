@@ -7,6 +7,11 @@ import {
   FOUNDATION_TEXTS,
   type FoundationPackage,
 } from './guides/foundations.data';
+import type { GuidePage } from '../../guide-page/guide-page.types';
+import { translate, type Translation } from '../../i18n/translate';
+import { FOUNDATIONS_EN } from './guides/foundations.en';
+import { FOUNDATIONS_ES } from './guides/foundations.es';
+import { INTRODUCTION_COMPONENTS } from './guides/introduction-components';
 
 /*
  * La página tiene que decir la verdad: la tabla de paquetes se compara con el registro de la CLI
@@ -90,6 +95,23 @@ describe('FoundationsPage', () => {
     for (const name of components) {
       expect([...packagesOf(name)].sort(), name).toEqual([...FOUNDATION_PACKAGES[name]].sort());
     }
+  });
+
+  it('la tabla que pinta la página, en los dos idiomas, nombra los 55 una sola vez (0.13.0)', () => {
+    const rowsOf = (guide: GuidePage) =>
+      guide.sections
+        .find((s) => s.id === 'technical-base')!
+        .blocks.flatMap((b) => (b.kind === 'table' ? b.table.rows : []));
+    const es = rowsOf(FOUNDATIONS_ES);
+    const en = rowsOf(translate(FOUNDATIONS_ES, FOUNDATIONS_EN as Translation<GuidePage>));
+    const names = INTRODUCTION_COMPONENTS.map((c) => c.name).sort();
+    for (const rows of [es, en]) {
+      const listed = rows.flatMap(([, list]) => String(list).split(/, | y | e | and /));
+      expect(listed.sort()).toEqual(names);
+    }
+    expect(es.find(([, list]) => String(list).includes('Tabs'))![0]).toBe(
+      '`@angular/cdk` y `@angular/aria`',
+    );
   });
 
   it('cada función de textos y su versión en español existen en ui-core', () => {

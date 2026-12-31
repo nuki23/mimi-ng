@@ -18,17 +18,21 @@ export function normalizePath(path: string): string {
 /**
  * Un alias de mimi.json (`components`, `blocks`) tiene que ser una ruta relativa a la raíz del
  * workspace y quedar dentro de él. Devuelve el motivo si no lo es (o null): absoluta (`/x`,
- * `C:\x`, `\\servidor`, `~/x`), con `..` o vacía. Se comprueba antes de normalizar: normalizePath
- * convertiría `C:\x` en una carpeta «C:» y quitaría el `/` inicial.
+ * `C:\x`, `\\servidor`, `~/x`), con `..`, vacía o con un carácter que rompería el CSS donde se
+ * escribe (o que Windows no acepta). Se comprueba antes de normalizar: normalizePath convertiría
+ * `C:\x` en una carpeta «C:» y quitaría el `/` inicial.
  */
 export function invalidAliasReason(value: unknown): string | null {
   if (typeof value !== 'string' || value.trim() === '') return 'está vacío';
-  const path = value.trim().replace(/\\/g, '/');
+  if (value !== value.trim()) return 'tiene espacios al principio o al final';
+  const path = value.replace(/\\/g, '/');
   if (/^[a-zA-Z]:/.test(path) || path.startsWith('/') || path.startsWith('~')) {
     return 'es una ruta absoluta';
   }
   if (path.split('/').includes('..')) return 'tiene «..» (saldría del proyecto)';
   if (normalizePath(path) === '') return 'apunta a la raíz del workspace';
+  // eslint-disable-next-line no-control-regex
+  if (/[\u0000-\u001f"'<>|:;?*]/.test(path)) return 'tiene un carácter que no vale en una ruta';
   return null;
 }
 

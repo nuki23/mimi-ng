@@ -27,7 +27,7 @@ export const DROPDOWN_MENU_PAGE_EN: Translation<typeof DROPDOWN_MENU_PAGE> = {
       {
         title: 'Sizes',
         sentence:
-          '`size` goes on `<mimi-dropdown-menu>`: the button inside inherits it and items are 28, 32 or 36 px tall.',
+          '`size` goes on `<mimi-dropdown-menu>`: the button inside inherits it and items are 34, 40 or 46 px tall.',
       },
     ],
     variants: [

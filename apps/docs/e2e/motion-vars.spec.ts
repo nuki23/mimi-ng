@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, openDoc, test } from './fixtures';
+import { expect, openDoc, still, test } from './fixtures';
 
 /**
  * Variables de movimiento para temas (1.0-23, D13): `--mimi-input-focus-line`,
@@ -64,7 +64,7 @@ async function enter(page: Page, selector: string, how: string) {
   if (how === 'hover') await el.hover();
   else if (how === 'focus-inner') await el.locator('input').first().focus();
   else await el.focus();
-  await page.waitForTimeout(400);
+  await still(page);
 }
 
 /**
@@ -114,7 +114,7 @@ for (const [path, selector, how] of CASES) {
     const withNew = await computed(el);
     const shotWith = await el.screenshot({ animations: 'disabled', caret: 'hide' });
     await stripNew(el);
-    await page.waitForTimeout(400);
+    await still(page);
     await settled(el);
     const withoutNew = await computed(el);
     const shotWithout = await el.screenshot({ animations: 'disabled', caret: 'hide' });
@@ -206,7 +206,7 @@ test('con movimiento reducido no sube nada (la línea y la sombra, sí: no se mu
   await page.addStyleTag({ content: THEME });
   const input = page.locator(CASES[0][1]).first();
   await input.focus();
-  await page.waitForTimeout(400);
+  await still(page);
   const s = await input.evaluate((n) => {
     const cs = getComputedStyle(n);
     return {
@@ -221,6 +221,6 @@ test('con movimiento reducido no sube nada (la línea y la sombra, sí: no se mu
   await page.addStyleTag({ content: THEME });
   const button = page.locator(CASES[5][1]).first();
   await button.hover();
-  await page.waitForTimeout(400);
+  await still(page);
   expect(await button.evaluate((n) => getComputedStyle(n).translate)).toBe('none');
 });

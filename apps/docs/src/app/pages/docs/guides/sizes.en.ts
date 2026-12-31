@@ -33,7 +33,7 @@ const COMPONENT_CHANGES_EN: Readonly<Record<string, string>> = {
   Card: 'Padding of the parts 16 / 24 / 32 px and gap between them 12 / 16 / 20 px; the controls inside take the same size.',
   'Input OTP': 'Box 34 / 44 / 50 px, like a field; text 16 / 18 / 20 px and gap 6 / 8 / 10 px.',
   'File Upload':
-    'Zone: minimum height 136 / 176 / 216 px, padding 12 / 16 / 24 px, icon 36 / 44 / 52 px and texts (title 13 / 14 / 15 px, help 12 / 12.5 / 13.5 px). The file list does not change.',
+    'Zone: minimum height 136 / 176 / 216 px, padding 12 / 16 / 24 px, icon 40 / 48 / 56 px and texts (title 13.5 / 14.5 / 16 px, help 12 / 12.5 / 13.5 px). The file list does not change.',
   Slider: 'Track 4 / 8 / 8 px and thumb 16 / 24 / 24 px.',
   Rating: 'Star 16 / 20 / 24 px.',
   Toolbar: 'Height 34 / 44 / 50 px, like a field; button 24 / 34 / 40 px and icon 16 / 18 / 20 px.',
@@ -42,8 +42,9 @@ const COMPONENT_CHANGES_EN: Readonly<Record<string, string>> = {
   'Dropdown Menu, Context Menu': 'Item height 34 / 40 / 46 px and text 13.5 / 14.5 / 16 px.',
   'Select, Combobox, Time Picker, Date Range':
     'In their list: option, search box and preset height 34 / 40 / 46 px, text 13.5 / 14.5 / 16 px and icon 14 / 16 / 18 px. In the phone sheet, at least 44 px.',
-  Command: 'Search box 44 / 52 / 60 px, item 34 / 40 / 46 px and text 14 / 15 / 16 px.',
-  Tree: 'Row 28 / 32 / 36 px and text 12.5 / 13.5 / 14.5 px.',
+  Command: 'Search box 34 / 44 / 50 px, item 34 / 40 / 46 px and text 13.5 / 14.5 / 16 px.',
+  Tree: 'Row 34 / 40 / 46 px and text 13 / 14 / 15.5 px.',
+  Sidebar: 'Item 34 / 40 / 46 px, text 13 / 14 / 15.5 px and collapsed width 55 / 61 / 67 px.',
   'Sortable List': 'Minimum item height 44 / 56 / 68 px and spacing 6 / 8 / 10 px.',
   'Data Table':
     '`size` sets the base: text (12 / 13 / 14 px), controls and row height (34 / 42 / 50 px) and header height (32 / 38 / 44 px). `density` only adjusts the padding on that base: `compact` takes 4px off the row (2px off the header) and `comfortable` adds 8px (4px).',

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { SchematicTestRunner, type UnitTestTree } from '@angular-devkit/schematics/testing';
 import { describe, expect, it } from 'vitest';
 import registryJson from './registry.json';
-import { COLD_START_TIMEOUT } from './testing/harness';
+import { COLD_START_TIMEOUT, createWorkspace } from './testing/harness';
 
 /**
  * Pruebas de init y ng-add con SchematicTestRunner, sobre workspaces creados en memoria con
@@ -47,26 +47,6 @@ function harness(): Harness {
     logs,
     run: (options = {}, tree, name = 'init') => runner.runSchematic(name, options, tree),
   };
-}
-
-async function createWorkspace(
-  runner: SchematicTestRunner,
-  apps: string[] = ['app'],
-): Promise<UnitTestTree> {
-  let tree = await runner.runExternalSchematic('@schematics/angular', 'workspace', {
-    name: 'workspace',
-    newProjectRoot: 'projects',
-    version: '22.0.0',
-  });
-  for (const name of apps) {
-    tree = await runner.runExternalSchematic(
-      '@schematics/angular',
-      'application',
-      { name, style: 'tailwind', skipTests: true },
-      tree,
-    );
-  }
-  return tree;
 }
 
 const snapshot = (tree: UnitTestTree) =>
@@ -129,7 +109,6 @@ describe('init', () => {
         aliases: {
           components: UI,
           utils: `${UI}/utils`,
-          theme: 'projects/app/src/app/mimi.preset.ts',
           // Desde la 0.4.0: la hermana de components/ (B.1-a).
           blocks: 'projects/app/src/app/blocks',
           // Desde la B.11: las páginas, también hermana de components/.

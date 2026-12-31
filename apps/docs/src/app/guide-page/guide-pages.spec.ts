@@ -1,6 +1,7 @@
 import type { Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { SITE } from '../site';
 import { HighlighterService } from '../code/highlighter.service';
 import { type Translation, missingTranslations, translate } from '../i18n/translate';
 import { DOCS_NAV, DOCS_NAV_EN } from '../layout/docs-nav';
@@ -21,6 +22,10 @@ import { CustomizationPage } from '../pages/docs/guides/customization-page';
 import { CUSTOMIZATION_ES } from '../pages/docs/guides/customization.es';
 import { IconsPage } from '../pages/docs/guides/icons-page';
 import { ICONS_ES } from '../pages/docs/guides/icons.es';
+import { TestingPage } from '../pages/docs/guides/testing-page';
+import { TESTING_ES } from '../pages/docs/guides/testing.es';
+import { UpdatingPage } from '../pages/docs/guides/updating-page';
+import { UPDATING_ES } from '../pages/docs/guides/updating.es';
 import { ManifestPage } from '../pages/docs/guides/manifest-page';
 import { MANIFEST_ES } from '../pages/docs/guides/manifest.es';
 import { MigrationPage } from '../pages/docs/guides/migration-page';
@@ -45,6 +50,8 @@ import type { GuidePage } from './guide-page.types';
 const GUIDES: Record<string, { page: GuidePage; component: Type<unknown> }> = {
   '/docs/customization': { page: CUSTOMIZATION_ES, component: CustomizationPage },
   '/docs/icons': { page: ICONS_ES, component: IconsPage },
+  '/docs/updating': { page: UPDATING_ES, component: UpdatingPage },
+  '/docs/testing': { page: TESTING_ES, component: TestingPage },
   '/docs/accessibility': { page: ACCESSIBILITY_ES, component: AccessibilityPage },
   '/docs/compatibility': { page: COMPATIBILITY_ES, component: CompatibilityPage },
   '/docs/migration': { page: MIGRATION_ES, component: MigrationPage },
@@ -193,8 +200,33 @@ describe('Plantilla de las guías (guide-page)', () => {
     const links = Array.from(
       el.querySelectorAll<HTMLAnchorElement>('section:has(#guides) [data-slot="cards"] a'),
     ).map((a) => a.getAttribute('href'));
-    expect(GUIDE_PATHS.length).toBe(6);
+    // Ocho desde la 0.13.0 («Pruebas» y «Actualizar»).
+    expect(GUIDE_PATHS.length).toBe(8);
     expect([...new Set(links)].sort()).toEqual([...GUIDE_PATHS].sort());
+  });
+
+  it('ninguna guía promete algo «antes de» una versión que ya salió (0.13.0, F 10.14)', () => {
+    const parts = (version: string) => version.split('.').map(Number);
+    const isPast = (version: string) => {
+      const [a, b] = [parts(version), parts(SITE.version)];
+      const at = a.findIndex((n, i) => n !== b[i]);
+      return at === -1 || a[at] < b[at];
+    };
+    for (const entry of CONTENT_ES.filter((e) => e.kind === 'guide')) {
+      const text = `${JSON.stringify(GUIDES[entry.path]?.page)} ${JSON.stringify(entry.en)}`;
+      const promised = [...text.matchAll(/(?:antes de la|before) (\d+\.\d+\.\d+)/gi)];
+      expect(promised.map((m) => m[1]).filter(isPast), entry.path).toEqual([]);
+    }
+  });
+
+  it('Migrar nombra todos los componentes, en español y en inglés (0.13.0, N 107)', () => {
+    const paths = DOCS_NAV.flatMap((s) => s.items.map((i) => i.path)).filter((path) =>
+      path.startsWith('/docs/components/'),
+    );
+    expect(paths.length).toBeGreaterThan(50);
+    const english = CONTENT_ES.find((e) => e.kind === 'guide' && e.path === '/docs/migration')!.en;
+    for (const text of [JSON.stringify(MIGRATION_ES), JSON.stringify(english)])
+      expect(paths.filter((path) => !text.includes(`](${path})`))).toEqual([]);
   });
 
   describe('bloque «example» y la guía «Formularios» (G5.13)', () => {

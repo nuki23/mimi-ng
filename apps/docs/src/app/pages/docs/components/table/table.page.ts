@@ -45,6 +45,7 @@ export const TABLE_PAGE: DocPage = {
       "import { MimiTableImports, mimiTableState } from '@/components/ui/table';",
       '',
       '@Component({',
+      "  selector: 'app-people',",
       '  imports: [MimiTableImports],',
       '  template: `',
       '    <table mimiTable>',
@@ -58,6 +59,7 @@ export const TABLE_PAGE: DocPage = {
       '  `,',
       '})',
       'export class PeopleComponent {',
+      "  people = signal([{ name: 'Ana' }, { name: 'Luis' }]);",
       "  table = mimiTableState(this.people, { columns: ['name'] });",
       '}',
     ].join('\n'),
@@ -123,7 +125,13 @@ export const TABLE_PAGE: DocPage = {
         type: "'scroll' | 'stack'",
         default: "'scroll' (o el de provideMimiTable)",
         description:
-          'Debajo de 640 px: scroll lateral con la primera columna fija, o cada fila como tarjeta.',
+          "Debajo de 640 px: deslizar, o tarjetas. Para todas, `provideMimiTable({ table: 'stack' })`, de `@/components/ui/table/table-config`.",
+      },
+      {
+        name: 'scope (en mimiTh)',
+        type: "'col' | 'row' | 'colgroup' | 'rowgroup'",
+        default: "'col'",
+        description: 'Qué encabeza: su columna, su fila o un grupo.',
       },
       {
         name: 'label (en mimiTd)',

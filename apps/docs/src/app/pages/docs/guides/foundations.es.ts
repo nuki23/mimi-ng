@@ -1,5 +1,5 @@
 import type { GuidePage } from '../../../guide-page/guide-page.types';
-import { FOUNDATION_TEXTS, FoundationData as D } from './foundations.data';
+import { FOUNDATION_TEXTS, FoundationData as D, foundationPackageRows } from './foundations.data';
 
 /**
  * Fundamentos, con la plantilla nueva de guía (1.0-20, segunda parte). Los textos, en español
@@ -26,9 +26,8 @@ export const FOUNDATIONS_ES: GuidePage = {
         {
           kind: 'list',
           items: [
-            '`utils/field-state.ts` (el estado del formulario: Input, Textarea, Switch, Checkbox, FormField, Select y Pagination).',
-            '`utils/overlay.ts` (posición y animación de los paneles: Popover, Tooltip, los menús, Select, Dialog, Confirm, Toast y Pagination).',
-            'Otros componentes: Confirm trae Dialog y Button; Toast, Button; Pagination, Button, Input y Select; Dropdown Menu y Context Menu, los ítems de menú (`menu/`).',
+            'Utilidades (`utils/`): por ejemplo, `field-state.ts`, el estado del formulario, con los campos; y `overlay.ts`, la posición y la animación de los paneles, con Popover, Select o Dialog.',
+            'Otros componentes: por ejemplo, Confirm trae Dialog y Button; Pagination, Button, Input y Select; Dropdown Menu y Context Menu, los ítems de menú (`menu/`).',
             'Los paquetes que falten (ver «Base técnica»).',
           ],
         },
@@ -50,12 +49,12 @@ export const FOUNDATIONS_ES: GuidePage = {
       blocks: [
         {
           kind: 'text',
-          text: 'Un componente de una pieza se importa solo: `MimiButton`, `MimiPagination`. Los de varias piezas traen un arreglo con todas, `Mimi<Nombre>Imports`: Card, Avatar, FormField, Popover, Dropdown Menu, Context Menu, Select, Dialog, Tabs y Toolbar.',
+          text: 'Un componente de una pieza se importa solo: `MimiButton`, `MimiPagination`. Los de varias piezas traen un arreglo con todas, `Mimi<Nombre>Imports` (`MimiCardImports`, `MimiSelectImports`…); el «Uso» de cada página ya trae el suyo.',
         },
         { kind: 'code', code: D.importsExample, lang: 'angular-ts' },
         {
           kind: 'text',
-          text: 'Si importas solo una pieza, Angular no reconoce las otras. Con un elemento (`<mimi-avatar-fallback>`) falla la compilación, pero con un atributo (`mimiPopoverTrigger`) no hay error: el botón queda como HTML normal y no abre nada. Por eso conviene el arreglo.',
+          text: 'Si importas solo una pieza, Angular no reconoce las otras. Con un elemento (`<mimi-avatar-fallback>`) falla la compilación, pero con un atributo (`mimiPopoverTrigger`) no hay error: el botón queda como HTML normal y no abre nada. Por eso conviene el arreglo. Hay una excepción: un control con `formControlName`, `[(ngModel)]` o `[formField]` sin su import compila y falla al abrir la página (ver [Formularios](/docs/forms)).',
         },
         {
           kind: 'text',
@@ -218,7 +217,7 @@ export const FOUNDATIONS_ES: GuidePage = {
           table: {
             label: 'Base técnica',
             columns: ['Usa', 'Componentes'],
-            rows: D.packageRows.map((r) => [r.packages, r.components]),
+            rows: foundationPackageRows('es'),
           },
         },
         {
@@ -264,15 +263,11 @@ export const FOUNDATIONS_ES: GuidePage = {
       blocks: [
         {
           kind: 'text',
-          text: 'Mimi está en 0.x. Desde la 0.9.0, actualizar no debería romper tu código: mientras no llegue la 1.0, un cambio incompatible solo entra si no hay otra salida, y el CHANGELOG lo marca con cómo actualizar. Funciona con Angular 22 o superior y Tailwind CSS 4.',
+          text: 'Mimi está en 0.x. Desde la 0.9.0, actualizar no debería romper tu código: mientras no llegue la 1.0, un cambio incompatible solo entra si no hay otra salida, y el CHANGELOG lo marca con cómo actualizar. Funciona con Angular 22.3 o superior y Tailwind CSS 4.',
         },
         {
           kind: 'text',
-          text: 'Para actualizar un componente, primero actualiza `@mimi-ng/cli` y vuelve a correr `ng g mimi <nombre>`. Actualiza el componente, lo que necesita y el tema, si no los modificaste. La unidad es el componente: si modificaste alguno de sus archivos, no se actualiza ninguno (ni los componentes que dependen de él), y un aviso te dice por qué y qué hacer; `--overwrite` los reemplaza.',
-        },
-        {
-          kind: 'text',
-          text: 'Lo mismo con el tema: si lo modificaste, no se toca. Los detalles, en [Instalación](/docs/installation).',
+          text: 'Para actualizar, primero `@mimi-ng/cli` y después `ng g mimi --all`: pone al día de una vez los componentes, los Blocks, sus utilidades y el tema que tengas instalados. Lo que modificaste no se pisa: si algo tuyo no encaja con la versión nueva, no se cambia nada y un aviso te dice por qué y qué hacer. Paso a paso, en [Actualizar](/docs/updating).',
         },
       ],
     },

@@ -3,6 +3,7 @@ import { pieceName, piecesOf } from '../doc-page/piece-guide';
 import { blockTitle, DOCS_NAV, type DocsNavSection } from '../layout/docs-nav';
 import { blockMarkdown, docPageMarkdown, guideMarkdown, SITE_ORIGIN } from '../page-v2/markdown';
 import { type SiteText, SITE_TEXT_ES } from '../i18n/es/site';
+import { blockRouteLine } from '../pages/docs/blocks/page-code';
 import type { ContentEntry } from './content';
 
 /**
@@ -29,7 +30,14 @@ export function pageMarkdown(
     case 'guide':
       return guideMarkdown(entry.page, t);
     case 'block':
-      return blockMarkdown({ ...entry.page, title: blockTitle(entry.page.name, nav) }, t);
+      return blockMarkdown(
+        {
+          ...entry.page,
+          title: blockTitle(entry.page.name, nav),
+          routeLine: blockRouteLine(entry.page),
+        },
+        t,
+      );
   }
 }
 

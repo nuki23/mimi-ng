@@ -124,7 +124,7 @@ Y solo en «Mimi»: el borde de lo elegido (días, pestañas, opciones) se ve un
 - **La cabecera del sitio,** en el teléfono con la letra al doble, ya no deja el menú fuera de la pantalla.
 - **Tema:** se quita la muestra «Violeta», que se veía igual que «De fábrica».
 
-## 0.11.0 (24/12/2026): botones en píldora y todo del mismo alto
+## 0.11.0 (25/12/2026): botones en píldora y todo del mismo alto
 
 **Trae dos rupturas, solo en variables del tema «Mimi»** (abajo, «Rupturas»): si no lees ni cambias esas variables, no te afectan. Ningún selector, entrada, salida, atributo `data-*` ni nombre de variable cambia ni se quita. Cambia el aspecto del tema «Mimi»; **el tema «Simple» se ve igual que en la 0.10.0.**
 

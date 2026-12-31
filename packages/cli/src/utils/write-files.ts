@@ -22,7 +22,9 @@ import {
   routesFile,
   routesKey,
 } from './pages';
-import { defaultBlocksDir } from './project';
+import { sameFormat, withEolOf, withLf } from './format';
+import { type MimiConfig, defaultBlocksDir } from './project';
+import { readTextOrNull, writeText } from './text';
 
 /** Las páginas de esta ejecución, por su nombre del registro. */
 export type Pages = Record<string, PageTarget>;
@@ -33,6 +35,9 @@ export type Pages = Record<string, PageTarget>;
  */
 export const itemFiles = (item: string, pages: Pages = {}) =>
   pages[item] ? pageKeys(item, registry.items[item].files) : registry.items[item].files;
+
+/** Dónde están los archivos de la versión nueva, para comparar. */
+const TEMPLATES_DIR = 'node_modules/@mimi-ng/cli/dist/templates';
 
 /** Carpeta de las copias originales, en la raíz del workspace. Debe quedar en git. */
 export const BASE_DIR = '.mimi/base';
@@ -63,6 +68,10 @@ export interface FileReport {
   saved: string[];
   /** Del tema: modificado por el usuario y sin cambios en la versión nueva. No se tocó. */
   kept: string[];
+  /** Con `--adapted`: tu copia, que ya pusiste al día a mano. No se tocó; su base es la nueva. */
+  adapted: string[];
+  /** De un ítem implícito, distinto de Mimi sobre esta versión o sin base: no se tocó ni se avisa. */
+  respected: string[];
 }
 
 /** Un ítem que quedaría viejo junto a algo suyo actualizado (actualización transaccional). */
@@ -80,7 +89,17 @@ export function transactionMessage(
   updates: readonly string[],
   version: string,
   command: string,
-  hasPartial = true,
+  {
+    hasPartial = true,
+    adapted = [],
+    others = [],
+  }: {
+    hasPartial?: boolean;
+    /** Lo que ya se dio por adaptado en este comando: va también en el que lo repite. */
+    adapted?: readonly string[];
+    /** Lo que también modificaste y no detiene nada. */
+    others?: readonly string[];
+  } = {},
 ): string {
   const list = (names: readonly string[]) =>
     names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} y ${names.at(-1)}`;
@@ -88,11 +107,23 @@ export function transactionMessage(
   const modified = [...new Set(conflicts.map((c) => (c.files.length ? c.item : c.dependency!)))];
   // `ng g mimi` solo acepta componentes y Blocks: si lo modificado es el tema o una utilidad, la
   // salida es el mismo comando con --overwrite, que también los reemplaza.
-  const overwrite = modified.every((item) => registry.items[item]?.type === 'component')
-    ? `ng g mimi ${modified.join(' ')} --overwrite`
-    : `${command} --overwrite`;
+  const direct = modified.every((item) => registry.items[item]?.type === 'component');
+  const again = direct ? `ng g mimi ${modified.join(' ')}` : command;
+  const overwrite = `${again} --overwrite`;
+  // Con --adapted sí se nombran el tema y las utilidades: solo se marca lo que se nombra.
+  // Solas, van detrás de la opción: sin ella, `ng g mimi theme` no existe.
+  const names = [...new Set([...adapted, ...modified])];
+  const adapt =
+    registry.items[names[0]]?.type === 'component'
+      ? `ng g mimi ${names.join(' ')} --adapted`
+      : `ng g mimi --adapted ${names.join(' ')}`;
+  const rest = others.filter((item) => !modified.includes(item));
   const lines = conflicts.map((c) => {
-    const why = c.files.length ? 'lo modificaste' : `necesita ${c.dependency}, que modificaste`;
+    const why = c.noBase
+      ? `falta su copia original en ${BASE_DIR}/ y no se sabe si lo modificaste`
+      : c.files.length
+        ? 'lo modificaste'
+        : `necesita ${c.dependency}, que modificaste`;
     return (
       `  - ${label(c.item)} se quedaría en la ${c.from ?? 'versión anterior'} (${why}), pero ` +
       `${list(c.uses.map(label))} ${c.uses.length === 1 ? 'pasaría' : 'pasarían'} a la ${version}.`
@@ -103,12 +134,19 @@ export function transactionMessage(
       `encajan, y podría no compilar.`,
     ...lines,
     `Si sigues, se actualizarían: ${updates.length ? list(updates.map(label)) : 'nada más'}.`,
+    ...(rest.length > 0
+      ? [
+          `También modificaste, y se ${rest.length === 1 ? 'quedaría como está' : 'quedarían como están'}: ` +
+            `${list(rest.map(label))}.`,
+        ]
+      : []),
     'Salidas:',
     `  1. ${overwrite}: reemplaza tu copia por la ${version}; tu ` +
       `versión queda en ${BASE_DIR}/ (<archivo>.modificado) para comparar y volver a aplicar tus ` +
       `cambios. Después, vuelve a ejecutar: ${command}`,
-    `  2. Adapta tu copia a mano a la ${version} (compara ${BASE_DIR}/ con la versión nueva y lee ` +
-      `el CHANGELOG) y vuelve a ejecutar.`,
+    `  2. Adapta tu copia a mano a la ${version} (compara ${BASE_DIR}/ con la versión nueva, que ` +
+      `está en ${TEMPLATES_DIR}/, y lee el CHANGELOG) y dilo con: ${adapt}. No toca tu copia` +
+      (adapt === `${command} --adapted` ? '.' : `. Después, vuelve a ejecutar: ${command}`),
     ...(hasPartial
       ? [
           `  3. ${command} --partial: aplica lo posible, como hasta la 0.8.0; lo que modificaste se ` +
@@ -149,6 +187,8 @@ export interface BlockedItem {
   installed: boolean;
   /** La versión en que se queda (la más vieja de sus archivos), si estaba instalado. */
   from?: string | null;
+  /** Falta la copia original de alguno de `files`: no se sabe si lo cambió el usuario. */
+  noBase?: boolean;
 }
 
 export const emptyReport = (): FileReport => ({
@@ -160,6 +200,8 @@ export const emptyReport = (): FileReport => ({
   blocked: [],
   saved: [],
   kept: [],
+  adapted: [],
+  respected: [],
 });
 
 /** ¿El reporte tiene cambios en archivos del proyecto? */
@@ -213,18 +255,35 @@ export function basePathOf(file: string): string {
   return `${BASE_DIR}/${projectPathOf(file)}`;
 }
 
-function readManifest(tree: Tree): Manifest {
+/** El manifiesto, o uno vacío si no está. Dañado, no se adivina: reescribirlo perdería lo anotado. */
+export function readManifest(tree: Tree): Manifest {
   if (!tree.exists(MANIFEST)) return { files: {} };
   try {
-    const parsed = JSON.parse(tree.readText(MANIFEST)) as Partial<Manifest>;
-    return { files: { ...parsed.files } };
+    const { files } = JSON.parse(tree.readText(MANIFEST)) as Partial<Manifest>;
+    const valid =
+      typeof files === 'object' &&
+      files !== null &&
+      Object.values(files).every((version) => typeof version === 'string');
+    if (valid) return { files: { ...files } };
   } catch {
-    return { files: {} };
+    // Se explica abajo.
   }
+  throw new SchematicsException(
+    `${MANIFEST} está dañado (puede tener marcas de un conflicto de git): dice con qué versión de ` +
+      'Mimi se escribió cada archivo, y sin él no se puede actualizar sin riesgo. Arréglalo o ' +
+      'recupéralo de git y vuelve a ejecutar el comando. No se cambió nada.',
+  );
+}
+
+export function writeManifest(tree: Tree, files: Record<string, string>): void {
+  const sorted = Object.fromEntries(Object.entries(files).sort());
+  writeText(tree, MANIFEST, `${JSON.stringify({ files: sorted }, null, 2)}\n`);
 }
 
 /**
  * Estado de un archivo antes de escribir:
+ *
+ * Ni los finales de línea ni el formato cuentan como diferencia (`sameFormat`; ante la duda, sí).
  *
  * - `new`: no existe;
  * - `same`: igual a la plantilla;
@@ -232,29 +291,14 @@ function readManifest(tree: Tree): Manifest {
  *   formato: la CLI de Angular pasa el Prettier del proyecto por lo que escriben los schematics);
  * - `old`: igual a su base de una versión anterior (el usuario no lo tocó): se actualiza;
  * - `modifiedOld`: distinto de su base, que es de una versión anterior: el usuario modificó una
- *   versión vieja. Bloquea su ítem;
+ *   versión vieja. Bloquea su ítem. También si falta la base (o su versión) y `mimi.json` dice que
+ *   el ítem es de otra versión: no se sabe si lo cambió, así que no se pisa ni se mezcla;
  * - `modified`: distinto de su base de esta versión, o sin base (un archivo suyo que ya estaba):
  *   se conserva, sin bloquear nada;
  * - `kept` (solo el tema): modificado sobre una versión anterior, pero la plantilla es la misma que
  *   su base: el cambio del usuario ya está sobre la versión nueva. Se conserva, sin bloquear nada.
  */
 type FileState = 'new' | 'same' | 'formatted' | 'old' | 'modifiedOld' | 'modified' | 'kept';
-
-/**
- * El mismo código sin mirar el formato: el Prettier del proyecto pasa también por las bases
- * (saltos, comillas y comas finales). Un espacio que separa dos palabras o dos selectores sí
- * cuenta. Ante la duda da `false`, y el tema se trata como cambiado.
- */
-export const sameCode = (a: string, b: string): boolean => {
-  const plain = (text: string) =>
-    text
-      .replace(/'/g, '"')
-      .replace(/\s+/g, ' ')
-      .replace(/ ?([{}()[\],;=]) ?/g, '$1')
-      .replace(/,(?=[)\]}])/g, '')
-      .trim();
-  return plain(a) === plain(b);
-};
 
 /**
  * Copia los archivos de los ítems del registro desde las plantillas del paquete
@@ -287,6 +331,14 @@ export function writeTemplates(options: {
   /** Los Blocks que se generan como páginas, con su carpeta y su nombre. */
   pages?: Pages;
   overwrite: boolean;
+  /**
+   * El usuario ya adaptó a mano lo que modificó de una versión anterior: su copia no se toca, y la
+   * base y la versión pasan a las de ahora. Lo que no modificó de ese ítem se actualiza. Solo estos
+   * ítems: marcar uno que no nombró lo dejaría viejo sin decirlo nunca más.
+   */
+  adapted?: readonly string[];
+  /** La versión que `mimi.json` anota de cada componente, para cuando falta su base. */
+  recorded?: Readonly<Record<string, string>>;
   version: string;
   report: FileReport;
   /**
@@ -311,6 +363,7 @@ export function writeTemplates(options: {
   };
 }): Rule {
   const items = [...new Set(options.items)];
+  const adapted = new Set(options.adapted);
   const implicit = new Set(options.implicit ?? []);
   const pages = options.pages ?? {};
   const filesOf = (item: string) => itemFiles(item, pages);
@@ -349,24 +402,48 @@ export function writeTemplates(options: {
         pages,
       );
 
-    const stateOf = (file: string): { state: FileState; from: string | null } => {
+    // Sin base, `mimi.json` dice si un componente es de otra versión. El tema y las utilidades no
+    // están ahí: si falta todo `.mimi/`, son de la más vieja de los componentes.
+    const recorded = options.recorded ?? {};
+    const oldestRecorded = tree.exists(MANIFEST)
+      ? undefined
+      : Object.values(recorded).sort(compareVersions)[0];
+    const recordedOf = (item: string) =>
+      Object.hasOwn(recorded, item) ? recorded[item] : oldestRecorded;
+
+    interface FileStatus {
+      state: FileState;
+      from: string | null;
+      noBase?: boolean;
+    }
+    const stateOf = (file: string, item: string): FileStatus => {
       const target = targetOf(file);
       if (!tree.exists(target)) return { state: 'new', from: null };
-      const current = tree.readText(target);
-      if (current === contents.get(file)) return { state: 'same', from: null };
+      const template = contents.get(file)!;
+      // `null`: no es UTF-8. No lo escribió Mimi, así que lo cambió el usuario.
+      const current = readTextOrNull(tree, target);
+      if (current !== null && withLf(current) === template) return { state: 'same', from: null };
       const from = manifest.files[projectPathOf(file)] ?? null;
-      const base = basePathOf(file);
-      if (tree.exists(base)) {
-        if (tree.readText(base) === current) {
+      const base = readTextOrNull(tree, basePathOf(file));
+      if (base !== null) {
+        if (current !== null && sameFormat(file, base, current)) {
           return { state: from === options.version ? 'formatted' : 'old', from };
         }
-        if (from !== null && from !== options.version) {
-          const unchanged =
-            file.startsWith('theme/') && sameCode(tree.readText(base), contents.get(file)!);
+        // Sin su versión en el manifiesto, la base dice si es de ahora.
+        const old = from === null ? !sameFormat(file, base, template) : from !== options.version;
+        if (old) {
+          const unchanged = file.startsWith('theme/') && sameFormat(file, base, template);
           return { state: unchanged ? 'kept' : 'modifiedOld', from };
         }
+        return { state: 'modified', from };
       }
-      return { state: 'modified', from };
+      if (current !== null && sameFormat(file, current, template)) {
+        return { state: 'same', from: null };
+      }
+      const known = from ?? recordedOf(item) ?? options.version;
+      return known === options.version
+        ? { state: 'modified', from }
+        : { state: 'modifiedOld', from: known, noBase: true };
     };
 
     const states = new Map(
@@ -374,7 +451,7 @@ export function writeTemplates(options: {
         item,
         filesOf(item)
           .filter((file) => contents.has(file))
-          .map((file) => ({ file, ...stateOf(file) })),
+          .map((file) => ({ file, ...stateOf(file, item) })),
       ]),
     );
 
@@ -396,6 +473,7 @@ export function writeTemplates(options: {
     const installedItem = (item: string) => states.get(item)!.some((s) => s.state !== 'new');
     if (!options.overwrite) {
       for (const item of items) {
+        if (adapted.has(item)) continue;
         const modified = states.get(item)!.filter((s) => s.state === 'modifiedOld');
         if (modified.length > 0) {
           blocked.set(item, {
@@ -403,6 +481,7 @@ export function writeTemplates(options: {
             files: modified.map((s) => s.file),
             installed: true,
             from: oldestOf(item),
+            ...(modified.some((s) => s.noBase) && { noBase: true }),
           });
         }
       }
@@ -480,51 +559,51 @@ export function writeTemplates(options: {
         }
         if (uses.length > 0) conflicts.push({ ...b, uses });
       }
-      // Un componente que modificaste y no pediste también se queda viejo si el tema cambia
-      // debajo de él: se mira con el manifiesto y su base, sin la plantilla.
-      if (items.includes('theme') && willChange('theme')) {
-        for (const name of options.transactional.installed ?? []) {
-          if (items.includes(name) || typeOf(name) !== 'component') continue;
-          const modified = (registry.items[name]?.files ?? []).filter((file) => {
-            const target = targetOf(file);
-            const base = basePathOf(file);
-            const from = manifest.files[projectPathOf(file)] ?? null;
-            return (
-              tree.exists(target) &&
-              tree.exists(base) &&
-              from !== null &&
-              from !== options.version &&
-              tree.readText(target) !== tree.readText(base)
-            );
-          });
-          if (modified.length === 0) continue;
-          const from = modified
-            .map((file) => manifest.files[projectPathOf(file)] ?? null)
-            .reduce<string | null>(
-              (oldest, v) => (oldest === null || compareVersions(v, oldest) < 0 ? v : oldest),
-              null,
-            );
-          conflicts.push({ item: name, files: modified, installed: true, from, uses: ['theme'] });
-        }
+      // Un componente que modificaste y no pediste también se queda viejo si cambia debajo de él el
+      // tema o algo que usa: se mira con el manifiesto y su base, sin la plantilla.
+      const themeChanges = items.includes('theme') && willChange('theme');
+      for (const name of options.transactional.installed ?? []) {
+        if (items.includes(name) || typeOf(name) !== 'component') continue;
+        const uses = resolveItems(name).filter((dep) => items.includes(dep) && willChange(dep));
+        if (themeChanges && !uses.includes('theme')) uses.push('theme');
+        if (uses.length === 0) continue;
+        const modified = registry.items[name].files.filter((file) => {
+          const base = readTextOrNull(tree, basePathOf(file));
+          const from = manifest.files[projectPathOf(file)] ?? null;
+          if (!tree.exists(targetOf(file)) || base === null) return false;
+          if (from === null || from === options.version) return false;
+          const current = readTextOrNull(tree, targetOf(file));
+          return current === null || !sameFormat(file, current, base);
+        });
+        if (modified.length === 0) continue;
+        const from = modified
+          .map((file) => manifest.files[projectPathOf(file)] ?? null)
+          .reduce<string | null>(
+            (oldest, v) => (oldest === null || compareVersions(v, oldest) < 0 ? v : oldest),
+            null,
+          );
+        conflicts.push({ item: name, files: modified, installed: true, from, uses });
       }
       if (conflicts.length > 0) {
         const updates = items.filter((i) => !blocked.has(i) && willChange(i));
         throw new SchematicsException(
-          transactionMessage(
-            conflicts,
-            updates,
-            options.version,
-            options.transactional.command,
-            options.transactional.hasPartial,
-          ),
+          transactionMessage(conflicts, updates, options.version, options.transactional.command, {
+            hasPartial: options.transactional.hasPartial,
+            // Con `--all --adapted` ya van todos los componentes: basta con lo que falta.
+            adapted: (options.roots ?? []).filter((item) => adapted.has(item)),
+            others: [...blocked.values()].filter((b) => b.files.length > 0).map((b) => b.item),
+          }),
         );
       }
     }
 
+    /** Reemplaza un archivo que ya estaba, con sus finales de línea. */
+    const replace = (target: string, content: string) => {
+      const current = readTextOrNull(tree, target);
+      tree.overwrite(target, current === null ? content : withEolOf(content, current));
+    };
     const writeBase = (file: string, content: string) => {
-      const base = basePathOf(file);
-      if (!tree.exists(base)) tree.create(base, content);
-      else if (tree.readText(base) !== content) tree.overwrite(base, content);
+      writeText(tree, basePathOf(file), content);
       const key = projectPathOf(file);
       if (manifest.files[key] !== options.version) {
         manifest.files[key] = options.version;
@@ -557,7 +636,7 @@ export function writeTemplates(options: {
             // Con --overwrite se reemplaza siempre, también con la misma versión: sin él,
             // un archivo distinto de la plantilla con la misma versión no se podía reponer.
             if (options.overwrite && !implicit.has(item)) {
-              tree.overwrite(target, content);
+              replace(target, content);
               options.report.overwritten.push(file);
               writeBase(file, content);
             } else {
@@ -565,46 +644,48 @@ export function writeTemplates(options: {
             }
             break;
           case 'old':
-            tree.overwrite(target, content);
+            replace(target, content);
             options.report.updated.push({ file, from });
             writeBase(file, content);
             break;
           case 'kept':
-            // Sobre la versión nueva sin haber cambiado: solo se anota (también con --overwrite:
-            // como un cambio del tema sobre la versión actual, se respeta).
-            options.report.kept.push(file);
-            writeBase(file, content);
-            break;
           case 'modifiedOld':
-          case 'modified':
-            // Un cambio sobre la versión actual de un ítem implícito se respeta siempre.
-            if (options.overwrite && !(implicit.has(item) && state === 'modified')) {
+          case 'modified': {
+            // Lo que se respeta también con --overwrite, si el ítem no se pidió: un cambio sobre la
+            // versión actual, y uno del tema cuando la versión nueva trae el mismo archivo.
+            const respected = implicit.has(item) && state !== 'modifiedOld';
+            if (options.overwrite && !respected) {
               // Tu versión queda junto a la base, para comparar (`<archivo>.modificado`; sin la
-              // extensión de código, ni TypeScript ni Tailwind la leen).
+              // extensión de código, ni TypeScript ni Tailwind la leen). Tal cual, byte a byte.
               const mine = `${basePathOf(file)}.modificado`;
-              const yours = tree.readText(target);
+              const yours = tree.read(target)!;
               if (tree.exists(mine)) tree.overwrite(mine, yours);
               else tree.create(mine, yours);
               options.report.saved.push(mine);
-              tree.overwrite(target, content);
+              replace(target, content);
               options.report.overwritten.push(file);
               writeBase(file, content);
-            } else if (!implicit.has(item)) {
+            } else if (state === 'kept') {
+              // Sobre la versión nueva sin haber cambiado: solo se anota.
+              options.report.kept.push(file);
+              writeBase(file, content);
+            } else if (state === 'modifiedOld' && adapted.has(item)) {
+              options.report.adapted.push(file);
+              writeBase(file, content);
+            } else if (implicit.has(item)) {
+              options.report.respected.push(file);
+            } else {
               options.report.skipped.push(file);
             }
             break;
+          }
         }
       }
     }
 
     options.report.blocked.push(...held);
 
-    if (manifestChanged) {
-      const sorted = Object.fromEntries(Object.entries(manifest.files).sort());
-      const text = `${JSON.stringify({ files: sorted }, null, 2)}\n`;
-      if (tree.exists(MANIFEST)) tree.overwrite(MANIFEST, text);
-      else tree.create(MANIFEST, text);
-    }
+    if (manifestChanged) writeManifest(tree, manifest.files);
   };
 
   return chain([read, write]);
@@ -634,7 +715,16 @@ export function blockedMessages(
   pages: Pages = {},
 ): string[] {
   const path = (file: string) => targetPathOf(file, componentsDir, blocksDir, pages);
-  return report.blocked.map(({ item, files, dependency, neededBy, installed }) => {
+  return report.blocked.map(({ item, files, dependency, neededBy, installed, noBase }) => {
+    if (noBase) {
+      return (
+        `${capitalized(itemLabel(item), item)} no se actualizó a ${version}: falta la copia ` +
+        `original de ${files.map(path).join(', ')} en ${BASE_DIR}/ (¿la carpeta .mimi/ no está en ` +
+        'git?), así que no se sabe si lo modificaste, y no se tocó. Si no lo modificaste, vuelve a ' +
+        'ejecutar el comando con --overwrite: tu versión queda en ' +
+        `${BASE_DIR}/, en <archivo>.modificado.`
+      );
+    }
     if (neededBy) {
       return (
         `${item} no se agregó: solo lo necesita ${neededBy}, que no se escribió (ver el aviso de ` +
@@ -716,18 +806,141 @@ export function staleCopyMessages(
   return messages;
 }
 
-/** Compara versiones `x.y.z` numéricamente (`0.10.0` > `0.9.0`). `null` es la más vieja. */
+/**
+ * Compara versiones `x.y.z` numéricamente (`0.10.0` > `0.9.0`). Una de prueba (`0.13.0-rc.1`) va
+ * antes que la suya. `null` es la más vieja.
+ */
 export function compareVersions(a: string | null, b: string | null): number {
   if (a === b) return 0;
   if (a === null) return -1;
   if (b === null) return 1;
-  const pa = a.split(/[.-]/).map((n) => Number.parseInt(n, 10) || 0);
-  const pb = b.split(/[.-]/).map((n) => Number.parseInt(n, 10) || 0);
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const diff = (pa[i] ?? 0) - (pb[i] ?? 0);
-    if (diff !== 0) return diff;
-  }
-  return 0;
+  const numbers = (text: string) => text.split('.').map((n) => Number.parseInt(n, 10) || 0);
+  const parse = (version: string) => {
+    const [main, ...pre] = version.split('-');
+    return { main: numbers(main), pre: pre.join('-') };
+  };
+  const compareLists = (x: number[], y: number[]) => {
+    for (let i = 0; i < Math.max(x.length, y.length); i++) {
+      const diff = (x[i] ?? 0) - (y[i] ?? 0);
+      if (diff !== 0) return diff;
+    }
+    return 0;
+  };
+  const [x, y] = [parse(a), parse(b)];
+  const main = compareLists(x.main, y.main);
+  if (main !== 0) return main;
+  if (x.pre === '' || y.pre === '') return x.pre === y.pre ? 0 : x.pre === '' ? 1 : -1;
+  return compareLists(numbers(x.pre), numbers(y.pre));
+}
+
+/**
+ * Una CLI más vieja que el proyecto no «actualiza» hacia atrás: se detiene antes de mirar nada
+ * más. Pasa con las dependencias sin instalar después de un `git pull`.
+ */
+export function assertNotOlder(tree: Tree, config: MimiConfig | null, version: string): void {
+  const versions = [
+    ...Object.values(readManifest(tree).files),
+    ...[config?.components, config?.blocks, config?.themes].flatMap((entries) =>
+      Object.values(entries ?? {}).map((entry) => entry?.version),
+    ),
+  ].filter((v): v is string => typeof v === 'string');
+  const newest = versions.sort(compareVersions).at(-1);
+  if (newest === undefined || compareVersions(newest, version) <= 0) return;
+  throw new SchematicsException(
+    `Este proyecto tiene archivos de Mimi ${newest}, y esta CLI es la ${version}, más vieja: ` +
+      'seguir los cambiaría por los de antes. Instala las dependencias del proyecto (por ejemplo, ' +
+      `npm install) o la versión que toca de la CLI: npm install -D @mimi-ng/cli@${newest}. No se ` +
+      'cambió nada.',
+  );
+}
+
+/** La versión que `mimi.json` anota de cada ítem del registro (los temas, como `theme/nube`). */
+export function recordedVersions(config: MimiConfig | null): Record<string, string> {
+  const entries = [
+    ...Object.entries({ ...config?.components, ...config?.blocks }),
+    ...Object.entries(config?.themes ?? {}).map(
+      ([name, entry]) => [`theme/${name}`, entry] as const,
+    ),
+  ];
+  return Object.fromEntries(
+    entries.flatMap(([name, entry]) =>
+      typeof entry?.version === 'string' ? [[name, entry.version]] : [],
+    ),
+  );
+}
+
+/** Un componente del proyecto que sigue en una versión anterior. */
+export interface BehindComponent {
+  name: string;
+  version: string;
+}
+
+/** Los componentes de `mimi.json` que siguen en el proyecto con una versión anterior a esta. */
+export function componentsBehind(
+  tree: Tree,
+  config: MimiConfig | null,
+  componentsDir: string,
+  version: string,
+): BehindComponent[] {
+  return Object.entries(config?.components ?? {})
+    .map(([name, entry]) => ({ name, version: String(entry?.version) }))
+    .filter(
+      (component) =>
+        compareVersions(component.version, version) < 0 &&
+        registry.items[component.name]?.files.some((file) =>
+          tree.exists(`${componentsDir}/${projectPathOf(file)}`),
+        ),
+    )
+    .sort((a, b) => (a.name < b.name ? -1 : 1));
+}
+
+/**
+ * Lo que quedó atrás: si se actualizó el tema, una utilidad o un componente que usan, los de una
+ * versión anterior que no se pidieron, con el comando que los actualiza. `null` si no hay ninguno.
+ */
+export function behindMessage(
+  report: FileReport,
+  itemOf: (file: string) => string,
+  behind: readonly BehindComponent[],
+  version: string,
+): string | null {
+  const changed = new Set([
+    ...report.updated.map(({ file }) => itemOf(file)),
+    ...report.overwritten.map(itemOf),
+  ]);
+  const blocked = new Set(report.blocked.map((b) => b.item));
+  const left = behind.filter(({ name }) => !blocked.has(name));
+  const affected =
+    changed.has('theme') || left.some(({ name }) => resolveItems(name).some((i) => changed.has(i)));
+  if (left.length === 0 || !affected) return null;
+  const one = left.length === 1;
+  return (
+    `${one ? 'Queda un componente' : `Quedan ${left.length} componentes`} de una versión anterior, y ` +
+    `lo que ${one ? 'usa' : 'usan'} ya es de la ${version}: ` +
+    `${left.map((c) => `${c.name} (${c.version})`).join(', ')}. No se ${one ? 'tocó' : 'tocaron'}. ` +
+    'Para actualizar todo lo que tienes de Mimi:\n  ng g mimi --all'
+  );
+}
+
+/** Dónde quedó la versión del usuario de lo que reemplazó `--overwrite`. */
+export const savedMessage = (report: FileReport): string =>
+  'Tu versión de lo que reemplazó --overwrite, para comparar:\n' +
+  report.saved.map((file) => `  ${file}`).join('\n');
+
+/** Lo que `--adapted` dio por puesto al día. */
+export const adaptedMessage = (paths: readonly string[], version: string): string =>
+  paths.length === 0
+    ? `--adapted no encontró nada que marcar: no hay archivos tuyos de una versión anterior a la ${version}.`
+    : `Marcado como adaptado a la ${version} (tu copia no se tocó):\n` +
+      paths.map((path) => `  = ${path}`).join('\n');
+
+/** `--adapted` y `--overwrite` dicen lo contrario sobre la misma copia. */
+export function assertAdapted(options: { adapted?: boolean; overwrite?: boolean }): void {
+  if (!options.adapted || !options.overwrite) return;
+  throw new SchematicsException(
+    '--adapted (conserva tu copia, que ya adaptaste) y --overwrite (la reemplaza) no van juntas: ' +
+      'elige una. No se cambió nada.',
+  );
 }
 
 /**

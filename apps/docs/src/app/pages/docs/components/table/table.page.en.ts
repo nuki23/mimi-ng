@@ -67,7 +67,12 @@ export const TABLE_PAGE_EN: Translation<typeof TABLE_PAGE> = {
       {
         name: 'mobile (on the table)',
         default: "'scroll' (or the one from provideMimiTable)",
-        description: 'Below 640 px: scrolling with a fixed first column, or each row as a card.',
+        description:
+          "Below 640 px: scrolling, or cards. For all of them, `provideMimiTable({ table: 'stack' })`, from `@/components/ui/table/table-config`.",
+      },
+      {
+        name: 'scope (on mimiTh)',
+        description: 'What it heads: its column, its row or a group.',
       },
       {
         name: 'label (on mimiTd)',

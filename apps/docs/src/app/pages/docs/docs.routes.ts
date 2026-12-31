@@ -57,6 +57,16 @@ export const DOCS_ROUTES: Routes = [
     loadComponent: () => import('./guides/icons-page').then((m) => m.IconsPage),
   },
   {
+    path: 'updating',
+    title: guideTitle('Actualizar'),
+    loadComponent: () => import('./guides/updating-page').then((m) => m.UpdatingPage),
+  },
+  {
+    path: 'testing',
+    title: guideTitle('Pruebas'),
+    loadComponent: () => import('./guides/testing-page').then((m) => m.TestingPage),
+  },
+  {
     path: 'forms',
     title: guideTitle('Formularios'),
     loadComponent: () => import('./guides/forms-page').then((m) => m.FormsPage),
@@ -244,6 +254,11 @@ export const DOCS_ROUTES: Routes = [
     path: 'components/command',
     title: 'Command · Mimi',
     loadComponent: () => import('./components/command/command-page').then((m) => m.CommandPage),
+  },
+  {
+    path: 'components/calendar',
+    title: 'Calendar · Mimi',
+    loadComponent: () => import('./components/calendar/calendar-page').then((m) => m.CalendarPage),
   },
   {
     path: 'components/date-picker',

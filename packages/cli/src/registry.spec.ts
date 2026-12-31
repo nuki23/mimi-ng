@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import registryJson from './registry.json';
 import { type Registry, resolveItems } from './registry';
+import { COMPONENTS_PROMPT } from './ui/index';
 
 /**
  * Prueba de consistencia: el registro no puede quedar desactualizado cuando cambia un
@@ -217,15 +218,32 @@ describe('registry.json', () => {
     const installable = [...namesOf('component'), ...namesOf('block')];
     const missing = installable.filter((name) => !readme.includes(`\`ng g mimi ${name}\``));
     expect(missing).toEqual([]);
-    // Y ninguno de más.
-    const listed = [...readme.matchAll(/`ng g mimi ([a-z0-9-]+)`/g)].map((m) => m[1]);
+    // Y ninguno de más (`ng g mimi --all` no es un nombre).
+    const listed = [...readme.matchAll(/`ng g mimi ([a-z0-9][a-z0-9-]*)`/g)].map((m) => m[1]);
     expect(listed.filter((name) => !installable.includes(name))).toEqual([]);
   });
 
-  it('la lista del x-prompt de ui: los componentes y, después, los Blocks (B.1-c)', () => {
-    const schema = JSON.parse(readFileSync(join(here, 'ui', 'schema.json'), 'utf8'));
-    const items = schema.properties.components['x-prompt'].items as { value: string }[];
+  it('en el README, cada uno enlaza a su propia página (0.13.0, F 7.17)', () => {
+    const readme = readFileSync(join(here, '..', 'README.md'), 'utf8');
+    const links = [
+      ...readme.matchAll(
+        /`ng g mimi ([\w-]+)` · \[documentación\]\(\S+\/(components|blocks)\/([\w-]+)\)/g,
+      ),
+    ];
+    expect(links).toHaveLength(namesOf('component').length + namesOf('block').length);
+    const wrong = links.filter(([, name, , page]) => name !== page).map(([, name]) => name);
+    expect(wrong).toEqual([]);
+  });
+
+  it('el menú de ng g mimi: los componentes y, después, los Blocks (B.1-c)', () => {
+    const { items, multiselect } = COMPONENTS_PROMPT;
     expect(items.map((i) => i.value)).toEqual([...namesOf('component'), ...namesOf('block')]);
+    expect(items.find((i) => i.value === 'login-01')?.label).toBe('login-01 (Block, página)');
+    expect(items.find((i) => i.value === 'pricing-01')?.label).toBe('pricing-01 (Block, sección)');
+    expect(multiselect).toBe(true);
+    // No va en el esquema: Angular lo preguntaría también con --all.
+    const schema = JSON.parse(readFileSync(join(here, 'ui', 'schema.json'), 'utf8'));
+    expect(schema.properties.components['x-prompt']).toBeUndefined();
     // Sin enum: un nombre desconocido llega al schematic, que sugiere el parecido.
     expect(schema.properties.components.items.enum).toBeUndefined();
   });

@@ -27,7 +27,9 @@ export interface MimiConfig {
    */
   aliases?: {
     components?: string;
+    /** Siempre `<components>/utils`: la CLI no lo lee (los componentes lo importan de ahí). */
     utils?: string;
+    /** Lo escribían las versiones hasta la 0.12.0 y nada lo usa: se acepta y se conserva. */
     theme?: string;
     blocks?: string;
     pages?: string;
@@ -85,12 +87,30 @@ const ALIAS_EXAMPLES = {
   pages: 'src/app/pages',
 } as const;
 
+const isObject = (value: unknown) =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
 /**
- * Falla con un error claro (sin escribir nada) si `aliases.components`, `aliases.blocks` o
- * `aliases.pages` de mimi.json, o la carpeta de una página (`blocks.<ítem>.path`), es
- * absoluto, tiene `..` o sale del proyecto.
+ * Falla con un error claro (sin escribir nada) si `mimi.json` no tiene la forma que espera la CLI
+ * (`"aliases": "src/…"`), o si `aliases.components`, `aliases.blocks`, `aliases.pages`,
+ * `tailwind.css` o la carpeta de una página (`blocks.<ítem>.path`) es absoluto, tiene `..` o sale
+ * del proyecto.
  */
 export function assertAliases(config: MimiConfig): void {
+  if (!isObject(config)) {
+    throw new SchematicsException('mimi.json tiene que ser un objeto: { … }. No se cambió nada.');
+  }
+  for (const key of ['aliases', 'tailwind', 'components', 'blocks', 'themes'] as const) {
+    const value: unknown = config[key];
+    if (value === undefined || isObject(value)) continue;
+    throw new SchematicsException(
+      `mimi.json → ${key} tiene que ser un objeto ({ … }), y es ${JSON.stringify(value)}. ` +
+        'Corrígelo o recupéralo de git. No se cambió nada.',
+    );
+  }
+  if (config.tailwind?.css !== undefined) {
+    assertRelative('tailwind.css', config.tailwind.css, 'src/styles.css');
+  }
   for (const name of ['components', 'blocks', 'pages'] as const) {
     const value = config.aliases?.[name];
     if (value === undefined) continue;
@@ -125,8 +145,11 @@ export function allDependencies(pkg: PackageJson | null): Record<string, string>
   return { ...pkg?.devDependencies, ...pkg?.dependencies };
 }
 
-/** `^22.1.0`, `~22.0.0`, `>=22`, `22.1.0` → 22. `latest` → null. */
-export function majorOf(range: string | undefined): number | null {
-  const match = range ? /(\d+)/.exec(range) : null;
-  return match ? Number(match[1]) : null;
+/**
+ * `^22.1.0`, `~22.0.0`, `>=22`, `22.1.0` → 22. Con varias partes (`^3 || ^4`), la mayor. `latest`,
+ * `catalog:` → null.
+ */
+export function majorOf(range: string | null | undefined): number | null {
+  const majors = [...(range ?? '').matchAll(/(?:^|[\s|^~=v])(\d+)/g)].map((match) => +match[1]);
+  return majors.length > 0 ? Math.max(...majors) : null;
 }

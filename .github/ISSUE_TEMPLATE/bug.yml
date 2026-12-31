@@ -1,0 +1,35 @@
+name: Something is wrong · Algo falla
+description: A component, the CLI or the docs do not work as expected. · Un componente, la CLI o la documentación no hacen lo que deberían.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Spanish, both are fine. Security problems go in private: see `SECURITY.md`.
+        En español o en inglés. Los problemas de seguridad van en privado: mira `SECURITY.md`.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected · Qué pasa, y qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it · Cómo reproducirlo
+      description: The smallest template that fails, a link to a repository, or the command and its output. · La plantilla más pequeña que falle, un enlace a un repositorio, o el comando y lo que contestó.
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Component or command, and its version · Componente o comando, y su versión
+      description: '`mimi.json` lists the version of each component. · `mimi.json` anota la versión de cada componente.'
+      placeholder: select 0.12.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Angular, Tailwind CSS, browser and system · Angular, Tailwind CSS, navegador y sistema
+      placeholder: Angular 22.3.4, Tailwind CSS 4.3.3, Chrome 143, Windows 11

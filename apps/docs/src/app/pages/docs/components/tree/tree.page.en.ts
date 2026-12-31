@@ -41,7 +41,7 @@ export const TREE_PAGE_EN: Translation<typeof TREE_PAGE> = {
     sizes: [
       {
         title: 'Sizes',
-        sentence: '`sm`, `md` and `lg` change each row’s height (28, 32 and 36 px) and its text.',
+        sentence: '`sm`, `md` and `lg` change each row’s height (34, 40 and 46 px) and its text.',
       },
     ],
     states: [

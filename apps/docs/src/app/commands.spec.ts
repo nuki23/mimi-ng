@@ -2,8 +2,8 @@
  * El sitio y los READMEs no muestran comandos que no funcionan (tareas 3.9 y L.1). El comando
  * `mimi` no existe ni está anunciado (las tareas 5.3 y 5.4 se quitaron del plan, decisiones D4 a
  * D8): `mimi add`, `mimi list`, `mimi theme` y `mimi update` no pueden aparecer, tampoco como
- * «próximamente». Para actualizar, lo que existe: `ng g mimi` con `--overwrite`, `--partial` y
- * `--dry-run`.
+ * «próximamente». Para actualizar, lo que existe: `ng g mimi` con `--all`, `--adapted`,
+ * `--overwrite`, `--partial` y `--dry-run`.
  *
  * `ng g ui` sigue funcionando (alias del schematic `mimi`), pero no se muestra: la forma
  * principal es `ng g mimi <nombre>` y la larga, `ng g @mimi-ng/cli:ui <nombre>`, que sí se muestra.

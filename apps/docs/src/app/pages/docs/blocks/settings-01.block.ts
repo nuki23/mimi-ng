@@ -1,5 +1,5 @@
 import type { BlockPage } from './block-page.types';
-import { pageFiles, pageInfo } from './page-code';
+import { pageFiles } from './page-code';
 // Los archivos reales del Block, como texto (spec 10: TypeScript no tipa los import attributes).
 // @ts-expect-error
 import tsSource from '@/blocks/settings-01/settings-01' with { loader: 'text' };
@@ -25,15 +25,13 @@ export const SETTINGS_01_BLOCK: BlockPage = {
   usage: {
     note: 'Dale tus datos con `profile`, `preferences`, `sessions` y `plan` (sin ellos, los del ejemplo). La barra aparece cuando el formulario es distinto de esos datos y se va al volver a ellos, al descartar o al guardar. «Delete account» y «Save» son salidas: el Block no confirma ni avisa; aquí, cómo enchufarle `mimi-confirm` y un Toast.',
     code: [
-      '// app.routes.ts (la línea que te da ng g mimi)',
-      pageInfo('settings-01').routeLine,
-      '',
-      '// Conecta tus datos en settings.ts, o úsala dentro de otra página tuya:',
       "import { SettingsPage, type SettingsPageValue } from './pages/settings/settings';",
       "import { injectMimiConfirm } from '@/components/ui/confirm';",
       "import { injectMimiToast } from '@/components/ui/toast';",
+      "import { Account } from './account';",
       '',
       '@Component({',
+      "  selector: 'app-my-settings',",
       '  imports: [SettingsPage],',
       '  template: `<app-settings-page',
       '    [profile]="account.profile()"',
@@ -42,7 +40,8 @@ export const SETTINGS_01_BLOCK: BlockPage = {
       '    (deleteAccount)="remove()"',
       '  />`,',
       '})',
-      'export class AccountPage {',
+      'export class MySettings {',
+      '  protected readonly account = inject(Account);',
       '  private readonly confirm = injectMimiConfirm();',
       '  private readonly toast = injectMimiToast();',
       '  readonly saving = signal(false);',

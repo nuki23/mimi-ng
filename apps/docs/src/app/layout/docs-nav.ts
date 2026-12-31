@@ -78,6 +78,8 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       ready('Estados', '/docs/states'),
       ready('Formularios', '/docs/forms'),
       ready('Iconos', '/docs/icons'),
+      ready('Actualizar', '/docs/updating'),
+      ready('Pruebas', '/docs/testing'),
       ready('Accesibilidad', '/docs/accessibility'),
       ready('Compatibilidad', '/docs/compatibility'),
       ready('Migrar desde PrimeNG / NG-ZORRO', '/docs/migration'),
@@ -96,7 +98,8 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       soon('MCP', '/docs/ai/mcp'),
     ],
   },
-  // Los componentes por categoría, como en el diseño. Calendar, Menu y Chip no tienen página propia.
+  // Los componentes por categoría, como en el diseño. Menu y Chip no tienen página propia: no se
+  // instalan solos (Calendar sí, y la tiene desde la 0.13.0).
   {
     title: 'Formularios',
     kind: 'components',
@@ -115,6 +118,7 @@ export const DOCS_NAV_ES: DocsNavSection[] = [
       component('Switch', 'switch'),
       component('Slider', 'slider'),
       component('Rating', 'rating'),
+      component('Calendar', 'calendar'),
       component('Date Picker', 'date-picker'),
       component('Date Range', 'date-range'),
       component('Time Picker', 'time-picker'),

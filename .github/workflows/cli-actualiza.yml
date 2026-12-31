@@ -1,0 +1,71 @@
+# Actualizar un proyecto de verdad (0.13.0, protección 7). Crea una app con la última versión
+# publicada en npm, le pone lo que le pasa a un proyecto real (CRLF, un archivo que no es UTF-8, un
+# componente modificado, un tema, los Blocks), la actualiza con el paquete del commit y compila los
+# 55 componentes y los 9 Blocks. En Linux y en Windows: es donde más fallaba. Los casos están en
+# `.github/scripts/cli-actualiza.mjs`, que se puede correr en local.
+#
+# Sin secretos ni permisos de escritura. Corre cuando «CLI en proyectos limpios», con el mismo
+# filtro, y no es un check obligatorio de main: eso lo decide el usuario.
+name: Actualizar con la CLI
+
+on:
+  pull_request:
+    paths:
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - 'package.json'
+      - '.github/scripts/cli-actualiza.mjs'
+      - '.github/workflows/cli-actualiza.yml'
+  push:
+    branches: [main, 'auto/**']
+    paths:
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - 'package.json'
+      - '.github/scripts/cli-actualiza.mjs'
+      - '.github/workflows/cli-actualiza.yml'
+  schedule:
+    - cron: '32 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cli-actualiza-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NG_CLI_ANALYTICS: 'false'
+  CI: 'true'
+
+jobs:
+  update:
+    name: Actualizar (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Sin dejar el token en .git/config: después corren paquetes de terceros.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Empaquetar la CLI
+        run: |
+          mkdir -p "$RUNNER_TEMP/pack"
+          pnpm build:cli
+          (cd packages/cli && pnpm pack --pack-destination "$RUNNER_TEMP/pack")
+      - name: Instalar la publicada, actualizar con la del commit y compilar
+        run: node .github/scripts/cli-actualiza.mjs "$(ls "$RUNNER_TEMP"/pack/*.tgz)"

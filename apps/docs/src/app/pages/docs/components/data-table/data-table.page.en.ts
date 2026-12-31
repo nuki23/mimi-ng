@@ -102,7 +102,7 @@ export const DATA_TABLE_PAGE_EN: Translation<typeof DATA_TABLE_PAGE> = {
       {
         default: "'stack' (or the one from provideMimiTable)",
         description:
-          'Below 640 px: each row as a card, or side scroll with the first column fixed.',
+          "Below 640 px: cards, or scrolling. For all of them, `provideMimiTable({ dataTable: 'scroll' })`, from `@/components/ui/table/table-config`.",
       },
       { description: 'Skeleton rows and `aria-busy`.' },
       { description: 'Server mode: `data` is already the page and the table only emits changes.' },

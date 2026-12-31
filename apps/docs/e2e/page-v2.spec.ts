@@ -1,4 +1,4 @@
-import { expect, openDoc, test } from './fixtures';
+import { expect, openDoc, still, test } from './fixtures';
 
 /**
  * La plantilla nueva (1.0-20, primera parte): Button, login-01, Instalación e Introducción. axe
@@ -142,7 +142,7 @@ test('menú lateral: el enlace con el foco del teclado se lee (4,5:1) y su anill
     const link = nav.getByRole('link', { name, exact: true });
     await expect(link).toBeFocused();
     // Cuando la píldora llega, y con el fondo de la página debajo.
-    await page.waitForTimeout(600);
+    await still(page);
     const { text, ring } = await link.evaluate((el) => {
       const context = document.createElement('canvas').getContext('2d')!;
       const paint = (...colors: string[]) => {

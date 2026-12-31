@@ -41,7 +41,7 @@ export const THEME_EN: Translation<typeof THEME_ES> = {
         },
         { label: 'app.config.ts' },
         {
-          text: 'Nube, Tinta and Pop have their own fonts. Mimi does not install them: the command tells you which ones and how to add them. Without them you see the system font. If you prefer the `.css`, import it after `theme-base.css` instead of using `provideMimiTheme()`.',
+          text: 'Nube, Tinta and Pop have their own fonts. Mimi does not install them: the command tells you which ones and how to add them. Without them you see the system font. If you prefer a `.css`, download it from this page ("Download .css", on each theme; the command does not create it) and import it after `theme-base.css` instead of using `provideMimiTheme()`.',
         },
       ],
     },
@@ -57,6 +57,18 @@ export const THEME_EN: Translation<typeof THEME_ES> = {
         },
         {
           text: 'The preset goes in `app.config.ts` with `provideMimiTheme()`; the CSS, in your `styles.css`, after `theme-base.css`. Use one of the two.',
+        },
+      ],
+    },
+    {
+      title: 'Change the theme live',
+      blocks: [
+        {
+          text: 'For a theme menu in your app, call `applyMimiTheme()` with the preset: it replaces the one `provideMimiTheme()` set, without reloading. It does not save the choice: save it yourself and apply it again on startup.',
+        },
+        { label: 'theme-menu.ts' },
+        {
+          text: 'If your content security policy (CSP) needs a `nonce`, pass it as the third argument: `inject(CSP_NONCE)`. Dark mode is separate: the `dark` class ([Customization](/docs/customization)).',
         },
       ],
     },

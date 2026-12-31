@@ -1,5 +1,5 @@
 import type { Translation } from '../../../i18n/translate';
-import { FOUNDATION_TEXTS } from './foundations.data';
+import { FOUNDATION_TEXTS, foundationPackageRows } from './foundations.data';
 import type { FOUNDATIONS_ES } from './foundations.es';
 
 /** Las filas de «Textos e idioma» con los nombres de componente que llevan español traducidos. */
@@ -25,9 +25,8 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
         },
         {
           items: [
-            '`utils/field-state.ts` (the form state: Input, Textarea, Switch, Checkbox, FormField, Select and Pagination).',
-            '`utils/overlay.ts` (position and animation of the panels: Popover, Tooltip, the menus, Select, Dialog, Confirm, Toast and Pagination).',
-            'Other components: Confirm brings Dialog and Button; Toast, Button; Pagination, Button, Input and Select; Dropdown Menu and Context Menu, the menu items (`menu/`).',
+            'Utilities (`utils/`): for example, `field-state.ts`, the form state, with the fields; and `overlay.ts`, the position and animation of the panels, with Popover, Select or Dialog.',
+            'Other components: for example, Confirm brings Dialog and Button; Pagination, Button, Input and Select; Dropdown Menu and Context Menu, the menu items (`menu/`).',
             'Any missing packages (see "Technical base").',
           ],
         },
@@ -41,11 +40,11 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
       title: 'How to import',
       blocks: [
         {
-          text: 'A one-piece component is imported on its own: `MimiButton`, `MimiPagination`. Multi-piece ones come with an array of all their pieces, `Mimi<Nombre>Imports`: Card, Avatar, FormField, Popover, Dropdown Menu, Context Menu, Select, Dialog, Tabs and Toolbar.',
+          text: 'A one-piece component is imported on its own: `MimiButton`, `MimiPagination`. Multi-piece ones come with an array of all their pieces, `Mimi<Name>Imports` (`MimiCardImports`, `MimiSelectImports`…); the "Usage" of each page already includes its own.',
         },
         {},
         {
-          text: 'If you import only one piece, Angular does not recognize the others. With an element (`<mimi-avatar-fallback>`) the build fails, but with an attribute (`mimiPopoverTrigger`) there is no error: the button stays plain HTML and opens nothing. That is why the array is the better choice.',
+          text: 'If you import only one piece, Angular does not recognize the others. With an element (`<mimi-avatar-fallback>`) the build fails, but with an attribute (`mimiPopoverTrigger`) there is no error: the button stays plain HTML and opens nothing. That is why the array is the better choice. There is one exception: a control with `formControlName`, `[(ngModel)]` or `[formField]` and no import compiles, and fails when the page opens (see [Forms](/docs/forms)).',
         },
         {
           text: 'Toast and Confirm have no template: you use them from code, with `injectMimiToast()` and `injectMimiConfirm()`.',
@@ -180,7 +179,7 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
         { title: 'What is up to you' },
         {
           items: [
-            'The name of icon-only buttons: `<button mimiBtn size="icon" aria-label="Cerrar">`.',
+            'The name of icon-only buttons: `<button mimiBtn size="icon" aria-label="Close">`.',
             'The `aria-label` of the regions: Toolbar, Tabs, and each pagination if there is more than one on the page.',
             'The contrast of the colors you change.',
             'Not putting essential information only in a tooltip: it is not shown on touch screens.',
@@ -202,25 +201,7 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
           table: {
             label: 'Technical base',
             columns: ['Uses', 'Components'],
-            rows: [
-              [
-                'Only Angular and Tailwind',
-                'Avatar, Badge, Button, Button Group, Card, Empty, Scroll Area, Separator, Skeleton and Timeline',
-              ],
-              [
-                '@angular/forms (already in your project)',
-                'Input, Input Group, Textarea, Switch, Checkbox and FormField',
-              ],
-              [
-                '@angular/cdk',
-                'Popover and Tooltip (positioning), Dialog, Confirm and Image Preview (dialog), Sheet and Sidebar (sheet), Toast (announcements) and Toolbar (FocusKeyManager)',
-              ],
-              ['@angular/aria and @angular/cdk', 'Select, Dropdown Menu, Context Menu and Tabs'],
-              [
-                '@angular/cdk, plus Select and Input',
-                'Pagination (announcements; the page size selector arrives with @defer)',
-              ],
-            ],
+            rows: foundationPackageRows('en'),
           },
         },
         {
@@ -256,13 +237,10 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
       title: 'Compatibility and updates',
       blocks: [
         {
-          text: 'Mimi is at 0.x. Since 0.9.0, updating should not break your code: until 1.0, a breaking change only goes in when there is no other way, and the CHANGELOG marks it with how to update. It works with Angular 22 or later and Tailwind CSS 4.',
+          text: 'Mimi is at 0.x. Since 0.9.0, updating should not break your code: until 1.0, a breaking change only goes in when there is no other way, and the CHANGELOG marks it with how to update. It works with Angular 22.3 or later and Tailwind CSS 4.',
         },
         {
-          text: 'To update a component, first update `@mimi-ng/cli` and run `ng g mimi <name>` again. It updates the component, what it needs and the theme, if you did not modify them. The unit is the component: if you modified any of its files, none of them is updated (nor the components that depend on it), and a warning tells you why and what to do; `--overwrite` replaces them.',
-        },
-        {
-          text: 'The same goes for the theme: if you modified it, it is not touched. The details are in [Installation](/docs/installation).',
+          text: 'To update, first `@mimi-ng/cli` and then `ng g mimi --all`: it brings the components, the Blocks, their utilities and the theme you have installed up to date in one go. What you modified is not overwritten: if something of yours does not fit the new version, nothing changes and a warning tells you why and what to do. Step by step, in [Updating](/docs/updating).',
         },
       ],
     },
