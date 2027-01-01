@@ -190,10 +190,12 @@ function plainTag(tag: string): string {
   const attributes = [...body.matchAll(ATTRIBUTE)].map(([, key, raw]) => {
     if (raw === undefined) return key;
     const value = /^["']/.test(raw) ? raw.slice(1, -1) : raw;
-    // La coma final de un objeto o una lista; la de una clase (`p-[calc(1px,)]`) es del usuario.
-    const format = /^(?:class|style)$/.test(key)
-      ? (code: string) => code
-      : (code: string) => code.replace(/,(?= ?[}\]])/g, '');
+    // La coma final de un objeto o una lista; la de una clase (`p-[calc(1px,)]`) es del usuario, y
+    // la de una expresión regular (`/[a-z,]/`) también: con una barra, no se toca ninguna.
+    const format = (code: string) =>
+      /^(?:class|style)$/.test(key) || code.includes('/')
+        ? code
+        : code.replace(/,(?= ?[}\]])/g, '');
     const plain = LOOSE_ATTRIBUTE.test(key) ? plainExpression(value, format) : null;
     return `${key}=${JSON.stringify(plain ?? value)}`;
   });

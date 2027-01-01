@@ -1444,20 +1444,20 @@
  * Los valores de partida van en cada pieza y con `:where` (especificidad 0): un botón dentro de una
  * tarjeta no hereda el foco grande de la tarjeta, y cualquier clase los cambia.
  *
- * Las coordenadas no se heredan: cambian con cada movimiento del puntero, y si no, el navegador
- * recalcula el estilo de todo lo que hay dentro de la tarjeta. Las piden `::before` y `::after`.
+ * Las coordenadas se cortan en los hijos: cambian con cada movimiento del puntero, y si no, el
+ * navegador recalcula el estilo de todo lo que hay dentro de la tarjeta. No sirve registrarlas con
+ * `inherits: false`: WebKit no vuelve a pintar `::before` ni `::after` cuando cambian.
  */
-@property --mimi-mx {
-  syntax: '*';
-  inherits: false;
-}
-@property --mimi-my {
-  syntax: '*';
-  inherits: false;
-}
-
 @utility mimi-light {
+  :where(& > *) {
+    --mimi-mx: initial;
+    --mimi-my: initial;
+  }
+
   :where(&) {
+    /* Sin puntero, las coordenadas de la pieza, no las de la tarjeta que la contiene. */
+    --mimi-mx: initial;
+    --mimi-my: initial;
     --mimi-light-spot: 80px;
     --mimi-light-spot-edge: 70px;
     --mimi-light-end: 90%;
@@ -1493,8 +1493,6 @@
 
   /* La de dentro, también con el dedo: en un botón sólido se ve quieta. */
   &:not(input, textarea)::before {
-    --mimi-mx: inherit;
-    --mimi-my: inherit;
     content: '';
     position: absolute;
     inset: var(--mimi-light-inset, 0);
@@ -1526,8 +1524,6 @@
     }
 
     &:not(input, textarea)::after {
-      --mimi-mx: inherit;
-      --mimi-my: inherit;
       content: '';
       position: absolute;
       border-radius: inherit;

@@ -50,6 +50,8 @@ it('la coma final de un objeto de la plantilla es formato; la de una clase, no',
   ).toBe(true);
   expect(sameFormat('a.html', '<p class="a-[f(1,)]"></p>', '<p class="a-[f(1)]"></p>')).toBe(false);
   expect(sameFormat('a.html', '<p class="a-[1,]"></p>', '<p class="a-[1]"></p>')).toBe(false);
+  // En una expresión regular, la coma es del usuario.
+  expect(sameFormat('a.html', '<i [p]="/[a-z,]/"></i>', '<i [p]="/[a-z]/"></i>')).toBe(false);
 });
 
 describe('un cambio del usuario sí cuenta', () => {

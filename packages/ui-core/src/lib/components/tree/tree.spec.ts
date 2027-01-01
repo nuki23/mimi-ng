@@ -579,7 +579,9 @@ describe('MimiTree largo: solo las filas que se ven', () => {
 
   it('pinta las que se ven y un hueco por las demás; al desplazar, las siguientes', async () => {
     const { tree, ids, item, scrollTo } = await mount();
-    expect(ids()).toHaveLength(60);
+    // Las dos primeras partes y la última: Mayús+Tab desde fuera entra en un campo de la última fila.
+    expect(ids()).toHaveLength(90);
+    expect(ids().at(-1)).toBe('c19-49');
     expect(tree.querySelectorAll('[data-slot="gap"]')).toHaveLength(1);
     await scrollTo(510); // La carpeta 10 (cada una ocupa 51 filas).
     expect(item('c10')).not.toBeNull();
@@ -637,12 +639,12 @@ describe('MimiTree largo: solo las filas que se ven', () => {
   it('al imprimir, todas', async () => {
     // Pocas más del límite: pintarlas en jsdom es lento.
     const { ids } = await mount({ nodes: MANY.slice(0, 4) });
-    expect(ids()).toHaveLength(60);
+    expect(ids()).toHaveLength(84);
     window.dispatchEvent(new Event('beforeprint'));
     // Sin esperar: el navegador imprime en cuanto terminan sus avisos.
     expect(ids()).toHaveLength(204);
     window.dispatchEvent(new Event('afterprint'));
-    expect(ids()).toHaveLength(60);
+    expect(ids()).toHaveLength(84);
   });
 
   it('con pocas filas se pintan todas, sin huecos', async () => {

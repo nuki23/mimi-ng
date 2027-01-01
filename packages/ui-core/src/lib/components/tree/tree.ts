@@ -542,7 +542,7 @@ export class MimiTree<T = unknown>
       equal: (a, b) => a.from === b.from && a.to === b.to,
     },
   );
-  /** El nodo con el foco dentro (un campo de tu plantilla): se queda pintado aunque no se vea. */
+  /** El último nodo con el foco dentro (un campo de tu plantilla): sigue pintado aunque no se vea. */
   private readonly holds = signal<string | null>(null);
   /** Se imprime: todas. */
   private readonly all = signal(false);
@@ -564,6 +564,8 @@ export class MimiTree<T = unknown>
     const kept = [this.tabStop(), this.holds()].map((id) =>
       Math.floor(rows.findIndex((row) => row.node.id === id) / PART_SIZE),
     );
+    // La última, siempre: con campos en las filas, Mayús+Tab desde fuera entra en la última.
+    kept.push(Math.floor((rows.length - 1) / PART_SIZE));
     const lines: (Row<T> | Gap)[] = [];
     let order = 0;
     let nodes = 0;

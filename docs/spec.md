@@ -1699,7 +1699,7 @@ Valen para todos los componentes; las pruebas están en `components/accessibilit
   - **La lista necesita un alto máximo** (lo lleva por defecto). Si una clase del usuario se lo quita, se ven todas las opciones y se pintan todas.
   - Las filas pueden tener altos distintos (una plantilla propia): el hueco usa el alto de cada parte ya vista y, para las demás, la media de la primera.
 - **Tablas:** el orden de texto usa un solo `Intl.Collator` y la selección, conjuntos. Las filas que salen de la página no se guardan. Con más de 100 filas en la página, Data Table cambia de estado sin transiciones: «Elegir todas» animaba miles de elementos a la vez. Data Table no pinta por partes: con miles de filas, páginas (por defecto) o modo servidor.
-- **Tree se pinta por partes con más de 150 filas abiertas** (tanda 4), con las mismas medidas que las listas: de 30 en 30 las que se ven, una parte más a cada lado, la de la parada de Tab y la que tenga el foco dentro. Hasta 150, entero, como siempre. No hay entradas nuevas.
+- **Tree se pinta por partes con más de 150 filas abiertas** (tanda 4), con las mismas medidas que las listas: de 30 en 30 las que se ven, una parte más a cada lado, la de la parada de Tab, la que tuvo el foco dentro y la última (con campos en las filas, Mayús+Tab desde fuera entra en la última fila). Hasta 150, entero, como siempre. No hay entradas nuevas.
   - **Se desplace lo que se desplace:** el árbol, una caja de fuera o la página. No hace falta un alto máximo.
   - **Todo cuenta las filas enteras:** las teclas, las letras, las casillas y lo que oye el lector (`aria-level`, `aria-setsize`, `aria-posinset`). Al imprimir se pintan todas.
   - **Las filas que aparecen al desplazar no entran con movimiento**; las de una rama que se abre, sí.
