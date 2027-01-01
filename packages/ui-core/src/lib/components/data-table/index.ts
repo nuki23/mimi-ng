@@ -1,4 +1,3 @@
-// Solo la API pública: MimiTableOutlet es interno (se queda en './data-table').
 export {
   type MimiTableCellContext,
   type MimiTableColumn,

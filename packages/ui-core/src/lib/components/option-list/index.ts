@@ -1,4 +1,4 @@
-// Solo la API pública: MimiOptionList, MimiListOutlet y las funciones de secciones son internos
+// Solo la API pública: MimiOptionList y las funciones de secciones son internos
 // (se quedan en './option-list', para los componentes de Mimi que tienen lista).
 export {
   MimiHighlight,

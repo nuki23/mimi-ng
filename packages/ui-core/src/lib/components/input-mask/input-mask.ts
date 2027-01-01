@@ -5,7 +5,6 @@ import {
   ElementRef,
   booleanAttribute,
   computed,
-  inject,
   input,
   model,
   output,

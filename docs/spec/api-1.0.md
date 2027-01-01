@@ -5,7 +5,7 @@ Revisión de la API de ui-core de la tanda 2 de la 0.9.0 (26/11/2026, modo autó
 1. La **convención**: nombres, sufijos, entradas comunes, eventos, textos, configuración global y tokens.
 2. Los **cambios** que la aplican (C1 a C9), con su motivo y si son RUPTURA (todos con su «Cómo actualizar» en el CHANGELOG «Por publicar»).
 3. Las **decisiones del usuario** (P1 a P6, del 29/11/2026): cosas de gusto que quedaron pendientes en la revisión y que se aplicaron después.
-4. El **inventario**, componente por componente: piezas, selectores, entradas, salidas, textos, variables propias y exports del `index.ts`. Los exports son la lista fija: `packages/ui-core/src/lib/api-1.0.spec.ts` la compara con los `index.ts` y falla si algo entra o sale sin pasar por aquí.
+4. El **inventario**, componente por componente: piezas, selectores, entradas, salidas, textos, variables propias y exports del `index.ts`. Los exports son la lista fija: `packages/ui-core/src/lib/rules/api-1.0.spec.ts` la compara con los `index.ts` y falla si algo entra o sale sin pasar por aquí.
 
 El inventario se escribió **antes de cambiar nada**, con cada inconsistencia marcada (⚠C1… ⚠P6); después de aplicar un cambio, la marca pasa a ✔ y el nombre a su forma nueva.
 
@@ -645,7 +645,7 @@ Agregado en la 0.9.4 (G5.1, D14), después de congelar la API: es una adición, 
 
 - **Variables propias** (`--mimi-…`): table-bg, table-cell-px, table-font-size, table-head-bg, table-head-h, table-head-height, table-row-h, table-row-height, table-row-hover, table-row-selected.
 - **Exports** (`index.ts`): `MIMI_TABLE_CONFIG`, `MIMI_TABLE_CONFIG_DEFAULT`, `MimiCaption`, `MimiRowColumn`, `MimiRowToggle`, `MimiTable`, `MimiTableConfig`, `MimiTableFilters`, `MimiTableImports`, `MimiTableMobile`, `MimiTableRow`, `MimiTableSort`, `MimiTableSortHandle`, `MimiTableState`, `MimiTableStateColumn`, `MimiTableStateOptions`, `MimiTbody`, `MimiTd`, `MimiTh`, `MimiThead`, `MimiTr`, `mimiCompareValues`, `mimiFilterSortRows`, `mimiNextSort`, `mimiTableState`, `provideMimiTable`.
-- Fuera del índice (✔C8, en `table.ts` y `table-state.ts`; los usa Data Table): MIMI_TABLE_CELL, MIMI_TABLE_CELL_BG, MIMI_TABLE_HEAD, MIMI_TABLE_SCROLL_CELL, MIMI_TABLE_SORT_BUTTON, MIMI_TABLE_SORT_ICON, MIMI_TABLE_STACK, MimiThOutlet (la usa la plantilla de `MimiTh`), mimiLabelCells, mimiClearStackRoles y MIMI_DEFAULT_ROW_ID.
+- Fuera del índice (✔C8, en `table.ts` y `table-state.ts`; los usa Data Table): MIMI_TABLE_CELL, MIMI_TABLE_CELL_BG, MIMI_TABLE_HEAD, MIMI_TABLE_SCROLL_CELL, MIMI_TABLE_SORT_BUTTON, MIMI_TABLE_SORT_ICON, MIMI_TABLE_STACK, mimiLabelCells, mimiClearStackRoles y MIMI_DEFAULT_ROW_ID.
 
 ### tabs
 
@@ -657,7 +657,7 @@ Agregado en la 0.9.4 (G5.1, D14), después de congelar la API: es una adición, 
 | `MimiTabs`       | `mimi-tabs`                 | `size`, `[(value)]`, `variant`, `orientation`, `preserveContent`, `panelClass`, comunes: aria-label, aria-labelledby, class | —       |
 
 - **Variables propias** (`--mimi-…`): tabs-active-fg, tabs-count, tabs-fg, tabs-h-p, tabs-h-u, tabs-height, tabs-index, tabs-indicator, tabs-pill-active, tabs-pill-bg, tabs-pill-shadow, tabs-spring, tabs-text-p.
-- **Exports** (`index.ts`): `MimiTab`, `MimiTabElement`, `MimiTabLabel`, `MimiTabs`, `MimiTabsImports`, `MimiTabsVariant`.
+- **Exports** (`index.ts`): `MimiTab`, `MimiTabElement`, `MimiTabLabel`, `MimiTabs`, `MimiTabsImports`, `MimiTabsOrientation`, `MimiTabsVariant`.
 
 ### tags-input
 

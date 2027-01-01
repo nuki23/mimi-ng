@@ -277,8 +277,8 @@ describe('MimiSortableList', () => {
   });
 
   it('regresión NG0103: la plantilla propia sigue el índice y el agarre sin repetir la detección', async () => {
-    // MimiSortableOutlet recibía un objeto de contexto nuevo en cada detección de cambios y su
-    // efecto se repetía sin fin (NG0103, G3.2). Recibe cada dato por separado.
+    // La salida recibía un contexto nuevo en cada detección de cambios y su efecto se repetía sin fin
+    // (NG0103, G3.2).
     const errors = vi.spyOn(console, 'error');
     const { fixture, host, list, handles } = await setup();
     const contents = () =>

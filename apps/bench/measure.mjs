@@ -83,13 +83,30 @@ const CASES = {
   },
   tree: {
     query: 'c=tree',
-    max: 1000,
     steps: [
       ['abrir todo', (page) => page.locator('#open').click(), 3000],
       ['marcar una carpeta', (page) => page.locator('[role=treeitem]').first().click(), 1500],
       ['20 flechas', (page) => press(page, 'ArrowDown', 20), 1500],
     ],
   },
+  // Poner muchas piezas pequeñas de una vez, y la tabla de HTML para comparar.
+  ...Object.fromEntries(
+    [
+      ['buttons', 'botones'],
+      ['checkboxes', 'casillas'],
+      ['inputs', 'campos'],
+      ['options', 'Select con opciones declaradas'],
+      ['table', 'filas de Table', Infinity],
+      ['native-table', 'filas de una tabla de HTML', Infinity],
+    ].map(([what, name, max = 1000]) => [
+      `montar ${name}`,
+      {
+        query: `c=mount&what=${what}`,
+        max,
+        steps: [['mostrar', (page) => page.locator('#show').click(), 5000]],
+      },
+    ]),
+  ),
 };
 
 async function press(page, key, times) {

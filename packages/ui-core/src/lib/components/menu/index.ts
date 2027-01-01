@@ -1,4 +1,4 @@
-// Solo la API pública. Las piezas internas (MimiMenuPanel, MimiMenuOutlet, MIMI_MENU_HOST…) se
+// Solo la API pública. Las piezas internas (MimiMenuPanel, MIMI_MENU_HOST…) se
 // importan desde './menu' y solo las usan Dropdown Menu y Context Menu.
 export {
   MimiMenuCheckboxItem,

@@ -107,6 +107,7 @@ export class MimiChip {
 /**
  * Anuncios de agregar y quitar, con el `LiveAnnouncer` del CDK en `polite` («angular agregada»).
  * Se llama en el contexto de inyección (al declarar una propiedad).
+ * @internal
  */
 export function injectMimiChipAnnouncer(): {
   added: (label: string) => void;

@@ -116,4 +116,29 @@ describe('API pública congelada (docs/spec/api-1.0.md)', () => {
     });
     expect(differences).toEqual([]);
   });
+
+  // El archivo se copia y se puede importar por su ruta: lo que no es API tiene que decirlo ahí.
+  it('lo que un componente exporta y su index.ts no, lleva @internal', () => {
+    const unmarked = folders()
+      .filter(({ name }) => name !== 'utils' && name !== 'theme')
+      .flatMap(({ name, index }) => {
+        const dir = path.dirname(index);
+        const open = new Set(indexExports(index));
+        return fs
+          .readdirSync(dir, { withFileTypes: true })
+          .map((entry) => entry.name)
+          .filter((file) => file.endsWith('.ts') && !/(^index|\.spec)\.ts$/.test(file))
+          .flatMap((file) => {
+            const src = fs.readFileSync(path.join(dir, file), 'utf8');
+            return declared(path.join(dir, file))
+              .filter((n) => !open.has(n))
+              .filter((n) => {
+                const at = src.search(new RegExp(`^export [a-z ]*\\b${n}\\b`, 'm'));
+                return !src.slice(src.lastIndexOf('/**', at), at).includes('@internal');
+              })
+              .map((n) => `${name}/${file}: ${n}`);
+          });
+      });
+    expect(unmarked).toEqual([]);
+  });
 });

@@ -2,13 +2,10 @@ import { CdkConnectedOverlay, type ConnectedOverlayPositionChange } from '@angul
 import {
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
   Directive,
   ElementRef,
   HostAttributeToken,
-  Injector,
   TemplateRef,
-  afterNextRender,
   computed,
   contentChild,
   effect,
@@ -22,12 +19,7 @@ import {
 import { MimiMenuItemsImports } from '@/components/ui/menu';
 import { MimiMenuPanel } from '@/components/ui/menu/menu';
 import { MimiSized } from '@/components/ui/utils/size';
-import {
-  MIMI_OVERLAY_CONFIG,
-  type MimiOverlayPresentation,
-  type MimiResolvedPresentation,
-  mimiResolvePresentation,
-} from '@/components/ui/utils/overlay-config';
+import type { MimiOverlayPresentation } from '@/components/ui/utils/overlay-config';
 import {
   MIMI_SHEET_EDGE_CLASSES,
   MIMI_SHEET_MENU_CLASSES,
@@ -41,8 +33,8 @@ import {
   type MimiOverlaySide,
   mimiConnectedPositions,
   mimiPlacedSide,
-  mimiWaitForExit,
 } from '@/components/ui/utils/overlay';
+import { MimiPresence } from '@/components/ui/utils/presence';
 
 /*
  * Dropdown Menu: panel a 8px del
@@ -76,8 +68,8 @@ let nextId = 0;
     <!-- En el teléfono: el mismo menú, en la hoja inferior. -->
     <ng-template
       mimiSheet
-      [mimiSheetOpen]="mode() !== 'popover' && open()"
-      [mimiSheetSide]="mode() === 'fullscreen' ? 'full' : 'bottom'"
+      [mimiSheetOpen]="presence.inSheet()"
+      [mimiSheetSide]="presence.mode() === 'fullscreen' ? 'full' : 'bottom'"
       [mimiSheetTitle]="sheetTitle() || ariaLabel() || triggerText()"
       [mimiSheetSize]="sized.effective()"
       [mimiSheetClass]="sheetEdgeClasses()"
@@ -104,13 +96,13 @@ let nextId = 0;
       [mimiOverlayReturnFocus]="trigger()?.element"
       (mimiOverlayOutOfView)="close(false)"
       [cdkConnectedOverlayOrigin]="originElement()!"
-      [cdkConnectedOverlayOpen]="rendered() && mode() === 'popover'"
+      [cdkConnectedOverlayOpen]="presence.rendered()"
       [cdkConnectedOverlayPositions]="positions()"
       [cdkConnectedOverlayViewportMargin]="viewportMargin"
       [cdkConnectedOverlayDisableClose]="true"
       cdkConnectedOverlayUsePopover="inline"
       cdkConnectedOverlayTransformOriginOn="[data-mimi-overlay-panel]"
-      (detach)="onDetach()"
+      (detach)="presence.detached()"
       (overlayOutsideClick)="close(false)"
       (positionChange)="onPositionChange($event)"
     >
@@ -120,7 +112,7 @@ let nextId = 0;
           [menuId]="menuId"
           [label]="ariaLabel() ?? ''"
           [labelledBy]="trigger()?.id"
-          [state]="state()"
+          [state]="presence.state()"
           [side]="placedSide()"
           [align]="align()"
           [initialFocus]="focusTarget"
@@ -142,14 +134,11 @@ let nextId = 0;
     // como en Popover, Select y Combobox (08/12/2026).
     '[attr.align]': 'null',
     '[attr.data-state]': 'open() ? "open" : "closed"',
-    '[attr.data-presentation]': 'open() ? mode() : null',
+    '[attr.data-presentation]': 'open() ? presence.mode() : null',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MimiDropdownMenu {
-  private readonly document = inject(DOCUMENT);
-  private readonly injector = inject(Injector);
-
   /** Abierto o cerrado. Admite `[(open)]`. */
   readonly open = model(false);
   /** Lado preferido. Si no cabe, pasa al lado opuesto. */
@@ -171,9 +160,7 @@ export class MimiDropdownMenu {
    */
   readonly sheetClass = input('');
 
-  private readonly overlayConfig = inject(MIMI_OVERLAY_CONFIG);
-  /** La presentación de esta apertura (se elige al abrir). */
-  protected readonly mode = signal<MimiResolvedPresentation>('popover');
+  protected readonly presence = new MimiPresence(this.open);
   /** En la hoja, el menú no lleva su caja (la pone la hoja) y sus ítems son como los de Select. */
   protected readonly sheetPanelClasses = computed(() =>
     cn(this.userClass(), MIMI_SHEET_MENU_CLASSES),
@@ -194,9 +181,6 @@ export class MimiDropdownMenu {
   /** id del menú (aria-controls del trigger). */
   readonly menuId = `mimi-dropdown-menu-${nextId++}`;
 
-  /** El panel está en el DOM (también mientras dura la animación de salida). */
-  protected readonly rendered = signal(false);
-  protected readonly state = signal<'open' | 'closed'>('closed');
   protected readonly placedSide = signal<MimiDropdownMenuSide>('bottom');
   protected readonly viewportMargin = MIMI_VIEWPORT_MARGIN;
 
@@ -207,8 +191,6 @@ export class MimiDropdownMenu {
 
   /** A qué ítem va el foco al abrir: el primero, o el último si se abrió con ↑. */
   protected focusTarget: 'first' | 'last' = 'first';
-  /** Cuenta los cierres: si se vuelve a abrir durante la animación de salida, no se desmonta. */
-  private closing = 0;
   /** Si el próximo cierre devuelve el foco al trigger. */
   private refocus = true;
 
@@ -240,58 +222,17 @@ export class MimiDropdownMenu {
   }
 
   private show(): void {
-    this.closing++;
-    if (!this.rendered()) {
-      this.mode.set(
-        mimiResolvePresentation(
-          this.presentation(),
-          'sheet',
-          this.overlayConfig,
-          this.document.defaultView,
-        ),
-      );
-    }
-    // En la hoja, la abre y la cierra `mimiSheet`; el foco vuelve solo (cdk).
-    if (this.mode() !== 'popover') {
-      this.state.set('open');
-      return;
-    }
     this.placedSide.set(this.side());
-    this.state.set('open');
     // Reabierto durante la animación de salida: el panel sigue montado.
-    if (this.rendered()) this.panel()?.focusItem(this.focusTarget);
-    else this.rendered.set(true);
+    if (this.presence.enter(this.presentation(), 'sheet') === 'mounted') {
+      this.panel()?.focusItem(this.focusTarget);
+    }
   }
 
   private hide(): void {
-    if (this.mode() !== 'popover') {
-      this.state.set('closed');
-      this.refocus = true;
-      return;
-    }
-    if (!this.rendered()) return;
-    this.state.set('closed');
-    const panel = this.panel()?.element;
-    const active = this.document.activeElement;
-    const focusInside = !active || active === this.document.body || panel?.contains(active);
-    if (this.refocus && focusInside) this.trigger()?.element.focus();
+    const focus = this.refocus ? () => this.trigger()?.element.focus() : undefined;
     this.refocus = true;
-    const closing = ++this.closing;
-    afterNextRender(
-      {
-        read: () => {
-          void mimiWaitForExit(panel).then(() => {
-            if (closing === this.closing) this.rendered.set(false);
-          });
-        },
-      },
-      { injector: this.injector },
-    );
-  }
-
-  protected onDetach(): void {
-    this.rendered.set(false);
-    if (this.open()) this.open.set(false);
+    this.presence.exit(this.panel()?.element, { focus });
   }
 
   protected onPositionChange({ connectionPair }: ConnectedOverlayPositionChange): void {

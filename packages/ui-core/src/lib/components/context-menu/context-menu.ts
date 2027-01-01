@@ -15,7 +15,6 @@ import {
   ElementRef,
   Injector,
   TemplateRef,
-  afterNextRender,
   booleanAttribute,
   computed,
   contentChild,
@@ -31,12 +30,7 @@ import {
 import { MimiMenuItemsImports } from '@/components/ui/menu';
 import { MimiMenuPanel } from '@/components/ui/menu/menu';
 import { MimiSized } from '@/components/ui/utils/size';
-import {
-  MIMI_OVERLAY_CONFIG,
-  type MimiOverlayPresentation,
-  type MimiResolvedPresentation,
-  mimiResolvePresentation,
-} from '@/components/ui/utils/overlay-config';
+import type { MimiOverlayPresentation } from '@/components/ui/utils/overlay-config';
 import {
   MIMI_SHEET_EDGE_CLASSES,
   MIMI_SHEET_MENU_CLASSES,
@@ -48,8 +42,8 @@ import {
   MimiOverlayFollow,
   mimiConnectedPositions,
   mimiPointPositions,
-  mimiWaitForExit,
 } from '@/components/ui/utils/overlay';
+import { MimiPresence } from '@/components/ui/utils/presence';
 
 /*
  * Context Menu: el menú aparece en el
@@ -85,8 +79,8 @@ const handled = new WeakSet<Event>();
     <!-- En el teléfono: el menú en la hoja inferior, no en el punto. -->
     <ng-template
       mimiSheet
-      [mimiSheetOpen]="mode() !== 'popover' && open()"
-      [mimiSheetSide]="mode() === 'fullscreen' ? 'full' : 'bottom'"
+      [mimiSheetOpen]="presence.inSheet()"
+      [mimiSheetSide]="presence.mode() === 'fullscreen' ? 'full' : 'bottom'"
       [mimiSheetTitle]="sheetTitle() || ariaLabel() || null"
       [mimiSheetSize]="sized.effective()"
       [mimiSheetClass]="sheetEdgeClasses()"
@@ -114,7 +108,7 @@ const handled = new WeakSet<Event>();
       [mimiOverlayReturnFocus]="returnFocusTarget()"
       (mimiOverlayOutOfView)="close(false)"
       [cdkConnectedOverlayOrigin]="origin()!"
-      [cdkConnectedOverlayOpen]="rendered() && mode() === 'popover'"
+      [cdkConnectedOverlayOpen]="presence.rendered()"
       [cdkConnectedOverlayPositions]="positions()"
       [cdkConnectedOverlayViewportMargin]="viewportMargin"
       [cdkConnectedOverlayDisableClose]="true"
@@ -132,7 +126,7 @@ const handled = new WeakSet<Event>();
             [context]="context()"
             [menuId]="menuId"
             [label]="ariaLabel() ?? ''"
-            [state]="state()"
+            [state]="presence.state()"
             [size]="sized.effective()"
             [class]="userClass()"
             (closeRequest)="close($event)"
@@ -147,7 +141,7 @@ const handled = new WeakSet<Event>();
     '[attr.class]': 'null',
     '[attr.aria-label]': 'null',
     '[attr.data-state]': 'open() ? "open" : "closed"',
-    '[attr.data-presentation]': 'open() ? mode() : null',
+    '[attr.data-presentation]': 'open() ? presence.mode() : null',
     '[attr.data-disabled]': 'disabled() ? "" : null',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -175,9 +169,7 @@ export class MimiContextMenu {
    */
   readonly sheetClass = input('');
 
-  private readonly overlayConfig = inject(MIMI_OVERLAY_CONFIG);
-  /** La presentación de esta apertura (se elige al abrir). */
-  protected readonly mode = signal<MimiResolvedPresentation>('popover');
+  protected readonly presence = new MimiPresence(this.open);
   /** En la hoja, el menú no lleva su caja (la pone la hoja) y sus ítems son como los de Select. */
   protected readonly sheetPanelClasses = computed(() =>
     cn(this.userClass(), MIMI_SHEET_MENU_CLASSES),
@@ -193,9 +185,6 @@ export class MimiContextMenu {
 
   readonly menuId = `mimi-context-menu-${nextId++}`;
 
-  /** El panel está en el DOM (también mientras dura la animación de salida). */
-  protected readonly rendered = signal(false);
-  protected readonly state = signal<'open' | 'closed'>('closed');
   /** Cambia en cada apertura para recrear el menú (ítem activo y submenús desde cero). */
   protected readonly openKey = signal(0);
   protected readonly origin = signal<FlexibleConnectedPositionStrategyOrigin | null>(null);
@@ -245,7 +234,6 @@ export class MimiContextMenu {
   private previousFocus: HTMLElement | null = null;
   /** timeStamp del último Shift+F10 o tecla de menú. */
   private keyAt: number | null = null;
-  private closing = 0;
   private refocus = true;
   private warnedLabel = false;
 
@@ -288,7 +276,7 @@ export class MimiContextMenu {
       event.button === -1 ||
       (this.keyAt !== null && event.timeStamp - this.keyAt < KEYBOARD_WINDOW);
     this.keyAt = null;
-    if (!this.rendered()) {
+    if (!this.presence.rendered()) {
       const active = this.document.activeElement;
       this.previousFocus = active instanceof HTMLElement ? active : null;
     }
@@ -297,7 +285,7 @@ export class MimiContextMenu {
     this.byPointer.set(!keyboard);
     const target = event.target instanceof Element ? event.target : trigger.element;
     this.origin.set(keyboard ? target : { x: event.clientX, y: event.clientY });
-    if (this.rendered()) this.reopen();
+    if (this.presence.rendered()) this.reopen();
     this.open.set(true);
   }
 
@@ -309,7 +297,6 @@ export class MimiContextMenu {
   }
 
   private show(): void {
-    this.closing++;
     if (!this.origin()) {
       // Abierto desde el código: junto al primer trigger.
       const first = this.triggers.values().next().value;
@@ -323,52 +310,22 @@ export class MimiContextMenu {
       this.origin.set(first.element);
     }
     this.warnMissingLabel();
-    if (!this.rendered() && this.state() === 'closed') {
-      this.mode.set(
-        mimiResolvePresentation(
-          this.presentation(),
-          'sheet',
-          this.overlayConfig,
-          this.document.defaultView,
-        ),
-      );
+    if (this.presence.enter(this.presentation(), 'sheet') === 'mounted') {
+      this.openKey.update((key) => key + 1);
     }
-    this.state.set('open');
-    // En la hoja, la abre y la cierra `mimiSheet`; el foco vuelve solo (cdk).
-    if (this.mode() !== 'popover') return;
-    if (this.rendered()) this.openKey.update((key) => key + 1);
-    else this.rendered.set(true);
   }
 
   private hide(): void {
-    if (this.mode() !== 'popover') {
-      this.state.set('closed');
-      this.refocus = true;
-      this.origin.set(null);
-      this.activeTrigger.set(null);
-      return;
-    }
-    if (!this.rendered()) return;
-    this.state.set('closed');
-    const panel = this.panel()?.element;
-    const active = this.document.activeElement;
-    const focusInside = !active || active === this.document.body || panel?.contains(active);
-    if (this.refocus && focusInside) this.restoreFocus();
+    const focus = this.refocus ? () => this.restoreFocus() : undefined;
     this.refocus = true;
-    const closing = ++this.closing;
-    afterNextRender(
-      {
-        read: () => {
-          void mimiWaitForExit(panel).then(() => {
-            if (closing !== this.closing) return;
-            this.rendered.set(false);
-            this.origin.set(null);
-            this.activeTrigger.set(null);
-          });
-        },
-      },
-      { injector: this.injector },
-    );
+    // En la hoja no hay panel que esperar.
+    if (!this.presence.rendered()) this.forgetOrigin();
+    this.presence.exit(this.panel()?.element, { focus, unmounted: () => this.forgetOrigin() });
+  }
+
+  private forgetOrigin(): void {
+    this.origin.set(null);
+    this.activeTrigger.set(null);
   }
 
   /** El elemento que tenía el foco antes de abrir o, si ya no está, el trigger (si es enfocable). */
@@ -387,11 +344,9 @@ export class MimiContextMenu {
   protected onDetach(): void {
     // El CDK lo cerró solo (scroll): el foco estaba en el menú, que ya no existe.
     const wasOpen = this.open();
-    this.rendered.set(false);
-    this.origin.set(null);
-    this.activeTrigger.set(null);
+    this.presence.detached();
+    this.forgetOrigin();
     if (!wasOpen) return;
-    this.open.set(false);
     const active = this.document.activeElement;
     if (!active || active === this.document.body) this.restoreFocus();
   }

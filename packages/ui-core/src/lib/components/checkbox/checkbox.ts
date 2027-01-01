@@ -10,34 +10,23 @@ import {
   viewChild,
 } from '@angular/core';
 import type { FormCheckboxControl } from '@angular/forms/signals';
+import { MIMI_CHECKBOX_BOX_STYLES } from '@/components/ui/utils/checkbox-box';
 import { cn } from '@/components/ui/utils/cn';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   buttonFocusOutsideStyles,
   controlDisabledStyles,
 } from '@/components/ui/utils/control-styles';
-import { choicePressStyles } from '@/components/ui/utils/field-styles';
 import {
   MIMI_FIELD_CONTROL,
   type MimiFieldControl,
   injectFieldState,
 } from '@/components/ui/utils/field-state';
 
-let nextId = 0;
+// Hasta la 0.12.0 estaba aquí: un Tree modificado la importa de este archivo.
+export { MIMI_CHECKBOX_BOX_STYLES };
 
-/**
- * La caja de la casilla (22px; marcada o mixta, el color del botón sólido con un anillo por
- * dentro; con el tema «Simple», 16px y `primary` con su sombra), según su
- * `data-state="checked | indeterminate | unchecked"`. La usa también el Tree para dibujar sus
- * casillas sin un control enfocable dentro del nodo.
- */
-export const MIMI_CHECKBOX_BOX_STYLES = cn(
-  'relative mimi-touch inline-flex size-[var(--mimi-checkbox-s,var(--mimi-checkbox-size,1rem))] shrink-0 items-center justify-center rounded-[var(--mimi-checkbox-radius,var(--mimi-radius-sm))] border-[length:var(--mimi-border-width,1px)] border-[color:var(--mimi-checkbox-border,var(--mimi-input))] bg-input-background text-[color:var(--mimi-checkbox-check,var(--mimi-primary-solid-foreground,var(--mimi-primary-foreground)))]',
-  // Clic: se hunde poco y le crece el halo, como Button (utils/field-styles, profundidad B).
-  'mimi-transition',
-  choicePressStyles,
-  'not-data-[state=unchecked]:border-[color:var(--mimi-primary-edge,color-mix(in_srgb,var(--mimi-checkbox-checked-bg,var(--mimi-primary))_var(--mimi-choice-edge,100%),transparent))] not-data-[state=unchecked]:bg-[color:var(--mimi-checkbox-checked-bg,var(--mimi-primary-solid,var(--mimi-primary)))] not-data-[state=unchecked]:shadow-[shadow:var(--mimi-choice-check-shadow,var(--mimi-shadow-primary))]',
-);
+let nextId = 0;
 
 /**
  * Casilla de verificación:

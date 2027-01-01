@@ -4,11 +4,9 @@ import {
   Component,
   DOCUMENT,
   Directive,
-  type EmbeddedViewRef,
   InjectionToken,
   type Signal,
   TemplateRef,
-  ViewContainerRef,
   computed,
   contentChild,
   effect,
@@ -18,7 +16,6 @@ import {
   linkedSignal,
   model,
   output,
-  untracked,
   viewChild,
 } from '@angular/core';
 import { MimiDialog, MimiDialogContent } from '@/components/ui/dialog';
@@ -33,6 +30,7 @@ import {
   mimiNormalizeText,
 } from '@/components/ui/option-list/option-list';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { buttonFocusStyles } from '@/components/ui/utils/control-styles';
 import { MimiLight, lightStyles } from '@/components/ui/utils/light';
 import { listItemActiveStyles } from '@/components/ui/utils/list-pill';
@@ -115,39 +113,6 @@ export class MimiCommandIcon<T = any> {
  */
 @Directive({ selector: '[mimiCommandEmpty]', host: { 'data-slot': 'empty-action' } })
 export class MimiCommandEmpty {}
-
-/**
- * Uso interno: pinta la plantilla del ícono. Recibe el comando (siempre el mismo objeto de
- * `items`), no un contexto nuevo en cada detección de cambios (NG0103); sin
- * `NgTemplateOutlet`, que lleva `@angular/common` al JS inicial del sitio.
- * @internal No forma parte de la API de Mimi.
- */
-@Directive({ selector: '[mimiCommandOutlet]' })
-export class MimiCommandOutlet {
-  readonly template = input.required<TemplateRef<MimiCommandIconContext>>({
-    alias: 'mimiCommandOutlet',
-  });
-  readonly item = input.required<MimiCommandItem>({ alias: 'mimiCommandOutletItem' });
-
-  private readonly viewContainer = inject(ViewContainerRef);
-  private view: EmbeddedViewRef<MimiCommandIconContext> | null = null;
-  private rendered: TemplateRef<MimiCommandIconContext> | null = null;
-
-  private readonly render = effect(() => {
-    const template = this.template();
-    const item = this.item();
-    untracked(() => {
-      if (this.view && this.rendered === template) {
-        this.view.context.$implicit = item;
-        this.view.markForCheck();
-        return;
-      }
-      this.viewContainer.clear();
-      this.rendered = template;
-      this.view = this.viewContainer.createEmbeddedView(template, { $implicit: item });
-    });
-  });
-}
 
 /** Uso interno: lo que `mimi-command-dialog` pasa a la paleta de dentro. */
 interface MimiCommandHost {
@@ -288,7 +253,7 @@ const toOption = (item: MimiCommandItem): MimiListOption<MimiCommandItem> => ({
 @Component({
   selector: 'mimi-command',
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
-  imports: [Combobox, ComboboxPopup, MimiOptionList, MimiHighlight, MimiCommandOutlet, MimiLight],
+  imports: [Combobox, ComboboxPopup, MimiOptionList, MimiHighlight, MimiOutlet, MimiLight],
   template: `
     <div data-slot="search" mimiLight [class]="searchClasses">
       <svg
@@ -405,7 +370,10 @@ const toOption = (item: MimiCommandItem): MimiListOption<MimiCommandItem> => ({
     <ng-template #item let-option let-query="query">
       @if (iconTemplate(); as iconTemplate) {
         <span data-slot="icon" [class]="iconBoxClasses(option.value)">
-          <ng-container [mimiCommandOutlet]="iconTemplate" [mimiCommandOutletItem]="option.value" />
+          <ng-container
+            [mimiOutlet]="iconTemplate"
+            [mimiOutletContext]="{ $implicit: option.value }"
+          />
         </span>
       }
       <mimi-highlight [class]="labelClasses(option.value)" [text]="option.label" [query]="query" />

@@ -24,8 +24,9 @@
 /* Las utilidades con clases (la hoja común, `utils/sheet.ts`, 22/11/2026): esta hoja va después
    de la global; si trae `size-[30px]` (de Dialog) sin el `max-sm:size-10` de la hoja, lo pisa. */
 @source '../../../packages/ui-core/src/lib/utils/sheet.ts';
-/* Los estados de los campos, y el panel de «Uso» con su tarjeta (0.11.0): ya no van en la global. */
-@source '../../../packages/ui-core/src/lib/utils/field-styles.ts';
+/* Los estados de los campos, y el panel de «Uso» con su tarjeta (0.11.0), la caja de Checkbox y el
+   disparador de las fechas (0.13.0): ya no van en la global. */
+@source '../../../packages/ui-core/src/lib/utils/{checkbox-box,date-field,field-styles}.ts';
 /* Lo elegido en alto contraste: solo lo usan Color Picker e Image Preview (0.11.1). */
 @source '../../../packages/ui-core/src/lib/utils/picked.ts';
 @source './app/page-v2/example-card.ts';

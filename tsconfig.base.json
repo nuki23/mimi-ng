@@ -13,7 +13,6 @@
     "module": "preserve",
     "resolveJsonModule": true,
     "paths": {
-      "@mimi-ng/ui-core": ["./packages/ui-core/src/index.ts"],
       "@mimi-ng/cli/package.json": ["./packages/cli/package.json"],
       "@mimi-ng/cli/registry.json": ["./packages/cli/src/registry.json"],
       "@/components/ui/utils": ["./packages/ui-core/src/lib/utils/index.ts"],

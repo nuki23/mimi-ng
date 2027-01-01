@@ -7,11 +7,9 @@ import {
   Component,
   DestroyRef,
   Directive,
-  type EmbeddedViewRef,
   ElementRef,
   Renderer2,
-  TemplateRef,
-  ViewContainerRef,
+  type TemplateRef,
   afterRenderEffect,
   booleanAttribute,
   computed,
@@ -26,6 +24,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import {
   MimiListPill,
   type MimiListPillMode,
@@ -174,7 +173,7 @@ export class MimiOptionItem<T = unknown> {
   });
 }
 
-/** Las `<mimi-option>` en el orden del DOM, con las de un mismo `<mimi-optgroup>` juntas. */
+/** @internal Las `<mimi-option>` en el orden del DOM, con las de un mismo `<mimi-optgroup>` juntas. */
 export function mimiDeclaredOptions<T>(
   items: readonly MimiOptionItem<T>[],
 ): (MimiListOption<T> | MimiListOptionGroup<T>)[] {
@@ -208,14 +207,14 @@ export function mimiNormalizeText(text: string): string {
 export const mimiDefaultListFilter: MimiListFilter = (option, query) =>
   mimiNormalizeText(option.label).includes(mimiNormalizeText(query));
 
-/** Una fila de la lista, con su clave interna (aria compara por identidad). */
+/** @internal Una fila de la lista, con su clave interna (aria compara por identidad). */
 export interface MimiListRow<T = unknown> {
   /** Posición en la lista completa: estable aunque se filtre. */
   key: string;
   option: MimiListOption<T>;
 }
 
-/** Una sección: las opciones sueltas seguidas, o un grupo con su etiqueta. */
+/** @internal Una sección: las opciones sueltas seguidas, o un grupo con su etiqueta. */
 export interface MimiListSection<T = unknown> {
   id: string;
   label: string | null;
@@ -225,6 +224,7 @@ export interface MimiListSection<T = unknown> {
 /**
  * Busca la fila de un valor (la primera, si se repite). Con la comparación por defecto, sin recorrer
  * la lista en cada valor: con muchas opciones y muchas elegidas, eso crecía con el producto.
+ * @internal
  */
 export function mimiRowFinder<T>(
   rows: readonly MimiListRow<T>[],
@@ -239,7 +239,7 @@ export function mimiRowFinder<T>(
   return (value) => (value == null ? undefined : byValue.get(value));
 }
 
-/** Arma las secciones (con claves internas) a partir de opciones sueltas o en grupos. */
+/** @internal Arma las secciones (con claves internas) a partir de opciones sueltas o en grupos. */
 export function mimiListSections<T>(
   options: readonly (MimiListOption<T> | MimiListOptionGroup<T>)[],
   idPrefix: string,
@@ -261,7 +261,7 @@ export function mimiListSections<T>(
   return sections;
 }
 
-/** Deja en cada sección las filas que pasan el filtro, y quita las secciones vacías. */
+/** @internal Deja en cada sección las filas que pasan el filtro, y quita las secciones vacías. */
 export function mimiFilterSections<T>(
   sections: MimiListSection<T>[],
   query: string,
@@ -306,47 +306,17 @@ export class MimiHighlight {
 }
 
 /**
- * Uso interno: pinta una plantilla de opción y actualiza su contexto sin recrearla (lo mismo que
- * NgTemplateOutlet, sin @angular/common).
- * @internal No forma parte de la API de Mimi.
- */
-@Directive({ selector: '[mimiListOutlet]' })
-export class MimiListOutlet {
-  readonly template = input.required<TemplateRef<MimiListOptionContext>>({
-    alias: 'mimiListOutlet',
-  });
-  readonly option = input.required<MimiListOption>({ alias: 'mimiListOutletOption' });
-  readonly query = input('', { alias: 'mimiListOutletQuery' });
-
-  private readonly viewContainer = inject(ViewContainerRef);
-  private view: EmbeddedViewRef<MimiListOptionContext> | null = null;
-  private rendered: TemplateRef<MimiListOptionContext> | null = null;
-
-  private readonly render = effect(() => {
-    const template = this.template();
-    const context = { $implicit: this.option(), query: this.query(), trigger: false };
-    untracked(() => {
-      if (this.view && this.rendered === template) {
-        Object.assign(this.view.context, context);
-        this.view.markForCheck();
-        return;
-      }
-      this.viewContainer.clear();
-      this.rendered = template;
-      this.view = this.viewContainer.createEmbeddedView(template, context);
-    });
-  });
-}
-
-/**
  * Un popup de combobox que no hace nada: la lista de `ngComboboxWidget` lo pide por DI, y fuera de
- * un combobox no hay ninguno.
+ * un combobox no hay ninguno. Son miembros internos de aria, los únicos que usa Mimi: con su tipo de
+ * verdad, si una versión nueva los cambia, tu app lo dice al compilar.
  */
-const NO_POPUP = {
+const NO_POPUP: Pick<ComboboxPopup, '_registerWidget' | '_unregisterWidget'> & {
+  _pattern: Pick<ComboboxPopup['_pattern'], 'onFocusin' | 'onFocusout'>;
+} = {
   _registerWidget: () => undefined,
   _unregisterWidget: () => undefined,
   _pattern: { onFocusin: () => undefined, onFocusout: () => undefined },
-} as unknown as ComboboxPopup;
+};
 
 /**
  * Uso interno: una `mimi-option-list` dentro de este elemento funciona sola, sin combobox
@@ -407,7 +377,7 @@ interface ListPart {
   rows: MimiListRow[];
 }
 
-/** Clave de la fila «Crear». No choca con las de las opciones (son números). */
+/** @internal Clave de la fila «Crear». No choca con las de las opciones (son números). */
 export const MIMI_LIST_CREATE_KEY = 'create';
 
 const ICON = {
@@ -426,6 +396,7 @@ const CREATE_CLASSES =
  * del fondo suave (que solo da 1,1:1 a 1,2:1 frente al panel; WCAG 1.4.11 y 2.4.7 piden 3:1). Solo
  * cuando la lista se recorre con el teclado (`data-nav="keyboard"`): con el puntero, el hover
  * sigue siendo solo el fondo. En alto contraste el navegador quita la sombra: un contorno.
+ * @internal
  */
 export const MIMI_ACTIVE_RING_CLASSES =
   'in-data-[nav=keyboard]:data-[active=true]:shadow-[shadow:inset_0_0_0_var(--mimi-ring-width-here,calc(var(--mimi-focus-ring-width,3px)_-_1px))_var(--mimi-ring-here,var(--mimi-ring))] forced-colors:in-data-[nav=keyboard]:data-[active=true]:[outline:2px_solid_Highlight] forced-colors:outline-offset-[-2px]';
@@ -454,7 +425,7 @@ const SKELETON_CLASSES =
  */
 @Component({
   selector: 'mimi-option-list',
-  imports: [Listbox, Option, ComboboxWidget, MimiListOutlet, MimiHighlight, MimiListPill],
+  imports: [Listbox, Option, ComboboxWidget, MimiOutlet, MimiHighlight, MimiListPill],
   template: `
     <div
       [mimiListPill]="multi() && pill() ? 'fade' : pill()"
@@ -538,9 +509,12 @@ const SKELETON_CLASSES =
                   @if (optionTemplate(); as template) {
                     <span class="flex min-w-0 flex-1 items-center gap-2">
                       <ng-container
-                        [mimiListOutlet]="template"
-                        [mimiListOutletOption]="row.option"
-                        [mimiListOutletQuery]="query()"
+                        [mimiOutlet]="template"
+                        [mimiOutletContext]="{
+                          $implicit: row.option,
+                          query: query(),
+                          trigger: false,
+                        }"
                       />
                     </span>
                   } @else {

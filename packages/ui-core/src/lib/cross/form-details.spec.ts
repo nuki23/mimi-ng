@@ -110,6 +110,23 @@ describe('Form Field', () => {
     expect($('input').hasAttribute('aria-required')).toBe(false);
   });
 
+  it('si la ayuda desaparece, su id sale del aria-describedby', async () => {
+    @Component({
+      imports: [MimiFormFieldImports, MimiInput],
+      template: `<mimi-form-field label="Campo" [hint]="hint()">
+        <input mimiInput aria-label="f" />
+      </mimi-form-field>`,
+    })
+    class Host {
+      readonly hint = signal('Ayuda');
+    }
+    const { h, $, settle } = await mount(Host);
+    expect($('input').getAttribute('aria-describedby')).toContain('-hint');
+    h.hint.set('');
+    await settle();
+    expect($('input').getAttribute('aria-describedby') ?? '').not.toContain('-hint');
+  });
+
   it('la etiqueta propia sigue al control cuando @if lo cambia por otro', async () => {
     @Component({
       imports: [MimiFormFieldImports, MimiInput],

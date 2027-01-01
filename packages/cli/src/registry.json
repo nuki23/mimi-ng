@@ -19,6 +19,16 @@
       "type": "util",
       "files": ["utils/field-styles.ts"]
     },
+    "utils/checkbox-box": {
+      "type": "util",
+      "files": ["utils/checkbox-box.ts"],
+      "registryDependencies": ["utils/cn", "utils/field-styles"]
+    },
+    "utils/date-field": {
+      "type": "util",
+      "files": ["utils/date-field.ts"],
+      "registryDependencies": ["utils/cn", "utils/field-styles"]
+    },
     "utils/field-state": {
       "type": "util",
       "files": ["utils/field-state.ts"],
@@ -65,6 +75,15 @@
       "type": "util",
       "files": ["utils/overlay-config.ts"]
     },
+    "utils/outlet": {
+      "type": "util",
+      "files": ["utils/outlet.ts"]
+    },
+    "utils/presence": {
+      "type": "util",
+      "files": ["utils/presence.ts"],
+      "registryDependencies": ["utils/overlay", "utils/overlay-config"]
+    },
     "utils/sheet": {
       "type": "util",
       "files": ["utils/sheet.ts"],
@@ -74,6 +93,7 @@
       "registryDependencies": [
         "utils/cn",
         "utils/control-styles",
+        "utils/outlet",
         "utils/overlay-config",
         "utils/scroll-stop"
       ]
@@ -92,6 +112,7 @@
       "registryDependencies": [
         "utils/cn",
         "utils/list-pill",
+        "utils/outlet",
         "utils/overlay",
         "utils/overlay-config"
       ]
@@ -115,7 +136,7 @@
         "@angular/aria": "^22.3.2",
         "@angular/cdk": "^22.3.2"
       },
-      "registryDependencies": ["utils/cn", "utils/list-pill"]
+      "registryDependencies": ["utils/cn", "utils/list-pill", "utils/outlet"]
     },
     "theme": {
       "type": "theme",
@@ -210,10 +231,10 @@
         "@angular/forms": "^22.3.0"
       },
       "registryDependencies": [
+        "utils/checkbox-box",
         "utils/cn",
         "utils/control-styles",
         "utils/field-state",
-        "utils/field-styles",
         "utils/size"
       ]
     },
@@ -227,7 +248,7 @@
       "peerDependencies": {
         "@angular/cdk": "^22.3.2"
       },
-      "registryDependencies": ["button", "dialog", "utils/cn", "utils/size"]
+      "registryDependencies": ["button", "dialog", "utils/cn", "utils/outlet", "utils/size"]
     },
     "context-menu": {
       "type": "component",
@@ -241,6 +262,7 @@
         "utils/cn",
         "utils/overlay",
         "utils/overlay-config",
+        "utils/presence",
         "utils/sheet",
         "utils/size"
       ]
@@ -277,6 +299,7 @@
         "utils/cn",
         "utils/control-styles",
         "utils/light",
+        "utils/outlet",
         "utils/pill",
         "utils/size"
       ]
@@ -289,9 +312,6 @@
         "components/toast/toast-texts.ts",
         "components/toast/index.ts"
       ],
-      "dependencies": {
-        "class-variance-authority": "^0.7.1"
-      },
       "peerDependencies": {
         "@angular/cdk": "^22.3.2"
       },
@@ -299,6 +319,7 @@
         "button",
         "utils/cn",
         "utils/control-styles",
+        "utils/outlet",
         "utils/overlay",
         "utils/size"
       ]
@@ -336,6 +357,7 @@
         "table",
         "toggle-group",
         "utils/cn",
+        "utils/outlet",
         "utils/overlay-config",
         "utils/scroll-stop",
         "utils/size"
@@ -345,12 +367,13 @@
       "type": "component",
       "files": ["components/sheet/sheet.ts", "components/sheet/index.ts"],
       "cssImports": ["@angular/cdk/overlay-prebuilt.css"],
-      "registryDependencies": ["utils/cn", "utils/sheet", "utils/size"]
+      "registryDependencies": ["utils/cn", "utils/outlet", "utils/sheet", "utils/size"]
     },
     "loading": {
       "type": "component",
       "files": [
         "components/loading/loading.ts",
+        "components/loading/loading-gate.ts",
         "components/loading/block.ts",
         "components/loading/loading-overlay.ts",
         "components/loading/loading-texts.ts",
@@ -367,9 +390,10 @@
         "components/table/table.ts",
         "components/table/table-config.ts",
         "components/table/table-state.ts",
+        "components/table/table-styles.ts",
         "components/table/index.ts"
       ],
-      "registryDependencies": ["utils/cn", "utils/size"]
+      "registryDependencies": ["utils/cn", "utils/outlet", "utils/size"]
     },
     "input-mask": {
       "type": "component",
@@ -391,7 +415,7 @@
       "peerDependencies": {
         "@angular/forms": "^22.3.0"
       },
-      "registryDependencies": ["utils/cn", "utils/field-state", "utils/size"]
+      "registryDependencies": ["utils/cn", "utils/field-state", "utils/outlet", "utils/size"]
     },
     "input-group": {
       "type": "component",
@@ -458,7 +482,7 @@
       "peerDependencies": {
         "@angular/cdk": "^22.3.2"
       },
-      "registryDependencies": ["utils/cn", "utils/size"]
+      "registryDependencies": ["utils/cn", "utils/outlet", "utils/size"]
     },
     "slider": {
       "type": "component",
@@ -501,6 +525,7 @@
         "utils/list-pill",
         "utils/overlay",
         "utils/overlay-config",
+        "utils/presence",
         "utils/sheet",
         "utils/light",
         "utils/size"
@@ -523,6 +548,7 @@
         "utils/control-styles",
         "utils/light",
         "utils/list-pill",
+        "utils/outlet",
         "utils/overlay-config",
         "utils/size"
       ]
@@ -550,8 +576,8 @@
         "calendar",
         "popover",
         "utils/cn",
+        "utils/date-field",
         "utils/field-state",
-        "utils/field-styles",
         "utils/overlay-config",
         "utils/light",
         "utils/size"
@@ -572,8 +598,8 @@
         "popover",
         "utils/cn",
         "utils/control-styles",
+        "utils/date-field",
         "utils/field-state",
-        "utils/field-styles",
         "utils/list-pill",
         "utils/overlay-config",
         "utils/light",
@@ -601,10 +627,10 @@
       },
       "registryDependencies": [
         "calendar",
-        "date-picker",
         "popover",
         "utils/cn",
         "utils/control-styles",
+        "utils/date-field",
         "utils/field-state",
         "utils/overlay-config",
         "utils/light",
@@ -736,6 +762,7 @@
         "utils/cn",
         "utils/overlay",
         "utils/overlay-config",
+        "utils/presence",
         "utils/sheet",
         "utils/size"
       ]
@@ -779,8 +806,10 @@
       "registryDependencies": [
         "utils/cn",
         "utils/control-styles",
+        "utils/outlet",
         "utils/overlay",
         "utils/overlay-config",
+        "utils/presence",
         "utils/sheet",
         "utils/size"
       ]
@@ -805,8 +834,10 @@
         "utils/field-state",
         "utils/field-styles",
         "utils/list-pill",
+        "utils/outlet",
         "utils/overlay",
         "utils/overlay-config",
+        "utils/presence",
         "utils/sheet",
         "utils/light",
         "utils/size"
@@ -856,7 +887,7 @@
         "tooltip",
         "utils/cn",
         "utils/list-pill",
-        "utils/sheet"
+        "utils/outlet"
       ]
     },
     "image-preview": {
@@ -909,10 +940,11 @@
         "@angular/forms": "^22.3.0"
       },
       "registryDependencies": [
-        "checkbox",
+        "utils/checkbox-box",
         "utils/cn",
         "utils/field-state",
         "utils/list-pill",
+        "utils/outlet",
         "utils/size"
       ]
     },

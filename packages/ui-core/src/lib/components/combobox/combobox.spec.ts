@@ -597,6 +597,12 @@ describe('MimiCombobox', { timeout: 20_000 }, () => {
       expect(option('React').querySelector('[data-slot="checkbox"] svg')).toBeNull();
     });
 
+    it('el campo sigue la altura del chip (la escala), no un alto fijo', async () => {
+      const { input } = await setup();
+      expect(input('multi').className).toContain('h-[var(--mimi-chip-h,');
+      expect(input('multi').className).not.toContain('h-7');
+    });
+
     it('Enter alterna sin cerrar y vacía lo escrito; el clic también', async () => {
       const { h, fixture, input, type, press, option, panel } = await setup();
       await type('multi', 'sve');

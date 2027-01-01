@@ -4,22 +4,20 @@ import {
   Directive,
   ElementRef,
   TemplateRef,
-  ViewContainerRef,
   booleanAttribute,
   computed,
   contentChild,
-  effect,
   inject,
   input,
   model,
   numberAttribute,
   output,
   signal,
-  untracked,
   viewChild,
 } from '@angular/core';
 import type { FormValueControl } from '@angular/forms/signals';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { MimiSized } from '@/components/ui/utils/size';
 import {
   MIMI_FIELD_CONTROL,
@@ -76,25 +74,6 @@ export class MimiInputOtpSeparator {
   readonly templateRef = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
-/**
- * Uso interno: pinta la plantilla del separador (lo mismo que NgTemplateOutlet, sin
- * @angular/common).
- * @internal No forma parte de la API de Mimi.
- */
-@Directive({ selector: '[mimiOtpOutlet]' })
-export class MimiOtpOutlet {
-  readonly template = input.required<TemplateRef<unknown>>({ alias: 'mimiOtpOutlet' });
-  private readonly viewContainer = inject(ViewContainerRef);
-
-  private readonly render = effect(() => {
-    const template = this.template();
-    untracked(() => {
-      this.viewContainer.clear();
-      this.viewContainer.createEmbeddedView(template);
-    });
-  });
-}
-
 const SEPARATOR_CLASSES =
   'inline-flex shrink-0 items-center justify-center text-lg font-semibold text-muted-foreground [&_svg]:size-4';
 
@@ -111,7 +90,7 @@ const SEPARATOR_CLASSES =
  */
 @Component({
   selector: 'mimi-input-otp',
-  imports: [MimiOtpOutlet],
+  imports: [MimiOutlet],
   // `size`: casillas del alto de un campo, 34 / 44 / 50 px, texto 16 / 18 / 20 y hueco 6 / 8 / 10.
   hostDirectives: [{ directive: MimiSized, inputs: ['size'] }],
   template: `
@@ -119,7 +98,7 @@ const SEPARATOR_CLASSES =
       @if (box.separator) {
         @if (separatorTemplate(); as custom) {
           <span aria-hidden="true" data-slot="separator" [class]="separatorClasses">
-            <ng-container [mimiOtpOutlet]="custom.templateRef" />
+            <ng-container [mimiOutlet]="custom.templateRef" />
           </span>
         } @else if (separator()) {
           <span aria-hidden="true" data-slot="separator" [class]="separatorClasses">{{

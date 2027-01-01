@@ -102,6 +102,23 @@ describe('Table en el teléfono (mobile)', () => {
     expect(cells()[2][0].getAttribute('data-label')).toBe('Cliente');
   });
 
+  it('stack: las etiquetas no dependen del ancho, que el corte de CSS lo decide otro', async () => {
+    // El corte de `max-sm:` cambia con la letra del navegador y con el `--breakpoint-sm` del tema.
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    try {
+      const { table } = await setup([provideMimiTable({ table: 'stack' })]);
+      const cell = table.querySelector('tbody td')!;
+      expect(cell.getAttribute('data-label')).toBe('Cliente');
+      expect(cell.getAttribute('role')).toBe('cell');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('provideMimiTable cambia el modo por defecto; la entrada gana', async () => {
     const { fixture, table, settle } = await setup([provideMimiTable({ table: 'stack' })]);
     expect(table.dataset['mobile']).toBe('stack');

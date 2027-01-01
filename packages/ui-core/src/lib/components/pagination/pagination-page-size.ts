@@ -14,6 +14,7 @@ import { MIMI_PAGINATION_TEXT } from './pagination-texts';
  * Uso interno de Pagination (se exporta porque el compilador lo exige): el selector de registros
  * por página. Va en su propio archivo para que Pagination lo cargue con `@defer`: Select, aria y el
  * overlay solo llegan si hay `pageSizeOptions`.
+ * @internal
  */
 @Component({
   selector: 'mimi-pagination-page-size',

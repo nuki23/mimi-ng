@@ -20,11 +20,11 @@ Todas las versiones son exactas, sin `^`.
 
 1. **La última de cada grupo:** `npm view @angular/core@22 version`, y lo mismo con `cdk`, `aria` y `build`.
 2. **Cambia los números** en los sitios de la tabla.
-3. **Si subes las herramientas**, quita de `overrides` las líneas de los avisos de seguridad (`@angular/build>vite`, `>semver`) y comprueba con `pnpm audit` que ya no hacen falta.
+3. **Si subes las herramientas**, quita de `overrides` lo que no sean los tres paquetes de schematics (si hay algo, es por un aviso de seguridad de la versión anterior) y comprueba con `pnpm audit` que ya no hace falta.
 4. **`pnpm install` y después `pnpm dedupe`.** Sin el segundo quedan dos copias de Angular y las pruebas no compilan (`Types have separate declarations of a private property`).
 5. **Una sola copia de cada uno:** `pnpm why @angular/core`, y lo mismo con `cdk` y `aria`. Tiene que decir «Found 1 version».
 6. **`pnpm test:ui-core`.** Si falla una prueba que se llama «alarma», no la cambies todavía: fija un defecto de Angular que Mimi rodea. Que falle quiere decir que Angular ya lo arregló. Quita el rodeo del componente y deja la prueba al revés, para que avise si el defecto vuelve. Así se hizo con Tabs en la 22.3.
-7. **`pnpm build`.** Mira los presupuestos. Con las herramientas de la 22.3, todo el JS inicial sale en `main` y pasa del límite de ese archivo, aunque el sitio pese lo mismo. Un presupuesto no se sube sin el usuario: si pasa, deja las herramientas donde estaban, sube solo los otros dos grupos y dilo en el informe.
+7. **`pnpm build`.** Mira los presupuestos. Las herramientas cambian cómo se reparte el JS: desde la 22.3 sale todo en `main`, así que el límite es el del JS inicial completo (325 kB, `check-initial-js.mjs`). Con la 22.3.2 creció 2,89 kB en crudo sin un solo módulo nuevo. Un presupuesto no se sube sin el usuario: si pasa, deja las herramientas donde estaban, sube solo los otros dos grupos y dilo en el informe.
 8. **`pnpm test`, `pnpm format:check`, `pnpm ssr` y Playwright.**
 9. **¿Cambia el mínimo que se pide a quien usa Mimi?** Solo si algo que Mimi necesita aparece en una versión posterior. El mínimo está en la CLI (`init` y el aviso de `ng g mimi`), en el registro (`cdk` y `aria`), en los `peerDependencies` de `packages/ui-core` y en Instalación, Compatibilidad y el README de la CLI. Subirlo es una ruptura: lo decide el usuario.
 10. **Escribe las versiones** en la tabla de la spec 2.

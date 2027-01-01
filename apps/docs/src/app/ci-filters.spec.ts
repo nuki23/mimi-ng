@@ -90,15 +90,21 @@ const EXTRA_CHECKS = [
   'Seis temas (temas, 2)',
   'Seis temas (temas, 3)',
   'Listas y tablas largas',
+  'Peso por componente',
   'Aspecto frente a main',
 ];
 
-/** Los checks de «CI»: los obligatorios, las dos partes del iPhone, que reúne «Playwright (iphone)», y los de aparte. */
+/** Los proyectos que van en dos partes: su check obligatorio las reúne. */
+const IN_PARTS = ['iphone', 'webkit'];
+
+/** Los checks de «CI»: los obligatorios (dos, en dos partes) y los de aparte. */
 const CI_CHECKS = [
-  ...REQUIRED_CHECKS.slice(0, -1),
-  'Playwright por partes (iphone, 1)',
-  'Playwright por partes (iphone, 2)',
-  'Playwright (iphone)',
+  ...REQUIRED_CHECKS.filter((name) => !IN_PARTS.some((p) => name === `Playwright (${p})`)),
+  ...IN_PARTS.flatMap((p) => [
+    `Playwright por partes (${p}, 1)`,
+    `Playwright por partes (${p}, 2)`,
+    `Playwright (${p})`,
+  ]),
   ...EXTRA_CHECKS,
 ];
 
@@ -267,38 +273,54 @@ describe('filtros de la CI (14/12/2026)', () => {
     expect(on).toContain('  pull_request:\n');
     expect(on).toContain('  push:\n    branches: [main]\n');
     expect(ciCheckNames('.github/workflows/ci.yml')).toEqual(CI_CHECKS);
-    // Sin `if:` en los trabajos: en los PR y en main, siempre completo. El único es el de «Playwright
-    // (iphone)», que corre siempre.
-    expect(ciRead('.github/workflows/ci.yml').match(/\n {4}if:.*/g)).toEqual([
-      '\n    if: always()',
-    ]);
+    // Sin `if:` en los trabajos: en los PR y en main, siempre completo. Los únicos son los que reúnen
+    // las partes, que corren siempre.
+    expect(ciRead('.github/workflows/ci.yml').match(/\n {4}if:.*/g)).toEqual(
+      IN_PARTS.map(() => '\n    if: always()'),
+    );
   });
 
-  it('el iPhone, en dos partes, y su check solo pasa si las dos terminaron bien (0.13.0)', () => {
+  it('el iPhone y WebKit, en dos partes, y su check solo pasa si las dos terminaron bien (0.13.0)', () => {
     const yml = ciRead('.github/workflows/ci.yml');
     const job = (id: string) =>
       new RegExp(`\\n {2}${id}:\\n([\\s\\S]*?)(?=\\n {2}[a-z][\\w-]*:\\n|$)`).exec(yml)![1];
-    const parts = job('iphone-parts');
-    // Dos partes, cada una con sus 30 minutos, los pasos de los demás y su propio informe.
-    expect(parts).toContain('        project: [iphone]\n        part: [1, 2]\n');
-    expect(parts).toContain('    timeout-minutes: 30\n');
-    expect(parts).toContain('    steps: *playwright-steps');
-    // El total, el de la matriz: dos en el iPhone, tres en los temas.
+    // El total, el de la matriz: dos en el iPhone y en WebKit, tres en los temas. Por eso cada
+    // proyecto tiene su trabajo: en una sola matriz serían cuatro.
     expect(yml).toContain(
       "${{ matrix.part && format('--shard={0}/{1}', matrix.part, strategy.job-total) }}\n",
     );
     expect(yml).toContain(
       "name: playwright-${{ matrix.project }}${{ matrix.part && format('-{0}', matrix.part) }}\n",
     );
-    expect(job('e2e')).not.toContain('iphone]');
-    // El final: depende de las dos, corre siempre, y solo vale «success» (ni failure, ni cancelled,
-    // ni skipped).
-    const check = job('iphone');
-    expect(check).toContain(
-      '    name: Playwright (iphone)\n    needs: iphone-parts\n    if: always()\n',
+    expect(job('e2e')).toContain('        project: [chromium, firefox, android]\n');
+    for (const project of IN_PARTS) {
+      const parts = job(`${project}-parts`);
+      // Dos partes, cada una con sus 30 minutos, los pasos de los demás y su propio informe.
+      expect(parts).toContain(`        project: [${project}]\n        part: [1, 2]\n`);
+      expect(parts).toContain('    timeout-minutes: 30\n');
+      expect(parts).toContain('    steps: *playwright-steps');
+      // El final: depende de las dos, corre siempre, y solo vale «success» (ni failure, ni
+      // cancelled, ni skipped).
+      const check = job(project);
+      expect(check).toContain(
+        `    name: Playwright (${project})\n    needs: ${project}-parts\n    if: always()\n`,
+      );
+      expect(check).toContain(`RESULT: \${{ needs.${project}-parts.result }}\n`);
+      expect(check).toContain('[ "$RESULT" = "success" ]');
+    }
+  });
+
+  it('el peso por componente se mide con el sitio, y sin ser obligatorio (0.13.0)', () => {
+    expect(ciRead('.github/workflows/ci.yml')).toContain('      - run: pnpm weight\n');
+    // Cada componente tiene su punto de partida: uno nuevo se guarda con `pnpm weight --save`.
+    const { items } = JSON.parse(ciRead('packages/cli/src/registry.json')) as {
+      items: Record<string, { type: string }>;
+    };
+    const measured = JSON.parse(ciRead('apps/weight/baseline.json')) as Record<string, unknown>;
+    const missing = Object.keys(items).filter(
+      (name) => items[name].type === 'component' && !measured[name],
     );
-    expect(check).toContain('RESULT: ${{ needs.iphone-parts.result }}\n');
-    expect(check).toContain('[ "$RESULT" = "success" ]');
+    expect(missing).toEqual([]);
   });
 
   it('los seis temas, las listas largas y el aspecto van en trabajos aparte (0.13.0)', () => {

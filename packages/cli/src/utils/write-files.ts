@@ -657,10 +657,13 @@ export function writeTemplates(options: {
             if (options.overwrite && !respected) {
               // Tu versión queda junto a la base, para comparar (`<archivo>.modificado`; sin la
               // extensión de código, ni TypeScript ni Tailwind la leen). Tal cual, byte a byte.
-              const mine = `${basePathOf(file)}.modificado`;
+              // La que ya hubiera, de otra vez, se queda: la nueva lleva un número.
               const yours = tree.read(target)!;
-              if (tree.exists(mine)) tree.overwrite(mine, yours);
-              else tree.create(mine, yours);
+              let mine = `${basePathOf(file)}.modificado`;
+              for (let n = 2; tree.exists(mine) && !tree.read(mine)!.equals(yours); n++) {
+                mine = `${basePathOf(file)}.${n}.modificado`;
+              }
+              if (!tree.exists(mine)) tree.create(mine, yours);
               options.report.saved.push(mine);
               replace(target, content);
               options.report.overwritten.push(file);

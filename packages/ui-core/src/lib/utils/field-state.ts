@@ -13,7 +13,7 @@ import {
   NgControl,
   type ValidationErrors,
 } from '@angular/forms';
-import { FormField } from '@angular/forms/signals';
+import { FORM_FIELD } from '@angular/forms/signals';
 
 /**
  * Un error del campo, igual para los tres sistemas de formularios.
@@ -112,7 +112,8 @@ export interface MimiLiveFieldState extends MimiFieldState {
  * Debe llamarse en un contexto de inyección (inicializador de una propiedad).
  */
 export function injectFieldState(onReset?: () => void): MimiLiveFieldState {
-  const formField = inject(FormField, { optional: true, self: true });
+  // El token y no la clase `FormField`: con ella, un Input sin formulario carga Signal Forms entero.
+  const formField = inject(FORM_FIELD, { optional: true, self: true });
   if (formField) {
     const state = computed(() => formField.state());
     return build(

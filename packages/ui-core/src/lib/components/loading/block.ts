@@ -16,7 +16,7 @@ import {
   untracked,
 } from '@angular/core';
 import type { MimiSize } from '@/components/ui/utils/size';
-import { MIMI_LOADING_CONFIG, MimiLoadingGate, mimiMakeInert } from './loading';
+import { MIMI_LOADING_CONFIG, MimiLoadingGate, mimiMakeInert } from './loading-gate';
 import { MimiLoadingOverlay } from './loading-overlay';
 import { MIMI_LOADING_TEXT } from './loading-texts';
 

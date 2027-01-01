@@ -2,19 +2,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  Directive,
   ElementRef,
   ErrorHandler,
   Injector,
-  TemplateRef,
-  ViewContainerRef,
+  type TemplateRef,
   afterNextRender,
   assertInInjectionContext,
-  effect,
   inject,
-  input,
   signal,
-  untracked,
   viewChild,
 } from '@angular/core';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
@@ -27,6 +22,7 @@ import {
   MimiDialogTitle,
 } from '@/components/ui/dialog';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import type { MimiSize } from '@/components/ui/utils/size';
 import { MIMI_CONFIRM_TEXT } from './confirm-texts';
 
@@ -81,30 +77,15 @@ const ICON_CLASSES = {
     'bg-[color:var(--mimi-confirm-icon-bg,var(--mimi-destructive-soft))] text-[color:var(--mimi-confirm-icon-fg,var(--mimi-destructive-soft-foreground))]',
 } as const;
 
-/** Crea la plantilla del ícono. Hace lo mismo que NgTemplateOutlet, sin @angular/common. */
-@Directive({ selector: '[mimiConfirmIcon]' })
-class MimiConfirmIcon {
-  readonly template = input.required<TemplateRef<unknown>>({ alias: 'mimiConfirmIcon' });
-  private readonly viewContainer = inject(ViewContainerRef);
-
-  private readonly render = effect(() => {
-    const template = this.template();
-    untracked(() => {
-      this.viewContainer.clear();
-      this.viewContainer.createEmbeddedView(template);
-    });
-  });
-}
-
 /** El contenido del diálogo: ícono, título, descripción y los dos botones. */
 @Component({
   selector: 'mimi-confirm',
-  imports: [MimiButton, MimiDialogTitle, MimiDialogDescription, MimiConfirmIcon],
+  imports: [MimiButton, MimiDialogTitle, MimiDialogDescription, MimiOutlet],
   template: `
     <div class="flex items-start gap-3.5">
       @if (options.icon) {
         <span aria-hidden="true" data-slot="icon" [class]="iconClasses">
-          <ng-container [mimiConfirmIcon]="options.icon" />
+          <ng-container [mimiOutlet]="options.icon" />
         </span>
       }
       <div class="flex min-w-0 flex-col gap-1">

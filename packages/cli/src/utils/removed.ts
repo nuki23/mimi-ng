@@ -109,7 +109,7 @@ function isGone(removed: Removed): (key: string) => boolean {
   );
   return (key) =>
     prefixes.some((prefix) => key.startsWith(prefix)) ||
-    themes.some((file) => key === file || key === `${file}${SAVED}`);
+    themes.some((file) => key === file || (key.startsWith(`${file}.`) && key.endsWith(SAVED)));
 }
 
 export const hasRemoved = (removed: Removed) =>

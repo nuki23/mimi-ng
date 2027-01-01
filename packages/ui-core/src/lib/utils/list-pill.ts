@@ -82,7 +82,14 @@ export class MimiListPill {
   constructor() {
     const { element } = this;
     const zone = inject(NgZone);
-    const update = () => this.update();
+    let changes: MutationObserver | undefined;
+    let sizes: ResizeObserver | undefined;
+    let ready = false;
+    const update = () => {
+      this.update();
+      // Lo que acaba de escribir en su propia píldora no cuenta como un cambio de la lista.
+      changes?.takeRecords();
+    };
     const over = (event: PointerEvent) => {
       this.hovered = event.pointerType === 'touch' ? null : this.itemOf(event.target);
       update();
@@ -91,8 +98,6 @@ export class MimiListPill {
       this.hovered = null;
       update();
     };
-    let changes: MutationObserver | undefined;
-    let sizes: ResizeObserver | undefined;
 
     afterNextRender({
       read: () =>
@@ -126,12 +131,13 @@ export class MimiListPill {
             sizes = new ResizeObserver(update);
             sizes.observe(element);
           }
+          ready = true;
           update();
         }),
     });
     effect(() => {
       this.mode();
-      if (this.pill) this.update();
+      if (ready) update();
     });
     inject(DestroyRef).onDestroy(() => {
       changes?.disconnect();

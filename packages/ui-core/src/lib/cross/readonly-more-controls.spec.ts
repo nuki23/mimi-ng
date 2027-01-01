@@ -46,7 +46,7 @@ class Host {
   readonly group = signal<string | string[] | null>('a');
 }
 
-describe('readonly en los controles que faltaban (R.12)', () => {
+describe('readonly en Slider, Color Picker, File Upload, Toggle Group y Password (R.12)', () => {
   async function setup() {
     const fixture = TestBed.createComponent(Host);
     document.body.appendChild(fixture.nativeElement);

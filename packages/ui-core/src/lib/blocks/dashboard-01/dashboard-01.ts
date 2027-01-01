@@ -298,12 +298,16 @@ export class Dashboard01 {
   );
   protected readonly status = STATUS;
 
+  private readonly moneyFormat = computed(
+    () =>
+      new Intl.NumberFormat(this.locale, {
+        style: 'currency',
+        currency: this.currency(),
+        maximumFractionDigits: 0,
+      }),
+  );
   protected money(value: number): string {
-    return new Intl.NumberFormat(this.locale, {
-      style: 'currency',
-      currency: this.currency(),
-      maximumFractionDigits: 0,
-    }).format(value);
+    return this.moneyFormat().format(value);
   }
 
   protected go(id: string): void {

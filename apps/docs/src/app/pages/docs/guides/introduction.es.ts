@@ -83,7 +83,7 @@ export const INTRODUCTION_ES: GuidePage = {
           label: 'Componentes disponibles',
           links: INTRODUCTION_COMPONENTS.map((c) => ({
             label: c.name,
-            ...(c.page ? { path: `/docs/components/${c.id}` } : {}),
+            path: `/docs/components/${c.id}`,
           })),
         },
       ],

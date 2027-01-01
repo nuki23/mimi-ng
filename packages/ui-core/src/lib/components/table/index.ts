@@ -1,6 +1,6 @@
 // Solo la API pública (api-1.0, C8). Las clases de las celdas (MIMI_TABLE_CELL, MIMI_TABLE_HEAD,
-// MIMI_TABLE_STACK…), MimiThOutlet, mimiLabelCells, mimiClearStackRoles y MIMI_DEFAULT_ROW_ID
-// son internos: Data Table los importa de './table' y './table-state'.
+// MIMI_TABLE_STACK…), mimiLabelCells, mimiClearStackRoles y MIMI_DEFAULT_ROW_ID
+// son internos: Data Table los importa de './table-styles' y './table-state'.
 export {
   MimiCaption,
   MimiRowToggle,

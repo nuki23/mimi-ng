@@ -32,12 +32,12 @@ Crea el componente **$ARGUMENTS** de Mimi. Sigue el protocolo de `CLAUDE.md`, «
 - Movimiento: `mimi-transition` + `active:scale-(--mimi-press-scale)`. Nunca `active:[transform:...]` (la transición anima `scale`, spec 6.6).
 - Colores e íconos: `CLAUDE.md`, estilos 1 (cero colores fijos) y estilos 9 (íconos internos en SVG con los trazos de Lucide; los del usuario por `ng-content`).
 - Accesibilidad: `CLAUDE.md`, estilos 11 (accesibilidad: foco visible, roles ARIA, teclado).
-- `index.ts` que exporte todo; si tiene subcomponentes, también `Mimi<Nombre>Imports`. Expórtalo desde `packages/ui-core/src/index.ts`.
-- Pruebas con TestBed junto al código (`*.spec.ts`): variantes, tamaños, estados, `class` del usuario, `data-*`, accesibilidad y teclado. Durante el desarrollo usa `pnpm test:ui-core`.
+- `index.ts` que exporte todo; si tiene subcomponentes, también `Mimi<Nombre>Imports`. Lo que el archivo exporta y el `index.ts` no, lleva `@internal` (`api-1.0.spec.ts`).
+- Pruebas con TestBed junto al código (`*.spec.ts`): variantes, tamaños, estados, `class` del usuario, `data-*`, accesibilidad y teclado. Durante el desarrollo usa `pnpm test:ui-core`. Una prueba de varios componentes a la vez va en `packages/ui-core/src/lib/cross/`, y una regla sobre el texto del código, en `rules/`.
 
 **Lo que comprueban las pruebas (0.13.0), y con lo que se cuenta desde el principio:**
 
-- Un control de formulario nuevo está en el contrato (`packages/ui-core/src/lib/form-contract.spec.ts`), sin nada en `KNOWN`.
+- Un control de formulario nuevo está en el contrato (`packages/ui-core/src/lib/cross/form-contract.spec.ts`), sin nada en `KNOWN`.
 - Funciona con SSR: `pnpm ssr` (sus ejemplos entran solos; spec 10, «SSR e hidratación»).
 - Con el dedo, sus campos tienen 16 px y lo que abre se cierra tocando (Escape no basta): `phone-fields.spec.ts`.
 - Se ve bien en los seis temas, en claro y en oscuro: `themes.spec.ts` y, si hay texto de color, `contrast.spec.ts`.
@@ -62,7 +62,7 @@ Lee `docs/spec/plantilla-pagina.md` antes de escribirla.
 
 ## 4. Al terminar (además del protocolo, pasos e–h)
 
-1. Presupuestos (spec 10; `CLAUDE.md`, «Forma de trabajar», «Bundle»): JS inicial con `check-initial-js.mjs` (aviso desde 345 kB, error desde 360 kB; corre dentro de `pnpm build`), y en `angular.json` `main` 140/145 kB, CSS global (`styles`) 180/195 kB e `initial` 525/555 kB (la suma de los dos anteriores). **Si el JS inicial crece más de 1 kB**, compara el `metafile` de `ng build docs --stats-json` con y sin el cambio (por ejemplo, quitando la ruta nueva), módulo por módulo, y comprueba que el código del componente y de cdk/aria no esté en los chunks iniciales (spec 10).
+1. Presupuestos (spec 10; `CLAUDE.md`, «Forma de trabajar», «Bundle»): JS inicial con `check-initial-js.mjs` (aviso desde 320 kB, error desde 325 kB; corre dentro de `pnpm build`), y en `angular.json` CSS global (`styles`) 180/195 kB e `initial` 525/555 kB. **Si el JS inicial crece más de 1 kB**, compara el `metafile` de `ng build docs --stats-json` con y sin el cambio (por ejemplo, quitando la ruta nueva), módulo por módulo, y comprueba que el código del componente y de cdk/aria no esté en los chunks iniciales (spec 10).
 2. Levanta `pnpm dev` en un puerto libre y comprueba que `main.js` responde HTTP 200 sin errores en el log (`pnpm build` no detecta los fallos de resolución de `ng serve`). No lo dejes corriendo (`CLAUDE.md`, «Forma de trabajar», «Servidores en segundo plano»).
 3. Revisa que el CSS generado no tenga colores fijos.
 4. Actualiza `docs/spec.md` si cambió algo (API, tokens nuevos: la tabla del componente en la sección 13).

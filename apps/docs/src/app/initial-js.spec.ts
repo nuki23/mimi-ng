@@ -1,7 +1,7 @@
 /**
  * Presupuesto del JS inicial (apps/docs/scripts/check-initial-js.mjs, spec 10): el script suma el
- * <script type="module"> y los <link rel="modulepreload"> de index.html, avisa desde 345 kB y
- * falla desde 360 kB. Se prueba con un index.html de ejemplo en una carpeta temporal.
+ * <script type="module"> y los <link rel="modulepreload"> de index.html, avisa desde 320 kB y
+ * falla desde 325 kB. Se prueba con un index.html de ejemplo en una carpeta temporal.
  *
  * Las pruebas corren en Node (Vitest), con los módulos de Node sin importarlos, como en
  * public-files.spec.ts. Sin imports, los dos archivos comparten ámbito: los nombres de aquí son
@@ -88,24 +88,24 @@ describe('check-initial-js.mjs (presupuesto del JS inicial)', () => {
     expect(result.stderr).toBe('');
   });
 
-  it('no avisa justo debajo de 345 kB', () => {
-    write('main.js', 163);
+  it('no avisa justo debajo de 320 kB', () => {
+    write('main.js', 138);
     const result = run();
     expect(result.status).toBe(0);
     expect(result.stderr).toBe('');
   });
 
-  it('avisa desde 345 kB, sin fallar', () => {
-    write('main.js', 164);
+  it('avisa desde 320 kB, sin fallar', () => {
+    write('main.js', 139);
     const result = run();
     expect(result.status).toBe(0);
-    expect(result.stderr).toContain('Aviso: el JS inicial (345.00 kB) pasa los 345 kB');
+    expect(result.stderr).toContain('Aviso: el JS inicial (320.00 kB) pasa los 320 kB');
   });
 
-  it('falla desde 360 kB', () => {
-    write('main.js', 179);
+  it('falla desde 325 kB', () => {
+    write('main.js', 144);
     const result = run();
     expect(result.status).toBe(1);
-    expect(result.stderr).toContain('pasa el límite de 360 kB');
+    expect(result.stderr).toContain('pasa el límite de 325 kB');
   });
 });

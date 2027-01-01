@@ -10,7 +10,11 @@ import {
 import { MimiAvatar, MimiAvatarFallback } from '@/components/ui/avatar';
 import { MimiBadge, type MimiBadgeTone } from '@/components/ui/badge';
 import { MimiButton } from '@/components/ui/button';
-import { type MimiSortableMove, MimiSortableListImports } from '@/components/ui/sortable-list';
+import {
+  type MimiSortableList,
+  MimiSortableListImports,
+  type MimiSortableMove,
+} from '@/components/ui/sortable-list';
 import { restoreFocusAfterBusy } from '@/components/ui/utils/busy';
 import { cn } from '@/components/ui/utils/cn';
 
@@ -148,14 +152,14 @@ export class Kanban01 {
   protected readonly title = (card: Kanban01Card) => card.title;
   protected readonly byId = (card: Kanban01Card) => card.id;
 
-  /** Si la columna admite una tarjeta más (su `limit`). */
-  protected acceptsFor(column: Kanban01Column): () => boolean {
-    return () => column.limit === undefined || this.cardsOf(column.id).length < column.limit;
-  }
-
-  private cardsOf(id: string): Kanban01Card[] {
-    return this.columns().find((c) => c.id === id)?.cards ?? [];
-  }
+  /** Si la columna admite una tarjeta más (su `limit`). La misma función para todas. */
+  protected readonly accepts = (
+    _card: Kanban01Card,
+    list: MimiSortableList<Kanban01Card>,
+  ): boolean => {
+    const column = this.columns().find((c) => c.id === list.listId());
+    return column?.limit === undefined || column.cards.length < column.limit;
+  };
 
   protected setCards(id: string, cards: Kanban01Card[]): void {
     this.columns.update((columns) => columns.map((c) => (c.id === id ? { ...c, cards } : c)));

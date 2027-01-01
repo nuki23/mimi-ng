@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { cn } from '@/components/ui/utils/cn';
 
-/** Lo que `mimi-form-field` le pasa a su mensaje de error. */
+/** @internal Lo que `mimi-form-field` le pasa a su mensaje de error. */
 export interface MimiFormFieldContext {
   /** id del mensaje: el control lo tiene en su `aria-describedby`. */
   readonly errorId: string;
@@ -19,6 +19,7 @@ export interface MimiFormFieldContext {
   readonly message: Signal<string>;
 }
 
+/** @internal */
 export const MIMI_FORM_FIELD_CONTEXT = new InjectionToken<MimiFormFieldContext>(
   'MIMI_FORM_FIELD_CONTEXT',
 );

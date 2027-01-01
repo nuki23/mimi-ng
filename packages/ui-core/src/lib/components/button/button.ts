@@ -21,6 +21,22 @@ import {
   mimiResolveButtonTone,
 } from './button.variants';
 
+/** Las clases de cada combinación se calculan una vez: `cva` recorre todas las que hay. */
+const CLASSES = new Map<string, string>();
+function variantClasses(
+  variant: MimiButtonVariant,
+  tone: MimiButtonTone,
+  size: MimiButtonSize,
+): string {
+  const key = `${variant} ${tone} ${size}`;
+  let classes = CLASSES.get(key);
+  if (classes === undefined) {
+    classes = mimiButtonVariants({ variant, tone, size });
+    CLASSES.set(key, classes);
+  }
+  return classes;
+}
+
 /**
  * Botón de Mimi sobre el elemento nativo: `<button mimiBtn>` o `<a mimiBtn>`.
  *
@@ -110,11 +126,7 @@ export class MimiButton {
 
   protected readonly classes = computed(() =>
     cn(
-      mimiButtonVariants({
-        variant: this.variant(),
-        tone: this.toneResolved(),
-        size: this.sizeResolved(),
-      }),
+      variantClasses(this.variant(), this.toneResolved(), this.sizeResolved()),
       // El diseño deshabilitado no tiene sombra; cargando la conserva.
       this.disabled() && !this.loading() && 'shadow-none',
       this.userClass(),

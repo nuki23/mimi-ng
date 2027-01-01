@@ -157,7 +157,7 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
         },
         {},
         {
-          text: 'To recognize Signal Forms, the field state loads about 10 kB of `@angular/forms/signals` even if you only use Reactive Forms or ngModel: it is the documented way to do it.',
+          text: 'Signal Forms loads only if you use it: an Input on its own, with Reactive Forms or with `ngModel` does not bring it in.',
         },
       ],
     },
@@ -223,7 +223,13 @@ export const FOUNDATIONS_EN: Translation<typeof FOUNDATIONS_ES> = {
           text: 'You pay for each component only if you use it: it is your code and the build leaves out what you do not import. aria and the CDK arrive only with the components that use them, and if those components are in lazy routes, they do not touch your initial JS.',
         },
         {
-          text: 'For example, Pagination loads the page size selector (Select, aria and the overlay: about 105 kB raw, 28 kB gzip) with `@defer`, only if you use `pageSizeOptions`. `@defer` adds its part of Angular to your app once (about 6.5 kB raw, 2.3 kB gzip).',
+          text: 'For example, Pagination loads the page size selector (Select, aria and the overlay: about 170 kB raw, 47 kB gzip) with `@defer`, only if you use `pageSizeOptions`. `@defer` adds its part of Angular to your app once (about 6.5 kB raw, 2.3 kB gzip).',
+        },
+        {
+          text: 'Importing from a component’s folder brings in all of it. Two pieces that are used on their own weigh much less from their file: `MimiBlock` from `@/components/ui/loading/block` (62 kB less) and `mimiTableState` from `@/components/ui/table/table-state` (49 kB less).',
+        },
+        {
+          text: 'CSS is different: Tailwind generates the classes of everything in `src/`, whether you use it or not. With every component copied and a single button on screen, that is 279 kB of extra CSS (35 kB gzip), so install only what you use and delete the folder of what you stop using.',
         },
         {
           text: 'Use lazy routes (`loadComponent`) for pages with overlays. In a project just created with `ng new`, a page with Select, Dialog and Toast loaded from the start leaves the initial bundle at about 564 kB raw, and `ng build` shows a warning: the budget that `ng new` puts in `angular.json` warns from 500 kB (and fails from 1 MB).',

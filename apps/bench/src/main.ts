@@ -17,6 +17,7 @@ import {
   BenchTree,
   CASE,
 } from './cases';
+import { BenchMount } from './mount';
 
 const CASES: Record<string, Type<unknown>> = {
   select: BenchSelect,
@@ -25,6 +26,7 @@ const CASES: Record<string, Type<unknown>> = {
   table: BenchDataTable,
   state: BenchTableState,
   tree: BenchTree,
+  mount: BenchMount,
 };
 
 @Component({

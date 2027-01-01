@@ -16,11 +16,11 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { mimiButtonVariants } from '@/components/ui/button';
+import { mimiButtonVariants } from '@/components/ui/button/button.variants';
 import { MimiSheet, MimiSheetContent } from '@/components/ui/sheet';
-import { MimiSheetOutlet } from '@/components/ui/utils/sheet';
 import { MimiTooltip } from '@/components/ui/tooltip';
 import { cn } from '@/components/ui/utils/cn';
+import { MimiOutlet } from '@/components/ui/utils/outlet';
 import { MimiListPill, listPillStyles } from '@/components/ui/utils/list-pill';
 import { MIMI_SIDEBAR_TEXT } from './sidebar-texts';
 
@@ -61,8 +61,7 @@ let nextId = 0;
 @Component({
   selector: 'mimi-sidebar',
   exportAs: 'mimiSidebar',
-  // mimiSheetOutlet y no NgTemplateOutlet: sin @angular/common, como las demás salidas de Mimi.
-  imports: [MimiSheetOutlet, MimiSheet, MimiSheetContent],
+  imports: [MimiOutlet, MimiSheet, MimiSheetContent],
   template: `
     <ng-template #body><ng-content /></ng-template>
     @if (mobile()) {
@@ -74,12 +73,12 @@ let nextId = 0;
             [attr.aria-label]="ariaLabel() || null"
             [class]="mobilePanelClasses()"
           >
-            <ng-container [mimiSheetOutlet]="body" />
+            <ng-container [mimiOutlet]="body" />
           </div>
         </ng-template>
       </mimi-sheet>
     } @else {
-      <ng-container [mimiSheetOutlet]="body" />
+      <ng-container [mimiOutlet]="body" />
     }
   `,
   host: {

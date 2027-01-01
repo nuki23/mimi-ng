@@ -1,8 +1,8 @@
 /**
  * Regla de importaciones de ui-core (CLAUDE.md, regla 9): los archivos se importan entre sí con
  * el alias y el archivo concreto (`@/components/ui/utils/cn`), nunca con el índice de utils o de
- * theme. El índice de utils reexporta field-state, que trae @angular/forms: si Button lo
- * importara, cualquier app que use solo Button cargaría los formularios completos.
+ * theme: en una app con `isolatedModules` (lo que pone `ng new`), importar un índice trae todas las
+ * clases de Angular que exporta, se usen o no.
  *
  * Las pruebas corren en Node (Vitest), así que leemos los archivos con fs sin importarlo: el
  * builder empaqueta la prueba para el navegador y no resolvería `node:fs`. Tampoco hay
@@ -62,14 +62,72 @@ describe('importaciones de ui-core', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('solo Data Table importa @angular/common: las salidas de plantillas usan mimiSheetOutlet', () => {
-    // Si dos componentes de carga diferida usan NgTemplateOutlet, el empaquetador lo sube al
-    // trozo compartido de @angular/common, que carga el JS inicial del sitio (+1,3 kB, G5.1).
-    const common = new RegExp(String.raw`from\s+['"]@angular/` + String.raw`common['"]`);
-    const offenders = files
-      .filter((file) => !file.endsWith('.spec.ts') && common.test(fs.readFileSync(file, 'utf8')))
-      .map((file) => path.relative(ROOT, file).replaceAll('\\', '/'));
-    expect(offenders).toEqual(['components/data-table/data-table.ts']);
+  it('nadie carga un componente ajeno solo por una constante o una función suya (0.13.0-T4)', () => {
+    // Tree cargaba Checkbox por unas clases (17 kB); lo compartido va en utils o en un archivo aparte.
+    const read = (file: string) => fs.readFileSync(file, 'utf8');
+    const known = new Set(files);
+    const targets = (spec: string): string[] => {
+      const base = path.join(ROOT, ...`components/${spec}`.split('/'));
+      if (known.has(`${base}.ts`)) return [`${base}.ts`];
+      const index = path.join(base, 'index.ts');
+      if (!known.has(index)) return [];
+      return [...read(index).matchAll(/from\s+'\.\/([\w.-]+)'/g)].map(([, name]) =>
+        path.join(base, `${name}.ts`),
+      );
+    };
+    const statement =
+      /import\s*\{([^}]*)\}\s*from\s*'@\/components\/ui\/((?!utils\/|theme\/)[^']+)'/g;
+    const found: string[] = [];
+    let checked = 0;
+    for (const file of files.filter((name) => !name.endsWith('.spec.ts'))) {
+      const imports = [...read(file).matchAll(statement)].map(([, names, spec]) => ({
+        spec,
+        values: names
+          .split(',')
+          .map((name) => name.trim())
+          .filter((name) => name && !name.startsWith('type ')),
+      }));
+      // Con una clase (`MimiButton`) o un `Mimi…Imports`, el componente se usa de verdad.
+      const used = new Set(
+        imports
+          .filter(({ values }) => values.some((name) => /^[A-Z][a-z]/.test(name)))
+          .map(({ spec }) => spec.split('/')[0]),
+      );
+      for (const { spec, values } of imports) {
+        if (!values.length || used.has(spec.split('/')[0])) continue;
+        checked++;
+        if (targets(spec).some((target) => /^@(Component|Directive)\(/m.test(read(target)))) {
+          found.push(`${path.relative(ROOT, file)}: ${values.join(', ')} de ${spec}`);
+        }
+      }
+    }
+    expect(found).toEqual([]);
+    expect(checked).toBeGreaterThan(3);
+  });
+
+  it('field-state no carga Signal Forms: usa el token FORM_FIELD, no la clase FormField', () => {
+    const code = fs.readFileSync(path.join(ROOT, 'utils', 'field-state.ts'), 'utf8');
+    const [, names] = /import\s*\{([^}]*)\}\s*from\s*'@angular\/forms\/signals'/.exec(code) ?? [];
+    expect(names).toContain('FORM_FIELD');
+    expect(names).not.toMatch(/(^|,)\s*FormField\b/);
+  });
+
+  it('las plantillas se pintan con utils/outlet: ni una salida por componente ni @angular/common', () => {
+    // Hubo 14 salidas iguales (0.13.0-T4). NgTemplateOutlet suma 1,7 kB a una app que no lo usa.
+    const own = /\.createEmbeddedView\(/;
+    const read = (file: string) => fs.readFileSync(file, 'utf8');
+    const sources = files.filter((file) => !file.endsWith('.spec.ts'));
+    const names = (list: string[]) =>
+      list.map((file) => path.relative(ROOT, file).replaceAll('\\', '/')).sort();
+    expect(names(sources.filter((file) => own.test(read(file))))).toEqual([
+      // Pinta también un componente, con sus entradas y el inyector del diálogo.
+      'components/dialog/dialog.ts',
+      'utils/outlet.ts',
+      // MimiSheetOutlet: sin uso en Mimi, para las copias modificadas que la importan.
+      'utils/sheet.ts',
+    ]);
+    const common = /from\s+['"]@angular\/common['"]/;
+    expect(names(sources.filter((file) => common.test(read(file))))).toEqual([]);
   });
 
   it('el índice de utils no reexporta archivos que dependan de cdk, aria ni forms', () => {
@@ -135,6 +193,19 @@ describe('importaciones de ui-core', () => {
       ),
     );
     expect(offenders).toEqual([]);
+  });
+
+  it('un miembro interno de aria solo se toca en option-list (spec, 1)', () => {
+    // Leerlo (`popup._x`) o nombrarlo (`Pick<ComboboxPopup, '_x'>`).
+    const member = /\._[a-z]\w*|'_(?!blank)[a-z]\w*'/;
+    const users = files
+      .filter((file) => !file.endsWith('.spec.ts'))
+      .filter((file) => {
+        const code = fs.readFileSync(file, 'utf8');
+        return /from '@angular\//.test(code) && member.test(code);
+      })
+      .map((file) => path.relative(ROOT, file).replaceAll('\\', '/'));
+    expect(users).toEqual(['components/option-list/option-list.ts']);
   });
 
   it('la regla detecta entry points y símbolos privados', () => {

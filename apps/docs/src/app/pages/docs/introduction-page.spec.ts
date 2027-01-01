@@ -28,9 +28,9 @@ describe('IntroductionPage', () => {
     const el = await render();
     const chips = el.querySelectorAll('section:has(#components) [data-slot="links"] li');
     expect(chips.length).toBe(INTRODUCTION_COMPONENTS.length);
-    // Los que tienen página, con enlace (1.0-20); los demás, como texto.
+    // Todos con enlace a su página (desde la 0.13.0 todos la tienen).
     const links = el.querySelectorAll('section:has(#components) [data-slot="links"] a');
-    expect(links.length).toBe(INTRODUCTION_COMPONENTS.filter((c) => c.page).length);
+    expect(links.length).toBe(INTRODUCTION_COMPONENTS.length);
     expect(el.textContent).not.toContain('próximamente');
   });
 
